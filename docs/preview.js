@@ -1,0 +1,465 @@
+/* RenderKit v2 — preview player.
+ * Scene mode: renders the form's HTML inside an iframe driven by the SAME
+ * virtual-clock runtime as the render engine (docs/preview-runtime.js is
+ * generated from engine/src/runtime.js), so play / pause / seek are exact.
+ * Video mode: paste a video URL or drop a file — auto-probed, same timeline.
+ * Bar: play/pause, frame-step, scrub timeline, mm:ss readout, aspect picker
+ * (16:9/9:16/1:1), 1080p/4K, speed, audio + caption toggles, reload.
+ */
+window.RKPreview = (function () {
+  'use strict';
+
+  const $id = (id) => document.getElementById(id);
+
+  const VIEWPORTS = {
+    '16:9': { w: 1920, h: 1080 },
+    '9:16': { w: 1080, h: 1920 },
+    '1:1': { w: 1080, h: 1080 }
+  };
+
+  const st = {
+    mode: 'scene',            // 'scene' | 'video'
+    playing: false,
+    t: 0,
+    dur: 0,
+    fps: 30,
+    speed: 1,
+    aspect: '16:9',
+    res: '1080p',
+    audioOn: true,
+    capsOn: true,
+    ready: false,
+    job: null,
+    audio: [],                 // [{kind,start,volume,fadeIn,fadeOut,at,dur,el}]
+    lastRAF: 0,
+    seeking: false
+  };
+
+  /* ---------- helpers ---------- */
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function fmt(t) {
+    t = Math.max(0, t || 0);
+    const m = Math.floor(t / 60);
+    const s = t - m * 60;
+    return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+  }
+  function spec(aspect, res) {
+    const vp = VIEWPORTS[aspect] || VIEWPORTS['16:9'];
+    const dsf = res === '4k' ? 2 : 1;
+    return { w: vp.w * dsf, h: vp.h * dsf, vp, dsf };
+  }
+  function toastLocal(msg) {
+    if (window.toast) window.toast(msg, 'err'); else console.warn(msg);
+  }
+
+  /* ---------- scene doc builder ---------- */
+  function buildSceneDoc(html, job) {
+    const runtime = window.__RK_RUNTIME_SRC__ || '';
+    const payload = {
+      job: job || {},
+      assets: Object.fromEntries((job && job.assets || []).map((a) => [a.id, a.url])),
+      fps: st.fps,
+      duration: st.dur
+    };
+    // percent-encode the payload so "</script>" inside user HTML can't break out
+    const payloadEnc = encodeURIComponent(JSON.stringify(payload));
+    const boot =
+      '<script>' + runtime + '</scr' + 'ipt>' +
+      '<script>window.renderkit = JSON.parse(decodeURIComponent("' + payloadEnc + '"));' +
+      'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
+      'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };</scr' + 'ipt>';
+    let doc = String(html || '');
+    if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot);
+    else if (/<html[^>]*>/i.test(doc)) doc = doc.replace(/<html([^>]*)>/i, '<html$1><head>' + boot + '</head>');
+    else doc = boot + doc;
+    return doc;
+  }
+
+  /* ---------- stage sizing ---------- */
+  function layoutStage() {
+    const wrap = $id('pvStageWrap');
+    const s = spec(st.aspect, st.res);
+    const availW = wrap.clientWidth || 640;
+    const maxH = Math.min(560, window.innerHeight * 0.52 || 420);
+    let scale, w, h;
+    if (s.vp.w / s.vp.h >= 1) { // landscape / square
+      w = availW; h = w * s.vp.h / s.vp.w;
+      if (h > maxH) { h = maxH; w = h * s.vp.w / s.vp.h; }
+    } else { // vertical
+      h = maxH; w = h * s.vp.w / s.vp.h;
+      if (w > availW) { w = availW; h = w * s.vp.h / s.vp.w; }
+    }
+    wrap.style.aspectRatio = 'auto';
+    wrap.style.width = w + 'px';
+    wrap.style.height = h + 'px';
+    wrap.style.margin = '0 auto';
+    const frame = $id('pvFrame');
+    const vid = $id('pvVideo');
+    scale = w / s.w;
+    frame.style.width = s.w + 'px';
+    frame.style.height = s.h + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    frame.style.display = st.mode === 'scene' ? 'block' : 'none';
+    vid.style.display = st.mode === 'video' ? 'block' : 'none';
+    // video fills stage (object-fit controlled by class)
+    vid.style.width = '100%';
+    vid.style.height = '100%';
+    $id('pvPlaceholder').style.display = (st.mode === 'scene' && !st.ready) ? 'flex' : 'none';
+    const guide = $id('pvGuide');
+    if (guide) guide.style.display = (st.mode === 'video' && st.showGuide) ? 'block' : 'none';
+  }
+
+  /* ---------- timeline ---------- */
+  function renderTimeline() {
+    const tl = $id('pvSeek');
+    tl.max = Math.round(st.dur * 1000);
+    tl.disabled = st.dur <= 0;
+    // markers: captions (accent) + sfx (warn) + vo starts (blue)
+    const marks = $id('pvMarks');
+    marks.innerHTML = '';
+    if (st.job && st.dur > 0) {
+      const addMark = (t, cls, title) => {
+        if (t == null || t > st.dur) return;
+        const m = document.createElement('div');
+        m.className = 'pv-mark ' + cls;
+        m.style.left = (t / st.dur * 100) + '%';
+        m.title = title || '';
+        marks.appendChild(m);
+      };
+      (st.job.captions || []).forEach((c) => addMark(c.start, 'cap', String(c.text || '').slice(0, 40)));
+      ((st.job.audio || {}).sfx || []).forEach((s) => addMark(s.at, 'sfx', 'sfx'));
+      ((st.job.audio || {}).vo || []).forEach((v) => addMark(v.start, 'vo', 'vo'));
+      ((st.job.audio || {}).bgm || []).forEach((b) => addMark(b.start, 'bgm', 'bgm'));
+    }
+  }
+
+  function paintUI() {
+    const p = st.dur > 0 ? clamp(st.t / st.dur, 0, 1) : 0;
+    $id('pvFill').style.width = (p * 100) + '%';
+    $id('pvHead').style.left = (p * 100) + '%';
+    if (!st.seeking) $id('pvSeek').value = Math.round(st.t * 1000);
+    $id('pvTime').textContent = fmt(st.t) + ' / ' + fmt(st.dur);
+    $id('pvPlay').textContent = st.playing ? '⏸' : '▶';
+    const cap = captionAt(st.t);
+    const capEl = $id('pvCaption');
+    if (st.capsOn && cap && st.mode === 'scene') {
+      capEl.textContent = cap.text;
+      capEl.style.display = 'block';
+    } else capEl.style.display = 'none';
+  }
+
+  function captionAt(t) {
+    const caps = (st.job && st.job.captions) || [];
+    for (const c of caps) if (t >= c.start && t < c.end) return c;
+    return null;
+  }
+
+  /* ---------- scene apply ---------- */
+  function applyScene(t) {
+    const win = $id('pvFrame').contentWindow;
+    if (win && win.__RK__) {
+      try { win.__RK__.setTime(t); } catch (e) { /* mid-reload */ }
+    }
+  }
+
+  /* ---------- audio preview ---------- */
+  function primeAudio() {
+    st.audio = [];
+    if (!st.audioOn || !st.job || !st.job.audio) return;
+    const a = st.job.audio;
+    const mk = (track, kind) => {
+      try {
+        const el = new Audio();
+        el.preload = 'auto';
+        el.src = track.src;
+        el.loop = !!(kind === 'bgm' && track.loop !== false);
+        const item = {
+          kind,
+          src: track.src,
+          start: kind === 'sfx' ? (track.at || 0) : (track.start || 0),
+          at: track.at || 0,
+          volume: track.volume == null ? (kind === 'bgm' ? 0.25 : 1) : Number(track.volume),
+          fadeIn: Number(track.fadeIn || 0),
+          fadeOut: Number(track.fadeOut || 0),
+          el
+        };
+        el.addEventListener('loadedmetadata', () => { item.dur = el.duration || 0; }, { once: true });
+        st.audio.push(item);
+      } catch (e) { /* bad src */ }
+    };
+    (a.vo || []).forEach((t) => mk(t, 'vo'));
+    (a.bgm || []).forEach((t) => mk(t, 'bgm'));
+    (a.sfx || []).forEach((t) => mk(t, 'sfx'));
+  }
+
+  function trackGain(item, t) {
+    let g = item.volume;
+    if (item.fadeIn > 0) g *= clamp((t - item.start) / item.fadeIn, 0, 1);
+    if (item.fadeOut > 0) g *= clamp((item.start + item.fadeOut + 0.5 - t) / item.fadeOut, 0, 1);
+    return clamp(g, 0, 10);
+  }
+
+  function syncAudio(t, lastT) {
+    if (!st.audioOn) { st.audio.forEach((i) => { try { i.el.pause(); } catch (e) {} }); return; }
+    for (const item of st.audio) {
+      const el = item.el;
+      try {
+        if (item.kind === 'bgm') {
+          if (t >= item.start) {
+            if (el.paused && st.playing) el.play().catch(() => {});
+            el.volume = trackGain(item, t);
+            if (item.dur && !el.loop) {
+              if (t > item.start + item.dur) { if (!el.paused) el.pause(); continue; }
+            }
+          } else if (!el.paused) el.pause();
+        } else if (item.kind === 'vo') {
+          if (t >= item.start && t <= item.start + (item.dur || 1e9)) {
+            if (el.paused && st.playing) { el.currentTime = clamp(t - item.start, 0, item.dur || 1e9); el.play().catch(() => {}); }
+            el.volume = trackGain(item, t);
+          } else if (!el.paused) el.pause();
+        } else { // sfx one-shot: fire when the playhead crosses its timestamp
+          if (lastT != null && item.at > lastT && item.at <= t) {
+            el.currentTime = 0;
+            el.volume = clamp(item.volume, 0, 10);
+            el.play().catch(() => {});
+          }
+        }
+      } catch (e) { /* autoplay/CORS quirks — preview only */ }
+    }
+  }
+
+  function stopAudio() {
+    st.audio.forEach((i) => { try { i.el.pause(); } catch (e) {} });
+  }
+
+  /* ---------- clock ---------- */
+  function tick(now) {
+    const dt = st.lastRAF ? (now - st.lastRAF) / 1000 : 0;
+    st.lastRAF = now;
+    const prevT = st.t;
+    if (st.playing && st.ready) {
+      st.t = clamp(st.t + dt * st.speed, 0, st.dur);
+      if (st.t >= st.dur) { pause(); }
+      applyScene(st.t);
+      syncAudio(st.t, prevT);
+    }
+    paintUI();
+    requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (st.mode === 'video') { $id('pvVideo').play().catch(() => {}); setPlaying(true); return; }
+    if (!st.ready) { toastLocal('Load a scene first (paste HTML → ↻ reload)'); return; }
+    if (st.t >= st.dur) seek(0);
+    setPlaying(true);
+    if (!st.audio.length) primeAudio();
+    const prevT = st.t;
+    syncAudio(st.t, prevT - 0.001);
+  }
+  function pause() {
+    setPlaying(false);
+    if (st.mode === 'video') { try { $id('pvVideo').pause(); } catch (e) {} }
+    stopAudio();
+  }
+  function setPlaying(p) { st.playing = p; paintUI(); }
+  function toggle() { st.playing ? pause() : play(); }
+
+  function seek(t, fromVideo) {
+    st.t = clamp(t, 0, st.dur || 0);
+    if (st.mode === 'video' && !fromVideo) { try { $id('pvVideo').currentTime = st.t; } catch (e) {} }
+    if (st.mode === 'scene') applyScene(st.t);
+    syncAudio(st.t, null);
+    paintUI();
+  }
+  function step(frames) {
+    seek(st.t + frames / st.fps);
+  }
+
+  /* ---------- scene load ---------- */
+  function loadScene(job, keepT) {
+    st.job = job;
+    st.mode = 'scene';
+    st.aspect = (job.output && job.output.aspect) || '16:9';
+    st.res = (job.output && job.output.resolution) || '1080p';
+    st.fps = Number((job.output && job.output.fps) || 30);
+    st.dur = Math.max(0.5, Number(job.duration) || 6);
+    if (!keepT) st.t = 0;
+    st.t = clamp(st.t, 0, st.dur);
+    st.ready = false;
+    setPlaying(false);
+    stopAudio();
+    st.audio = [];
+
+    layoutStage();
+    renderTimeline();
+
+    const html = job.html || '';
+    const frame = $id('pvFrame');
+    $id('pvPlaceholder').style.display = html.trim() ? 'none' : 'flex';
+    if (!html.trim()) { st.ready = true; paintUI(); updateMeta(); return; }
+    frame.srcdoc = buildSceneDoc(html, job);
+    const settle = Math.min(Number(job.settleMs ?? 300), 5000);
+    frame.onload = () => {
+      const win = frame.contentWindow;
+      const realSettle = win && win.__RK__ ? win.__RK__.realTimeout : window.setTimeout;
+      (realSettle || window.setTimeout)((arg) => {
+        st.ready = true;
+        seek(st.t);
+        paintUI();
+        const errs = (win && win.__RK__ && win.__RK__.errors) || [];
+        if (errs.length) toastLocal('Scene JS errors (first): ' + errs.slice(0, 2).join(' | ').slice(0, 160));
+        updateMeta();
+      }, settle, 0);
+    };
+    paintUI();
+  }
+
+  /* ---------- video mode ---------- */
+  function loadVideoSource(src, isBlobUrl) {
+    st.mode = 'video';
+    st.ready = true;
+    setPlaying(false);
+    const vid = $id('pvVideo');
+    vid.src = src;
+    $id('pvPlaceholder').style.display = 'none';
+    vid.style.display = 'block';
+    $id('pvFrame').style.display = 'none';
+    layoutStage();
+    vid.onloadedmetadata = () => {
+      st.dur = vid.duration || 0;
+      st.t = 0;
+      const w = vid.videoWidth, h = vid.videoHeight;
+      const native = (h > 0 && w > 0) ? (w / h).toFixed(3) : '?';
+      $id('pvMeta').innerHTML = '<b>video</b> ' + w + '×' + h + ' · aspect ' + native +
+        ' · ' + fmt(st.dur) + ' · ' + (isBlobUrl ? 'local file' : 'URL') +
+        ' — scrub the timeline, pick framing with the aspect buttons';
+      renderTimeline();
+      paintUI();
+    };
+    vid.ontimeupdate = () => { if (!st.seeking) { st.t = vid.currentTime; paintUI(); } };
+    vid.onseeked = () => { st.t = vid.currentTime; paintUI(); };
+    vid.onended = () => pause();
+    renderTimeline();
+    paintUI();
+  }
+
+  function setVideoFraming() {
+    const vid = $id('pvVideo');
+    vid.style.objectFit = st.cover ? 'cover' : 'contain';
+  }
+
+  /* ---------- meta line ---------- */
+  function updateMeta() {
+    const s = spec(st.aspect, st.res);
+    const bits = ['<b>scene</b> ' + s.vp.w + '×' + s.vp.h + ' @' + st.res +
+      ' → ' + s.w + '×' + s.h, st.fps + ' fps', fmt(st.dur), 'workers: preview is virtual-time'];
+    $id('pvMeta').innerHTML = bits.join(' · ');
+  }
+
+  /* ---------- public API ---------- */
+  function applyCaptionStyle(cs) {
+    const el = $id('pvCaption');
+    const s = Object.assign({ position: 'bottom', size: 0.05, color: '#ffffff', background: 'rgba(0,0,0,0.55)', family: 'Arial, Helvetica, sans-serif', weight: 700, inset: 0.09 }, cs || {});
+    const pos = s.position === 'top' ? ('top:' + (s.inset * 100) + '%;bottom:auto')
+      : s.position === 'center' ? ('top:50%;transform:translate(-50%,-50%);bottom:auto')
+      : ('bottom:' + (s.inset * 100) + '%');
+    el.setAttribute('style',
+      'position:fixed;left:50%;transform:translateX(-50%);' + pos + ';max-width:86%;' +
+      'padding:0.35em 0.7em;background:' + s.background + ';color:' + s.color + ';' +
+      'font-family:' + s.family + ';font-weight:' + s.weight + ';' +
+      'font-size:' + (s.size * 100) + 'cqh;text-align:center;border-radius:0.3em;' +
+      'line-height:1.35;z-index:2147483647;pointer-events:none;white-space:pre-wrap;');
+    el.style.position = 'absolute';
+  }
+
+  function applyJob(job) {
+    st.job = job;
+    applyCaptionStyle(job.captionsStyle);
+    if (st.mode === 'video') return;
+    loadScene(job, true);
+  }
+
+  function updateDuration(d) {
+    st.dur = Math.max(0.5, d || 0);
+    st.t = clamp(st.t, 0, st.dur);
+    renderTimeline();
+    paintUI();
+    updateMeta();
+  }
+
+  function init() {
+    // controls
+    $id('pvPlay').addEventListener('click', toggle);
+    $id('pvPrevFrame').addEventListener('click', () => step(-1));
+    $id('pvNextFrame').addEventListener('click', () => step(1));
+    $id('pvSeek').addEventListener('input', (e) => {
+      st.seeking = true;
+      seek(Number(e.target.value) / 1000);
+    });
+    $id('pvSeek').addEventListener('change', () => { st.seeking = false; });
+    $id('pvSpeed').addEventListener('change', (e) => { st.speed = Number(e.target.value) || 1; });
+    $id('pvAudio').addEventListener('change', (e) => { st.audioOn = e.target.checked; if (!st.audioOn) stopAudio(); else if (st.playing) primeAudio(); });
+    $id('pvCaps').addEventListener('change', (e) => { st.capsOn = e.target.checked; paintUI(); });
+    $id('pvReload').addEventListener('click', () => { if (st.job) loadScene(st.job, true); });
+    $id('pvCover').addEventListener('click', () => { st.cover = !st.cover; setVideoFraming(); $id('pvCover').textContent = st.cover ? 'cover' : 'fit'; });
+
+    // aspect + res pickers on the preview bar
+    document.querySelectorAll('#pvAspects button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#pvAspects button').forEach((x) => x.classList.toggle('active', x === b));
+      st.aspect = b.dataset.ar;
+      const fAspect = $id('fAspect');
+      if (fAspect && st.mode === 'scene') { fAspect.value = st.aspect; if (window.RK_FORM_CHANGED) window.RK_FORM_CHANGED('aspect', st.aspect); }
+      if (st.mode === 'scene' && st.job) loadScene(Object.assign({}, st.job, { output: Object.assign({}, st.job.output, { aspect: st.aspect }) }), true);
+      else layoutStage();
+    }));
+    $id('pvRes').addEventListener('change', (e) => {
+      st.res = e.target.value;
+      const fRes = $id('fRes');
+      if (fRes && st.mode === 'scene' && st.job) { fRes.value = st.res; if (window.RK_FORM_CHANGED) window.RK_FORM_CHANGED('resolution', st.res); loadScene(Object.assign({}, st.job, { output: Object.assign({}, st.job.output, { resolution: st.res }) }), true); }
+    });
+
+    // mode switch
+    document.querySelectorAll('.pv-mode-switch button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.pv-mode-switch button').forEach((x) => x.classList.toggle('active', x === b));
+      if (b.dataset.pvmode === 'video') { st.mode = 'video'; layoutStage(); }
+      else { st.mode = 'scene'; loadScene(st.job || { html: '', output: {}, duration: 6 }, true); }
+    }));
+
+    // video URL / file loading
+    $id('pvLoadVideo').addEventListener('click', () => {
+      const url = $id('pvVideoUrl').value.trim();
+      if (url) loadVideoSource(url, false);
+    });
+    $id('pvVideoUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') $id('pvLoadVideo').click(); });
+    $id('pvFile').addEventListener('change', (e) => {
+      const f = (e.target.files || [])[0];
+      if (f) loadVideoSource(URL.createObjectURL(f), true);
+    });
+    const wrap = $id('pvStageWrap');
+    wrap.addEventListener('dragover', (e) => { e.preventDefault(); wrap.classList.add('drag'); });
+    wrap.addEventListener('dragleave', () => wrap.classList.remove('drag'));
+    wrap.addEventListener('drop', (e) => {
+      e.preventDefault();
+      wrap.classList.remove('drag');
+      const f = (e.dataTransfer.files || [])[0];
+      if (f && /^video\//.test(f.type || '')) loadVideoSource(URL.createObjectURL(f), true);
+    });
+
+    // caption overlay style from job
+    const capEl = $id('pvCaption');
+
+    // keyboard: space play/pause, arrows frame-step (shift = 1s)
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (e.code === 'Space') { e.preventDefault(); toggle(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(e.shiftKey ? -st.fps : -1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(e.shiftKey ? st.fps : 1); }
+    });
+
+    requestAnimationFrame(tick);
+    layoutStage();
+  }
+
+  return { init, applyJob, seek, play, pause, toggle, state: st, loadScene, loadVideoSource, updateDuration };
+})();

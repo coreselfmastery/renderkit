@@ -3,11 +3,17 @@
 /**
  * Frame capture: loads the job's HTML into headless Chromium and steps virtual
  * time frame by frame (0 .. duration), writing JPEG frames to disk.
+ *
+ * v2: the timeline is split into contiguous segments rendered by SEPARATE
+ * Chromium instances IN PARALLEL (workers = CPU cores by default, capped by
+ * RAM) — full hardware utilization. Frames keep global numbering so FFmpeg
+ * sees one seamless sequence.
  */
 
 const fs = require('fs');
 const path = require('path');
 const { VIRTUAL_RUNTIME, bootstrapScript } = require('./runtime');
+const { parseDuration, clamp, planWorkers, splitFrames, engineInfo } = require('./util');
 
 const VIEWPORTS = {
   '16:9': { w: 1920, h: 1080 },
@@ -26,7 +32,9 @@ function outputSpec(job) {
     deviceScaleFactor: dsf,
     fps: Number(out.fps) || 30,
     aspect: out.aspect || '16:9',
-    resolution: out.resolution === '4k' ? '4k' : '1080p'
+    resolution: out.resolution === '4k' ? '4k' : '1080p',
+    format: (['mp4', 'webm', 'gif'].includes(out.format) ? out.format : 'mp4'),
+    jpegQuality: Math.round(clamp(out.jpegQuality, 40, 100, 92))
   };
 }
 
@@ -99,18 +107,12 @@ async function injectCaptions(page, job, spec) {
   }, { caps, style, vh: spec.height });
 }
 
-async function captureFrames({ job, framesDir, log }) {
+/** capture one contiguous frame range [start,end) in its own browser. */
+async function captureSegment({ job, spec, html, framesDir, seg, log, tag, duration, fps }) {
   const { chromium } = require('playwright');
-  const spec = outputSpec(job);
-  const fps = spec.fps;
-  const duration = Math.min(Math.max(Number(job.duration) || 0, 0.5), 600);
   const total = Math.max(1, Math.round(duration * fps));
+  const segLen = seg.end - seg.start;
   const background = job.background || '#000000';
-
-  fs.mkdirSync(framesDir, { recursive: true });
-  const html = await fetchHtml(job);
-  log('viewport ' + spec.viewport.w + 'x' + spec.viewport.h + ' @x' + spec.deviceScaleFactor +
-      ' -> ' + spec.width + 'x' + spec.height + ', ' + fps + 'fps, ' + total + ' frames, ' + duration + 's');
 
   const browser = await chromium.launch({
     args: [
@@ -142,14 +144,10 @@ async function captureFrames({ job, framesDir, log }) {
     await settle(page, Math.min(Number(job.settleMs ?? 300), 30000));
     await injectCaptions(page, job, spec);
 
-    // surface page/runtime errors early (rAF-callback exceptions are captured
-    // by the virtual runtime instead of hitting console.error)
     const rkErrors = await page.evaluate(() => (window.__RK__ && window.__RK__.errors) || []).catch(() => []);
-    if (rkErrors.length) {
-      log('WARNING page runtime errors (first 5): ' + rkErrors.slice(0, 5).join(' | ').slice(0, 800));
-    }
+    if (rkErrors.length) log(tag + ' page runtime errors (first 5): ' + rkErrors.slice(0, 5).join(' | ').slice(0, 600));
 
-    for (let i = 0; i < total; i++) {
+    for (let i = seg.start; i < seg.end; i++) {
       const t = i / fps;
       try {
         await page.evaluate(async (tt) => { await window.__RK__.setTime(tt); }, t);
@@ -162,7 +160,7 @@ async function captureFrames({ job, framesDir, log }) {
           await page.screenshot({
             path: path.join(framesDir, 'f' + String(i).padStart(6, '0') + '.jpg'),
             type: 'jpeg',
-            quality: 92,
+            quality: spec.jpegQuality,
             animations: 'allow',
             caret: 'hide',
             timeout: 90000
@@ -172,25 +170,62 @@ async function captureFrames({ job, framesDir, log }) {
         } catch (e) {
           shotErr = e;
           if (attempt === 0) {
-            log('WARNING screenshot timeout at frame ' + i + ' — retrying with a longer budget ' +
+            log(tag + ' screenshot timeout at frame ' + i + ' — retrying with a longer budget ' +
                 '(heavy CSS filters like large blur() are expensive on 2-vCPU runners)');
             await page.waitForTimeout(2000);
           }
         }
       }
       if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
-      if (i % Math.max(30, Math.round(fps)) === 0 || i === total - 1) {
-        log('frame ' + (i + 1) + '/' + total + ' (t=' + t.toFixed(2) + 's)');
+      const done = i - seg.start + 1;
+      if (done % Math.max(30, Math.round(fps)) === 0 || i === seg.end - 1) {
+        log(tag + ' frame ' + done + '/' + segLen + ' (t=' + t.toFixed(2) + 's)');
       }
     }
     if (pageErrors.length) {
-      log('page console/page errors (' + pageErrors.length + ', first 5): ' + pageErrors.slice(0, 5).join(' | ').slice(0, 800));
+      log(tag + ' page console/page errors (' + pageErrors.length + ', first 5): ' + pageErrors.slice(0, 5).join(' | ').slice(0, 600));
     }
-    log('capture done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
-    return { total, fps, duration, spec };
+    log(tag + ' segment done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's (' + segLen + ' frames)');
+    return segLen;
   } finally {
     await browser.close().catch(() => {});
   }
+}
+
+async function captureFrames({ job, framesDir, log }) {
+  const spec = outputSpec(job);
+  const fps = spec.fps;
+  const duration = clamp(parseDuration(job.duration), 0.5, 3600, 6);
+  const total = Math.max(1, Math.round(duration * fps));
+
+  const { workers, info } = planWorkers(job, total);
+  const segments = splitFrames(total, workers);
+
+  fs.mkdirSync(framesDir, { recursive: true });
+  const html = await fetchHtml(job);
+  log('engine: ' + info.cores + ' cores (' + info.model + '), ' + info.memGB + ' GB RAM — ' + workers +
+      ' parallel capture worker(s), ' + segments.length + ' segment(s)');
+  log('viewport ' + spec.viewport.w + 'x' + spec.viewport.h + ' @x' + spec.deviceScaleFactor +
+      ' -> ' + spec.width + 'x' + spec.height + ', ' + fps + 'fps, ' + total + ' frames, ' + duration + 's');
+
+  const t0 = Date.now();
+  if (segments.length === 1) {
+    await captureSegment({ job, spec, html, framesDir, seg: segments[0], log, tag: '[cap]', duration, fps });
+  } else {
+    const results = await Promise.all(segments.map((seg) =>
+      captureSegment({ job, spec, html, framesDir, seg, log, tag: '[cap w' + seg.w + ']', duration, fps })
+        .catch((e) => { e.__seg = seg.w; throw e; })
+    ));
+    const captured = results.reduce((a, b) => a + b, 0);
+    if (captured !== total) throw new Error('parallel capture mismatch: ' + captured + '/' + total + ' frames written');
+  }
+  // verify the sequence is complete & contiguous (ffmpeg needs f000000..fNNNNNN)
+  for (let i = 0; i < total; i++) {
+    const p = path.join(framesDir, 'f' + String(i).padStart(6, '0') + '.jpg');
+    if (!fs.existsSync(p)) throw new Error('frame missing after capture: ' + path.basename(p));
+  }
+  log('capture done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's (' + workers + ' worker(s), ' + total + ' frames)');
+  return { total, fps, duration, spec, workers };
 }
 
 module.exports = { captureFrames, outputSpec, VIEWPORTS };

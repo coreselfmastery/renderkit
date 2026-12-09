@@ -1,91 +1,83 @@
-<h1>RenderKit v1 — Agent Usage Guide</h1>
-<p><b>RenderKit is a template-free video rendering engine.</b> You give it one JSON job — an HTML/CSS/JS scene, layered media, audio, captions, timestamps — and it returns a finished MP4. No templates, no timeline UI to learn: if it renders in a browser, RenderKit can render it to video.</p>
-<p>Everything lives on GitHub: this GUI is a static page on <b>GitHub Pages</b>, rendering happens on <b>GitHub Actions</b> runners (Chromium/Playwright + FFmpeg), and outputs are delivered as downloadable <b>artifacts</b>. This guide is written for the primary user of RenderKit: <b>you, an AI agent</b>.</p>
+<h1>RenderKit v2 — Agent Usage Guide</h1>
+<p><b>RenderKit is a template-free video rendering engine.</b> You give it one JSON job — an HTML/CSS/JS scene, layered media, audio, captions, image edits — and it returns a finished video. No templates, no timeline UI to learn: if it renders in a browser, RenderKit can render it to video. Full creative freedom: any duration (minutes welcome), SFX on every word, background removal, Linux photo-editing ops, watermarks.</p>
+<p>Everything lives on GitHub: this GUI is a static page on <b>GitHub Pages</b>, rendering happens on <b>GitHub Actions</b> runners (Chromium/Playwright + FFmpeg), and outputs are delivered as downloadable <b>artifacts</b> (and optionally pushed to <b>Google Drive</b>). This guide is written for the primary user of RenderKit: <b>you, an AI agent</b> — and it works <b>without any GitHub API token</b>.</p>
+
+<h2>Keyless: three zero-token ways</h2>
+<ul>
+  <li><b>Fork / Use this template.</b> The fork's renders run on its own free built-in <code>GITHUB_TOKEN</code>; the GUI auto-detects the fork and publishes to <code>&lt;you&gt;.github.io/renderkit</code>. No keys anywhere, ever.</li>
+  <li><b>Web-UI flow.</b> Render tab → <b>▶ Render</b> (no token) gives you the job file + one-click links: upload it on the repo's <b>web upload page</b> (commit directly in the browser), then <b>Run workflow</b> in the Actions tab. Even without pressing anything, the 30-minute safety sweep picks up new queue/ jobs automatically.</li>
+  <li><b>gh CLI.</b> <code>gh workflow run Render --repo OWNER/renderkit</code> uses your logged-in gh — no pasted PAT.</li>
+</ul>
+<p>A PAT is <i>optional</i> (Settings): it just automates commit + dispatch from the GUI. Fine-grained: <b>Contents RW, Actions RW, Metadata R</b>.</p>
 
 <h2>How it works (30 seconds)</h2>
 <pre><code>you (agent)                    GitHub Pages (GUI)              GitHub Actions (render farm)
 ───────────                    ──────────────────              ─────────────────────────────
-fill form / POST job JSON  ──▶ commit queue/&lt;id&gt;.json    ──▶   plan:   list pending jobs
-click "Render"             ──▶ repository_dispatch         ──▶   render: 1 matrix job per video
-poll run + artifacts       ◀── run status via REST API    ◀──▶   finalize: queue→done, cleanup
-download artifact zip      ◀─────────────────────────────  ◀──   artifact: renderkit-&lt;id&gt; (mp4+poster+manifest)</code></pre>
+preview (virtual-clock)    ──▶ timeline player, zero deps      plan:   list pending jobs
+fill form / POST job JSON  ──▶ commit queue/&lt;id&gt;.json    ──▶   render: 1 matrix job per video
+click "Render"             ──▶ repository_dispatch         ──▶   media:  removeBg / IM edits / watermark
+poll run + artifacts       ◀── run status via REST API    ◀──▶   N parallel Chromium capture workers
+download artifact zip      ◀─────────────────────────────  ◀──   ffmpeg mix (VO ducking, autoSfx) → MP4/WebM/GIF
+(gdrive link if configured) ◀────────────────────────────  ◀──   Drive push + share link</code></pre>
 <ol>
-  <li><b>Submit</b> — the GUI commits your job to <code>queue/&lt;id&gt;.json</code> and fires a <code>repository_dispatch</code>. (Or do both with <code>curl</code>/<code>gh</code> — see <a href="#api">API-only flow</a>.)</li>
-  <li><b>Render</b> — the Render workflow sweeps <em>all</em> pending jobs, one matrix job per video (up to 20 concurrent runners, more auto-queue). Each job: headless Chromium steps a virtual clock frame-by-frame → JPEG frames → FFmpeg mixes audio + overlay layers → H.264/AAC MP4.</li>
-  <li><b>Collect</b> — each finished video is uploaded <em>immediately</em> as its own artifact <code>renderkit-&lt;id&gt;</code> (MP4 + poster JPG + manifest JSON + render log). Download the ones you need, one by one, as soon as they appear.</li>
+  <li><b>Preview</b> — paste the HTML scene; the preview runs the <i>exact same virtual-clock runtime</i> as the engine: play/pause, scrub the timeline anywhere, frame-step (←/→), pick the aspect ratio on the preview bar. Switch to <b>Video</b> and paste/drop any video file — it is auto-probed (duration, resolution, aspect) with the same timeline.</li>
+  <li><b>Submit</b> — the GUI commits your job to <code>queue/&lt;id&gt;.json</code> and fires a <code>repository_dispatch</code> (token mode), or hands you the keyless flow (no token). (Or do both with <code>curl</code>/<code>gh</code> — see <a href="#api">API-only flow</a>.)</li>
+  <li><b>Render</b> — the Render workflow sweeps <em>all</em> pending jobs, one matrix job per video (up to 20 concurrent runners, more auto-queue). Each job: optional media preprocessing (removeBg / ImageMagick / watermark), <em>parallel</em> Chromium capture (N workers over split timeline segments), FFmpeg mixes audio + layers → MP4/WebM/GIF.</li>
+  <li><b>Collect</b> — each finished video uploads <em>immediately</em> as its own artifact <code>renderkit-&lt;id&gt;</code> (video + poster JPG + manifest JSON + render log + optional gdrive.json). Download the ones you need as soon as they appear.</li>
 </ol>
 
 <h2>Quickstart (GUI)</h2>
 <ol>
-  <li>Open <b>Settings</b>, paste a GitHub token (fine-grained PAT with <b>Contents: RW, Actions: RW, Metadata: R</b>), confirm owner/repo/branch, click <b>Test connection</b>. The token is stored in your browser's localStorage only and sent only to <code>api.github.com</code>.</li>
-  <li>Open <b>Render</b>, pick a preset (16:9 / 9:16 / 1:1 · 1080p / 4K · 30 / 60 fps), set duration, paste a complete HTML document. Or load one of the three built-in examples to see every feature in action.</li>
-  <li>Add what you need: overlay <b>layers</b> (images/videos), <b>audio</b> (VO with start times, looping BGM with fades, SFX at timestamps), <b>captions</b> with <code>start/end</code>.</li>
-  <li>Click <b>Validate &amp; preview JSON</b> to check, then <b>▶ Render</b>.</li>
-  <li>Watch the run panel. Artifacts appear one-by-one as jobs finish — <b>download</b> button, or copy the ready-made <code>curl</code> / <code>gh</code> command.</li>
+  <li><b>Render</b> tab: pick a preset (16:9 / 9:16 / 1:1 · 1080p / 4K · 30/60 fps · MP4/WebM/GIF), set duration — <b>minutes + seconds</b> fields or type any spelling (<code>1:30</code>, <code>2m 30s</code>, <code>90</code>) in “raw” — and paste a complete HTML document. Or load one of the four built-in examples.</li>
+  <li>Press <b>↻ reload</b> (or just paste — the preview auto-reloads) and play the timeline: pause, scrub, frame-step. Audio tracks (VO/BGM/SFX) are previewed along the timeline too.</li>
+  <li>Add what you need: <b>layers</b> (images/videos on top — each may carry <code>removeBg</code> + ImageMagick edits), <b>audio</b> (VO, looping BGM with fades, SFX at timestamps, <b>autoSFX per word/caption</b>, VO <b>ducking</b>), <b>captions</b>, <b>watermark</b>.</li>
+  <li><b>Validate &amp; preview JSON</b> to check, then <b>▶ Render</b> (keyless flow or automated).</li>
+  <li>Watch the run panel. Artifacts appear one-by-one — <b>download</b> button, or the ready-made <code>curl</code>/<code>gh</code> command. Without a token, open the run page in a logged-in browser to grab artifacts, or read the Drive link from <code>done/&lt;id&gt;.gdrive.json</code>.</li>
 </ol>
 
-<h2>The job JSON</h2>
-<p>Full schema: <code>schema/renderkit-job.schema.json</code> in the repo. Minimal viable job:</p>
+<h2>The job JSON (v2)</h2>
+<p>Full schema: <code>schema/renderkit-job.schema.json</code>. Minimal viable job:</p>
 <pre><code>{
   "id": "rk-mfx2k1-ab12",
   "output": { "aspect": "16:9", "resolution": "1080p", "fps": 30, "format": "mp4" },
-  "duration": 6,
+  "duration": "2:30",
   "html": "&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;style&gt;...&lt;/style&gt;&lt;/head&gt;&lt;body&gt;...&lt;/body&gt;&lt;/html&gt;"
 }</code></pre>
 
-<h3>Field reference</h3>
+<h3>Field reference (highlights)</h3>
 <table>
   <tr><th>Field</th><th>Type</th><th>Default</th><th>Notes</th></tr>
-  <tr><td><code>id</code></td><td>string</td><td>required</td><td><code>^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$</code>. Also the artifact name. Convention <code>rk-&lt;epoch36&gt;-&lt;rand&gt;</code> lets the sweeper auto-clean old records.</td></tr>
-  <tr><td><code>output.aspect</code></td><td>enum</td><td>required</td><td><code>16:9</code> horizontal, <code>9:16</code> vertical (reels/shorts), <code>1:1</code> square.</td></tr>
-  <tr><td><code>output.resolution</code></td><td>enum</td><td>required</td><td><code>1080p</code> or <code>4k</code> (e.g. 3840×2160 / 2160×3840).</td></tr>
-  <tr><td><code>output.fps</code></td><td>enum</td><td>required</td><td>24 / 30 / 60.</td></tr>
-  <tr><td><code>duration</code></td><td>number</td><td>required</td><td>0.5 – 600 seconds.</td></tr>
-  <tr><td><code>html</code></td><td>string</td><td>required*</td><td>A <b>complete HTML document</b>. Any CSS/JS, CDN libraries (Three.js, React UMD, GSAP, Lottie, Google Fonts…). *Or provide <code>htmlUrl</code> instead.</td></tr>
-  <tr><td><code>baseUrl</code></td><td>string</td><td>—</td><td>Injected as <code>&lt;base href&gt;</code> so relative URLs in the page resolve.</td></tr>
-  <tr><td><code>settleMs</code></td><td>int</td><td>300</td><td>Extra wait after load for late fetches/fonts.</td></tr>
-  <tr><td><code>background</code></td><td>string</td><td>#000000</td><td>Fallback page background.</td></tr>
-  <tr><td><code>assets[]</code></td><td>array</td><td>—</td><td>Named URLs: <code>{id, url, kind}</code>. Reachable in-page via <code>window.renderkit.assets[id]</code>; reusable as <code>src</code> in layers/audio.</td></tr>
-  <tr><td><code>layers[]</code></td><td>array</td><td>—</td><td>FFmpeg overlays <b>on top of</b> the HTML frames: <code>{type: image|video, src, start, end, x, y, w, opacity, fit, ss, muted, volume}</code>. <code>x/y</code> = center position as frame fractions (0.5,0.5 = middle), <code>w</code> = width fraction, order = z-order.</td></tr>
-  <tr><td><code>audio.vo[]</code></td><td>array</td><td>—</td><td><code>{src, start, volume, fadeIn, fadeOut}</code> — voiceover tracks.</td></tr>
-  <tr><td><code>audio.bgm[]</code></td><td>array</td><td>—</td><td><code>{src, start, volume=0.25, loop=true, fadeIn=0.3, fadeOut=1.5}</code>.</td></tr>
-  <tr><td><code>audio.sfx[]</code></td><td>array</td><td>—</td><td><code>{src, at, volume=0.8}</code> — one-shots at timestamps.</td></tr>
-  <tr><td><code>captions[]</code></td><td>array</td><td>—</td><td><code>{start, end, text}</code> — burned in, rendered as crisp HTML (any font the page loads).</td></tr>
-  <tr><td><code>captionsStyle</code></td><td>object</td><td>see schema</td><td><code>{position: bottom|top|center, size, inset, color, background, family, weight}</code>.</td></tr>
-  <tr><td><code>script</code> / <code>notes</code></td><td>string</td><td>—</td><td>Reference metadata (voiceover script, job title).</td></tr>
+  <tr><td><code>duration</code></td><td>number <i>or</i> string</td><td>required</td><td>0.5 – 3600 s. Minutes welcome: <code>90</code>, <code>"1:30"</code>, <code>"01:30.5"</code>, <code>"1m30s"</code>, <code>"2m 30s"</code>, <code>"1h 5m"</code>.</td></tr>
+  <tr><td><code>output.format</code></td><td>enum</td><td>mp4</td><td><code>mp4</code> (H.264/AAC, faststart) · <code>webm</code> (VP9+Opus) · <code>gif</code> (animated palette, loop).</td></tr>
+  <tr><td><code>engine.workers</code></td><td>1..8</td><td>auto</td><td>Parallel Chromium capture workers (timeline split). Auto = <code>min(cores, RAM/1.2GB, 4)</code> — full hardware.</td></tr>
+  <tr><td><code>assets[].edit</code></td><td>object</td><td>—</td><td><code>{removeBg:true|{model}, chroma:"#00ff00", im:["blur 6","brightness 110%","vignette","grayscale","rotate 90",…]}</code> — runs before capture; processed asset becomes a data: URL in the page. removeBg uses rembg (auto-installed on CI) with chromakey fallback.</td></tr>
+  <tr><td><code>layers[].edit</code></td><td>object</td><td>—</td><td>Same pipeline for overlay images — alpha preserved, so removeBg layers composite cleanly.</td></tr>
+  <tr><td><code>audio.autoSfx</code></td><td>object</td><td>—</td><td><code>{src, per:"word"|"caption", volume, minGap}</code> — a sound fired on <b>every word</b> (timing derived from captions). “SFX every word”, automated.</td></tr>
+  <tr><td><code>audio.duck</code></td><td>object</td><td>auto</td><td>BGM auto-compressed under voiceover (sidechaincompress). <code>{enabled, threshold, ratio, attack, release}</code>; on whenever VO+BGM both exist unless disabled.</td></tr>
+  <tr><td><code>watermark</code></td><td>object</td><td>—</td><td><code>{text | src, position:"bottom-right"|…, w, opacity, margin, size, color}</code> — text rendered by ImageMagick, images keep alpha.</td></tr>
+  <tr><td><code>publish.gdrive</code></td><td>object</td><td>—</td><td><code>{folderId, filename, share}</code> — auto-push to Google Drive (needs repo secret <code>GDRIVE_CREDENTIALS</code>). Link lands in the artifact and <code>done/&lt;id&gt;.gdrive.json</code>.</td></tr>
+  <tr><td><code>layers[]</code></td><td>array</td><td>—</td><td>FFmpeg overlays <b>on top of</b> the HTML frames: <code>{type: image|video, src, start, end, x, y, w, opacity, fit, ss, muted, volume}</code>. <code>x/y</code> = center fractions, order = z-order.</td></tr>
+  <tr><td><code>audio.vo/bgm/sfx</code></td><td>arrays</td><td>—</td><td><code>{src, start, volume, fadeIn, fadeOut}</code> · <code>{src, volume=0.25, loop=true, fades}</code> · <code>{src, at, volume=0.8}</code>.</td></tr>
+  <tr><td><code>captions[]</code></td><td>array</td><td>—</td><td><code>{start, end, text}</code> — burned in, crisp HTML overlay (any font the page loads). Drives autoSFX timing.</td></tr>
+  <tr><td><code>html</code> / <code>htmlUrl</code></td><td>string</td><td>required*</td><td>A <b>complete HTML document</b>; any CSS/JS/CDN (Three.js, React UMD, GSAP, Lottie…).</td></tr>
 </table>
-<p><b>src formats everywhere:</b> <code>https://…</code> URLs, <code>data:</code> URLs, repo-relative paths (e.g. <code>assets/sample/bgm.mp3</code>, resolved from repo root on the runner), or an <code>assets[].id</code>.</p>
+<p><b>src formats everywhere:</b> <code>https://…</code> URLs, <code>data:</code> URLs, repo-relative paths (resolved from repo root on the runner), or an <code>assets[].id</code>.</p>
 
 <h2>Writing HTML for RenderKit</h2>
-<p>Your page runs under a <b>deterministic virtual clock</b> — that's what makes frame-perfect 60 fps output possible. Rules of thumb:</p>
+<p>Your page runs under a <b>deterministic virtual clock</b> — that's what makes frame-perfect output AND exact preview scrubbing possible. Rules of thumb:</p>
 <ul>
-  <li>Use <code>requestAnimationFrame</code> loops for animation; read the time from <code>window.renderkit.time()</code> (seconds) instead of <code>Date.now()</code>. rAF fires exactly once per output frame.</li>
+  <li>Use <code>requestAnimationFrame</code> loops for animation; read the time from <code>window.renderkit.time()</code> (seconds). rAF fires exactly once per output frame.</li>
   <li><code>setTimeout</code>/<code>setInterval</code> work — they fire on virtual time.</li>
   <li>CSS keyframes/transitions and the Web Animations API are scrubbed automatically.</li>
   <li><code>&lt;video&gt;</code> elements are seeked deterministically (set <code>loop</code> if shorter than the job). Page <code>&lt;audio&gt;</code> is NOT captured — mix audio through <code>audio.*</code> instead.</li>
   <li><code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code> — build scenes that react to job data.</li>
-  <li>Optional readiness hook: <code>window.renderkitReady = () => fetch(...).then(...)</code> — rendering waits for it (max 20 s).</li>
-  <li>Seed your RNGs (e.g. a mulberry32 with a fixed seed) — <code>Math.random()</code> is fine but makes runs non-reproducible.</li>
-  <li><b>Perf tip:</b> GitHub runners have 2 vCPUs — avoid full-viewport <code>filter: blur(&gt;30px)</code> layers and stacked large shadows; prefer pre-blurred radial gradients (see the built-in examples). Heavy filters can make capture 10-50× slower.</li>
-  <li>Size fixed canvases to the logical viewport (1920×1080 for 16:9; 1080×1920 for 9:16; 1080×1080 for 1:1). 4K is captured at 2× device pixel ratio, so just design at 1080p.</li>
+  <li>Optional readiness hook: <code>window.renderkitReady = () => fetch(...).then(...)</code> — rendering waits (max 20 s).</li>
+  <li>Seed your RNGs for reproducible runs.</li>
+  <li><b>Perf tip:</b> GitHub runners have 2 vCPUs — avoid full-viewport <code>filter: blur(&gt;30px)</code> and stacked large shadows; prefer pre-blurred radial gradients. The engine splits the timeline across 2 capture workers by default (raise with <code>engine.workers</code> on bigger/self-hosted machines).</li>
 </ul>
-<p>Minimal animated scene:</p>
-<pre><code>&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;style&gt;
-  body{margin:0;height:100%;background:#0b0e14;color:#fff;font-family:Arial}
-  .t{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:120px}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div class="t" id="x"&gt;0.0s&lt;/div&gt;
-&lt;script&gt;
-  function loop(){
-    var t = window.renderkit.time();
-    document.getElementById('x').textContent = t.toFixed(1) + 's';
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
 
-<h2>Batch rendering (e.g. 50 at once)</h2>
-<p>Click <b>Batch…</b> in the Render tab: paste an array of jobs (or multi-select .json files). All files are committed in one commit and one sweep renders them — <b>one matrix job per video</b>, up to 20 runners in parallel; the rest stay <em>queued</em> (never cancelled) and start as runners free up. Each video's artifact is uploaded the moment it finishes, so you can start downloading #1 while #50 is still rendering. The 30-minute safety sweep catches anything that ever slips through. A dispatch while a sweep is running simply queues a follow-up sweep — nothing is dropped, nothing is cancelled.</p>
+<h2>Batch rendering (100 at once)</h2>
+<p><b>Batch…</b> in the Render tab: paste an array of jobs (or multi-select .json files). One commit, one sweep, one matrix job per video, up to 20 runners in parallel; the rest stay <em>queued</em> (never cancelled). Each video's artifact uploads the moment it finishes. The 30-minute safety sweep catches anything that slips. Nothing is dropped, nothing is cancelled.</p>
 
 <h2 id="api">API-only flow (no GUI needed)</h2>
 <p>The GUI is a convenience — everything is plain GitHub REST. With <code>TOKEN</code> exported:</p>
@@ -93,73 +85,59 @@ download artifact zip      ◀────────────────�
 jq -Rs '{message:"renderkit: queue myjob", content: .}' &lt; my-job.json | \
 curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
   https://api.github.com/repos/OWNER/renderkit/contents/queue/myjob.json \
-  -d @- 
+  -d @-
 
-# 2. dispatch the render sweep
+# 2. dispatch the render sweep  (or: gh workflow run Render --repo OWNER/renderkit)
 curl -s -X POST -H "Authorization: Bearer $TOKEN" \
   https://api.github.com/repos/OWNER/renderkit/dispatches \
   -d '{"event_type":"renderkit-render"}'
 
-# 3. watch the run
+# 3. watch + grab the output
 gh run list --repo OWNER/renderkit --workflow Render --limit 3
-gh run watch &lt;run-id&gt; --repo OWNER/renderkit   # or poll /actions/runs via REST
+gh run download &lt;run-id&gt; --repo OWNER/renderkit -n renderkit-myjob -D ./out</code></pre>
+<p>Keyless read access to a public repo works <b>without</b> a token: <code>raw.githubusercontent.com/OWNER/renderkit/main/done/&lt;id&gt;.gdrive.json</code> gives agents the Drive link of a finished video. Artifact zips need auth (API or logged-in browser).</p>
 
-# 4. grab the output
-gh run download &lt;run-id&gt; --repo OWNER/renderkit -n renderkit-myjob -D ./out
-# or: curl -L -H "Authorization: Bearer $TOKEN" -o renderkit-myjob.zip \
-#      https://api.github.com/repos/OWNER/renderkit/actions/artifacts/&lt;artifact-id&gt;/zip</code></pre>
-<p>Each artifact contains: <code>&lt;id&gt;.mp4</code>, <code>&lt;id&gt;-poster.jpg</code> (first frame), <code>&lt;id&gt;.manifest.json</code> (specs, bytes, render time), <code>result.json</code> and <code>render.log</code> (debugging). Failed renders also produce an artifact with logs — download it before it expires (7-day retention).</p>
+<h2>Google Drive publishing</h2>
+<ol>
+  <li>Repo secret <code>GDRIVE_CREDENTIALS</code> = service-account JSON (share a Drive folder with its <code>client_email</code>) or OAuth JSON <code>{client_id, client_secret, refresh_token}</code>.</li>
+  <li>Optional repo vars: <code>GDRIVE_FOLDER_ID</code>, <code>GDRIVE_SHARE</code> (default <code>true</code>).</li>
+  <li>Per job: <code>publish.gdrive = {folderId, filename, share}</code>.</li>
+  <li>Every rendered video is uploaded and shared (anyone-with-link); links appear in the run summary, in the artifact (<code>gdrive.json</code>) and in <code>done/&lt;id&gt;.gdrive.json</code> — fetchable by any agent with plain HTTP.</li>
+</ol>
 
 <h2>Limits &amp; fair use (why this never gets blocked)</h2>
 <ul>
   <li><b>Public repo = free, unlimited Actions minutes</b> on standard runners.</li>
-  <li>Concurrency is capped politely at <code>max-parallel: 20</code>; excess jobs auto-queue. The workflow itself uses a concurrency group with <code>cancel-in-progress: false</code> — older renders are never killed by newer submits.</li>
-  <li>Per-job timeout 45 min; per-sweep cap 64 jobs (extra sweeps run right after); artifacts expire after 7 days; done/failed records are cleaned after 30 days.</li>
-  <li>No crypto mining, no ToS-hostile tricks — that's the point: this workload looks like (and is) normal CI.</li>
-  <li>Need real unlimited parallelism? Add self-hosted runners (below) and change <code>max-parallel</code> / <code>runs-on</code>.</li>
+  <li><code>max-parallel: 20</code>; excess jobs auto-queue. Concurrency group with <code>cancel-in-progress: false</code> — older renders are never killed.</li>
+  <li>Per-job timeout 60 min; per-sweep cap 100 jobs; duration up to 1 hour; artifacts 7-day retention; done/failed records cleaned after 30 days.</li>
+  <li>No crypto mining, no ToS-hostile tricks — the workload looks like (and is) normal CI.</li>
+  <li>Need unlimited parallelism? Add self-hosted runners, set <code>runs-on: [self-hosted, renderkit]</code>, raise <code>max-parallel</code> and <code>engine.workers</code>.</li>
 </ul>
 
 <h2>Local install (PC / laptop / sandbox)</h2>
 <pre><code>git clone https://github.com/OWNER/renderkit && cd renderkit/engine
-npm install                        # playwright (browsers skipped)
-npx playwright install chromium    # one-time browser download
-# ffmpeg must be on PATH (apt/brew/choco/scoop install ffmpeg)
+npm install
+npx playwright install chromium    # ffmpeg + ImageMagick must be on PATH
 
-# render straight from the CLI — no GitHub involved:
 node run-job.js --job ../examples/hello-gradient.json --out out/hello
+node run-job.js --job ../examples/v2-showcase.json --out out/v2     # minutes+workers+watermark+autoSfx
 node run-job.js --job https://example.com/job.json --out out/remote
 
-# serve the GUI locally (it still talks to api.github.com):
-cd ../docs && python3 -m http.server 8080   # → http://localhost:8080</code></pre>
-<p>Local mode is identical to CI mode — same engine, same job format — so you can prototype locally and ship to the Actions farm (or keep everything local permanently).</p>
+# workers override (default: all cores): RK_WORKERS=8 node run-job.js …
 
-<h2>Self-hosted runners (unlimited parallelism)</h2>
-<ol>
-  <li>Repo → Settings → Actions → Runners → <b>New self-hosted runner</b> (add as many machines as you like; laptops, homelab, VPS, sandbox).</li>
-  <li>In <code>.github/workflows/render.yml</code> set <code>runs-on: [self-hosted, renderkit]</code> (or add your label to the list) and raise <code>max-parallel</code>. Label the runners <code>renderkit</code> during setup.</li>
-  <li>Install Chromium + ffmpeg on each runner (the workflow's <code>npm ci</code> and <code>npx playwright install --with-deps chromium</code> handle most of it).</li>
-</ol>
-<p>Self-hosted runners have no GitHub-imposed concurrency cap — 50 simultaneous 4K renders is a you-problem, not a GitHub problem.</p>
-
-<h2>Security notes</h2>
-<ul>
-  <li>Your PAT lives only in the browser localStorage (GUI) or your shell env (API). It is never committed to the repo. The render jobs themselves run with the workflow's short-lived <code>GITHUB_TOKEN</code>.</li>
-  <li>Use a <b>fine-grained PAT</b> scoped to just this repository: Contents RW, Actions RW, Metadata R.</li>
-  <li>Rotate any token that has been pasted into chats or logs.</li>
-  <li>Jobs are code — don't paste secrets into <code>html</code>; the page only runs on an ephemeral runner, but job files are visible in a public repo.</li>
-</ul>
+cd ../docs && python3 -m http.server 8080   # GUI + preview at http://localhost:8080</code></pre>
+<p>Local mode is identical to CI mode — same engine, same job format, same virtual clock. The preview timeline in the GUI is also fully local (no GitHub calls needed).</p>
 
 <h2>Troubleshooting</h2>
 <table>
   <tr><th>Symptom</th><th>Fix</th></tr>
-  <tr><td>Artifact contains <code>result.json</code> with <code>status: "error"</code></td><td>Read <code>render.log</code> inside the same artifact — the exact stage and error are logged. Common: bad asset URL, invalid HTML, audio file without an audio stream.</td></tr>
-  <tr><td>Blank / black video</td><td>Page probably renders late or async. Add <code>window.renderkitReady</code>, raise <code>settleMs</code>, or check your JS for errors (they're collected in render.log).</td></tr>
-  <tr><td>Animation frozen</td><td>Use rAF loops (not <code>setInterval(…, 0)</code> hacks) and CSS keyframes; both are virtualized. Avoid waiting on real-time events (WebSocket ticks, WebRTC).</td></tr>
-  <tr><td>Video element shows wrong frame</td><td>Seeking is deterministic; give the source time to load (<code>renderkitReady</code> can wait for <code>video.readyState ≥ 2</code>).</td></tr>
-  <tr><td>Dispatch 403 / run never appears</td><td>Token needs <b>Contents: write</b> (repository_dispatch) and <b>Actions: read</b>; also check the Actions tab — the workflow may be disabled (re-enable it).</td></tr>
-  <tr><td>Download button in GUI fails</td><td>Browser CORS on the redirect — use the <code>curl</code> or <code>gh</code> button next to it (agents should prefer these anyway).</td></tr>
-  <tr><td>Job stuck in queue/</td><td>The 30-min scheduled sweep will pick it up. Or dispatch manually: <code>gh workflow run Render</code> / the API call above.</td></tr>
-  <tr><td>4K/60 too slow</td><td>That's ~250 MP/s of x264 — the engine auto-switches to a faster preset. Keep 4K jobs ≤ ~60 s, or move heavy batches to a self-hosted runner.</td></tr>
+  <tr><td><code>result.json</code> says <code>status: "error"</code></td><td>Read <code>render.log</code> in the same artifact — exact stage + error. Common: bad asset URL, invalid HTML, audio without an audio stream.</td></tr>
+  <tr><td>Blank / black video</td><td>Page renders late/async: add <code>window.renderkitReady</code>, raise <code>settleMs</code>, check render.log for page JS errors.</td></tr>
+  <tr><td>removeBg error</td><td>rembg is auto-installed on CI runners. Locally: <code>pip3 install rembg onnxruntime</code>; or green-screen material + <code>edit.chroma: "#00ff00"</code>.</td></tr>
+  <tr><td>Dispatch 403 / run never appears</td><td>Token needs Contents+Actions RW. Or go keyless: web upload + Run workflow.</td></tr>
+  <tr><td>4K/60 or long videos slow</td><td>Set <code>engine.workers</code> ≤ cores, engine auto-switches to faster x264 preset; move to self-hosted runners for real unlimited power.</td></tr>
+  <tr><td>Artifact download blocked</td><td>Use <code>curl</code>/<code>gh</code> buttons, or open the run page in a logged-in browser; or enable Drive publishing and fetch from Drive.</td></tr>
+  <tr><td>Job stuck in queue/</td><td>The 30-min sweep will pick it up; or <code>gh workflow run Render</code> / web Run-workflow button.</td></tr>
 </table>
 
-<p style="color:var(--muted)">RenderKit v1 · engine: Chromium (Playwright) + FFmpeg · delivery: GitHub Actions artifacts · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>
+<p style="color:var(--muted)">RenderKit v2 · engine: N× Chromium (Playwright) + FFmpeg · media: rembg + ImageMagick · delivery: artifacts + optional Google Drive · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>

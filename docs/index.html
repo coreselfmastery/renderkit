@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v1 — agent-driven video rendering</title>
+<title>RenderKit v2 — keyless AI-agent video rendering</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v1</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v2</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
     <button data-tab="jobs">Jobs</button>
@@ -19,13 +19,18 @@
     <button data-tab="ai">AI Chat</button>
     <button data-tab="settings">Settings</button>
   </nav>
-  <div class="conn" id="connBadge"><span class="led"></span><span id="connText">not connected</span></div>
+  <div class="conn" id="connBadge"><span class="led"></span><span id="connText">keyless</span></div>
 </header>
 
 <main>
 
 <!-- ============ RENDER TAB ============ -->
 <section id="tab-render">
+  <div id="keylessBanner" class="keyless-banner" hidden>
+    <b>Keyless mode — no GitHub token set, and none is required.</b>
+    <span id="keylessBody">Preview works fully offline. When you press Render you'll get the job file + one-click links to commit it via the GitHub web UI and start the render from the Actions tab (a 30-min safety sweep also picks up new jobs automatically). Set a token in <b>Settings</b> for the fully-automated flow.</span>
+  </div>
+
   <div class="grid">
     <div class="col">
 
@@ -40,7 +45,16 @@
             <select id="fRes"><option value="1080p">1080p</option><option value="4k">4K</option></select></div>
           <div class="field"><label>FPS</label>
             <select id="fFps"><option>30</option><option>60</option><option>24</option></select></div>
-          <div class="field"><label>Duration (s)</label><input id="fDur" type="number" min="0.5" max="600" step="0.5" value="6"></div>
+          <div class="field"><label>Format</label>
+            <select id="fFormat"><option value="mp4">MP4 (H.264+AAC)</option><option value="webm">WebM (VP9)</option><option value="gif">GIF (loop)</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Duration — minutes</label><input id="fDurMin" type="number" min="0" max="60" step="1" value="0" style="width:86px"></div>
+          <div class="field"><label>Seconds</label><input id="fDurSec" type="number" min="0" max="59.9" step="0.1" value="6" style="width:86px"></div>
+          <div class="field"><label>…or raw</label><input id="fDurRaw" class="mono" placeholder="90 / 1:30 / 1m30s / 2m" style="width:150px" title="Type any duration spelling; the min/sec fields sync"></div>
+          <div class="field" id="fDurEchoWrap"><label>Total</label><span id="fDurEcho" class="mono" style="padding:8px 0">6s</span></div>
+          <div class="field"><label>Parallel workers <span style="text-transform:none">(all cores)</span></label>
+            <select id="fWorkers"><option value="">auto (cores×RAM)</option><option>1</option><option>2</option><option>4</option><option>6</option><option>8</option></select></div>
         </div>
         <div class="row">
           <div class="field"><label>Presets</label>
@@ -55,6 +69,7 @@
               <option value="hello-gradient">hello-gradient (CSS/captions)</option>
               <option value="promo-vertical">promo-vertical (layers/audio)</option>
               <option value="threejs-cube">threejs-cube (WebGL/CDN)</option>
+              <option value="v2-showcase">v2-showcase (watermark/removeBg/autoSfx)</option>
             </select></div>
         </div>
       </div>
@@ -62,18 +77,18 @@
       <div class="card">
         <h2>HTML / CSS / JS scene <span style="font-weight:400;color:var(--muted);font-size:12.5px">(one complete document — any framework, CDN links allowed)</span></h2>
         <textarea id="fHtml" class="code" spellcheck="false" placeholder="<!doctype html> … full document …"></textarea>
-        <p class="hint">Your page runs under a deterministic virtual clock. <code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code>. Optionally define <code>window.renderkitReady = () => promise</code> to signal readiness.</p>
+        <p class="hint">Your page runs under a deterministic virtual clock — identical in the preview and in the render farm. <code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code>. Optionally define <code>window.renderkitReady = () => promise</code> to signal readiness.</p>
       </div>
 
       <div class="card">
         <h2>Layers, audio &amp; captions</h2>
 
         <details>
-          <summary>Named assets (for page scripts &amp; reuse)</summary>
+          <summary>Named assets <span class="tagv2">removeBg + photo edits</span></summary>
           <div class="inner">
             <div id="rowsAssets" class="dyn-rows"></div>
             <button class="btn small" data-add="assets">+ asset</button>
-            <p class="hint">Reference by id in layers/audio (<code>src: "badge"</code>) or in your page via <code>window.renderkit.assets.badge</code>.</p>
+            <p class="hint">Reference by id in layers/audio (<code>src: "badge"</code>) or in your page via <code>window.renderkit.assets.badge</code>. Per asset: <b>removeBg</b> (AI background removal — rembg on CI, chroma fallback with <b>chroma</b> color) and <b>edit</b> — ImageMagick ops like <code>blur 6, brightness 110%, grayscale, vignette, rotate 90</code>.</p>
           </div>
         </details>
 
@@ -86,7 +101,7 @@
         </details>
 
         <details>
-          <summary>Audio — voiceover / BGM / SFX</summary>
+          <summary>Audio — voiceover / BGM / SFX / autoSFX / ducking</summary>
           <div class="inner">
             <h3>Voiceover</h3>
             <div id="rowsVo" class="dyn-rows"></div>
@@ -97,6 +112,20 @@
             <h3 style="margin-top:14px">Sound effects</h3>
             <div id="rowsSfx" class="dyn-rows"></div>
             <button class="btn small" data-add="sfx">+ sfx</button>
+            <h3 style="margin-top:14px">autoSFX — a sound on <i>every word</i> (or caption)</h3>
+            <div class="row">
+              <div class="field"><label>src</label><input id="fAutoSfxSrc" class="mono" placeholder="https://… tick.mp3 / asset id" style="width:280px"></div>
+              <div class="field"><label>per</label>
+                <select id="fAutoSfxPer"><option value="word">word</option><option value="caption">caption</option></select></div>
+              <div class="field"><label>volume</label><input id="fAutoSfxVol" type="number" step="0.05" min="0" max="10" value="0.5" style="width:74px"></div>
+            </div>
+            <h3 style="margin-top:14px">Voiceover ducking (BGM auto-lowered under speech)</h3>
+            <div class="row">
+              <div class="field"><label>enabled</label>
+                <select id="fDuck"><option value="auto">auto (on when VO+BGM)</option><option value="on">on</option><option value="off">off</option></select></div>
+              <div class="field"><label>ratio</label><input id="fDuckRatio" type="number" step="1" min="1" max="30" value="8" style="width:70px"></div>
+              <div class="field"><label>threshold</label><input id="fDuckTh" type="number" step="0.005" min="0.001" max="1" value="0.02" style="width:80px"></div>
+            </div>
           </div>
         </details>
 
@@ -116,6 +145,26 @@
         </details>
 
         <details>
+          <summary>Watermark <span class="tagv2">text or image</span></summary>
+          <div class="inner">
+            <div class="row">
+              <div class="field"><label>text</label><input id="fWmText" placeholder="© RenderKit" style="width:200px"></div>
+              <div class="field"><label>or image src</label><input id="fWmSrc" class="mono" placeholder="https://…/logo.png / asset id" style="width:220px"></div>
+              <div class="field"><label>position</label>
+                <select id="fWmPos">
+                  <option value="bottom-right">bottom right</option><option value="bottom-left">bottom left</option>
+                  <option value="top-right">top right</option><option value="top-left">top left</option>
+                  <option value="center">center</option><option value="bottom">bottom</option><option value="top">top</option>
+                </select></div>
+              <div class="field"><label>width fraction</label><input id="fWmW" type="number" step="0.02" min="0.02" max="1" value="0.22" style="width:80px"></div>
+              <div class="field"><label>opacity</label><input id="fWmOp" type="number" step="0.05" min="0.05" max="1" value="0.85" style="width:70px"></div>
+              <div class="field"><label>margin</label><input id="fWmMargin" type="number" step="0.005" min="0" max="0.3" value="0.03" style="width:80px"></div>
+            </div>
+            <p class="hint">Text watermarks are rendered crisp by ImageMagick; images keep transparency.</p>
+          </div>
+        </details>
+
+        <details>
           <summary>Advanced</summary>
           <div class="inner">
             <div class="row">
@@ -123,6 +172,13 @@
               <div class="field"><label>Settle (ms)</label><input id="fSettle" type="number" value="300" min="0" max="30000" style="width:100px"></div>
               <div class="field"><label>Base URL (for relative srcs)</label><input id="fBase" placeholder="https://…" style="width:280px"></div>
             </div>
+            <div class="row">
+              <div class="field"><label>Publish → Google Drive folder id</label><input id="fGdFolder" class="mono" placeholder="1AbC… (optional)" style="width:220px"></div>
+              <div class="field"><label>filename</label><input id="fGdName" class="mono" placeholder="<id>.mp4" style="width:160px"></div>
+              <div class="field"><label>share link</label>
+                <select id="fGdShare"><option value="on">anyone with link</option><option value="off">private</option></select></div>
+            </div>
+            <p class="hint">Drive publishing needs the repo secret <code>GDRIVE_CREDENTIALS</code> (service-account or OAuth JSON) — see the Guide tab. Without it this is silently skipped.</p>
             <div class="field"><label>Voiceover script (reference / for the AI tab)</label>
               <textarea id="fScript" class="code small" placeholder="The narration text with timestamps…"></textarea></div>
             <div class="field" style="margin-top:10px"><label>Notes</label><input id="fNotes" placeholder="free-form job title/notes" style="width:100%"></div>
@@ -133,6 +189,56 @@
     </div>
 
     <div class="col">
+      <div class="card preview-card">
+        <h2>Preview <span style="font-weight:400;color:var(--muted);font-size:12.5px">timeline · pause · seek · aspect — exactly like the render</span>
+          <span class="pv-mode-switch">
+            <button class="btn small active" data-pvmode="scene">Scene</button>
+            <button class="btn small" data-pvmode="video">Video</button>
+          </span>
+        </h2>
+
+        <div class="pv-stage-wrap" id="pvStageWrap">
+          <div class="pv-stage" id="pvStage">
+            <iframe id="pvFrame" title="scene preview" style="border:0;transform-origin:0 0;background:#000"></iframe>
+            <video id="pvVideo" playsinline controlslist="nodownload" style="display:none;background:#000"></video>
+            <div id="pvCaption" class="pv-caption" style="display:none"></div>
+            <div id="pvPlaceholder" class="pv-placeholder"><span>Paste your HTML scene → hit <b>↻ reload</b> below.<br>Or switch to <b>Video</b> and paste / drop any video.</span></div>
+          </div>
+        </div>
+
+        <div class="pv-bar">
+          <button class="btn small" id="pvPrevFrame" title="-1 frame (←)">⏪</button>
+          <button class="btn small primary pv-playbtn" id="pvPlay" title="play/pause (space)">▶</button>
+          <button class="btn small" id="pvNextFrame" title="+1 frame (→)">⏩</button>
+          <div class="pv-timeline" id="pvTimeline">
+            <input type="range" id="pvSeek" min="0" max="6000" step="10" value="0">
+            <div class="pv-track"><div id="pvFill"></div><div id="pvHead"></div><div id="pvMarks"></div></div>
+          </div>
+          <span class="pv-time mono" id="pvTime">0:00.0 / 0:00.0</span>
+          <div class="pv-spacer"></div>
+          <div class="pv-aspects" id="pvAspects">
+            <button class="btn small active" data-ar="16:9">16:9</button>
+            <button class="btn small" data-ar="9:16">9:16</button>
+            <button class="btn small" data-ar="1:1">1:1</button>
+          </div>
+          <select id="pvRes" class="btn small" title="resolution"><option>1080p</option><option>4k</option></select>
+          <select id="pvSpeed" class="btn small" title="playback speed">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+          <label class="pv-chk"><input type="checkbox" id="pvAudio" checked>audio</label>
+          <label class="pv-chk"><input type="checkbox" id="pvCaps" checked>captions</label>
+          <button class="btn small" id="pvReload" title="reload scene from the form">↻ reload</button>
+        </div>
+
+        <div class="pv-videoload">
+          <input id="pvVideoUrl" class="mono" placeholder="paste any video URL — mp4/webm — and hit Load (or drop a file on the stage)">
+          <button class="btn small" id="pvLoadVideo">Load</button>
+          <label class="btn small file-btn">file…<input type="file" id="pvFile" accept="video/*" hidden></label>
+          <button class="btn small" id="pvCover" title="toggle fit/cover framing">fit</button>
+        </div>
+        <p class="hint" id="pvMeta">scene preview — virtual-clock identical to the engine</p>
+      </div>
+
       <div class="card">
         <h2>Submit</h2>
         <div class="row">
@@ -140,7 +246,7 @@
           <button class="btn primary" id="btnSubmit">▶ Render</button>
           <button class="btn" id="btnBatch">Batch…</button>
         </div>
-        <p class="hint" id="submitHint">Submits the job JSON to <span class="mono" id="hintRepo"></span> (queue/), dispatches the render workflow, then tracks the run. Configure your token in <b>Settings</b> first.</p>
+        <p class="hint" id="submitHint">Submits to <span class="mono" id="hintRepo"></span> (queue/), dispatches the render workflow, then tracks the run. <b>No token needed</b> — keyless submit gives you the job file + web-UI links; a token (Settings) automates commit+dispatch.</p>
         <ul class="steps" id="stepsList">
           <li><span class="st">commit</span><span id="stCommit">—</span></li>
           <li><span class="st">dispatch</span><span id="stDispatch">—</span></li>
@@ -167,7 +273,7 @@
     <div class="col">
       <div class="card">
         <h2>Pending queue <button class="btn small" id="btnRefreshJobs" style="float:right">↻ refresh</button></h2>
-        <table id="queueTable"><thead><tr><th>id</th><th>created</th><th>output</th><th>attempts</th></tr></thead><tbody></tbody></table>
+        <table id="queueTable"><thead><tr><th>id</th><th>created</th><th>output</th><th>duration</th><th>attempts</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="card">
         <h2>Recent workflow runs</h2>
@@ -204,11 +310,11 @@
     <div id="chatBox">
       <div id="chatMsgs"></div>
       <div class="chat-input-row">
-        <textarea id="chatInput" placeholder="Ask for a job JSON, e.g. 'vertical 10s promo for a coffee brand with captions and bgm'…"></textarea>
+        <textarea id="chatInput" placeholder="Ask for a job JSON, e.g. 'vertical 2-minute promo for a coffee brand with captions, bgm and a word-tick SFX'…"></textarea>
         <button class="btn primary" id="btnChatSend" style="align-self:end">Send</button>
       </div>
     </div>
-    <p class="hint">Any OpenAI-compatible <code>/chat/completions</code> endpoint works. The built-in system prompt teaches the model the RenderKit job schema; JSON blocks it produces get a <b>→ fill form</b> button.</p>
+    <p class="hint">Any OpenAI-compatible <code>/chat/completions</code> endpoint works. The built-in system prompt teaches the model the RenderKit v2 job schema (minutes, watermark, removeBg, autoSfx, ducking, workers, Drive publish); JSON blocks it produces get a <b>→ fill form</b> button.</p>
   </div>
 </section>
 
@@ -217,9 +323,9 @@
   <div class="grid">
     <div class="col">
       <div class="card">
-        <h2>GitHub</h2>
+        <h2>GitHub <span style="font-weight:400;color:var(--muted);font-size:12.5px">(optional — keyless works without it)</span></h2>
         <div class="row">
-          <div class="field"><label>Personal access token</label><input id="sToken" type="password" style="width:340px" placeholder="ghp_… / github_pat_…"></div>
+          <div class="field"><label>Personal access token</label><input id="sToken" type="password" style="width:340px" placeholder="ghp_… / github_pat_… (leave empty = keyless)"></div>
           <button class="btn small" id="btnShowToken" type="button">show</button>
         </div>
         <div class="row">
@@ -232,7 +338,7 @@
           <button class="btn" id="btnTestConn">Test connection</button>
           <button class="btn danger" id="btnWipe">Wipe local data</button>
         </div>
-        <p class="hint">The token is stored in this browser's <code>localStorage</code> only and is sent exclusively to <code>api.github.com</code>. Required scopes — classic PAT: <code>repo</code> + <code>workflow</code>; fine-grained PAT: <b>Contents: Read&amp;Write</b>, <b>Actions: Read&amp;Write</b>, <b>Metadata: Read</b> (plus <b>Workflows: Read&amp;Write</b> if you push workflow changes from the GUI).</p>
+        <p class="hint">The token is stored in this browser's <code>localStorage</code> only and is sent exclusively to <code>api.github.com</code>. With <b>no token</b> the GUI runs keyless: public-repo reads via unauthenticated API, keyless submit via web links. Required scopes — classic PAT: <code>repo</code> + <code>workflow</code>; fine-grained PAT: <b>Contents: Read&amp;Write</b>, <b>Actions: Read&amp;Write</b>, <b>Metadata: Read</b>.</p>
       </div>
     </div>
     <div class="col">
@@ -253,7 +359,7 @@
 </main>
 
 <footer>
-  <span>RenderKit v1 — template-free video rendering for AI agents</span>
+  <span>RenderKit v2 — template-free video rendering for AI agents · keyless · parallel</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>
@@ -263,6 +369,8 @@
 <div id="modalRoot"></div>
 
 <script src="config.js"></script>
+<script src="preview-runtime.js"></script>
+<script src="preview.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

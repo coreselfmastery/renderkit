@@ -1,10 +1,10 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
-  "title": "RenderKit Job",
-  "description": "One RenderKit render job. Drop a JSON file matching this schema into queue/ (via the GUI, the API or the CLI) and it will be rendered to an MP4 artifact.",
+  "title": "RenderKit Job (v2)",
+  "description": "One RenderKit v2 render job. Drop a JSON file matching this schema into queue/ (via the GUI keyless flow, the API or the CLI) and it will be rendered to a video artifact. Anyone can use RenderKit without a GitHub token — see README 'Keyless' section.",
   "type": "object",
-  "required": ["id", "output", "duration", "html"],
+  "required": ["id", "output", "duration"],
   "properties": {
     "id": {
       "type": "string",
@@ -19,10 +19,25 @@
         "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1"], "description": "16:9 horizontal, 9:16 vertical (reels/shorts), 1:1 square" },
         "resolution": { "type": "string", "enum": ["1080p", "4k"], "description": "1080p or 4k (2160p) in the chosen aspect" },
         "fps": { "type": "integer", "enum": [24, 30, 60] },
-        "format": { "type": "string", "enum": ["mp4"], "default": "mp4" }
+        "format": { "type": "string", "enum": ["mp4", "webm", "gif"], "default": "mp4", "description": "mp4 = H.264/AAC faststart; webm = VP9+Opus; gif = animated palette loop" },
+        "crf": { "type": "number", "description": "Quality override — mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)" },
+        "jpegQuality": { "type": "integer", "minimum": 40, "maximum": 100, "default": 92, "description": "Frame capture JPEG quality" }
       }
     },
-    "duration": { "type": "number", "minimum": 0.5, "maximum": 600, "description": "Video duration in seconds (0.5 to 600)" },
+    "duration": {
+      "description": "Video duration. Seconds as number OR any friendly spelling: '90' (s), '1:30'/'01:30.5' (mm:ss), '1:02:03' (h:mm:ss), '1m', '1.5m', '2m 30s', '1m30s', '1h 5m'. 0.5 to 3600.",
+      "anyOf": [
+        { "type": "number", "minimum": 0.5, "maximum": 3600 },
+        { "type": "string", "pattern": "^[0-9:.hms ]+$" }
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "description": "Render engine tuning (v2: parallel capture)",
+      "properties": {
+        "workers": { "type": "integer", "minimum": 1, "maximum": 8, "description": "Parallel Chromium capture workers (one per timeline segment). Default: auto = min(CPU cores, RAM budget, 4). More workers = full hardware utilization." }
+      }
+    },
     "html": { "type": "string", "description": "A COMPLETE HTML document (any CSS/JS, CDN libraries allowed). Rendered headlessly with a deterministic virtual clock. window.renderkit exposes {job, assets, fps, duration, time()}." },
     "htmlUrl": { "type": "string", "description": "Alternative to html: URL of a complete HTML document" },
     "baseUrl": { "type": "string", "description": "Optional <base href> so relative URLs inside html resolve against it" },
@@ -32,20 +47,21 @@
     "notes": { "type": "string", "description": "Free-form notes (shows as job title in manifests)" },
     "assets": {
       "type": "array",
-      "description": "Named assets that page scripts can look up via window.renderkit.assets[id]",
+      "description": "Named assets that page scripts can look up via window.renderkit.assets[id]; each may carry an edit pipeline",
       "items": {
         "type": "object",
         "required": ["id", "url"],
         "properties": {
           "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
           "url": { "type": "string", "description": "https URL, data: URL, or repo-relative path" },
-          "kind": { "type": "string", "enum": ["image", "video", "audio", "json", "font", "text"] }
+          "kind": { "type": "string", "enum": ["image", "video", "audio", "json", "font", "text"] },
+          "edit": { "$ref": "#/definitions/edit" }
         }
       }
     },
     "layers": {
       "type": "array",
-      "description": "Media layers composited ON TOP of the rendered HTML frames by FFmpeg. Order = z-order (later = on top).",
+      "description": "Media layers composited ON TOP of the rendered HTML frames by FFmpeg. Order = z-order (later = on top). Images may carry an edit pipeline (removeBg works: alpha preserved).",
       "items": {
         "type": "object",
         "required": ["type", "src"],
@@ -62,13 +78,14 @@
           "fit": { "type": "string", "enum": ["contain", "cover"], "default": "contain" },
           "ss": { "type": "number", "minimum": 0, "default": 0, "description": "Video layers: start playback at this source offset" },
           "muted": { "type": "boolean", "default": false, "description": "Video layers: drop their audio track" },
-          "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 1, "description": "Video layers: audio volume" }
+          "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 1, "description": "Video layers: audio volume" },
+          "edit": { "$ref": "#/definitions/edit" }
         }
       }
     },
     "audio": {
       "type": "object",
-      "description": "Audio mixdown. VO + BGM + SFX (and unmuted video layers) are mixed by FFmpeg — do not rely on <audio> elements in the page.",
+      "description": "Audio mixdown. VO + BGM + SFX + autoSFX (and unmuted video layers) are mixed by FFmpeg — do not rely on <audio> elements in the page. BGM auto-ducks under voiceover (sidechain compression).",
       "properties": {
         "vo": {
           "type": "array",
@@ -87,7 +104,7 @@
         },
         "bgm": {
           "type": "array",
-          "description": "Background music",
+          "description": "Background music (auto-ducked under VO)",
           "items": {
             "type": "object",
             "required": ["src"],
@@ -109,11 +126,51 @@
             "required": ["src"],
             "properties": {
               "src": { "type": "string" },
-              "at": { "type": "number", "minimum": 0, "default": 0, "description": "Play at (seconds)" },
+              "at": { "type": "number", "minimum": 0, "default": 0, "description": "Play at (seconds — mm:ss strings also accepted)" },
               "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 0.8 }
             }
           }
+        },
+        "autoSfx": {
+          "type": "object",
+          "description": "SFX automatically fired from caption timing — a tick on EVERY word (or every caption)",
+          "required": ["src"],
+          "properties": {
+            "src": { "type": "string", "description": "The one-shot sound (URL/data:/asset id)" },
+            "per": { "type": "string", "enum": ["word", "caption"], "default": "word" },
+            "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 0.5 },
+            "offset": { "type": "number", "minimum": 0, "default": 0.005, "description": "Fire N s after the word start" },
+            "minGap": { "type": "number", "minimum": 0, "default": 0.08, "description": "Debounce (word mode default 0.08 s, caption mode 0.5 s)" }
+          }
+        },
+        "duck": {
+          "type": "object",
+          "description": "BGM ducking under voiceover (sidechaincompress). Default: automatic when both VO and BGM exist.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Force on/off; omit = auto (on when vo && bgm)" },
+            "threshold": { "type": "number", "minimum": 0.001, "maximum": 1, "default": 0.02 },
+            "ratio": { "type": "number", "minimum": 1, "maximum": 30, "default": 8 },
+            "attack": { "type": "number", "description": "ms, default 8" },
+            "release": { "type": "number", "description": "ms, default 350" }
+          }
         }
+      }
+    },
+    "watermark": {
+      "type": "object",
+      "description": "Burned-in watermark overlay (text rendered crisp by ImageMagick, or an image with transparency)",
+      "properties": {
+        "text": { "type": "string", "description": "Text watermark (e.g. '© RenderKit')" },
+        "src": { "type": "string", "description": "Image watermark src instead of text" },
+        "position": { "type": "string", "enum": ["top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right"], "default": "bottom-right" },
+        "x": { "type": "number", "description": "Custom position: center-X fraction (overrides position)" },
+        "y": { "type": "number", "description": "Custom position: center-Y fraction" },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "default": 0.22, "description": "Width as fraction of frame width" },
+        "size": { "type": "number", "description": "Text watermark font size as fraction of height (default 0.035)" },
+        "opacity": { "type": "number", "minimum": 0.05, "maximum": 1, "default": 0.85 },
+        "margin": { "type": "number", "minimum": 0, "maximum": 0.3, "default": 0.03 },
+        "color": { "type": "string", "default": "#ffffff" },
+        "font": { "type": "string", "default": "DejaVu-Sans" }
       }
     },
     "captions": {
@@ -139,6 +196,41 @@
         "background": { "type": "string", "default": "rgba(0,0,0,0.55)" },
         "family": { "type": "string", "default": "Arial, Helvetica, sans-serif" },
         "weight": { "type": ["integer", "string"], "default": 700 }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "description": "Post-render publishing. Requires the repo secret GDRIVE_CREDENTIALS (service-account or OAuth JSON); silently skipped otherwise.",
+      "properties": {
+        "gdrive": {
+          "type": "object",
+          "description": "Auto-push the rendered video to Google Drive and share it (anyone-with-link by default). The link lands in the artifact (gdrive.json / result.json) and done/<id>.gdrive.json — so agents can fetch it back into chat.",
+          "properties": {
+            "folderId": { "type": "string", "description": "Drive folder id (or set repo var GDRIVE_FOLDER_ID)" },
+            "filename": { "type": "string", "description": "Upload filename (default <id>.mp4)" },
+            "share": { "type": "boolean", "default": true, "description": "Make the file readable by anyone with the link" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "edit": {
+      "type": "object",
+      "description": "Image edit pipeline (v2). Runs BEFORE capture/compose — processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
+      "properties": {
+        "removeBg": {
+          "description": "Remove the background: true (AI via rembg — auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...}",
+          "anyOf": [{ "type": "boolean" }, { "type": "object", "properties": { "model": { "type": "string" }, "chroma": { "type": "string" } } }]
+        },
+        "chroma": { "type": "string", "description": "Chromakey color fallback (e.g. '#00ff00' for green-screen material) — used when rembg is unavailable, or alone without removeBg" },
+        "similarity": { "type": "number", "default": 0.18 },
+        "blend": { "type": "number", "default": 0.1 },
+        "im": {
+          "type": "array",
+          "description": "ImageMagick ops: 'blur 6', 'gaussian 3', 'sharpen 2', 'brightness 110%', 'contrast 15', 'saturate 120%', 'grayscale', 'negate', 'flip', 'flop', 'rotate 90', 'scale 50%', 'resize 800x600', 'crop WxH+X+Y', 'trim', 'vignette', 'border 5', 'sepia 80', 'edge 1', 'equalize', 'gamma 1.2', plus ANY raw ImageMagick option strings (full Linux photo-editing power)."
+        },
+        "imArgs": { "type": "array", "description": "Raw ImageMagick args (alias of im)" }
       }
     }
   }
