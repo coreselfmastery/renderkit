@@ -98,7 +98,10 @@ function epochFromId(id) {
   const m = /^rk-([a-z0-9]+)-/i.exec(String(id));
   if (!m) return null;
   const t = parseInt(m[1], 36);
-  return isFinite(t) ? t : null;
+  // sanity: must look like epoch MILLISECONDS (after 2001). Ids that don't
+  // follow the rk-<epoch36>-<rand> convention are never auto-deleted.
+  if (!isFinite(t) || t < 1e12) return null;
+  return t;
 }
 
 async function cleanupOld(dir) {
