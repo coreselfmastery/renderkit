@@ -1,0 +1,29 @@
+{
+  "id": "rk-e2e-3-4k60",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "notes": "E2E final: 4K 60fps render + automated finalize bookkeeping",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "4k",
+    "fps": 60,
+    "format": "mp4"
+  },
+  "duration": 4,
+  "html": "<!doctype html><html><head><meta charset=\"utf-8\"><style>\nhtml,body{margin:0;height:100%;background:#050810;overflow:hidden;font-family:Arial}\n.c{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;text-align:center}\nh1{font-size:170px;margin:0;background:linear-gradient(90deg,#22d3a7,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}\np{font-size:44px;opacity:.8;letter-spacing:10px}\n.orb{position:absolute;width:46vmin;height:46vmin;border-radius:50%;filter:blur(18px);opacity:.55}\n.a{background:#7c5cff;left:8%;top:12%;animation:s1 4s ease-in-out infinite alternate}\n.b{background:#22d3a7;right:6%;bottom:10%;animation:s2 4s ease-in-out infinite alternate}\n@keyframes s1{to{transform:translateX(38%) scale(1.25)}}\n@keyframes s2{to{transform:translateX(-42%) scale(.8)}}\n#t{font-size:38px;opacity:.6;margin-top:30px}\n</style></head><body>\n<div class=\"orb a\"></div><div class=\"orb b\"></div>\n<div class=\"c\"><h1>4K &times; 60</h1><p>RENDERKIT</p><div id=\"t\"></div></div>\n<script>\nfunction loop(){var t=window.renderkit.time();document.getElementById(\"t\").textContent=t.toFixed(2)+\" seconds\";requestAnimationFrame(loop)}\nrequestAnimationFrame(loop)\n</script></body></html>",
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 3.8,
+      "text": "3840 x 2160 at 60 fps — rendered on a GitHub runner"
+    }
+  ],
+  "status": "rendered",
+  "renderedAt": "2026-12-09T11:52:11.340Z",
+  "runId": 48295422558,
+  "artifact": {
+    "id": 16280975702,
+    "name": "renderkit-rk-e2e-3-4k60",
+    "sizeBytes": 785466,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16280975702/zip"
+  }
+}
