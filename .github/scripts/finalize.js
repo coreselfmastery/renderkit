@@ -58,7 +58,7 @@ async function putContents(path, content, message, sha) {
   return gh('/repos/' + REPO + '/contents/' + encodeURIComponent(path).replace(/%2F/g, '/'), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body
+    body: JSON.stringify(body)
   });
 }
 
