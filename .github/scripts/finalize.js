@@ -52,11 +52,13 @@ async function getContents(path) {
   }
 }
 
-async function putContents(path, content, message) {
+async function putContents(path, content, message, sha) {
+  const body = { message, content: Buffer.from(JSON.stringify(content, null, 2)).toString('base64') };
+  if (sha) body.sha = sha;
   return gh('/repos/' + REPO + '/contents/' + encodeURIComponent(path).replace(/%2F/g, '/'), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, content: Buffer.from(JSON.stringify(content, null, 2)).toString('base64') })
+    body
   });
 }
 
@@ -161,7 +163,7 @@ async function main() {
         summary.push('| ' + id + ' | FAILED (attempt ' + attempts + ') |');
         console.log('[finalize] ' + id + ': failed (moved to failed/)');
       } else {
-        await withRetry(() => putContents(qpath, cur.json, 'renderkit: retry ' + id + ' (attempt ' + attempts + ')'), 'retry ' + id);
+        await withRetry(() => putContents(qpath, cur.json, 'renderkit: retry ' + id + ' (attempt ' + attempts + ')', cur.sha), 'retry ' + id);
         summary.push('| ' + id + ' | retry queued (attempt ' + attempts + ') |');
         console.log('[finalize] ' + id + ': retry pending');
       }
