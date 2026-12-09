@@ -1,0 +1,23 @@
+{
+  "id": "rk-gui-flow-test",
+  "createdAt": "2026-12-09T12:02:32.628Z",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "duration": 2,
+  "html": "<!doctype html><html><head><style>html,body{margin:0;height:100%;background:#0b0e14}#x{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#22d3a7;font:900 90px Arial}</style></head><body><div id=x>GUI TEST</div><script>function l(){document.getElementById(\"x\").textContent=\"GUI \"+window.renderkit.time().toFixed(1);requestAnimationFrame(l)}requestAnimationFrame(l)</script></body></html>",
+  "background": "#000000",
+  "notes": "Submitted through the live GUI by an agent",
+  "status": "rendered",
+  "renderedAt": "2026-12-09T12:04:05.410Z",
+  "runId": 48297514709,
+  "artifact": {
+    "id": 16280633465,
+    "name": "renderkit-rk-gui-flow-test",
+    "sizeBytes": 27266,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16280633465/zip"
+  }
+}
