@@ -245,10 +245,12 @@ async function commitJobFile(job) {
   });
   return res.commit.sha;
 }
-async function dispatchRender(payload) {
+async function dispatchRender() {
+  // NOTE: client_payload only allows a narrow set of keys ("jobId" is
+  // rejected with 422) — the sweep picks up ALL pending jobs anyway.
   await api(repoPath() + '/dispatches', {
     method: 'POST',
-    body: Object.assign({ event_type: 'renderkit-render' }, payload || {})
+    body: { event_type: 'renderkit-render' }
   });
 }
 
@@ -265,14 +267,14 @@ $('#btnSubmit').addEventListener('click', async () => {
     const sha = await commitJobFile(job);
     setStep('stCommit', 'ok', 'committed <a href="https://github.com/' + settings.owner + '/' + settings.repo + '/blob/' + settings.branch + '/queue/' + job.id + '.json" target="_blank" rel="noopener">queue/' + job.id + '.json</a>');
     setStep('stDispatch', 'running', 'dispatching render workflow…');
-    await dispatchRender({ jobId: job.id });
+    await dispatchRender();
     setStep('stDispatch', 'ok', 'dispatched');
     setStep('stRun', 'running', 'waiting for run to appear…');
     startPolling(sha, job.id);
   } catch (e) {
     toast('Submit failed: ' + e.message, 'err');
-    ['stCommit', 'stDispatch', 'stRun'].forEach((id) => setStep(id, 'bad', '—'));
     setStep('stDispatch', 'bad', e.message.slice(0, 300));
+    setStep('stRun', 'bad', 'not started');
   } finally { btn.disabled = false; btn.textContent = '▶ Render'; }
 });
 
@@ -315,7 +317,7 @@ $('#btnBatch').addEventListener('click', () => {
       const sha = await commitMany(jobs.map((j) => ({ path: 'queue/' + j.id + '.json', content: JSON.stringify(j, null, 2) })), 'renderkit: queue ' + jobs.length + ' job(s)');
       setStep('stCommit', 'ok', 'committed ' + jobs.length + ' job(s)');
       setStep('stDispatch', 'running', 'dispatching…');
-      await dispatchRender({});
+      await dispatchRender();
       setStep('stDispatch', 'ok', 'dispatched');
       setStep('stRun', 'running', 'waiting for run…');
       startPolling(sha, jobs.map((j) => j.id).join(', '));
