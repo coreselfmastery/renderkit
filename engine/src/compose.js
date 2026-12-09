@@ -16,8 +16,9 @@ function probe(file) {
   const r = spawnSync('ffprobe', [
     '-v', 'error', '-print_format', 'json', '-show_streams', '-show_format', file
   ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
-  if (r.status !== 0) {
-    throw new Error('ffprobe failed for ' + file + ': ' + (r.stderr || '').slice(0, 400));
+  if (r.error || r.status !== 0) {
+    throw new Error('ffprobe failed for ' + file + ': ' +
+      (r.error ? r.error.code + ' (is ffprobe installed and on PATH?)' : (r.stderr || '').slice(0, 400)));
   }
   const data = JSON.parse(r.stdout);
   const v = (data.streams || []).find((s) => s.codec_type === 'video');
@@ -232,8 +233,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log }) {
   log('ffmpeg: ' + (graph.length ? graph.join(';\n').slice(0, 1500) + '\n' : '') + '(encode preset ' + preset + ')');
   const t0 = Date.now();
   const r = spawnSync('ffmpeg', args, { encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 });
-  if (r.status !== 0) {
-    throw new Error('ffmpeg failed (' + r.status + '): ' + String(r.stderr || r.stdout || '').slice(-2000));
+  if (r.error || r.status !== 0) {
+    throw new Error('ffmpeg failed (' + (r.error ? r.error.code + ' — is ffmpeg installed and on PATH?' : r.status) + '): ' +
+      String(r.stderr || r.stdout || '').slice(-2000));
   }
   log('encode done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's -> ' + outPath);
   fs.rmSync(tmpDir, { recursive: true, force: true });

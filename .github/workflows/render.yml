@@ -78,6 +78,15 @@ jobs:
         working-directory: engine
         run: npx playwright install --with-deps chromium
 
+      - name: Ensure ffmpeg + ffprobe
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            echo "ffmpeg not found on image — installing via apt"
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
       - name: Render job
         env:
           JOB_ID: ${{ matrix.job.id }}

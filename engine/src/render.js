@@ -117,9 +117,11 @@ async function captureFrames({ job, framesDir, log }) {
       '--force-color-profile=srgb',
       '--hide-scrollbars',
       '--mute-audio',
-      // software WebGL (SwiftShader) — headless Chrome 129+ disables it by default
-      '--enable-unsafe-swiftshader',
-      '--use-angle=swiftshader'
+      // software WebGL fallback (SwiftShader) — headless Chrome 129+ disables
+      // it by default; this flag re-enables it. NOTE: do NOT add
+      // --use-angle=swiftshader — it forces ALL compositing through software
+      // GL and makes CSS filters (blur etc.) 10-50x slower.
+      '--enable-unsafe-swiftshader'
     ]
   });
   const t0 = Date.now();
@@ -154,14 +156,29 @@ async function captureFrames({ job, framesDir, log }) {
       } catch (e) {
         throw new Error('page crashed/eval failed at frame ' + i + ': ' + e.message);
       }
-      await page.screenshot({
-        path: path.join(framesDir, 'f' + String(i).padStart(6, '0') + '.jpg'),
-        type: 'jpeg',
-        quality: 92,
-        animations: 'allow',
-        caret: 'hide',
-        timeout: 60000
-      });
+      let shotErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          await page.screenshot({
+            path: path.join(framesDir, 'f' + String(i).padStart(6, '0') + '.jpg'),
+            type: 'jpeg',
+            quality: 92,
+            animations: 'allow',
+            caret: 'hide',
+            timeout: 90000
+          });
+          shotErr = null;
+          break;
+        } catch (e) {
+          shotErr = e;
+          if (attempt === 0) {
+            log('WARNING screenshot timeout at frame ' + i + ' — retrying with a longer budget ' +
+                '(heavy CSS filters like large blur() are expensive on 2-vCPU runners)');
+            await page.waitForTimeout(2000);
+          }
+        }
+      }
+      if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
       if (i % Math.max(30, Math.round(fps)) === 0 || i === total - 1) {
         log('frame ' + (i + 1) + '/' + total + ' (t=' + t.toFixed(2) + 's)');
       }

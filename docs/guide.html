@@ -66,6 +66,7 @@ download artifact zip      ◀────────────────�
   <li><code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code> — build scenes that react to job data.</li>
   <li>Optional readiness hook: <code>window.renderkitReady = () => fetch(...).then(...)</code> — rendering waits for it (max 20 s).</li>
   <li>Seed your RNGs (e.g. a mulberry32 with a fixed seed) — <code>Math.random()</code> is fine but makes runs non-reproducible.</li>
+  <li><b>Perf tip:</b> GitHub runners have 2 vCPUs — avoid full-viewport <code>filter: blur(&gt;30px)</code> layers and stacked large shadows; prefer pre-blurred radial gradients (see the built-in examples). Heavy filters can make capture 10-50× slower.</li>
   <li>Size fixed canvases to the logical viewport (1920×1080 for 16:9; 1080×1920 for 9:16; 1080×1080 for 1:1). 4K is captured at 2× device pixel ratio, so just design at 1080p.</li>
 </ul>
 <p>Minimal animated scene:</p>
