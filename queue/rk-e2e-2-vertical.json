@@ -1,0 +1,91 @@
+{
+  "id": "rk-e2e-2-vertical",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "notes": "Example 2 \u2014 vertical reel: HTML scene + image layer + video-style BGM/SFX mix + captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "duration": 10,
+  "background": "#0a0714",
+  "script": "Vertical promo for RenderKit. Layered media, mixed audio, burned-in captions \u2014 one JSON job.",
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  html,body{margin:0;height:100%;overflow:hidden;background:#0a0714;font-family:Arial,Helvetica,sans-serif;color:#fff}\n  .bg{position:absolute;inset:0;background:linear-gradient(160deg,#1b1035 0%,#0a0714 55%,#07251f 100%)}\n  .glow{position:absolute;width:80%;height:30%;left:10%;top:12%;border-radius:50%;\n        background:radial-gradient(50% 50% at 50% 50%, rgba(124,92,255,.55), transparent 70%);\n        animation:pulse 2.5s ease-in-out infinite alternate}\n  @keyframes pulse{from{transform:scale(.9);opacity:.6}to{transform:scale(1.15);opacity:1}}\n  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%}\n  .kicker{font-size:34px;letter-spacing:8px;color:#22d3a7;text-transform:uppercase;opacity:0;animation:up .8s ease-out .2s forwards}\n  h1{font-size:110px;line-height:1.02;margin:18px 0 26px;letter-spacing:-3px}\n  h1 span{color:#7c5cff}\n  .price{font-size:44px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:16px 42px;border-radius:99px;opacity:0;animation:up .8s ease-out .9s forwards}\n  .cta{margin-top:40px;font-size:38px;font-weight:bold;color:#05060a;background:#22d3a7;padding:20px 54px;border-radius:16px;opacity:0;animation:up .8s ease-out 1.5s forwards}\n  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}\n</style>\n</head>\n<body>\n  <div class=\"bg\"></div><div class=\"glow\"></div>\n  <div class=\"wrap\">\n    <div class=\"kicker\">RenderKit v1</div>\n    <h1>Ship video<br><span>from code</span></h1>\n    <div class=\"price\">HTML in &rarr; MP4 out</div>\n    <div class=\"cta\">github.com/renderkit</div>\n  </div>\n</body>\n</html>",
+  "assets": [
+    {
+      "id": "badge",
+      "url": "assets/sample/badge.png",
+      "kind": "image"
+    },
+    {
+      "id": "bgm",
+      "url": "assets/sample/bgm.mp3",
+      "kind": "audio"
+    },
+    {
+      "id": "ding",
+      "url": "assets/sample/ding.mp3",
+      "kind": "audio"
+    }
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "src": "badge",
+      "start": 1.2,
+      "end": 10,
+      "x": 0.82,
+      "y": 0.12,
+      "w": 0.26,
+      "opacity": 0.9,
+      "fit": "contain"
+    }
+  ],
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm",
+        "start": 0,
+        "volume": 0.22,
+        "loop": true,
+        "fadeIn": 0.5,
+        "fadeOut": 2
+      }
+    ],
+    "sfx": [
+      {
+        "src": "ding",
+        "at": 1.2,
+        "volume": 0.7
+      },
+      {
+        "src": "ding",
+        "at": 5.5,
+        "volume": 0.5
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.6,
+      "text": "One JSON job = a finished vertical reel."
+    },
+    {
+      "start": 3.0,
+      "end": 5.2,
+      "text": "Layers, BGM, SFX and captions mixed automatically."
+    },
+    {
+      "start": 5.6,
+      "end": 7.8,
+      "text": "9:16, 1:1, 16:9 \u2014 1080p or 4K \u2014 30 or 60 fps."
+    },
+    {
+      "start": 8.0,
+      "end": 9.8,
+      "text": "Rendered on GitHub Actions. Download the artifact."
+    }
+  ]
+}
