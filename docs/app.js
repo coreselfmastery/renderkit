@@ -239,10 +239,13 @@ function openModal(title, text, errs) {
 
 async function commitJobFile(job) {
   const path = 'queue/' + job.id + '.json';
-  const res = await api(repoPath() + '/contents/' + path, {
-    method: 'PUT',
-    body: { message: 'renderkit: queue ' + job.id, content: b64(JSON.stringify(job, null, 2)) }
-  });
+  const body = { message: 'renderkit: queue ' + job.id, content: b64(JSON.stringify(job, null, 2)) };
+  // re-submitting an existing job id: fetch its sha so the PUT updates it
+  try {
+    const existing = await api(repoPath() + '/contents/' + path);
+    if (existing && existing.sha) body.sha = existing.sha;
+  } catch (e) { /* 404 = new file, no sha needed */ }
+  const res = await api(repoPath() + '/contents/' + path, { method: 'PUT', body });
   return res.commit.sha;
 }
 async function dispatchRender() {
