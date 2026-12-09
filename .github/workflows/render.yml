@@ -1,0 +1,106 @@
+name: Render
+
+on:
+  repository_dispatch:
+    types: [renderkit-render]
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Only render this job ID (empty = sweep all pending jobs)"
+        required: false
+        default: ""
+      limit:
+        description: "Max jobs per sweep (1-64)"
+        required: false
+        default: "64"
+  schedule:
+    # Safety-net sweep so nothing ever sits unprocessed if a dispatch was missed.
+    - cron: "13/30 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+# NEVER cancels an in-flight render: new dispatches just queue up and run after.
+concurrency:
+  group: renderkit-render
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: List pending jobs
+        id: plan
+        env:
+          JOB_ID: ${{ github.event.client_payload.jobId || inputs.job_id || '' }}
+          LIMIT: ${{ inputs.limit || '64' }}
+        run: echo "matrix=$(node .github/scripts/plan.js)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      # 20 parallel runners (GitHub public-repo default cap); excess jobs stay
+      # QUEUED, never cancelled. Raise to 64 with a self-hosted runner pool.
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - name: Install engine deps
+        working-directory: engine
+        run: npm ci
+
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('engine/package-lock.json') }}
+
+      - name: Install Chromium
+        working-directory: engine
+        run: npx playwright install --with-deps chromium
+
+      - name: Render job
+        env:
+          JOB_ID: ${{ matrix.job.id }}
+        run: node engine/run-job.js --job "queue/${JOB_ID}.json" --out "out/${JOB_ID}"
+
+      - name: Upload artifact (per job, available as soon as this job finishes)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderkit-${{ matrix.job.id }}
+          path: out/${{ matrix.job.id }}
+          retention-days: 7
+          if-no-files-found: warn
+
+  finalize:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark jobs done / failed + cleanup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: node .github/scripts/finalize.js

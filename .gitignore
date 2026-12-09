@@ -1,0 +1,7 @@
+node_modules/
+engine/out/
+engine/tmp/
+out/
+*.log
+.env
+.DS_Store

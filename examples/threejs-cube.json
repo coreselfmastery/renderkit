@@ -1,0 +1,14 @@
+{
+  "id": "rk-example-threejs-cube",
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "notes": "Example 3 — WebGL via CDN (Three.js UMD build), driven by the virtual rAF clock",
+  "output": { "aspect": "16:9", "resolution": "1080p", "fps": 60, "format": "mp4" },
+  "duration": 8,
+  "background": "#04050a",
+  "script": "Any browser framework works. This one is Three.js from a CDN, stepped deterministically at 60 fps.",
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>html,body{margin:0;height:100%;overflow:hidden;background:#04050a}</style>\n</head>\n<body>\n<script src=\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js\"><\/script>\n<script>\n  var scene = new THREE.Scene();\n  scene.fog = new THREE.Fog(0x04050a, 6, 16);\n  var camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 100);\n  camera.position.z = 5;\n  var renderer = new THREE.WebGLRenderer({ antialias: true });\n  renderer.setSize(1920, 1080);\n  renderer.setPixelRatio(1);\n  document.body.appendChild(renderer.domElement);\n  var group = new THREE.Group();\n  scene.add(group);\n  var mat = new THREE.MeshNormalMaterial();\n  var cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), mat);\n  group.add(cube);\n  var ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.06, 12, 128), new THREE.MeshBasicMaterial({ color: 0x22d3a7 }));\n  ring.rotation.x = Math.PI / 2.4;\n  group.add(ring);\n  var ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.04, 12, 128), new THREE.MeshBasicMaterial({ color: 0x7c5cff }));\n  ring2.rotation.x = Math.PI / 1.7;\n  group.add(ring2);\n  function loop() {\n    var t = window.renderkit ? window.renderkit.time() : performance.now() / 1000;\n    group.rotation.x = t * 0.45;\n    group.rotation.y = t * 0.7;\n    camera.position.x = Math.sin(t * 0.35) * 1.4;\n    camera.position.y = Math.cos(t * 0.28) * 0.9;\n    camera.lookAt(0, 0, 0);\n    renderer.render(scene, camera);\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n<\/script>\n</body>\n</html>",
+  "captions": [
+    { "start": 0.4, "end": 3.0, "text": "WebGL / Three.js — any CDN library, rendered headlessly." },
+    { "start": 4.5, "end": 7.6, "text": "Virtual clock: 60 fps output, deterministic every run." }
+  ]
+}

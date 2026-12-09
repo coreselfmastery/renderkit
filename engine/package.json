@@ -1,0 +1,19 @@
+{
+  "name": "renderkit-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RenderKit engine: template-free video rendering (Playwright frame capture + FFmpeg composition)",
+  "main": "run-job.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "render": "node run-job.js",
+    "example:hello": "node run-job.js --job ../examples/hello-gradient.json --out out/hello-gradient",
+    "example:vertical": "node run-job.js --job ../examples/promo-vertical.json --out out/promo-vertical",
+    "example:three": "node run-job.js --job ../examples/threejs-cube.json --out out/threejs-cube"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

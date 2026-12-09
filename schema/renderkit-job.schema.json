@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
+  "title": "RenderKit Job",
+  "description": "One RenderKit render job. Drop a JSON file matching this schema into queue/ (via the GUI, the API or the CLI) and it will be rendered to an MP4 artifact.",
+  "type": "object",
+  "required": ["id", "output", "duration", "html"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "description": "Unique job id. Also used as the artifact name (renderkit-<id>). Convention: rk-<base36 epoch millis>-<rand>."
+    },
+    "createdAt": { "type": "string", "description": "ISO 8601 timestamp (informational)" },
+    "output": {
+      "type": "object",
+      "required": ["aspect", "resolution", "fps"],
+      "properties": {
+        "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1"], "description": "16:9 horizontal, 9:16 vertical (reels/shorts), 1:1 square" },
+        "resolution": { "type": "string", "enum": ["1080p", "4k"], "description": "1080p or 4k (2160p) in the chosen aspect" },
+        "fps": { "type": "integer", "enum": [24, 30, 60] },
+        "format": { "type": "string", "enum": ["mp4"], "default": "mp4" }
+      }
+    },
+    "duration": { "type": "number", "minimum": 0.5, "maximum": 600, "description": "Video duration in seconds (0.5 to 600)" },
+    "html": { "type": "string", "description": "A COMPLETE HTML document (any CSS/JS, CDN libraries allowed). Rendered headlessly with a deterministic virtual clock. window.renderkit exposes {job, assets, fps, duration, time()}." },
+    "htmlUrl": { "type": "string", "description": "Alternative to html: URL of a complete HTML document" },
+    "baseUrl": { "type": "string", "description": "Optional <base href> so relative URLs inside html resolve against it" },
+    "settleMs": { "type": "integer", "minimum": 0, "maximum": 30000, "default": 300, "description": "Extra settle time after load event (fonts, late fetches)" },
+    "background": { "type": "string", "default": "#000000", "description": "Page background color behind the HTML (used if the page is transparent)" },
+    "script": { "type": "string", "description": "Voiceover script (reference metadata for agents/humans)" },
+    "notes": { "type": "string", "description": "Free-form notes (shows as job title in manifests)" },
+    "assets": {
+      "type": "array",
+      "description": "Named assets that page scripts can look up via window.renderkit.assets[id]",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+          "url": { "type": "string", "description": "https URL, data: URL, or repo-relative path" },
+          "kind": { "type": "string", "enum": ["image", "video", "audio", "json", "font", "text"] }
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "description": "Media layers composited ON TOP of the rendered HTML frames by FFmpeg. Order = z-order (later = on top).",
+      "items": {
+        "type": "object",
+        "required": ["type", "src"],
+        "properties": {
+          "type": { "type": "string", "enum": ["image", "video"] },
+          "src": { "type": "string", "description": "https URL, data: URL, repo-relative path, or an asset id" },
+          "start": { "type": "number", "minimum": 0, "default": 0, "description": "Visible from (seconds)" },
+          "end": { "type": "number", "minimum": 0, "description": "Visible until (seconds). Default: full duration" },
+          "x": { "type": "number", "minimum": -0.5, "maximum": 1.5, "default": 0.5, "description": "Center X as fraction of frame width" },
+          "y": { "type": "number", "minimum": -0.5, "maximum": 1.5, "default": 0.5, "description": "Center Y as fraction of frame height" },
+          "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "default": 1, "description": "Width as fraction of frame width" },
+          "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Height fraction (only for fit=cover)" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 },
+          "fit": { "type": "string", "enum": ["contain", "cover"], "default": "contain" },
+          "ss": { "type": "number", "minimum": 0, "default": 0, "description": "Video layers: start playback at this source offset" },
+          "muted": { "type": "boolean", "default": false, "description": "Video layers: drop their audio track" },
+          "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 1, "description": "Video layers: audio volume" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "description": "Audio mixdown. VO + BGM + SFX (and unmuted video layers) are mixed by FFmpeg — do not rely on <audio> elements in the page.",
+      "properties": {
+        "vo": {
+          "type": "array",
+          "description": "Voiceover tracks",
+          "items": {
+            "type": "object",
+            "required": ["src"],
+            "properties": {
+              "src": { "type": "string" },
+              "start": { "type": "number", "minimum": 0, "default": 0 },
+              "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 1 },
+              "fadeIn": { "type": "number", "minimum": 0, "default": 0 },
+              "fadeOut": { "type": "number", "minimum": 0, "default": 0 }
+            }
+          }
+        },
+        "bgm": {
+          "type": "array",
+          "description": "Background music",
+          "items": {
+            "type": "object",
+            "required": ["src"],
+            "properties": {
+              "src": { "type": "string" },
+              "start": { "type": "number", "minimum": 0, "default": 0 },
+              "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 0.25 },
+              "loop": { "type": "boolean", "default": true },
+              "fadeIn": { "type": "number", "minimum": 0, "default": 0.3 },
+              "fadeOut": { "type": "number", "minimum": 0, "default": 1.5 }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "description": "One-shot sound effects",
+          "items": {
+            "type": "object",
+            "required": ["src"],
+            "properties": {
+              "src": { "type": "string" },
+              "at": { "type": "number", "minimum": 0, "default": 0, "description": "Play at (seconds)" },
+              "volume": { "type": "number", "minimum": 0, "maximum": 10, "default": 0.8 }
+            }
+          }
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "description": "Burned-in captions rendered as an HTML overlay (crisp at any resolution, any font the page loads)",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "text"],
+        "properties": {
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "captionsStyle": {
+      "type": "object",
+      "properties": {
+        "position": { "type": "string", "enum": ["bottom", "top", "center"], "default": "bottom" },
+        "size": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.3, "default": 0.05, "description": "Font size as fraction of frame height" },
+        "inset": { "type": "number", "minimum": 0, "maximum": 0.45, "default": 0.09, "description": "Distance from edge as fraction" },
+        "color": { "type": "string", "default": "#ffffff" },
+        "background": { "type": "string", "default": "rgba(0,0,0,0.55)" },
+        "family": { "type": "string", "default": "Arial, Helvetica, sans-serif" },
+        "weight": { "type": ["integer", "string"], "default": 700 }
+      }
+    }
+  }
+}
