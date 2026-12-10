@@ -1,10 +1,7 @@
 {
   "id": "rk-v3-04-tempo-promo",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T05:33:44.363Z",
-  "note": "html job",
-  "durationSeconds": 24,
-  "fps": 30,
-  "workers": null
+  "stage": "media",
+  "percent": 5,
+  "updatedAt": "2026-12-10T05:33:46.166Z",
+  "note": "resolving timeline media (stock/AI/images/videos)"
 }
