@@ -1,9 +1,17 @@
 {
   "id": "fin-02-rule-of-72-mxh5k41v",
-  "stage": "capture",
-  "percent": 20,
-  "updatedAt": "2026-12-10T06:05:55.285Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:07:21.807Z",
   "framesDone": 29,
   "framesTotal": 450,
-  "minutesRendered": 1
+  "minutesRendered": 1,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-02-rule-of-72-mxh5k41v"
 }
