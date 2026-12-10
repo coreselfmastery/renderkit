@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-05-skyblue",
-  "title": "Why the Sky Is Blue — science explainer",
+  "title": "Why the Sky Is Blue \u2014 science explainer",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "Why the Sky Is Blue — science explainer"
+      "title": "Why the Sky Is Blue \u2014 science explainer"
     }
   },
   "duration": "26s",
@@ -479,7 +479,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "Why the Sky Is Blue — science explainer",
+  "notes": "Why the Sky Is Blue \u2014 science explainer",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:50.687Z",
   "runId": 48480312390,
@@ -492,6 +492,13 @@
   "release": {
     "tag": "rk-rk-v3-05-skyblue",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-05-skyblue",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/rk-v3-05-skyblue.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/rk-v3-05-skyblue-poster.jpg"
+    ]
   }
 }
