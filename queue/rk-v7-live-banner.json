@@ -1,0 +1,18 @@
+{
+  "id": "rk-v7-live-banner",
+  "notes": "design · banner — RENDERKIT V7 IS LIVE · video + graphics from code",
+  "output": {
+    "kind": "graphic",
+    "width": 1920,
+    "height": 640,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 1
+  },
+  "duration": 0.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><link href='https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;900&display=swap' rel='stylesheet'>\n<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif}\nbody{background:radial-gradient(110% 160% at 8% 0%,#0d2030,#07070f 55%),radial-gradient(90% 140% at 100% 100%,#26081c,#07070f 70%)}\n.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);background-size:64px 64px}\n.wrap{position:absolute;inset:0;display:flex;align-items:center;gap:70px;padding:0 90px}\n.mark{font-family:'Archivo Black','Arial Black',sans-serif;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00e5ff,#ff2ea6);color:#fff;box-shadow:0 30px 90px rgba(0,229,255,.3);position:relative}\n.mark:after{content:'';position:absolute;right:-.16em;bottom:-.16em;width:0;height:0;border-left:.42em solid #ff2ea6;border-top:.21em solid transparent;border-bottom:.21em solid transparent}\n.wordmark{font-family:'Archivo Black','Arial Black',sans-serif;font-size:132px;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:-2px;text-shadow:0 18px 70px rgba(0,0,0,.6)}\n.wordmark b{color:#00e5ff;font-weight:inherit}\n.sub{font-size:34px;font-weight:700;color:#9fdcff;margin-top:18px}\n.chips{display:flex;gap:22px;margin-top:34px}\n.chips i{font-style:normal;font-size:26px;font-weight:900;padding:12px 26px;border-radius:999px;border:2px solid rgba(0,229,255,.4);color:#e8fbff}\n.chips i.hl{background:#00e5ff;color:#04222e;border-color:#00e5ff;box-shadow:0 0 44px rgba(0,229,255,.45)}\n.live{position:absolute;right:96px;top:96px;font-family:'Archivo Black','Arial Black',sans-serif;font-size:42px;color:#2a0318;background:#ff2ea6;padding:16px 38px;border-radius:20px;transform:rotate(6deg);box-shadow:0 24px 70px rgba(255,46,166,.4)}\n.bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,#00e5ff,#ff2ea6)}\n.url{position:absolute;right:96px;bottom:44px;font-size:28px;font-weight:700;letter-spacing:.08em;color:#8aa8c0}\n</style></head><body>\n<div class='grid'></div>\n<div class='wrap'>\n  <div class='mark' style='width:230px;height:230px;border-radius:58px;font-size:96px;flex:none'>RK</div>\n  <div>\n    <div class='wordmark'>RENDERKIT <b>V7</b></div>\n    <div class='sub'>video + graphics from code — free on GitHub Actions</div>\n    <div class='chips'><i class='hl'>PNG / JPG GRAPHICS</i><i>BRAND KIT</i><i>MOBILE-FIRST</i><i>HOVER PREVIEWS</i></div>\n  </div>\n</div>\n<div class='live'>IS LIVE</div>\n<div class='url'>coreselfmastery.github.io/renderkit</div>\n<div class='bar'></div>\n</body></html>"
+}
