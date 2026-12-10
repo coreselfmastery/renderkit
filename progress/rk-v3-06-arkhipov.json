@@ -2,8 +2,16 @@
   "id": "rk-v3-06-arkhipov",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:58.753Z",
+  "updatedAt": "2026-12-10T05:43:18Z",
   "note": "resolving timeline media (stock/AI/images/videos)",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-06-arkhipov"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/rk-v3-06-arkhipov.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/rk-v3-06-arkhipov-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-06-arkhipov",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/rk-v3-06-arkhipov.mp4"
 }
