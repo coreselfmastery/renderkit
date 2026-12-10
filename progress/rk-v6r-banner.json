@@ -2,7 +2,7 @@
   "id": "rk-v6r-banner",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T13:10:10.300Z",
+  "updatedAt": "2026-12-10T13:15:15.616Z",
   "framesDone": 25,
   "framesTotal": 180,
   "minutesRendered": 0.8,
@@ -17,16 +17,16 @@
   ],
   "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-banner",
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 6,
       "expectedSeconds": 6,
       "durationDrift": 0,
-      "sizeBytes": 2665121,
+      "sizeBytes": 4513224,
       "codec": "h264",
       "width": 2560,
       "height": 1080,
-      "frozenPct": 91,
+      "frozenPct": 1.1,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
