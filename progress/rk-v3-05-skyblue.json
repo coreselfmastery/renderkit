@@ -1,9 +1,9 @@
 {
   "id": "rk-v3-05-skyblue",
   "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-10T05:34:41.464Z",
-  "framesDone": 719,
+  "percent": 85,
+  "updatedAt": "2026-12-10T05:34:43.626Z",
+  "framesDone": 775,
   "framesTotal": 780,
-  "minutesRendered": 24
+  "minutesRendered": 25.8
 }
