@@ -1,7 +1,8 @@
 {
   "id": "rk-v3-05-skyblue",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-10T05:34:06.534Z",
-  "note": "timeline compiled"
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T05:34:07.713Z",
+  "framesTotal": 780,
+  "note": "Chromium frame capture"
 }
