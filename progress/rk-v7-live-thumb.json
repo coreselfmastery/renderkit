@@ -1,7 +1,12 @@
 {
   "id": "rk-v7-live-thumb",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-10T16:31:50.569Z",
-  "note": "publishing graphic release"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T16:31:56.759Z",
+  "note": "publishing graphic release",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-thumb/rk-v7-live-thumb.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-thumb/rk-v7-live-thumb.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-thumb"
 }
