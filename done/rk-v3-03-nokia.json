@@ -1,0 +1,567 @@
+{
+  "id": "rk-v3-03-nokia",
+  "title": "How Nokia Lost Everything — business case study",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "bold",
+      "title": "How Nokia Lost Everything — business cas"
+    }
+  },
+  "duration": "32s",
+  "engine": {
+    "workers": 4
+  },
+  "timeline": {
+    "background": "#0a0508",
+    "parallax": 1,
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "t": 32,
+          "zoom": 1.06,
+          "x": 0.02,
+          "y": -0.01
+        }
+      ]
+    },
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.5
+    },
+    "tracks": [
+      {
+        "type": "bgm",
+        "src": "bgm:tense",
+        "start": 0,
+        "volume": 0.28,
+        "loop": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "1990s brick mobile phone on desk nostalgic",
+          "seed": 31
+        },
+        "start": 0,
+        "end": 3.2,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "HOW NOKIA LOST EVERYTHING",
+        "start": 0.2,
+        "end": 3,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "LOST",
+          "EVERYTHING"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "factory assembly line phones 1990s",
+          "seed": 32
+        },
+        "start": 3.2,
+        "end": 6.4,
+        "z": -30,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 49,
+        "start": 3.4,
+        "end": 6.2,
+        "prefix": "",
+        "suffix": "% market share",
+        "format": "smart",
+        "pop": true,
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.45
+        }
+      },
+      {
+        "type": "text",
+        "text": "49% of the PLANET'S PHONES",
+        "start": 3.4,
+        "end": 6.2,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "49%",
+          "PLANET"
+        ],
+        "style": {
+          "size": 5.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.62,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "nokia 3310 phone iconic blue screen",
+          "seed": 33
+        },
+        "start": 6.4,
+        "end": 9.6,
+        "z": -35,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "the 3310 was INDESTRUCTIBLE",
+        "start": 6.6,
+        "end": 9.4,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "INDESTRUCTIBLE"
+        ],
+        "style": {
+          "size": 6,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "2007 iphone launch stage keynote dark",
+          "seed": 34
+        },
+        "start": 9.6,
+        "end": 12.8,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "2007. everything CHANGES.",
+        "start": 9.8,
+        "end": 12.6,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "CHANGES"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ff5470",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "executives laughing in meeting suit 2000s",
+          "seed": 35
+        },
+        "start": 12.8,
+        "end": 16,
+        "z": -30,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "nokia laughed at the IPHONE",
+        "start": 13,
+        "end": 15.8,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "laughed",
+          "IPHONE"
+        ],
+        "style": {
+          "size": 6,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "falling stock chart red decline",
+          "seed": 36
+        },
+        "start": 16,
+        "end": 19.2,
+        "z": -45,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "counter",
+        "from": 49,
+        "to": 3,
+        "start": 16.2,
+        "end": 19,
+        "prefix": "",
+        "suffix": "% market share",
+        "format": "smart",
+        "pop": true,
+        "style": {
+          "size": 11,
+          "color": "#ff5470",
+          "y": 0.45
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "symbian old phone OS screen confusion",
+          "seed": 37
+        },
+        "start": 19.2,
+        "end": 22.4,
+        "z": -35,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "their OS was a NIGHTMARE",
+        "start": 19.4,
+        "end": 22.2,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "NIGHTMARE"
+        ],
+        "style": {
+          "size": 6,
+          "color": "#ff5470",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "microsoft logo on building sign",
+          "seed": 38
+        },
+        "start": 22.4,
+        "end": 25.6,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "sold to MICROSOFT for scraps",
+        "start": 22.6,
+        "end": 25.4,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "MICROSOFT",
+          "scraps"
+        ],
+        "style": {
+          "size": 6,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "phone graveyard pile of old devices",
+          "seed": 39
+        },
+        "start": 25.6,
+        "end": 31.6,
+        "z": -55,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "from king of phones to NOTHING",
+        "start": 25.8,
+        "end": 31.4,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "NOTHING"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 0.1,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 3.4,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 6.6,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 9.8,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:snap",
+        "at": 13,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:downer",
+        "at": 16,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:glitch",
+        "at": 19.4,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 22.4,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 25.4,
+        "volume": 0.55
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 25.6,
+        "volume": 0.9
+      }
+    ],
+    "transitions": [
+      {
+        "at": 3.2,
+        "type": "flash",
+        "dur": 0.22,
+        "color": "#fff"
+      },
+      {
+        "at": 6.4,
+        "type": "slide",
+        "dur": 0.3,
+        "color": "#0a0a0f",
+        "dir": "left"
+      },
+      {
+        "at": 9.6,
+        "type": "ink",
+        "dur": 0.4,
+        "color": "#000"
+      },
+      {
+        "at": 12.8,
+        "type": "flash",
+        "dur": 0.2,
+        "color": "#fff"
+      },
+      {
+        "at": 16,
+        "type": "glitch",
+        "dur": 0.35,
+        "color": "#0a0000",
+        "accent": "#ff5470"
+      },
+      {
+        "at": 19.2,
+        "type": "ink",
+        "dur": 0.4,
+        "color": "#000"
+      },
+      {
+        "at": 22.4,
+        "type": "slide",
+        "dur": 0.3,
+        "color": "#0a0a0f",
+        "dir": "right"
+      },
+      {
+        "at": 25.6,
+        "type": "burn",
+        "dur": 0.5,
+        "color": "#1a0000"
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.32
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 6,
+      "threshold": -28
+    }
+  },
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 3,
+      "text": "nokia owned half the planet"
+    },
+    {
+      "start": 3.4,
+      "end": 6.2,
+      "text": "49 percent of all phones"
+    },
+    {
+      "start": 6.6,
+      "end": 9.4,
+      "text": "the 3310 was indestructible"
+    },
+    {
+      "start": 9.8,
+      "end": 12.6,
+      "text": "2007 changed everything"
+    },
+    {
+      "start": 13,
+      "end": 15.8,
+      "text": "they laughed at the iphone"
+    },
+    {
+      "start": 16.2,
+      "end": 19,
+      "text": "49 to 3 in six years"
+    },
+    {
+      "start": 19.4,
+      "end": 22.2,
+      "text": "their software was a nightmare"
+    },
+    {
+      "start": 22.6,
+      "end": 25.4,
+      "text": "sold to microsoft for scraps"
+    },
+    {
+      "start": 25.8,
+      "end": 31.4,
+      "text": "from king of phones to nothing"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.045
+  },
+  "notes": "How Nokia Lost Everything — business case study",
+  "status": "rendered",
+  "renderedAt": "2026-12-10T05:35:39.146Z",
+  "runId": 48480312390,
+  "artifact": {
+    "id": 16368749238,
+    "name": "renderkit-rk-v3-03-nokia",
+    "sizeBytes": 8836351,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16368749238/zip"
+  },
+  "release": {
+    "tag": "rk-rk-v3-03-nokia",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-03-nokia",
+    "downloads": []
+  }
+}
