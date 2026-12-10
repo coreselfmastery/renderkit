@@ -1,7 +1,9 @@
 {
   "id": "rk-v3-01-painting",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-10T05:33:38.063Z",
-  "note": "timeline compiled"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:35:30.391Z",
+  "note": "timeline compiled",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-01-painting"
 }
