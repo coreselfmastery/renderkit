@@ -1,0 +1,10 @@
+{
+  "id": "rk-v3-02-https",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T05:33:19.344Z",
+  "note": "html job",
+  "durationSeconds": 28,
+  "fps": 30,
+  "workers": null
+}
