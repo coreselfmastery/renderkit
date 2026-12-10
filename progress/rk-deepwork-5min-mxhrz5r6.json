@@ -1,8 +1,9 @@
 {
   "id": "rk-deepwork-5min-mxhrz5r6",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T16:37:32.516Z",
+  "percent": 25,
+  "updatedAt": "2026-12-10T16:38:14.067Z",
+  "framesDone": 978,
   "framesTotal": 7200,
-  "note": "Chromium frame capture"
+  "minutesRendered": 40.8
 }
