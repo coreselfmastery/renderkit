@@ -1,0 +1,148 @@
+{
+  "id": "rk-v6r-05-rules",
+  "notes": "3 Rules — bold typography cards (v6 reel pack 5/10)",
+  "duration": 10,
+  "background": "#0d0d0d",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "3 RULES"
+    }
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.32,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-punch.wav",
+        "at": 0.3,
+        "volume": 0.7,
+        "__synth": "punch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-snap.wav",
+        "at": 0.85,
+        "volume": 0.4,
+        "__synth": "snap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-whoosh.wav",
+        "at": 3.3,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-punch.wav",
+        "at": 3.6,
+        "volume": 0.7,
+        "__synth": "punch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-snap.wav",
+        "at": 4.15,
+        "volume": 0.4,
+        "__synth": "snap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-whoosh.wav",
+        "at": 6.35,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-punch.wav",
+        "at": 6.65,
+        "volume": 0.75,
+        "__synth": "punch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-05-rules/.media/sfx-sfx-impact.wav",
+        "at": 9.35,
+        "volume": 0.5,
+        "__synth": "impact"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.6,
+      "end": 3,
+      "text": "rule one — show up daily"
+    },
+    {
+      "start": 3.8,
+      "end": 6,
+      "text": "rule two — ship before ready"
+    },
+    {
+      "start": 6.9,
+      "end": 9.6,
+      "text": "rule three — compound everything"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v6r-05-rules.json",
+  "htmlOmitted": true,
+  "htmlBytes": 2677,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T13:09:42.377Z",
+  "runId": 48553001627,
+  "release": {
+    "tag": "rk-rk-v6r-05-rules",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-05-rules",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.vtt"
+  ],
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 849352,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 72.4,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
