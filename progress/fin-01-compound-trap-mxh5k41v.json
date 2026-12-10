@@ -1,9 +1,9 @@
 {
   "id": "fin-01-compound-trap-mxh5k41v",
   "stage": "capture",
-  "percent": 25,
-  "updatedAt": "2026-12-10T06:05:52.623Z",
-  "framesDone": 66,
+  "percent": 35,
+  "updatedAt": "2026-12-10T06:05:54.237Z",
+  "framesDone": 134,
   "framesTotal": 480,
-  "minutesRendered": 2.2
+  "minutesRendered": 4.5
 }
