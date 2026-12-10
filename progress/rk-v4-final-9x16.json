@@ -1,9 +1,20 @@
 {
   "id": "rk-v4-final-9x16",
-  "stage": "capture",
-  "percent": 25,
-  "updatedAt": "2026-12-10T08:30:11.391Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T08:30:44.515Z",
   "framesDone": 33,
   "framesTotal": 240,
-  "minutesRendered": 1.1
+  "minutesRendered": 1.1,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-9x16/rk-v4-final-9x16.vtt"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v4-final-9x16"
 }
