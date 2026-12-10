@@ -1,0 +1,33 @@
+{
+  "id": "rk-v7-live-thumb",
+  "notes": "design · thumbnail — RENDERKIT V7 IS LIVE · AI makes the graphics",
+  "output": {
+    "kind": "graphic",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 1
+  },
+  "duration": 0.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v7-live-thumb.json",
+  "htmlOmitted": true,
+  "htmlBytes": 2626,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T16:31:53.993Z",
+  "runId": 48593430186,
+  "release": {
+    "tag": "rk-rk-v7-live-thumb",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-thumb",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-thumb/rk-v7-live-thumb.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-thumb/rk-v7-live-thumb.png"
+  ]
+}
