@@ -1,8 +1,9 @@
 {
   "id": "rk-v7-live-reel",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T16:31:48.781Z",
+  "percent": 25,
+  "updatedAt": "2026-12-10T16:32:17.364Z",
+  "framesDone": 245,
   "framesTotal": 1800,
-  "note": "Chromium frame capture"
+  "minutesRendered": 8.2
 }
