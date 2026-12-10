@@ -1,15 +1,23 @@
-/* RenderKit v6 Gallery — every video the farm made, four ways to browse.
+/* RenderKit v7 Gallery — every video AND graphic the farm made, four ways to browse.
  *
  * VIEWS (toolbar):  Shelves · Thumbs · Carousel · Banner
- *   Shelves  — v5 layout: Vertical / Horizontal / Square / Other shelves
+ *   Shelves  — v5 layout: Vertical / Horizontal / Square / Other shelves + v7 Designed graphics
  *   Thumbs   — v6 thumbnail gallery: a horizontal rail for vertical videos +
  *              a vertical rail for horizontal videos + a compact grid
- *   Carousel — v6: one big featured player + filmstrip below (arrows/wrap)
+ *   Carousel — v6: one big featured player + filmstrip below (arrows/wrap);
+ *              v7: AUTOPLAYS a muted looping preview the moment it appears,
+ *              unmute button, auto-rotate pauses while you watch
  *   Banner   — v6: single-post hero banner — the newest render, full-bleed
+ *
+ * v7: GRAPHIC releases (output.kind:"graphic" — AI thumbnails, banners,
+ * logos, carousels, posts) display as REAL image releases; video cards prefer
+ * the styled thumbnail candidates (bold-1.jpg…) over the plain poster; the
+ * lightbox plays videos AND shows image releases with slide pickers.
  *
  * Hover-to-preview (v6 fix): hovering any card warms a muted looping video
  * with a visible spinner, retries once on failure, swaps the poster back on
  * leave, and never covers the badges. Tapping on touch opens the lightbox.
+ * v7: the filmstrip thumbs (carousel/banner strips) hover-preview too.
  * Lightbox has a REAL fullscreen button (Fullscreen API + webkit fallback).
  */
 (function () {
@@ -103,6 +111,17 @@ function posterOf(rel) {
 function thumbsOf(rel) {
   return (rel.assets || []).filter((x) => /\.(jpg|jpeg|png)$/i.test(x.name) && !/poster|contact-sheet/i.test(x.name)).slice(0, 4);
 }
+/* v7: graphic releases — the real rendered image files (png/jpg slides) */
+function imagesOf(rel) {
+  return (rel.assets || []).filter((x) => /\.(png|jpe?g)$/i.test(x.name)).map((x) => x.browser_download_url);
+}
+function ratioGuess(w, h) {
+  const r = w / h;
+  const known = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1, '4:5': 4 / 5, '3:4': 3 / 4, '21:9': 21 / 9, '2:1': 2, '3:1': 3, '2.4:1': 2.4, '2:3': 2 / 3 };
+  let best = null, bestD = 1e9;
+  for (const k in known) { const d = Math.abs(known[k] - r); if (d < bestD) { bestD = d; best = k; } }
+  return bestD < 0.05 ? best : (r > 1.1 ? 'wide' : r < 0.9 ? 'tall' : '1:1');
+}
 
 /* ---------------- state ---------------- */
 let VIDEOS = [];      // {id,title,rel,video,poster,thumbs,aspect,duration,bytes,date,notes}
@@ -135,7 +154,8 @@ const SHELF_DEFS = [
 ];
 
 function filtered() {
-  let list = VIDEOS.filter((v) => v.video);
+  // v7: graphic (image) releases are first-class items alongside the videos
+  let list = VIDEOS.filter((v) => v.video || (v.kind === 'graphic' && v.images && v.images.length));
   if (FILTER === 'all') { /* everything */ }
   else if (FILTER === 'other') list = list.filter((v) => !['9:16', '16:9', '1:1'].includes(v.cls));
   else list = list.filter((v) => v.cls === FILTER);
@@ -153,18 +173,28 @@ function filtered() {
 }
 
 /* ---------------- card html (all views) ---------------- */
+/* v7: best poster for a card = the AI-designed thumbnail candidate first,
+ * then the plain poster, then (graphics) the rendered image itself. */
+function cardImg(v) {
+  if (v.kind === 'graphic') return (v.images && v.images[0]) || v.poster || '';
+  return (v.thumbs && v.thumbs[0]) || v.poster || '';
+}
 function cardHtml(v, idx) {
-  const badge = v.cls === '9:16' ? '9:16 vertical' : v.cls === '16:9' ? '16:9' : v.cls === '1:1' ? '1:1' : (v.aspect || '—');
-  const dur = v.duration ? fmtDur(v.duration) : '';
+  const graphic = v.kind === 'graphic';
+  const badge = graphic ? ('design · ' + (v.aspect || v.cls || ''))
+    : v.cls === '9:16' ? '9:16 vertical' : v.cls === '16:9' ? '16:9' : v.cls === '1:1' ? '1:1' : (v.aspect || '—');
+  const dur = (!graphic && v.duration) ? fmtDur(v.duration) : '';
+  const img = cardImg(v);
   return (
-    '<article class="vcard" data-i="' + idx + '" data-cls="' + esc(v.cls) + '">' +
+    '<article class="vcard' + (graphic ? ' graphic' : '') + '" data-i="' + idx + '" data-cls="' + esc(v.cls) + '">' +
     '<div class="vcard-thumb" data-play="' + idx + '">' +
-    (v.poster
-      ? '<img src="' + esc(v.poster) + '" alt="' + esc(v.title) + '" loading="lazy">'
-      : '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>') +
+    (img
+      ? '<img src="' + esc(img) + '" alt="' + esc(v.title) + '" loading="lazy">'
+      : (!graphic ? '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>' : '<div class="vcard-noimg">' + esc((v.title || v.id).slice(0, 26)) + '</div>')) +
     '<span class="vcard-badge">' + esc(badge) + '</span>' +
     (dur ? '<span class="vcard-dur">' + esc(dur) + '</span>' : '') +
-    '<div class="vcard-hover"><span>▶ play</span></div>' +
+    (graphic ? '<span class="vcard-slides">❏ ' + ((v.images || []).length || 1) + '</span>' : '') +
+    '<div class="vcard-hover"><span>▶ ' + (graphic ? 'view' : 'play') + '</span></div>' +
     '<div class="vcard-spin" hidden></div>' +
     '</div>' +
     '<div class="vcard-body">' +
@@ -172,11 +202,11 @@ function cardHtml(v, idx) {
     '<div class="vcard-meta">' +
     '<span>' + fmtDate(v.dateIso) + '</span>' +
     (v.bytes ? '<span>· ' + fmtBytes(v.bytes) + '</span>' : '') +
-    (v.aspect ? '<span>· ' + esc(v.aspect) + (v.fps ? ' ' + v.fps + 'fps' : '') + '</span>' : '') +
+    (v.aspect ? '<span>· ' + esc(v.aspect) + (v.fps && !graphic ? ' ' + v.fps + 'fps' : '') + '</span>' : '') +
     '</div>' +
     '<div class="vcard-actions">' +
-    '<button class="mini primary" data-play="' + idx + '">▶ Play</button>' +
-    '<a class="mini" href="' + esc(v.video) + '" download>⬇ Download</a>' +
+    '<button class="mini primary" data-play="' + idx + '">' + (graphic ? '▶ View' : '▶ Play') + '</button>' +
+    '<a class="mini" href="' + esc(graphic ? (v.images && v.images[0]) || v.video : v.video) + '" download>⬇ Download</a>' +
     '</div>' +
     '</div>' +
     '</article>'
@@ -189,13 +219,13 @@ function render() {
   const list = filtered();
   const status = $('#galStatus');
   if (!VIDEOS.length) {
-    status.textContent = 'no releases found yet — render something in the Studio and it lands here automatically';
+    status.textContent = 'no releases found yet — render something in the Studio or Design tab and it lands here automatically';
     status.className = 'gal-status muted';
     shelves.innerHTML = '';
     updateStats([]);
     return;
   }
-  status.textContent = list.length ? ('' + list.length + ' video' + (list.length === 1 ? '' : 's') + (QUERY || FILTER !== 'all' ? ' in view · ' + VIDEOS.length + ' total' : '')) : 'nothing matches this filter';
+  status.textContent = list.length ? ('' + list.length + ' render' + (list.length === 1 ? '' : 's') + (QUERY || FILTER !== 'all' ? ' in view · ' + VIDEOS.length + ' total' : '')) : 'nothing matches this filter';
   status.className = 'gal-status' + (list.length ? ' muted' : '');
 
   let html = '';
@@ -212,7 +242,9 @@ function render() {
   bindHoverPreview();
   bindCarousel();
   const bFull = $('#bannerFull');
-  if (bFull) bFull.addEventListener('click', () => goFullscreen($('#bannerVideo')));
+  if (bFull) bFull.addEventListener('click', () => goFullscreen($('#bannerVideo') || $('#bannerImage')));
+  const bVid = $('#bannerVideo');
+  if (bVid) bVid.play().catch(() => {});
   updateStats(list);
 }
 
@@ -230,14 +262,19 @@ function updateStats(list) {
 function shelvesHtml(list) {
   let html = '';
   if (FILTER === 'all' && !QUERY) {
+    // v7: designed graphics shelf first — the AI thumbnail/banner/logo/carousel/post releases
+    const graphics = list.filter((v) => v.kind === 'graphic');
+    if (graphics.length) {
+      html += shelfHtml({ key: 'graphic', title: 'Designed graphics — AI thumbnails · banners · logos · carousels · posts', icon: '❏', desc: 'rendered PNG/JPG image releases (Design studio)' }, graphics);
+    }
     for (const def of SHELF_DEFS) {
       const inShelf = (def.key === 'other')
-        ? list.filter((v) => !['9:16', '16:9', '1:1', 'unknown'].includes(v.cls))
-        : list.filter((v) => v.cls === def.key);
+        ? list.filter((v) => v.kind !== 'graphic' && !['9:16', '16:9', '1:1', 'unknown'].includes(v.cls))
+        : list.filter((v) => v.kind !== 'graphic' && v.cls === def.key);
       if (!inShelf.length) continue;
       html += shelfHtml(def, inShelf);
     }
-    const unknowns = list.filter((v) => v.cls === 'unknown');
+    const unknowns = list.filter((v) => v.cls === 'unknown' && v.kind !== 'graphic');
     if (unknowns.length) {
       html += shelfHtml({ key: 'unknown', title: 'Unsorted renders', icon: '?', desc: 'aspect metadata missing (older jobs)' }, unknowns);
     }
@@ -288,12 +325,13 @@ function railHtml(title, items, extra) {
 }
 function railCardHtml(v) {
   const idx = VIDEOS.indexOf(v);
-  const dur = v.duration ? fmtDur(v.duration) : '';
+  const dur = (!v.kind && v.duration) ? fmtDur(v.duration) : '';
+  const img = cardImg(v);
   return (
-    '<article class="rcard" data-cls="' + esc(v.cls) + '">' +
+    '<article class="rcard' + (v.kind === 'graphic' ? ' graphic' : '') + '" data-cls="' + esc(v.cls) + '">' +
     '<div class="vcard-thumb" data-play="' + idx + '">' +
-    (v.poster ? '<img src="' + esc(v.poster) + '" loading="lazy" alt="">' : '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>') +
-    '<span class="vcard-badge">' + esc(v.cls || v.aspect || '') + '</span>' +
+    (img ? '<img src="' + esc(img) + '" loading="lazy" alt="">' : (!v.kind ? '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>' : '<div class="vcard-noimg">' + esc((v.title || v.id).slice(0, 26)) + '</div>')) +
+    '<span class="vcard-badge">' + esc(v.kind === 'graphic' ? 'design' : (v.cls || v.aspect || '')) + '</span>' +
     (dur ? '<span class="vcard-dur">' + esc(dur) + '</span>' : '') +
     '<div class="vcard-hover"><span>▶</span></div>' +
     '<div class="vcard-spin" hidden></div>' +
@@ -304,50 +342,57 @@ function railCardHtml(v) {
 }
 function thumbCardHtml(v) {
   const idx = VIDEOS.indexOf(v);
-  const img = (v.thumbs && v.thumbs[0]) || v.poster;
+  const img = (v.thumbs && v.thumbs[0]) || v.poster || (v.kind === 'graphic' && v.images && v.images[0]) || '';
   return (
-    '<article class="tcard" data-cls="' + esc(v.cls) + '">' +
+    '<article class="tcard' + (v.kind === 'graphic' ? ' graphic' : '') + '" data-cls="' + esc(v.cls) + '">' +
     '<div class="vcard-thumb" data-play="' + idx + '">' +
-    (img ? '<img src="' + esc(img) + '" loading="lazy" alt="">' : '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>') +
+    (img ? '<img src="' + esc(img) + '" loading="lazy" alt="">' : (!v.kind ? '<video src="' + esc(v.video) + '" preload="metadata" muted playsinline></video>' : '<div class="vcard-noimg">' + esc((v.title || v.id).slice(0, 26)) + '</div>')) +
     '<div class="vcard-hover"><span>▶</span></div>' +
     '<div class="vcard-spin" hidden></div>' +
     '</div>' +
     '<div class="tcard-name" title="' + esc(v.title) + '">' + esc(v.title) + '</div>' +
-    '<div class="tcard-meta">' + fmtDate(v.dateIso) + (v.duration ? ' · ' + fmtDur(v.duration) : '') + '</div>' +
+    '<div class="tcard-meta">' + fmtDate(v.dateIso) + (v.duration && !v.kind ? ' · ' + fmtDur(v.duration) : '') + '</div>' +
     '</article>'
   );
 }
 
-/* ---------------- view: carousel (v6) ---------------- */
+/* ---------------- view: carousel (v6 · v7 autoplay preview) ---------------- */
 function carouselHtml(list) {
   if (!list.length) return '';
   const v = list[Math.min(CAR_INDEX, list.length - 1)];
   const idx = VIDEOS.indexOf(v);
-  const dur = v.duration ? fmtDur(v.duration) : '';
+  const dur = (!v.kind && v.duration) ? fmtDur(v.duration) : '';
+  const graphic = v.kind === 'graphic';
+  // v7: featured stage — graphic items show the rendered image; videos
+  // AUTOPLAY a muted looping preview (click ▸ sound to unmute and watch)
+  const stage = graphic
+    ? '<img id="carImage" src="' + esc((v.images && v.images[0]) || '') + '" alt="">'
+    : '<video id="carVideo" src="' + esc(v.video) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + ' controls playsinline preload="metadata" autoplay muted loop></video>';
   return (
     '<section class="carousel">' +
     '<div class="car-stage">' +
-    '<video id="carVideo" src="' + esc(v.video) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + ' controls playsinline preload="metadata"></video>' +
+    stage +
     '<button class="car-nav prev" id="carPrev" title="previous">‹</button>' +
     '<button class="car-nav next" id="carNext" title="next">›</button>' +
+    (graphic ? '' : '<button class="car-full car-mute" id="carMute" title="toggle sound">🔇 sound</button>') +
     '<button class="car-full" id="carFull" title="fullscreen">⤢</button>' +
     '</div>' +
     '<div class="car-info">' +
     '<h2 class="car-title">' + esc(v.title) + '</h2>' +
     '<div class="car-meta">' +
-    '<span>' + esc(v.aspect || v.cls) + (v.fps ? ' · ' + v.fps + 'fps' : '') + '</span>' +
+    '<span>' + esc(v.aspect || v.cls) + (v.fps && !graphic ? ' · ' + v.fps + 'fps' : '') + (graphic ? ' · PNG/JPG' : '') + '</span>' +
     (dur ? '<span>· ' + dur + '</span>' : '') +
     '<span>· ' + fmtBytes(v.bytes) + '</span>' +
     '<span>· ' + esc(fmtDate(v.dateIso)) + '</span>' +
     '<span class="mono">· ' + esc(v.id) + '</span></div>' +
     '<div class="car-actions">' +
-    '<a class="lb-btn primary" href="' + esc(v.video) + '" download>⬇ Download MP4</a>' +
+    '<a class="lb-btn primary" href="' + esc(graphic ? (v.images && v.images[0]) || v.video : v.video) + '" download>⬇ Download ' + (graphic ? 'image' : 'MP4') + '</a>' +
     '<button class="lb-btn" data-play="' + idx + '">⛶ open in lightbox</button>' +
     '<a class="lb-btn" href="' + esc(v.rel.html_url) + '" target="_blank" rel="noopener">release ↗</a>' +
     '</div></div>' +
     '<div class="car-strip">' + list.map((w, i) =>
-      '<button class="car-thumb' + (i === Math.min(CAR_INDEX, list.length - 1) ? ' sel' : '') + '" data-car="' + i + '"' +
-      '><img src="' + esc(w.poster || w.video) + '" alt="" loading="lazy"><span class="car-idx">' + (i + 1) + '</span></button>').join('') + '</div>' +
+      '<button class="car-thumb' + (i === Math.min(CAR_INDEX, list.length - 1) ? ' sel' : '') + '" data-car="' + i + '" data-pv="' + VIDEOS.indexOf(w) + '"' +
+      '><img src="' + esc(cardImg(w) || '') + '" alt="" loading="lazy"><span class="car-idx">' + (i + 1) + '</span></button>').join('') + '</div>' +
     '</section>'
   );
 }
@@ -358,19 +403,37 @@ function bindCarousel() {
   next.addEventListener('click', () => { CAR_INDEX = (CAR_INDEX + 1) % list.length; render(); });
   $('#carPrev').addEventListener('click', () => { CAR_INDEX = (CAR_INDEX - 1 + list.length) % list.length; render(); });
   $('#carFull').addEventListener('click', () => {
-    const stage = $('#carVideo');
+    const stage = $('#carVideo') || $('#carImage');
     goFullscreen(stage);
   });
   $$('.car-thumb').forEach((b) => b.addEventListener('click', () => { CAR_INDEX = Number(b.dataset.car); render(); }));
-  // autoplay muted preview in the carousel
+  // v7: AUTOPLAY muted preview in the carousel — it runs the moment it's
+  // rendered; the sound button (or the player controls) unmute it; auto-rotate
+  // waits while you watch it or hover the stage.
   const v = $('#carVideo');
-  if (v) { v.muted = false; }
-  // v6r: auto-rotate every 7s — paused while the visitor watches, hovers or the tab is hidden
+  let soundOn = false;
+  if (v) {
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.play().catch(() => {});
+    const muteBtn = $('#carMute');
+    const paintMute = () => { if (muteBtn) muteBtn.textContent = soundOn ? '🔊 sound on' : '🔇 sound'; };
+    if (muteBtn) muteBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      v.muted = !soundOn;
+      if (soundOn) { v.loop = false; v.play().catch(() => {}); }
+      paintMute();
+    });
+    paintMute();
+    v.addEventListener('play', () => { if (!v.paused) soundOn = !v.muted; paintMute(); });
+  }
+  // auto-rotate every 7s — paused while the visitor watches (sound on),
+  // hovers the stage, or the tab is hidden. v7: autoplay-muted previews keep
+  // rotating; sound-on means somebody is actually watching.
   clearInterval(CAR_TIMER);
   CAR_TIMER = setInterval(() => {
     if (VIEW !== 'carousel' || document.hidden) return;
     const vid = document.getElementById('carVideo');
-    if (vid && !vid.paused && !vid.ended) return;
+    if (vid && !vid.muted && !vid.paused) return; // someone is watching with sound
     const stage = document.querySelector('.car-stage');
     if (stage && stage.matches(':hover')) return;
     const l = filtered();
@@ -378,7 +441,7 @@ function bindCarousel() {
     CAR_INDEX = (CAR_INDEX + 1) % l.length;
     render();
   }, 7000);
-  // v6r: touch swipe on the carousel stage
+  // touch swipe on the carousel stage
   const st = document.querySelector('.car-stage');
   if (st) {
     let tx0 = 0, ty0 = 0;
@@ -395,40 +458,46 @@ function bindCarousel() {
   }
 }
 
-/* ---------------- view: banner (v6 single-post hero) ---------------- */
+/* ---------------- view: banner (v6 single-post hero · v7 graphic-aware) ---------------- */
 function bannerHtml(list) {
   if (!list.length) return '';
   const v = list[0]; // newest
   const idx = VIDEOS.indexOf(v);
-  const dur = v.duration ? fmtDur(v.duration) : '';
+  const dur = (!v.kind && v.duration) ? fmtDur(v.duration) : '';
+  const graphic = v.kind === 'graphic';
+  const stage = graphic
+    ? '<img id="bannerImage" src="' + esc((v.images && v.images[0]) || '') + '" alt="">'
+    : '<video id="bannerVideo" src="' + esc(v.video) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + ' controls playsinline preload="metadata" autoplay muted loop></video>';
   return (
     '<section class="banner">' +
     '<div class="banner-stage">' +
-    '<video id="bannerVideo" src="' + esc(v.video) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + ' controls playsinline preload="metadata"></video>' +
+    stage +
     '<button class="car-full" id="bannerFull" title="fullscreen">⤢</button>' +
     '</div>' +
     '<div class="banner-side">' +
-    '<div class="banner-kicker">LATEST RELEASE</div>' +
+    '<div class="banner-kicker">' + (graphic ? 'LATEST GRAPHIC' : 'LATEST RELEASE') + '</div>' +
     '<h1 class="banner-title">' + esc(v.title) + '</h1>' +
     '<div class="car-meta">' +
-    '<span>' + esc(v.aspect || v.cls) + (v.fps ? ' · ' + v.fps + 'fps' : '') + '</span>' +
+    '<span>' + esc(v.aspect || v.cls) + (v.fps && !graphic ? ' · ' + v.fps + 'fps' : '') + (graphic ? ' · PNG/JPG' : '') + '</span>' +
     (dur ? '<span>· ' + dur + '</span>' : '') +
     '<span>· ' + fmtBytes(v.bytes) + '</span>' +
     '<span>· ' + esc(fmtDate(v.dateIso)) + '</span></div>' +
-    '<p class="banner-notes">' + esc((v.notes || 'Rendered by the RenderKit farm — deterministic, zero-setup, public download URL forever.').slice(0, 200)) + '</p>' +
+    '<p class="banner-notes">' + esc((v.notes || (graphic
+      ? 'Designed by the RenderKit v7 graphics studio — code-rendered PNG/JPG release, public download forever.'
+      : 'Rendered by the RenderKit farm — deterministic, zero-setup, public download URL forever.')).slice(0, 200)) + '</p>' +
     '<div class="car-actions">' +
-    '<a class="lb-btn primary" href="' + esc(v.video) + '" download>⬇ Download MP4</a>' +
+    '<a class="lb-btn primary" href="' + esc(graphic ? (v.images && v.images[0]) || v.video : v.video) + '" download>⬇ Download ' + (graphic ? 'image' : 'MP4') + '</a>' +
     '<button class="lb-btn" data-play="' + idx + '">⛶ open in lightbox</button>' +
     '<a class="lb-btn" href="' + esc(v.rel.html_url) + '" target="_blank" rel="noopener">release ↗</a>' +
     '</div></div>' +
     '<div class="banner-strip">' + list.slice(0, 14).map((w, i) =>
-      '<button class="car-thumb' + (i === 0 ? ' sel' : '') + '" data-play="' + VIDEOS.indexOf(w) + '"' +
-      '><img src="' + esc(w.poster || w.video) + '" alt="" loading="lazy"></button>').join('') + '</div>' +
+      '<button class="car-thumb' + (i === 0 ? ' sel' : '') + '" data-play="' + VIDEOS.indexOf(w) + '" data-pv="' + VIDEOS.indexOf(w) + '"' +
+      '><img src="' + esc(cardImg(w) || '') + '" alt="" loading="lazy"></button>').join('') + '</div>' +
     '</section>'
   );
 }
 
-/* ---------------- hover preview (v6 fixed) ---------------- */
+/* ---------------- hover preview (v6 fixed · v7 strip thumbs) ---------------- */
 function bindHoverPreview() {
   if (!(window.RK_CONFIG || {}).galleryHoverPlay) return;
   $$('.vcard-thumb').forEach((thumb) => {
@@ -448,7 +517,7 @@ function bindHoverPreview() {
       hv.muted = true;
       hv.loop = true;
       hv.playsInline = true;
-      hv.preload = 'auto';            // v6 fix: start buffering the moment of first hover
+      hv.preload = 'auto';            // start buffering the moment of first hover
       hv.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;');
       hv.addEventListener('playing', () => showSpin(false));
       hv.addEventListener('waiting', () => showSpin(true));
@@ -463,7 +532,7 @@ function bindHoverPreview() {
       if (poster) poster.style.display = 'none';
       try { vid.currentTime = 0; } catch (e) {}
       vid.play().catch(() => {
-        // v6 fix: one retry with a 700ms delay (first-hover buffering hiccup)
+        // one retry with a 700ms delay (first-hover buffering hiccup)
         setTimeout(() => { if (!thumb.matches(':hover')) return; vid.play().catch(() => showSpin(false)); }, 700);
       });
     });
@@ -475,6 +544,26 @@ function bindHoverPreview() {
       hv.style.display = 'none';
     });
     // touch: tapping the thumb opens the lightbox (click handler already bound)
+  });
+  // v7: filmstrip thumbs (carousel + banner strips) hover-preview too — move
+  // the mouse over a strip thumbnail and that video runs right there, muted.
+  $$('.car-thumb[data-pv]').forEach((btn) => {
+    const v = VIDEOS[Number(btn.dataset.pv)];
+    if (!v || !v.video) return;
+    let hv = null;
+    const img = btn.querySelector('img');
+    btn.addEventListener('mouseenter', () => {
+      if (hv) { hv.style.display = ''; try { hv.currentTime = 0; } catch (e) {} hv.play().catch(() => {}); return; }
+      hv = document.createElement('video');
+      hv.src = v.video;
+      hv.muted = true; hv.loop = true; hv.playsInline = true; hv.preload = 'metadata';
+      hv.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;');
+      btn.appendChild(hv);
+      hv.play().catch(() => {});
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (hv) { hv.pause(); hv.style.display = 'none'; }
+    });
   });
 }
 
@@ -495,24 +584,41 @@ function isFullscreen() {
   return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
 }
 
-/* ---------------- lightbox ---------------- */
+/* ---------------- lightbox (videos AND graphic images) ---------------- */
+function thumbsFor(v) {
+  if (v.kind === 'graphic') return (v.images || []);
+  return (v.thumbs || []).slice(0, 4);
+}
 function openLb(i) {
   if (i < 0 || i >= VIDEOS.length) return;
   LB_INDEX = i;
   const v = VIDEOS[i];
+  const graphic = v.kind === 'graphic' || (!v.video && v.images && v.images.length);
   $('#lbTitle').textContent = v.title;
   const vid = $('#lbVideo');
-  vid.src = v.video;
-  if (v.poster) vid.setAttribute('poster', v.poster); else vid.removeAttribute('poster');
-  vid.play().catch(() => {});
+  const img = $('#lbImage');
+  if (graphic) {
+    // v7: image release — show the rendered design, slides in the thumb row
+    vid.style.display = 'none';
+    img.style.display = 'block';
+    img.src = (v.images && v.images[0]) || '';
+  } else {
+    img.style.display = 'none';
+    vid.style.display = 'block';
+    vid.src = v.video;
+    if (v.poster) vid.setAttribute('poster', v.poster); else vid.removeAttribute('poster');
+    vid.play().catch(() => {});
+  }
   $('#lbMeta').innerHTML =
-    '<span>' + esc(v.aspect || '?') + (v.fps ? ' · ' + v.fps + 'fps' : '') + '</span>' +
-    (v.duration ? '<span>· ' + fmtDur(v.duration) + '</span>' : '') +
+    '<span>' + esc(v.aspect || '?') + (v.fps && !graphic ? ' · ' + v.fps + 'fps' : '') + (graphic ? ' · graphic' : '') + '</span>' +
+    (v.duration && !graphic ? '<span>· ' + fmtDur(v.duration) + '</span>' : '') +
     '<span>· ' + fmtBytes(v.bytes) + '</span>' +
     '<span>· ' + esc(fmtDate(v.dateIso)) + '</span>' +
     '<span class="mono lb-id">· ' + esc(v.id) + '</span>';
-  $('#lbDownload').href = v.video;
-  $('#lbDownload').setAttribute('download', (v.title.replace(/[^\w-]+/g, '_').slice(0, 50) || v.id) + (v.video.match(/\.\w+$/) || ['.mp4'])[0]);
+  const mainUrl = graphic ? ((v.images && v.images[0]) || '') : v.video;
+  $('#lbDownload').href = mainUrl;
+  $('#lbDownload').setAttribute('download', (v.title.replace(/[^\w-]+/g, '_').slice(0, 50) || v.id) + (String(mainUrl).match(/\.\w+$/) || [graphic ? '.png' : '.mp4'])[0]);
+  $('#lbDownload').textContent = graphic ? '⬇ Download image' : '⬇ Download MP4';
   $('#lbRelease').href = v.rel.html_url;
   const extras = (v.rel.assets || []).filter((a) => a.name !== (v.video && v.video.split('/').pop()));
   const all = $('#lbReplay');
@@ -521,6 +627,19 @@ function openLb(i) {
     all.href = v.rel.html_url;
     all.textContent = '⬇ all ' + ((v.rel.assets || []).length) + ' files';
   } else { all.style.display = 'none'; }
+  // v7: slide/candidate picker — graphic slides or the video's designed thumbnails
+  const row = $('#lbThumbs');
+  const tset = thumbsFor(v);
+  if (tset.length > 1) {
+    row.innerHTML = tset.map((u, n) =>
+      '<button class="lb-thumb' + (n === 0 ? ' sel' : '') + '" data-src="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>').join('');
+    $$('#lbThumbs .lb-thumb').forEach((b) => b.addEventListener('click', () => {
+      $$('#lbThumbs .lb-thumb').forEach((x) => x.classList.toggle('sel', x === b));
+      const src = b.dataset.src;
+      if (graphic) { img.src = src; $('#lbDownload').href = src; }
+      else { vid.setAttribute('poster', src); }
+    }));
+  } else row.innerHTML = '';
   const list = filtered();
   $('#lbPrev').style.display = list.length > 1 ? '' : 'none';
   $('#lbNext').style.display = list.length > 1 ? '' : 'none';
@@ -529,10 +648,13 @@ function openLb(i) {
 }
 function closeLb() {
   const vid = $('#lbVideo');
+  const img = $('#lbImage');
   if (isFullscreen()) exitFullscreen();
   vid.pause();
   vid.removeAttribute('src');
   vid.load();
+  img.removeAttribute('src');
+  $('#lbThumbs').innerHTML = '';
   $('#lb').hidden = true;
   document.body.style.overflow = '';
   LB_INDEX = -1;
@@ -630,6 +752,8 @@ async function loadAll(refresh) {
         id,
         rel,
         thumbs: th,
+        kind: '',
+        images: [],
         video: video ? video.browser_download_url : null,
         bytes: video ? video.size : 0,
         poster: posterOf(rel) ? posterOf(rel).browser_download_url : null,
@@ -648,6 +772,18 @@ async function loadAll(refresh) {
         const meta = await enrichFromDone(v.rel);
         if (!meta) return;
         const o = meta.output || {};
+        // v7: graphic releases — the AI-designed image jobs (Design studio)
+        if (o.kind === 'graphic') {
+          v.kind = 'graphic';
+          v.images = imagesOf(v.rel);
+          const vidAsset = (v.rel.assets || []).find((a) => /\.(mp4|webm|mov|gif)$/i.test(a.name));
+          v.bytes = v.bytes || (v.rel.assets || []).reduce((s, a) => s + a.size, 0);
+          v.aspect = (o.width && o.height) ? ratioGuess(o.width, o.height) : (o.aspect || '');
+          v.duration = 0;
+          v.fps = '';
+          v.notes = meta.notes || meta.jobTitle || '';
+          return;
+        }
         v.aspect = o.aspect || (o.width && o.height ? (o.width > o.height ? '16:9' : o.width < o.height ? '9:16' : '1:1') : '');
         v.duration = Number(o.durationSeconds) || parseDurLike(meta.duration) || 0;
         v.fps = o.fps ? String(o.fps) : '';
@@ -656,7 +792,7 @@ async function loadAll(refresh) {
     }
     VIDEOS.forEach((v) => { v.cls = classify(v); });
     render();
-    toast(refresh ? 'Gallery refreshed — ' + VIDEOS.length + ' videos' : VIDEOS.length + ' videos loaded');
+    toast(refresh ? 'Gallery refreshed — ' + VIDEOS.length + ' renders' : VIDEOS.length + ' renders loaded');
   } catch (e) {
     status.className = 'gal-status';
     status.textContent = 'could not load releases: ' + e.message + ' — refresh or check the repo';

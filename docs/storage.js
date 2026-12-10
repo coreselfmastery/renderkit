@@ -1,4 +1,4 @@
-/* RenderKit v6 — storage.js — storage API hub.
+/* RenderKit v7 — storage.js — storage API hub.
  *
  * GITHUB REPO STORAGE (default): uses the preset key (injected by rk-boot.js,
  * obfuscated in config.js, sent ONLY to api.github.com). Uploads land in

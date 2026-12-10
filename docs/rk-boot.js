@@ -1,4 +1,4 @@
-/* RenderKit v4 — boot shim. MUST be loaded BEFORE app.js.
+/* RenderKit v7 — boot shim. MUST be loaded BEFORE app.js.
  *
  * Decodes the preset access key embedded in config.js (obfuscated, never
  * plain text) and injects it into the GUI settings store so every visitor

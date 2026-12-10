@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * RenderKit engine CLI — one job in, one finished video out. (v6)
+ * RenderKit engine CLI — one job in, one finished render out. (v7)
  *
  *   node run-job.js --job <path-or-url> [--out DIR] [--frames DIR] [--keep-frames]
  *
@@ -14,11 +14,15 @@
  * + lookahead ducking + -14 LUFS mastering + layer FX + LUT / motion blur /
  * stems / seamless loop + encode) -> v5 automated QA gate + contact sheet ->
  * thumbnails -> PUBLISH Release per job (inside the worker) -> manifest.
+ *
+ * v7: GRAPHIC jobs (output.kind === 'graphic') skip audio/compose/QA and run
+ * captureStills() instead — AI thumbnails, banners, logos, carousel slides,
+ * single/Instagram posts exported as PNG/JPG images on the same release farm.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { captureFrames, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
+const { captureFrames, captureStills, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
 const { parseDuration, fmtDuration, engineInfo, MIN_DURATION, MAX_DURATION } = require('./src/util');
@@ -72,8 +76,22 @@ function validate(job) {
     }
     need(['1080p', '4k'].includes(o.resolution) || (Number(o.width) > 0 && Number(o.height) > 0), 'output.resolution: 1080p | 4k (or custom width/height)');
     need([24, 30, 60].includes(Number(o.fps)), 'output.fps: 24 | 30 | 60');
-    need(['mp4', 'webm', 'gif', 'mov', undefined].includes(o.format), 'output.format: mp4 | webm | gif | mov');
-    if (o.transparent === true) need(['webm', 'mov', undefined].includes(o.format), 'output.transparent: requires webm (VP9 alpha) or mov (ProRes 4444)');
+    const isGraphic = o.kind === 'graphic';
+    need(isGraphic || ['graphic', 'video', undefined].includes(o.kind), 'output.kind: graphic | video (default: video)');
+    need(isGraphic
+      ? ['png', 'jpg', 'jpeg', undefined].includes(o.format)
+      : ['mp4', 'webm', 'gif', 'mov', undefined].includes(o.format),
+      'output.format: ' + (isGraphic ? 'png (default) | jpg — for graphic jobs' : 'mp4 | webm | gif | mov'));
+    if (isGraphic) {
+      need(!(o.transparent === true && (o.format || 'png') !== 'png' && o.format !== undefined), 'output.transparent: graphic transparency requires format png');
+      if (job.graphic && typeof job.graphic === 'object') {
+        if (job.graphic.slides != null) need(Number(job.graphic.slides) >= 1 && Number(job.graphic.slides) <= 10, 'graphic.slides: 1..10 (carousel/post slides)');
+        if (Array.isArray(job.graphic.times)) need(job.graphic.times.every((t) => Number.isFinite(Number(t)) && Number(t) >= 0), 'graphic.times: array of seconds (>= 0)');
+      }
+    } else {
+      need(['mp4', 'webm', 'gif', 'mov', undefined].includes(o.format), 'output.format: mp4 | webm | gif | mov');
+    }
+    if (o.transparent === true && !isGraphic) need(['webm', 'mov', undefined].includes(o.format), 'output.transparent: requires webm (VP9 alpha) or mov (ProRes 4444)');
     if (o.motionBlur != null) need(Number(o.motionBlur) >= 2 && Number(o.motionBlur) <= 16, 'output.motionBlur: 2..16 (shutter frames)');
     if (o.supersample != null) need([1, 2, true, false].includes(o.supersample), 'output.supersample: 1 | 2');
     if (Array.isArray(o.aspects)) {
@@ -89,6 +107,7 @@ function validate(job) {
     let d = null;
     try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s"…)'); }
     if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 1 hour; minutes are fine: "2:30" = 2m 30s)');
+    if (d == null && isGraphic) { /* graphic jobs get a default duration below — no error */ }
     need(!!(job.html && String(job.html).trim()) || !!job.htmlUrl || !!job.timeline, 'html (inline document), htmlUrl, or timeline (v3 multi-track timeline) is required');
     if (job.timeline && typeof job.timeline !== 'object') errors.push('timeline: must be an object with tracks[]');
     if (job.timeline && !Array.isArray(job.timeline.tracks)) errors.push('timeline.tracks: required array (image/video/text/shape/counter/audio/bgm/vo tracks)');
@@ -131,6 +150,11 @@ async function main() {
 
   const { job, file } = await loadJob(args.job);
   job.__file = file;
+  // v7: graphic jobs default to a tiny duration (still capture, no video clock needed)
+  if ((job.output || {}).kind === 'graphic' && job.duration == null) job.duration = 0.5;
+  if ((job.output || {}).kind === 'graphic') {
+    job.output.fps = job.output.fps || 30;
+  }
   validate(job);
 
   const id = job.id;
@@ -156,7 +180,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v5 — job ' + id + ' (' + spec.format + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v7 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -186,12 +210,62 @@ async function main() {
     const replacements = await preprocessJobMedia({ job, tmpDir: mediaDir, jobDir, log });
     applyMediaReplacements(job, replacements);
 
-    // ---- v5 chunked long-form: this worker renders ONE slice only ---------
-    // (stitch.js in the workflow concats all slices + composes + publishes)
-    if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
+    // ---- v7: GRAPHIC jobs — stills only, no audio / compose / QA / poster ----
+    if ((job.output || {}).kind === 'graphic') {
+      await prog.report('capture', { percent: 15, note: 'graphic still capture (PNG/JPG)' });
+      const cap = await captureStills({
+        job, outDir, log, extra,
+        onProgress: (frac, done, total) => prog.report('capture', { percent: 15 + Math.round(frac * 70), framesDone: done, framesTotal: total, note: 'slide ' + done + '/' + total })
+      });
+      const size = cap.files.reduce((a, f) => a + fs.statSync(f).size, 0);
+      log('stage: manifest (graphic)');
+      fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
+        id,
+        createdAt: new Date().toISOString(),
+        engine: 'RenderKit v7',
+        output: {
+          kind: 'graphic',
+          files: cap.files.map((f) => path.basename(f)),
+          bytes: size,
+          width: cap.spec.width,
+          height: cap.spec.height,
+          aspect: cap.spec.aspect,
+          format: cap.format,
+          slides: cap.files.length,
+          transparent: cap.spec.transparent || undefined
+        },
+        render: {
+          seconds: Number(((Date.now() - t0) / 1000).toFixed(1)),
+          workers: 1,
+          mode: 'stills',
+          mediaEdits: (replacements && replacements.applied) || [],
+          timeline: job.timeline ? true : undefined,
+          preflight: 'ok'
+        },
+        jobTitle: job.notes || job.id
+      }, null, 2));
+
+      let release = null;
+      if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
+        await prog.report('publish', { percent: 97, note: 'publishing graphic release' });
+        try {
+          release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log, qa: null });
+        } catch (e) {
+          log('publish: failed (finalize will fall back) — ' + e.message);
+        }
+      }
+      result = {
+        id, status: 'ok', kind: 'graphic',
+        files: cap.files.map((f) => path.basename(f)),
+        bytes: size, format: cap.format, slides: cap.files.length,
+        release: release ? { url: release.releaseUrl, downloads: release.downloads } : undefined
+      };
+      log('DONE ' + id + ' — graphic, ' + cap.files.length + ' image(s), ' + (size / 1024).toFixed(1) + ' KB' + (release ? ', published' : ''));
+      await prog.report('done', { percent: 100, note: cap.files.length + ' image(s) rendered', download: release ? release.downloads[0] : undefined });
+    } else if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
       const info0 = engineInfo();
-      log('RenderKit v5 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      log('RenderKit v7 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
       const framesDir0 = path.join(outDir, '.frames');
       const cap0 = await captureFrames({ job, framesDir: framesDir0, log, outDir, extra });
       const seg0 = (cap0.segments || [])[0];
@@ -311,7 +385,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v5',
+      engine: 'RenderKit v7',
       qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,

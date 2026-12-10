@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v6 — Gallery · every video the farm made · thumbs · carousel · banner</title>
+<title>RenderKit v7 — Gallery · every video + graphic the farm made · thumbs · carousel · banner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y2='28' width='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="g.css">
 </head>
@@ -12,7 +12,7 @@
 
 <header class="gal-head">
   <div class="gal-head-inner">
-    <a class="gal-brand" href="index.html"><span class="dot"></span>RenderKit <span class="v">v6</span></a>
+    <a class="gal-brand" href="index.html"><span class="dot"></span>RenderKit <span class="v">v7</span></a>
     <nav class="gal-nav">
       <a href="index.html">Studio ↗</a>
       <a href="gallery.html" class="active">Gallery</a>
@@ -27,7 +27,7 @@
   <section class="gal-hero">
     <div>
       <h1>Video Gallery</h1>
-      <p class="gal-sub">Every video the render farm has ever made — browse as shelves, thumbnail walls, a carousel or a single-post banner. Hover any card to autoplay a muted preview · click to play, download and ship. Public releases, no login, no tokens.</p>
+      <p class="gal-sub">Every video AND graphic the render farm has ever made — browse as shelves, thumbnail walls, an auto-playing carousel or a single-post banner. Hover any card to autoplay a muted preview · click to play, download and ship. AI-designed thumbnails, banners, logos, carousels and posts land here too — public releases, no login, no tokens.</p>
     </div>
     <div class="gal-stats" id="galStats">
       <div class="stat"><span class="stat-n" id="statCount">–</span><span class="stat-l">videos</span></div>
@@ -81,10 +81,12 @@
     </div>
     <div class="lb-stage" id="lbStage">
       <video id="lbVideo" controls playsinline></video>
+      <img id="lbImage" alt="" style="display:none">
       <button class="lb-nav prev" id="lbPrev" title="previous (←)">‹</button>
       <button class="lb-nav next" id="lbNext" title="next (→)">›</button>
     </div>
     <div class="lb-meta" id="lbMeta"></div>
+    <div class="lb-thumbs" id="lbThumbs"></div>
     <div class="lb-actions">
       <a class="lb-btn primary" id="lbDownload" download>⬇ Download MP4</a>
       <button class="lb-btn" id="lbCopyUrl">copy direct URL</button>
@@ -95,7 +97,7 @@
 </div>
 
 <footer class="gal-foot">
-  <span>RenderKit v6 — gallery · 4 view modes (shelves · thumbs · auto-rotating carousel · banner) · hover-preview · real fullscreen · mobile-ready · every render is a public GitHub Release (permanent, tokenless downloads)</span>
+  <span>RenderKit v7 — gallery · 4 view modes (shelves · thumbs · auto-playing carousel · banner) · real AI thumbnails + graphic releases · hover-preview · aspect-fit players · mobile-first · every render is a public GitHub Release (permanent, tokenless downloads)</span>
   <a href="index.html">back to the studio</a>
 </footer>
 

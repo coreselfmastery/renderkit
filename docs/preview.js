@@ -1,11 +1,13 @@
-/* RenderKit v6 — preview player.
+/* RenderKit v7 — preview player.
  * Scene mode: renders the form's HTML inside an iframe driven by the SAME
  * virtual-clock runtime as the render engine (docs/preview-runtime.js is
  * generated from engine/src/runtime.js), so play / pause / seek are exact.
  * Video mode: paste a video URL or drop a file — auto-probed, same timeline.
  * Bar: play/pause, frame-step, scrub timeline, mm:ss readout, aspect picker
  * (16:9/9:16/1:1), 1080p/4K, speed, audio + caption toggles, reload, and
- * v6 REAL fullscreen (Fullscreen API with webkit fallback + CSS fallback).
+ * REAL fullscreen (Fullscreen API with webkit fallback + CSS fallback).
+ * v7: full aspect table (4:5/21:9/3:4/2:1) + custom graphic sizes — the
+ * preview stage always matches the job's real canvas, video or graphic.
  */
 window.RKPreview = (function () {
   'use strict';
@@ -15,8 +17,14 @@ window.RKPreview = (function () {
   const VIEWPORTS = {
     '16:9': { w: 1920, h: 1080 },
     '9:16': { w: 1080, h: 1920 },
-    '1:1': { w: 1080, h: 1080 }
+    '1:1': { w: 1080, h: 1080 },
+    '4:5': { w: 1080, h: 1350 },
+    '3:4': { w: 1080, h: 1440 },
+    '21:9': { w: 2560, h: 1080 },
+    '2:1': { w: 2160, h: 1080 }
   };
+  // v7: custom graphic canvas (Design tab) — exact WxH preview
+  let CUSTOM = null;
 
   const st = {
     mode: 'scene',            // 'scene' | 'video'
@@ -46,7 +54,8 @@ window.RKPreview = (function () {
     return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
   }
   function spec(aspect, res) {
-    const vp = VIEWPORTS[aspect] || VIEWPORTS['16:9'];
+    // v7: custom graphic canvas wins when set (matches the engine's outputSpec)
+    const vp = CUSTOM || VIEWPORTS[aspect] || VIEWPORTS['16:9'];
     const dsf = res === '4k' ? 2 : 1;
     return { w: vp.w * dsf, h: vp.h * dsf, vp, dsf };
   }
@@ -114,9 +123,9 @@ window.RKPreview = (function () {
     const wrap = $id('pvStageWrap');
     const s = spec(st.aspect, st.res);
     const availW = (wrap.parentElement && wrap.parentElement.clientWidth) || wrap.clientWidth || 640;
-    // v6 mobile: smaller height budget on phones so the controls stay reachable
+    // v7 mobile: bigger portrait budget so reels fill the phone screen
     const maxH = window.innerWidth < 720
-      ? Math.min(Math.max(240, window.innerHeight * 0.5), 520)
+      ? Math.min(Math.max(300, window.innerHeight * 0.58), 600)
       : Math.min(Math.max(420, window.innerHeight * 0.78), 860);
     let w, h;
     const ar = s.vp.w / s.vp.h;
@@ -319,9 +328,16 @@ window.RKPreview = (function () {
   function loadScene(job, keepT) {
     st.job = job;
     st.mode = 'scene';
-    st.aspect = (job.output && job.output.aspect) || '16:9';
-    st.res = (job.output && job.output.resolution) || '1080p';
-    st.fps = Number((job.output && job.output.fps) || 30);
+    const o = (job && job.output) || {};
+    // v7: graphic/custom jobs carry exact width/height — preview at that canvas
+    CUSTOM = (o.kind === 'graphic' && Number(o.width) > 0 && Number(o.height) > 0)
+      ? { w: Number(o.width), h: Number(o.height) }
+      : (String(o.aspect) === 'custom' && Number(o.width) > 0 && Number(o.height) > 0)
+        ? { w: Number(o.width), h: Number(o.height) }
+        : null;
+    st.aspect = CUSTOM ? 'custom' : (o.aspect || '16:9');
+    st.res = (o.resolution) || '1080p';
+    st.fps = Number(o.fps || 30);
     st.dur = Math.max(0.5, Number(job.duration) || 6);
     if (!keepT) st.t = 0;
     st.t = clamp(st.t, 0, st.dur);

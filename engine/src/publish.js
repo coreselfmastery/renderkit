@@ -125,6 +125,15 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
        '- status: ' + (qa.ok ? 'PASS' : 'CHECK FAILED — see render.log'),
        ''].join('\n')
     : '';
+  const isGraphic = (job.output || {}).kind === 'graphic';
+  const headline = isGraphic
+    ? '**RenderKit v7 graphic** — job `' + job.id + '`\n\n' +
+      'Slides: ' + ((job.graphic && job.graphic.slides) || 1) + ' · ' + JSON.stringify(job.output || {}) + '\n\n' +
+      'Public permanent download below — no token needed.\n'
+    : '**RenderKit v7 render** — job `' + job.id + '`\n\n' +
+      'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
+      (qaLines ? qaLines + '\n' : '') +
+      'Public permanent download below — no token needed.\n';
   let rel;
   try {
     rel = await gh(token, '/repos/' + repo + '/releases/tags/' + tag);
@@ -136,10 +145,7 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
       body: JSON.stringify({
         tag_name: tag,
         name: 'renderkit · ' + notes,
-        body: '**RenderKit v5 render** — job `' + job.id + '`\n\n' +
-          'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
-          (qaLines ? qaLines + '\n' : '') +
-          'Public permanent download below — no token needed.\n',
+        body: headline,
         draft: false,
         prerelease: false
       })
@@ -151,7 +157,7 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          body: '**RenderKit v5 render** — job `' + job.id + '`\n\n' +
+          body: '**RenderKit v7 render** — job `' + job.id + '`\n\n' +
             'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
             qaLines + '\n' +
             'Public permanent download below — no token needed.\n'

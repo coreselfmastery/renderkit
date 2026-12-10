@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v6 — Agent Console (read me first)</title>
+<title>RenderKit v7 — Agent Console (read me first)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -27,7 +27,7 @@
 </head>
 <body>
 <header class="ag">
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v3</span> · agent console</div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v7</span> · agent console</div>
   <nav>
     <a href="index.html">GUI</a>
     <a href="agent.html" class="active-link">Agent docs</a>
@@ -38,7 +38,7 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v6 — the agent operating manual</h1>
+<h1>RenderKit v7 — the agent operating manual</h1>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
 <p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
@@ -144,15 +144,15 @@ bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)<
 <table>
 <tr><th>source</th><th>how</th><th>keyless?</th></tr>
 <tr><td>openverse</td><td>CC image search: <code>search:{query, source:"openverse", pick}</code></td><td>✓ default</td></tr>
-<tr><td>wikimedia <b>(v6)</b></td><td>CC images <b>+ CC FOOTAGE</b>: <code>search:{query, source:"wikimedia"}</code></td><td>✓</td></tr>
+<tr><td>wikimedia</td><td>CC images <b>+ CC FOOTAGE</b>: <code>search:{query, source:"wikimedia"}</code></td><td>✓</td></tr>
 <tr><td>picsum</td><td>deterministic random photography: <code>search:{query, source:"picsum"}</code></td><td>✓</td></tr>
 <tr><td>pollinations</td><td>AI generation: <code>gen:{prompt, w, h, seed}</code> (flux model)</td><td>✓</td></tr>
-<tr><td>openverse audio <b>(v6)</b></td><td>CC music/SFX search → BGM src (GUI Assets tab / <code>/audio</code>)</td><td>✓</td></tr>
+<tr><td>openverse audio</td><td>CC music/SFX search → BGM src (GUI Assets tab / <code>/audio</code>)</td><td>✓</td></tr>
 <tr><td>pixabay / unsplash / pexels</td><td>same <code>search:{…, source}</code> — repo secrets (farm) or GUI Settings keys (browser)</td><td>keys</td></tr>
 <tr><td>any URL / data: / repo path</td><td><code>src</code> directly</td><td>✓</td></tr>
 </table>
 
-<h2>5b · v6 power APIs (all keyless)</h2>
+<h2>5b · v6+ power APIs (all keyless)</h2>
 <table>
 <tr><th>capability</th><th>how</th><th>where</th></tr>
 <tr><td><b>voiceover</b></td><td><code>"vo": [{ "src": "tts:Hello world", "start": 0 }]</code> — the engine speaks it (any language: <code>tts-es:</code>, <code>tts-fr:</code>…), chunks + concats deterministically. GUI: Agent tab → Voiceover generator (drafts timed VO + captions).</td><td>job JSON / GUI</td></tr>
@@ -212,7 +212,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v6 · agent console — preset key · gallery · parallel · public downloads</span>
+  <span>RenderKit v7 · agent console — graphics + brand kit · preset key · gallery · parallel · public downloads</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>

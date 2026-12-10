@@ -1,7 +1,9 @@
-/* RenderKit v4 — agent-first GUI (vanilla JS, no dependencies)
+/* RenderKit v7 — agent-first GUI (vanilla JS, no dependencies)
  * v3: timeline JSON jobs, synth SFX names, stock+AI asset panel, live render
  * progress (progress/*.json), public release downloads, agentic console with
- * local commands + rkaction protocol. Keyless everything. */
+ * local commands + rkaction protocol. Keyless everything.
+ * v7: GRAPHIC jobs (Design studio — thumbnails/banners/logos/carousels/posts)
+ * + the Brand Kit (colors/typography/logo) wired into every builder. */
 (function () {
 'use strict';
 
@@ -129,7 +131,10 @@ function activateTab(name) {
   if (name === 'guide') loadGuide();
   if (name === 'assets') initAssetsTab();
   if (name === 'render') setTimeout(() => RKPreview.state && (RKPreview.state.lastRAF = 0), 0);
+  // v7: re-layout anything sized while hidden (preview stage, design stage)
+  window.dispatchEvent(new Event('resize'));
 }
+window.activateTabRK = activateTab;
 
 /* ---------------- dynamic rows ---------------- */
 const ROW_DEFS = {
@@ -271,6 +276,18 @@ function compilePreviewHtml(job) {
 }
 
 /* ---------------- job collect / validate / fill ---------------- */
+/* v7: graphic jobs (output.kind === 'graphic') round-trip through a hidden
+ * #fGraphic JSON field — the Design tab writes it, collectJob merges it back
+ * so the Render-tab submit path is identical for video and graphics. */
+function graphicState() {
+  const el = $('#fGraphic');
+  if (!el || !el.value.trim()) return null;
+  try { return JSON.parse(el.value); } catch (e) { return null; }
+}
+function setGraphicState(g) {
+  const el = $('#fGraphic');
+  if (el) el.value = g ? JSON.stringify(g) : '';
+}
 function collectJob() {
   const job = {
     id: $('#fId').value.trim(),
@@ -361,6 +378,16 @@ function collectJob() {
     if (gdName) job.publish.gdrive.filename = gdName;
     if (gdShare === 'off') job.publish.gdrive.share = false;
   }
+  // v7: graphic passthrough (Design tab) — output.kind/width/height/format/graphic
+  const g = graphicState();
+  if (g && g.output && g.output.kind === 'graphic') {
+    job.output = g.output;
+    if (g.graphic) job.graphic = g.graphic;
+    if (g.duration) job.duration = g.duration;
+    delete job.output.thumbnails;
+    delete job.audio;
+    delete job.captions;
+  }
   return job;
 }
 window.RK_GUI_COLLECT = collectJob;
@@ -368,6 +395,16 @@ window.RK_GUI_COLLECT = collectJob;
 function validateJob(job) {
   const errs = [];
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(job.id || '')) errs.push('id: required, [A-Za-z0-9._-], max 64 chars');
+  if ((job.output || {}).kind === 'graphic') {
+    // v7 graphic job: png/jpg stills at a fixed size — no video clock needed
+    const o = job.output;
+    if (!['png', 'jpg', 'jpeg', undefined].includes(o.format)) errs.push('graphic format must be png or jpg');
+    if (!(Number(o.width) >= 16 && Number(o.width) <= 7680 && Number(o.height) >= 16 && Number(o.height) <= 7680)) errs.push('graphic size: 16..7680 px each');
+    if (job.graphic && job.graphic.slides != null && !(job.graphic.slides >= 1 && job.graphic.slides <= 10)) errs.push('graphic.slides: 1..10');
+    if (!(job.html && job.html.trim()) && !job.htmlUrl && !job.timeline) errs.push('html document, htmlUrl, or timeline required');
+    if ((job.html || '').includes('<script') && !/<\/script>/i.test(job.html || '')) errs.push('html: unclosed <script> tag');
+    return errs;
+  }
   if (!['16:9', '9:16', '1:1', '4:5', '3:4', '21:9', '2:1', 'custom'].includes(job.output.aspect)) errs.push('aspect invalid');
   if (!['1080p', '4k'].includes(job.output.resolution)) errs.push('resolution invalid');
   if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
@@ -401,6 +438,10 @@ function fillForm(job) {
     $('#fFps').value = String(job.output.fps || 30);
     $('#fFormat').value = job.output.format || 'mp4';
   }
+  // v7: graphic job state round-trip
+  setGraphicState((job.output && job.output.kind === 'graphic')
+    ? { output: job.output, graphic: job.graphic || null, duration: job.duration || 0.5 }
+    : null);
   const th = job.output && job.output.thumbnails;
   $('#fThumbMode').value = th === true ? 'true' : (th && th.style) ? th.style : '';
   $('#fThumbTitle').value = (th && th.title) || '';
@@ -1062,7 +1103,7 @@ async function loadGuide() {
  * AGENT CONSOLE (agentic harness — local commands + optional model)
  * =================================================================== */
 const HELP_TEXT =
-'**RenderKit Agent Console v6** — agentic harness with a built-in keyless AI director.\n' +
+'**RenderKit Agent Console v7** — agentic harness with a built-in keyless AI director.\n' +
 'Local commands (no AI endpoint needed):\n' +
 '`/help` — this list\n' +
 '`/sfxlist` — all 34 synth sound names\n' +
@@ -1074,15 +1115,17 @@ const HELP_TEXT =
 '`/gen cinematic gold vault` — AI-generate images (keyless)\n' +
 '`/storage` — list your repo uploads (GitHub storage)\n' +
 '`/thumbs neon|viral|code|bold` — set thumbnail style on the job\n' +
+'`/design viral thumbnail: WHY BITCOIN WILL HIT $500K` — v7 GRAPHICS: drafts a thumbnail/banner/logo/carousel/post in the Design tab (AI or code template)\n' +
+'`/brand` — show the Brand Kit (colors · typography · logo)\n' +
 '`/timeline finance-doc` — load a full timeline preset into the Studio editor\n' +
 '`/timeline-list` — list the 10 presets\n' +
 '`/example v3-finance-doc` — load a full example job into the Render form\n' +
 '`/schema` — the job JSON cheat-sheet\n' +
-'`/build a 12s vertical reel about compound interest with word ticks` — local builder: drafts a complete timeline job\n' +
+'`/build a 12s vertical reel about compound interest with word ticks` — local builder: drafts a complete timeline job (graphics auto-route to /design)\n' +
 '`/progress` — live render progress table\n' +
 '`/done` — finished jobs + public download links\n' +
 '`/submit` — validate & submit the current job (the preset key does it automatically)\n' +
-'Any other message goes to the built-in keyless AI (Pollinations); a custom OpenAI-compatible endpoint (Settings) always wins. The model can also emit ```rkaction {"do":"..."} ``` blocks executed here: fill / search / video / voice / gen / timeline / thumbs / storage / submit.';
+'Any other message goes to the built-in keyless AI (Pollinations); a custom OpenAI-compatible endpoint (Settings) always wins. The model can also emit ```rkaction {"do":"..."} ``` blocks executed here: fill / search / video / voice / gen / timeline / thumbs / design / storage / submit.';
 
 function chatPush(role, html) {
   const box = $('#chatMsgs');
@@ -1269,12 +1312,38 @@ async function handleCommand(cmdline) {
         captions: [{ start: .2, end: 2.4, text: 'caption text' }],
         watermark: { text: '© me', position: 'bottom-right' },
         publish: { gdrive: { folderId: '…' } }
-      }, null, 1).slice(0, 3000) + '\n```';
+      }, null, 1).slice(0, 3000) + '\n```\n\n**v7 graphic job** (thumbnail / banner / logo / carousel / post / story — rendered as still PNG/JPG):\n```json\n' + JSON.stringify({
+        id: 'rk-mygraphic',
+        notes: 'design · thumbnail — MY BIG TITLE',
+        output: { kind: 'graphic', width: 1280, height: 720, fps: 30, format: 'png' },
+        graphic: { slides: 3 },
+        duration: 1.5,
+        html: '<!doctype html>…static design; slides marked data-slide="0..2"…',
+        background: '#000000',
+        settleMs: 400
+      }, null, 1) + '\n```';
     }
     case '/build': {
+      // v7: graphic requests (thumbnail/banner/logo/carousel/post) route to the Design studio
+      if (/\b(thumbnail|banner|logo|carousel|instagram post|ig post|single post|story cover|reel cover|twitter header|x header)\b/i.test(arg || '')) {
+        return handleCommand('/design ' + (arg || '').replace(/^\s*build\s+/i, ''));
+      }
       const job = localBuilder(arg || cmdline);
       fillForm(job);
       return 'drafted a complete **timeline job** from your description and loaded it into the form. Check the preview, adjust anything, then `/submit`.\n\n- aspect: ' + job.output.aspect + ' · duration: ' + job.duration + 's\n- tracks: ' + (job.timeline.tracks || []).length + ' · sfx: ' + (job.timeline.tracks || []).filter((t) => t.type === 'audio').length + ' · bgm: ' + ((job.timeline.tracks || []).some((t) => t.type === 'bgm') ? 'yes' : 'no');
+    }
+    case '/design': { // v7 — graphics: thumbnail/banner/logo/carousel/post/story
+      if (!window.RK_DESIGN_APPLY) return 'design.js not loaded';
+      if (!arg) return 'usage: /design viral thumbnail: WHY BITCOIN WILL HIT $500K — types: thumbnail · banner · logo · carousel · post · portrait · story · twitter';
+      const cfg = RK_DESIGN_APPLY(arg);
+      return 'drafted a **' + (cfg.type) + ' graphic** (' + cfg.style + ' style) in the Design tab — check the preview, then "→ Send to Render tab" or "▶ Render now". The AI director can also write these from any chat prompt (output.kind: "graphic").';
+    }
+    case '/brand': { // v7 — show the brand kit
+      const s = (window.RKBrand && RKBrand.summary && RKBrand.summary()) || '';
+      if (!window.RKBrand) return 'brand.js not loaded';
+      if (!s) { activateTab('brand'); return 'Brand Kit is empty — the Brand tab is open: set name, colors, fonts and logo. Every AI prompt, template and builder reads it automatically.'; }
+      activateTab('brand');
+      return '**Brand Kit (active)**\n' + s + '\n\nInjected into: AI-director prompts · Design-tab templates · the local builder — unless a prompt overrides it.';
     }
     case '/progress': { refreshProgressTable(); activateTab('jobs'); return 'opening the Jobs tab — live progress table'; }
     case '/done': { refreshJobs(); activateTab('jobs'); return 'opening the Jobs tab — done table has public ⬇ links'; }
@@ -1298,17 +1367,23 @@ function localBuilder(desc) {
   const durMatch = /(\d+(?:\.\d+)?)\s*(s|sec|seconds)\b/.exec(d);
   const dur = durMatch ? Math.min(60, Math.max(4, Number(durMatch[1]))) : 10;
   const topic = (desc || 'the story').replace(/\b(a|an|the)\b/gi, '').replace(/\b(fast|quick|vertical|reel|short)\b/gi, '').trim() || 'money';
+  // v7: brand kit drives the local builder's fonts + colors when active
+  const BR = (window.RKBrand && RKBrand.get()) || null;
+  const headingFont = (BR && BR.fonts && BR.fonts.heading) || 'Archivo Black';
+  const accentColor = (BR && BR.colors && BR.colors.accent) || '#7df9ff';
+  const primaryColor = (BR && BR.colors && BR.colors.primary) || '#7c5cff';
   const tl = {
-    background: '#05060a',
-    fonts: [{ family: 'Archivo Black', gfont: true }],
+    background: (BR && BR.colors && BR.colors.bg) || '#05060a',
+    fonts: [{ family: headingFont, gfont: true }],
     camera: { keyframes: [{ t: 0, zoom: 1 }, { t: dur, zoom: 1 + (fast ? 0.09 : 0.04), x: 0.04, y: -0.02 }] },
     parallax: fast ? 1.3 : 1,
     fx: { grain: 0.05, vignette: 0.45, letterbox: vertical ? 0 : 0.05 },
     tracks: [
       { type: 'image', search: { query: topic.slice(0, 60), source: 'openverse', pick: 0 }, start: 0, end: Math.min(dur, 6), z: -30, w: 1, fit: 'cover', kenburns: true },
-      { type: 'text', text: topic.toUpperCase().slice(0, 60), start: 0.3, end: dur * 0.45, kinetic: 'popWords', stagger: fast ? 0.06 : 0.1, style: { size: vertical ? 7 : 9, color: '#fff', family: 'Archivo Black', y: 0.4 } },
-      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: dur * 0.7, prefix: '$', style: { size: vertical ? 10 : 12, color: '#7df9ff', y: 0.63 } },
-      { type: 'text', text: 'watch till the end', start: dur * 0.55, end: dur - 0.2, kinetic: 'focus', stagger: 0.25, style: { size: 6, color: '#ffd54a', family: 'Archivo Black', y: 0.5 } },
+      { type: 'text', text: topic.toUpperCase().slice(0, 60), start: 0.3, end: dur * 0.45, kinetic: 'popWords', stagger: fast ? 0.06 : 0.1, style: { size: vertical ? 7 : 9, color: '#fff', family: headingFont, y: 0.4 } },
+      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: dur * 0.7, prefix: '$', style: { size: vertical ? 10 : 12, color: accentColor, y: 0.63 } },
+      { type: 'text', text: 'watch till the end', start: dur * 0.55, end: dur - 0.2, kinetic: 'focus', stagger: 0.25, style: { size: 6, color: '#ffd54a', family: headingFont, y: 0.5 } },
+      { type: 'shape', shape: 'underline', start: 0.5, end: dur * 0.45, style: { color: primaryColor, x: 0.5, y: 0.52, w: 0.4 } },
       { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.9 },
       ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.7 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.6 }] : []),
       { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.3 },
@@ -1319,7 +1394,7 @@ function localBuilder(desc) {
   const caps = [{ start: 0.3, end: Math.min(dur * 0.4, 3), text: topic.slice(0, 60) }];
   return {
     id: uid(), createdAt: new Date().toISOString(),
-    notes: 'agent build: ' + topic.slice(0, 40),
+    notes: 'agent build: ' + topic.slice(0, 40) + ((BR && RKBrand.hasBrand && RKBrand.hasBrand()) ? ' · brand kit' : ''),
     output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: topic.toUpperCase().slice(0, 30) } },
     duration: dur,
     timeline: tl,
@@ -1328,18 +1403,24 @@ function localBuilder(desc) {
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent — the built-in AI director of RenderKit v6 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
-  'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished video gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner).\n' +
+  'You are RenderKit Agent — the built-in AI director of RenderKit v7 (GitHub-rendered video + GRAPHICS). You can produce complete job JSONs AND drive the GUI with actions.\n' +
+  'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished render gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner) with real designed thumbnails.\n' +
+  'GRAPHIC JOBS (v7): for thumbnails, banners, logos, carousels, single/Instagram posts, stories, X headers — set output.kind: "graphic" (custom width/height for the exact canvas, format "png"|"jpg", transparent true for alpha logos), graphic.slides N for carousels, duration = slides * 0.5, and "html": one complete STATIC design document (no entrance animations — captured as stills at times). For multi-slide carousels mark each slide div with data-slide="0..N-1" (the engine switches them on the virtual clock). Graphic sizes: thumbnail 1280x720 · banner 1920x640 · logo 1024x1024 (or 512x512) · IG post 1080x1080 · portrait 1080x1350 · story 1080x1920 · X header 1500x500.\n' +
   'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
   'TRACK TYPES: image (src | search{query,source:openverse|wikimedia|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src — wikimedia CC footage works keyless, ask me to search), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo (src "tts:text" — KEYLESS synthesized voiceover in any language via tts-<lang>:).\n' +
   'SYNTH SOUNDS (keyless, no downloads): sfx: tick click pop snap blip typewriter hat whoosh whooshlong swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. BGM beds: bgm:dark (120bpm trap pulse), bgm:tense (cinematic), bgm:lofi (85bpm).\n' +
   'STOCK/AI APIs (all keyless unless noted): openverse images+audio, wikimedia images+VIDEO footage, picsum, pollinations AI images. Keyed (user keys in Settings): pexels, pixabay, unsplash.\n' +
   'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1|4:5|21:9, resolution, fps, format, thumbnails{count,style: bold|dark|neon|clean|minimal|viral|code,title}}, duration (seconds or "1m30s"), audio{vo[](src may be "tts:text"),bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
   'STORAGE: RKStorage uploads files to the repo (uploads/) with permanent raw URLs — use them as srcs.\n' +
-  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"storage"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
-  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, tts: voiceover with ducked BGM for explainers. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
-  'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block.';
+  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"design","desc":"viral thumbnail: TITLE"} (v7 graphics) or {"do":"storage"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
+  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, tts: voiceover with ducked BGM for explainers. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
+  'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block. When asked for a graphic (thumbnail/banner/logo/carousel/post), output a complete graphic job JSON (output.kind: "graphic") with the full static HTML design in ONE ```json block.';
 let chatHistory = [];
+/* v7: the brand kit rides along with every AI-director call */
+function systemPrompt() {
+  const b = (window.RKBrand && RKBrand.summary && RKBrand.summary()) || '';
+  return RK_SYSTEM_PROMPT + (b ? '\nBRAND KIT (active — use these colors/fonts/logo unless the prompt explicitly overrides): ' + b : '');
+}
 function renderChatMsg(role, content) {
   const div = document.createElement('div');
   div.className = 'msg ' + role;
@@ -1386,6 +1467,10 @@ async function executeAction(act) {
     case 'gen': return handleCommand('/gen ' + (act.prompt || 'abstract'));
     case 'timeline': return handleCommand('/timeline ' + (act.preset || 'finance-doc'));
     case 'thumbs': return handleCommand('/thumbs ' + (act.style || 'neon'));
+    case 'design': { // v7 — graphics studio action
+      const out = await handleCommand('/design ' + (act.desc || act.query || act.text || act.title || ''));
+      return out || 'design drafted in the Design tab';
+    }
     case 'storage': return handleCommand('/storage');
     case 'fill': {
       if (act.job) { fillForm(act.job); return 'job filled into the Render form — check the preview'; }
@@ -1417,7 +1502,7 @@ async function sendChat() {
     thinking.className = 'msg assistant'; thinking.textContent = '…';
     $('#chatMsgs').appendChild(thinking);
     try {
-      const reply = await RK_APIS.aiChat([{ role: 'system', content: RK_SYSTEM_PROMPT }].concat(chatHistory.slice(-12)), { temperature: 0.4 });
+      const reply = await RK_APIS.aiChat([{ role: 'system', content: systemPrompt() }].concat(chatHistory.slice(-12)), { temperature: 0.4 });
       thinking.remove();
       renderChatMsg('assistant', reply.content || '(empty reply)');
       chatHistory.push({ role: 'assistant', content: reply.content || '' });
@@ -1450,7 +1535,7 @@ async function sendChat() {
     const res = await fetch(settings.aiUrl.replace(/\/+$/, '') + '/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + settings.aiKey },
-      body: JSON.stringify({ model: settings.aiModel || 'gpt-4o-mini', temperature: 0.4, messages: [{ role: 'system', content: RK_SYSTEM_PROMPT }].concat(chatHistory.slice(-12)) })
+      body: JSON.stringify({ model: settings.aiModel || 'gpt-4o-mini', temperature: 0.4, messages: [{ role: 'system', content: systemPrompt() }].concat(chatHistory.slice(-12)) })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
     const data = await res.json();
@@ -1712,6 +1797,20 @@ window.RK_REF_NAME = function () { return (document.getElementById('fId') || {})
 
 /* v6: duration feed for the timeline editor */
 window.RK_GUI_DURATION = function () { try { return durFromInputs() || 60; } catch (e) { return 60; } };
+
+/* v7: Render-tab shortcut into the Design studio */
+(function () {
+  const b = document.getElementById('btnDesignPreset');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    activateTab('design');
+    const t = (document.getElementById('dzTitle') || {});
+    if (t && !t.value) {
+      t.value = (($('#fThumbTitle') || {}).value || ($('#fNotes') || {}).value || 'YOUR NEXT VIDEO').slice(0, 60);
+      if (window.RK_DESIGN_APPLY) RK_DESIGN_APPLY('thumbnail ' + t.value);
+    }
+  });
+})();
 
 /* ---------------- init ---------------- */
 $('#fId').value = uid();

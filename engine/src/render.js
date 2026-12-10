@@ -1,8 +1,10 @@
 'use strict';
 
 /**
- * Frame capture (v5): loads the job's HTML into headless Chromium and steps
- * virtual time frame by frame (0 .. duration).
+ * Frame capture (v5/v7): loads the job's HTML into headless Chromium and steps
+ * virtual time frame by frame (0 .. duration). v7 adds captureStills() —
+ * graphic jobs (thumbnails / banners / logos / carousels / posts) render
+ * still PNG/JPG images instead of video.
  *
  * Capture modes:
  *   - PIPE (default): per-worker JPEG buffers piped STRAIGHT into a
@@ -778,4 +780,91 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   return { total, fps, duration, spec, workers, segments: segFiles.sort(), mode: 'pipe' };
 }
 
-module.exports = { captureFrames, outputSpec, VIEWPORTS, ASPECTS, listSfxNames };
+/* ---------------------------------------------------------------------------
+ * v7: GRAPHIC capture — still images instead of video. Powers AI thumbnails,
+ * banners, logos, carousel slides and single/Instagram posts: the job's HTML
+ * (or compiled timeline) renders at chosen virtual times and exports PNG
+ * (alpha) or JPG files straight into outDir — publish picks them up as
+ * release assets, the gallery shows them as real image releases.
+ *
+ *   output.kind === 'graphic'   ·   job.graphic = { times[] | slides, format }
+ * ------------------------------------------------------------------------- */
+async function captureStills({ job, outDir, log, extra, onProgress }) {
+  const spec = outputSpec(job);
+  const g = (job.graphic && typeof job.graphic === 'object') ? job.graphic : {};
+  const imgFmt = (job.output.format === 'jpg' || job.output.format === 'jpeg' || g.format === 'jpg') ? 'jpg' : 'png';
+  const duration = clamp(parseDuration(job.duration), 0.05, 3600, 1);
+  let times = Array.isArray(g.times) ? g.times.map(Number).filter((x) => Number.isFinite(x) && x >= 0) : null;
+  if (!times || !times.length) {
+    const slides = Math.max(1, Math.min(10, Number(g.slides) || 1));
+    times = [];
+    for (let i = 0; i < slides; i++) times.push(duration * ((i + 0.5) / slides));
+  }
+  times = times.map((t) => Math.min(t, duration)).sort((a, b) => a - b);
+
+  fs.mkdirSync(outDir, { recursive: true });
+  const html = await fetchHtml(job);
+  const { chromium } = require('playwright');
+  const transparent = job.output.transparent === true && imgFmt === 'png';
+  const background = job.background || '#000000';
+  log('graphic: ' + spec.width + 'x' + spec.height + ' ' + imgFmt.toUpperCase() +
+      (transparent ? ' (alpha)' : '') + ' — ' + times.length + ' slide(s) @ t=' + times.map((t) => t.toFixed(2)).join(', ') + 's');
+  const browser = await chromium.launch({ args: launchArgs() });
+  const t0 = Date.now();
+  const files = [];
+  try {
+    const context = await browser.newContext({
+      viewport: { width: spec.viewport.w, height: spec.viewport.h },
+      deviceScaleFactor: spec.deviceScaleFactor
+    });
+    await context.addInitScript(VIRTUAL_RUNTIME);
+    await context.addInitScript(RK_HELPERS);
+    await context.addInitScript(bootstrapScript(job, extra));
+    await installLocalAssetRoutes(context, log);
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (e) => pageErrors.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error') pageErrors.push(m.text()); });
+    await page.setContent(html, { waitUntil: 'load', timeout: 120000 });
+    if (transparent) {
+      await page.addStyleTag({ content: 'html{background:transparent}body{background:transparent !important}' });
+    } else {
+      await page.addStyleTag({ content: 'html{background:' + background + '}' });
+    }
+    await settle(page, Math.min(Number(job.settleMs ?? 400), 30000));
+    for (let i = 0; i < times.length; i++) {
+      const t = times[i];
+      try { await page.evaluate(async (tt) => { await window.__RK__.setTime(tt); }, t); } catch (e) { /* static scene — fine */ }
+      const name = job.id + (times.length > 1 ? '-' + String(i + 1).padStart(2, '0') : '') + '.' + imgFmt;
+      const file = path.join(outDir, name);
+      let shotErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          await page.screenshot({
+            path: file,
+            type: imgFmt === 'jpg' ? 'jpeg' : 'png',
+            quality: imgFmt === 'jpg' ? spec.jpegQuality : undefined,
+            omitBackground: !!transparent,
+            animations: 'allow', caret: 'hide', timeout: 90000
+          });
+          shotErr = null;
+          break;
+        } catch (e) {
+          shotErr = e;
+          if (attempt === 0) { log('still ' + (i + 1) + ' screenshot timeout — retrying'); await page.waitForTimeout(2000); }
+        }
+      }
+      if (shotErr) throw new Error('still ' + (i + 1) + ' screenshot failed: ' + shotErr.message);
+      files.push(file);
+      log('still ' + (i + 1) + '/' + times.length + ' @ t=' + t.toFixed(2) + 's -> ' + name + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
+      if (onProgress) onProgress((i + 1) / times.length, i + 1, times.length);
+    }
+    if (pageErrors.length) log('graphic page errors (first 5): ' + pageErrors.slice(0, 5).join(' | ').slice(0, 600));
+  } finally {
+    await browser.close().catch(() => {});
+  }
+  log('stills done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's — ' + files.length + ' image(s)');
+  return { files, spec, times, format: imgFmt, workers: 1, mode: 'stills', total: files.length, duration: times[times.length - 1] || duration, segments: [] };
+}
+
+module.exports = { captureFrames, captureStills, outputSpec, VIEWPORTS, ASPECTS, listSfxNames };

@@ -16,7 +16,8 @@
       "type": "object",
       "required": ["aspect", "resolution", "fps"],
       "properties": {
-        "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1"], "description": "16:9 horizontal, 9:16 vertical (reels/shorts), 1:1 square" },
+        "kind": { "enum": ["video", "graphic"], "description": "video (default) | graphic — v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets" },
+      "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1"], "description": "16:9 horizontal, 9:16 vertical (reels/shorts), 1:1 square" },
         "resolution": { "type": "string", "enum": ["1080p", "4k"], "description": "1080p or 4k (2160p) in the chosen aspect" },
         "fps": { "type": "integer", "enum": [24, 30, 60] },
         "format": { "type": "string", "enum": ["mp4", "webm", "gif"], "default": "mp4", "description": "mp4 = H.264/AAC faststart; webm = VP9+Opus; gif = animated palette loop" },

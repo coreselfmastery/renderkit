@@ -1,4 +1,4 @@
-/* RenderKit v6 — voiceover.js — voiceover generator + reference-video timestamp tool.
+/* RenderKit v7 — voiceover.js — voiceover generator + reference-video timestamp tool.
  *
  * 1) VOICEOVER GENERATOR (keyless): paste a script → the engine speaks it at
  *    render time with "tts:" sources (engine/src/sfx.js — Google TTS chunks +

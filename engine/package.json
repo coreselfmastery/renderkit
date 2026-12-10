@@ -1,8 +1,8 @@
 {
   "name": "renderkit-engine",
-  "version": "4.0.0",
+  "version": "7.0.0",
   "private": true,
-  "description": "RenderKit v4 engine: template-free parallel video rendering (piped FFmpeg capture, preflight smoke check, alpha WebM, audio-DSP bridge, deterministic rk runtime, LUT grading, loudnorm mastering, per-job release publish)",
+  "description": "RenderKit v7 engine: template-free parallel video rendering (piped FFmpeg capture, preflight smoke check, alpha WebM, audio-DSP bridge, deterministic rk runtime, LUT grading, loudnorm mastering, per-job release publish) + v7 GRAPHIC stills (AI thumbnails, banners, logos, carousels, single/Instagram posts as PNG/JPG)",
   "main": "run-job.js",
   "engines": {
     "node": ">=18"

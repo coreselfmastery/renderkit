@@ -1,6 +1,6 @@
-# RenderKit v6 — Agent Capability Spec (one-fetch)
+# RenderKit v7 — Agent Capability Spec (one-fetch)
 
-RenderKit v6 is a deterministic, zero-template, zero-AI-model video rendering
+RenderKit v7 is a deterministic, zero-template, zero-AI-model video + GRAPHICS rendering
 engine that runs entirely on GitHub Actions runners. Every render is bit-for-bit
 reproducible, frame-exact, and publishes itself as a public GitHub Release.
 
@@ -11,18 +11,51 @@ does this for you), or open the Studio and press Render.
 Result: done/<id>.json + progress/<id>.json (poll) + a public Release with
 permanent download URLs (no token).
 
-# V6 CAPABILITIES (new — all keyless unless noted)
+# V7 CAPABILITIES (new — all keyless unless noted)
+
+- GRAPHIC JOBS (output.kind: "graphic"): still-image renders — AI thumbnails
+  (1280x720), web/channel banners (1920x640), logos (1024x1024 / 512x512,
+  transparent alpha PNG), Instagram posts (1080x1080), portrait posts and
+  carousels (1080x1350, graphic.slides 1..10), stories (1080x1920), X/Twitter
+  headers (1500x500). Job shape: { id, notes, output: { kind: "graphic",
+  width, height, fps: 30, format: "png"|"jpg", transparent?: true }, graphic:
+  { slides } | { times: [s] }, duration: slides*0.5, html: "<!doctype
+  html>…STATIC design…", background }. The html must be static (no entrance
+  animations); for carousels mark each slide div data-slide="0..N-1" — the
+  engine switches slides on the virtual clock and exports one PNG/JPG per
+  slide as public release assets. DONE marker: done/<id>.json has
+  output.kind === "graphic".
+- DESIGN STUDIO (GUI): the Design tab builds graphic jobs — type presets,
+  title/sub/badge inputs, styles (viral/bold/neon/clean/dark/code), ✦ AI
+  generate (keyless, brand-aware) or ⚡ local code template, live preview at
+  the exact canvas, then "Send to Render tab" / "Render now".
+- BRAND KIT (GUI + agent): name, tagline, palette (primary/accent/bg/text),
+  heading+body fonts, logo URL — stored in the browser, injected into every
+  AI-director prompt, design template and the local builder. Console:
+  /brand shows it; RKBrand.summary() reads it.
+- GALLERY (v7): graphic releases display as real image releases with a
+  "Designed graphics" shelf; video cards prefer the AI-styled thumbnail
+  candidates (bold-1.jpg…); the carousel AUTOPLAYS a muted looping preview
+  (sound button / player controls unmute); hover any card or filmstrip thumb
+  to run a muted preview; the lightbox shows graphic slides + designed
+  thumbnails in a picker row; players are ASPECT-FIT (vertical reels fill
+  the height — no letterbox bars, no center-crops, nothing cut off on phones).
+- MOBILE-FIRST UI (v7): toolbar/filters scroll inside their rows instead of
+  pushing the page wider than the phone; all players aspect-fit; the studio
+  form no longer overflows 390px viewports.
+
+# V6 CAPABILITIES (all keyless unless noted)
 
 - VOICEOVER: audio.vo/timeline vo src "tts:<text>" is SYNTHESIZED by the
   engine (Google-TTS chunks + ffmpeg concat, deterministic, any language via
   "tts-<lang>:<text>" e.g. tts-es:tts-de:). No keys, no downloads.
-  In the GUI: Agent tab → the "v6 Voiceover generator" panel drafts timed
+  In the GUI: Agent tab → the "Voiceover generator" panel drafts timed
   VO + captions from a script.
 - STOCK FOOTAGE (video): Wikimedia Commons CC footage is searchable keyless —
   GUI Assets tab → "Stock FOOTAGE" (also /video <query> in the console);
   picked clips become timeline video tracks (filmstrip + audio auto-extract).
   Pexels/Pixabay video search unlocks with a free key (Settings → API keys).
-- STOCK IMAGES: sources openverse | wikimedia (v6, keyless) | picsum |
+- STOCK IMAGES: sources openverse | wikimedia (keyless) | picsum |
   pollinations (AI) | pexels | pixabay | unsplash (last three keyed).
   timeline image tracks accept search: {query, source, pick}.
 - STOCK AUDIO: Openverse CC audio search (keyless) → BGM tracks.
@@ -34,7 +67,7 @@ permanent download URLs (no token).
 - STUDIO TIMELINE EDITOR (visual): drag clips, trim edges, drop media files,
   import/export JSON, AI natural-language edits — all on the Studio tab,
   two-way synced with the timeline JSON.
-- LONG VIDEO + TIMESTAMPS: GUI Audio card → "v6 Reference video": load a long
+- LONG VIDEO + TIMESTAMPS: GUI Audio card → "Reference video": load a long
   video (URL/file), mark timestamps, grab frames → uploads to repo storage →
   becomes timeline image tracks. Auto-fill every N seconds too.
 - STORAGE: uploads land in uploads/ in the repo with permanent

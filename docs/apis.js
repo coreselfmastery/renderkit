@@ -1,4 +1,4 @@
-/* RenderKit v6 — apis.js — the unified API hub.
+/* RenderKit v7 — apis.js — the unified API hub.
  *
  * Every stock / AI / voice / storage API the studio can call, in one place.
  * KEYLESS providers work for anyone with zero setup:

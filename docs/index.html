@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v6 — zero-setup video studio · AI director · stock footage · tts: voiceover · storage · gallery</title>
+<title>RenderKit v7 — zero-setup video + graphics studio · AI director · brand kit · stock footage · tts: voiceover · storage · gallery</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v6</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v7</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
     <button data-tab="studio">Studio</button>
+    <button data-tab="design">Design</button>
+    <button data-tab="brand">Brand</button>
     <button data-tab="assets">Assets</button>
     <button data-tab="jobs">Jobs</button>
     <button data-tab="guide">Guide</button>
@@ -30,11 +32,16 @@
 <!-- ============ RENDER TAB ============ -->
 <section id="tab-render">
   <div id="keylessBanner" class="keyless-banner" hidden>
-    <b>v6 — the access key is preset. Just build and press Render.</b>
-    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job, powers repo storage uploads and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with 4 view modes + hover-preview + play + download.</span>
+    <b>v7 — the access key is preset. Just build and press Render.</b>
+    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job, powers repo storage uploads and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with 4 view modes + hover-preview + play + download. v7 adds the <b>Design studio</b> (AI thumbnails · banners · logos · carousels · posts) and the <b>Brand Kit</b> (colors + typography).</span>
   </div>
 
   <div class="v5-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
+    <span class="tagv3">v7 · GRAPHIC jobs — AI thumbnails · banners · logos · carousels · IG posts</span>
+    <span class="tagv3">v7 · Brand Kit — colors · typography · logo, baked into AI + templates</span>
+    <span class="tagv3">v7 · mobile-first UI — aspect-fit reels, nothing cut off</span>
+    <span class="tagv3">v7 · gallery: real designed thumbnails + image releases</span>
+    <span class="tagv3">v7 · carousel + lightbox autoplay muted previews</span>
     <span class="tagv3">v6 · built-in AI director (keyless)</span>
     <span class="tagv3">v6 · stock FOOTAGE search — wikimedia keyless</span>
     <span class="tagv3">v6 · tts: voiceover — any language, zero keys</span>
@@ -42,7 +49,6 @@
     <span class="tagv3">v6 · Studio timeline editor — drag · trim · drop files</span>
     <span class="tagv3">v6 · long-video timestamp frame grabs</span>
     <span class="tagv3">v6 · gallery: thumbs · carousel · banner views</span>
-    <span class="tagv3">v6 · real fullscreen · mobile-ready UI</span>
     <span class="tagv3">v6 · thumbnail styles: viral · code</span>
     <span class="tagv3">v5 · words[] captions · 90+ foley · shaders · QA gate</span>
   </div>
@@ -78,10 +84,12 @@
               <button class="btn small" data-preset="16:9,1080p,30">YouTube 16:9</button>
               <button class="btn small" data-preset="9:16,1080p,30">Reel 9:16</button>
               <button class="btn small" data-preset="16:9,4k,60">4K 60</button>
+              <button class="btn small" id="btnDesignPreset">→ Design a thumbnail/banner/logo</button>
             </span></div>
           <div class="field"><label>Load example</label>
             <select id="fExample">
               <option value="">— pick an example —</option>
+              <option value="v7-graphic-thumbnail">v7-graphic-thumbnail (GRAPHIC/PNG stills)</option>
               <option value="hello-gradient">hello-gradient (CSS/captions)</option>
               <option value="promo-vertical">promo-vertical (layers/audio)</option>
               <option value="threejs-cube">threejs-cube (WebGL/CDN)</option>
@@ -100,8 +108,9 @@
         </div>
         <div class="row">
           <div class="field"><label>Thumbnails (v3 — multiple candidates)</label>
-            <select id="fThumbMode"><option value="">off</option><option value="true">on — 4 bold candidates</option><option value="dark">on — dark style</option><option value="neon">on — neon style</option><option value="clean">on — clean style</option><option value="minimal">on — minimal style</option><option value="viral">on — VIRAL style (v6)</option><option value="code">on — CODE style (v6)</option></select></div>
+            <select id="fThumbMode"><option value="">off</option><option value="true">on — 4 bold candidates</option><option value="dark">on — dark style</option><option value="neon">on — neon style</option><option value="clean">on — clean style</option><option value="minimal">on — minimal style</option><option value="viral">on — VIRAL style</option><option value="code">on — CODE style</option></select></div>
           <div class="field"><label>Thumb title (uses notes if empty)</label><input id="fThumbTitle" placeholder="THE MONEY MACHINE" style="width:220px"></div>
+          <input id="fGraphic" type="hidden" aria-hidden="true">
         </div>
       </div>
 
@@ -138,7 +147,7 @@
             <div id="rowsVo" class="dyn-rows"></div>
             <button class="btn small" data-add="vo">+ vo track</button>
 
-            <h3 style="margin-top:16px">v6 Voiceover generator — keyless <span style="font-weight:400;font-size:12px;color:var(--muted)">paste a script → timed tts: tracks + captions, any language</span></h3>
+            <h3 style="margin-top:16px">Voiceover generator — keyless <span style="font-weight:400;font-size:12px;color:var(--muted)">paste a script → timed tts: tracks + captions, any language</span></h3>
             <div class="field"><label>VO script</label>
               <textarea id="voScript" class="code small" placeholder="The market crashed in 1987. Nobody saw it coming. But three traders did…"></textarea></div>
             <div class="row" style="margin-top:8px">
@@ -169,7 +178,7 @@
               <div class="field"><label>threshold</label><input id="fDuckTh" type="number" step="0.005" min="0.001" max="1" value="0.02" style="width:80px"></div>
             </div>
 
-            <h3 style="margin-top:16px">v6 Reference video — long video + timestamps <span style="font-weight:400;font-size:12px;color:var(--muted)">load a long video, grab frames at exact timestamps → uploaded image tracks</span></h3>
+            <h3 style="margin-top:16px">Reference video — long video + timestamps <span style="font-weight:400;font-size:12px;color:var(--muted)">load a long video, grab frames at exact timestamps → uploaded image tracks</span></h3>
             <div id="refPanel">
               <div class="row">
                 <div class="field" style="flex:1"><label>video URL (YouTube-d/LONG MP4/WebM)</label><input id="refUrl" class="mono" placeholder="https://…/long-video.mp4"></div>
@@ -341,8 +350,7 @@
   <div class="grid">
     <div class="col" style="flex:1.25">
       <div class="card">
-        <h2>Studio — multi-track timeline <span class="tagv3">v6: visual editor (drag · trim · drop · AI edits) · camera · parallax · kinetic type · beat-sync</span></h2>
-        <p class="hint" style="margin:2px 0 10px">The timeline is the fast path to cinematic videos: <b>text / image / video / shape / counter / audio / bgm / vo tracks</b> with gaps, z-depth parallax, 2.5D camera keyframes, kenburns, 8 kinetic-typography modes, 9 film transitions — compiled to the exact same engine the render farm runs. v6 adds a <b>visual editor</b>: drag clips, trim edges, drop media files, import/export, and AI edits in plain language.</p>
+        <h2>Studio — multi-track timeline <span class="tagv3">visual editor (drag · trim · drop · AI edits) · camera · parallax · kinetic type · beat-sync</span></h2>
         <div class="studio-presets">
           <label>Style presets (click loads a full timeline into the editor):</label>
           <div>
@@ -386,6 +394,99 @@
   </div>
 </section>
 
+<!-- ============ DESIGN TAB (v7 graphics studio) ============ -->
+<section id="tab-design" hidden>
+  <div class="card dz-card">
+    <h2>Design — AI graphics studio <span class="tagv3">v7 · thumbnails · banners · logos · carousels · single/IG posts · stories</span></h2>
+    <p class="hint" style="margin:2px 0 12px">The same farm that renders videos now renders <b>still graphics with code</b>: pick a type, write a title, hit <b>✦ AI generate</b> (keyless, brand-aware) or <b>⚡ local template</b>, then send it to the render farm — it lands as public <b>PNG/JPG release files</b> and shows up in the Gallery with a real designed thumbnail. Multi-slide carousels export one image per slide (alpha PNG for logos).</p>
+    <div class="row">
+      <div class="field"><label>Type</label><select id="dzType"></select></div>
+      <div class="field" id="dzSlidesWrap" hidden><label>Slides</label><input id="dzSlides" type="number" min="1" max="10" value="3" style="width:80px"></div>
+      <div class="field" id="dzCustomWrap" hidden><label>W × H (16..7680)</label><span><input id="dzW" type="number" value="1080" style="width:86px"> <input id="dzH" type="number" value="1080" style="width:86px"></span></div>
+      <div class="field"><label>Style</label><select id="dzStyle"></select></div>
+      <div class="field"><label>Format</label><select id="dzFmt"><option value="png">PNG (default)</option><option value="jpg">JPG</option></select></div>
+      <div class="field"><label>Seed</label><input id="dzSeed" type="number" value="42" style="width:86px"></div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1;min-width:220px"><label>Title — the big text</label><input id="dzTitle" placeholder="WHY BITCOIN WILL HIT $500K"></div>
+      <div class="field" style="flex:1;min-width:180px"><label>Subtext</label><input id="dzSub" placeholder="the 3 charts nobody shows you"></div>
+      <div class="field"><label>Badge / kicker</label><input id="dzBadge" placeholder="EP. 07 — FINANCE" style="width:150px"></div>
+    </div>
+    <div class="row">
+      <button class="btn small primary" id="dzGenerate">✦ AI generate</button>
+      <button class="btn small" id="dzTemplate">⚡ Local template</button>
+      <button class="btn small" id="dzRoll">↻ re-roll</button>
+      <span class="hint" id="dzSizeInfo">1280 × 720</span>
+      <span class="hint" id="dzBrandNote"></span>
+    </div>
+    <div class="dz-stage-wrap"><div class="dz-stage" id="dzStage"><iframe id="dzFrame" title="design preview" style="border:0;background:#000"></iframe></div></div>
+    <div class="hint" id="dzStatus">AI designs and code templates both render pixel-perfect through the same engine — what you see is what downloads.</div>
+    <div class="row">
+      <button class="btn small" id="dzSend">→ Send to Render tab</button>
+      <button class="btn small primary" id="dzNow">▶ Render now</button>
+    </div>
+    <details>
+      <summary>Design HTML — edit freely, then re-preview</summary>
+      <div class="inner">
+        <textarea id="dzHtml" class="code tall" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn small" id="dzPreviewHtml">↻ re-preview the HTML above</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ BRAND TAB (v7 brand kit) ============ -->
+<section id="tab-brand" hidden>
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <h2>Brand Kit <span class="tagv3">v7 · colors · typography · logo</span></h2>
+        <p class="hint" style="margin:2px 0 12px">One identity for every render: the AI director, the Design tab templates and the local builder read this automatically — colors, heading/body fonts and logo end up in your videos, thumbnails, banners and logos. Stored in this browser only (localStorage).</p>
+        <div class="row">
+          <div class="field" style="flex:1;min-width:180px"><label>Brand name</label><input id="bkName" placeholder="CORESELF"></div>
+          <div class="field" style="flex:1;min-width:180px"><label>Tagline</label><input id="bkTagline" placeholder="master the craft"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Primary</label><input type="color" id="bkPrimary" style="width:64px;height:36px;padding:2px"></div>
+          <div class="field"><label>Accent</label><input type="color" id="bkAccent" style="width:64px;height:36px;padding:2px"></div>
+          <div class="field"><label>Background</label><input type="color" id="bkBg" style="width:64px;height:36px;padding:2px"></div>
+          <div class="field"><label>Text</label><input type="color" id="bkText" style="width:64px;height:36px;padding:2px"></div>
+        </div>
+        <div id="bkPalettes" class="bk-palettes"></div>
+        <div class="row">
+          <div class="field" style="flex:1;min-width:180px"><label>Heading font</label><select id="bkFontHeading"></select></div>
+          <div class="field" style="flex:1;min-width:180px"><label>Body font</label><select id="bkFontBody"></select></div>
+        </div>
+        <div class="row">
+          <div class="field" style="flex:2;min-width:220px"><label>Logo URL — repo storage or any https</label><input id="bkLogoUrl" class="mono" placeholder="https://…/logo.png"></div>
+          <button class="btn small" id="bkUpload">⬆ Upload logo</button>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="bkSave">Save brand kit</button>
+          <button class="btn" id="bkReset">Reset</button>
+          <button class="btn" id="bkCopy">Copy CSS vars</button>
+        </div>
+        <div class="hint" id="bkStatus"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>Preview</h2>
+        <div id="bkStrip" class="bk-strip"></div>
+        <div id="bkSpecimen" class="bk-specimen">
+          <div class="bk-spec-h">Aa Bb Cc — heading</div>
+          <div class="bk-spec-b">Aa Bb Cc — body 0123456789 — the quick brown fox</div>
+        </div>
+        <h3 style="margin-top:16px">Logo</h3>
+        <div id="bkLogoPrev" class="bk-logo-prev"></div>
+        <p class="hint">Everything renders with these values: video timelines (text + emphasis colors + fonts), AI scenes, graphic templates, thumbnails, banners and logos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ASSETS TAB ============ -->
 <section id="tab-assets" hidden>
   <div class="grid">
@@ -399,7 +500,7 @@
           <button class="btn primary" id="stGo">Search</button>
         </div>
         <div id="stResults" class="asset-grid"></div>
-        <p class="hint">In the render farm, image tracks use <code>search: {query, source, pick}</code> — the engine downloads &amp; processes it (wikimedia is v6-new and keyless). Pexels/Pixabay/Unsplash activate with your key (Settings → API keys, GUI) or repo secrets (farm).</p>
+        <p class="hint">In the render farm, image tracks use <code>search: {query, source, pick}</code> — the engine downloads &amp; processes it (wikimedia is keyless). Pexels/Pixabay/Unsplash activate with your key (Settings → API keys, GUI) or repo secrets (farm).</p>
       </div>
       <div class="card">
         <h2>AI image generation <span class="tagv3">keyless — pollinations</span></h2>
@@ -415,7 +516,7 @@
     </div>
     <div class="col">
       <div class="card">
-        <h2>Stock FOOTAGE — v6 video search <span class="tagv3">wikimedia keyless · pexels/pixabay with key</span></h2>
+        <h2>Stock FOOTAGE — video search <span class="tagv3">wikimedia keyless · pexels/pixabay with key</span></h2>
         <div class="row">
           <div class="field"><label>query</label><input id="svQuery" placeholder="aerial city drone sunset" style="width:300px"></div>
           <div class="field"><label>source</label>
@@ -426,7 +527,7 @@
         <p class="hint">Click a clip → adds a <b>timeline video track</b> (filmstrip-extracted, audio included). Keyless by default via Wikimedia Commons.</p>
       </div>
       <div class="card">
-        <h2>Stock AUDIO — v6 CC music &amp; SFX <span class="tagv3">openverse audio · keyless</span></h2>
+        <h2>Stock AUDIO — CC music &amp; SFX <span class="tagv3">openverse audio · keyless</span></h2>
         <div class="row">
           <div class="field"><label>query</label><input id="auQuery" placeholder="cinematic drums tension" style="width:300px"></div>
           <button class="btn primary" id="auGo">Search audio</button>
@@ -442,7 +543,7 @@
         <div id="bgmBank" class="sfx-bank"></div>
       </div>
       <div class="card">
-        <h2>Storage — v6 uploads <span class="tagv3">GitHub repo storage via the preset key</span></h2>
+        <h2>Storage — repo uploads <span class="tagv3">GitHub repo storage via the preset key</span></h2>
         <div class="row">
           <button class="btn primary" id="btnStoreUpload">⬆ Upload image / video / audio</button>
           <span class="hint">permanent raw.githubusercontent URL — usable as any src</span>
@@ -545,7 +646,7 @@
     </div>
     <div class="col">
       <div class="card">
-        <h2>AI endpoint <span style="font-weight:400;color:var(--muted);font-size:12.5px">(optional — v6 has a keyless AI built in)</span></h2>
+        <h2>AI endpoint <span style="font-weight:400;color:var(--muted);font-size:12.5px">(optional — a keyless AI is built in)</span></h2>
         <div class="field"><label>Base URL (OpenAI-compatible)</label><input id="sAiUrl" placeholder="https://api.openai.com/v1" style="width:100%"></div>
         <div class="row" style="margin-top:10px">
           <div class="field"><label>Model</label><input id="sAiModel" placeholder="gpt-4o-mini" style="width:200px"></div>
@@ -555,7 +656,7 @@
         <p class="hint">Used only by the Agent console, called directly from your browser. <b>Leave empty</b> and the console uses the built-in keyless AI (Pollinations) — zero setup.</p>
       </div>
       <div class="card">
-        <h2>API keys — v6 stock &amp; media providers</h2>
+        <h2>API keys — stock &amp; media providers</h2>
         <div class="row">
           <div class="field"><label>Pexels</label><input id="key_pexels" type="password" placeholder="free key — pexels.com/api" style="width:220px"></div>
           <div class="field"><label>Pixabay</label><input id="key_pixabay" type="password" placeholder="free key — pixabay.com/api/docs" style="width:220px"></div>
@@ -574,7 +675,7 @@
 </main>
 
 <footer>
-  <span>RenderKit v6 — AI director · stock footage · tts: voiceover · storage · timeline editor · gallery (thumbs/carousel/banner) · real fullscreen · mobile-ready · deterministic farm · preset key · parallel</span>
+  <span>RenderKit v7 — AI director · graphics studio (thumbnails/banners/logos/carousels/posts) · brand kit · stock footage · tts: voiceover · storage · timeline editor · gallery (real thumbnails · carousel · banner) · mobile-first · deterministic farm · preset key · parallel</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>
@@ -590,6 +691,7 @@
 <script src="rk-boot.js"></script>
 <script src="apis.js"></script>
 <script src="storage.js"></script>
+<script src="brand.js"></script>
 <script src="voiceover.js"></script>
 <script src="timeline.js"></script>
 <script src="sfx.js"></script>
@@ -597,6 +699,7 @@
 <script src="preview.js"></script>
 <script src="timeline-editor.js"></script>
 <script src="studio.js"></script>
+<script src="design.js"></script>
 <script src="app.js"></script>
 <script src="v4.js"></script>
 </body>

@@ -91,6 +91,18 @@ a { color: var(--accent2); text-decoration: none; }
 .vcard[data-cls="9:16"] .vcard-thumb { aspect-ratio: 9 / 16; }
 .vcard[data-cls="1:1"] .vcard-thumb { aspect-ratio: 1 / 1; }
 .vcard-thumb img, .vcard-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* v7: graphic cards — design releases (no missing poster fallback art) */
+.vcard.graphic { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.vcard.graphic:hover { border-color: var(--accent); }
+.vcard-noimg {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 10px; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: .3px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, #0a0c12), color-mix(in srgb, var(--accent2) 40%, #0a0c12));
+}
+.vcard-slides {
+  position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, .62); backdrop-filter: blur(6px);
+  color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; z-index: 3;
+}
 .vcard-badge {
   position: absolute; top: 10px; left: 10px; background: rgba(0, 0, 0, .62); backdrop-filter: blur(6px);
   color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; letter-spacing: .3px;
@@ -131,17 +143,34 @@ a { color: var(--accent2); text-decoration: none; }
 .lb-close { background: var(--panel2); border: 1px solid var(--border2); color: var(--text); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 14px; }
 .lb-close:hover { border-color: var(--bad); color: var(--bad); }
 .lb-stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; }
-.lb-stage video { width: 100%; max-height: 68vh; display: block; }
+/* v7 ASPECT-FIT: the element sizes to the video/image's own ratio (width &
+ * height auto, clamped by max-*). Vertical reels fill the available height
+ * with zero letterbox bars, horizontals fill the width — nothing cut off. */
+.lb-stage video {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 68vh;
+  margin: 0 auto; background: #000; object-fit: contain;
+}
+.lb-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 68vh; margin: 0 auto; }
 .lb-nav {
   position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, .55);
   border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 26px; width: 44px; height: 44px;
   border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  z-index: 6;
 }
 .lb-nav.prev { left: 12px; }
 .lb-nav.next { right: 12px; }
 .lb-meta { color: var(--muted); font-size: 12.5px; margin: 12px 2px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .lb-id { color: #5f6577; }
 .lb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+/* v7: slide/candidate picker row (graphic slides + designed thumbnails) */
+.lb-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 6px; }
+.lb-thumbs:empty { display: none; }
+.lb-thumb {
+  flex: 0 0 auto; width: 88px; height: 54px; border: 1px solid var(--border); border-radius: 7px;
+  overflow: hidden; background: var(--panel2); cursor: pointer; padding: 0;
+}
+.lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lb-thumb.sel { border-color: var(--accent2); box-shadow: 0 0 0 2px rgba(34, 211, 167, .35); }
 .lb-btn {
   background: var(--panel2); border: 1px solid var(--border2); color: var(--text); border-radius: 10px;
   padding: 10px 16px; font-size: 13.5px; cursor: pointer; font-weight: 600; text-decoration: none;
@@ -168,11 +197,11 @@ a { color: var(--accent2); text-decoration: none; }
   .gal-hero { flex-direction: column; align-items: flex-start; }
   .gal-stats { width: 100%; }
   .stat { flex: 1; }
-  .gal-tools { flex-direction: column; align-items: stretch; }
+  .gal-tools { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
   .shelf-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 }
 
-/* ============ RenderKit v6 additions — views · spinner · mobile · fs ============ */
+/* ============ v6 additions — views · spinner · mobile · fs ============ */
 
 /* view mode toolbar */
 .gal-views { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -233,8 +262,14 @@ a { color: var(--accent2); text-decoration: none; }
 
 /* carousel view */
 .carousel { margin: 26px 0; }
-.car-stage { position: relative; background: #000; border-radius: 14px; overflow: hidden; }
-.car-stage video { width: 100%; max-height: 66vh; display: block; margin: 0 auto; background: #000; }
+.car-stage { position: relative; background: #000; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+/* v7 aspect-fit: vertical reels fit the height, horizontals the width —
+ * the old width:100% box letterboxed/cropped 9:16 reels to a thin strip */
+.car-stage video {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 66vh;
+  margin: 0 auto; background: #000; object-fit: contain;
+}
+.car-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 66vh; margin: 0 auto; }
 .car-nav {
   position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, .55);
   border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 26px; width: 44px; height: 44px;
@@ -246,6 +281,9 @@ a { color: var(--accent2); text-decoration: none; }
   position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(0, 0, 0, .55);
   border: 1px solid rgba(255, 255, 255, .18); color: #fff; border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 15px;
 }
+.car-full:hover { background: rgba(0, 0, 0, .75); }
+/* v7: carousel sound toggle (autoplay muted preview → tap for sound) */
+.car-mute { right: auto; left: 12px; font-size: 13px; font-weight: 700; letter-spacing: .3px; }
 .car-info { margin-top: 14px; }
 .car-title { margin: 0 0 6px; font-size: 20px; }
 .car-meta { color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -261,8 +299,13 @@ a { color: var(--accent2); text-decoration: none; }
 
 /* banner view */
 .banner { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr); gap: 20px; margin: 26px 0; align-items: start; }
-.banner-stage { position: relative; background: #000; border-radius: 16px; overflow: hidden; }
-.banner-stage video { width: 100%; max-height: 72vh; display: block; background: #000; }
+.banner-stage { position: relative; background: #000; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+/* v7 aspect-fit — a 9:16 reel banner shows the real frame, no center-crop */
+.banner-stage video {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh;
+  margin: 0 auto; background: #000; object-fit: contain;
+}
+.banner-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; }
 .banner-kicker { color: var(--accent2); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
 .banner-title { margin: 6px 0 8px; font-size: 26px; line-height: 1.15; }
 .banner-notes { color: var(--muted); font-size: 13.5px; margin: 12px 0 4px; }
@@ -276,28 +319,48 @@ a { color: var(--accent2); text-decoration: none; }
 .lb-head { gap: 8px; }
 #lbFull { margin-left: auto; }
 
-/* v6 mobile pass */
+/* v6 mobile pass + v7 REAL mobile fix */
 @media (max-width: 720px) {
+  /* v7: nothing may exceed the phone viewport — the column toolbar's flex
+   * items were bursting to ~467px inside a 366px column (chips cut off at
+   * the screen edge, page scrolled sideways). Hard width caps fix it. */
+  html, body { overflow-x: hidden; max-width: 100vw; }
   .gal-head-inner { padding: 10px 12px; }
   .gal-nav { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
   .gal-nav a { white-space: nowrap; padding: 7px 10px; }
-  .gal-main { padding: 16px 12px 40px; }
+  .gal-main { padding: 16px 12px 40px; max-width: 100%; }
   .gal-hero h1 { font-size: 24px; }
   .gal-stats { gap: 8px; }
   .stat { min-width: 88px; padding: 8px 10px; }
-  .gal-tabs, .gal-views { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
-  .gal-tabs button, .gal-views button { white-space: nowrap; }
+  .gal-tools {
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+    width: 100%; max-width: 100%; min-width: 0; gap: 8px;
+  }
+  .gal-tools > * { width: 100%; max-width: 100%; min-width: 0; }
+  #galSearch { width: 100%; min-width: 0; flex: none; }
+  .gal-tabs, .gal-views {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .gal-tabs::-webkit-scrollbar, .gal-views::-webkit-scrollbar { display: none; }
+  .gal-tabs button, .gal-views button { white-space: nowrap; flex: 0 0 auto; }
+  .gal-sort { width: 100%; }
   .shelf-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .rail-track .rcard { width: 96px; }
   .rail-track .rcard[data-cls="9:16"] { width: 92px; }
   .rail.thumb-h .rcard { width: 170px; }
   .tgrid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
   .banner { grid-template-columns: 1fr; }
-  .car-stage video, .banner-stage video { max-height: 46vh; }
+  /* v7: phones get taller players — vertical reels almost fill the screen */
+  .car-stage video, .car-stage img { max-height: 60vh; }
+  .banner-stage video, .banner-stage img { max-height: 60vh; }
   .lb-card { width: 96vw; padding: 10px; }
-  .lb-stage video { max-height: 48vh; }
+  .lb-stage video, .lb-stage img { max-height: 66vh; }
+  .lb-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lb-nav { width: 38px; height: 38px; font-size: 22px; }
   .lb-actions { gap: 7px; }
   .lb-btn { padding: 9px 12px; font-size: 12.5px; flex: 1; text-align: center; }
+  .lb-thumb { width: 64px; height: 44px; }
   .gal-foot { flex-direction: column; gap: 8px; }
   .vcard-actions { flex-direction: column; }
   .vcard-actions .mini { width: 100%; }

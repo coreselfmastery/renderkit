@@ -1,4 +1,6 @@
-# RenderKit v6 — the programmatic video studio that runs on GitHub Actions
+# RenderKit v7 — the programmatic video + GRAPHICS studio that runs on GitHub Actions
+
+> **v7 release**: GRAPHIC jobs — AI thumbnails, banners, logos, carousels, single/Instagram posts, stories and X headers rendered as public PNG/JPG releases (same farm, same deterministic engine) · **Design studio** tab (✦ keyless AI generate or ⚡ code templates, live preview at the exact canvas) · **Brand Kit** — colors + typography + logo baked into every AI prompt, template and builder · gallery: **real designed thumbnails**, image releases, auto-playing muted carousel previews, hover-anywhere previews, **aspect-fit players** (vertical reels fill the screen — no more letterboxed/cut-off phones) · **mobile-first UI** (toolbar, filters, players and the studio form no longer overflow phone viewports).
 
 > **v6 release**: built-in keyless AI director · stock FOOTAGE search (wikimedia) · tts: voiceovers in any language ·
 > GitHub repo storage for uploads · visual timeline editor (drag/trim/drop + AI edits) · long-video timestamp frame grabs ·
@@ -14,7 +16,7 @@
 > automated QA gate + contact-sheet, R2/S3 mirrors + HMAC webhooks, multi-runner chunked
 > long-form, gallery hover-to-preview, docs/llms.txt agent spec + zero-token Worker relay.
 
-Write **any** creative code (HTML / CSS / Canvas / WebGL / Three.js / GSAP / Lottie / your own shaders), submit a job JSON, and free GitHub runners render it into a finished, mastered MP4 — then auto-publish it as a **public, tokenless download** that lands in the **Gallery**.
+Write **any** creative code (HTML / CSS / Canvas / WebGL / Three.js / GSAP / Lottie / your own shaders), submit a job JSON, and free GitHub runners render it into a finished, mastered MP4 — or, as of **v7**, a set of designed **PNG/JPG graphics** (thumbnail / banner / logo / carousel / post / story) — then auto-publish it as a **public, tokenless download** that lands in the **Gallery**.
 
 **v4 headline changes:**
 
@@ -38,9 +40,9 @@ Write **any** creative code (HTML / CSS / Canvas / WebGL / Three.js / GSAP / Lot
 ## Quickstart (human)
 
 1. Open the **Studio**: https://coreselfmastery.github.io/renderkit/
-2. Pick an example or build a timeline in the **Studio** tab — the preview runs the exact same virtual clock the farm uses.
+2. Pick an example or build a timeline in the **Studio** tab — the preview runs the exact same virtual clock the farm uses. Need a **thumbnail / banner / logo / Instagram post / carousel** instead? Open the **Design** tab, set your **Brand Kit**, and generate.
 3. Press **▶ Render**. The preset key commits `queue/<id>.json` and dispatches the workflow automatically — you just watch the live progress bar (stage, %, frames, minutes).
-4. When it finishes: the video auto-publishes as a public GitHub Release and appears in the **Gallery** — play it and download it from there (permanent URL, no auth ever).
+4. When it finishes: the video (or the PNG/JPG graphic set) auto-publishes as a public GitHub Release and appears in the **Gallery** — play it and download it from there (permanent URL, no auth ever).
 
 ## Quickstart (agent / CLI)
 
@@ -110,6 +112,33 @@ The **Agent tab** in the GUI (and `docs/agent.html`) is an agentic console with 
 
 Full v3 capabilities (timeline JSON with camera/parallax/kinetic type/counters/transitions, stock+AI image search, removeBg, ImageMagick edits, Drive publish) are all still here — see the **Guide** tab and `schema/renderkit-job.schema.json`.
 
+## The v7 graphic job JSON (thumbnails · banners · logos · carousels · posts)
+
+```jsonc
+{
+  "id": "rk-my-thumbnail",
+  "notes": "design · thumbnail — MY BIG TITLE",
+  "output": {
+    "kind": "graphic",          // "graphic" = still images instead of video
+    "width": 1280, "height": 720,   // exact canvas: thumbnail 1280x720 · banner 1920x640 ·
+                                    // logo 1024/512 square · IG post 1080x1080 · carousel/portrait
+                                    // 1080x1350 · story 1080x1920 · X header 1500x500
+    "fps": 30,
+    "format": "png",             // png (alpha for logos) | jpg
+    "transparent": true          // alpha PNG — logo cutouts
+  },
+  "graphic": { "slides": 3 },     // carousel: 1..10 slides (or times: [0.2, 0.7, 1.2])
+  "duration": 1.5,               // slides * 0.5 — the slide switch clock
+  "html": "<!doctype html>… STATIC design …",   // full document; mark slide divs
+                                    // data-slide="0..2" for carousels — the engine
+                                    // switches them on the virtual clock
+  "background": "#000000",
+  "settleMs": 400
+}
+```
+
+The **Design tab** in the GUI builds these end-to-end: type presets, ✦ AI generate (keyless, brand-aware) or ⚡ deterministic code templates (viral/bold/neon/clean/dark/code styles), live preview at the exact size, then Render — the finished PNG/JPGs auto-publish as release assets and show up in the gallery as real image releases.
+
 ---
 
 ## Inside the page — the deterministic runtime
@@ -163,9 +192,9 @@ Lottie rigs are frame-bound automatically (`goToAndStop(t * fps)`), Three.js/GSA
 ## Repository layout
 
 ```
-docs/            the GUI (index/studio/preview/agent/guide/skills) + gallery.html + gallery.js
-engine/          the render engine (run-job.js + src/*)
-  src/render.js      capture: preflight, pipe encoders, alpha PNG path, local asset routes
+docs/            the GUI (index/studio/design/brand/preview/agent/guide/skills) + gallery.html + gallery.js
+engine/          the render engine (run-job.js + src/*) — video AND graphic stills (v7)
+  src/render.js      capture: preflight, pipe encoders, alpha PNG path, local asset routes, captureStills (v7 graphics)
   src/compose.js    FFmpeg: concat, layers, LUT, motion blur, loudnorm, stems, loops
   src/runtime.js    virtual clock + rk helpers + audio bridge injection
   src/audio-dsp.js  the deterministic DSP pass (energy/bass/mid/high/beat)

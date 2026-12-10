@@ -1,0 +1,16 @@
+{
+  "id": "rk-v7-graphic-thumbnail",
+  "notes": "design · thumbnail — RENDERKIT V7",
+  "output": {
+    "kind": "graphic",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": { "slides": 1 },
+  "duration": 0.5,
+  "background": "#0b0e14",
+  "settleMs": 400,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><link href='https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap' rel='stylesheet'><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;background:linear-gradient(135deg,#16000a,#3c000a 55%,#52000d)}.stage{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}.chip{background:#ff2d2d;color:#fff;font-family:'Archivo Black';font-size:26px;padding:10px 28px;border-radius:999px;letter-spacing:.1em;margin-bottom:26px}.title{font-family:'Archivo Black';font-size:88px;line-height:.98;color:#fff;-webkit-text-stroke:5px #ffe600;text-transform:uppercase;transform:rotate(-2deg);text-shadow:12px 12px 0 rgba(0,0,0,.45)}.title span{color:#ffe600;-webkit-text-stroke:0}.sub{color:#ffd7d7;font-size:30px;margin-top:24px;font-weight:500}.stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,230,0,.28),transparent 46%);pointer-events:none}</style></head><body><div class='stage'><div class='chip'>V7 · GRAPHIC JOBS</div><div class='title'>AI CAN MAKE <span>THUMBNAILS</span></div><div class='sub'>banners · logos · carousels · posts — code-rendered PNG/JPG</div></div></body></html>"
+}
