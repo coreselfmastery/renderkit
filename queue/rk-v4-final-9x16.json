@@ -1,0 +1,77 @@
+{
+  "id": "rk-v4-final-9x16",
+  "notes": "RenderKit v4 vertical reel — kinetic type + beat halo + cyberpunk grade",
+  "duration": "8",
+  "background": "#07040d",
+  "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"><style>\n  html,body{margin:0;height:100%;overflow:hidden;background:#07040d;\n    font-family:Arial,Helvetica,sans-serif}\n  .wrap{position:relative;width:1080px;height:1920px}\n  .bg{position:absolute;inset:0;\n    background:radial-gradient(700px 1200px at 50% 30%, #1a0b2e 0%, #07040d 65%),\n               radial-gradient(600px 800px at 50% 85%, #071a24 0%, #07040d 70%)}\n  .word{position:absolute;left:0;right:0;top:44%;text-align:center;\n    font-size:150px;font-weight:900;letter-spacing:2px;color:#fff;\n    text-shadow:0 0 60px rgba(255,77,180,.65),0 12px 30px rgba(0,0,0,.6)}\n  .halo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);\n    border-radius:50%;border:4px solid rgba(255,77,180,.0);width:700px;height:700px}\n  .tick{position:absolute;left:0;right:0;top:60%;text-align:center;\n    font-size:34px;letter-spacing:10px;color:#8f7bb8;font-weight:700}\n  .eq{position:absolute;left:8%;right:8%;bottom:9%;display:flex;gap:9px;\n    align-items:flex-end;height:140px}\n  .eb{flex:1;border-radius:6px 6px 2px 2px;\n    background:linear-gradient(180deg,#ff4db4,#7c5cff)}\n  .num{position:absolute;right:6%;top:7%;font-size:220px;font-weight:900;\n    color:rgba(255,77,180,.14);letter-spacing:-8px}\n  .grain{position:absolute;inset:0;opacity:.5;\n    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.22) 3px 4px)}\n</style></head>\n<body><div class=\"wrap\">\n  <div class=\"bg\"></div><div class=\"grain\"></div>\n  <div class=\"num\" id=\"num\">04</div>\n  <div class=\"word\" id=\"word\">AUDIO</div>\n  <div class=\"halo\" id=\"halo\"></div>\n  <div class=\"tick\" id=\"tick\">RENDERKIT V4 &middot; VERTICAL</div>\n  <div class=\"eq\" id=\"eq\"></div>\n</div>\n<script>\n  var words = [\"AUDIO\", \"REACTIVE\", \"DETERMINISTIC\", \"RENDER\"];\n  var wordEl = document.getElementById('word');\n  var halo = document.getElementById('halo');\n  var num = document.getElementById('num');\n  var eq = document.getElementById('eq');\n  var eb = [];\n  for (var i = 0; i < 18; i++) { var d = document.createElement('div'); d.className='eb'; eq.appendChild(d); eb.push(d); }\n  function frame() {\n    var t = window.renderkit.time();\n    var a = window.renderkit.audio || {energy:function(){return .3},bass:function(){return .2},mid:function(){return .2},high:function(){return .1},beat:function(){return 0}};\n    var seg = Math.min(3, Math.floor(t / 2));\n    var local = rk.seq(t, seg * 2, seg * 2 + 2);\n    var pop = rk.spring(local, {stiffness:210, damping:14});\n    wordEl.textContent = words[seg];\n    wordEl.style.opacity = pop;\n    wordEl.style.transform = 'translateY(' + ((1-pop) * 90) + 'px) scale(' + (0.7 + 0.3*pop) + ')';\n    num.textContent = '0' + (4 - seg);\n    var e = Math.max(0, a.energy(t)), b = a.bass(t), beat = a.beat(t);\n    halo.style.borderColor = 'rgba(255,77,180,' + (0.12 + 0.55*beat) + ')';\n    var sz = 380 + 160*e + 110*beat;\n    halo.style.width = halo.style.height = sz + 'px';\n    for (var i = 0; i < 18; i++) {\n      var n = Math.abs(rk.noise2d(i * 0.7, t * 1.8));\n      var band = i < 6 ? b : (i < 13 ? a.mid(t) : a.high(t));\n      eb[i].style.height = Math.max(10, 30 + 105 * band + 55 * n * (0.25 + e)) + 'px';\n    }\n  }\n  (function loop(){ frame(); requestAnimationFrame(loop); })();\n</script></body></html>",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 6,
+    "lut": "cyberpunk",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "neon",
+      "title": "V4 REEL"
+    }
+  },
+  "engine": {
+    "workers": 2
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:tense",
+        "start": 0,
+        "volume": 0.4
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:riser",
+        "at": 0.2,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:impact",
+        "at": 4,
+        "volume": 0.8
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 7,
+        "volume": 0.5,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 1.8,
+      "text": "audio-reactive"
+    },
+    {
+      "start": 2.1,
+      "end": 3.6,
+      "text": "deterministic"
+    },
+    {
+      "start": 4,
+      "end": 5.4,
+      "text": "zero-setup"
+    },
+    {
+      "start": 5.7,
+      "end": 7.6,
+      "text": "RenderKit v4 — just press render"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.035
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "rk-v4-final-16x9",
+  "notes": "RenderKit v4 final validation — audio-reactive grid · stems · LUT · motion blur",
+  "duration": "8",
+  "background": "#05060a",
+  "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"><style>\n  html,body{margin:0;height:100%;overflow:hidden;background:#05060a;\n    font-family:Arial,Helvetica,sans-serif}\n  .wrap{position:relative;width:1920px;height:1080px}\n  .bg{position:absolute;inset:0;\n    background:radial-gradient(1200px 700px at 30% 20%, #101b33 0%, #05060a 60%),\n               radial-gradient(900px 500px at 80% 90%, #0b1a12 0%, #05060a 70%)}\n  .grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);\n    display:flex;gap:14px;align-items:flex-end}\n  .bar{width:34px;border-radius:9px 9px 3px 3px;\n    background:linear-gradient(180deg,#22d3a7,#7c5cff 70%);\n    box-shadow:0 0 24px rgba(34,211,167,.35)}\n  .title{position:absolute;left:0;right:0;top:13%;text-align:center;\n    font-size:120px;font-weight:800;letter-spacing:6px;color:#f4f7ff;\n    text-shadow:0 8px 40px rgba(124,92,255,.55)}\n  .sub{position:absolute;left:0;right:0;top:29%;text-align:center;\n    font-size:30px;letter-spacing:14px;color:#8ea0c9;font-weight:700}\n  .beatring{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);\n    width:900px;height:900px;border-radius:50%;\n    border:3px solid rgba(124,92,255,.0);transition:none}\n  .foot{position:absolute;left:0;right:0;bottom:6%;text-align:center;\n    font-size:26px;letter-spacing:6px;color:#5a6f9e;font-weight:700}\n  .pbar{position:absolute;left:12%;bottom:3.2%;width:76%;height:5px;\n    background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}\n  .pfill{position:absolute;left:0;top:0;bottom:0;width:0;\n    background:linear-gradient(90deg,#7c5cff,#22d3a7);border-radius:3px}\n  .flash{position:absolute;inset:0;background:rgba(124,92,255,.10);opacity:0}\n</style></head>\n<body><div class=\"wrap\">\n  <div class=\"bg\"></div>\n  <div class=\"grid\" id=\"grid\"></div>\n  <div class=\"title\" id=\"title\">RENDERKIT <span style=\"color:#22d3a7\">v4</span></div>\n  <div class=\"sub\" id=\"sub\">AUDIO-REACTIVE &middot; DETERMINISTIC &middot; PIPED</div>\n  <div class=\"beatring\" id=\"ring\"></div>\n  <div class=\"foot\" id=\"foot\">DETERMINISTIC DSP BRIDGE &middot; -14 LUFS &middot; LUT &middot; MOTION BLUR</div>\n  <div class=\"pbar\"><div class=\"pfill\" id=\"pf\"></div></div>\n  <div class=\"flash\" id=\"flash\"></div>\n</div>\n<script>\n  var NB = 26;\n  var grid = document.getElementById('grid');\n  var bars = [];\n  for (var i = 0; i < NB; i++) {\n    var b = document.createElement('div');\n    b.className = 'bar';\n    grid.appendChild(b); bars.push(b);\n  }\n  var title = document.getElementById('title');\n  var ring = document.getElementById('ring');\n  var flash = document.getElementById('flash');\n  var pf = document.getElementById('pf');\n  var D = window.renderkit.duration || 8;\n  function frame() {\n    var t = window.renderkit.time();\n    var a = window.renderkit.audio || {energy:function(){return .3},bass:function(){return .2},mid:function(){return .2},high:function(){return .1},beat:function(){return 0}};\n    var enter = rk.spring(Math.max(0, t - 0.15), {stiffness:120, damping:16});\n    title.style.opacity = enter;\n    title.style.transform = 'scale(' + (0.82 + 0.18 * enter) + ')';\n    for (var i = 0; i < NB; i++) {\n      var n = rk.noise2d(i * 0.35, t * 1.4);\n      var band = i < 8 ? a.bass(t) : (i < 18 ? a.mid(t) : a.high(t));\n      var h = 60 + 320 * Math.max(0, band) + 130 * Math.abs(n) * Math.max(0.15, a.energy(t));\n      if (a.beat(t) > 0) h *= 1.18;\n      bars[i].style.height = Math.max(24, Math.min(820, h)) + 'px';\n    }\n    var beat = a.beat(t);\n    ring.style.borderColor = 'rgba(124,92,255,' + (0.10 + 0.5 * beat) + ')';\n    ring.style.width = ring.style.height = (420 + 150 * Math.max(0, a.energy(t)) + 90 * beat) + 'px';\n    flash.style.opacity = 0.7 * beat * Math.max(0, a.energy(t));\n    pf.style.width = (100 * rk.seq(t, 0.3, D - 0.4)) + '%';\n  }\n  (function loop(){ frame(); requestAnimationFrame(loop); })();\n</script></body></html>",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 4,
+    "lut": "teal-orange",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "RENDERKIT V4"
+    }
+  },
+  "engine": {
+    "workers": 2
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.4
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 2.5,
+        "volume": 0.5,
+        "pan": -0.7
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 6.2,
+        "volume": 0.6,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.2,
+      "text": "RenderKit v4 — audio-reactive, deterministic"
+    },
+    {
+      "start": 2.6,
+      "end": 4.4,
+      "text": "the DSP bridge drives every bar from the real mix"
+    },
+    {
+      "start": 4.8,
+      "end": 6.4,
+      "text": "srt + vtt + wav stems ship with the release"
+    },
+    {
+      "start": 6.6,
+      "end": 7.8,
+      "text": "zero setup — press render, get a video"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  }
+}
