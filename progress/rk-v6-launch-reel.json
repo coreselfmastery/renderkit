@@ -1,7 +1,33 @@
 {
   "id": "rk-v6-launch-reel",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-10T11:09:06.933Z",
-  "note": "publishing public release"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T11:09:18.347Z",
+  "note": "publishing public release",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/rk-v6-launch-reel.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/rk-v6-launch-reel.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/neon-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/rk-v6-launch-reel-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6-launch-reel",
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 8576535,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 62.1,
+      "blackPct": 0.4,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
