@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-08-aibubble",
-  "title": "The AI Bubble Explained — neon finance explainer",
+  "title": "The AI Bubble Explained \u2014 neon finance explainer",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "The AI Bubble Explained — neon finance e"
+      "title": "The AI Bubble Explained \u2014 neon finance e"
     }
   },
   "duration": "30s",
@@ -545,7 +545,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "The AI Bubble Explained — neon finance explainer",
+  "notes": "The AI Bubble Explained \u2014 neon finance explainer",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:36:07.717Z",
   "runId": 48480312390,
@@ -558,6 +558,13 @@
   "release": {
     "tag": "rk-rk-v3-08-aibubble",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-08-aibubble",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/rk-v3-08-aibubble.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/rk-v3-08-aibubble-poster.jpg"
+    ]
   }
 }
