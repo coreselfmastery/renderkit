@@ -449,10 +449,10 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     }
     const rkErrors = await page.evaluate(() => (window.__RK__ && window.__RK__.errors) || []).catch(() => []);
     if (rkErrors.length) errors.push(...rkErrors.slice(0, 3));
-    // a solid-black 1920x1080 JPEG at q80 is ~6-10 KB; real content is far bigger.
-    // (scaled probes at viewport size; scale threshold by pixel area)
+    // a solid-black 1920x1080 JPEG at q80 is ~6-10 KB; real content is far
+    // bigger. Threshold scales with the probe's pixel area (full-HD baseline).
     const px = spec.viewport.w * spec.viewport.h;
-    const blankLimit = Math.max(4000, Math.round(px / 1920 * 11000));
+    const blankLimit = Math.max(4000, Math.round(px / (1920 * 1080) * 11000));
     const blank = sizes.filter((s) => s.bytes < blankLimit).length;
     const missing = probeTs.length - sizes.length;
     if (errors.length) {

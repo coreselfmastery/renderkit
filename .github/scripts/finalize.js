@@ -242,6 +242,32 @@ async function main() {
       } catch (e) {
         console.error('[finalize] ' + id + ': release creation failed — artifacts still downloadable: ' + e.message);
       }
+      // v4 guard: an artifact with NO media (log-only zip from a FAILED render)
+      // must not be marked done — treat it as a failed attempt and retry/failed it.
+      if (!release || !release.downloads.length) {
+        const attempts = (cur.json.attempts || 0) + 1;
+        cur.json.attempts = attempts;
+        cur.json.lastTriedAt = new Date().toISOString();
+        if (attempts >= MAX_ATTEMPTS) {
+          const failedJob = slimDone(cur.json, { status: 'failed', failedAt: new Date().toISOString(), runId: Number(RUN_ID), failure: 'render produced no media (see run logs)' });
+          await withRetry(async () => {
+            await putContents('failed/' + id + '.json', failedJob, 'renderkit: failed ' + id);
+            await deleteContents(qpath, cur.sha, 'renderkit: dequeue failed ' + id);
+          }, 'failed ' + id);
+          summary.push('| ' + id + ' | FAILED — no media in artifact (attempt ' + attempts + ') | |');
+          console.log('[finalize] ' + id + ': no media in artifact — moved to failed/');
+        } else {
+          await withRetry(() => putContents(qpath, cur.json, 'renderkit: retry ' + id + ' (attempt ' + attempts + ' — no media in artifact)', cur.sha), 'retry ' + id);
+          summary.push('| ' + id + ' | retry queued — no media in artifact (attempt ' + attempts + ') | |');
+          console.log('[finalize] ' + id + ': retry queued (no media in artifact)');
+        }
+        try {
+          const pp = await getContents('progress/' + id + '.json');
+          const fs2 = Object.assign({}, (pp && pp.json) || {}, { stage: 'failed', percent: 100, updatedAt: new Date().toISOString() });
+          await withRetry(() => putContents('progress/' + id + '.json', fs2, 'renderkit: progress failed ' + id, pp && pp.sha), 'progress failed ' + id);
+        } catch (e) {}
+        continue;
+      }
 
       const done = slimDone(cur.json, {
         status: 'rendered',
