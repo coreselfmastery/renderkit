@@ -1,0 +1,185 @@
+{
+  "id": "rk-v6r-01-momentum",
+  "notes": "Momentum — sunrise steps · word-pop captions (v6 reel pack 1/10)",
+  "duration": 10,
+  "background": "#0b0710",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 5,
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "MOMENTUM"
+    }
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-sfx-riser.wav",
+        "at": 0.1,
+        "volume": 0.5,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-sfx-impact.wav",
+        "at": 0.7,
+        "volume": 0.7,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-sfx-sparkle.wav",
+        "at": 6.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-sfx-whoosh.wav",
+        "at": 8.6,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v6r-01-momentum/.media/sfx-sfx-pop.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "pop"
+    }
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.4,
+      "text": "small steps stack",
+      "words": [
+        {
+          "word": "small",
+          "start": 0.4,
+          "end": 0.9
+        },
+        {
+          "word": "steps",
+          "start": 1,
+          "end": 1.55
+        },
+        {
+          "word": "stack.",
+          "start": 1.65,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "start": 2.8,
+      "end": 5.2,
+      "text": "momentum compounds",
+      "words": [
+        {
+          "word": "momentum",
+          "start": 2.8,
+          "end": 3.5
+        },
+        {
+          "word": "compounds.",
+          "start": 3.6,
+          "end": 5.2
+        }
+      ]
+    },
+    {
+      "start": 5.6,
+      "end": 7.8,
+      "text": "show up daily",
+      "words": [
+        {
+          "word": "show",
+          "start": 5.6,
+          "end": 6.05
+        },
+        {
+          "word": "up",
+          "start": 6.1,
+          "end": 6.4
+        },
+        {
+          "word": "daily.",
+          "start": 6.5,
+          "end": 7.8
+        }
+      ]
+    },
+    {
+      "start": 8.2,
+      "end": 9.7,
+      "text": "press render."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.042,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#ffd54a"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v6r-01-momentum.json",
+  "htmlOmitted": true,
+  "htmlBytes": 3967,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T13:10:16.485Z",
+  "runId": 48553001627,
+  "release": {
+    "tag": "rk-rk-v6r-01-momentum",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-01-momentum",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-01-momentum/rk-v6r-01-momentum.vtt"
+  ],
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 3348183,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 15.8,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
