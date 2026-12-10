@@ -2,10 +2,18 @@
   "id": "rk-v3-07-facts-reel",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:36:04.549Z",
+  "updatedAt": "2026-12-10T05:44:03Z",
   "framesDone": 315,
   "framesTotal": 900,
   "minutesRendered": 10.5,
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-07-facts-reel"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/rk-v3-07-facts-reel.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/rk-v3-07-facts-reel-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-07-facts-reel",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/rk-v3-07-facts-reel.mp4"
 }
