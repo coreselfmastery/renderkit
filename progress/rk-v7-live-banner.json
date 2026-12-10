@@ -1,10 +1,7 @@
 {
   "id": "rk-v7-live-banner",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T16:30:23.215Z",
-  "note": "html job",
-  "durationSeconds": 0.5,
-  "fps": 30,
-  "workers": null
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T16:30:24.529Z",
+  "note": "graphic still capture (PNG/JPG)"
 }
