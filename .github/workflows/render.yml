@@ -158,7 +158,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Mark jobs done / failed + cleanup (v4: skips runner-published jobs)
+      - name: Mark jobs done / failed + cleanup (v4 — skips runner-published jobs)
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
