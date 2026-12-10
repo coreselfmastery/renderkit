@@ -1,8 +1,9 @@
 {
   "id": "rk-v5-selftest",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T09:55:57.598Z",
+  "percent": 25,
+  "updatedAt": "2026-12-10T09:56:01.534Z",
+  "framesDone": 25,
   "framesTotal": 180,
-  "note": "Chromium frame capture"
+  "minutesRendered": 0.8
 }
