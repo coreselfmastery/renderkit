@@ -2,13 +2,30 @@
   "id": "rk-v5-selftest",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T09:56:34.495Z",
+  "updatedAt": "2026-12-10T09:59:30.627Z",
   "framesDone": 89,
   "framesTotal": 180,
   "minutesRendered": 3,
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4",
   "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4"
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest-poster.jpg"
   ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v5-selftest"
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v5-selftest",
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 6,
+      "expectedSeconds": 6,
+      "durationDrift": 0,
+      "sizeBytes": 3198403,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frozenPct": 81.6,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
