@@ -1,0 +1,85 @@
+{
+  "id": "rk-v4-selftest",
+  "createdAt": "2026-12-10T07:10:00.000Z",
+  "notes": "RenderKit v4 selftest — audio-reactive + deterministic rk runtime",
+  "duration": "6",
+  "background": "#05060a",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 4,
+    "lut": "teal-orange",
+    "stems": true,
+    "thumbnails": {
+      "count": 1,
+      "style": "bold",
+      "title": "RENDERKIT v4"
+    }
+  },
+  "engine": {
+    "workers": 2
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.45
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.1,
+        "volume": 0.9
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 3,
+        "volume": 0.5,
+        "pan": -0.7
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 5.2,
+        "volume": 0.6,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.4,
+      "text": "RenderKit v4 — every render is deterministic"
+    },
+    {
+      "start": 3.2,
+      "end": 5.6,
+      "text": "audio-reactive · piped capture · one-click render"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.042
+  },
+  "htmlBytes": 3403,
+  "htmlOmitted": true,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T07:12:36.349Z",
+  "runId": 48493503232,
+  "artifact": {
+    "id": 16375472601,
+    "name": "renderkit-rk-v4-selftest",
+    "sizeBytes": 1310,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16375472601/zip"
+  },
+  "release": {
+    "tag": "rk-rk-v4-selftest",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v4-selftest",
+    "downloads": []
+  },
+  "downloads": []
+}
