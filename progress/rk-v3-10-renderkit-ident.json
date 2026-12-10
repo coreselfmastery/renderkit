@@ -1,7 +1,9 @@
 {
   "id": "rk-v3-10-renderkit-ident",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-10T05:33:51.235Z",
-  "note": "timeline compiled"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:36:21.393Z",
+  "note": "timeline compiled",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-10-renderkit-ident"
 }
