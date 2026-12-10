@@ -64,52 +64,16 @@ jobs:
       max-parallel: 20
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    # ubuntu-latest (26.04) is not yet supported by Playwright's --with-deps;
-    # pin to 24.04 which is fully supported.
+    # v4: the pre-baked runner image — Chromium + Node + ffmpeg + ImageMagick +
+    # engine deps + top fonts + three/gsap/d3 all inside. Startup ~5s instead
+    # of ~60s of npm ci + playwright install + apt-get. Built by the
+    # "Build Runner Image" workflow (docker/Dockerfile.runner).
+    container:
+      image: ghcr.io/coreselfmastery/renderkit-v4:main
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: engine/package-lock.json
-
-      - name: Install engine deps
-        working-directory: engine
-        run: npm ci
-
-      - name: Cache Chromium
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: chromium-${{ runner.os }}-${{ hashFiles('engine/package-lock.json') }}
-
-      - name: Install Chromium
-        working-directory: engine
-        run: npx playwright install --with-deps chromium
-
-      - name: Ensure ffmpeg + ffprobe
-        run: |
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            echo "ffmpeg not found on image — installing via apt"
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          fi
-          ffmpeg -version | head -1
-          ffprobe -version | head -1
-
-      - name: Ensure ImageMagick (image edits, removeBg fallback, text watermarks)
-        run: |
-          if command -v magick >/dev/null 2>&1; then
-            echo "ImageMagick already present:"; magick -version | head -1
-          elif command -v convert >/dev/null 2>&1; then
-            echo "ImageMagick (convert) present:"; convert --version | head -1
-          else
-            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
-            magick -version | head -1 || convert -version | head -1
-          fi
 
       - name: Render job (v4 — piped capture + per-job release publish)
         env:
