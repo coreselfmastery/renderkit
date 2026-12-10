@@ -1,0 +1,46 @@
+name: Engine CI Tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "docs/preview*.js"
+      - "docs/timeline.js"
+      - ".github/workflows/ci-test.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: rk-ci-test-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  export-qa-suite:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/coreselfmastery/renderkit-v5:main
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check all JS files & timeline parity
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
+            const walk = (d, a=[]) => {
+              for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                if (e.name === "node_modules" || e.name === ".git") continue;
+                const p = path.join(d, e.name);
+                if (e.isDirectory()) walk(p, a);
+                else if (e.name.endsWith(".js")) a.push(p);
+              }
+              return a;
+            };
+            const files = walk(".");
+            for (const f of files) execFileSync("node", ["-c", f], { stdio: "inherit" });
+            const a = fs.readFileSync("engine/src/timeline.js", "utf8");
+            const b = fs.readFileSync("docs/timeline.js", "utf8");
+            if (a !== b) throw new Error("engine/src/timeline.js !== docs/timeline.js");
+            console.log("Syntax OK:", files.length, "files; timeline synced");
+          '
+      - name: Run RenderKit v8 export stability & QA test suite
+        working-directory: engine
+        run: npm test
