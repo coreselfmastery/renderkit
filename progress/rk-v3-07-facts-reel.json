@@ -1,9 +1,9 @@
 {
   "id": "rk-v3-07-facts-reel",
   "stage": "capture",
-  "percent": 30,
-  "updatedAt": "2026-12-10T05:34:14.009Z",
-  "framesDone": 187,
+  "percent": 35,
+  "updatedAt": "2026-12-10T05:34:16.267Z",
+  "framesDone": 251,
   "framesTotal": 900,
-  "minutesRendered": 6.2
+  "minutesRendered": 8.4
 }
