@@ -1,9 +1,7 @@
 {
   "id": "rk-v6-launch-reel",
-  "stage": "capture",
-  "percent": 75,
-  "updatedAt": "2026-12-10T11:07:32.506Z",
-  "framesDone": 1530,
-  "framesTotal": 1800,
-  "minutesRendered": 51
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-10T11:07:52.076Z",
+  "note": "FFmpeg mix + encode"
 }
