@@ -1,7 +1,33 @@
 {
   "id": "rk-v7-live-reel",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-10T16:36:04.266Z",
-  "note": "publishing public release"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T16:36:16.456Z",
+  "note": "publishing public release",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-reel",
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 15660695,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 80.5,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
