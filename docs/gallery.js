@@ -215,6 +215,16 @@ function render() {
   updateStats(list);
 }
 
+/* ---------------- stats ---------------- */
+function updateStats(list) {
+  const all = list.length ? list : VIDEOS;
+  const dur = all.reduce((a, v) => a + (Number(v.duration) || 0), 0);
+  const bytes = all.reduce((a, v) => a + (Number(v.bytes) || 0), 0);
+  $('#statCount').textContent = all.length;
+  $('#statDur').textContent = dur >= 3600 ? (dur / 3600).toFixed(1) + ' h' : Math.round(dur / 60) + ' min';
+  $('#statSize').textContent = fmtBytes(bytes);
+}
+
 /* ---------------- view: shelves (v5 layout) ---------------- */
 function shelvesHtml(list) {
   let html = '';
