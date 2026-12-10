@@ -167,10 +167,10 @@
   },
   "__file": "/__w/renderkit/renderkit/queue/rk-v7-live-reel.json",
   "htmlOmitted": true,
-  "htmlBytes": 14677,
+  "htmlBytes": 14781,
   "status": "rendered",
-  "renderedAt": "2026-12-10T16:41:55.212Z",
-  "runId": 48594064028,
+  "renderedAt": "2026-12-10T16:55:07.218Z",
+  "runId": 48595721989,
   "release": {
     "tag": "rk-rk-v7-live-reel",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-reel",
@@ -199,11 +199,11 @@
       "durationSeconds": 60,
       "expectedSeconds": 60,
       "durationDrift": 0,
-      "sizeBytes": 15660695,
+      "sizeBytes": 15676271,
       "codec": "h264",
       "width": 1080,
       "height": 1920,
-      "frozenPct": 80.5,
+      "frozenPct": 79.1,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
