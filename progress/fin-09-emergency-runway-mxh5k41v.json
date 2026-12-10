@@ -1,9 +1,17 @@
 {
   "id": "fin-09-emergency-runway-mxh5k41v",
-  "stage": "capture",
-  "percent": 70,
-  "updatedAt": "2026-12-10T06:06:32.271Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:08:26.792Z",
   "framesDone": 351,
   "framesTotal": 450,
-  "minutesRendered": 11.7
+  "minutesRendered": 11.7,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-09-emergency-runway-mxh5k41v"
 }
