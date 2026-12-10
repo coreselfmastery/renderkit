@@ -1,9 +1,9 @@
 {
   "id": "rk-audit-reel-mxh4skf0",
   "stage": "capture",
-  "percent": 30,
-  "updatedAt": "2026-12-10T05:44:49.084Z",
-  "framesDone": 187,
+  "percent": 35,
+  "updatedAt": "2026-12-10T05:44:50.317Z",
+  "framesDone": 251,
   "framesTotal": 900,
-  "minutesRendered": 6.2
+  "minutesRendered": 8.4
 }
