@@ -1,0 +1,211 @@
+{
+  "id": "rk-v7-live-reel",
+  "notes": "RenderKit V7 IS LIVE — 60s launch reel · kinetic type · neon brand · free farm",
+  "duration": "60",
+  "seed": 7,
+  "background": "#07070f",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 6,
+    "lut": "cyberpunk",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "RENDERKIT V7"
+    }
+  },
+  "engine": {
+    "workers": 4
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 2.5,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-riser.wav",
+        "at": 0.1,
+        "volume": 0.4,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-impact.wav",
+        "at": 0.5,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 6,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 14,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-impact.wav",
+        "at": 14.15,
+        "volume": 0.55,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 22,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 29,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 36,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whoosh.wav",
+        "at": 43,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-impact.wav",
+        "at": 51,
+        "volume": 0.8,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-sparkle.wav",
+        "at": 52.2,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-coin.wav",
+        "at": 53.6,
+        "volume": 0.5,
+        "__synth": "coin"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-whooshlong.wav",
+        "at": 57.6,
+        "volume": 0.45,
+        "__synth": "whooshlong"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v7-live-reel/.media/sfx-sfx-tick.wav",
+      "per": "caption",
+      "volume": 0.35,
+      "__synth": "tick"
+    }
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "text": "RenderKit V7 — this changes how you ship content."
+    },
+    {
+      "start": 6.4,
+      "end": 13.6,
+      "text": "One JSON job. Video AND graphics."
+    },
+    {
+      "start": 14.4,
+      "end": 21.6,
+      "text": "AI can make thumbnails, banners, logos, carousels, posts."
+    },
+    {
+      "start": 22.4,
+      "end": 28.6,
+      "text": "Your brand kit — baked into every render."
+    },
+    {
+      "start": 29.4,
+      "end": 35.6,
+      "text": "Mobile-first. Reels finally fill your screen."
+    },
+    {
+      "start": 36.4,
+      "end": 42.6,
+      "text": "Hover any video — the preview plays instantly."
+    },
+    {
+      "start": 43.4,
+      "end": 50.6,
+      "text": "Rendered free on GitHub runners. Public tokenless downloads."
+    },
+    {
+      "start": 51.4,
+      "end": 59,
+      "text": "RenderKit V7 is live — open the studio and press render."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v7-live-reel.json",
+  "htmlOmitted": true,
+  "htmlBytes": 14677,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T16:36:13.497Z",
+  "runId": 48593430186,
+  "release": {
+    "tag": "rk-rk-v7-live-reel",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-reel",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/neon-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel-poster.jpg"
+  ],
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 15660695,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 80.5,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
