@@ -31,6 +31,8 @@ const { runSpeechPipeline } = require('./src/speech');
 const { prepareTimeline } = require('./src/timeline-prep');
 const { createProgress } = require('./src/progress');
 const { generateThumbnails } = require('./src/thumbs');
+const { runFarm, scanFarmTasks, parseCloneSrc } = require('../farm/run-farm');
+const { getModel } = require('../farm/models');
 const { computeAudioDSP } = require('./src/audio-dsp');
 const { publishJob } = require('./src/publish');
 const { runQa } = require('./src/qa');
@@ -133,6 +135,67 @@ function validate(job) {
       need(typeof job.speech === 'object', 'speech: must be an object');
       if (job.speech.model != null) need(['tiny', 'base', 'small', 'medium', 'large-v3', undefined].includes(job.speech.model), 'speech.model: tiny | base | small | medium | large-v3');
     }
+    // ---- v9: Kaggle GPU farm validation -----------------------------------
+    if (job.farm != null) {
+      need(typeof job.farm === 'object', 'farm: must be an object (farm.enabled, farm.parallel, farm.images/sfx/bgm/voice[])');
+      const F = job.farm;
+      if (F.enabled != null) need(F.enabled === true || F.enabled === false, 'farm.enabled: boolean');
+      if (F.parallel != null) need(Number.isInteger(Number(F.parallel)) && Number(F.parallel) >= 1 && Number(F.parallel) <= 16, 'farm.parallel: integer 1..16 (concurrent Kaggle kernels)');
+      if (F.timeoutMinutes != null) need(Number.isFinite(Number(F.timeoutMinutes)) && Number(F.timeoutMinutes) >= 5 && Number(F.timeoutMinutes) <= 600, 'farm.timeoutMinutes: 5..600');
+      if (F.engine != null) need(['kaggle', 'auto', 'pollinations'].includes(String(F.engine).toLowerCase()), 'farm.engine: kaggle | auto | pollinations');
+      const checkArr = (key, fn) => {
+        const arr = F[key];
+        if (arr == null) return;
+        need(Array.isArray(arr), 'farm.' + key + ': array required');
+        (arr || []).forEach((t, i) => fn(t, 'farm.' + key + '[' + i + ']'));
+      };
+      checkArr('images', (t, w) => {
+        need(t && typeof t === 'object' && !!String(t.prompt || '').trim(), w + '.prompt: required text');
+        if (t.model != null) need(!!getModel('image', t.model), w + '.model: zimage-turbo | sdxl');
+        if (t.w != null) need(Number(t.w) >= 256 && Number(t.w) <= 7680, w + '.w: 256..7680');
+        if (t.h != null) need(Number(t.h) >= 256 && Number(t.h) <= 7680, w + '.h: 256..7680');
+        if (t.count != null) need(Number(t.count) >= 1 && Number(t.count) <= 8, w + '.count: 1..8');
+        if (t.steps != null) need(Number(t.steps) >= 1 && Number(t.steps) <= 50, w + '.steps: 1..50');
+      });
+      checkArr('sfx', (t, w) => {
+        need(t && typeof t === 'object' && !!String(t.prompt || '').trim(), w + '.prompt: required text');
+        if (t.model != null) need(!!getModel('sfx', t.model), w + '.model: mmaudio');
+        if (t.seconds != null) need(Number(t.seconds) >= 1 && Number(t.seconds) <= 20, w + '.seconds: 1..20');
+      });
+      checkArr('bgm', (t, w) => {
+        need(t && typeof t === 'object' && !!String(t.prompt || '').trim(), w + '.prompt: required text');
+        if (t.model != null) need(!!getModel('bgm', t.model), w + '.model: acestep');
+        if (t.seconds != null) need(Number(t.seconds) >= 10 && Number(t.seconds) <= 600, w + '.seconds: 10..600');
+      });
+      checkArr('voice', (t, w) => {
+        need(t && typeof t === 'object' && !!String(t.text || '').trim(), w + '.text: required script');
+        need(t && !!String(t.ref || '').trim() && /^https?:\/\//i.test(String(t.ref)), w + '.ref: required http(s) URL of a 5-10s reference clip');
+      });
+    }
+    // inline farm sources must be well-formed
+    const genPromptOk = (s) => !!String(s).replace(/^gen:\s*/i, '').trim();
+    const A = job.audio || {};
+    (A.sfx || []).forEach((t, i) => {
+      if (t && typeof t.src === 'string' && /^gen:/i.test(t.src)) need(genPromptOk(t.src), 'audio.sfx[' + i + '].src gen:<prompt>: prompt is empty');
+    });
+    (A.bgm || []).forEach((t, i) => {
+      if (t && typeof t.src === 'string' && /^gen:/i.test(t.src)) need(genPromptOk(t.src), 'audio.bgm[' + i + '].src gen:<prompt>: prompt is empty');
+    });
+    (A.vo || []).forEach((t, i) => {
+      if (t && typeof t.src === 'string' && /^clone:/i.test(t.src)) {
+        const c = parseCloneSrc(t.src, t.ref);
+        need(!!(c && !c.bad), 'audio.vo[' + i + '].src clone:<text>@<reference-url> — text and reference are both required (or set vo.ref)');
+      }
+    });
+    ((job.timeline || {}).tracks || []).forEach((tr, i) => {
+      if (!tr) return;
+      if (tr.type === 'image' && tr.gen) need(!!String(tr.gen.prompt || tr.gen.text || '').trim(), 'timeline.tracks[' + i + '].gen.prompt: required');
+      if (typeof tr.src === 'string' && /^gen:/i.test(tr.src)) need(genPromptOk(tr.src), 'timeline.tracks[' + i + '].src gen:<prompt>: prompt is empty');
+      if (typeof tr.src === 'string' && /^clone:/i.test(tr.src)) {
+        const c = parseCloneSrc(tr.src, tr.ref);
+        need(!!(c && !c.bad), 'timeline.tracks[' + i + '].src clone:<text>@<reference-url> — text and reference are both required');
+      }
+    });
     if (Array.isArray(job.words)) {
       job.words.forEach((w) => need(w && typeof w.word === 'string' && Number.isFinite(Number(w.start)) && Number.isFinite(Number(w.end)), 'words[]: every entry needs {word, start, end}'));
     }
@@ -149,7 +212,9 @@ async function main() {
     console.log('usage: node run-job.js --job <path|url> [--out DIR] [--frames DIR] [--keep-frames]');
     console.log('env: RK_WORKERS=N (capture workers) · RK_PROGRESS_REPO=owner/repo + GITHUB_TOKEN (live progress commits) ·');
     console.log('     RK_PUBLISH_REPO=owner/repo + GITHUB_TOKEN + RK_RUN_ID (v4 per-job release publish) ·');
-    console.log('     PIXABAY_API_KEY / UNSPLASH_ACCESS_KEY / PEXELS_API_KEY (stock search upgrades — keyless: openverse/picsum/pollinations)');
+    console.log('     PIXABAY_API_KEY / UNSPLASH_ACCESS_KEY / PEXELS_API_KEY (stock search upgrades — keyless: openverse/picsum/pollinations) ·');
+    console.log('     KAGGLE_USERNAME + KAGGLE_KEY (v9 GPU farm: Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3 on Kaggle T4 x2) ·');
+    console.log('     RK_FARM=0 (disable the farm, force keyless fallbacks)');
     return;
   }
 
@@ -189,9 +254,19 @@ async function main() {
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
-    // ---- stage 0 (v3): synth SFX expansion + timeline preparation ----
+    // ---- stage (v9): Kaggle GPU farm — AI images / SFX / BGM / voice clones
+    //  generated on T4 x2 kernels, results mapped straight back into the job.
+    //  Zero-cost fast path for jobs without farm tasks; full keyless fallback
+    //  (pollinations / synth SFX / synth BGM / kokoro) when unconfigured.
     const jobDir = path.dirname(job.__file || '.');
     const mediaDir = path.join(outDir, '.media');
+    const farm = await runFarm({
+      job, tmpDir: mediaDir, jobDir, log,
+      onProgress: (note) => prog.report('farm', { percent: 5, note: String(note).slice(0, 120) })
+    });
+    if (farm && (farm.ran || (farm.fallbacks && farm.fallbacks.length))) job.__farm = farm;
+
+    // ---- stage 0 (v3): synth SFX expansion + timeline preparation ----
     if (job.audio || job.timeline) {
       await expandJobSynth(job, mediaDir, log);
     }
@@ -436,6 +511,13 @@ async function main() {
         sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0,
         audioDSP: extra.audio ? true : undefined,
         speech: job.__speech || undefined,
+        farm: job.__farm ? {
+          usedKaggle: job.__farm.usedKaggle,
+          kernels: (job.__farm.kernels || []).map((k) => ({ modality: k.modality, ref: k.ref, url: k.url, ok: k.ok, outputs: k.outputs, seconds: k.seconds })),
+          outputs: job.__farm.outputs,
+          fallbacks: (job.__farm.fallbacks || []).length || undefined,
+          seconds: job.__farm.seconds
+        } : undefined,
         sfxPack: (extra.sfxNames || []).length || undefined,
         preflight: 'ok',
         qa: (outputs[0] && outputs[0].qa) ? (outputs[0].qa.ok ? 'pass' : (job.output && job.output.qaAllowFail ? 'fail-waived' : 'fail')) : undefined

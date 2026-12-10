@@ -87,7 +87,11 @@ jobs:
     container:
       image: ghcr.io/coreselfmastery/renderkit-v5:main
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # v9: 90 min — the Kaggle GPU farm stage (auto-pushed T4x2 kernels:
+    # Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3) runs in parallel with
+    # generous slack for kernel queueing + model downloads. Jobs WITHOUT farm
+    # tasks never touch the farm (zero-cost fast path) and render as before.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -116,6 +120,13 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          # v9 KAGGLE GPU FARM — set these two repo secrets and every job's
+          # ai:/gen:/clone: sources render on real T4 x2 kernels (Z-Image-Turbo
+          # images, MMAudio SFX, ACE-Step BGM, ZONOS3 voice clones). Without
+          # them the farm transparently falls back to keyless paths — jobs
+          # always render. kaggle.com -> Settings -> API -> Create New Token.
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           # optional S3/R2 mirror + HMAC webhook signing (v5)
           RK_R2_ENDPOINT: ${{ secrets.RK_R2_ENDPOINT }}
           RK_R2_ACCESS_KEY: ${{ secrets.RK_R2_ACCESS_KEY }}

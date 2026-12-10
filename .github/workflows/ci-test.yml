@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "engine/**"
+      - "farm/**"
       - "docs/preview*.js"
       - "docs/timeline.js"
       - ".github/workflows/ci-test.yml"
@@ -41,6 +42,8 @@ jobs:
             if (a !== b) throw new Error("engine/src/timeline.js !== docs/timeline.js");
             console.log("Syntax OK:", files.length, "files; timeline synced");
           '
+      - name: Run RenderKit v9 farm unit tests (notebooks, kaggle client, orchestrator)
+        run: node farm/test-farm.js
       - name: Run RenderKit v9 export stability & QA test suite
         working-directory: engine
         run: npm test

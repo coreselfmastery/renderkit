@@ -1209,6 +1209,7 @@ const HELP_TEXT =
 '`/audio cinematic drums` — CC music & SFX search (openverse audio)\n' +
 '`/voice The market crashed in 1987…` — draft timed tts: voiceover tracks + captions\n' +
 '`/gen cinematic gold vault` — AI-generate images (keyless)\n' +
+'`/farm` — v9 KAGGLE GPU FARM: best-model catalog (Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3) + ready job snippets for `ai:` / `gen:` / `clone:` sources\n' +
 '`/storage` — list your repo uploads (GitHub storage)\n' +
 '`/thumbs neon|viral|code|bold` — set thumbnail style on the job\n' +
 '`/design viral thumbnail: WHY BITCOIN WILL HIT $500K` — v7 GRAPHICS: drafts a thumbnail/banner/logo/carousel/post in the Design tab (AI or code template)\n' +
@@ -1375,6 +1376,18 @@ async function handleCommand(cmdline) {
       // ensure custom styles survive by writing the hidden job override
       window.RK_THUMBS_STYLE = s;
       return 'thumbnail style set to **' + s + '** (' + (title || 'uses notes/job title') + ') — 4 candidates render with the video.';
+    }
+    case '/farm': {
+      chatPush('assistant', '**v9 Kaggle GPU Farm** — every `ai:` / `gen:` / `clone:` source below renders on auto-pushed T4 x2 notebooks (Z-Image-Turbo · MMAudio · ACE-Step v1.5 · ZONOS3-Mini, all permissively licensed). No creds = keyless fallbacks, jobs always render.\n' +
+        '```json\n' +
+        '{ "farm": { "images": [{ "id": "hero", "prompt": "photoreal neon mega-city night, cinematic", "w": 1920, "h": 1080 }] },\n' +
+        '  "audio": { "sfx": [{ "src": "gen:deep cinematic boom", "at": 0.2 }],\n' +
+        '            "bgm": [{ "src": "gen:dark synthwave retrowave, instrumental", "volume": 0.3 }],\n' +
+        '            "vo":  [{ "src": "kokoro:af_heart:Narrate this farm render.", "start": 0.5 }] },\n' +
+        '  "timeline": { "tracks": [{ "type": "image", "gen": { "prompt": "aerial volcanic coast golden hour", "engine": "kaggle" }, "start": 0, "end": 4 }] } }\n' +
+        '```\n' +
+        'Voice cloning: `"clone:<text>@<ref-audio-url>"` — WhisperX re-aligns clones for captions. Full spec: Farm tab + llms.txt. Arm it: repo secrets `KAGGLE_USERNAME` + `KAGGLE_KEY`.');
+      break;
     }
     case '/gen': {
       const items = [42, 43, 44, 45].map((seed) => ({

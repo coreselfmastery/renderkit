@@ -434,7 +434,7 @@
           },
           "url": {
             "type": "string",
-            "description": "https URL, data: URL, or repo-relative path"
+            "description": "https URL, data: URL, or repo-relative path. v9 farm: 'ai:<prompt>' renders the asset on the Kaggle T4 x2 farm (Z-Image-Turbo) when armed, keyless pollinations otherwise."
           },
           "kind": {
             "type": "string",
@@ -472,7 +472,7 @@
           },
           "src": {
             "type": "string",
-            "description": "https URL, data: URL, repo-relative path, or an asset id"
+            "description": "https URL, data: URL, repo-relative path, or an asset id. v9 farm: 'ai:<prompt>' renders the layer on the Kaggle T4 x2 farm (Z-Image-Turbo) when armed."
           },
           "start": {
             "type": "number",
@@ -556,7 +556,7 @@
       "properties": {
         "vo": {
           "type": "array",
-          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts.",
+          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts. v9 farm: 'clone:<text>@<reference-url>' = zero-shot ZONOS3-Mini voice clone on Kaggle (or set src 'clone:<text>' + vo.ref); Kokoro remains the default for 'kokoro:' voices.",
           "items": {
             "type": "object",
             "required": [
@@ -632,7 +632,7 @@
         },
         "sfx": {
           "type": "array",
-          "description": "One-shot sound effects — at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}",
+          "description": "One-shot sound effects — at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}. v9 farm: 'gen:<prompt>' = MMAudio (MIT) sound effect on Kaggle; baked synth pack (sfx:name) remains keyless.",
           "items": {
             "type": "object",
             "required": [
@@ -999,6 +999,205 @@
           }
         }
       }
+    },
+    "farm": {
+      "type": "object",
+      "description": "v9 KAGGLE GPU FARM — real AI generation on auto-pushed Kaggle T4 x2 kernels (both GPUs, fp16, private + internet). RenderKit generates a fresh notebook per job (never preset), pushes it, waits, and maps the outputs straight back into this job. Needs repo secrets KAGGLE_USERNAME + KAGGLE_KEY; without them every farm task transparently falls back to keyless paths (pollinations images / synth SFX / synth BGM beds / Kokoro voice) so jobs ALWAYS render.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false = force keyless fallbacks for this job"
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "kaggle",
+            "auto",
+            "pollinations"
+          ],
+          "description": "default engine for timeline gen tracks: kaggle (always farm), auto (farm when credentials exist), pollinations (keyless)"
+        },
+        "parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "description": "concurrent Kaggle kernels (default 3) — more shards queue behind this"
+        },
+        "timeoutMinutes": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 600,
+          "description": "per-kernel wall clock budget (defaults: image 75 / sfx 60 / bgm 150 / voice 45)"
+        },
+        "images": {
+          "type": "array",
+          "description": "Z-Image-Turbo (Apache-2.0) image tasks — outputs register as assets, reference anywhere by id",
+          "items": {
+            "type": "object",
+            "required": [
+              "prompt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "asset id to reference (src: '<id>' or 'farm:<id>')"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "text-to-image prompt (photoreal, EN/CN text-in-image OK)"
+              },
+              "negative_prompt": {
+                "type": "string"
+              },
+              "w": {
+                "type": "integer",
+                "minimum": 256,
+                "maximum": 7680,
+                "default": 1920
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 256,
+                "maximum": 7680,
+                "default": 1080
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "default": 1
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50,
+                "default": 9
+              },
+              "seed": {
+                "type": "number"
+              },
+              "model": {
+                "type": "string",
+                "enum": [
+                  "zimage-turbo",
+                  "sdxl"
+                ]
+              }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "description": "MMAudio large_44k_v2 (MIT) sound-effect tasks",
+          "items": {
+            "type": "object",
+            "required": [
+              "prompt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "e.g. 'deep cinematic boom with sub rumble'"
+              },
+              "negative_prompt": {
+                "type": "string"
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20,
+                "default": 6
+              },
+              "steps": {
+                "type": "integer",
+                "default": 25
+              },
+              "seed": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "bgm": {
+          "type": "array",
+          "description": "ACE-Step v1.5 turbo (MIT) music tasks — instrumental beds or full songs",
+          "items": {
+            "type": "object",
+            "required": [
+              "prompt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "genre/mood/instruments caption, e.g. 'dark synthwave retrowave, instrumental'"
+              },
+              "lyrics": {
+                "type": "string",
+                "description": "lyrics for vocal songs (omit for instrumental)"
+              },
+              "instrumental": {
+                "type": "boolean",
+                "default": true
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 600,
+                "default": 60
+              },
+              "bpm": {
+                "type": "integer",
+                "minimum": 30,
+                "maximum": 300
+              },
+              "seed": {
+                "type": "number"
+              },
+              "lang": {
+                "type": "string",
+                "description": "vocal language ISO code for songs"
+              }
+            }
+          }
+        },
+        "voice": {
+          "type": "array",
+          "description": "ZONOS3-Mini (Apache-2.0) zero-shot voice clones from a 5-10s reference clip",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "ref"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "description": "script — WhisperX word-aligns it for captions automatically"
+              },
+              "ref": {
+                "type": "string",
+                "description": "http(s) URL of the 5-10s reference clip (public GitHub raw/release URLs work)"
+              },
+              "lang": {
+                "type": "string",
+                "default": "en-us"
+              },
+              "seed": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -1086,7 +1285,7 @@
         },
         "src": {
           "type": "string",
-          "description": "image/video/audio source: URL / repo path / asset id"
+          "description": "image/video/audio source: URL / repo path / asset id. v9 farm: 'gen:<prompt>' (SFX/music via timeline audio/bgm) and 'clone:<text>@<ref-url>' (voice clone) run on the Kaggle T4 x2 farm when armed — keyless fallbacks otherwise."
         },
         "search": {
           "type": "object",
@@ -1127,7 +1326,7 @@
         },
         "gen": {
           "type": "object",
-          "description": "v3: AI-generate the image (keyless via Pollinations): {prompt:'...', w:1920, h:1080, seed:7, model:'flux'}",
+          "description": "v9: AI-generate the image. engine: 'kaggle' = Z-Image-Turbo on the Kaggle T4 x2 farm (best quality, needs KAGGLE_* secrets), 'auto' = farm when armed else keyless, 'pollinations' = keyless flux (default when unset + no farm creds).",
           "properties": {
             "prompt": {
               "type": "string"
@@ -1147,6 +1346,15 @@
             "model": {
               "type": "string",
               "default": "flux"
+            },
+            "engine": {
+              "type": "string",
+              "enum": [
+                "kaggle",
+                "auto",
+                "pollinations"
+              ],
+              "description": "kaggle | auto | pollinations (default auto)"
             }
           },
           "required": [

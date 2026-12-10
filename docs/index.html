@@ -18,6 +18,7 @@
     <button data-tab="design">Design</button>
     <button data-tab="brand">Brand</button>
     <button data-tab="assets">Assets</button>
+    <button data-tab="farm">Farm</button>
     <button data-tab="jobs">Jobs</button>
     <button data-tab="guide">Guide</button>
     <button data-tab="ai">Agent</button>
@@ -633,6 +634,40 @@
   </div>
 </section>
 
+<!-- ============ FARM TAB (v9 Kaggle GPU Farm) ============ -->
+<section id="tab-farm" hidden>
+  <div class="card" style="max-width:1080px">
+    <h2>Kaggle GPU Farm <span class="tagv3">v9 · auto-notebooks · T4 x2 · both GPUs</span></h2>
+    <p style="margin:6px 0 14px;font-size:14px;line-height:1.55">
+      Write <code>ai:</code> / <code>gen:</code> / <code>clone:</code> sources (or a <code>farm{}</code> block) and RenderKit
+      <b>generates a fresh Kaggle notebook per job</b> — never preset — pushes it with the Kaggle API, runs it on
+      <b>free T4 x2</b> (both GPUs, fp16, all vCPUs, private + internet), polls, and maps the outputs straight back into your
+      video. Unlimited notebooks, parallel kernels (default 3, up to 16), chunked jobs auto-dedupe kernels.
+      <b>No credentials? Every farm task silently falls back to keyless paths</b> (pollinations images, synth SFX/BGM,
+      Kokoro voice) — jobs ALWAYS render.
+    </p>
+    <div class="hint" style="margin:0 0 10px">
+      <b>Arm the farm once:</b> kaggle.com &rarr; Settings &rarr; API &rarr; <i>Create New Token</i>, then add repo secrets
+      <code>KAGGLE_USERNAME</code> + <code>KAGGLE_KEY</code> (repo Settings &rarr; Secrets and variables &rarr; Actions).
+      RenderKit reads them automatically — nothing else to configure.
+    </div>
+    <div id="farmCatalog"></div>
+    <h3 style="margin:20px 0 6px">Evaluated and deliberately rejected as defaults</h3>
+    <p class="hint" style="margin:0 0 8px">Every default pick above is permissively licensed, fits a 16 GB T4 and uses both GPUs. These ranked higher on some leaderboards but failed the license/hardware bar — agents can still consciously opt into them, they are simply not shipped as defaults:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px" id="farmRejected"></table>
+    <h3 style="margin:20px 0 8px">Job snippets (click to copy)</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn small" data-farm-snip="image">farm image + timeline</button>
+      <button class="btn small" data-farm-snip="sfx">gen: SFX</button>
+      <button class="btn small" data-farm-snip="bgm">gen: BGM</button>
+      <button class="btn small" data-farm-snip="voice">clone: voice</button>
+      <button class="btn small" data-farm-snip="timeline">gen{engine:kaggle} track</button>
+    </div>
+    <textarea id="farmSnippet" style="width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea>
+    <p class="hint" style="margin-top:8px">Full agent spec: <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a> · complete example: <a href="https://github.com/coreselfmastery/renderkit/blob/main/examples/v9-farm-showcase.json" target="_blank" rel="noopener">examples/v9-farm-showcase.json</a></p>
+  </div>
+</section>
+
 <!-- ============ JOBS TAB ============ -->
 <section id="tab-jobs" hidden>
   <div class="grid">
@@ -679,7 +714,7 @@
 <section id="tab-ai" hidden>
   <div class="card" style="max-width:980px">
     <h2>Agent console <span class="tagv3">agentic harness — works keyless</span></h2>
-    <p class="hint" style="margin:2px 0 10px"><b>AI Agents: do not install anything on your sandbox — drive live RenderKit right here or via <code>queue/&lt;id&gt;.json</code>.</b> Commands: <code>/help</code> · <code>/kokoro &lt;voice&gt; &lt;text&gt;</code> · <code>/speech</code> · <code>/sfx &lt;name&gt;</code> · <code>/sfxlist</code> · <code>/search &lt;query&gt;</code> · <code>/gen &lt;prompt&gt;</code> · <code>/timeline &lt;preset&gt;</code> · <code>/example &lt;name&gt;</code> · <code>/schema</code> · <code>/build &lt;description&gt;</code> · <code>/progress</code> · <code>/done</code> · <code>/submit</code>. Models can emit ```rkaction {"do":"kokoro|speech|search|timeline|gen|fill|submit", ...}```.</p>
+    <p class="hint" style="margin:2px 0 10px"><b>AI Agents: do not install anything on your sandbox — drive live RenderKit right here or via <code>queue/&lt;id&gt;.json</code>.</b> Commands: <code>/help</code> · <code>/kokoro &lt;voice&gt; &lt;text&gt;</code> · <code>/speech</code> · <code>/sfx &lt;name&gt;</code> · <code>/sfxlist</code> · <code>/search &lt;query&gt;</code> · <code>/gen &lt;prompt&gt;</code> · <code>/farm</code> · <code>/timeline &lt;preset&gt;</code> · <code>/example &lt;name&gt;</code> · <code>/schema</code> · <code>/build &lt;description&gt;</code> · <code>/progress</code> · <code>/done</code> · <code>/submit</code>. Models can emit ```rkaction {"do":"kokoro|speech|search|timeline|gen|fill|submit", ...}```.</p>
     <div id="chatBox">
       <div id="chatMsgs"></div>
       <div class="chat-input-row">
@@ -773,6 +808,7 @@
 <script src="preview.js"></script>
 <script src="timeline-editor.js"></script>
 <script src="studio.js"></script>
+<script src="farm.js"></script>
 <script src="v8-studio.js"></script>
 <script src="design.js"></script>
 <script src="app.js"></script>

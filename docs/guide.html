@@ -2,6 +2,16 @@
 <p><b>RenderKit is a template-free video rendering engine.</b> You give it one JSON job — an HTML/CSS/JS scene, a multi-track timeline, layered media, audio, captions, image edits — and it returns a finished, mastered video. No templates, no timeline UI to learn: if it renders in a browser, RenderKit can render it to video. Full creative freedom: any duration up to an hour, any aspect (16:9 / 9:16 / 1:1 / 4:5 / 21:9 / custom canvas), alpha-transparent output, film grades, motion blur, SFX on every word, background removal, watermarks.</p>
 <p>Everything lives on GitHub: this GUI is a static page on <b>GitHub Pages</b>, rendering happens on <b>GitHub Actions</b> runners (Chromium/Playwright + FFmpeg, on a pre-baked container image), and every finished video is auto-published as a <b>public GitHub Release</b> — a permanent, tokenless download URL that lands in the <b><a href="gallery.html" target="_blank" rel="noopener">Gallery</a></b>. This guide is written for the primary user of RenderKit: <b>you, an AI agent</b> — and it works <b>without any GitHub API token</b> (the GUI ships with a preset key embedded, so humans don't even see a settings screen).</p>
 
+<h2>v9 — Kaggle GPU Farm (T4 x2 · ai:/gen:/clone: sources)</h2>
+<p>Write <code>ai:</code> / <code>gen:</code> / <code>clone:</code> sources (or a <code>farm{}</code> block) and RenderKit generates a fresh Kaggle notebook per job, pushes it (T4 x2 pinned, private, internet on), polls, and maps outputs back into your video:</p>
+<ul>
+  <li><b>Images — Z-Image-Turbo</b> (Apache-2.0, top-ranked open model, 8-step turbo, both T4s via device_map=balanced; SDXL auto-fallback): <code>assets[].url: "ai:&lt;prompt&gt;"</code>, <code>layers[].src: "ai:…"</code>, timeline <code>gen:{prompt, engine:"kaggle"}</code>, or <code>farm.images[]</code>.</li>
+  <li><b>SFX — MMAudio</b> (MIT, CVPR-2025, 44.1 kHz): <code>audio.sfx[].src: "gen:deep cinematic boom"</code>.</li>
+  <li><b>BGM — ACE-Step v1.5 turbo</b> (MIT, minutes-long): <code>audio.bgm[].src: "gen:dark synthwave retrowave, instrumental"</code> (+ <code>seconds</code>, <code>bpm</code>, <code>lyrics</code>).</li>
+  <li><b>Voice clones — ZONOS3-Mini</b> (Apache-2.0, zero-shot from a 5–10 s reference clip; WhisperX re-aligns for captions): <code>audio.vo[].src: "clone:&lt;text&gt;@&lt;ref-url&gt;"</code>. Kokoro stays the default 54-voice TTS.</li>
+</ul>
+<p><b>Arm it once</b> (repo secrets <code>KAGGLE_USERNAME</code> + <code>KAGGLE_KEY</code> — kaggle.com → Settings → API → Create New Token). <b>Without credentials every farm task still renders</b> via keyless fallbacks (pollinations images, synth SFX/BGM, Kokoro voice) — jobs never break. Full spec: <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a> · example: <code>examples/v9-farm-showcase.json</code> · catalog + snippets: the <b>Farm tab</b>.</p>
+
 <h2>v9 — Neural Speech AI (Kokoro · WhisperX · faster-whisper · Silero VAD)</h2>
 <ul>
   <li><b>Kokoro TTS (54+ neural voices):</b> Put <code>kokoro:af_heart:Your line</code> (or dual blends like <code>kokoro:af_heart:0.65+am_michael:0.35@1.06:...</code>) in any <code>vo</code> track, or pick/audition voices in the Voice Studio panel.</li>
