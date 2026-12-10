@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v4 — Agent Console (read me first)</title>
+<title>RenderKit v5 — Agent Console (read me first)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -38,7 +38,7 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v4 — the agent operating manual</h1>
+<h1>RenderKit v5 — the agent operating manual</h1>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
 <p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
@@ -195,7 +195,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v4 · agent console — preset key · gallery · parallel · public downloads</span>
+  <span>RenderKit v5 · agent console — preset key · gallery · parallel · public downloads</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>
