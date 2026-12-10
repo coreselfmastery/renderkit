@@ -45,17 +45,17 @@ function frameSignatures(video, maxFrames) {
   for (let k = 0; k < sampled; k++) {
     const i = Math.floor(k * step);
     let mean = 0;
-    const sig = new Array(8).fill(0);
+    const mini = new Array(144).fill(0); // 16x9 mini-grid (4x4 px blocks)
     for (let y = 0; y < FH; y++) {
       for (let x = 0; x < FW; x++) {
         const v = buf[i * FSZ + y * FW + x];
         mean += v;
-        sig[(y >> 3) * 4 + (x >> 5)] += v;
+        mini[((y / 4) | 0) * 16 + ((x / 4) | 0)] += v;
       }
     }
     mean /= FSZ;
-    for (let b = 0; b < 8; b++) sig[b] = Math.round(sig[b] / (FSZ / 8));
-    frames.push({ mean, sig: sig.join(','), t: i, raw: sig });
+    for (let c = 0; c < 144; c++) mini[c] /= 16;
+    frames.push({ mean, mini, t: i });
   }
   return frames;
 }
@@ -131,18 +131,20 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
 
     // frame analysis
     const frames = frameSignatures(video, 4000);
-    if (frames && frames.length > 2) {
-      let frozen = 0, black = 0;
-      // v5.1: mean-abs-diff between consecutive sampled band signatures —
-      // exact-hash equality flagged slow cinematic scenes as frozen.
-      for (let i = 1; i < frames.length; i++) {
+    if (frames && frames.length > 4) {
+      let frozen = 0, black = 0, compared = 0;
+      // v5.1: 16x9 mini-grid MAD between frames 3 samples apart (~0.1 s) —
+      // consecutive-frame band means flagged slow cinematic scenes as frozen.
+      const stride = 3;
+      for (let i = 0; i + stride < frames.length; i++) {
+        const a = frames[i].mini, b = frames[i + stride].mini;
         let dsum = 0;
-        const a = frames[i - 1].raw, b = frames[i].raw;
-        for (let b2 = 0; b2 < 8; b2++) dsum += Math.abs(a[b2] - b[b2]);
-        if (dsum / 8 < 1.2) frozen++; // effectively identical at band level
+        for (let c = 0; c < 144; c++) dsum += Math.abs(a[c] - b[c]);
+        if (dsum / 144 < 0.35) frozen++;
+        compared++;
       }
       for (const f of frames) if (f.mean < 6) black++;
-      checks.frozenPct = Number((frozen / (frames.length - 1) * 100).toFixed(1));
+      checks.frozenPct = Number((frozen / Math.max(1, compared) * 100).toFixed(1));
       checks.blackPct = Number((black / frames.length * 100).toFixed(1));
       if (checks.frozenPct > hard.frozenPct) {
         ok = false;

@@ -144,6 +144,20 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
         prerelease: false
       })
     });
+  } else if (qa && qa.checks && qaLines) {
+    // v5.1: refresh the release body on re-renders so the QA report is current
+    try {
+      await gh(token, '/repos/' + repo + '/releases/' + rel.id, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          body: '**RenderKit v5 render** — job `' + job.id + '`\n\n' +
+            'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
+            qaLines + '\n' +
+            'Public permanent download below — no token needed.\n'
+        })
+      });
+    } catch (e) { log('publish: WARNING release body refresh failed: ' + e.message.slice(0, 120)); }
   }
 
   // upload local media (video first, then poster/thumbs, then stems) — skip logs/manifests
