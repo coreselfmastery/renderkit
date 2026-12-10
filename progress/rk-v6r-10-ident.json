@@ -1,9 +1,9 @@
 {
   "id": "rk-v6r-10-ident",
   "stage": "capture",
-  "percent": 50,
-  "updatedAt": "2026-12-10T13:09:36.041Z",
-  "framesDone": 148,
+  "percent": 75,
+  "updatedAt": "2026-12-10T13:09:40.048Z",
+  "framesDone": 255,
   "framesTotal": 300,
-  "minutesRendered": 4.9
+  "minutesRendered": 8.5
 }
