@@ -1,4 +1,9 @@
-# RenderKit v5 — the programmatic video studio that runs on GitHub Actions
+# RenderKit v6 — the programmatic video studio that runs on GitHub Actions
+
+> **v6 release**: built-in keyless AI director · stock FOOTAGE search (wikimedia) · tts: voiceovers in any language ·
+> GitHub repo storage for uploads · visual timeline editor (drag/trim/drop + AI edits) · long-video timestamp frame grabs ·
+> gallery with 4 view modes (thumbs/carousel/banner) + real fullscreen · mobile-ready UI · viral/code thumbnail styles ·
+> Python/WASM scene support (examples/py-scene.json) · wikimedia stock source in the engine.
 
 > **v5 release**: fixed audio-reactive bridge (window.renderkit.audio never returns 0 again),
 > multi-BGM chapters with end/crossfade + corrected fadeIn timing, word-level kinetic captions

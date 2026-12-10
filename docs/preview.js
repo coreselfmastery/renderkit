@@ -1,10 +1,11 @@
-/* RenderKit v4 — preview player.
+/* RenderKit v6 — preview player.
  * Scene mode: renders the form's HTML inside an iframe driven by the SAME
  * virtual-clock runtime as the render engine (docs/preview-runtime.js is
  * generated from engine/src/runtime.js), so play / pause / seek are exact.
  * Video mode: paste a video URL or drop a file — auto-probed, same timeline.
  * Bar: play/pause, frame-step, scrub timeline, mm:ss readout, aspect picker
- * (16:9/9:16/1:1), 1080p/4K, speed, audio + caption toggles, reload.
+ * (16:9/9:16/1:1), 1080p/4K, speed, audio + caption toggles, reload, and
+ * v6 REAL fullscreen (Fullscreen API with webkit fallback + CSS fallback).
  */
 window.RKPreview = (function () {
   'use strict';
@@ -28,6 +29,7 @@ window.RKPreview = (function () {
     res: '1080p',
     audioOn: true,
     capsOn: true,
+    fullscreen: false,          // v6: real fullscreen (API) + CSS letterbox fallback
     ready: false,
     job: null,
     audio: [],                 // [{kind,start,volume,fadeIn,fadeOut,at,dur,el}]
@@ -75,23 +77,58 @@ window.RKPreview = (function () {
     return doc;
   }
 
+  /* ---------- v6: REAL fullscreen (Fullscreen API + fallbacks) ---------- */
+  function isFs() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+  }
+  function fsRequest(el) {
+    const fns = [el.requestFullscreen, el.webkitRequestFullscreen, el.webkitRequestFullScreen, el.mozRequestFullScreen, el.msRequestFullscreen];
+    for (const f of fns) { if (f) { try { return f.call(el); } catch (e) {} } }
+    return null;
+  }
+  function fsExit() {
+    const fns = [document.exitFullscreen, document.webkitExitFullscreen, document.webkitCancelFullScreen, document.mozCancelFullScreen, document.msExitFullscreen];
+    for (const f of fns) { if (f) { try { f.call(document); return; } catch (e) {} } }
+  }
+  function toggleFullscreen() {
+    const wrap = $id('pvStageWrap');
+    if (!wrap) return;
+    if (isFs()) { fsExit(); return; }
+    const p = fsRequest(wrap);
+    st.fullscreen = true; // CSS fallback also on (letterboxes in-page)
+    if (p && p.catch) p.catch(() => { st.fullscreen = true; layoutStage(); });
+    layoutStage();
+    const btn = $id('pvFullscreen');
+    if (btn) btn.textContent = '⤡ exit';
+  }
+  function onFsChange() {
+    const fsNow = isFs();
+    if (!fsNow) st.fullscreen = false; // left fullscreen — back to normal stage
+    const b = $id('pvFullscreen');
+    if (b) b.textContent = fsNow ? '⤡ exit' : '⤢ full';
+    layoutStage();
+  }
+
   /* ---------- stage sizing (v3 fix: vertical aspects were shrinking to ~236px) ---------- */
   function layoutStage() {
     const wrap = $id('pvStageWrap');
     const s = spec(st.aspect, st.res);
     const availW = (wrap.parentElement && wrap.parentElement.clientWidth) || wrap.clientWidth || 640;
-    // generous height budget: vertical videos get up to 78% of the viewport now
-    const maxH = Math.min(Math.max(420, window.innerHeight * 0.78), 860);
+    // v6 mobile: smaller height budget on phones so the controls stay reachable
+    const maxH = window.innerWidth < 720
+      ? Math.min(Math.max(240, window.innerHeight * 0.5), 520)
+      : Math.min(Math.max(420, window.innerHeight * 0.78), 860);
     let w, h;
     const ar = s.vp.w / s.vp.h;
     // fit BOTH dimensions independently: landscape is width-capped, vertical is height-capped
     w = Math.min(availW, maxH * ar);
     h = w / ar;
     if (h > maxH) { h = maxH; w = h * ar; }
-    // fullscreen mode: use the whole viewport (minus bar) with aspect letterboxing
+    // fullscreen mode: real fullscreen uses the whole viewport; CSS fallback letterboxes
     if (st.fullscreen) {
       const fsW = window.innerWidth - 24, fsH = window.innerHeight - 24;
-      w = Math.min(fsW, fsH * ar); h = w / ar;
+      if (isFs()) { w = Math.min(fsW, fsH * ar) * 0.98; h = w / ar; }
+      else { w = Math.min(fsW, fsH * ar); h = w / ar; }
     }
     wrap.style.aspectRatio = 'auto';
     wrap.style.width = Math.round(w) + 'px';
@@ -406,7 +443,9 @@ window.RKPreview = (function () {
     $id('pvReload').addEventListener('click', () => { if (st.job) loadScene(st.job, true); });
     $id('pvCover').addEventListener('click', () => { st.cover = !st.cover; setVideoFraming(); $id('pvCover').textContent = st.cover ? 'cover' : 'fit'; });
     const fsBtn = document.getElementById('pvFullscreen');
-    if (fsBtn) fsBtn.addEventListener('click', () => { st.fullscreen = !st.fullscreen; fsBtn.textContent = st.fullscreen ? '⤡ exit' : '⤢ full'; layoutStage(); });
+    if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((ev) =>
+      document.addEventListener(ev, onFsChange));
     window.addEventListener('resize', () => layoutStage());
 
     // aspect + res pickers on the preview bar

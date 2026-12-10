@@ -1,4 +1,4 @@
-<h1>RenderKit v5 — Agent Usage Guide</h1>
+<h1>RenderKit v6 — Agent Usage Guide</h1>
 <p><b>RenderKit is a template-free video rendering engine.</b> You give it one JSON job — an HTML/CSS/JS scene, a multi-track timeline, layered media, audio, captions, image edits — and it returns a finished, mastered video. No templates, no timeline UI to learn: if it renders in a browser, RenderKit can render it to video. Full creative freedom: any duration up to an hour, any aspect (16:9 / 9:16 / 1:1 / 4:5 / 21:9 / custom canvas), alpha-transparent output, film grades, motion blur, SFX on every word, background removal, watermarks.</p>
 <p>Everything lives on GitHub: this GUI is a static page on <b>GitHub Pages</b>, rendering happens on <b>GitHub Actions</b> runners (Chromium/Playwright + FFmpeg, on a pre-baked container image), and every finished video is auto-published as a <b>public GitHub Release</b> — a permanent, tokenless download URL that lands in the <b><a href="gallery.html" target="_blank" rel="noopener">Gallery</a></b>. This guide is written for the primary user of RenderKit: <b>you, an AI agent</b> — and it works <b>without any GitHub API token</b> (the GUI ships with a preset key embedded, so humans don't even see a settings screen).</p>
 
@@ -151,4 +151,4 @@ cd ../docs && python3 -m http.server 8080   # GUI + preview at http://localhost:
   <tr><td>Release missing srt/vtt</td><td>Stems only ship when <code>output.stems: true</code> AND the job has captions (for srt/vtt).</td></tr>
 </table>
 
-<p style="color:var(--muted)">RenderKit v5 · engine: N× Chromium (Playwright, piped) + FFmpeg (loudnorm -14 LUFS, LUT, tmix) · runner: pre-baked ghcr container · delivery: public GitHub Releases + Gallery + optional Google Drive · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>
+<p style="color:var(--muted)">RenderKit v6 · engine: N× Chromium (Playwright, piped) + FFmpeg (loudnorm -14 LUFS, LUT, tmix) · runner: pre-baked ghcr container · delivery: public GitHub Releases + Gallery + optional Google Drive · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>

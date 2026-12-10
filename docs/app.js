@@ -946,6 +946,15 @@ function buildSfxBank() {
 async function checkApiStatus() {
   const tb = $('#apiStatusTable tbody');
   if (!tb) return;
+  // v6: the API hub owns the table
+  if (window.RK_APIS) {
+    const rows = await RK_APIS.status();
+    const live = (v) => v === true ? '<span class="badge success"><span class="b-led"></span>live · keyless</span>'
+      : v ? '<span class="badge success"><span class="b-led"></span>live</span>'
+      : '<span class="badge queued">set key</span>';
+    tb.innerHTML = rows.map((r) => '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td class="hint">' + live(r[2]) + (r[3] ? ' <span class="hint">' + esc(r[3]) + '</span>' : '') + '</td></tr>').join('');
+    return;
+  }
   const rows = [
     ['openverse', 'CC stock search (default)', check(() => fetch('https://api.openverse.org/v1/images/?q=test&page_size=1', { signal: AbortSignal.timeout(8000) }).then((r) => r.ok))],
     ['picsum', 'keyless photo fallback', check(() => fetch('https://picsum.photos/seed/x/10/10', { signal: AbortSignal.timeout(8000) }).then((r) => r.ok))],
@@ -953,7 +962,7 @@ async function checkApiStatus() {
     ['pixabay', 'stock search upgrade', Promise.resolve(null)],   // secret-gated
     ['unsplash', 'stock search upgrade', Promise.resolve(null)],
     ['pexels', 'stock search upgrade', Promise.resolve(null)],
-    ['ffmpeg SFX synth', '31 sounds + 3 bgm beds — local', Promise.resolve(true)],
+    ['ffmpeg SFX synth', '34 sounds + 3 bgm beds — local', Promise.resolve(true)],
     ['GitHub API', 'repo + renders backend', check(() => api(repoPath()).then(() => true).catch(() => false))]
   ];
   function check(fn) { return fn().catch(() => false); }
@@ -969,6 +978,11 @@ async function checkApiStatus() {
 }
 
 async function stockSearch(query, source) {
+  // v6: everything routes through the API hub (apis.js) — same sources + keyless upgrades
+  if (window.RK_APIS) {
+    try { return await RK_APIS.searchImages(query, source); }
+    catch (e) { if (!/needs a free API key/.test(e.message)) throw e; toast(e.message, 'err'); return []; }
+  }
   if (source === 'picsum') {
     return [{ thumb: 'https://picsum.photos/seed/' + encodeURIComponent(query.replace(/\W+/g, '-')) + '/320/180', full: 'https://picsum.photos/seed/' + encodeURIComponent(query.replace(/\W+/g, '-')) + '/1600/900', alt: query }];
   }
@@ -1048,13 +1062,18 @@ async function loadGuide() {
  * AGENT CONSOLE (agentic harness — local commands + optional model)
  * =================================================================== */
 const HELP_TEXT =
-'**RenderKit Agent Console** — keyless agentic harness.\n' +
+'**RenderKit Agent Console v6** — agentic harness with a built-in keyless AI director.\n' +
 'Local commands (no AI endpoint needed):\n' +
 '`/help` — this list\n' +
 '`/sfxlist` — all 34 synth sound names\n' +
 '`/sfx whoosh` — hear one\n' +
-'`/search city skyline night` — stock search (openverse)\n' +
+'`/search city skyline night` — stock images (openverse / wikimedia / pexels…)\n' +
+'`/video drone city aerial` — STOCK FOOTAGE search (wikimedia keyless)\n' +
+'`/audio cinematic drums` — CC music & SFX search (openverse audio)\n' +
+'`/voice The market crashed in 1987…` — draft timed tts: voiceover tracks + captions\n' +
 '`/gen cinematic gold vault` — AI-generate images (keyless)\n' +
+'`/storage` — list your repo uploads (GitHub storage)\n' +
+'`/thumbs neon|viral|code|bold` — set thumbnail style on the job\n' +
 '`/timeline finance-doc` — load a full timeline preset into the Studio editor\n' +
 '`/timeline-list` — list the 10 presets\n' +
 '`/example v3-finance-doc` — load a full example job into the Render form\n' +
@@ -1062,8 +1081,8 @@ const HELP_TEXT =
 '`/build a 12s vertical reel about compound interest with word ticks` — local builder: drafts a complete timeline job\n' +
 '`/progress` — live render progress table\n' +
 '`/done` — finished jobs + public download links\n' +
-'`/submit` — validate & submit the current job (keyless flow if no token)\n' +
-'With an AI endpoint configured (Settings), the model can also emit ```rkaction {"do":"..."} ``` blocks executed here: fill / search / gen / timeline / submit.';
+'`/submit` — validate & submit the current job (the preset key does it automatically)\n' +
+'Any other message goes to the built-in keyless AI (Pollinations); a custom OpenAI-compatible endpoint (Settings) always wins. The model can also emit ```rkaction {"do":"..."} ``` blocks executed here: fill / search / video / voice / gen / timeline / thumbs / storage / submit.';
 
 function chatPush(role, html) {
   const box = $('#chatMsgs');
@@ -1107,8 +1126,9 @@ async function handleCommand(cmdline) {
       return 'playing `sfx:' + arg + '` (WebAudio preview — the engine synthesizes it with ffmpeg at render time)';
     }
     case '/search': {
-      const items = await stockSearch(arg, 'openverse').catch((e) => { throw new Error('search failed: ' + e.message); });
-      chatPush('assistant', '**openverse results** for "' + esc(arg) + '" — click an image to add it as an asset:');
+      const src = rest[0] && /^(openverse|wikimedia|picsum|pollinations|pexels|pixabay|unsplash)$/i.test(rest[0]) ? rest.shift() : 'openverse';
+      const items = await stockSearch(arg, src).catch((e) => { throw new Error('search failed: ' + e.message); });
+      chatPush('assistant', '**' + src + ' results** for "' + esc(arg) + '" — click an image to add it as an asset:');
       const grid = document.createElement('div');
       grid.className = 'asset-grid';
       renderAssetGrid(grid, items, (it) => {
@@ -1118,6 +1138,72 @@ async function handleCommand(cmdline) {
       $('#chatMsgs').appendChild(grid);
       $('#chatMsgs').scrollTop = 1e9;
       return null;
+    }
+    case '/video': { // v6 — STOCK FOOTAGE search (keyless wikimedia; pexels/pixabay with keys)
+      if (!window.RK_APIS) return 'apis.js not loaded';
+      const items = await RK_APIS.searchVideos(arg, 'wikimedia').catch((e) => []);
+      if (!items.length) return 'no footage found — try another query';
+      chatPush('assistant', '**stock footage** (wikimedia, keyless) for "' + esc(arg) + '" — click to add as a timeline VIDEO track:');
+      const grid = document.createElement('div');
+      grid.className = 'asset-grid';
+      renderAssetGrid(grid, items, (it) => {
+        if (window.RK_ADD_STOCK_VIDEO) window.RK_ADD_STOCK_VIDEO(it.full, it.meta || {});
+        else addRow('assets', { id: 'vid' + Date.now().toString(36).slice(-4), url: it.full, kind: 'video' });
+      });
+      $('#chatMsgs').appendChild(grid);
+      $('#chatMsgs').scrollTop = 1e9;
+      return null;
+    }
+    case '/audio': { // v6 — CC music / SFX search
+      if (!window.RK_APIS) return 'apis.js not loaded';
+      const items = await RK_APIS.searchAudio(arg).catch((e) => []);
+      if (!items.length) return 'no audio found — try another query';
+      chatPush('assistant', '**CC audio** (openverse) for "' + esc(arg) + '" — click to add as a BGM track:');
+      const grid = document.createElement('div');
+      grid.className = 'asset-grid';
+      renderAssetGrid(grid, items, (it) => {
+        addRow('bgm', { src: it.full, volume: 0.3 });
+        toast('BGM track added (Audio card)', 'ok');
+      });
+      $('#chatMsgs').appendChild(grid);
+      $('#chatMsgs').scrollTop = 1e9;
+      return null;
+    }
+    case '/voice': { // v6 — draft timed tts: voiceover + captions
+      if (!arg) return 'usage: /voice The narration text…';
+      if (!window.RK_VO_FILL) return 'voiceover.js not loaded';
+      const secs = (window.RK_APIS && RK_APIS.speakSeconds) || ((t) => Math.max(0.6, String(t).split(/\s+/).length / 2.7));
+      const lines = String(arg).split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean).slice(0, 20);
+      let t = 0; const voRows = []; const caps = [];
+      for (const line of lines) {
+        const d = secs(line);
+        voRows.push({ src: 'tts:' + line, start: +t.toFixed(2), volume: 1 });
+        caps.push({ start: +t.toFixed(2), end: +(t + d).toFixed(2), text: line });
+        t += d + 0.35;
+      }
+      window.RK_VO_FILL(voRows, caps, t);
+      return 'drafted **' + voRows.length + ' tts: voiceover tracks** + ' + caps.length + ' captions (' + t.toFixed(1) + 's narration) — check the Audio card, then submit.';
+    }
+    case '/storage': { // v6 — list repo uploads
+      if (!window.RKStorage) return 'storage.js not loaded';
+      const files = await RKStorage.list().catch((e) => []);
+      if (!files.length) return 'no uploads yet — drop files on the Studio timeline editor or use the Assets tab';
+      return '**' + files.length + ' uploads** (GitHub repo storage — permanent raw URLs):\n' +
+        files.slice(0, 15).map((f) => '- `' + f.name + '` · ' + fmtBytes(f.size || 0)).join('\n');
+    }
+    case '/thumbs': { // v6 — set thumbnail style on the current job
+      const styles = ['bold', 'dark', 'neon', 'clean', 'minimal', 'viral', 'code'];
+      const s = (arg || '').toLowerCase().trim();
+      if (!styles.includes(s)) return 'usage: /thumbs ' + styles.join(' | ');
+      const el = $('#fThumbMode');
+      const title = ($('#fThumbTitle') && $('#fThumbTitle').value) || '';
+      if (el) {
+        el.value = s === 'bold' ? 'true' : s === 'dark' ? 'dark' : s === 'neon' ? 'neon' : s === 'clean' ? 'clean' : s;
+        if (el.value !== s) { el.value = s; } // custom styles pass through if the select has them
+      }
+      // ensure custom styles survive by writing the hidden job override
+      window.RK_THUMBS_STYLE = s;
+      return 'thumbnail style set to **' + s + '** (' + (title || 'uses notes/job title') + ') — 4 candidates render with the video.';
     }
     case '/gen': {
       const items = [42, 43, 44, 45].map((seed) => ({
@@ -1242,14 +1328,16 @@ function localBuilder(desc) {
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent — an agentic video-director harness for RenderKit v4 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
-  'RENDER FACTS: jobs render via GitHub Actions (keyless); every finished video gets a PUBLIC release download URL; live progress lands in progress/<id>.json in the repo. The repo owner/repo is in window.RK_CONFIG of the page you run on.\n' +
+  'You are RenderKit Agent — the built-in AI director of RenderKit v6 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
+  'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished video gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner).\n' +
   'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
-  'TRACK TYPES: image (src | search{query,source:openverse|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src,trim,speed), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo.\n' +
+  'TRACK TYPES: image (src | search{query,source:openverse|wikimedia|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src — wikimedia CC footage works keyless, ask me to search), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo (src "tts:text" — KEYLESS synthesized voiceover in any language via tts-<lang>:).\n' +
   'SYNTH SOUNDS (keyless, no downloads): sfx: tick click pop snap blip typewriter hat whoosh whooshlong swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. BGM beds: bgm:dark (120bpm trap pulse), bgm:tense (cinematic), bgm:lofi (85bpm).\n' +
-  'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1, resolution, fps, format mp4|webm|gif, thumbnails{count,style bold|dark|neon|clean|minimal,title}}, duration (seconds or "1m30s"), audio{vo[],bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
-  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
-  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
+  'STOCK/AI APIs (all keyless unless noted): openverse images+audio, wikimedia images+VIDEO footage, picsum, pollinations AI images. Keyed (user keys in Settings): pexels, pixabay, unsplash.\n' +
+  'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1|4:5|21:9, resolution, fps, format, thumbnails{count,style: bold|dark|neon|clean|minimal|viral|code,title}}, duration (seconds or "1m30s"), audio{vo[](src may be "tts:text"),bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
+  'STORAGE: RKStorage uploads files to the repo (uploads/) with permanent raw URLs — use them as srcs.\n' +
+  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"storage"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
+  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, tts: voiceover with ducked BGM for explainers. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
   'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block.';
 let chatHistory = [];
 function renderChatMsg(role, content) {
@@ -1293,8 +1381,12 @@ async function executeAction(act) {
       $('#chatMsgs').appendChild(grid);
       return null;
     }
+    case 'video': return handleCommand('/video ' + (act.query || 'aerial city'));
+    case 'voice': return handleCommand('/voice ' + (act.script || act.text || act.query || ''));
     case 'gen': return handleCommand('/gen ' + (act.prompt || 'abstract'));
     case 'timeline': return handleCommand('/timeline ' + (act.preset || 'finance-doc'));
+    case 'thumbs': return handleCommand('/thumbs ' + (act.style || 'neon'));
+    case 'storage': return handleCommand('/storage');
     case 'fill': {
       if (act.job) { fillForm(act.job); return 'job filled into the Render form — check the preview'; }
       return 'action.fill needs a job object';
@@ -1317,7 +1409,33 @@ async function sendChat() {
     if (out != null) chatPush('assistant', out);
     return;
   }
-  // 2) AI endpoint mode (agentic)
+  // 2) v6 AI mode — keyless Pollinations by default, custom endpoint wins
+  if (window.RK_APIS && !((settings.aiUrl || (RK_APIS.keys() || {}).openaiBase) && (settings.aiKey || (RK_APIS.keys() || {}).openaiKey))) {
+    // keyless AI director
+    const btn = $('#btnChatSend'); btn.disabled = true;
+    const thinking = document.createElement('div');
+    thinking.className = 'msg assistant'; thinking.textContent = '…';
+    $('#chatMsgs').appendChild(thinking);
+    try {
+      const reply = await RK_APIS.aiChat([{ role: 'system', content: RK_SYSTEM_PROMPT }].concat(chatHistory.slice(-12)), { temperature: 0.4 });
+      thinking.remove();
+      renderChatMsg('assistant', reply.content || '(empty reply)');
+      chatHistory.push({ role: 'assistant', content: reply.content || '' });
+      const act = extractAction(reply.content || '');
+      if (act) {
+        chatPush('assistant', '⚡ executing action: `' + esc(JSON.stringify(act).slice(0, 120)) + '`');
+        const out = await executeAction(act).catch((e) => '✗ ' + e.message);
+        if (out) chatPush('assistant', out);
+      }
+    } catch (e) {
+      thinking.remove();
+      const out = await handleCommand('/build ' + text).catch(() => null);
+      if (out) { chatPush('assistant', 'AI offline (' + esc(e.message) + ') — the local builder still works:\n\n' + out); }
+      else chatPush('assistant', 'AI failed: ' + esc(e.message) + ' — try `/build ' + text.replace(/`/g, '') + '`');
+    } finally { btn.disabled = false; }
+    return;
+  }
+  // 3) no AI hub at all (very old cache) — local fallback
   if (!settings.aiUrl || !settings.aiKey) {
     const out = await handleCommand('/build ' + text).catch((e) => null);
     if (out) { chatPush('assistant', out); return; }
@@ -1428,6 +1546,172 @@ function updateRepoHints() {
   $('#keylessBody').innerHTML = forkNote +
     'Preview works fully offline. Press Render to get the job file + one-click links to commit it via the GitHub web UI (or set a token for the automated flow). Every finished video also gets a <b>public release download</b> — see the Jobs tab.';
 }
+
+/* =====================================================================
+ * V6 BRIDGES — voiceover fills, reference-video frame grabs, stock video
+ * tracks, storage panel, API-key settings. The new modules (apis.js,
+ * storage.js, voiceover.js, timeline-editor.js) call these hooks.
+ * =================================================================== */
+window.RK_VO_FILL = function (voRows, caps, totalSec) {
+  // 1) VO rows in the Audio card
+  clearRows('vo');
+  voRows.forEach((r) => addRow('vo', r));
+  // 2) captions
+  clearRows('caps');
+  caps.forEach((c) => addRow('caps', c));
+  // 3) duration >= narration
+  const cur = durFromInputs();
+  if (totalSec && totalSec > cur) { setDurInputs(Math.ceil(totalSec + 1)); updateDurEcho(); }
+  activateTab('render');
+};
+window.RK_REF_USE = function (url, t, mode) {
+  if (mode === 'track') {
+    // inject into the timeline JSON if present, else add as asset
+    const ta = document.getElementById('tlJson');
+    if (ta && ta.value.trim().startsWith('{')) {
+      try {
+        const o = JSON.parse(ta.value);
+        o.tracks = o.tracks || [];
+        o.tracks.push({ type: 'image', src: url, start: +t.toFixed(2), end: +(t + 4).toFixed(2), z: -30, w: 1, fit: 'cover', kenburns: true });
+        ta.value = JSON.stringify(o, null, 2);
+        if (window.RKTimelineEditor && RKTimelineEditor.refresh) RKTimelineEditor.refresh(true);
+        if (window.RK_GUI_USE_TIMELINE) window.RK_GUI_USE_TIMELINE(o);
+        toast('Image track @ ' + t + 's added to the timeline', 'ok');
+        return;
+      } catch (e) { /* fall through to asset */ }
+    }
+    addRow('assets', { id: 'ref' + Date.now().toString(36).slice(-4), url, kind: 'image' });
+    toast('Added as asset (Render tab) — build a timeline to place it at ' + t + 's', 'ok');
+  } else {
+    addRow('assets', { id: 'ref' + Date.now().toString(36).slice(-4), url, kind: 'image' });
+    toast('Asset added (Render tab → Named assets)', 'ok');
+  }
+};
+window.RK_ADD_STOCK_VIDEO = function (url, meta) {
+  const ta = document.getElementById('tlJson');
+  const dur = (meta && meta.duration) || 5;
+  if (ta && ta.value.trim().startsWith('{')) {
+    try {
+      const o = JSON.parse(ta.value);
+      o.tracks = o.tracks || [];
+      const start = Math.max(0, (o.tracks.reduce((m, t) => Math.max(m, Number(t.end) || Number(t.start) || 0), 0)));
+      o.tracks.push({ type: 'video', src: url, start, end: start + Math.min(10, dur), z: -20, w: 1, fit: 'cover' });
+      ta.value = JSON.stringify(o, null, 2);
+      if (window.RKTimelineEditor && RKTimelineEditor.refresh) RKTimelineEditor.refresh(true);
+      toast('Video track added to the timeline (' + (meta && meta.w ? meta.w + '×' + meta.h : 'stock footage') + ')', 'ok');
+      return;
+    } catch (e) {}
+  }
+  addRow('assets', { id: 'vid' + Date.now().toString(36).slice(-4), url, kind: 'video' });
+  toast('Added as asset — build a timeline to use it as a video track', 'ok');
+};
+window.RK_REF_NAME = function () { return (document.getElementById('fId') || {}).value || 'video'; };
+
+/* v6 UI panels (Assets tab): stock VIDEO + stock AUDIO + storage */
+(function () {
+  const svGo = document.getElementById('svGo');
+  if (svGo) svGo.addEventListener('click', async () => {
+    const q = document.getElementById('svQuery').value.trim();
+    const src = (document.getElementById('svSource') || {}).value || 'wikimedia';
+    if (!q) return toast('type a query first', 'err');
+    document.getElementById('svResults').innerHTML = '<p class="hint">searching ' + esc(src) + '…</p>';
+    if (!window.RK_APIS) return;
+    try {
+      const items = await RK_APIS.searchVideos(q, src);
+      renderAssetGrid(document.getElementById('svResults'), items, (it) => {
+        if (window.RK_ADD_STOCK_VIDEO) window.RK_ADD_STOCK_VIDEO(it.full, it.meta || {});
+        else addRow('assets', { id: 'vid' + Date.now().toString(36).slice(-4), url: it.full, kind: 'video' });
+      });
+      document.getElementById('svResults').insertAdjacentHTML('afterbegin', '<p class="hint">' + items.length + ' clips — click one to add it as a timeline VIDEO track</p>');
+    } catch (e) { document.getElementById('svResults').innerHTML = '<p class="hint">search failed: ' + esc(e.message) + '</p>'; }
+  });
+  const auGo = document.getElementById('auGo');
+  if (auGo) auGo.addEventListener('click', async () => {
+    const q = document.getElementById('auQuery').value.trim();
+    if (!q) return toast('type a query first', 'err');
+    document.getElementById('auResults').innerHTML = '<p class="hint">searching openverse audio…</p>';
+    if (!window.RK_APIS) return;
+    try {
+      const items = await RK_APIS.searchAudio(q);
+      renderAssetGrid(document.getElementById('auResults'), items, (it) => {
+        addRow('bgm', { src: it.full, volume: 0.3 });
+        toast('Added as BGM track (Audio card)', 'ok');
+      });
+      document.getElementById('auResults').insertAdjacentHTML('afterbegin', '<p class="hint">' + items.length + ' CC tracks — click to add as BGM</p>');
+    } catch (e) { document.getElementById('auResults').innerHTML = '<p class="hint">search failed: ' + esc(e.message) + '</p>'; }
+  });
+  const stGo = document.getElementById('btnStoreUpload');
+  if (stGo) stGo.addEventListener('click', async () => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.onchange = async () => {
+      const f = (inp.files || [])[0];
+      if (!f) return;
+      if (!window.RKStorage) return toast('storage.js not loaded', 'err');
+      stGo.disabled = true;
+      try {
+        const r = await RKStorage.put(f.name, f);
+        const list = document.getElementById('storageList');
+        if (list) list.insertAdjacentHTML('afterbegin',
+          '<div class="sto-row"><span class="mono">' + esc(r.name) + '</span><span class="hint">' + fmtBytes(f.size) + ' · <a href="' + esc(r.url) + '" target="_blank" rel="noopener">raw URL ↗</a></span>' +
+          '<button class="btn tiny" data-use="' + esc(r.url) + '">→ asset</button></div>');
+        $$('#storageList [data-use]').forEach((b) => b.addEventListener('click', () => {
+          addRow('assets', { id: 'up' + Date.now().toString(36).slice(-4), url: b.dataset.use, kind: /^video/i.test(f.type) ? 'video' : 'image' });
+          toast('Asset added (Render tab)', 'ok');
+        }));
+        toast('Uploaded to repo storage — permanent URL', 'ok');
+        refreshStorageList();
+      } catch (e) { toast('upload failed: ' + e.message, 'err'); }
+      finally { stGo.disabled = false; }
+    };
+    inp.click();
+  });
+  async function refreshStorageList() {
+    const host = document.getElementById('storageList');
+    if (!host || !window.RKStorage) return;
+    const files = await RKStorage.list().catch(() => []);
+    if (!files.length) { host.innerHTML = '<p class="hint">nothing uploaded yet — every upload gets a permanent raw.githubusercontent URL usable in any timeline src</p>'; return; }
+    host.innerHTML = files.slice(0, 12).map((f) =>
+      '<div class="sto-row"><span class="mono">' + esc(f.name) + '</span><span class="hint">' + fmtBytes(f.size || 0) + ' · <a href="' + esc(f.url || '') + '" target="_blank" rel="noopener">raw URL ↗</a></span>' +
+      '<button class="btn tiny" data-use="' + esc(f.url || '') + '">→ asset</button></div>').join('');
+    $$('#storageList [data-use]').forEach((b) => b.addEventListener('click', () => {
+      addRow('assets', { id: 'up' + Date.now().toString(36).slice(-4), url: b.dataset.use, kind: 'image' });
+      toast('Asset added (Render tab)', 'ok');
+    }));
+  }
+  refreshStorageList();
+  if (window.RKVoice && window.RKVoice.initRefVideo) window.RKVoice.initRefVideo();
+  const voGen = document.getElementById('voGenerate');
+  if (voGen) voGen.addEventListener('click', () => { if (window.RKVoice) RKVoice.generateVo(); });
+  const voPrev = document.getElementById('voPreview');
+  if (voPrev) voPrev.addEventListener('click', () => { if (window.RKVoice) RKVoice.previewVo(); });
+})();
+
+/* v6: API keys settings save (pexels / pixabay / unsplash / custom AI) */
+(function () {
+  const b = document.getElementById('btnSaveApiKeys');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    if (!window.RK_APIS) return toast('apis.js not loaded', 'err');
+    ['pexels', 'pixabay', 'unsplash', 'elevenlabs'].forEach((k) => {
+      const el = document.getElementById('key_' + k);
+      if (el) RK_APIS.setKey(k, el.value.trim());
+    });
+    toast('API keys saved (localStorage — used by this browser only)', 'ok');
+    if (typeof checkApiStatus === 'function') checkApiStatus();
+  });
+  // prefill from storage
+  if (window.RK_APIS) {
+    const k = RK_APIS.keys();
+    ['pexels', 'pixabay', 'unsplash', 'elevenlabs'].forEach((id) => {
+      const el = document.getElementById('key_' + id);
+      if (el) el.value = k[id] || '';
+    });
+  }
+})();
+
+/* v6: duration feed for the timeline editor */
+window.RK_GUI_DURATION = function () { try { return durFromInputs() || 60; } catch (e) { return 60; } };
 
 /* ---------------- init ---------------- */
 $('#fId').value = uid();

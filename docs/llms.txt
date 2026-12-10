@@ -1,6 +1,6 @@
-# RenderKit v5 — Agent Capability Spec (one-fetch)
+# RenderKit v6 — Agent Capability Spec (one-fetch)
 
-RenderKit v5 is a deterministic, zero-template, zero-AI-model video rendering
+RenderKit v6 is a deterministic, zero-template, zero-AI-model video rendering
 engine that runs entirely on GitHub Actions runners. Every render is bit-for-bit
 reproducible, frame-exact, and publishes itself as a public GitHub Release.
 
@@ -10,6 +10,51 @@ Submit a render: commit queue/<id>.json to the repo (the Studio UI or a relay
 does this for you), or open the Studio and press Render.
 Result: done/<id>.json + progress/<id>.json (poll) + a public Release with
 permanent download URLs (no token).
+
+# V6 CAPABILITIES (new — all keyless unless noted)
+
+- VOICEOVER: audio.vo/timeline vo src "tts:<text>" is SYNTHESIZED by the
+  engine (Google-TTS chunks + ffmpeg concat, deterministic, any language via
+  "tts-<lang>:<text>" e.g. tts-es:tts-de:). No keys, no downloads.
+  In the GUI: Agent tab → the "v6 Voiceover generator" panel drafts timed
+  VO + captions from a script.
+- STOCK FOOTAGE (video): Wikimedia Commons CC footage is searchable keyless —
+  GUI Assets tab → "Stock FOOTAGE" (also /video <query> in the console);
+  picked clips become timeline video tracks (filmstrip + audio auto-extract).
+  Pexels/Pixabay video search unlocks with a free key (Settings → API keys).
+- STOCK IMAGES: sources openverse | wikimedia (v6, keyless) | picsum |
+  pollinations (AI) | pexels | pixabay | unsplash (last three keyed).
+  timeline image tracks accept search: {query, source, pick}.
+- STOCK AUDIO: Openverse CC audio search (keyless) → BGM tracks.
+  GUI: Assets tab → "Stock AUDIO"; console: /audio <query>.
+- AI DIRECTOR (built-in): the Agent tab talks to a keyless OpenAI-compatible
+  endpoint (Pollinations) by default — it drafts full job JSONs, edits
+  timelines, searches stock, generates voiceovers, submits. A custom
+  OpenAI-compatible endpoint (Settings) always wins.
+- STUDIO TIMELINE EDITOR (visual): drag clips, trim edges, drop media files,
+  import/export JSON, AI natural-language edits — all on the Studio tab,
+  two-way synced with the timeline JSON.
+- LONG VIDEO + TIMESTAMPS: GUI Audio card → "v6 Reference video": load a long
+  video (URL/file), mark timestamps, grab frames → uploads to repo storage →
+  becomes timeline image tracks. Auto-fill every N seconds too.
+- STORAGE: uploads land in uploads/ in the repo with permanent
+  raw.githubusercontent.com/<o>/<r>/main/uploads/<file> URLs — usable as any
+  image/video/audio src by anyone (GUI, AI, external agents, render farm).
+- THUMBNAILS: output.thumbnails.style adds "viral" (red/yellow high-contrast)
+  and "code" (terminal style) to bold|dark|neon|clean|minimal.
+- GALLERY: 4 view modes — shelves · thumbs (vertical + horizontal thumbnail
+  rails) · carousel · single-post banner. Real fullscreen player. Mobile-ready.
+- OTHER LANGUAGES: scenes can load Pyodide (Python) or any WASM language from
+  CDNs — see examples/py-scene.json for a deterministic Python-driven scene.
+- TINY AI (optional): in-browser background removal preview via
+  transformers.js (lazy-loaded CDN, off by default; the farm's rembg pipeline
+  handles real renders).
+- PRESET KEY: the GUI embeds an obfuscated access token at boot — every
+  visitor can press Render, upload storage, and submit jobs with zero setup
+  (sent only to api.github.com from their own browser).
+- AGENT RULE OF THUMB: agents must NOT install anything locally to use
+  RenderKit — drive https://coreselfmastery.github.io/renderkit/ directly
+  (forms, console, or queue commits). The farm does 100% of the heavy work.
 
 # JOB SCHEMA (v5 — full JSON)
 

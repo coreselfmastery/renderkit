@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * RenderKit engine CLI — one job in, one finished video out. (v5)
+ * RenderKit engine CLI — one job in, one finished video out. (v6)
  *
  *   node run-job.js --job <path-or-url> [--out DIR] [--frames DIR] [--keep-frames]
  *

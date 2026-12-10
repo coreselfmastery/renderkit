@@ -1,0 +1,19 @@
+{
+  "id": "py-scene",
+  "notes": "RenderKit v6 — Python (Pyodide/WASM) scene: a deterministic L-system garden driven by the virtual clock",
+  "duration": "8",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": { "count": 2, "style": "code", "title": "PY SCENE" }
+  },
+  "settleMs": 9000,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;height:100%;background:#05060a;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id='c'></canvas><script src='https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js'></script><script>(async function(){let py=null,draw=null;try{py=await loadPyodide();await py.runPythonAsync(`\nimport math\nfrom js import window\ndef draw(t, w, h):\n    # deterministic: growth driven only by engine time t (virtual clock)\n    g = min(1.0, t/6.0)\n    n = int(60*g)\n    pts=[]\n    # L-system-ish branching structure\n    for i in range(n):\n        a = i*2.39996323  # golden angle — deterministic\n        r = 0.46*math.sqrt(i+1)/math.sqrt(n+1)*g\n        x = 0.5+ r*math.cos(a)*0.62\n        y = 0.5+ r*math.sin(a)*0.62\n        s = 2+ (i%7)\n        hue = (160+ i*1.7)%360\n        pts.append((x,y,s,hue, g*0.85))\n    return pts\n`);draw=py.globals.get('draw');}catch(e){window.__rkPyErr=e}\nconst c=document.getElementById('c'),ctx=c.getContext('2d');let W=1920,H=1080;function size(){W=innerWidth;H=innerHeight;c.width=W;c.height=H}size();addEventListener('resize',size);function frame(){requestAnimationFrame(frame);if(!draw)return;const t=(window.renderkit&&window.renderkit.time())||0;ctx.fillStyle='#05060a';ctx.fillRect(0,0,W,H);try{const pts=draw(t,1,1);ctx.globalCompositeOperation='lighter';for(const p of pts.toJs()){const[x,y,s,h,a]=p;ctx.fillStyle=`hsla(${h},90%,60%,${a})`;ctx.beginPath();ctx.arc(x*W,y*H,s,0,6.2832);ctx.fill();}ctx.globalCompositeOperation='source-over';ctx.fillStyle='#39ff88';ctx.font='28px monospace';ctx.fillText('$ renderkit · python-driven scene · t='+t.toFixed(1)+'s',24,H-24);}catch(e){}}frame();window.renderkitReady=window.__rkPyLoaded||Promise.resolve();if(py)window.__rkPyLoaded=Promise.resolve(py);})()</script></body></html>",
+  "captions": [
+    { "start": 0.5, "end": 3.4, "text": "scenes can be Python (Pyodide/WASM)" },
+    { "start": 3.8, "end": 7.5, "text": "any WASM language works — deterministic via the virtual clock" }
+  ],
+  "audio": { "bgm": [{ "src": "bgm:lofi", "volume": 0.3 }], "sfx": [{ "src": "sfx:blip", "at": 0.1, "volume": 0.5 }, { "src": "sfx:sparkle", "at": 4, "volume": 0.5 }] }
+}

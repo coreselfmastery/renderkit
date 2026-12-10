@@ -48,10 +48,16 @@ function stylize(frame, out, style, title, W, H) {
     args.push('-brightness-contrast', '4x6');
   } else if (style === 'neon') {
     args.push('-modulate', '100,140', '-gamma', '1.05');
+  } else if (style === 'viral') {
+    // v6: high-contrast red/yellow MrBeast-style grade
+    args.push('-modulate', '108,170', '-gamma', '0.98', '-brightness-contrast', '6x14');
+  } else if (style === 'code') {
+    // v6: terminal look — dark, slightly green, scanline vibe
+    args.push('-modulate', '82,72', '-brightness-contrast', '-8x4');
   }
 
   // gradient scrim for legibility
-  const grad = style === 'bold' ? 'black' : style === 'neon' ? '#12002a' : 'black';
+  const grad = style === 'bold' ? 'black' : style === 'neon' ? '#12002a' : style === 'code' ? '#02110a' : 'black';
   args.push('(', '-size', W + 'x' + Math.round(H * 0.52), 'gradient:none-' + grad, ')',
     '-gravity', 'south', '-composite');
 
@@ -60,15 +66,25 @@ function stylize(frame, out, style, title, W, H) {
     const line1 = words.slice(0, Math.ceil(words.length / 2)).join(' ');
     const line2 = words.slice(Math.ceil(words.length / 2)).join(' ');
     const point = Math.max(28, Math.round(H * (style === 'bold' ? 0.115 : 0.09)));
-    const fill = style === 'neon' ? '#7df9ff' : style === 'dark' ? '#ffd54a' : 'white';
-    const stroke = style === 'minimal' ? 'none' : 'black';
+    const fill = style === 'neon' ? '#7df9ff' : style === 'dark' ? '#ffd54a'
+      : style === 'viral' ? '#ffe600' : style === 'code' ? '#39ff88' : 'white';
+    const stroke = style === 'minimal' ? 'none' : style === 'viral' ? '#b3001b' : 'black';
     const label = (line2 ? line1 + '\n' + line2 : line1).replace(/"/g, '');
     args.push('-gravity', 'southwest', '-geometry', '+' + Math.round(W * 0.045) + '+' + Math.round(H * 0.05),
-      '-font', 'DejaVu-Sans-Bold', '-pointsize', String(point), '-fill', fill, '-stroke', stroke, '-strokewidth', '4',
+      '-font', style === 'code' ? 'DejaVu-Sans-Mono-Bold' : 'DejaVu-Sans-Bold', '-pointsize', String(point),
+      '-fill', fill, '-stroke', stroke, '-strokewidth', style === 'viral' ? '6' : '4',
       '-annotate', '0', label);
   }
   if (style === 'neon') {
     args.push('-bordercolor', '#7df9ff', '-border', String(Math.round(W * 0.012)));
+  }
+  if (style === 'code') {
+    // terminal chrome bar + prompt
+    args.push('-gravity', 'northwest', '-geometry', '+0+0',
+      '(', '-size', W + 'x' + Math.round(H * 0.055), 'xc:#0a1f14', ')', '-composite');
+    args.push('-gravity', 'northwest', '-geometry', '+' + Math.round(W * 0.02) + '+' + Math.round(H * 0.012),
+      '-font', 'DejaVu-Sans-Mono-Bold', '-pointsize', String(Math.max(16, Math.round(H * 0.03))),
+      '-fill', '#39ff88', '-stroke', 'none', '-annotate', '0', '$ renderkit');
   }
   args.push('-quality', '90', out);
   try {

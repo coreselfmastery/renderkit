@@ -1,0 +1,1114 @@
+{
+  "id": "rk-v6-launch-reel",
+  "notes": "RenderKit v6 launch reel — 60s vertical · kinetic type · counters · beat SFX · transitions · neon thumbs",
+  "duration": "60",
+  "seed": 60,
+  "background": "#05060a",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 6,
+    "lut": "cyberpunk",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "RENDERKIT V6"
+    }
+  },
+  "engine": {
+    "workers": 4
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "t": 30,
+          "zoom": 1.08,
+          "x": 0.05,
+          "y": -0.02,
+          "ease": "inout"
+        },
+        {
+          "t": 60,
+          "zoom": 1.16,
+          "x": -0.03,
+          "y": 0.02,
+          "ease": "inout"
+        }
+      ]
+    },
+    "parallax": 1.2,
+    "fx": {
+      "grain": 0.06,
+      "vignette": 0.55,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "dark futuristic render farm, glowing server racks, purple and teal neon light, cinematic depth of field, moody, ultra detailed",
+          "w": 1080,
+          "h": 1920,
+          "seed": 61
+        },
+        "start": 0,
+        "end": 7.5,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.05,
+            "y": -0.02
+          }
+        },
+        "blur": 2
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "octocat mascot silhouette made of neon light lines on black background, github vibe, cyberpunk glow, minimal, vertical composition",
+          "w": 1080,
+          "h": 1920,
+          "seed": 62
+        },
+        "start": 7.5,
+        "end": 15,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        },
+        "blur": 1
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "abstract audio waveform particles, sound visualization, teal and purple, black background, vertical composition, cinematic",
+          "w": 1080,
+          "h": 1920,
+          "seed": 63
+        },
+        "start": 15,
+        "end": 22.5,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "collage of cinematic stock photos and AI generated images floating in dark space, purple rim light, futuristic gallery wall, vertical",
+          "w": 1080,
+          "h": 1920,
+          "seed": 64
+        },
+        "start": 22.5,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        },
+        "blur": 1
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "robot voice speaking, glowing sound waves radiating from a neon mouth, dark background, cinematic sci-fi, vertical composition",
+          "w": 1080,
+          "h": 1920,
+          "seed": 65
+        },
+        "start": 30,
+        "end": 37.5,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "grid of glowing screens showing vertical and horizontal videos, aspect ratio collage, neon frames on black, vertical composition",
+          "w": 1080,
+          "h": 1920,
+          "seed": 66
+        },
+        "start": 37.5,
+        "end": 45,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "futuristic command center dashboard with many floating API panels and holographic charts, purple teal neon, dark, vertical composition, cinematic",
+          "w": 1080,
+          "h": 1920,
+          "seed": 67
+        },
+        "start": 45,
+        "end": 52.5,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "epic minimal logo reveal stage, single glowing play button triangle in neon gradient circle, dark premium background, vertical composition",
+          "w": 1080,
+          "h": 1920,
+          "seed": 68
+        },
+        "start": 52.5,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": {
+          "from": {
+            "zoom": 1
+          },
+          "to": {
+            "zoom": 1.18,
+            "x": 0.04,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 0,
+        "end": 7.5,
+        "style": {
+          "color": "rgba(4,5,10,0.45)",
+          "x": 0.5,
+          "y": 0.46,
+          "w": 1,
+          "h": 0.34
+        }
+      },
+      {
+        "type": "text",
+        "text": "ONE JSON",
+        "start": 0.4,
+        "end": 3.6,
+        "kinetic": "popWords",
+        "stagger": 0.09,
+        "emphasis": [
+          "JSON"
+        ],
+        "enter": {
+          "type": "zoomIn",
+          "dur": 0.5
+        },
+        "style": {
+          "size": 10,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.34,
+          "w": 0.94,
+          "emphColor": "#7df9ff",
+          "shadow": "0 0 24px rgba(124,92,255,.6)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "= ONE VIDEO",
+        "start": 1.6,
+        "end": 3.6,
+        "kinetic": "charSlide",
+        "stagger": 0.05,
+        "style": {
+          "size": 7,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.52
+        }
+      },
+      {
+        "type": "text",
+        "text": "github renders it for you",
+        "start": 4.0,
+        "end": 7.1,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.6,
+          "color": "#9aa3b5",
+          "family": "Inter",
+          "y": 0.62,
+          "caps": false,
+          "weight": 400
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 60,
+        "start": 4.2,
+        "end": 7.2,
+        "prefix": "",
+        "suffix": "s reel in one file",
+        "format": "smart",
+        "style": {
+          "size": 6,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.74
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FARM",
+        "start": 7.9,
+        "end": 11.2,
+        "kinetic": "popWords",
+        "stagger": 0.08,
+        "emphasis": [
+          "FARM"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "w": 0.94,
+          "emphColor": "#ff5c7d"
+        }
+      },
+      {
+        "type": "text",
+        "text": "lives inside github",
+        "start": 8.6,
+        "end": 11.2,
+        "kinetic": "typewriter",
+        "stagger": 0.04,
+        "style": {
+          "size": 3.8,
+          "color": "#cfd6e4",
+          "family": "Inter",
+          "y": 0.46,
+          "caps": false,
+          "weight": 500
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 40,
+        "start": 11.4,
+        "end": 14.6,
+        "prefix": "",
+        "suffix": " videos rendered & counting",
+        "format": "smart",
+        "style": {
+          "size": 5.4,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.6
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "underline",
+        "start": 11.4,
+        "end": 14.6,
+        "style": {
+          "color": "#7c5cff",
+          "x": 0.5,
+          "y": 0.68,
+          "w": 0.5
+        }
+      },
+      {
+        "type": "text",
+        "text": "34 SOUNDS",
+        "start": 15.3,
+        "end": 18.6,
+        "kinetic": "wobble",
+        "stagger": 0.06,
+        "emphasis": [
+          "34"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "emphColor": "#ffd54a"
+        }
+      },
+      {
+        "type": "text",
+        "text": "synthesized — zero downloads",
+        "start": 16.0,
+        "end": 18.6,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.6,
+          "color": "#9aa3b5",
+          "family": "Inter",
+          "y": 0.48,
+          "caps": false,
+          "weight": 400
+        }
+      },
+      {
+        "type": "text",
+        "text": "whoosh  riser  impact  boom  subdrop",
+        "start": 19.0,
+        "end": 22.1,
+        "kinetic": "focus",
+        "stagger": 0.22,
+        "style": {
+          "size": 4.6,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.58
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 19.0,
+        "end": 22.2,
+        "style": {
+          "color": "rgba(34,211,167,0.25)",
+          "x": 0.5,
+          "y": 0.7,
+          "w": 0.9,
+          "h": 0.09
+        }
+      },
+      {
+        "type": "text",
+        "text": "AI IMAGES",
+        "start": 22.9,
+        "end": 26.2,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "emphColor": "#7df9ff"
+        }
+      },
+      {
+        "type": "text",
+        "text": "+ stock search + stock video + music",
+        "start": 23.6,
+        "end": 26.2,
+        "kinetic": "charSlide",
+        "stagger": 0.03,
+        "style": {
+          "size": 3.8,
+          "color": "#cfd6e4",
+          "family": "Inter",
+          "y": 0.46,
+          "caps": false,
+          "weight": 500
+        }
+      },
+      {
+        "type": "text",
+        "text": "keyless — no API keys needed",
+        "start": 26.6,
+        "end": 29.7,
+        "kinetic": "shake",
+        "stagger": 0.08,
+        "style": {
+          "size": 5,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.6
+        }
+      },
+      {
+        "type": "text",
+        "text": "VOICEOVER",
+        "start": 30.3,
+        "end": 33.6,
+        "kinetic": "popWords",
+        "stagger": 0.08,
+        "emphasis": [
+          "VOICE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "emphColor": "#ff5c7d"
+        }
+      },
+      {
+        "type": "text",
+        "text": "captions · auto-ducking · word ticks",
+        "start": 31.0,
+        "end": 33.6,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.6,
+          "color": "#9aa3b5",
+          "family": "Inter",
+          "y": 0.46,
+          "caps": false,
+          "weight": 400
+        }
+      },
+      {
+        "type": "text",
+        "text": "bgm: dark · tense · lofi",
+        "start": 34.0,
+        "end": 37.1,
+        "kinetic": "typewriter",
+        "stagger": 0.05,
+        "style": {
+          "size": 5,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.6
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 16,
+        "start": 34.0,
+        "end": 37.1,
+        "prefix": "",
+        "suffix": "-band live spectrum",
+        "format": "smart",
+        "style": {
+          "size": 4.4,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.72
+        }
+      },
+      {
+        "type": "text",
+        "text": "ANY ASPECT",
+        "start": 37.9,
+        "end": 41.2,
+        "kinetic": "charSlide",
+        "stagger": 0.05,
+        "emphasis": [
+          "ANY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "emphColor": "#ffd54a"
+        }
+      },
+      {
+        "type": "text",
+        "text": "9:16 · 16:9 · 1:1 · 4:5 · 21:9",
+        "start": 38.6,
+        "end": 41.2,
+        "kinetic": "fade",
+        "style": {
+          "size": 4.2,
+          "color": "#cfd6e4",
+          "family": "Inter",
+          "y": 0.46,
+          "caps": false,
+          "weight": 500
+        }
+      },
+      {
+        "type": "text",
+        "text": "1080p · 4K · 60fps · alpha",
+        "start": 41.6,
+        "end": 44.7,
+        "kinetic": "popWords",
+        "stagger": 0.09,
+        "style": {
+          "size": 5,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.6
+        }
+      },
+      {
+        "type": "text",
+        "text": "V6",
+        "start": 45.3,
+        "end": 48.0,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "enter": {
+          "type": "zoomIn",
+          "dur": 0.4
+        },
+        "style": {
+          "size": 16,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.26,
+          "shadow": "0 0 34px rgba(34,211,167,.7)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ai director · studio timeline · 20+ apis · storage · voiceover · gallery",
+        "start": 45.9,
+        "end": 52.0,
+        "kinetic": "focus",
+        "stagger": 0.3,
+        "style": {
+          "size": 3.6,
+          "color": "#cfd6e4",
+          "family": "Inter",
+          "y": 0.48,
+          "caps": false,
+          "weight": 500
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 100,
+        "start": 48.5,
+        "end": 52.1,
+        "prefix": "",
+        "suffix": "% production ready",
+        "format": "smart",
+        "style": {
+          "size": 5,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.62
+        }
+      },
+      {
+        "type": "text",
+        "text": "RENDERKIT V6",
+        "start": 53.0,
+        "end": 59.4,
+        "kinetic": "popWords",
+        "stagger": 0.1,
+        "emphasis": [
+          "V6"
+        ],
+        "enter": {
+          "type": "zoomIn",
+          "dur": 0.6
+        },
+        "style": {
+          "size": 11,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "w": 0.96,
+          "emphColor": "#22d3a7",
+          "shadow": "0 0 30px rgba(124,92,255,.65)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "just press render",
+        "start": 54.4,
+        "end": 59.4,
+        "kinetic": "typewriter",
+        "stagger": 0.05,
+        "style": {
+          "size": 4.6,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.56
+        }
+      },
+      {
+        "type": "text",
+        "text": "coreselfmastery.github.io/renderkit",
+        "start": 56.0,
+        "end": 59.6,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.2,
+          "color": "#8b91a3",
+          "family": "Inter",
+          "y": 0.68,
+          "caps": false,
+          "weight": 400
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "circle",
+        "start": 53.0,
+        "end": 59.6,
+        "style": {
+          "color": "rgba(124,92,255,0.16)",
+          "x": 0.5,
+          "y": 0.4,
+          "w": 0.78
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.34
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 0.1,
+        "volume": 0.45
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 0.5,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 7.4,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 7.55,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:coin",
+        "at": 11.5,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 15.0,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:tick",
+        "at": 19.0,
+        "volume": 0.5,
+        "pitch": 1.2
+      },
+      {
+        "type": "audio",
+        "src": "sfx:zap",
+        "at": 22.4,
+        "volume": 0.55
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 22.6,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:sparkle",
+        "at": 26.7,
+        "volume": 0.45,
+        "pitch": 1.15
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 30.0,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:subdrop",
+        "at": 34.2,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 37.4,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:drumhit",
+        "at": 41.7,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 44.0,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 45.2,
+        "volume": 0.95
+      },
+      {
+        "type": "audio",
+        "src": "sfx:boom",
+        "at": 52.4,
+        "volume": 0.8
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 52.6,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 57.5,
+        "volume": 0.4
+      },
+      {
+        "type": "audio",
+        "src": "sfx:boom",
+        "at": 59.5,
+        "volume": 0.95
+      }
+    ],
+    "transitions": [
+      {
+        "at": 7.5,
+        "type": "glitch",
+        "dur": 0.5
+      },
+      {
+        "at": 15,
+        "type": "ink",
+        "dur": 0.55
+      },
+      {
+        "at": 22.5,
+        "type": "burn",
+        "dur": 0.5
+      },
+      {
+        "at": 30,
+        "type": "zoom",
+        "dur": 0.45
+      },
+      {
+        "at": 37.5,
+        "type": "wipe",
+        "dur": 0.5
+      },
+      {
+        "at": 45,
+        "type": "paper",
+        "dur": 0.5
+      },
+      {
+        "at": 52.5,
+        "type": "flash",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.32
+    },
+    "duck": {
+      "enabled": true
+    }
+  },
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 3.6,
+      "text": "one JSON file = one finished video"
+    },
+    {
+      "start": 4.0,
+      "end": 7.2,
+      "text": "and github's render farm does the work"
+    },
+    {
+      "start": 7.9,
+      "end": 11.2,
+      "text": "the farm lives inside github actions"
+    },
+    {
+      "start": 11.4,
+      "end": 14.6,
+      "text": "40+ videos rendered and counting"
+    },
+    {
+      "start": 15.3,
+      "end": 18.6,
+      "text": "34 synthesized sounds, zero downloads"
+    },
+    {
+      "start": 19.0,
+      "end": 22.1,
+      "text": "whoosh, riser, impact, boom, subdrop"
+    },
+    {
+      "start": 22.9,
+      "end": 26.2,
+      "text": "AI images plus stock search built in"
+    },
+    {
+      "start": 26.6,
+      "end": 29.7,
+      "text": "no API keys needed for any of this"
+    },
+    {
+      "start": 30.3,
+      "end": 33.6,
+      "text": "voiceover, captions and auto ducking"
+    },
+    {
+      "start": 34.0,
+      "end": 37.1,
+      "text": "three BGM beds with a 16-band spectrum"
+    },
+    {
+      "start": 37.9,
+      "end": 41.2,
+      "text": "any aspect ratio you need"
+    },
+    {
+      "start": 41.6,
+      "end": 44.7,
+      "text": "up to 4K at 60fps with alpha output"
+    },
+    {
+      "start": 45.3,
+      "end": 48.0,
+      "text": "version 6"
+    },
+    {
+      "start": 48.5,
+      "end": 52.1,
+      "text": "AI director, studio timeline, 20 plus APIs"
+    },
+    {
+      "start": 53.0,
+      "end": 56.2,
+      "text": "RenderKit v6"
+    },
+    {
+      "start": 56.3,
+      "end": 59.4,
+      "text": "just press render"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.032
+  },
+  "watermark": {
+    "text": "RenderKit v6",
+    "position": "bottom-right"
+  },
+  "layers": [
+    {
+      "type": "image",
+      "src": "https://image.pollinations.ai/prompt/soft%20white%20diagonal%20anamorphic%20light%20streak%20glow%20on%20pure%20black%20background%2C%20cinematic%2C%20minimal%2C%20horizontal%20band?width=640&height=1920&seed=71&nologo=true",
+      "start": 0,
+      "end": 20,
+      "x": -0.35,
+      "y": 0.5,
+      "w": 0.5,
+      "h": 1,
+      "opacity": 0.55,
+      "fit": "cover",
+      "blendMode": "screen",
+      "keyframes": [
+        {
+          "t": 0,
+          "x": -0.35,
+          "opacity": 0.0
+        },
+        {
+          "t": 1.2,
+          "x": -0.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 18.8,
+          "x": 1.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 20,
+          "x": 1.35,
+          "opacity": 0.0
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "https://image.pollinations.ai/prompt/soft%20white%20diagonal%20anamorphic%20light%20streak%20glow%20on%20pure%20black%20background%2C%20cinematic%2C%20minimal%2C%20horizontal%20band?width=640&height=1920&seed=72&nologo=true",
+      "start": 20,
+      "end": 40,
+      "x": -0.35,
+      "y": 0.5,
+      "w": 0.5,
+      "h": 1,
+      "opacity": 0.55,
+      "fit": "cover",
+      "blendMode": "screen",
+      "keyframes": [
+        {
+          "t": 20,
+          "x": -0.35,
+          "opacity": 0.0
+        },
+        {
+          "t": 21.2,
+          "x": -0.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 38.8,
+          "x": 1.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 40,
+          "x": 1.35,
+          "opacity": 0.0
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "https://image.pollinations.ai/prompt/soft%20white%20diagonal%20anamorphic%20light%20streak%20glow%20on%20pure%20black%20background%2C%20cinematic%2C%20minimal%2C%20horizontal%20band?width=640&height=1920&seed=73&nologo=true",
+      "start": 40,
+      "end": 60,
+      "x": -0.35,
+      "y": 0.5,
+      "w": 0.5,
+      "h": 1,
+      "opacity": 0.55,
+      "fit": "cover",
+      "blendMode": "screen",
+      "keyframes": [
+        {
+          "t": 40,
+          "x": -0.35,
+          "opacity": 0.0
+        },
+        {
+          "t": 41.2,
+          "x": -0.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 58.8,
+          "x": 1.2,
+          "opacity": 0.5
+        },
+        {
+          "t": 60,
+          "x": 1.35,
+          "opacity": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -163,10 +163,85 @@ function synthTo(destFile, src) {
   return { name: parsed.name, kind: parsed.kind, duration: dur, file: destFile };
 }
 
+/* ---------------------------------------------------------------------------
+ * v6: keyless text-to-speech ("tts:" src) — a real voiceover API with zero keys.
+ *   "tts:Hello and welcome to RenderKit"        (English)
+ *   "tts-es:Hola y bienvenidos"                 (any Google TTS language code)
+ * Deterministic: same text -> same audio bytes. Long scripts are chunked at
+ * sentence boundaries (<=180 chars per chunk) and concatenated with ffmpeg.
+ * ------------------------------------------------------------------------- */
+const TTS_RE = /^tts(?:-([a-z]{2}(?:-[A-Za-z]{2,4})?))?\s*:\s*([\s\S]+)$/i;
+
+function isTtsSrc(src) {
+  return typeof src === 'string' && TTS_RE.test(src.trim());
+}
+
+function ttsChunks(text) {
+  const sentences = String(text).replace(/\s+/g, ' ').trim().split(/(?<=[.!?;:])\s+/).filter(Boolean);
+  const chunks = [];
+  let cur = '';
+  const push = () => { if (cur.trim()) chunks.push(cur.trim()); cur = ''; };
+  for (const s of sentences) {
+    if (s.length > 180) { // split very long sentences at word boundaries
+      push();
+      for (const w of s.split(' ')) {
+        if ((cur + ' ' + w).trim().length > 180) push();
+        cur = (cur ? cur + ' ' : '') + w;
+      }
+      push();
+    } else if ((cur + ' ' + s).trim().length > 180) {
+      push();
+      cur = s;
+    } else {
+      cur = (cur ? cur + ' ' : '') + s;
+    }
+  }
+  push();
+  return chunks.length ? chunks : [String(text).trim().slice(0, 180)];
+}
+
+async function ttsTo(destFile, src, log) {
+  const m = TTS_RE.exec(String(src).trim());
+  const lang = (m && m[1]) || 'en';
+  const text = (m && m[2]) || '';
+  if (!text) throw new Error('tts: empty script');
+  const chunks = ttsChunks(text);
+  const parts = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const c = chunks[i];
+    const mp3 = destFile.replace(/\.wav$/i, '') + '.p' + i + '.mp3';
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&q=' + encodeURIComponent(c) +
+      '&tl=' + encodeURIComponent(lang) + '&client=tw-ob&total=' + chunks.length + '&idx=' + i +
+      '&textlen=' + c.length;
+    const res = await fetch(url, { signal: AbortSignal.timeout(45000), headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36' } })
+      .catch((e) => { throw new Error('tts fetch failed (chunk ' + (i + 1) + '/' + chunks.length + '): ' + e.message); });
+    if (!res.ok) throw new Error('tts HTTP ' + res.status + ' (chunk ' + (i + 1) + '/' + chunks.length + ')');
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!buf || buf.length < 200) throw new Error('tts: empty audio returned (chunk ' + (i + 1) + ')');
+    fs.writeFileSync(mp3, buf);
+    parts.push(mp3);
+  }
+  if (parts.length === 1) {
+    const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin', '-i', parts[0],
+      '-ac', '2', '-ar', '44100', '-c:a', 'pcm_s16le', destFile], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 60000 });
+    if (r.error || r.status !== 0) throw new Error('tts wav convert failed: ' + String(r.stderr || r.error || '').slice(0, 200));
+  } else {
+    const listFile = destFile + '.txt';
+    fs.writeFileSync(listFile, parts.map((p) => "file '" + p.replace(/'/g, "'\\''") + "'").join('\n'));
+    const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin', '-f', 'concat', '-safe', '0', '-i', listFile,
+      '-ac', '2', '-ar', '44100', '-c:a', 'pcm_s16le', destFile], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 120000 });
+    if (r.error || r.status !== 0) throw new Error('tts concat failed: ' + String(r.stderr || r.error || '').slice(0, 200));
+  }
+  if (!fs.existsSync(destFile) || fs.statSync(destFile).size < 500) {
+    throw new Error('tts produced empty file');
+  }
+  return { file: destFile, lang, chars: text.length, chunks: chunks.length };
+}
+
 /**
  * Walk a job and replace every synth name in known audio src fields with a
  * synthesized file. Fields: audio.vo/bgm/sfx srcs, audio.autoSfx.src,
- * timeline audio track srcs.
+ * timeline audio track srcs. v6: also expands keyless "tts:" voiceovers.
  */
 async function expandJobSynth(job, tmpDir, log) {
   const out = { synth: [] };
@@ -185,21 +260,34 @@ async function expandJobSynth(job, tmpDir, log) {
   }
   fs.mkdirSync(tmpDir, { recursive: true });
   const cache = new Map();
+  const ttsCache = new Map();
   for (const entry of fields) {
     const obj = entry[1]; const key = entry[2];
     const src = obj && obj[key];
-    if (!isSynthName(src)) continue;
-    if (!cache.has(src)) {
-      const file = path.join(tmpDir, 'sfx-' + src.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.wav');
-      const made = synthTo(file, src);
-      cache.set(src, made);
-      out.synth.push(made);
-      log('sfx: synthesized ' + src.toLowerCase() + ' (' + made.duration + 's)');
+    if (!src) continue;
+    if (isSynthName(src)) {
+      if (!cache.has(src)) {
+        const file = path.join(tmpDir, 'sfx-' + src.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.wav');
+        const made = synthTo(file, src);
+        cache.set(src, made);
+        out.synth.push(made);
+        log('sfx: synthesized ' + src.toLowerCase() + ' (' + made.duration + 's)');
+      }
+      obj[key] = cache.get(src).file;
+      obj.__synth = cache.get(src).name;
+    } else if (isTtsSrc(src)) {
+      if (!ttsCache.has(src)) {
+        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
+        const file = path.join(tmpDir, 'tts-' + h + '.wav');
+        const made = await ttsTo(file, src, log);
+        ttsCache.set(src, made);
+        log('tts: voiceover synthesized (' + made.lang + ', ' + made.chars + ' chars, ' + made.chunks + ' chunk' + (made.chunks > 1 ? 's' : '') + ')');
+      }
+      obj[key] = ttsCache.get(src).file;
+      obj.__tts = true;
     }
-    obj[key] = cache.get(src).file;
-    obj.__synth = cache.get(src).name;
   }
   return out;
 }
 
-module.exports = { SFX_ONE_SHOTS, BGM_LOOPS, listNames, isSynthName, parseSynthName, synthTo, expandJobSynth };
+module.exports = { SFX_ONE_SHOTS, BGM_LOOPS, listNames, isSynthName, parseSynthName, synthTo, expandJobSynth, isTtsSrc, ttsTo };

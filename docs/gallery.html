@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v5 — Gallery · every video the farm made</title>
+<title>RenderKit v6 — Gallery · every video the farm made · thumbs · carousel · banner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y2='28' width='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="g.css">
 </head>
@@ -12,7 +12,7 @@
 
 <header class="gal-head">
   <div class="gal-head-inner">
-    <a class="gal-brand" href="index.html"><span class="dot"></span>RenderKit <span class="v">v5</span></a>
+    <a class="gal-brand" href="index.html"><span class="dot"></span>RenderKit <span class="v">v6</span></a>
     <nav class="gal-nav">
       <a href="index.html">Studio ↗</a>
       <a href="gallery.html" class="active">Gallery</a>
@@ -27,7 +27,7 @@
   <section class="gal-hero">
     <div>
       <h1>Video Gallery</h1>
-      <p class="gal-sub">Every video the render farm has ever made — hover to preview, click to play, download and ship. Public releases, no login, no tokens.</p>
+      <p class="gal-sub">Every video the render farm has ever made — browse as shelves, thumbnail walls, a carousel or a single-post banner. Hover any card to autoplay a muted preview · click to play, download and ship. Public releases, no login, no tokens.</p>
     </div>
     <div class="gal-stats" id="galStats">
       <div class="stat"><span class="stat-n" id="statCount">–</span><span class="stat-l">videos</span></div>
@@ -44,6 +44,12 @@
       <button data-f="16:9">Horizontal · 16:9</button>
       <button data-f="1:1">Square · 1:1</button>
       <button data-f="other">Other</button>
+    </div>
+    <div class="gal-views" id="galViews" title="view mode">
+      <button data-view="shelves" class="active">▤ Shelves</button>
+      <button data-view="thumbs">▦ Thumbs</button>
+      <button data-view="carousel">◉ Carousel</button>
+      <button data-view="banner">▭ Banner</button>
     </div>
     <div class="gal-sort">
       <label>sort</label>
@@ -70,6 +76,7 @@
   <div class="lb-card">
     <div class="lb-head">
       <div class="lb-title" id="lbTitle">—</div>
+      <button class="lb-btn small" id="lbFull" title="toggle real fullscreen (video fills the screen)">⤢ full</button>
       <button class="lb-close" id="lbClose" title="close (Esc)">✕</button>
     </div>
     <div class="lb-stage" id="lbStage">
@@ -88,7 +95,7 @@
 </div>
 
 <footer class="gal-foot">
-  <span>RenderKit v5 — gallery · hover any card to autoplay a muted preview · every render is a public GitHub Release (permanent, tokenless downloads)</span>
+  <span>RenderKit v6 — gallery · 4 view modes (shelves · thumbs · carousel · banner) · hover-preview · real fullscreen · mobile-ready · every render is a public GitHub Release (permanent, tokenless downloads)</span>
   <a href="index.html">back to the studio</a>
 </footer>
 

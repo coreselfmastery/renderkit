@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v5 — Agent Console (read me first)</title>
+<title>RenderKit v6 — Agent Console (read me first)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -38,7 +38,7 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v5 — the agent operating manual</h1>
+<h1>RenderKit v6 — the agent operating manual</h1>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
 <p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
@@ -144,11 +144,28 @@ bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)<
 <table>
 <tr><th>source</th><th>how</th><th>keyless?</th></tr>
 <tr><td>openverse</td><td>CC image search: <code>search:{query, source:"openverse", pick}</code></td><td>✓ default</td></tr>
+<tr><td>wikimedia <b>(v6)</b></td><td>CC images <b>+ CC FOOTAGE</b>: <code>search:{query, source:"wikimedia"}</code></td><td>✓</td></tr>
 <tr><td>picsum</td><td>deterministic random photography: <code>search:{query, source:"picsum"}</code></td><td>✓</td></tr>
 <tr><td>pollinations</td><td>AI generation: <code>gen:{prompt, w, h, seed}</code> (flux model)</td><td>✓</td></tr>
-<tr><td>pixabay / unsplash / pexels</td><td>same <code>search:{…, source}</code> — activates when the repo secrets <code>PIXABAY_API_KEY</code> / <code>UNSPLASH_ACCESS_KEY</code> / <code>PEXELS_API_KEY</code> are set</td><td>repo secrets</td></tr>
+<tr><td>openverse audio <b>(v6)</b></td><td>CC music/SFX search → BGM src (GUI Assets tab / <code>/audio</code>)</td><td>✓</td></tr>
+<tr><td>pixabay / unsplash / pexels</td><td>same <code>search:{…, source}</code> — repo secrets (farm) or GUI Settings keys (browser)</td><td>keys</td></tr>
 <tr><td>any URL / data: / repo path</td><td><code>src</code> directly</td><td>✓</td></tr>
 </table>
+
+<h2>5b · v6 power APIs (all keyless)</h2>
+<table>
+<tr><th>capability</th><th>how</th><th>where</th></tr>
+<tr><td><b>voiceover</b></td><td><code>"vo": [{ "src": "tts:Hello world", "start": 0 }]</code> — the engine speaks it (any language: <code>tts-es:</code>, <code>tts-fr:</code>…), chunks + concats deterministically. GUI: Agent tab → Voiceover generator (drafts timed VO + captions).</td><td>job JSON / GUI</td></tr>
+<tr><td><b>stock footage</b></td><td>Assets tab → <b>Stock FOOTAGE</b> (wikimedia CC) or console <code>/video aerial city</code> — picked clips become timeline video tracks (filmstrip + audio)</td><td>GUI</td></tr>
+<tr><td><b>built-in AI director</b></td><td>Agent tab chats with a keyless OpenAI-compatible model by default — drafts job JSONs, edits timelines, runs actions (<code>rkaction</code> blocks). Custom endpoint (Settings) wins.</td><td>GUI</td></tr>
+<tr><td><b>repo storage</b></td><td>Uploads → <code>uploads/</code> in the repo via the preset key → permanent raw URLs usable as any src (also <code>/storage</code> in the console)</td><td>GUI / API</td></tr>
+<tr><td><b>timeline editor</b></td><td>Studio tab: drag clips, trim edges, drop media files, import/export, <b>AI edits in plain language</b> — two-way synced with the JSON</td><td>GUI</td></tr>
+<tr><td><b>long video + timestamps</b></td><td>Audio card → Reference video: load long videos, grab frames at exact timestamps → uploaded image tracks (auto-fill every N s)</td><td>GUI</td></tr>
+<tr><td><b>thumbnails</b></td><td><code>output.thumbnails.style</code> now also <b>viral</b> (red/yellow) and <b>code</b> (terminal) — 4 candidates per render</td><td>job JSON</td></tr>
+<tr><td><b>gallery</b></td><td>4 view modes (shelves · thumbs rails · carousel · banner) + real fullscreen — every render, public download links</td><td>gallery.html</td></tr>
+<tr><td><b>other languages</b></td><td>scenes may load Pyodide/WASM from CDNs (Python demo: <code>examples/py-scene.json</code>) — determinism is preserved (virtual clock + seeded PRNG)</td><td>job HTML</td></tr>
+</table>
+<p class="callout"><b>Agent rule of thumb:</b> never install anything locally. Drive <code>https://coreselfmastery.github.io/renderkit/</code> directly — forms, Agent console, or queue commits. The GitHub Actions farm does all the heavy work.</p>
 
 <h2>6 · Track the render (live) + get the file</h2>
 <pre><code>// live progress (public repo — no auth needed):
@@ -195,7 +212,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v5 · agent console — preset key · gallery · parallel · public downloads</span>
+  <span>RenderKit v6 · agent console — preset key · gallery · parallel · public downloads</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v5 — zero-setup video studio · words[] captions · layer FX · shaders · foley pack</title>
+<title>RenderKit v6 — zero-setup video studio · AI director · stock footage · tts: voiceover · storage · gallery</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v5</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v6</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
     <button data-tab="studio">Studio</button>
@@ -30,19 +30,21 @@
 <!-- ============ RENDER TAB ============ -->
 <section id="tab-render">
   <div id="keylessBanner" class="keyless-banner" hidden>
-    <b>v5 — the access key is preset. Just build and press Render.</b>
-    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with hover-preview + play + download.</span>
+    <b>v6 — the access key is preset. Just build and press Render.</b>
+    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job, powers repo storage uploads and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with 4 view modes + hover-preview + play + download.</span>
   </div>
 
   <div class="v5-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
-    <span class="tagv3">v5 · word-level captions (words[])</span>
-    <span class="tagv3">v5 · 90+ baked foley — sfx://whoosh-whip</span>
-    <span class="tagv3">v5 · layer FX · blend · chromaKey · kenBurns</span>
-    <span class="tagv3">v5 · rk.shader GLSL · rk.camera · rk.rig</span>
-    <span class="tagv3">v5 · 16-band spectrum · bpm · downbeats</span>
-    <span class="tagv3">v5 · subframe shutter blur · draft 540p</span>
-    <span class="tagv3">v5 · multi-BGM chapters · lookahead ducking</span>
-    <span class="tagv3">v5 · QA gate · contact sheet · hevc/prores</span>
+    <span class="tagv3">v6 · built-in AI director (keyless)</span>
+    <span class="tagv3">v6 · stock FOOTAGE search — wikimedia keyless</span>
+    <span class="tagv3">v6 · tts: voiceover — any language, zero keys</span>
+    <span class="tagv3">v6 · GitHub repo storage for uploads</span>
+    <span class="tagv3">v6 · Studio timeline editor — drag · trim · drop files</span>
+    <span class="tagv3">v6 · long-video timestamp frame grabs</span>
+    <span class="tagv3">v6 · gallery: thumbs · carousel · banner views</span>
+    <span class="tagv3">v6 · real fullscreen · mobile-ready UI</span>
+    <span class="tagv3">v6 · thumbnail styles: viral · code</span>
+    <span class="tagv3">v5 · words[] captions · 90+ foley · shaders · QA gate</span>
   </div>
 
   <div class="grid">
@@ -98,7 +100,7 @@
         </div>
         <div class="row">
           <div class="field"><label>Thumbnails (v3 — multiple candidates)</label>
-            <select id="fThumbMode"><option value="">off</option><option value="true">on — 4 bold candidates</option><option value="dark">on — dark style</option><option value="neon">on — neon style</option><option value="clean">on — clean style</option></select></div>
+            <select id="fThumbMode"><option value="">off</option><option value="true">on — 4 bold candidates</option><option value="dark">on — dark style</option><option value="neon">on — neon style</option><option value="clean">on — clean style</option><option value="minimal">on — minimal style</option><option value="viral">on — VIRAL style (v6)</option><option value="code">on — CODE style (v6)</option></select></div>
           <div class="field"><label>Thumb title (uses notes if empty)</label><input id="fThumbTitle" placeholder="THE MONEY MACHINE" style="width:220px"></div>
         </div>
       </div>
@@ -130,12 +132,23 @@
         </details>
 
         <details>
-          <summary>Audio — voiceover / BGM / SFX / autoSFX / ducking <span class="tagv3">synth names: sfx:whoosh · bgm:dark</span></summary>
+          <summary>Audio — voiceover / BGM / SFX / autoSFX / ducking <span class="tagv3">sfx:whoosh · bgm:dark · v6: tts: voiceover</span></summary>
           <div class="inner">
             <h3>Voiceover <span style="font-weight:400;font-size:12px;color:var(--muted)">— the timing backbone: align captions &amp; SFX to these starts</span></h3>
             <div id="rowsVo" class="dyn-rows"></div>
             <button class="btn small" data-add="vo">+ vo track</button>
-            <h3 style="margin-top:14px">Background music <span style="font-weight:400;font-size:12px;color:var(--muted)">— try <a href="#" id="tryBgmDark" class="mono">bgm:dark</a> / <a href="#" id="tryBgmTense" class="mono">bgm:tense</a> / <a href="#" id="tryBgmLofi" class="mono">bgm:lofi</a> (synthesized, keyless)</span></h3>
+
+            <h3 style="margin-top:16px">v6 Voiceover generator — keyless <span style="font-weight:400;font-size:12px;color:var(--muted)">paste a script → timed tts: tracks + captions, any language</span></h3>
+            <div class="field"><label>VO script</label>
+              <textarea id="voScript" class="code small" placeholder="The market crashed in 1987. Nobody saw it coming. But three traders did…"></textarea></div>
+            <div class="row" style="margin-top:8px">
+              <div class="field"><label>start at (sec)</label><input id="voStart" type="number" min="0" step="0.1" value="0" style="width:90px"></div>
+              <button class="btn small primary" id="voGenerate">✦ Generate VO + captions</button>
+              <button class="btn small" id="voPreview">▶ browser speech preview</button>
+            </div>
+            <div id="voOut" class="hint" style="margin-top:6px"></div>
+
+            <h3 style="margin-top:16px">Background music <span style="font-weight:400;font-size:12px;color:var(--muted)">— try <a href="#" id="tryBgmDark" class="mono">bgm:dark</a> / <a href="#" id="tryBgmTense" class="mono">bgm:tense</a> / <a href="#" id="tryBgmLofi" class="mono">bgm:lofi</a> (synthesized, keyless)</span></h3>
             <div id="rowsBgm" class="dyn-rows"></div>
             <button class="btn small" data-add="bgm">+ bgm track</button>
             <h3 style="margin-top:14px">Sound effects <span style="font-weight:400;font-size:12px;color:var(--muted)">— 31 synth names, zero downloads (<a href="#" id="openSfxBank">SFX bank</a>)</span></h3>
@@ -154,6 +167,32 @@
                 <select id="fDuck"><option value="auto">auto (on when VO+BGM)</option><option value="on">on</option><option value="off">off</option></select></div>
               <div class="field"><label>ratio</label><input id="fDuckRatio" type="number" step="1" min="1" max="30" value="8" style="width:70px"></div>
               <div class="field"><label>threshold</label><input id="fDuckTh" type="number" step="0.005" min="0.001" max="1" value="0.02" style="width:80px"></div>
+            </div>
+
+            <h3 style="margin-top:16px">v6 Reference video — long video + timestamps <span style="font-weight:400;font-size:12px;color:var(--muted)">load a long video, grab frames at exact timestamps → uploaded image tracks</span></h3>
+            <div id="refPanel">
+              <div class="row">
+                <div class="field" style="flex:1"><label>video URL (YouTube-d/LONG MP4/WebM)</label><input id="refUrl" class="mono" placeholder="https://…/long-video.mp4"></div>
+                <button class="btn small" id="refLoad">Load</button>
+                <label class="btn small file-btn">file…<input type="file" id="refFile" accept="video/*" hidden></label>
+              </div>
+              <div class="hint" id="refNameEcho"></div>
+              <div class="row" style="margin-top:8px">
+                <div class="pv-stage-wrap" style="max-width:300px;flex:1">
+                  <video id="refVideo" controls playsinline muted style="width:100%;border-radius:8px;background:#000;display:block"></video>
+                </div>
+                <div style="flex:1.6">
+                  <div class="hint" id="refMeta">load a video first</div>
+                  <div class="row">
+                    <button class="btn small" id="refAdd">+ Add timestamp @ playhead</button>
+                    <button class="btn small" id="refGrabNow">⚡ Grab frame NOW</button>
+                    <div class="field"><label>every N sec</label><input id="refEvery" type="number" value="5" min="1" style="width:70px"></div>
+                    <button class="btn small" id="refAuto">auto-fill</button>
+                  </div>
+                  <div id="refTimes"></div>
+                  <div id="refOut" class="hint"></div>
+                </div>
+              </div>
             </div>
           </div>
         </details>
@@ -302,8 +341,8 @@
   <div class="grid">
     <div class="col" style="flex:1.25">
       <div class="card">
-        <h2>Studio — multi-track timeline <span class="tagv3">v5: camera · parallax · kinetic type · counters · transitions · beat-sync via renderkit.audio</span></h2>
-        <p class="hint" style="margin:2px 0 10px">The timeline is the fast path to cinematic videos: <b>text / image / video / shape / counter / audio / bgm / vo tracks</b> with gaps, z-depth parallax, 2.5D camera keyframes, kenburns, 8 kinetic-typography modes, 9 film transitions — compiled to the exact same engine the render farm runs. Nothing touches an editor GUI; an agent (or you) writes JSON.</p>
+        <h2>Studio — multi-track timeline <span class="tagv3">v6: visual editor (drag · trim · drop · AI edits) · camera · parallax · kinetic type · beat-sync</span></h2>
+        <p class="hint" style="margin:2px 0 10px">The timeline is the fast path to cinematic videos: <b>text / image / video / shape / counter / audio / bgm / vo tracks</b> with gaps, z-depth parallax, 2.5D camera keyframes, kenburns, 8 kinetic-typography modes, 9 film transitions — compiled to the exact same engine the render farm runs. v6 adds a <b>visual editor</b>: drag clips, trim edges, drop media files, import/export, and AI edits in plain language.</p>
         <div class="studio-presets">
           <label>Style presets (click loads a full timeline into the editor):</label>
           <div>
@@ -319,6 +358,7 @@
             <button class="btn small" data-tlpreset="news-bar">news explainer</button>
           </div>
         </div>
+        <div id="tlEditor" class="tle-root"></div>
         <textarea id="tlJson" class="code tall" spellcheck="false" placeholder='{ "background": "#05060a", "camera": { "keyframes": [...] }, "tracks": [ ... ] }'></textarea>
         <div class="row" style="margin-top:10px">
           <button class="btn" id="btnTlValidate">Validate timeline</button>
@@ -351,15 +391,15 @@
   <div class="grid">
     <div class="col">
       <div class="card">
-        <h2>Stock photo search <span class="tagv3">keyless: openverse + picsum · upgrades: pixabay / unsplash / pexels</span></h2>
+        <h2>Stock photo search <span class="tagv3">keyless: openverse + wikimedia + picsum · upgrades: pexels / pixabay / unsplash</span></h2>
         <div class="row">
           <div class="field"><label>query</label><input id="stQuery" placeholder="city skyline night" style="width:300px"></div>
           <div class="field"><label>source</label>
-            <select id="stSource"><option value="openverse">openverse (CC search)</option><option value="picsum">picsum (random)</option><option value="pollinations">pollinations (AI)</option></select></div>
+            <select id="stSource"><option value="openverse">openverse (CC search)</option><option value="wikimedia">wikimedia (CC)</option><option value="picsum">picsum (random)</option><option value="pollinations">pollinations (AI)</option><option value="pexels">pexels (key)</option><option value="pixabay">pixabay (key)</option><option value="unsplash">unsplash (key)</option></select></div>
           <button class="btn primary" id="stGo">Search</button>
         </div>
         <div id="stResults" class="asset-grid"></div>
-        <p class="hint">In the render farm, image tracks use <code>search: {query, source, pick}</code> — the engine downloads &amp; processes it. Pixabay/Unsplash/Pexels activate automatically when the repo secrets <code>PIXABAY_API_KEY</code> / <code>UNSPLASH_ACCESS_KEY</code> / <code>PEXELS_API_KEY</code> are set.</p>
+        <p class="hint">In the render farm, image tracks use <code>search: {query, source, pick}</code> — the engine downloads &amp; processes it (wikimedia is v6-new and keyless). Pexels/Pixabay/Unsplash activate with your key (Settings → API keys, GUI) or repo secrets (farm).</p>
       </div>
       <div class="card">
         <h2>AI image generation <span class="tagv3">keyless — pollinations</span></h2>
@@ -375,6 +415,26 @@
     </div>
     <div class="col">
       <div class="card">
+        <h2>Stock FOOTAGE — v6 video search <span class="tagv3">wikimedia keyless · pexels/pixabay with key</span></h2>
+        <div class="row">
+          <div class="field"><label>query</label><input id="svQuery" placeholder="aerial city drone sunset" style="width:300px"></div>
+          <div class="field"><label>source</label>
+            <select id="svSource"><option value="wikimedia">wikimedia (CC, keyless)</option><option value="pexels">pexels (key)</option><option value="pixabay">pixabay (key)</option></select></div>
+          <button class="btn primary" id="svGo">Search footage</button>
+        </div>
+        <div id="svResults" class="asset-grid"></div>
+        <p class="hint">Click a clip → adds a <b>timeline video track</b> (filmstrip-extracted, audio included). Keyless by default via Wikimedia Commons.</p>
+      </div>
+      <div class="card">
+        <h2>Stock AUDIO — v6 CC music &amp; SFX <span class="tagv3">openverse audio · keyless</span></h2>
+        <div class="row">
+          <div class="field"><label>query</label><input id="auQuery" placeholder="cinematic drums tension" style="width:300px"></div>
+          <button class="btn primary" id="auGo">Search audio</button>
+        </div>
+        <div id="auResults" class="asset-grid"></div>
+        <p class="hint">Click a track → adds it as a <b>BGM track</b> (Audio card). CC-licensed — check attribution needs per track.</p>
+      </div>
+      <div class="card">
         <h2>SFX bank <span class="tagv3">31 synthesized sounds · zero downloads · keyless</span></h2>
         <p class="hint" style="margin:2px 0 8px">Click to hear. These names work in <b>any</b> audio src: <code>{src:'sfx:impact', at:2.4}</code>, autoSfx, timeline audio tracks — synthesized locally by ffmpeg (engine) / WebAudio (preview).</p>
         <div id="sfxBank" class="sfx-bank"></div>
@@ -382,9 +442,17 @@
         <div id="bgmBank" class="sfx-bank"></div>
       </div>
       <div class="card">
+        <h2>Storage — v6 uploads <span class="tagv3">GitHub repo storage via the preset key</span></h2>
+        <div class="row">
+          <button class="btn primary" id="btnStoreUpload">⬆ Upload image / video / audio</button>
+          <span class="hint">permanent raw.githubusercontent URL — usable as any src</span>
+        </div>
+        <div id="storageList" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
         <h2>API status</h2>
         <table id="apiStatusTable"><thead><tr><th>service</th><th>role</th><th>status</th></tr></thead><tbody></tbody></table>
-        <p class="hint">Green = keyless &amp; live. Pixabay / Unsplash / Pexels show <b>secret</b> state — add the repo secret and every render (and this GUI) can use them.</p>
+        <p class="hint">Green = keyless &amp; live. pexels / pixabay / unsplash go live when you save a key (Settings → API keys) — same keys work for the AI and this GUI.</p>
       </div>
     </div>
   </div>
@@ -477,14 +545,27 @@
     </div>
     <div class="col">
       <div class="card">
-        <h2>AI endpoint (optional — the console has local commands too)</h2>
+        <h2>AI endpoint <span style="font-weight:400;color:var(--muted);font-size:12.5px">(optional — v6 has a keyless AI built in)</span></h2>
         <div class="field"><label>Base URL (OpenAI-compatible)</label><input id="sAiUrl" placeholder="https://api.openai.com/v1" style="width:100%"></div>
         <div class="row" style="margin-top:10px">
           <div class="field"><label>Model</label><input id="sAiModel" placeholder="gpt-4o-mini" style="width:200px"></div>
           <div class="field"><label>API key</label><input id="sAiKey" type="password" placeholder="sk-…" style="width:240px"></div>
         </div>
         <button class="btn primary" id="btnSaveAi" style="margin-top:10px">Save AI settings</button>
-        <p class="hint">Used only by the Agent console, called directly from your browser.</p>
+        <p class="hint">Used only by the Agent console, called directly from your browser. <b>Leave empty</b> and the console uses the built-in keyless AI (Pollinations) — zero setup.</p>
+      </div>
+      <div class="card">
+        <h2>API keys — v6 stock &amp; media providers</h2>
+        <div class="row">
+          <div class="field"><label>Pexels</label><input id="key_pexels" type="password" placeholder="free key — pexels.com/api" style="width:220px"></div>
+          <div class="field"><label>Pixabay</label><input id="key_pixabay" type="password" placeholder="free key — pixabay.com/api/docs" style="width:220px"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div class="field"><label>Unsplash</label><input id="key_unsplash" type="password" placeholder="access key — unsplash.com/developers" style="width:220px"></div>
+          <div class="field"><label>ElevenLabs (VO preview)</label><input id="key_elevenlabs" type="password" placeholder="optional — xi-api-key" style="width:220px"></div>
+        </div>
+        <button class="btn primary" id="btnSaveApiKeys" style="margin-top:10px">Save API keys</button>
+        <p class="hint">Keys live in this browser's localStorage only, called directly from your browser by the GUI + AI director. For the render farm itself, set the same names as repo secrets. The keyless sources (openverse / wikimedia / picsum / pollinations / tts:) need nothing at all.</p>
       </div>
     </div>
   </div>
@@ -493,7 +574,7 @@
 </main>
 
 <footer>
-  <span>RenderKit v5 — gallery · hover-preview · piped capture · alpha WebM · audio-reactive DSP · deterministic rk runtime · -14 LUFS · preset key · parallel</span>
+  <span>RenderKit v6 — AI director · stock footage · tts: voiceover · storage · timeline editor · gallery (thumbs/carousel/banner) · real fullscreen · mobile-ready · deterministic farm · preset key · parallel</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>
@@ -507,10 +588,14 @@
 
 <script src="config.js"></script>
 <script src="rk-boot.js"></script>
+<script src="apis.js"></script>
+<script src="storage.js"></script>
+<script src="voiceover.js"></script>
 <script src="timeline.js"></script>
 <script src="sfx.js"></script>
 <script src="preview-runtime.js"></script>
 <script src="preview.js"></script>
+<script src="timeline-editor.js"></script>
 <script src="studio.js"></script>
 <script src="app.js"></script>
 <script src="v4.js"></script>

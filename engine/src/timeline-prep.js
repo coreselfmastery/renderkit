@@ -81,12 +81,28 @@ async function searchStockImage(q, opts) {
     const d = await fetchJson('https://api.pexels.com/v1/search?query=' + encodeURIComponent(q) + '&per_page=20&orientation=' + (orient === 'tall' ? 'portrait' : 'landscape'),
       { headers: { Authorization: apiKeys.pexels } });
     (d.photos || []).forEach((p) => urls.push((p.src || {}).large2x || p.src && p.src.original));
+  } else if (source === 'wikimedia') {
+    // v6: keyless Wikimedia Commons (CC) — also the keyless VIDEO source via searchVideos()
+    const res = await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+      encodeURIComponent('filetype:bitmap ' + q) +
+      '&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|mime&iiurlwidth=1600&format=json&origin=*',
+      { headers: { 'User-Agent': 'RenderKit/6 (https://github.com/coreselfmastery/renderkit; video renderer)', 'Accept': 'application/json' }, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error('wikimedia HTTP ' + res.status);
+    const d = await res.json();
+    const pages = (d.query && d.query.pages) || {};
+    Object.keys(pages).forEach((p) => {
+      const ii = (pages[p].imageinfo || [])[0];
+      if (ii && (ii.thumburl || ii.url) && /image|photo|bitmap/i.test(String(pages[p].title || '') + (ii.mime || '')) !== false) {
+        if (ii.thumburl) urls.push(ii.thumburl);
+        else if (ii.url) urls.push(ii.url);
+      }
+    });
   } else if (source === 'pollinations') {
     const g = opts.gen || {};
     urls.push('https://image.pollinations.ai/prompt/' + encodeURIComponent(q) +
       '?width=' + (g.w || 1920) + '&height=' + (g.h || 1080) + '&seed=' + (g.seed || 42) + '&nologo=true&model=' + (g.model || 'flux'));
   } else {
-    throw new Error('unknown stock source: ' + source + ' (openverse | picsum | pollinations | pixabay | unsplash | pexels)');
+    throw new Error('unknown stock source: ' + source + ' (openverse | picsum | wikimedia | pollinations | pixabay | unsplash | pexels)');
   }
   if (!urls.length) throw new Error('stock search "' + q + '" (' + source + ') returned no images');
   const chosen = urls[Math.min(pick, urls.length - 1)];

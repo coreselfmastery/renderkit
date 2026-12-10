@@ -297,6 +297,27 @@ window.RKStudio = (function () {
     requestAnimationFrame(tick);
   }
 
+  /* ---------------- v6: editor sync hooks ---------------- */
+  function editorRefresh() {
+    if (window.RKTimelineEditor && window.RKTimelineEditor.refresh) {
+      try { window.RKTimelineEditor.refresh(true); } catch (e) {}
+    }
+  }
+  // any change to the JSON textarea reflects in the visual editor
+  const taHook = document.getElementById('tlJson');
+  if (taHook) {
+    let edT = null;
+    taHook.addEventListener('input', () => {
+      clearTimeout(edT);
+      edT = setTimeout(editorRefresh, 500);
+    });
+  }
+  window.RK_STUDIO_EDITOR_CHANGED = function () {
+    // visual editor changed the JSON — validate lightly + refresh preview meta
+    const obj = safeParse(document.getElementById('tlJson').value);
+    if (obj) msg('✓ visual editor: ' + (obj.tracks || []).length + ' track(s) — JSON synced (both directions)');
+  };
+
   /* ---------------- init ---------------- */
   function init() {
     // template chips
@@ -316,6 +337,7 @@ window.RKStudio = (function () {
           else if (t._camera) { obj.camera = { keyframes: t.keyframes }; }
           else obj.tracks.push(JSON.parse(JSON.stringify(t)));
           ta.value = JSON.stringify(obj, null, 2);
+          editorRefresh();
         });
         holder.appendChild(b);
       });
@@ -327,8 +349,9 @@ window.RKStudio = (function () {
         if (!p) return;
         const ta = document.getElementById('tlJson');
         ta.value = JSON.stringify(p, null, 2);
+        editorRefresh();
         loadPreview({ timeline: JSON.parse(JSON.stringify(p)), output: { aspect: b.dataset.tlpreset === 'reel-hook' ? '9:16' : '16:9', fps: 30 }, duration: 6 });
-        msg('preset "' + b.dataset.tlpreset + '" loaded — edit the JSON, then "→ Use in Render tab"');
+        msg('preset "' + b.dataset.tlpreset + '" loaded — edit visually or as JSON, then "→ Use in Render tab"');
       });
     });
     // actions
@@ -347,7 +370,7 @@ window.RKStudio = (function () {
     });
     document.getElementById('btnTlFromRender') && document.getElementById('btnTlFromRender').addEventListener('click', () => {
       const j = window.RK_GUI_COLLECT && window.RK_GUI_COLLECT();
-      if (j && j.timeline) { document.getElementById('tlJson').value = JSON.stringify(j.timeline, null, 2); msg('loaded the Render tab job timeline'); }
+      if (j && j.timeline) { document.getElementById('tlJson').value = JSON.stringify(j.timeline, null, 2); editorRefresh(); msg('loaded the Render tab job timeline'); }
       else msg('no timeline in the current Render job yet');
     });
     document.getElementById('btnTlPreview') && document.getElementById('btnTlPreview').addEventListener('click', () => {
