@@ -1,0 +1,54 @@
+name: Build Runner Image
+
+# Builds the RenderKit v4 pre-baked runner image:
+#   ghcr.io/<owner>/renderkit-v4:main
+# (Node 22 + Chromium + ffmpeg + ImageMagick + engine deps + top fonts +
+#  three/gsap/d3 pinned — runner startup ~5s instead of ~60s of installs)
+#
+# Trigger manually here, or it refreshes weekly (fonts/libs stay current).
+# After the first green run, render.yml runs the matrix `container:` on it.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 0"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: renderkit-image
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & push ghcr.io/${{ github.repository_owner }}/renderkit-v4:main
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.runner
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/renderkit-v4:main
+
+      - name: Smoke check (image has node, ffmpeg, fonts, libs)
+        run: |
+          docker run --rm ghcr.io/${{ github.repository_owner }}/renderkit-v4:main sh -c '
+            node -v &&
+            ffmpeg -version | head -1 &&
+            magick -version | head -1 || convert -version | head -1 &&
+            fc-list | wc -l &&
+            ls /opt/rk-libs | head -4 &&
+            ls /opt/renderkit-engine/node_modules | head -4
+          '

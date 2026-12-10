@@ -1,25 +1,31 @@
 'use strict';
 
 /**
- * progress.js — RenderKit v3 live render progress.
+ * progress.js — RenderKit v4 live render progress.
  *
  * run-job.js reports stage/percent through this module. The file lands in the
  * job's out dir; when the workflow provides RK_PROGRESS_REPO + GITHUB_TOKEN,
  * it is ALSO committed to progress/<id>.json in the repo via the Contents API,
- * so the GUI (or any agent polling the public repo) sees live progress:
- * stage, percent, frames, minutes rendered, workers, ETA. Throttled to real
- * changes (min 5% capture steps or stage changes).
+ * so the GUI (or any agent polling the public repo) sees live progress.
+ *
+ * v4 throttling: 20 parallel runners used to fight over git push locks with
+ * ~15 progress commits per job. Now the remote PUTs fire ONLY on:
+ *   - stage changes (prepare/media/capture/compose/thumbs/done/failed)
+ *   - capture MILESTONES: 25% / 50% / 75%
+ * so a job makes ~6 commits instead of ~15, and a 20-runner sweep makes ~120
+ * instead of ~300.
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const API = 'https://api.github.com';
+const MILESTONES = [25, 50, 75];
 
 function createProgress({ jobId, outDir, upload, log }) {
   // upload = { repo, runId, token } | null
   let lastSent = null;
-  let lastPctSent = -100;
+  let lastMilestone = -1;
   let sha = null;
   const filePath = path.join(outDir, 'progress.json');
 
@@ -58,14 +64,28 @@ function createProgress({ jobId, outDir, upload, log }) {
       updatedAt: new Date().toISOString()
     }, extra || {});
     try { fs.writeFileSync(filePath, JSON.stringify(state, null, 2)); } catch (e) {}
-    // throttle remote PUTs: stage change, or >=5% capture progress, or done/failed
     const force = ['done', 'failed', 'compose', 'thumbs', 'media', 'prepare'].indexOf(stage) >= 0;
     const pct = Number(state.percent) || 0;
-    if (!force && pct - lastPctSent < 5 && stage === lastSent) return;
-    lastSent = stage;
-    if (stage === 'capture') lastPctSent = pct;
-    await putRemote(state);
-    if (upload) log('progress: ' + stage + ' ' + Math.round(pct) + '%');
+    if (force) {
+      lastSent = stage;
+      await putRemote(state);
+      if (upload) log('progress: ' + stage + ' ' + Math.round(pct) + '%');
+      return;
+    }
+    if (stage !== lastSent) {
+      lastSent = stage;
+      lastMilestone = -1;
+      await putRemote(state);
+      if (upload) log('progress: ' + stage + ' ' + Math.round(pct) + '%');
+      return;
+    }
+    // capture stage: milestone commits only (25 / 50 / 75)
+    const ms = MILESTONES.find((m) => pct >= m && lastMilestone < m);
+    if (ms != null) {
+      lastMilestone = ms;
+      await putRemote(state);
+      if (upload) log('progress: capture ' + Math.round(pct) + '% (milestone ' + ms + '%)');
+    }
   }
 
   return { report, filePath };

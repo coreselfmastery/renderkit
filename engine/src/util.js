@@ -3,6 +3,7 @@
 /**
  * util.js — shared helpers: duration parsing (seconds, "mm:ss", "1m30s"),
  * engine/hardware detection, worker planning, misc formatting.
+ * (unchanged from v3 — kept identical so v4 is a drop-in)
  */
 
 const os = require('os');
@@ -10,21 +11,6 @@ const os = require('os');
 const MAX_DURATION = 3600; // 1 hour
 const MIN_DURATION = 0.5;
 
-/**
- * parseDuration — accepts every human/agent-friendly duration spelling:
- *   number           -> seconds
- *   "90"             -> 90 s
- *   "90s" "90 sec"   -> 90 s
- *   "1:30" "01:30"   -> 90 s   (mm:ss)
- *   "01:30.5"        -> 90.5 s (mm:ss.f)
- *   "1:02:03"        -> 3723 s (h:mm:ss)
- *   "1m" "1.5m"      -> 90 s / 60 s
- *   "2m 30s"         -> 150 s
- *   "1m30s"          -> 90 s
- *   "1h 5m"          -> 3900 s
- *   "90sec" "2mins"  -> accepted too
- * Returns seconds (number). Throws on garbage.
- */
 function parseDuration(v) {
   if (v == null || v === '') throw new Error('duration: required');
   if (typeof v === 'number') {
@@ -34,7 +20,6 @@ function parseDuration(v) {
   const s = String(v).trim().toLowerCase().replace(/\s+/g, ' ');
   if (s === '') throw new Error('duration: empty');
 
-  // clock forms: mm:ss(.f) or h:mm:ss(.f)
   const clock = /^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?(?:\.(\d{1,3}))?$/.exec(s);
   if (clock) {
     const a = Number(clock[1]);
@@ -45,14 +30,12 @@ function parseDuration(v) {
     return a * 60 + b + frac; // mm:ss
   }
 
-  // plain number string
   if (/^-?\d+(\.\d+)?$/.test(s)) {
     const n = Number(s);
     if (n < 0) throw new Error('duration: negative');
     return n;
   }
 
-  // unit tokens: 1h 5m 30s / 1.5m / 90s / 2mins / 1hr 20sec / compact "1m30s"
   const unitRe = /(\d+(?:\.\d+)?)\s*(ms|s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)(?![a-z])/g;
   let total = 0;
   let matched = 0;
@@ -70,7 +53,6 @@ function parseDuration(v) {
   }
   if (!matched || total <= 0) throw new Error('duration: cannot parse ' + JSON.stringify(String(v).slice(0, 40)));
 
-  // tolerate trailing junk only if the rest was units+separators
   const stripped = s.replace(unitRe, '').replace(/[\s,]+/g, '');
   if (stripped !== '') throw new Error('duration: cannot parse ' + JSON.stringify(String(v).slice(0, 40)));
   return total;
@@ -119,7 +101,6 @@ function planWorkers(job, totalFrames) {
     workers = Math.max(1, Math.min(info.cores, memCap, 4));
   }
   if (!isFinite(workers) || workers < 1) workers = 1;
-  // too few frames to bother
   if (totalFrames < 48 || workers === 1) workers = 1;
   else workers = Math.min(workers, Math.max(1, Math.floor(totalFrames / 24)));
   return { workers, info };
@@ -136,7 +117,6 @@ function splitFrames(total, workers) {
     if (end > start) out.push({ start, end, w });
     start = end;
   }
-  // degenerate splits (e.g. total < workers) collapse naturally
   return out.length ? out : [{ start: 0, end: total, w: 0 }];
 }
 
@@ -159,7 +139,6 @@ function autoSfxTriggers(captions, opts) {
       const end = clamp(c.end, start + 0.05, 1e9, start + 2);
       const words = String(c.text || '').trim().split(/\s+/).filter(Boolean);
       if (!words.length) continue;
-      // distribute caption duration across words proportional to length
       const totalLen = words.reduce((a, w) => a + w.length, 0) || 1;
       let t = start;
       for (const w of words) {

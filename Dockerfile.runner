@@ -1,0 +1,63 @@
+# RenderKit v4 pre-baked runner image
+#
+#   ghcr.io/<owner>/renderkit-v4:main
+#
+# Everything a render needs, in one layer:
+#   - Playwright image base (Node 22 + Chromium + OS libs, browsers at /ms-playwright)
+#   - engine/node_modules (playwright 1.57.0 pinned by engine/package-lock.json —
+#     must equal the image tag below)
+#   - ffmpeg + ffprobe, ImageMagick, unzip, git
+#   - top Google Fonts installed system-wide (TTF) — the engine serves them
+#     locally via the fonts.gstatic.com interception: zero CDN latency
+#   - three.min.js / gsap.min.js / d3.min.js pinned in /opt/rk-libs — pages
+#     loading them from any CDN get the local copy
+#
+# Result: `container:` in render.yml — runner startup drops from ~60s of
+# npm ci + playwright install + apt-get to ~5s.
+
+FROM mcr.microsoft.com/playwright:v1.57.0-noble
+
+ENV NODE_PATH=/opt/renderkit-engine/node_modules
+
+# ---- engine deps ----------------------------------------------------------
+COPY engine/package.json engine/package-lock.json /tmp/rk-engine/
+RUN cd /tmp/rk-engine && npm ci --omit=dev && \
+    mkdir -p /opt/renderkit-engine && \
+    mv node_modules /opt/renderkit-engine/node_modules && \
+    rm -rf /tmp/rk-engine
+
+# ---- ffmpeg / imagemagick / tools ----------------------------------------
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+      ffmpeg imagemagick unzip curl ca-certificates fontconfig git && \
+    rm -rf /var/lib/apt/lists/*
+
+# ---- top creative Google Fonts (TTF, fc-indexed) ---------------------------
+# plain curl UA -> Google returns TTF urls (fontconfig cannot index woff2;
+# the engine's gstatic interception reads via fc-match, so TTF is required)
+RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
+    for fam in "Archivo+Black" "Archivo:wght@400;700;900" "Inter:wght@400;700;900" \
+               "Playfair+Display:ital,wght@0,700;0,900" "JetBrains+Mono:wght@400;700" \
+               "Montserrat:wght@700;900" "Poppins:wght@400;700" "Bebas+Neue" \
+               "Oswald:wght@500;700" "Roboto:wght@400;700;900" "Roboto+Mono:wght@400;700" \
+               "Lato:wght@700;900" "Anton" "Lexend:wght@700" "Space+Grotesk:wght@500;700" \
+               "DM+Sans:wght@400;700" "Manrope:wght@700;800" "Source+Sans+3:wght@400;700" \
+               "Noto+Sans:wght@400;700;900" "Noto+Serif:wght@400;700;900" \
+               "Noto+Sans+SC:wght@400;700;900"; do \
+      css=$(curl -sfL "https://fonts.googleapis.com/css2?family=${fam}" || true); \
+      if [ -n "$css" ]; then \
+        echo "$css" | grep -oE 'https://fonts\.gstatic\.com/[^) ]+' | sort -u | while read -r u; do \
+          curl -sfL "$u" -o "$(basename "$u")" || true; \
+        done; \
+      fi; \
+    done; \
+    fc-cache -f >/dev/null 2>&1 || true
+
+# ---- pinned creative libraries --------------------------------------------
+RUN mkdir -p /opt/rk-libs && cd /opt/rk-libs && \
+    curl -sfL -o three.min.js  https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js || true; \
+    curl -sfL -o three.module.js https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js || true; \
+    curl -sfL -o gsap.min.js   https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js || true; \
+    curl -sfL -o d3.min.js     https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js || true; \
+    ls -la
+
+WORKDIR /workspace

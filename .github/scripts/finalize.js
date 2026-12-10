@@ -2,13 +2,16 @@
 'use strict';
 
 /**
- * finalize.js — runs after the render matrix (v3).
- *  - job produced media  -> queue/<id>.json => done/<id>.json (with status + downloads)
- *  - PUBLIC RELEASE (v3): every rendered video is published as a GitHub Release
- *    asset (rk-<id> tag) — a permanent, tokenless, CDN-backed download URL:
+ * finalize.js — runs after the render matrix (v4).
+ *  - v4: jobs that already published their own Release inside the worker
+ *    (done/<id>.json exists with release info) are SKIPPED — this step only
+ *    acts as the safety net + cleanup. No more ~90s of sequential release
+ *    creation at the end of every sweep.
+ *  - job produced media but runner publish failed -> PUBLIC RELEASE from the
+ *    uploaded artifact (the old v3 path, kept as fallback):
  *        https://github.com/<owner>/<repo>/releases/download/rk-<id>/<id>.mp4
- *    written into done/<id>.json + progress/<id>.json so the GUI / agents can
- *    fetch it with zero authentication. (GDRIVE push, if configured, also runs.)
+ *    done/<id>.json records the URLs (with heavy `html` stripped — v4 keeps
+ *    the git history lean).
  *  - job failed (no artifact)  -> attempts+1; >= 2 attempts => failed/<id>.json
  *  - cleanup: done/ failed/ progress/ entries older than 30 days
  * Uses the workflow GITHUB_TOKEN (contents: write).
@@ -90,7 +93,22 @@ async function withRetry(fn, label) {
   }
 }
 
-/* ---------------- releases (v3: public tokenless downloads) ---------------- */
+/** v4: strip heavy inline html (and, if still huge, timeline) from done payloads. */
+function slimDone(job, extra) {
+  const slim = JSON.parse(JSON.stringify(job));
+  if (typeof slim.html === 'string') {
+    slim.htmlBytes = Buffer.byteLength(slim.html);
+    slim.htmlOmitted = true;
+    delete slim.html;
+  }
+  if (JSON.stringify(slim).length > 150000) {
+    if (slim.timeline) slim.timeline = { omitted: true, tracks: (job.timeline && job.timeline.tracks || []).length };
+    if (Array.isArray(slim.captions) && slim.captions.length > 200) slim.captions = slim.captions.length;
+  }
+  return Object.assign(slim, extra);
+}
+
+/* ---------------- releases (public tokenless downloads) ---------------- */
 async function listArtifacts() {
   const all = [];
   for (let page = 1; page <= 3; page++) {
@@ -102,10 +120,8 @@ async function listArtifacts() {
 }
 
 async function createRelease(job, art) {
-  // Release asset must be fetched from the artifact zip — re-download in the
-  // runner? No: artifacts are zips. Instead we re-run? Simpler & robust: create
-  // the release and pull the media OUT of the just-uploaded artifact zip via the
-  // archive endpoint.
+  // fallback path: create the release and pull the media OUT of the
+  // just-uploaded artifact zip via the archive endpoint.
   const tag = 'rk-' + job.id;
   const notes = (job.notes || job.id).slice(0, 80);
   let rel;
@@ -119,7 +135,7 @@ async function createRelease(job, art) {
       body: JSON.stringify({
         tag_name: tag,
         name: 'renderkit · ' + notes,
-        body: '**RenderKit v3 render** — job `' + job.id + '`\n\n' +
+        body: '**RenderKit v4 render** — job `' + job.id + '`\n\n' +
           'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
           'Public permanent download below — no token needed.\n' +
           (job.script ? '\nScript:\n```\n' + String(job.script).slice(0, 4000) + '\n```' : ''),
@@ -135,7 +151,6 @@ async function createRelease(job, art) {
   const zipBuf = Buffer.from(await res.arrayBuffer());
   const tmpZip = '/tmp/' + tag + '.zip';
   fs.writeFileSync(tmpZip, zipBuf);
-  // unzip via system unzip (present on ubuntu runners)
   const outDir = '/tmp/' + tag;
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -144,17 +159,16 @@ async function createRelease(job, art) {
   if (uz.error || uz.status !== 0) throw new Error('unzip failed: ' + String(uz.stderr || uz.error || '').slice(0, 200));
   // upload media files (video first, then poster/thumbs) — skip logs/manifests
   const files = fs.readdirSync(outDir)
-    .filter((f) => /\.(mp4|webm|gif|jpg|jpeg|png)$/i.test(f) && fs.statSync(outDir + '/' + f).size > 1000)
+    .filter((f) => /\.(mp4|webm|mov|gif|jpg|jpeg|png|srt|vtt|wav)$/i.test(f) && fs.statSync(outDir + '/' + f).size > 1000)
     .filter((f) => fs.statSync(outDir + '/' + f).size <= RELEASE_MAX_BYTES)
-    .sort((a, b) => (b.match(/\.(mp4|webm|gif)$/) ? 1 : 0) - (a.match(/\.(mp4|webm|gif)$/) ? 1 : 0));
+    .filter((f) => !/^(seg-|f0)/.test(f))
+    .sort((a, b) => (b.match(/\.(mp4|webm|mov|gif)$/) ? 1 : 0) - (a.match(/\.(mp4|webm|mov|gif)$/) ? 1 : 0));
   const uploaded = [];
   for (const f of files) {
     const size = fs.statSync(outDir + '/' + f).size;
     // Always send a Buffer body: stream bodies require duplex:'half' in
     // Node>=18 fetch and uploads.github.com rejects chunked transfer-encoding
-    // anyway (it demands a Content-Length), which caused "duplex option is
-    // required" and empty releases. Files here are at most a few tens of MB,
-    // so a Buffer is safe and simple.
+    // anyway (it demands a Content-Length).
     const body = fs.readFileSync(outDir + '/' + f);
     const asset = await gh('/repos/' + REPO + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
       method: 'POST',
@@ -202,7 +216,7 @@ async function main() {
   }
   const artifacts = await listArtifacts().catch((e) => { console.error('[finalize] artifacts list failed: ' + e.message); return []; });
   const artByName = new Map(artifacts.map((a) => [a.name, a]));
-  const summary = ['### RenderKit sweep (v3)', '', '| job | status | downloads |', '|---|---|---|'];
+  const summary = ['### RenderKit sweep (v4)', '', '| job | status | downloads |', '|---|---|---|'];
 
   for (const j of jobs) {
     const id = j.id;
@@ -211,8 +225,16 @@ async function main() {
     const cur = await getContents(qpath);
     if (!cur) { console.log('[finalize] ' + id + ': queue file already gone, skip'); continue; }
 
+    // ---- v4: already published by the render worker? skip entirely -------
+    const alreadyDone = await getContents('done/' + id + '.json');
+    if (alreadyDone && alreadyDone.json && (alreadyDone.json.release || alreadyDone.json.downloads)) {
+      console.log('[finalize] ' + id + ': already published by the runner — nothing to do');
+      summary.push('| ' + id + ' | runner-published ✓ | [' + ((alreadyDone.json.release || {}).downloads || []).length + ' public file(s)](' + ((alreadyDone.json.release || {}).url || alreadyDone.json.downloads[0]) + ') |');
+      continue;
+    }
+
     if (art && !art.expired) {
-      // ---- public release (v3) ----
+      // ---- public release fallback (v3 path, for runner-publish failures) ----
       let release = null;
       try {
         release = await createRelease(cur.json, art);
@@ -221,12 +243,13 @@ async function main() {
         console.error('[finalize] ' + id + ': release creation failed — artifacts still downloadable: ' + e.message);
       }
 
-      const done = Object.assign({}, cur.json, {
+      const done = slimDone(cur.json, {
         status: 'rendered',
         renderedAt: new Date().toISOString(),
         runId: Number(RUN_ID),
         artifact: { id: art.id, name: art.name, sizeBytes: art.size_in_bytes, url: art.archive_download_url },
-        release: release ? { tag: release.tag, url: release.releaseUrl, downloads: release.downloads } : undefined
+        release: release ? { tag: release.tag, url: release.releaseUrl, downloads: release.downloads } : undefined,
+        downloads: release ? release.downloads : []
       });
       const ok = await withRetry(async () => {
         await putContents('done/' + id + '.json', done, 'renderkit: done ' + id);
@@ -234,7 +257,7 @@ async function main() {
       }, 'done ' + id);
       summary.push('| ' + id + ' | rendered (' + (art.size_in_bytes / 1048576).toFixed(1) + ' MB)' +
         (release ? ' | [' + release.downloads.length + ' public file(s)](' + release.releaseUrl + ')' : ' | (artifact only)') + ' |');
-      console.log('[finalize] ' + id + ': rendered' + (release ? ' + released' : ''));
+      console.log('[finalize] ' + id + ': rendered' + (release ? ' + released (fallback)' : ''));
       if (!ok) summary.push('| ' + id + ' | rendered (bookkeeping partial — will re-finalize) | |');
 
       // final progress state with download URLs (agents poll this file)
@@ -253,7 +276,7 @@ async function main() {
       cur.json.attempts = attempts;
       cur.json.lastTriedAt = new Date().toISOString();
       if (attempts >= MAX_ATTEMPTS) {
-        const failedJob = Object.assign({}, cur.json, { status: 'failed', failedAt: new Date().toISOString(), runId: Number(RUN_ID) });
+        const failedJob = slimDone(cur.json, { status: 'failed', failedAt: new Date().toISOString(), runId: Number(RUN_ID) });
         await withRetry(async () => {
           await putContents('failed/' + id + '.json', failedJob, 'renderkit: failed ' + id);
           await deleteContents(qpath, cur.sha, 'renderkit: dequeue failed ' + id);

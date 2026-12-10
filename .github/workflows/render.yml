@@ -4,7 +4,7 @@ on:
   repository_dispatch:
     types: [renderkit-render]
   push:
-    # v3: committing/queueing jobs auto-renders instantly — no dispatch needed.
+    # v3/v4: committing/queueing jobs auto-renders instantly — no dispatch needed.
     # progress/done/failed commits never match this filter, so no loops.
     branches: [main]
     paths:
@@ -26,6 +26,7 @@ on:
 permissions:
   contents: write
   actions: write
+  packages: read
 
 # NEVER cancels an in-flight render: new dispatches just queue up and run after.
 concurrency:
@@ -99,7 +100,7 @@ jobs:
           ffmpeg -version | head -1
           ffprobe -version | head -1
 
-      - name: Ensure ImageMagick (v2 image edits, removeBg fallback, text watermarks)
+      - name: Ensure ImageMagick (image edits, removeBg fallback, text watermarks)
         run: |
           if command -v magick >/dev/null 2>&1; then
             echo "ImageMagick already present:"; magick -version | head -1
@@ -110,12 +111,16 @@ jobs:
             magick -version | head -1 || convert -version | head -1
           fi
 
-      - name: Render job (parallel frame capture — full runner hardware)
+      - name: Render job (v4 — piped capture + per-job release publish)
         env:
           JOB_ID: ${{ matrix.job.id }}
-          # v3: live progress commits to progress/<id>.json (publicly pollable by the GUI/agents)
+          # live progress commits to progress/<id>.json (milestone-throttled)
           RK_PROGRESS_REPO: ${{ github.repository }}
           RK_RUN_ID: ${{ github.run_id }}
+          # v4: each worker publishes its own GitHub Release the moment the
+          # MP4 finishes (finalize only cleans up + failure handling)
+          RK_PUBLISH_REPO: ${{ github.repository }}
+          RK_PUBLISH: "1"
           GITHUB_TOKEN: ${{ github.token }}
           # optional stock-search upgrades (keyless: openverse/picsum/pollinations)
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -133,7 +138,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if [ -z "$DRIVE_CREDENTIALS" ]; then echo "GDRIVE_CREDENTIALS secret not set — skipping Drive push"; exit 0; fi
-          MEDIA=$(ls "out/${{ matrix.job.id }}"/*.mp4 "out/${{ matrix.job.id }}"/*.webm "out/${{ matrix.job.id }}"/*.gif 2>/dev/null | head -1 || true)
+          MEDIA=$(ls "out/${{ matrix.job.id }}"/*.mp4 "out/${{ matrix.job.id }}"/*.webm "out/${{ matrix.job.id }}"/*.mov "out/${{ matrix.job.id }}"/*.gif 2>/dev/null | head -1 || true)
           if [ -z "$MEDIA" ]; then echo "no rendered media produced — skip"; exit 0; fi
           node .github/scripts/gdrive.js --file "$MEDIA" --job "queue/${{ matrix.job.id }}.json"
 
@@ -153,7 +158,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Mark jobs done / failed + cleanup
+      - name: Mark jobs done / failed + cleanup (v4: skips runner-published jobs)
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}

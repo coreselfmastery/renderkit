@@ -2,19 +2,22 @@
 'use strict';
 
 /**
- * RenderKit engine CLI — one job in, one finished video out.
+ * RenderKit engine CLI — one job in, one finished video out. (v4)
  *
  *   node run-job.js --job <path-or-url> [--out DIR] [--frames DIR] [--keep-frames]
  *
- * Stages: load job -> validate -> media preprocessing (removeBg / ImageMagick
- * edits / watermark prep) -> parallel frame capture (N Chromium workers, one
- * per CPU core by default) -> compose with FFmpeg (audio mix + VO ducking +
- * layer overlays + encode) -> write manifest/result -> exit 0 on success.
+ * Stages: load job -> validate -> synth SFX expansion -> timeline prep ->
+ * audio DSP bridge (v4) -> media preprocessing (removeBg / ImageMagick /
+ * watermark prep) -> 3-frame preflight (v4) -> parallel frame capture
+ * (N Chromium workers, piped into per-worker FFmpeg encoders — v4) ->
+ * compose with FFmpeg (audio mix + ducking + -14 LUFS mastering + layers +
+ * LUT / motion blur / stems / seamless loop + encode) -> thumbnails ->
+ * PUBLISH Release per job (v4, inside the worker) -> manifest -> exit 0.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { captureFrames, outputSpec } = require('./src/render');
+const { captureFrames, outputSpec, ASPECTS } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
 const { parseDuration, fmtDuration, engineInfo, MIN_DURATION, MAX_DURATION } = require('./src/util');
@@ -22,6 +25,8 @@ const { expandJobSynth } = require('./src/sfx');
 const { prepareTimeline } = require('./src/timeline-prep');
 const { createProgress } = require('./src/progress');
 const { generateThumbnails } = require('./src/thumbs');
+const { computeAudioDSP } = require('./src/audio-dsp');
+const { publishJob } = require('./src/publish');
 
 function parseArgs(argv) {
   const out = {};
@@ -56,10 +61,22 @@ function validate(job) {
   if (job && typeof job === 'object') {
     need(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || '')), 'id: required, pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$');
     const o = job.output || {};
-    need(['16:9', '9:16', '1:1'].includes(o.aspect), 'output.aspect: one of 16:9 | 9:16 | 1:1');
-    need(['1080p', '4k'].includes(o.resolution), 'output.resolution: 1080p | 4k');
+    need(ASPECTS.includes(o.aspect) || (Number(o.width) > 0 && Number(o.height) > 0),
+      'output.aspect: one of ' + ASPECTS.join(' | ') + ' — or set custom width & height');
+    if (Number(o.width) > 0 && Number(o.height) > 0) {
+      need(Number(o.width) >= 16 && Number(o.width) <= 7680 && Number(o.height) >= 16 && Number(o.height) <= 7680,
+        'output.width/height: 16..7680 px each');
+    }
+    need(['1080p', '4k'].includes(o.resolution) || (Number(o.width) > 0 && Number(o.height) > 0), 'output.resolution: 1080p | 4k (or custom width/height)');
     need([24, 30, 60].includes(Number(o.fps)), 'output.fps: 24 | 30 | 60');
-    need(['mp4', 'webm', 'gif', undefined].includes(o.format), 'output.format: mp4 | webm | gif');
+    need(['mp4', 'webm', 'gif', 'mov', undefined].includes(o.format), 'output.format: mp4 | webm | gif | mov');
+    if (o.transparent === true) need(['webm', 'mov', undefined].includes(o.format), 'output.transparent: requires webm (VP9 alpha) or mov (ProRes 4444)');
+    if (o.motionBlur != null) need(Number(o.motionBlur) >= 2 && Number(o.motionBlur) <= 16, 'output.motionBlur: 2..16 (shutter frames)');
+    if (o.supersample != null) need([1, 2, true, false].includes(o.supersample), 'output.supersample: 1 | 2');
+    if (Array.isArray(o.aspects)) {
+      need(o.aspects.length >= 2 && o.aspects.length <= 3, 'output.aspects: 2..3 of 16:9 | 9:16 | 1:1 | 4:5');
+      o.aspects.forEach((a) => need(ASPECTS.includes(a), 'output.aspects entry must be a known aspect: ' + ASPECTS.join(' | ')));
+    }
     let d = null;
     try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s"…)'); }
     if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 1 hour; minutes are fine: "2:30" = 2m 30s)');
@@ -75,6 +92,9 @@ function validate(job) {
     if (job.audio && job.audio.autoSfx && job.audio.autoSfx.src) {
       need(['word', 'caption', undefined].includes(job.audio.autoSfx.per), 'audio.autoSfx.per: word | caption');
     }
+    if (job.webhook != null) {
+      need(/^https?:\/\//i.test(String(job.webhook)), 'webhook: must be an http(s) URL');
+    }
   }
   if (errors.length) throw new Error('invalid job:\n  - ' + errors.join('\n  - '));
 }
@@ -84,6 +104,7 @@ async function main() {
   if (args.help) {
     console.log('usage: node run-job.js --job <path|url> [--out DIR] [--frames DIR] [--keep-frames]');
     console.log('env: RK_WORKERS=N (capture workers) · RK_PROGRESS_REPO=owner/repo + GITHUB_TOKEN (live progress commits) ·');
+    console.log('     RK_PUBLISH_REPO=owner/repo + GITHUB_TOKEN + RK_RUN_ID (v4 per-job release publish) ·');
     console.log('     PIXABAY_API_KEY / UNSPLASH_ACCESS_KEY / PEXELS_API_KEY (stock search upgrades — keyless: openverse/picsum/pollinations)');
     return;
   }
@@ -106,7 +127,7 @@ async function main() {
 
   const t0 = Date.now();
   let result = { id, status: 'error' };
-  // live progress (v3): writes progress.json locally + commits to progress/<id>.json
+  // live progress (v3/v4): writes progress.json locally + commits to progress/<id>.json
   const upload = (process.env.RK_PROGRESS_REPO && process.env.GITHUB_TOKEN)
     ? { repo: process.env.RK_PROGRESS_REPO, runId: process.env.RK_RUN_ID || null, token: process.env.GITHUB_TOKEN }
     : null;
@@ -115,7 +136,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v3 — job ' + id + ' (' + spec.format + ', ' + fmtDuration(dur) + ')');
+    log('RenderKit v4 — job ' + id + ' (' + spec.format + ', ' + fmtDuration(dur) + ')');
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -131,96 +152,172 @@ async function main() {
       await prog.report('media', { percent: 12, note: 'timeline compiled' });
     }
 
+    // ---- stage (v4): deterministic audio DSP bridge -------------------
+    const audioDSP = await computeAudioDSP({ job, dur, fps: spec.fps, jobDir, log });
+    const extra = {
+      audio: audioDSP,
+      viewport: null // filled per-aspect below
+    };
+
     // ---- stage: media preprocessing (removeBg / ImageMagick / watermark prep)
     const replacements = await preprocessJobMedia({ job, tmpDir: mediaDir, jobDir, log });
     applyMediaReplacements(job, replacements);
 
-    // ---- stage: parallel frame capture
-    log('stage 1/4: capturing frames (parallel workers)');
-    await prog.report('capture', { percent: 15, framesTotal: Math.round(dur * spec.fps), note: 'Chromium frame capture' });
-    const framesDir = args.frames
-      ? path.resolve(args.frames)
-      : path.join(outDir, '.frames');
+    // ---- the render pipeline, once per aspect (multi-aspect aware) -----
+    const aspects = (Array.isArray(job.output.aspects) && job.output.aspects.length > 1)
+      ? job.output.aspects.filter((a, i, arr) => arr.indexOf(a) === i).slice(0, 3)
+      : [null];
+    const outputs = [];
+    let posterFile = null;
 
-    const cap = await captureFrames({
-      job, framesDir, log,
-      onProgress: (frac, done, total) => {
-        // capture spans 15%..85% of the overall progress bar
-        prog.report('capture', { percent: 15 + Math.round(frac * 70), framesDone: done, framesTotal: total, minutesRendered: Math.round((done / spec.fps) * 10) / 10 });
+    for (let ai = 0; ai < aspects.length; ai++) {
+      const aspectOverride = aspects[ai];
+      if (aspectOverride && aspectOverride !== job.output.aspect) {
+        job.output.aspect = aspectOverride;
+        if (job.output.width || job.output.height) {
+          delete job.output.width;
+          delete job.output.height;
+        }
+        log('multi-aspect: rendering ' + aspectOverride + ' (' + (ai + 1) + '/' + aspects.length + ')');
       }
-    });
+      const runSpec = outputSpec(job);
+      extra.viewport = { w: runSpec.width, h: runSpec.height };
 
-    // ---- stage: compose
-    log('stage 2/4: composing audio + layers + encode');
-    await prog.report('compose', { percent: 88, note: 'FFmpeg mix + encode' });
-    const ext = spec.format === 'mp4' ? 'mp4' : spec.format;
-    const outPath = path.join(outDir, id + '.' + ext);
-    await compose({
-      job, framesDir, outPath,
-      W: spec.width, H: spec.height,
-      dur: cap.duration, fps: cap.fps, log, workers: cap.workers
-    });
+      // ---- stage: parallel frame capture (piped in v4) ----
+      log('stage 1/4: capturing frames (' + (runSpec.transparent ? 'alpha PNG' : 'piped JPEG -> segment encoders') + ')');
+      await prog.report('capture', { percent: 15, framesTotal: Math.round(dur * runSpec.fps), note: 'Chromium frame capture' });
+      const framesDir = args.frames
+        ? path.resolve(args.frames)
+        : path.join(outDir, '.frames');
 
-    // ---- stage (v3): thumbnails
-    const thumbCfg = job.output && job.output.thumbnails;
-    let thumbs = [];
-    if (thumbCfg) {
-      log('stage 3/4: thumbnails');
-      await prog.report('thumbs', { percent: 94, note: 'generating thumbnail candidates' });
-      const cfg = thumbCfg === true ? {} : thumbCfg;
-      thumbs = generateThumbnails({
-        video: outPath, duration: cap.duration, outDir, spec,
-        cfg: Object.assign({ title: job.notes || job.id }, cfg), log
+      const cap = await captureFrames({
+        job, framesDir, log, outDir, extra,
+        onProgress: (frac, done, total) => {
+          prog.report('capture', { percent: 15 + Math.round(frac * 70), framesDone: done, framesTotal: total, minutesRendered: Math.round((done / runSpec.fps) * 10) / 10 });
+        }
       });
-      log('thumbs: ' + thumbs.length + ' candidate(s)');
-    } else {
-      log('stage 3/4: thumbnails skipped (output.thumbnails not set)');
+
+      // ---- stage: compose
+      log('stage 2/4: composing audio + layers + encode');
+      await prog.report('compose', { percent: 88, note: 'FFmpeg mix + encode' });
+      const ext = runSpec.format === 'mp4' ? 'mp4' : runSpec.format;
+      const suffix = aspects.length > 1 ? '-' + String(aspectOverride).replace(':', 'x') : '';
+      const outPath = path.join(outDir, id + suffix + '.' + ext);
+      const res = await compose({
+        job, framesDir, outPath,
+        W: runSpec.width, H: runSpec.height,
+        dur: cap.duration, fps: cap.fps, log, workers: cap.workers, capture: cap
+      });
+      outputs.push({
+        file: path.basename(outPath), outPath, spec: runSpec,
+        capture: cap, stems: (res && res.stems) || []
+      });
+
+      // poster: first frame of a segment (pipe) or first frames file (disk)
+      if (ai === 0) {
+        const poster = path.join(outDir, id + '-poster.jpg');
+        posterFile = poster;
+        try {
+          const seg0 = (cap.segments || [])[0];
+          if (seg0) {
+            const { spawnSync } = require('child_process');
+            spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', seg0, '-frames:v', '1', '-q:v', '3', poster], { timeout: 60000 });
+          }
+          const firstFrame = path.join(framesDir, 'f000000.jpg');
+          if (!fs.existsSync(poster) && fs.existsSync(firstFrame)) fs.copyFileSync(firstFrame, poster);
+        } catch (e) {}
+      }
+
+      // ---- stage (v3): thumbnails ----------------------------------
+      const thumbCfg = job.output && job.output.thumbnails;
+      if (thumbCfg) {
+        log('stage 3/4: thumbnails');
+        await prog.report('thumbs', { percent: 94, note: 'generating thumbnail candidates' });
+        const cfg = thumbCfg === true ? {} : thumbCfg;
+        const thumbs = generateThumbnails({
+          video: outPath, duration: cap.duration, outDir, spec: runSpec,
+          cfg: Object.assign({ title: job.notes || job.id }, cfg), log
+        });
+        log('thumbs: ' + thumbs.length + ' candidate(s)');
+        outputs[outputs.length - 1].thumbnails = thumbs;
+      }
+      // cleanup per-aspect intermediates (keep-frames opt-out)
+      if (!args.keepFrames) {
+        try { fs.rmSync(framesDir, { recursive: true, force: true }); } catch (e) {}
+        outputs.forEach((o) => (o.capture.segments || []).forEach((s) => { try { fs.rmSync(s, { force: true }); } catch (e) {} }));
+      }
     }
 
-    // ---- stage: manifest
+    const main = outputs[0];
     log('stage 4/4: manifest');
-    const poster = path.join(outDir, id + '-poster.jpg');
-    const firstFrame = path.join(framesDir, 'f000000.jpg');
-    if (fs.existsSync(firstFrame)) fs.copyFileSync(firstFrame, poster);
-    const size = fs.statSync(outPath).size;
+    const size = fs.statSync(main.outPath).size;
     const audioCount = (job.audio && ((job.audio.vo || []).length + (job.audio.bgm || []).length + (job.audio.sfx || []).length)) || 0;
+    const allThumbs = (main.thumbnails || []);
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v3',
+      engine: 'RenderKit v4',
       output: {
-        file: id + '.' + ext,
+        file: main.file,
         bytes: size,
-        durationSeconds: cap.duration,
-        durationDisplay: fmtDuration(cap.duration),
-        fps: cap.fps,
-        width: spec.width,
-        height: spec.height,
-        aspect: spec.aspect,
-        resolution: spec.resolution,
-        format: spec.format,
-        thumbnails: thumbs.map((t) => path.basename(t.file)),
-        video: spec.format === 'webm' ? 'VP9 (row-mt, crf ' + (job.output.crf || 32) + ')'
-          : spec.format === 'gif' ? 'animated GIF (palette)'
+        durationSeconds: main.capture.duration,
+        durationDisplay: fmtDuration(main.capture.duration),
+        fps: main.capture.fps,
+        width: main.spec.width,
+        height: main.spec.height,
+        aspect: main.spec.aspect,
+        resolution: main.spec.resolution,
+        format: main.spec.format,
+        supersample: main.spec.supersample > 1 ? 2 : undefined,
+        transparent: main.spec.transparent || undefined,
+        aspects: aspects.length > 1 ? aspects : undefined,
+        thumbnails: allThumbs.map((t) => path.basename(t.file)),
+        video: main.spec.transparent
+          ? (main.spec.format === 'mov' ? 'ProRes 4444 yuva444p10le (alpha)' : 'VP9 yuva420p (alpha)')
+          : main.spec.format === 'webm' ? 'VP9 (row-mt, crf ' + (job.output.crf || 32) + ')'
+          : main.spec.format === 'gif' ? 'animated GIF (palette)'
           : 'H.264 / yuv420p / CRF ' + (job.output.crf || 18) + ' / faststart',
-        audio: audioCount ? (spec.format === 'gif' ? 'none (gif)'
-          : spec.format === 'webm' ? 'Opus 160k stereo' + (audioCount && (job.audio.vo || []).length && (job.audio.bgm || []).length ? ' + VO ducking' : '')
-          : 'AAC 192k stereo' + (audioCount && (job.audio.vo || []).length && (job.audio.bgm || []).length ? ' + VO ducking' : '')) : 'none'
+        audio: audioCount ? (main.spec.format === 'gif' ? 'none (gif)'
+          : main.spec.format === 'webm' ? 'Opus 160k stereo' + (audioCount && (job.audio.vo || []).length && (job.audio.bgm || []).length ? ' + VO ducking' : '')
+          : 'AAC 192k stereo' + (audioCount && (job.audio.vo || []).length && (job.audio.bgm || []).length ? ' + VO ducking' : '') + (audioCount ? ' + loudnorm -14 LUFS' : '')) : 'none'
       },
       render: {
         seconds: Number(((Date.now() - t0) / 1000).toFixed(1)),
-        workers: cap.workers,
+        workers: main.capture.workers,
         cores: info.cores,
+        mode: main.capture.mode,
         mediaEdits: (replacements && replacements.applied) || [],
         timeline: job.timeline ? true : undefined,
-        sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0
+        sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0,
+        audioDSP: extra.audio ? true : undefined,
+        preflight: 'ok'
       },
       jobTitle: job.notes || job.id
     }, null, 2));
 
-    result = { id, status: 'ok', file: id + '.' + ext, poster: path.basename(poster), bytes: size, durationSeconds: cap.duration, frames: cap.total, workers: cap.workers, format: spec.format, thumbnails: thumbs.map((t) => path.basename(t.file)) };
-    log('DONE ' + id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + cap.total + ' frames, ' + ((Date.now() - t0) / 1000).toFixed(1) + 's total (' + cap.workers + ' capture worker(s))');
-    await prog.report('done', { percent: 100, note: 'rendered OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)) });
+    // ---- stage (v4): publish Release per job, right here --------------
+    let release = null;
+    if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
+      await prog.report('publish', { percent: 97, note: 'publishing public release' });
+      try {
+        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log });
+      } catch (e) {
+        log('publish: failed (finalize will fall back) — ' + e.message);
+      }
+    }
+
+    result = {
+      id, status: 'ok', file: main.file, poster: posterFile ? path.basename(posterFile) : undefined, bytes: size,
+      durationSeconds: main.capture.duration, frames: main.capture.total, workers: main.capture.workers,
+      format: main.spec.format, mode: main.capture.mode,
+      files: outputs.map((o) => o.file),
+      thumbnails: allThumbs.map((t) => path.basename(t.file)),
+      release: release ? { url: release.releaseUrl, downloads: release.downloads } : undefined
+    };
+    log('DONE ' + id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + main.capture.total + ' frames, ' +
+        ((Date.now() - t0) / 1000).toFixed(1) + 's total (' + main.capture.workers + ' capture worker(s)' +
+        (release ? ', published' : '') + ')');
+    await prog.report('done', { percent: 100, note: 'rendered OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), download: release ? release.downloads[0] : undefined });
   } catch (e) {
     result = { id, status: 'error', error: String((e && e.message) || e) };
     log('FAILED: ' + result.error);

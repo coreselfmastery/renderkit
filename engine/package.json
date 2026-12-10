@@ -1,8 +1,8 @@
 {
   "name": "renderkit-engine",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "RenderKit v2 engine: template-free parallel video rendering (multi-worker Playwright capture + FFmpeg composition, removeBg, ImageMagick, autoSfx, ducking, Drive publish)",
+  "description": "RenderKit v4 engine: template-free parallel video rendering (piped FFmpeg capture, preflight smoke check, alpha WebM, audio-DSP bridge, deterministic rk runtime, LUT grading, loudnorm mastering, per-job release publish)",
   "main": "run-job.js",
   "engines": {
     "node": ">=18"

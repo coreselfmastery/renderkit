@@ -2,6 +2,7 @@
 
 /**
  * assets.js — src resolution, download and ffprobe (shared by compose + media).
+ * (unchanged from v3 — kept identical so v4 is a drop-in)
  */
 
 const fs = require('fs');
