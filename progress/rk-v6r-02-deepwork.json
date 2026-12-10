@@ -1,10 +1,37 @@
 {
   "id": "rk-v6r-02-deepwork",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T13:09:27.021Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T13:10:01.161Z",
   "note": "html job",
   "durationSeconds": 10,
   "fps": 30,
-  "workers": null
+  "workers": null,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.vtt"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-02-deepwork",
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 1633309,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 91.9,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
