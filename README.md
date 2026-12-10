@@ -1,8 +1,21 @@
-# RenderKit v2
+# RenderKit v3
 
 **Template-free, AI-agent-driven video rendering that lives entirely on GitHub — and works for anyone with zero API keys.**
 
-HTML/CSS/JS in → finished video out. No templates, no timeline editors. If it renders in a browser, RenderKit renders it to video. Full creative freedom: any duration (minutes welcome), any framework, BGM/SFX on every word, background removal, image edits, watermarks — rendered in parallel on all available hardware.
+HTML/CSS/JS in — or now a **declarative JSON timeline** in — finished video out. No templates, no timeline editors. If it renders in a browser, RenderKit renders it to video. Full creative freedom: any duration (minutes welcome), any framework, BGM/SFX on every word, background removal, image edits, watermarks — rendered in parallel on all available hardware.
+
+**v3 — what's new (all keyless):**
+- **JSON multi-track timeline** — the v3 headline. One declarative `timeline` object (image / video / text / shape / counter / audio / bgm / vo tracks, camera keyframes with 2.5D parallax, kenburns, kinetic typography, style-matched transitions: fade/flash/ink/paper/glitch/zoom/wipe/slide/burn, film FX: grain/vignette/letterbox/scanlines). The GUI Studio tab previews it with the same virtual-clock engine, no GUI fiddling required for agents.
+- **Synthesized SFX bank** — 31 one-shots + 3 BGM beds (`sfx:impact`, `bgm:dark`, …) synthesized deterministically by ffmpeg. Zero downloads, zero keys, word-paced `autoSfx` ticks included.
+- **Stock + AI assets** — keyless image tracks: `search:{source: openverse|picsum|pollinations}` and `gen:{prompt}` (keyless AI images); optional pixabay/unsplash/pexels activate automatically when repo secrets are set (status panel in the GUI).
+- **AI thumbnails** — multi-option thumbnail candidates (bold/dark/neon/clean/minimal) on every render.
+- **Live progress** — renders commit `progress/<id>.json` as they run; the GUI polls total minutes, pending/finished, frames.
+- **Auto-publish releases** — every finished video lands as a public GitHub Release asset (`releases/download/rk-<id>/<id>.mp4`) — permanent tokenless download URL.
+- **Instant queueing** — pushing to `queue/` now triggers the Render workflow immediately (plus the 30-min safety sweep).
+- **Agent console pages** — `agent.html` (self-documenting: everything an agent must read to drive RenderKit), `skills.html` (editing-skills knowledge kernel + verified external skill repos).
+
+<!-- v2 feature list below still applies and is extended by v3 above -->
+
 
 - **Keyless** — no GitHub token required to use it: fork/template → renders run on the built-in free `GITHUB_TOKEN`; or commit jobs via the web UI and press *Run workflow*. A PAT is optional (fully-automated mode).
 - **Preview** — paste your HTML and the GUI plays it with the *same virtual-clock runtime as the render farm*: pause, scrub anywhere on the timeline, frame-step, pick the aspect ratio on the preview bar. Paste/drop any video → auto-probed (duration, resolution, aspect) with the same timeline.
