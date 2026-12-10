@@ -1,0 +1,37 @@
+{
+  "id": "rk-v7-launch-graphic",
+  "notes": "design · post — RENDERKIT V7 IS LIVE",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 3
+  },
+  "duration": 1.5,
+  "background": "#0b0e14",
+  "settleMs": 400,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v7-launch-graphic.json",
+  "htmlOmitted": true,
+  "htmlBytes": 2705,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T15:52:49.210Z",
+  "runId": 48585423833,
+  "release": {
+    "tag": "rk-rk-v7-launch-graphic",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-launch-graphic",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-03.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-03.png"
+  ]
+}
