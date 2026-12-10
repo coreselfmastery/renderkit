@@ -1,8 +1,10 @@
 {
   "id": "rk-v3-03-nokia",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T05:33:40.261Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:35:41.709Z",
   "framesTotal": 960,
-  "note": "Chromium frame capture"
+  "note": "Chromium frame capture",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-03-nokia"
 }
