@@ -1,7 +1,9 @@
 {
   "id": "rk-v3-09-nike35",
-  "stage": "media",
-  "percent": 5,
-  "updatedAt": "2026-12-10T05:33:54.833Z",
-  "note": "resolving timeline media (stock/AI/images/videos)"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:36:15.526Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-09-nike35"
 }
