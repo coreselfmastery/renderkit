@@ -2,9 +2,17 @@
   "id": "rk-v3-03-nokia",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:41.709Z",
+  "updatedAt": "2026-12-10T05:44:25Z",
   "framesTotal": 960,
   "note": "Chromium frame capture",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-03-nokia"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/rk-v3-03-nokia.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/rk-v3-03-nokia-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-03-nokia",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/rk-v3-03-nokia.mp4"
 }
