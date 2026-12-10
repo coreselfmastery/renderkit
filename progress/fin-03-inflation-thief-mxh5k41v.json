@@ -1,10 +1,18 @@
 {
   "id": "fin-03-inflation-thief-mxh5k41v",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T06:06:18.394Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:07:31.074Z",
   "note": "html job",
   "durationSeconds": 16,
   "fps": 30,
-  "workers": null
+  "workers": null,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-03-inflation-thief-mxh5k41v"
 }
