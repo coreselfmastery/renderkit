@@ -1,0 +1,10 @@
+{
+  "id": "fin-02-rule-of-72-mxh5k41v",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T06:05:49.361Z",
+  "note": "html job",
+  "durationSeconds": 15,
+  "fps": 30,
+  "workers": null
+}
