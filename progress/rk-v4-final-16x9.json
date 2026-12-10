@@ -1,8 +1,9 @@
 {
   "id": "rk-v4-final-16x9",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T08:30:16.103Z",
+  "percent": 25,
+  "updatedAt": "2026-12-10T08:30:19.891Z",
+  "framesDone": 33,
   "framesTotal": 240,
-  "note": "Chromium frame capture"
+  "minutesRendered": 1.1
 }
