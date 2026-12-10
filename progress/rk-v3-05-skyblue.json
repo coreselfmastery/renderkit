@@ -2,9 +2,17 @@
   "id": "rk-v3-05-skyblue",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:52.979Z",
+  "updatedAt": "2026-12-10T05:40:51Z",
   "note": "rendered OK",
   "seconds": 64.2,
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-05-skyblue"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/rk-v3-05-skyblue.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/rk-v3-05-skyblue-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-05-skyblue",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-05-skyblue/rk-v3-05-skyblue.mp4"
 }
