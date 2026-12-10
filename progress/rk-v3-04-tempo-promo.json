@@ -2,8 +2,16 @@
   "id": "rk-v3-04-tempo-promo",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:47.286Z",
+  "updatedAt": "2026-12-10T05:43:40Z",
   "note": "resolving timeline media (stock/AI/images/videos)",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-04-tempo-promo"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/rk-v3-04-tempo-promo.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/rk-v3-04-tempo-promo-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-04-tempo-promo",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/rk-v3-04-tempo-promo.mp4"
 }
