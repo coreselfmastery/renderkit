@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-06-arkhipov",
-  "title": "The Man Who Saved The World — cold war history mini-doc",
+  "title": "The Man Who Saved The World \u2014 cold war history mini-doc",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "dark",
-      "title": "The Man Who Saved The World — cold war h"
+      "title": "The Man Who Saved The World \u2014 cold war h"
     }
   },
   "duration": "34s",
@@ -583,7 +583,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "The Man Who Saved The World — cold war history mini-doc",
+  "notes": "The Man Who Saved The World \u2014 cold war history mini-doc",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:56.247Z",
   "runId": 48480312390,
@@ -596,6 +596,13 @@
   "release": {
     "tag": "rk-rk-v3-06-arkhipov",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-06-arkhipov",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/rk-v3-06-arkhipov.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/dark-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-06-arkhipov/rk-v3-06-arkhipov-poster.jpg"
+    ]
   }
 }
