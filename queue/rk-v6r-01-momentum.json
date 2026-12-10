@@ -1,0 +1,135 @@
+{
+ "id": "rk-v6r-01-momentum",
+ "notes": "Momentum — sunrise steps · word-pop captions (v6 reel pack 1/10)",
+ "duration": 10,
+ "background": "#0b0710",
+ "output": {
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "motionBlur": 5,
+  "stems": true,
+  "thumbnails": {
+   "count": 2,
+   "style": "bold",
+   "title": "MOMENTUM"
+  }
+ },
+ "audio": {
+  "bgm": [
+   {
+    "src": "bgm:dark",
+    "start": 0,
+    "volume": 0.3,
+    "loop": true
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx:riser",
+    "at": 0.1,
+    "volume": 0.5
+   },
+   {
+    "src": "sfx:impact",
+    "at": 0.7,
+    "volume": 0.7
+   },
+   {
+    "src": "sfx:sparkle",
+    "at": 6.4,
+    "volume": 0.5
+   },
+   {
+    "src": "sfx:whoosh",
+    "at": 8.6,
+    "volume": 0.6
+   }
+  ],
+  "autoSfx": {
+   "src": "sfx:pop",
+   "per": "word",
+   "volume": 0.3
+  }
+ },
+ "captions": [
+  {
+   "start": 0.4,
+   "end": 2.4,
+   "text": "small steps stack",
+   "words": [
+    {
+     "word": "small",
+     "start": 0.4,
+     "end": 0.9
+    },
+    {
+     "word": "steps",
+     "start": 1.0,
+     "end": 1.55
+    },
+    {
+     "word": "stack.",
+     "start": 1.65,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "start": 2.8,
+   "end": 5.2,
+   "text": "momentum compounds",
+   "words": [
+    {
+     "word": "momentum",
+     "start": 2.8,
+     "end": 3.5
+    },
+    {
+     "word": "compounds.",
+     "start": 3.6,
+     "end": 5.2
+    }
+   ]
+  },
+  {
+   "start": 5.6,
+   "end": 7.8,
+   "text": "show up daily",
+   "words": [
+    {
+     "word": "show",
+     "start": 5.6,
+     "end": 6.05
+    },
+    {
+     "word": "up",
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "word": "daily.",
+     "start": 6.5,
+     "end": 7.8
+    }
+   ]
+  },
+  {
+   "start": 8.2,
+   "end": 9.7,
+   "text": "press render."
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.042,
+  "words": true,
+  "styleMode": "hormozi-pop",
+  "emphasisColor": "#ffd54a"
+ },
+ "engine": {
+  "workers": 2
+ },
+ "html": "<!doctype html><html><head><meta charset=\"utf-8\"><style>\nhtml,body{margin:0;height:100%;overflow:hidden;background:#0b0710}\ncanvas{position:absolute;inset:0;width:100%;height:100%;display:block}\n</style></head><body><canvas id=\"c\"></canvas><script>\nvar RK=window.renderkit||{};\nvar VP=(RK&&RK.viewport)||{w:1080,h:1920};\nvar W=VP.w||1080,H=VP.h||1920;\nvar S=Math.min(W/1080,H/1920);\nvar DUR=(RK&&RK.duration)||10;\nvar CV=document.getElementById('c'),X=CV.getContext('2d');\nCV.width=W;CV.height=H;\nvar _s=1234567;function rnd(){_s=(_s*1664525+1013904223)%4294967296;return _s/4294967296;}\nfunction cl(x){return x<0?0:x>1?1:x;}\nfunction eo(x){x=cl(x);return 1-Math.pow(1-x,3);}\nfunction eio(x){x=cl(x);return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}\nfunction bk(x){x=cl(x);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\nfunction hx(c){var p=parseInt(c.slice(1),16);return[(p>>16)&255,(p>>8)&255,p&255];}\nfunction lc(a,b,x){var A=hx(a),B=hx(b);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*x)+','+Math.round(A[1]+(B[1]-A[1])*x)+','+Math.round(A[2]+(B[2]-A[2])*x)+')';}\nvar AU=(RK&&RK.audio)||null;\nfunction NRG(t){return (AU&&AU.energy)?Math.max(0,Math.min(1.2,AU.energy(t))):0.25+0.2*Math.sin(t*3.14);}\nfunction BEAT(t){return (AU&&AU.beat)?AU.beat(t):0;}\nfunction T(){return (RK&&RK.time)?RK.time():0;}\n\nvar STEPS=7;\nvar P=[];for(var i=0;i<80;i++)P.push({x:rnd()*W,y:rnd()*H,r:(0.7+rnd()*2.4)*S,a:0.12+rnd()*0.5,v:H*0.02+rnd()*H*0.05});\nvar TITLE='MOMENTUM';\nfunction draw(t){\n  var ph=cl(t/DUR);\n  var g=X.createLinearGradient(0,0,0,H);\n  g.addColorStop(0,lc('#0b0710','#1b0f2e',ph));\n  g.addColorStop(0.52,lc('#241733','#5a2d6e',eo(cl(ph*1.25))));\n  g.addColorStop(1,lc('#2d1b3f','#ff7a3d',eo(cl((ph-0.12)/0.85))));\n  X.fillStyle=g;X.fillRect(0,0,W,H);\n  // rising sun\n  var sy=H*0.88+(H*0.40-H*0.88)*eio(cl(t/8.5));\n  var R=W*0.30;\n  var gg=X.createRadialGradient(W/2,sy,R*0.25,W/2,sy,R*2.6);\n  gg.addColorStop(0,'rgba(255,190,120,0.55)');gg.addColorStop(1,'rgba(255,120,60,0)');\n  X.fillStyle=gg;X.fillRect(0,0,W,H);\n  var sg=X.createLinearGradient(0,sy-R,0,sy+R);\n  sg.addColorStop(0,'#ffe0a8');sg.addColorStop(1,'#ff6a3d');\n  X.beginPath();X.arc(W/2,sy,R,0,6.2832);X.fillStyle=sg;X.fill();\n  // ascending steps\n  var stepW=(W*0.88)/STEPS;\n  for(var i=0;i<STEPS;i++){\n    var ap=eo(cl((t-(0.5+i*1.02))/1.05));\n    if(ap<=0)continue;\n    var hgt=H*0.07*(1+i*0.42)*ap;\n    var x0=W*0.06+i*stepW,y0=H*0.88-i*(H*0.062);\n    var bg2=X.createLinearGradient(0,y0-hgt,0,y0);\n    bg2.addColorStop(0,lc('#7c5cff','#22d3a7',i/(STEPS-1)));\n    bg2.addColorStop(1,'rgba(10,7,20,0)');\n    X.globalAlpha=0.92;X.fillStyle=bg2;\n    X.fillRect(x0+stepW*0.12,y0-hgt,stepW*0.76,hgt);\n    X.globalAlpha=1;\n    X.fillStyle='rgba(255,255,255,'+(0.55*ap)+')';\n    X.fillRect(x0+stepW*0.12,y0-hgt-3*S,stepW*0.76,3*S);\n  }\n  // drifting motes (pure t-based => deterministic)\n  for(var i=0;i<P.length;i++){var p=P[i];\n    var yy=((p.y-t*p.v)%H+H)%H;\n    X.fillStyle='rgba(255,255,255,'+p.a+')';\n    X.beginPath();X.arc(p.x,yy,p.r,0,6.2832);X.fill();}\n  // title, letter stagger\n  var fs=155*S,d=fs*0.80,ty=H*0.205;\n  X.textAlign='center';X.textBaseline='middle';\n  for(var i=0;i<TITLE.length;i++){\n    var lp=cl((t-0.9-i*0.07)/0.6);\n    if(lp<=0)continue;\n    X.font='900 '+fs+'px \"Archivo Black\",\"Arial Black\",sans-serif';\n    X.fillStyle='rgba(255,255,255,'+(0.2+0.8*eo(lp))+')';\n    X.fillText(TITLE[i],W/2+(i-3.5)*d,ty+(1-eo(lp))*110*S);\n  }\n  if(t>5.4){\n    var sp2=cl((t-5.4)/0.7);\n    X.font='500 '+Math.round(40*S)+'px \"Segoe UI\",Arial,sans-serif';\n    X.fillStyle='rgba(255,236,214,'+(0.9*sp2)+')';\n    X.fillText('small steps \\u00b7 big waves',W/2,ty+95*S);\n  }\n  // vignette\n  var vg=X.createRadialGradient(W/2,H*0.5,W*0.42,W/2,H*0.5,W*1.0);\n  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(5,3,10,0.5)');\n  X.fillStyle=vg;X.fillRect(0,0,W,H);\n}\n\nrequestAnimationFrame(function loop(){draw(T());requestAnimationFrame(loop);});\n</script></body></html>"
+}

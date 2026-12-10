@@ -1,0 +1,210 @@
+{
+ "id": "rk-v6r-07-fullsend",
+ "notes": "Full Send — 0 to 100% · whip cuts (v6 reel pack 7/10)",
+ "duration": "10s",
+ "background": "#12060e",
+ "output": {
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "stems": true,
+  "thumbnails": {
+   "count": 2,
+   "style": "viral",
+   "title": "FULL SEND"
+  }
+ },
+ "timeline": {
+  "background": "#12060e",
+  "parallax": 1,
+  "camera": {
+   "keyframes": [
+    {
+     "t": 0,
+     "zoom": 1.05,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 6.2,
+     "zoom": 1.0,
+     "x": 0,
+     "y": 0,
+     "ease": "inout"
+    },
+    {
+     "t": 10,
+     "zoom": 1.07,
+     "x": -0.02,
+     "y": 0.01,
+     "ease": "inout"
+    }
+   ]
+  },
+  "fx": {
+   "grain": 0.06,
+   "vignette": 0.5
+  },
+  "tracks": [
+   {
+    "type": "shape",
+    "shape": "rect",
+    "start": 0,
+    "end": 10,
+    "style": {
+     "color": "#1c060f",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 1,
+     "h": 1,
+     "opacity": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "text": "ZERO TO FULL SEND",
+    "start": 0.3,
+    "end": 2.7,
+    "kinetic": "popWords",
+    "stagger": 0.07,
+    "emphasis": [
+     "FULL",
+     "SEND"
+    ],
+    "style": {
+     "size": 8.5,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.3,
+     "caps": true,
+     "stroke": "#000"
+    }
+   },
+   {
+    "type": "counter",
+    "from": 0,
+    "to": 100,
+    "start": 3.0,
+    "end": 5.8,
+    "suffix": "%",
+    "format": "smart",
+    "pop": true,
+    "style": {
+     "size": 16,
+     "color": "#ff3355",
+     "y": 0.48
+    }
+   },
+   {
+    "type": "text",
+    "text": "MAX VELOCITY",
+    "start": 6.6,
+    "end": 9.3,
+    "kinetic": "focus",
+    "stagger": 0.14,
+    "hold": 0.2,
+    "style": {
+     "size": 11,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.62,
+     "caps": true
+    }
+   },
+   {
+    "type": "shape",
+    "shape": "underline",
+    "start": 6.6,
+    "end": 9.3,
+    "style": {
+     "color": "#ff3355",
+     "x": 0.5,
+     "y": 0.7,
+     "w": 0.5
+    }
+   },
+   {
+    "type": "bgm",
+    "src": "bgm:dark",
+    "start": 0,
+    "volume": 0.42,
+    "loop": true
+   },
+   {
+    "type": "audio",
+    "src": "sfx:swoosh",
+    "at": 0.35,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:airhorn",
+    "at": 2.4,
+    "volume": 0.4
+   },
+   {
+    "type": "audio",
+    "src": "sfx:swoosh",
+    "at": 4.6,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:downer",
+    "at": 6.15,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 9.1,
+    "volume": 0.75
+   }
+  ],
+  "transitions": [
+   {
+    "at": 2.95,
+    "type": "flash",
+    "dur": 0.22,
+    "color": "#ffffff"
+   },
+   {
+    "at": 6.2,
+    "type": "ink",
+    "dur": 0.3,
+    "color": "#000000"
+   },
+   {
+    "at": 6.35,
+    "type": "flash",
+    "dur": 0.2,
+    "color": "#ff3355"
+   }
+  ]
+ },
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 2.7,
+   "text": "zero to full send"
+  },
+  {
+   "start": 3.0,
+   "end": 5.8,
+   "text": "one hundred percent"
+  },
+  {
+   "start": 6.6,
+   "end": 9.3,
+   "text": "max velocity"
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.042
+ },
+ "engine": {
+  "workers": 2
+ }
+}

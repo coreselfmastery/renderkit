@@ -1,0 +1,91 @@
+{
+ "id": "rk-v6r-10-ident",
+ "notes": "RenderKit v6 — the ident · feature chips (v6 reel pack 10/10)",
+ "duration": 10,
+ "background": "#070510",
+ "output": {
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "motionBlur": 4,
+  "stems": true,
+  "thumbnails": {
+   "count": 2,
+   "style": "viral",
+   "title": "RENDERKIT V6"
+  }
+ },
+ "audio": {
+  "bgm": [
+   {
+    "src": "bgm:dark",
+    "start": 0,
+    "volume": 0.4,
+    "loop": true
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx:riser",
+    "at": 0.1,
+    "volume": 0.45
+   },
+   {
+    "src": "sfx:impact",
+    "at": 0.65,
+    "volume": 0.7
+   },
+   {
+    "src": "sfx:sparkle",
+    "at": 2.6,
+    "volume": 0.4
+   },
+   {
+    "src": "sfx:whoosh",
+    "at": 5.0,
+    "volume": 0.5
+   },
+   {
+    "src": "sfx:impact",
+    "at": 6.7,
+    "volume": 0.7
+   },
+   {
+    "src": "sfx:sparkle",
+    "at": 9.3,
+    "volume": 0.45
+   }
+  ]
+ },
+ "captions": [
+  {
+   "start": 0.4,
+   "end": 2.6,
+   "text": "one engine. zero templates."
+  },
+  {
+   "start": 3.0,
+   "end": 5.2,
+   "text": "one hundred percent deterministic."
+  },
+  {
+   "start": 5.6,
+   "end": 7.4,
+   "text": "any aspect. any length."
+  },
+  {
+   "start": 8.0,
+   "end": 9.7,
+   "text": "press render."
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.04
+ },
+ "engine": {
+  "workers": 2
+ },
+ "html": "<!doctype html><html><head><meta charset=\"utf-8\"><style>\nhtml,body{margin:0;height:100%;overflow:hidden;background:#070510}\ncanvas{position:absolute;inset:0;width:100%;height:100%}\n.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 7% 7%;box-sizing:border-box}\n.brand{font-family:\"Archivo Black\",\"Arial Black\",sans-serif;font-size:92px;color:#fff;letter-spacing:2px;text-shadow:0 0 44px rgba(124,92,255,.9);opacity:0}\n.v6{display:inline-block;margin-left:18px;vertical-align:super;font-size:30px;color:#22d3a7;border:3px solid #22d3a7;border-radius:10px;padding:4px 12px}\n.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 18px;max-width:82%}\n.chip{font-family:\"Segoe UI\",Arial,sans-serif;font-weight:700;font-size:27px;letter-spacing:2px;color:#dcd4ff;background:rgba(124,92,255,.12);border:2px solid rgba(124,92,255,.5);border-radius:99px;padding:14px 26px;opacity:0}\n.cta{font-family:\"Archivo Black\",\"Arial Black\",sans-serif;font-size:64px;color:#fff;background:linear-gradient(90deg,#7c5cff,#22d3a7);padding:26px 54px;border-radius:20px;box-shadow:0 12px 60px rgba(124,92,255,.45);opacity:0}\n.cta span{color:#06110c}\n</style></head><body>\n<canvas id=\"c\"></canvas>\n<div class=\"ov\">\n  <div style=\"text-align:center\"><div class=\"brand\" id=\"brand\">RENDERKIT<span class=\"v6\">v6</span></div></div>\n  <div class=\"chips\" id=\"chips\">\n    <div class=\"chip\">0 TEMPLATES</div><div class=\"chip\">100% DETERMINISTIC</div>\n    <div class=\"chip\">31 SFX · 3 BGM</div><div class=\"chip\">AI DIRECTOR</div>\n    <div class=\"chip\">STOCK FOOTAGE</div><div class=\"chip\">TTS VOICEOVER</div>\n    <div class=\"chip\">4-VIEW GALLERY</div><div class=\"chip\">20 PARALLEL RUNNERS</div>\n  </div>\n  <div class=\"cta\" id=\"cta\">PRESS <span>&#9654;</span> RENDER</div>\n</div>\n<script>\nvar RK=window.renderkit||{};\nvar VP=(RK&&RK.viewport)||{w:1080,h:1920};\nvar W=VP.w||1080,H=VP.h||1920,S=Math.min(W/1080,H/1920);\nvar CV=document.getElementById('c'),X=CV.getContext('2d');\nCV.width=W;CV.height=H;\nvar _s=99;function rnd(){_s=(_s*1664525+1013904223)%4294967296;return _s/4294967296;}\nfunction cl(x){return x<0?0:x>1?1:x;}\nfunction eo(x){x=cl(x);return 1-Math.pow(1-x,3);}\nfunction bk(x){x=cl(x);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\nvar AU=(RK&&RK.audio)||null;\nfunction NRG(t){return (AU&&AU.energy)?Math.max(0,Math.min(1.2,AU.energy(t))):0.25+0.2*Math.sin(t*3.14);}\nfunction T(){return (RK&&RK.time)?RK.time():0;}\nvar P=[];for(var i=0;i<120;i++)P.push({x:rnd()*W,y:rnd()*H,r:(0.6+rnd()*2)*S,a:0.1+rnd()*0.4,v:0.02+rnd()*0.06});\nvar ORB=[];for(var i=0;i<26;i++)ORB.push({a:rnd()*6.2832,r:0.18+rnd()*0.5,sp:0.15+rnd()*0.5,z:2+rnd()*7});\nfunction draw(t){\n  var g=X.createLinearGradient(0,0,W,H);\n  g.addColorStop(0,'#070510');g.addColorStop(1,'#0d0a22');\n  X.fillStyle=g;X.fillRect(0,0,W,H);\n  var e=NRG(t),cx=W/2,cy=H*0.5;\n  // pulsing orb\n  var og=X.createRadialGradient(cx,cy,0,cx,cy,W*(0.55+0.10*e));\n  og.addColorStop(0,'rgba(124,92,255,'+(0.35+0.30*e)+')');\n  og.addColorStop(0.5,'rgba(34,211,167,'+(0.14+0.12*e)+')');\n  og.addColorStop(1,'rgba(0,0,0,0)');\n  X.fillStyle=og;X.fillRect(0,0,W,H);\n  // orbit ring dots\n  for(var i=0;i<ORB.length;i++){var o=ORB[i];\n    var a=o.a+t*o.sp,r=o.r*W*0.5;\n    var x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*0.9;\n    X.fillStyle='rgba(190,170,255,'+(0.25+0.5*e)+')';\n    X.beginPath();X.arc(x,y,o.z*S*(0.6+0.6*e),0,6.2832);X.fill();}\n  X.strokeStyle='rgba(124,92,255,0.18)';X.lineWidth=1.5*S;\n  X.beginPath();X.ellipse(cx,cy,W*0.5,W*0.45,0,0,6.2832);X.stroke();\n  // drifting particles\n  for(var i=0;i<P.length;i++){var p=P[i];\n    var xx=((p.x+t*p.v*W)%W+W)%W;\n    X.fillStyle='rgba(255,255,255,'+p.a+')';\n    X.beginPath();X.arc(xx,p.y,p.r,0,6.2832);X.fill();}\n  var vg=X.createRadialGradient(W/2,H*0.5,W*0.4,W/2,H*0.5,W*1.05);\n  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,3,12,0.55)');\n  X.fillStyle=vg;X.fillRect(0,0,W,H);\n}\nvar brandEl=document.getElementById('brand');\nvar chips=[].slice.call(document.querySelectorAll('.chip'));\nvar cta=document.getElementById('cta');\nfunction loop(){\n  var t=T();\n  draw(t);\n  var bp=cl((t-0.25)/0.7);\n  brandEl.style.opacity=eo(bp);\n  brandEl.style.transform='translateY('+((1-eo(bp))*60)+'px)';\n  for(var i=0;i<chips.length;i++){\n    var at=1.9+i*0.17;\n    var p=cl((t-at)/0.4);\n    chips[i].style.opacity=cl((t-at)/0.25);\n    chips[i].style.transform='scale('+(0.5+0.5*bk(cl((t-at)/0.5))).toFixed(3)+')';\n  }\n  var cp=cl((t-6.6)/0.6);\n  cta.style.opacity=eo(cp);\n  if(cp>0){\n    var pu=1+0.04*Math.sin(t*6);\n    cta.style.transform='scale('+(pu*eo(cp)).toFixed(3)+')';\n  }\n  requestAnimationFrame(loop);\n}\nrequestAnimationFrame(loop);\n</script></body></html>"
+}
