@@ -1,29 +1,30 @@
-# RenderKit v5 pre-baked runner image
+# RenderKit v9 pre-baked runner image
 #
 #   ghcr.io/<owner>/renderkit-v5:main
 #
 # Everything a render needs, in one layer:
 #   - Playwright image base (Node 22 + Chromium + OS libs, browsers at /ms-playwright)
 #   - engine/node_modules (pinned by engine/package-lock.json)
-#   - ffmpeg + ffprobe, ImageMagick, unzip, git
-#   - top Google Fonts (incl. Arabic + Devanagari) installed system-wide (TTF)
-#     — the engine serves them locally via the fonts.gstatic.com interception
-#   - /opt/rk-libs — the v5 creative arsenal (zero CDN delay):
-#     three + three.module + examples, gsap, d3, pixi.js, p5, matter.js,
-#     lottie-web, rough.js, echarts, opentype.js, katex (+css+fonts), prism,
-#     mermaid, preact + htm, flubber, tone.js, tsparticles, topojson,
-#     offline Tailwind Play runtime
-#   - /opt/rk-geo — world/countries GeoJSON (Vox-style map zooms, no map APIs)
-#   - /opt/rk-hdri — 3 generated studio-light HDRIs (metallic/glass look good)
-#   - /opt/rk-emoji/twemoji — Twitter emoji pack (sharp at 4K)
-#   - /opt/rk-sfx — 90+ synthesized studio foley WAVs (sfx://<name>)
-#
-# Result: `container:` in render.yml — runner startup drops from ~60s of
-# npm ci + playwright install + apt-get + CDN fetches to ~5s.
+#   - ffmpeg + ffprobe, ImageMagick, unzip, git, espeak-ng, libsndfile1
+#   - /opt/rk-ai (Python venv): CPU PyTorch + kokoro-onnx (54+ voices) +
+#     faster-whisper (CPU int8) + whisperx (wav2vec2 phoneme align) + silero-vad
+#   - /opt/rk-models: pre-downloaded Kokoro v1.0 ONNX + voices-v1.0.bin + Silero VAD
+#     + faster-whisper base + WhisperX English wav2vec2 alignment cache
+#   - top Google Fonts (incl. Arabic + Devanagari + CJK) installed system-wide (TTF)
+#   - /opt/rk-libs — creative arsenal (three, gsap, d3, pixi, p5, matter, lottie…)
+#   - /opt/rk-geo — world/countries GeoJSON
+#   - /opt/rk-hdri — 3 studio-light HDRIs
+#   - /opt/rk-emoji/twemoji — Twitter emoji SVG pack
+#   - /opt/rk-sfx — 90+ synthesized studio foley WAVs
 
 FROM mcr.microsoft.com/playwright:v1.57.0-noble
 
-ENV NODE_PATH=/opt/renderkit-engine/node_modules
+ENV NODE_PATH=/opt/renderkit-engine/node_modules \
+    RK_PYTHON=/opt/rk-ai/bin/python \
+    RK_MODEL_DIR=/opt/rk-models \
+    HF_HOME=/opt/rk-models/hf \
+    TORCH_HOME=/opt/rk-models/torch \
+    NLTK_DATA=/opt/rk-models/nltk
 
 # ---- engine deps ----------------------------------------------------------
 COPY engine/package.json engine/package-lock.json /tmp/rk-engine/
@@ -32,14 +33,38 @@ RUN cd /tmp/rk-engine && npm ci --omit=dev && \
     mv node_modules /opt/renderkit-engine/node_modules && \
     rm -rf /tmp/rk-engine
 
-# ---- ffmpeg / imagemagick / tools ----------------------------------------
+# ---- ffmpeg / imagemagick / speech libs / tools ---------------------------
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-      ffmpeg imagemagick unzip curl ca-certificates fontconfig git && \
+      ffmpeg imagemagick unzip curl ca-certificates fontconfig git \
+      python3 python3-venv python3-pip libsndfile1 espeak-ng && \
     rm -rf /var/lib/apt/lists/*
 
-# ---- top creative Google Fonts + v5 international (TTF, fc-indexed) --------
-# plain curl UA -> Google returns TTF urls (fontconfig cannot index woff2;
-# the engine's gstatic interception reads via fc-match, so TTF is required)
+# ---- v9 Speech AI Python stack (/opt/rk-ai, CPU-only wheels) --------------
+RUN python3 -m venv /opt/rk-ai && \
+    /opt/rk-ai/bin/pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    /opt/rk-ai/bin/pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu && \
+    TORCH_VER=$(/opt/rk-ai/bin/python -c "import torch; print(torch.__version__.split('+')[0])") && \
+    TA_VER=$(/opt/rk-ai/bin/python -c "import torchaudio; print(torchaudio.__version__.split('+')[0])") && \
+    printf "torch==%s+cpu\ntorchaudio==%s+cpu\n" "$TORCH_VER" "$TA_VER" > /tmp/cpu-constraints.txt && \
+    /opt/rk-ai/bin/pip install --no-cache-dir \
+      --extra-index-url https://download.pytorch.org/whl/cpu \
+      -c /tmp/cpu-constraints.txt \
+      kokoro-onnx soundfile numpy silero-vad faster-whisper whisperx && \
+    rm -f /tmp/cpu-constraints.txt && \
+    rm -rf /root/.cache/pip
+
+# ---- v9 pre-baked Speech AI weights (/opt/rk-models) ----------------------
+RUN mkdir -p /opt/rk-models /opt/rk-models/hf /opt/rk-models/torch /opt/rk-models/nltk && \
+    curl -fL --retry 3 -o /opt/rk-models/kokoro-v1.0.onnx \
+      https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx && \
+    curl -fL --retry 3 -o /opt/rk-models/voices-v1.0.bin \
+      https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin && \
+    /opt/rk-ai/bin/python -c "import silero_vad; silero_vad.load_silero_vad(); print('silero ok')" && \
+    /opt/rk-ai/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8'); print('faster-whisper base ok')" && \
+    /opt/rk-ai/bin/python -c "import whisperx; whisperx.load_align_model(language_code='en', device='cpu'); print('whisperx align en ok')" && \
+    chmod -R a+rX /opt/rk-models /opt/rk-ai
+
+# ---- top creative Google Fonts + international (TTF, fc-indexed) ----------
 RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
     for fam in "Archivo+Black" "Archivo:wght@400;700;900" "Inter:wght@400;700;900" \
                "Playfair+Display:ital,wght@0,700;0,900" "JetBrains+Mono:wght@400;700" \
@@ -63,7 +88,7 @@ RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
     done; \
     fc-cache -f >/dev/null 2>&1 || true
 
-# ---- the v5 creative arsenal — pinned JS libraries -------------------------
+# ---- creative arsenal — pinned JS libraries -------------------------------
 RUN mkdir -p /opt/rk-libs /opt/rk-libs/three-examples /opt/rk-geo /opt/rk-hdri /opt/rk-emoji && cd /opt/rk-libs && \
     curl -sfL -o three.min.js       https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js || true; \
     curl -sfL -o three.module.js    https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js || true; \
@@ -99,7 +124,7 @@ RUN mkdir -p /opt/rk-libs /opt/rk-libs/three-examples /opt/rk-geo /opt/rk-hdri /
     done; \
     ls -la
 
-# ---- three.js example modules (GLTFLoader, DRACO, EffectComposer, bloom…) ----
+# ---- three.js example modules ---------------------------------------------
 RUN cd /opt/rk-libs/three-examples && \
     for f in GLTFLoader.js DRACOLoader.js EffectComposer.js RenderPass.js \
              ShaderPass.js Pass.js CopyShader.js UnrealBloomPass.js \
@@ -108,7 +133,7 @@ RUN cd /opt/rk-libs/three-examples && \
       curl -sfL -o "$f" "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/${f}" || true; \
     done; ls -la
 
-# ---- offline geo data (Vox-style map zooms without map APIs) --------------
+# ---- offline geo data -----------------------------------------------------
 RUN cd /opt/rk-geo && \
     curl -sfL -o world-110m.json  https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/world-110m.json || true; \
     curl -sfL -o countries-110m.json https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json || true; \
@@ -116,7 +141,7 @@ RUN cd /opt/rk-geo && \
     curl -sfL -o world-50m.json   https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/world-50m.json || true; \
     ls -la
 
-# ---- studio HDRI light maps (generated with ImageMagick — radiance .hdr) ----
+# ---- studio HDRI light maps -----------------------------------------------
 RUN cd /opt/rk-hdri && \
     magick -size 1024x512 gradient:gray60-gray95 -rotate 0 +level 15%,90% -colorspace Gray \
       -define quantum:format=floating-point -depth 32 gray:studio-grey.hdr 2>/dev/null || \
@@ -133,7 +158,7 @@ RUN cd /opt/rk-hdri && \
       -define quantum:format=floating-point -depth 32 srgb:cool-blue.hdr 2>/dev/null || true; \
     ls -la || true
 
-# ---- Twemoji pack (Apple/Twitter-sharp emoji at 4K) -------------------------
+# ---- Twemoji pack ---------------------------------------------------------
 RUN cd /opt/rk-emoji && \
     curl -sfL https://github.com/twitter/twemoji/archive/refs/tags/v14.0.2.tar.gz -o tw.tar.gz || true; \
     if [ -f tw.tar.gz ]; then \
@@ -143,11 +168,10 @@ RUN cd /opt/rk-emoji && \
     mkdir -p /opt/rk-libs/twemoji && \
     if [ -d svg ]; then cp svg/1f5*.svg svg/26*.svg /opt/rk-libs/twemoji/ 2>/dev/null || true; \
       cp -r svg /opt/rk-emoji/svg 2>/dev/null || true; \
-      for f in /opt/rk-emoji/svg/*.svg; do :; done; \
     fi; \
-    rm -f tw.tar.gz; ls | head -3; ls svg 2>/dev/null | wc -l
+    rm -f tw.tar.gz; ls svg 2>/dev/null | wc -l
 
-# ---- the v5 studio SFX pack (90+ synthesized foley WAVs) -------------------
+# ---- studio SFX pack ------------------------------------------------------
 COPY sfx-pack/ /opt/rk-sfx/
 RUN ls /opt/rk-sfx | wc -l
 

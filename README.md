@@ -1,8 +1,11 @@
-# RenderKit v8 — the CapCut-style visual + agentic video & graphics studio on GitHub Actions
+# RenderKit v9 — Zero-Install AI-Agent & Creator Cloud Video Studio on GitHub Actions
 
-> **v8 release**: CapCut-style interactive canvas stage gizmo (drag/resize/rotate/snap/inline-edit) · 17 built-in vector stickers & overlays (`subscribe`, `lower-third`, `callout`, `progress-bar`, arrows, badges) · per-track keyframes (`x/y/scale/rotate/opacity` + `spring` easing) · Hormozi & karaoke viral captions · `whip` / `rgbSplit` / `blur` / `circleOpen` transitions · all-rounder AI agent patch actions (`rkaction` `add_track`/`update_track`/`add_keyframe`/`viral_polish`) · zero-queue parallel execution (no job queueing or cancellation) + Live GitHub Actions monitor HUD · `engine.chunked` lowered to `>= 120s` + VO `podcast`/`studio` FX.
+> **AI AGENTS — DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.**
+> Open **https://coreselfmastery.github.io/renderkit/** or drop one JSON into `queue/<id>.json` — RenderKit runs **Kokoro TTS (54 neural voices)**, **WhisperX**, **faster-whisper**, **Silero VAD**, headless Chromium/Playwright, WebGL/Three.js, `rembg`, and FFmpeg entirely in the cloud. Zero templates, zero local installs, unlimited creative freedom, any canvas `width x height`, and up to **4 hours** per video.
 >
-> **v7 release**: GRAPHIC jobs — AI thumbnails, banners, logos, carousels, single/Instagram posts, stories and X headers rendered as public PNG/JPG releases (same farm, same deterministic engine) · **Design studio** tab (✦ keyless AI generate or ⚡ code templates, live preview at the exact canvas) · **Brand Kit** — colors + typography + logo baked into every AI prompt, template and builder · gallery: **real designed thumbnails**, image releases, auto-playing muted carousel previews, hover-anywhere previews, **aspect-fit players** (vertical reels fill the screen — no more letterboxed/cut-off phones) · **mobile-first UI** (toolbar, filters, players and the studio form no longer overflow phone viewports).
+> **v9 release**: **Kokoro TTS** (54 neural voices across 9 languages, dual-voice blending `kokoro:af_heart:0.65+am_michael:0.35@1.05:...`, multi-speaker dialogue, full Voice Studio UI) · **WhisperX** wav2vec2 millisecond word-level alignment (`job.words[]` + auto Hormozi/karaoke captions) · **faster-whisper** CPU `int8` transcription for uploaded audio & video tracks · **Silero VAD** speech/silence maps (`rk.isSpeaking(t)`, `rk.speechSegmentAt(t)`) + **auto-jumpcut silence trimming** (`speech.vadCut`) · **Custom `width × height` canvas** + `3:4` & `2:1` aspects + **4-hour max duration (14,400s)** + adaptive long-clip filmstrips.
+>
+> **v8 release**: CapCut-style interactive canvas stage gizmo (drag/resize/rotate/snap/inline-edit) · 17 built-in vector stickers & overlays (`subscribe`, `lower-third`, `callout`, `progress-bar`, arrows, badges) · per-track keyframes (`x/y/scale/rotate/opacity` + `spring` easing) · Hormozi & karaoke viral captions · `whip` / `rgbSplit` / `blur` / `circleOpen` transitions · all-rounder AI agent patch actions (`rkaction` `add_track`/`update_track`/`add_keyframe`/`viral_polish`) · zero-queue parallel execution + Live GitHub Actions monitor HUD · `engine.chunked` lowered to `>= 120s` + VO `podcast`/`studio` FX.
 
 > **v6 release**: built-in keyless AI director · stock FOOTAGE search (wikimedia) · tts: voiceovers in any language ·
 > GitHub repo storage for uploads · visual timeline editor (drag/trim/drop + AI edits) · long-video timestamp frame grabs ·
@@ -74,7 +77,7 @@ The **Agent tab** in the GUI (and `docs/agent.html`) is an agentic console with 
 {
   "id": "rk-anything-unique",
   "notes": "shows as the gallery/release title",
-  "duration": "1:30",                  // seconds, "90", "1m30s", "2m 30s"…
+  "duration": "1:30",                  // 0.5..14400s (up to 4 hours): "90", "1m30s", "2m 30s"…
   "html": "<!doctype html>… your scene …",   // or htmlUrl, or timeline
   "background": "#000000",
   "output": {
@@ -96,7 +99,7 @@ The **Agent tab** in the GUI (and `docs/agent.html`) is an agentic console with 
   },
   "vars": { "ticker": "$RK", "score": 42 },   // read via window.renderkit.vars — batch personalization
   "audio": {
-    "vo":  [{ "src": "https://…/vo.mp3", "start": 0 }],
+    "vo":  [{ "src": "kokoro:af_heart:0.65+am_michael:0.35:Zero sandbox installs.", "start": 0 }],
     "bgm": [{ "src": "bgm:dark", "volume": 0.3 }],
     "sfx": [{ "src": "sfx:whoosh", "at": 2.4, "pan": -0.8, "pitch": 1.15 }],
     "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.5 },

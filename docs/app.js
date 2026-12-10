@@ -1,4 +1,4 @@
-/* RenderKit v7 — agent-first GUI (vanilla JS, no dependencies)
+/* RenderKit v9 — AI-Agent-First Zero-Sandbox-Install + Kokoro/WhisperX/Silero Studio (vanilla JS, no dependencies)
  * v3: timeline JSON jobs, synth SFX names, stock+AI asset panel, live render
  * progress (progress/*.json), public release downloads, agentic console with
  * local commands + rkaction protocol. Keyless everything.
@@ -153,7 +153,7 @@ const ROW_DEFS = {
     { k: 'removeBg', chk: 1, w: 62, title: 'remove this layer image background' },
     { k: 'im', ph: 'photo edits…', w: 150, title: 'ImageMagick edit ops' } ] },
   vo: { mount: '#rowsVo', fields: [
-    { k: 'src', ph: 'URL / path / asset id / sfx:…', w: 320 }, { k: 'start', num: 1, ph: '0', w: 58 },
+    { k: 'src', ph: 'kokoro:af_heart:text / tts:text / URL / asset id', w: 340 }, { k: 'start', num: 1, ph: '0', w: 58 },
     { k: 'volume', num: 1, ph: '1', w: 62 }, { k: 'fadeIn', num: 1, ph: '0', w: 58 }, { k: 'fadeOut', num: 1, ph: '0', w: 60 } ] },
   bgm: { mount: '#rowsBgm', fields: [
     { k: 'src', ph: 'bgm:dark / URL / path / asset id', w: 300 }, { k: 'start', num: 1, ph: '0', w: 54 },
@@ -228,7 +228,7 @@ function updateDurEcho() {
   const d = durFromInputs();
   const m = Math.floor(d / 60);
   const s = Math.round((d % 60) * 10) / 10;
-  $('#fDurEcho').textContent = (m > 0 ? m + 'm ' : '') + s + 's · ' + (m > 0 ? m + ':' + (s < 10 ? '0' : '') + s : s) + (d >= 3600 ? ' (1h max)' : '');
+  $('#fDurEcho').textContent = (m > 0 ? m + 'm ' : '') + s + 's · ' + (m > 0 ? m + ':' + (s < 10 ? '0' : '') + s : s) + (d >= 14400 ? ' (4h max)' : '');
   $('#fDurRaw').placeholder = d > 0 ? fmtDur(d).replace('s', 's e.g.') : '90 / 1:30 / 1m30s / 2m';
 }
 ['fDurMin', 'fDurSec'].forEach((id) => $('#' + id).addEventListener('input', updateDurEcho));
@@ -290,10 +290,21 @@ function setGraphicState(g) {
   if (el) el.value = g ? JSON.stringify(g) : '';
 }
 function collectJob() {
+  const aspVal = $('#fAspect').value;
+  const outObj = {
+    aspect: aspVal === 'custom' ? 'custom' : aspVal,
+    resolution: $('#fRes').value,
+    fps: Number($('#fFps').value),
+    format: $('#fFormat').value
+  };
+  if (aspVal === 'custom') {
+    outObj.width = Math.max(16, Math.min(7680, Number($('#fWidth') && $('#fWidth').value) || 1920));
+    outObj.height = Math.max(16, Math.min(7680, Number($('#fHeight') && $('#fHeight').value) || 1080));
+  }
   const job = {
     id: $('#fId').value.trim(),
     createdAt: new Date().toISOString(),
-    output: { aspect: $('#fAspect').value, resolution: $('#fRes').value, fps: Number($('#fFps').value), format: $('#fFormat').value },
+    output: outObj,
     duration: durFromInputs(),
     html: $('#fHtml').value,
     background: $('#fBg').value || '#000000'
@@ -358,9 +369,31 @@ function collectJob() {
   if (Object.keys(audio).length) job.audio = audio;
 
   const caps = collectRows('caps');
+  const spAlign = $('#spAlign') ? $('#spAlign').value : 'auto';
+  const spTr = $('#spTranscribe') ? $('#spTranscribe').value : 'auto';
+  const spVadCut = $('#spVadCut') ? !!$('#spVadCut').checked : false;
+  const spAutoCaps = $('#spAutoCaps') ? !!$('#spAutoCaps').checked : true;
+  const spModel = $('#spModel') ? $('#spModel').value : 'base';
+  const spLang = $('#spLang') ? $('#spLang').value : 'auto';
+  const spCapStyle = $('#spCaptionStyle') ? $('#spCaptionStyle').value : '';
+  if (spAlign !== 'auto' || spTr !== 'auto' || spVadCut || !spAutoCaps || spModel !== 'base' || spLang !== 'auto' || spCapStyle) {
+    job.speech = {
+      align: spAlign === 'off' ? false : true,
+      vad: true,
+      vadCut: spVadCut || undefined,
+      transcribe: spTr === 'on' ? true : (spTr === 'off' ? false : undefined),
+      model: spModel !== 'base' ? spModel : undefined,
+      language: spLang !== 'auto' ? spLang : undefined,
+      autoCaptions: spAutoCaps,
+      captionStyle: spCapStyle || undefined
+    };
+  }
   if (caps.length) {
     job.captions = caps.map((c) => ({ start: c.start || 0, end: c.end || 0, text: c.text || '' }));
     job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.05, color: $('#capColor').value, background: $('#capBg').value };
+    if (spCapStyle) job.captionsStyle.style = spCapStyle;
+  } else if (spCapStyle) {
+    job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.05, color: $('#capColor').value, background: $('#capBg').value, style: spCapStyle };
   }
 
   // watermark
@@ -407,10 +440,13 @@ function validateJob(job) {
     return errs;
   }
   if (!['16:9', '9:16', '1:1', '4:5', '3:4', '21:9', '2:1', 'custom'].includes(job.output.aspect)) errs.push('aspect invalid');
+  if (job.output.aspect === 'custom' && !(Number(job.output.width) >= 16 && Number(job.output.width) <= 7680 && Number(job.output.height) >= 16 && Number(job.output.height) <= 7680)) {
+    errs.push('custom width & height must be 16..7680 px each');
+  }
   if (!['1080p', '4k'].includes(job.output.resolution)) errs.push('resolution invalid');
   if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
   if (!['mp4', 'webm', 'gif', 'mov'].includes(job.output.format)) errs.push('format must be mp4/webm/gif/mov');
-  if (!(job.duration >= 0.5 && job.duration <= 3600)) errs.push('duration must be 0.5..3600 s (minutes welcome: 2m30s / 2:30)');
+  if (!(job.duration >= 0.5 && job.duration <= 14400)) errs.push('duration must be 0.5..14400 s (up to 4h; chunked auto-fanout recommended >= 2m)');
   if (!(job.html && job.html.trim()) && !job.htmlUrl && !job.timeline) errs.push('html document, htmlUrl, or timeline (Studio tab) required');
   if ((job.html || '').includes('<script') && !/<\/script>/i.test(job.html || '')) errs.push('html: unclosed <script> tag');
   if (job.timeline) {
@@ -434,7 +470,13 @@ function validateJob(job) {
 function fillForm(job) {
   $('#fId').value = job.id || uid();
   if (job.output) {
-    $('#fAspect').value = job.output.aspect || '16:9';
+    const hasCustom = (job.output.aspect === 'custom' || (Number(job.output.width) > 0 && Number(job.output.height) > 0)) && job.output.kind !== 'graphic';
+    $('#fAspect').value = hasCustom ? 'custom' : (job.output.aspect || '16:9');
+    if ($('#fCustomAspectWrap')) $('#fCustomAspectWrap').hidden = !hasCustom;
+    if (hasCustom && $('#fWidth') && $('#fHeight')) {
+      $('#fWidth').value = job.output.width || 1920;
+      $('#fHeight').value = job.output.height || 1080;
+    }
     $('#fRes').value = job.output.resolution || '1080p';
     $('#fFps').value = String(job.output.fps || 30);
     $('#fFormat').value = job.output.format || 'mp4';
@@ -478,6 +520,14 @@ function fillForm(job) {
   } else {
     $('#fAutoSfxSrc').value = ''; $('#fDuck').value = 'auto';
   }
+  const sp = job.speech || {};
+  if ($('#spAlign')) $('#spAlign').value = sp.align === false ? 'off' : (sp.align === true ? 'on' : 'auto');
+  if ($('#spTranscribe')) $('#spTranscribe').value = sp.transcribe === false ? 'off' : (sp.transcribe === true ? 'on' : 'auto');
+  if ($('#spVadCut')) $('#spVadCut').checked = !!sp.vadCut;
+  if ($('#spAutoCaps')) $('#spAutoCaps').checked = sp.autoCaptions !== false;
+  if ($('#spModel')) $('#spModel').value = sp.model || 'base';
+  if ($('#spLang')) $('#spLang').value = sp.language || 'auto';
+  if ($('#spCaptionStyle')) $('#spCaptionStyle').value = sp.captionStyle || (job.captionsStyle && job.captionsStyle.style) || 'hormozi-pop';
   (job.captions || []).forEach((c) => addRow('caps', c));
   const cs = job.captionsStyle || {};
   $('#capPos').value = cs.position || 'bottom';
@@ -517,7 +567,13 @@ function debouncedRefreshPreview(ms) {
   pvTimer = setTimeout(refreshPreview, ms || 700);
 }
 window.RK_FORM_CHANGED = function (field, value) { updateDurEcho(); };
-['fAspect', 'fRes', 'fFps', 'fThumbMode'].forEach((id) => $('#' + id).addEventListener('change', refreshPreview));
+['fAspect', 'fRes', 'fFps', 'fThumbMode', 'fWidth', 'fHeight'].forEach((id) => {
+  const el = $('#' + id);
+  if (el) el.addEventListener('change', () => {
+    if ($('#fCustomAspectWrap')) $('#fCustomAspectWrap').hidden = $('#fAspect').value !== 'custom';
+    refreshPreview();
+  });
+});
 $('#fHtml').addEventListener('input', () => debouncedRefreshPreview(900));
 ['fDurMin', 'fDurSec'].forEach((id) => $('#' + id).addEventListener('input', () => {
   const d = durFromInputs();
@@ -1141,9 +1197,11 @@ async function loadGuide() {
  * AGENT CONSOLE (agentic harness — local commands + optional model)
  * =================================================================== */
 const HELP_TEXT =
-'**RenderKit Agent Console v8** — agentic harness with a built-in keyless AI director.\n' +
-'Local commands (no AI endpoint needed):\n' +
+'**RenderKit Agent Console v9** — AI Agents: zero sandbox installs needed!\n' +
+'Local commands (all run live in this browser / on the RenderKit farm):\n' +
 '`/help` — this list\n' +
+'`/kokoro af_heart Hello world` — synthesize studio Kokoro Neural TTS VO + captions (supports blends like `af_heart:0.6+am_michael:0.4@1.1`)\n' +
+'`/speech vadCut=on style=hormozi-pop` — toggle WhisperX word alignment, faster-whisper transcription & Silero VAD jumpcut\n' +
 '`/sfxlist` — all 34 synth sound names\n' +
 '`/sfx whoosh` — hear one\n' +
 '`/search city skyline night` — stock images (openverse / wikimedia / pexels…)\n' +
@@ -1262,20 +1320,40 @@ async function handleCommand(cmdline) {
       $('#chatMsgs').scrollTop = 1e9;
       return null;
     }
-    case '/voice': { // v6 — draft timed tts: voiceover + captions
-      if (!arg) return 'usage: /voice The narration text…';
+    case '/kokoro':
+    case '/voice': { // v9 — draft Kokoro Neural TTS (or tts:) voiceover + WhisperX-aligned captions
+      if (!arg) return 'usage: /kokoro [voice_id[@speed]] <narration text> — e.g. `/kokoro af_heart:0.6+am_michael:0.4@1.1 Wait until you see this chart.`';
       if (!window.RK_VO_FILL) return 'voiceover.js not loaded';
+      const tokens = arg.trim().split(/\s+/);
+      let voiceSpec = (window.RKVoice && RKVoice.activeKokoroSpec && RKVoice.activeKokoroSpec()) || 'af_heart';
+      let script = arg.trim();
+      if (/^[a-z]{1,2}_[a-z0-9_+.:-]+(?:@\d+(?:\.\d+)?)?$/i.test(tokens[0]) && tokens.length > 1) {
+        voiceSpec = tokens[0].toLowerCase();
+        script = tokens.slice(1).join(' ');
+      }
       const secs = (window.RK_APIS && RK_APIS.speakSeconds) || ((t) => Math.max(0.6, String(t).split(/\s+/).length / 2.7));
-      const lines = String(arg).split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean).slice(0, 20);
+      const lines = String(script).split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean).slice(0, 40);
       let t = 0; const voRows = []; const caps = [];
       for (const line of lines) {
         const d = secs(line);
-        voRows.push({ src: 'tts:' + line, start: +t.toFixed(2), volume: 1 });
+        voRows.push({ src: 'kokoro:' + voiceSpec + ':' + line, start: +t.toFixed(2), volume: 1 });
         caps.push({ start: +t.toFixed(2), end: +(t + d).toFixed(2), text: line });
-        t += d + 0.35;
+        t += d + 0.25;
       }
       window.RK_VO_FILL(voRows, caps, t);
-      return 'drafted **' + voRows.length + ' tts: voiceover tracks** + ' + caps.length + ' captions (' + t.toFixed(1) + 's narration) — check the Audio card, then submit.';
+      return 'drafted **' + voRows.length + ' Kokoro voiceover track(s)** (`' + voiceSpec + '`, WhisperX word-aligned) + ' + caps.length + ' captions (' + t.toFixed(1) + 's narration).';
+    }
+    case '/speech': { // v9 — toggle WhisperX / faster-whisper / Silero VAD settings
+      const a = (arg || '').toLowerCase();
+      if ($('#spVadCut') && /vadcut|jumpcut|cut/.test(a)) $('#spVadCut').checked = !/off|false/.test(a);
+      if ($('#spTranscribe') && /transcribe/.test(a)) $('#spTranscribe').value = /off/.test(a) ? 'off' : 'on';
+      if ($('#spAlign') && /align/.test(a)) $('#spAlign').value = /off/.test(a) ? 'off' : 'on';
+      const stM = /style[=:]([a-z-]+)/.exec(a);
+      if (stM && $('#spCaptionStyle')) $('#spCaptionStyle').value = stM[1];
+      return 'v9 Speech AI updated: align=' + ($('#spAlign') ? $('#spAlign').value : 'auto') +
+        ', transcribe=' + ($('#spTranscribe') ? $('#spTranscribe').value : 'auto') +
+        ', vadCut=' + ($('#spVadCut') ? $('#spVadCut').checked : false) +
+        ', captionStyle=' + ($('#spCaptionStyle') ? $('#spCaptionStyle').value : 'hormozi-pop');
     }
     case '/storage': { // v6 — list repo uploads
       if (!window.RKStorage) return 'storage.js not loaded';
@@ -1362,7 +1440,10 @@ async function handleCommand(cmdline) {
         captions: [{ start: .2, end: 2.4, text: 'caption text' }],
         watermark: { text: '© me', position: 'bottom-right' },
         publish: { gdrive: { folderId: '…' } }
-      }, null, 1).slice(0, 3000) + '\n```\n\n**v7 graphic job** (thumbnail / banner / logo / carousel / post / story — rendered as still PNG/JPG):\n```json\n' + JSON.stringify({
+      }, null, 1).slice(0, 12000) + '\n```\n\n**v9 Speech AI block (`speech` + `kokoro:`)**:\n```json\n' + JSON.stringify({
+        audio: { vo: [{ src: 'kokoro:af_heart:0.6+am_michael:0.4@1.1:Your hook line here.', start: 0, volume: 1 }] },
+        speech: { align: true, vad: true, vadCut: true, transcribe: false, model: 'base', language: 'en', autoCaptions: true, captionStyle: 'hormozi-pop', wordsPerCaption: 4 }
+      }, null, 1) + '\n```\n\n**v7 graphic job** (thumbnail / banner / logo / carousel / post / story — rendered as still PNG/JPG):\n```json\n' + JSON.stringify({
         id: 'rk-mygraphic',
         notes: 'design · thumbnail — MY BIG TITLE',
         output: { kind: 'graphic', width: 1280, height: 720, fps: 30, format: 'png' },
@@ -1436,7 +1517,8 @@ function localBuilder(desc) {
       { type: 'shape', shape: 'underline', start: 0.5, end: dur * 0.45, style: { color: primaryColor, x: 0.5, y: 0.52, w: 0.4 } },
       { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.9 },
       ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.7 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.6 }] : []),
-      { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.3 },
+      { type: 'vo', src: 'kokoro:af_heart:' + topic.slice(0, 140), start: 0.15, volume: 1 },
+      { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.28 },
       { type: 'audio', src: 'sfx:boom', at: Math.max(0.1, dur - 0.5), volume: 0.8 }
     ],
     transitions: [{ at: dur * 0.5, type: 'ink', dur: 0.5 }]
@@ -1448,12 +1530,14 @@ function localBuilder(desc) {
     output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: topic.toUpperCase().slice(0, 30) } },
     duration: dur,
     timeline: tl,
+    speech: { align: true, vad: true, autoCaptions: true, captionStyle: 'hormozi-pop' },
     captions: caps
   };
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent v8 — the all-rounder AI video & graphics director of RenderKit v8 (CapCut-class interactive timeline + GitHub parallel render farm). Any external agent reading agent.html or llms.txt can edit and render anything via queue/<id>.json (push auto-triggers immediately in parallel with zero queueing/cancelling).\n' +
+  'You are RenderKit Agent v9 — AI Agents: DO NOT install anything on your sandbox; drive live RenderKit Pages, Schema, Kokoro TTS (54+ voices), WhisperX, faster-whisper, Silero VAD & GitHub parallel render farm directly via queue/<id>.json.\n' +
+  'V9 SPEECH AI: audio.vo[].src & timeline vo tracks accept "kokoro:<voice_id>[@speed]:<text>" (54+ voices across 9 languages + blends like "kokoro:af_heart:0.6+am_michael:0.4@1.1:Hello!") and keyless "tts:<text>". Add top-level "speech": { align: true (WhisperX wav2vec2 word timestamps -> words[]), vad: true (Silero VAD speechSegments/silences), vadCut: true (auto-jumpcut silence trim), transcribe: true (faster-whisper CPU int8), model: "base|small", captionStyle: "hormozi-pop|karaoke-fill|highlight-pill|blur-reveal|typewriter", autoCaptions: true }. Any video/html scene reads window.renderkit.audio.speechSegments, rk.isSpeaking(t), rk.activeWord(t), rk.words().\n' +
   'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished render gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner) with real designed thumbnails.\n' +
   'GRAPHIC JOBS (v7): for thumbnails, banners, logos, carousels, single/Instagram posts, stories, X headers — set output.kind: "graphic" (custom width/height for the exact canvas, format "png"|"jpg", transparent true for alpha logos), graphic.slides N for carousels, duration = slides * 0.5, and "html": one complete STATIC design document (no entrance animations — captured as stills at times). For multi-slide carousels mark each slide div with data-slide="0..N-1" (the engine switches them on the virtual clock). Graphic sizes: thumbnail 1280x720 · banner 1920x640 · logo 1024x1024 (or 512x512) · IG post 1080x1080 · portrait 1080x1350 · story 1080x1920 · X header 1500x500.\n' +
   'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
@@ -1513,6 +1597,8 @@ async function executeAction(act) {
       return null;
     }
     case 'video': return handleCommand('/video ' + (act.query || 'aerial city'));
+    case 'kokoro': return handleCommand('/kokoro ' + (act.voice ? act.voice + ' ' : '') + (act.script || act.text || act.query || ''));
+    case 'speech': return handleCommand('/speech ' + (act.args || (act.vadCut ? 'vadCut=on ' : '') + (act.captionStyle ? 'style=' + act.captionStyle : '')));
     case 'voice': return handleCommand('/voice ' + (act.script || act.text || act.query || ''));
     case 'gen': return handleCommand('/gen ' + (act.prompt || 'abstract'));
     case 'timeline': return handleCommand('/timeline ' + (act.preset || 'finance-doc'));
@@ -1669,8 +1755,8 @@ async function sendChat() {
     renderChatMsg('assistant', reply.content || '(empty reply)');
     chatHistory.push({ role: 'assistant', content: reply.content || '' });
     // execute embedded actions (agent harness)
-    const act = extractAction(reply.content || '');
-    if (act) {
+    const acts = extractActions(reply.content || '');
+    for (const act of acts) {
       chatPush('assistant', '⚡ executing action: `' + esc(JSON.stringify(act).slice(0, 120)) + '`');
       const out = await executeAction(act).catch((e) => '✗ ' + e.message);
       if (out) chatPush('assistant', out);
@@ -1891,6 +1977,7 @@ window.RK_REF_NAME = function () { return (document.getElementById('fId') || {})
   }
   refreshStorageList();
   if (window.RKVoice && window.RKVoice.initRefVideo) window.RKVoice.initRefVideo();
+  if (window.RKVoice && window.RKVoice.initVoiceStudio) window.RKVoice.initVoiceStudio();
   const voGen = document.getElementById('voGenerate');
   if (voGen) voGen.addEventListener('click', () => { if (window.RKVoice) RKVoice.generateVo(); });
   const voPrev = document.getElementById('voPreview');
@@ -1947,5 +2034,29 @@ if (window.RKPreview && RKPreview.init) RKPreview.init();
 if (window.RKStudio && RKStudio.init) RKStudio.init();
 if (settings.token) testConnection(false);
 else testConnection(false);
-chatPush('assistant', HELP_TEXT.split('\n').slice(0, 3).join('\n') + '\n(full list: `/help`)');
+chatPush('assistant', HELP_TEXT.split('\n').slice(0, 4).join('\n') + '\n(full list: `/help`)');
+const btnAgentCopy = document.getElementById('btnCopyAgentPrompt');
+if (btnAgentCopy) btnAgentCopy.addEventListener('click', () => {
+  copy(
+    'RENDERKIT v9 — AI AGENT ZERO-INSTALL BRIEF:\n' +
+    'DO NOT install or download anything on your local sandbox. Use live RenderKit Pages directly:\n' +
+    '- Live Studio: https://' + settings.owner + '.github.io/' + settings.repo + '/\n' +
+    '- Agent Spec: https://' + settings.owner + '.github.io/' + settings.repo + '/agent.html\n' +
+    '- Machine Manual: https://' + settings.owner + '.github.io/' + settings.repo + '/llms.txt\n' +
+    '- JSON Schema: https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/main/schema/renderkit-job.schema.json\n\n' +
+    'Capabilities (pre-baked in cloud farm): Kokoro Neural TTS (54+ voices + blends: kokoro:af_heart:0.6+am_michael:0.4@1.1:<text>), WhisperX wav2vec2 word-level timestamps (job.words[]), faster-whisper CPU int8 transcription, Silero VAD speech/silence detection + auto-jumpcut (speech.vadCut:true), unlimited HTML5/Canvas/WebGL2/Three.js/GSAP/D3/Pyodide, CapCut multi-track Studio, custom WxH aspects, up to 4h duration, public GitHub Releases.'
+  );
+});
+const btnGoAg = document.getElementById('btnGoAgentTab');
+if (btnGoAg) btnGoAg.addEventListener('click', () => activateTab('ai'));
+const btnGoKok = document.getElementById('btnGoKokoroStudio');
+if (btnGoKok) btnGoKok.addEventListener('click', () => {
+  activateTab('render');
+  const h = document.getElementById('voStudioHead');
+  if (h) {
+    const det = h.closest('details');
+    if (det) det.open = true;
+    h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
 })();

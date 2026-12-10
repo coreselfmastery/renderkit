@@ -18,6 +18,8 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { probe } = require('./assets');
+const { isKokoroSrc, parseKokoroSrc, kokoroTo } = require('./speech');
 
 const SR = 44100;
 
@@ -261,6 +263,7 @@ async function expandJobSynth(job, tmpDir, log) {
   fs.mkdirSync(tmpDir, { recursive: true });
   const cache = new Map();
   const ttsCache = new Map();
+  const kokoroCache = new Map();
   for (const entry of fields) {
     const obj = entry[1]; const key = entry[2];
     const src = obj && obj[key];
@@ -275,19 +278,42 @@ async function expandJobSynth(job, tmpDir, log) {
       }
       obj[key] = cache.get(src).file;
       obj.__synth = cache.get(src).name;
+    } else if (isKokoroSrc(src)) {
+      if (!kokoroCache.has(src)) {
+        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) + '-' + kokoroCache.size;
+        const file = path.join(tmpDir, 'kokoro-' + h + '.wav');
+        const made = await kokoroTo(file, src, log, ttsTo);
+        kokoroCache.set(src, made);
+        log('kokoro: voiceover synthesized (' + made.voice + ', ' + made.lang + ', speed ' + made.speed + 'x, ' + (made.duration || 0) + 's via ' + made.engine + ')');
+      }
+      const k = kokoroCache.get(src);
+      obj[key] = k.file;
+      obj.__kokoro = true;
+      obj.__voice = k.voice;
+      obj.__script = k.text;
+      obj.__speechLang = k.lang;
+      obj.__duration = k.duration;
     } else if (isTtsSrc(src)) {
       if (!ttsCache.has(src)) {
-        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
+        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '-' + ttsCache.size;
         const file = path.join(tmpDir, 'tts-' + h + '.wav');
         const made = await ttsTo(file, src, log);
+        const mTxt = TTS_RE.exec(String(src).trim());
+        const info = probe(file);
+        made.text = (mTxt && mTxt[2]) || '';
+        made.duration = info.duration || 0;
         ttsCache.set(src, made);
         log('tts: voiceover synthesized (' + made.lang + ', ' + made.chars + ' chars, ' + made.chunks + ' chunk' + (made.chunks > 1 ? 's' : '') + ')');
       }
-      obj[key] = ttsCache.get(src).file;
+      const tm = ttsCache.get(src);
+      obj[key] = tm.file;
       obj.__tts = true;
+      obj.__script = tm.text;
+      obj.__speechLang = tm.lang;
+      obj.__duration = tm.duration;
     }
   }
   return out;
 }
 
-module.exports = { SFX_ONE_SHOTS, BGM_LOOPS, listNames, isSynthName, parseSynthName, synthTo, expandJobSynth, isTtsSrc, ttsTo };
+module.exports = { SFX_ONE_SHOTS, BGM_LOOPS, listNames, isSynthName, parseSynthName, synthTo, expandJobSynth, isTtsSrc, ttsTo, isKokoroSrc, parseKokoroSrc, kokoroTo };

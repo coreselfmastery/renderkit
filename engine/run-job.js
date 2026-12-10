@@ -27,6 +27,7 @@ const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
 const { parseDuration, fmtDuration, engineInfo, MIN_DURATION, MAX_DURATION } = require('./src/util');
 const { expandJobSynth } = require('./src/sfx');
+const { runSpeechPipeline } = require('./src/speech');
 const { prepareTimeline } = require('./src/timeline-prep');
 const { createProgress } = require('./src/progress');
 const { generateThumbnails } = require('./src/thumbs');
@@ -106,7 +107,7 @@ function validate(job) {
     if (job.seed != null) need(Number.isFinite(Number(job.seed)) && job.seed >= 0, 'seed: non-negative number (deterministic re-renders)');
     let d = null;
     try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s"…)'); }
-    if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 1 hour; minutes are fine: "2:30" = 2m 30s)');
+    if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 4 hours; minutes are fine: "2:30" = 2m 30s)');
     if (d == null && isGraphic) { /* graphic jobs get a default duration below — no error */ }
     need(!!(job.html && String(job.html).trim()) || !!job.htmlUrl || !!job.timeline, 'html (inline document), htmlUrl, or timeline (v3 multi-track timeline) is required');
     if (job.timeline && typeof job.timeline !== 'object') errors.push('timeline: must be an object with tracks[]');
@@ -127,6 +128,10 @@ function validate(job) {
     for (const t of (job.audio && job.audio.bgm) || []) {
       if (t.end != null) need(Number(t.end) > (Number(t.start) || 0), 'audio.bgm[].end must be > start');
       if (t.crossfade != null) need(Number(t.crossfade) >= 0.1 && Number(t.crossfade) <= 8, 'audio.bgm[].crossfade: 0.1..8 seconds');
+    }
+    if (job.speech != null) {
+      need(typeof job.speech === 'object', 'speech: must be an object');
+      if (job.speech.model != null) need(['tiny', 'base', 'small', 'medium', 'large-v3', undefined].includes(job.speech.model), 'speech.model: tiny | base | small | medium | large-v3');
     }
     if (Array.isArray(job.words)) {
       job.words.forEach((w) => need(w && typeof w.word === 'string' && Number.isFinite(Number(w.start)) && Number.isFinite(Number(w.end)), 'words[]: every entry needs {word, start, end}'));
@@ -180,7 +185,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v8 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v9 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -190,8 +195,12 @@ async function main() {
     if (job.audio || job.timeline) {
       await expandJobSynth(job, mediaDir, log);
     }
+    if (job.speech || (job.audio && (job.audio.vo || []).length) || (job.timeline && (job.timeline.tracks || []).some((t) => t.type === 'vo'))) {
+      await prog.report('speech', { percent: 4, note: 'v9 Speech AI (WhisperX + faster-whisper + Silero VAD)' });
+      await runSpeechPipeline({ job, tmpDir: mediaDir, jobDir, log });
+    }
     if (job.timeline) {
-      await prog.report('media', { percent: 5, note: 'resolving timeline media (stock/AI/images/videos)' });
+      await prog.report('media', { percent: 6, note: 'resolving timeline media (stock/AI/images/videos)' });
       await prepareTimeline({ job, tmpDir: mediaDir, jobDir, log });
       await prog.report('media', { percent: 12, note: 'timeline compiled' });
     }
@@ -222,7 +231,7 @@ async function main() {
       fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
         id,
         createdAt: new Date().toISOString(),
-        engine: 'RenderKit v8',
+        engine: 'RenderKit v9',
         output: {
           kind: 'graphic',
           files: cap.files.map((f) => path.basename(f)),
@@ -265,7 +274,7 @@ async function main() {
     } else if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
       const info0 = engineInfo();
-      log('RenderKit v8 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      log('RenderKit v9 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
       const framesDir0 = path.join(outDir, '.frames');
       const cap0 = await captureFrames({ job, framesDir: framesDir0, log, outDir, extra });
       const seg0 = (cap0.segments || [])[0];
@@ -333,7 +342,7 @@ async function main() {
       const jobOut = job.output || {};
       let qa = null;
       if (jobOut.qa !== false) {
-        await prog.report('qa', { percent: 90, note: 'v8 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)' });
+        await prog.report('qa', { percent: 90, note: 'v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)' });
         qa = runQa({ video: outPath, dur: cap.duration, fps: cap.fps, outDir, log });
         log('qa gate: ' + (qa.ok ? 'PASS' : 'FAIL') + ' — ' + JSON.stringify(qa.checks).slice(0, 280));
         if (!qa.ok && jobOut.qaAllowFail !== true) {
@@ -391,7 +400,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v8',
+      engine: 'RenderKit v9',
       qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,
@@ -426,6 +435,7 @@ async function main() {
         timeline: job.timeline ? true : undefined,
         sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0,
         audioDSP: extra.audio ? true : undefined,
+        speech: job.__speech || undefined,
         sfxPack: (extra.sfxNames || []).length || undefined,
         preflight: 'ok',
         qa: (outputs[0] && outputs[0].qa) ? (outputs[0].qa.ok ? 'pass' : (job.output && job.output.qaAllowFail ? 'fail-waived' : 'fail')) : undefined

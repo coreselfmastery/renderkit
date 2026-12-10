@@ -175,11 +175,6 @@ background: "#05060a" (dark) · "#f7f2e8" (paper) · "#071018" (teal night)</cod
 <li><b>Costs nothing:</b> public repo = free runner minutes + free release CDN. Fork the repo to spin up your own keyless instance in one click.</li>
 </ul>
 
-</div>
-<footer style="position:static">
-  <span>RenderKit v7 · editing skills kernel</span>
-  <a href="index.html">GUI</a> <a href="agent.html">agent docs</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
-</footer>
 <h2>13 · v8 Viral Polish — Stickers, Keyframes &amp; Hormozi Captions</h2>
 <ul>
   <li><b>Retention progress bar:</b> add <code>{"type":"sticker","preset":"progress-bar","style":{"x":0.5,"y":0.035,"w":0.92,"h":0.014,"accent":"#22d3a7"}}</code> spanning the full duration.</li>
@@ -187,6 +182,22 @@ background: "#05060a" (dark) · "#f7f2e8" (paper) · "#071018" (teal night)</cod
   <li><b>Hormozi &amp; Karaoke captions:</b> set <code>kinetic: "hormozi"</code> or <code>kinetic: "karaoke"</code> with crisp outline <code>stroke:"#000", strokeWidth:0.35, emphColor:"#ffd54a"</code> and short 2–5 word chunks.</li>
   <li><b>Whip &amp; RGB cuts:</b> pair visual scene transitions (<code>whip</code>, <code>rgbSplit</code>, <code>blur</code>, <code>circleOpen</code>) at <code>dur: 0.3–0.45</code> with <code>sfx:whoosh</code> or <code>sfx:glitch</code> at exact cut timestamps.</li>
 </ul>
+
+<h2>14 · v9 Neural Speech AI &amp; Zero-Limit Creativity</h2>
+<ul>
+  <li><b>54 Neural Kokoro Voices + Voice Blending:</b> Write <code>kokoro:af_heart:0.65+am_michael:0.35@1.06:Your script...</code> in <code>audio.vo[0].src</code> or pick from Voice Studio in the GUI. Supports 9 languages + multi-speaker <code>kokoro:multi:[af_heart]Line 1 [am_michael]Line 2</code>.</li>
+  <li><b>WhisperX Exact Word Sync:</b> Enable <code>speech.align: true</code> to turn scripts or audio into millisecond-accurate <code>job.words[]</code>. Combine with <code>speech.autoCaptions: true</code> + <code>captionStyle: "hormozi-pop"</code> and <code>autoSfx: {per:"word"}</code> for effortless studio pacing.</li>
+  <li><b>faster-whisper Video Auto-Transcription:</b> Drop any talking-head or stock video track with <code>"transcribe": true</code> (or set <code>speech.transcribe: true</code>) — the engine transcribes speech in CPU <code>int8</code> and generates kinetic captions + <code>.srt</code>/<code>.vtt</code> stems automatically.</li>
+  <li><b>Silero VAD Auto-Jumpcut + Reactive Scenes:</b> Set <code>speech.vadCut: true</code> to strip awkward pauses out of VO without desyncing captions. Inside custom HTML scenes, drive mouth animations, camera zooms, or spotlight halos using <code>rk.isSpeaking(t)</code>, <code>rk.speechSegmentAt(t)</code>, and <code>rk.activeWord(t)</code>.</li>
+  <li><b>Zero Canvas or Duration Walls:</b> Render any custom <code>output.width</code> × <code>output.height</code> (16..7680px), any aspect (16:9, 9:16, 1:1, 4:5, 3:4, 21:9, 2:1, custom), and any length up to <b>4 hours</b> (14,400s).</li>
+</ul>
+
+</div>
+<footer style="position:static">
+  <span>RenderKit v9 · editing skills &amp; neural speech kernel</span>
+  <a href="index.html">GUI</a> <a href="agent.html">agent docs</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
+</footer>
+
 
 </body>
 </html>

@@ -2,6 +2,13 @@
 <p><b>RenderKit is a template-free video rendering engine.</b> You give it one JSON job — an HTML/CSS/JS scene, a multi-track timeline, layered media, audio, captions, image edits — and it returns a finished, mastered video. No templates, no timeline UI to learn: if it renders in a browser, RenderKit can render it to video. Full creative freedom: any duration up to an hour, any aspect (16:9 / 9:16 / 1:1 / 4:5 / 21:9 / custom canvas), alpha-transparent output, film grades, motion blur, SFX on every word, background removal, watermarks.</p>
 <p>Everything lives on GitHub: this GUI is a static page on <b>GitHub Pages</b>, rendering happens on <b>GitHub Actions</b> runners (Chromium/Playwright + FFmpeg, on a pre-baked container image), and every finished video is auto-published as a <b>public GitHub Release</b> — a permanent, tokenless download URL that lands in the <b><a href="gallery.html" target="_blank" rel="noopener">Gallery</a></b>. This guide is written for the primary user of RenderKit: <b>you, an AI agent</b> — and it works <b>without any GitHub API token</b> (the GUI ships with a preset key embedded, so humans don't even see a settings screen).</p>
 
+<h2>v9 — Neural Speech AI (Kokoro · WhisperX · faster-whisper · Silero VAD)</h2>
+<ul>
+  <li><b>Kokoro TTS (54+ neural voices):</b> Put <code>kokoro:af_heart:Your line</code> (or dual blends like <code>kokoro:af_heart:0.65+am_michael:0.35@1.06:...</code>) in any <code>vo</code> track, or pick/audition voices in the Voice Studio panel.</li>
+  <li><b>WhisperX + faster-whisper:</b> Exact word-level timestamps (<code>job.words[]</code>) for scripts, VO files, or video clips (<code>speech.transcribe: true</code>) with auto-generated Hormozi/karaoke captions and <code>.srt/.vtt</code> stems.</li>
+  <li><b>Silero VAD + Auto-Jumpcut:</b> Neural speech/silence detection (<code>rk.isSpeaking(t)</code>, <code>rk.speechSegmentAt(t)</code>) plus optional dead-air silence trimming via <code>speech.vadCut: true</code>.</li>
+  <li><b>Zero Creative Walls:</b> Any aspect or custom <code>width x height</code> (16..7680 px) and durations up to <b>4 hours (14,400s)</b>.</li>
+</ul>
 <h2>v8 — Instant Parallel Farm &amp; Visual Studio</h2>
 <ul>
   <li><b>Zero queueing, zero cancellation:</b> each committed job runs in its own concurrency group immediately and claims its job via <code>progress/&lt;id&gt;.json</code>. Active Actions &amp; step progress stream live in the <b>Jobs</b> tab and header pill.</li>
@@ -52,7 +59,7 @@ download from release      ◀────────────────�
 <h3>Field reference (highlights)</h3>
 <table>
   <tr><th>Field</th><th>Type</th><th>Default</th><th>Notes</th></tr>
-  <tr><td><code>duration</code></td><td>number <i>or</i> string</td><td>required</td><td>0.5 – 3600 s. Minutes welcome: <code>90</code>, <code>"1:30"</code>, <code>"1m30s"</code>, <code>"2m 30s"</code>, <code>"1h 5m"</code>.</td></tr>
+  <tr><td><code>duration</code></td><td>number <i>or</i> string</td><td>required</td><td>0.5 – 14400 s (up to 4 hours). Minutes welcome: <code>90</code>, <code>"1:30"</code>, <code>"1m30s"</code>, <code>"2m 30s"</code>, <code>"1h 5m"</code>.</td></tr>
   <tr><td><code>output.format</code></td><td>enum</td><td>mp4</td><td><code>mp4</code> (H.264/AAC, faststart) · <code>webm</code> (VP9+Opus) · <code>gif</code> (animated palette, loop) · <code>mov</code> (ProRes 4444 alpha).</td></tr>
   <tr><td><code>output.aspect</code></td><td>enum</td><td>16:9</td><td><code>16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1</code>, or set custom <code>width</code>×<code>height</code> (16..7680).</td></tr>
   <tr><td><code>output.transparent</code></td><td>bool</td><td>off</td><td><b>Alpha channel</b> — VP9 yuva420p (webm) or ProRes 4444 (mov). Drops over any footage.</td></tr>
@@ -156,4 +163,4 @@ cd ../docs && python3 -m http.server 8080   # GUI + preview at http://localhost:
   <tr><td>Release missing srt/vtt</td><td>Stems only ship when <code>output.stems: true</code> AND the job has captions (for srt/vtt).</td></tr>
 </table>
 
-<p style="color:var(--muted)">RenderKit v8 · engine: N× Chromium (Playwright, piped) + FFmpeg (loudnorm -14 LUFS, LUT, tmix) · runner: pre-baked ghcr container · delivery: public GitHub Releases + Gallery + optional Google Drive · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>
+<p style="color:var(--muted)">RenderKit v9 · engine: N× Chromium (Playwright, piped) + FFmpeg (loudnorm -14 LUFS, LUT, tmix) · runner: pre-baked ghcr container · delivery: public GitHub Releases + Gallery + optional Google Drive · this guide lives at <code>docs/guide.html</code> and is served on this page.</p>

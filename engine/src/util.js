@@ -8,7 +8,7 @@
 
 const os = require('os');
 
-const MAX_DURATION = 3600; // 1 hour
+const MAX_DURATION = 14400; // 1 hour
 const MIN_DURATION = 0.5;
 
 function parseDuration(v) {

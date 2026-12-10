@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
-  "title": "RenderKit Job (v8)",
-  "description": "One RenderKit v8 render job. Drop queue/<id>.json via GUI, API, or CLI — runs immediately in parallel with zero queueing and zero cancellation. Supports CapCut-style sticker/graphic tracks (17+ presets), per-track keyframes, Hormozi/karaoke viral captions, whip/rgbSplit/blur/circleOpen transitions, synth SFX/BGM, keyless tts: voiceovers, still graphic jobs (thumbnails/banners/logos/carousels), and public GitHub Releases.",
+  "title": "RenderKit Job (v9)",
+  "description": "One RenderKit v9 render job. AI Agents: do NOT install anything locally — submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
   "type": "object",
   "required": [
     "id",
@@ -22,8 +22,6 @@
     "output": {
       "type": "object",
       "required": [
-        "aspect",
-        "resolution",
         "fps"
       ],
       "properties": {
@@ -43,9 +41,10 @@
             "4:5",
             "3:4",
             "21:9",
-            "2:1"
+            "2:1",
+            "custom"
           ],
-          "description": "16:9 horizontal, 9:16 vertical (reels/shorts), 1:1 square"
+          "description": "16:9 horizontal, 9:16 vertical, 1:1 square, 4:5 portrait, 3:4 feed, 21:9 cinema, 2:1, or custom (set width & height)"
         },
         "resolution": {
           "type": "string",
@@ -68,7 +67,10 @@
           "enum": [
             "mp4",
             "webm",
-            "gif"
+            "gif",
+            "mov",
+            "png",
+            "jpg"
           ],
           "default": "mp4",
           "description": "mp4 = H.264/AAC faststart; webm = VP9+Opus; gif = animated palette loop"
@@ -114,7 +116,9 @@
                     "dark",
                     "neon",
                     "clean",
-                    "minimal"
+                    "minimal",
+                    "viral",
+                    "code"
                   ],
                   "default": "bold",
                   "description": "bold = big type+scrim; dark = moody; neon = saturated + border; clean/minimal = lighter touch"
@@ -136,16 +140,41 @@
           "type": "boolean",
           "default": false,
           "description": "If true, log QA failures without blocking release publishing"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680,
+          "description": "Custom canvas width (16..7680 px). Overrides aspect/resolution when paired with height."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680,
+          "description": "Custom canvas height (16..7680 px). Overrides aspect/resolution when paired with width."
+        },
+        "codec": {
+          "type": "string",
+          "enum": [
+            "hevc",
+            "prores"
+          ],
+          "description": "Optional v5+ codec override: hevc (10-bit) | prores (default: h264)"
+        },
+        "transparent": {
+          "type": "boolean",
+          "default": false,
+          "description": "Alpha-channel export (webm VP9 yuva420p, mov ProRes 4444, or graphic png)"
         }
       }
     },
     "duration": {
-      "description": "Video duration. Seconds as number OR any friendly spelling: '90' (s), '1:30'/'01:30.5' (mm:ss), '1:02:03' (h:mm:ss), '1m', '1.5m', '2m 30s', '1m30s', '1h 5m'. 0.5 to 3600.",
+      "description": "Video duration. Seconds as number OR friendly string (\"1:30\", \"2m 30s\", \"1h 5m\"). 0.5 to 14400 seconds (up to 4 hours).",
       "anyOf": [
         {
           "type": "number",
           "minimum": 0.5,
-          "maximum": 3600
+          "maximum": 14400
         },
         {
           "type": "string",
@@ -852,6 +881,124 @@
           }
         }
       }
+    },
+    "speech": {
+      "type": "object",
+      "description": "v9 neural speech pipeline: Kokoro TTS, WhisperX word alignment, faster-whisper transcription, and Silero VAD speech/silence jump-cutting.",
+      "properties": {
+        "transcribe": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run faster-whisper CPU int8 transcription on uploaded VO / video tracks"
+        },
+        "align": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run WhisperX wav2vec2 forced alignment for exact word timestamps (job.words[])"
+        },
+        "vad": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run Silero VAD speech/silence detection (speechSegments[], rk.isSpeaking(t))"
+        },
+        "vadCut": {
+          "description": "Silero VAD auto-jumpcut: trim dead air silences out of VO and remap word/caption timing cleanly.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "minSilenceMs": {
+                  "type": "integer",
+                  "minimum": 80,
+                  "maximum": 5000,
+                  "default": 320
+                },
+                "padMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "default": 80
+                }
+              }
+            }
+          ]
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "tiny",
+            "base",
+            "small",
+            "medium",
+            "large-v3"
+          ],
+          "default": "base",
+          "description": "faster-whisper model size"
+        },
+        "language": {
+          "type": "string",
+          "default": "en",
+          "description": "ISO language code or \"auto\""
+        },
+        "autoCaptions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-populate captions[] from WhisperX word timestamps when missing"
+        },
+        "captionStyle": {
+          "type": "string",
+          "enum": [
+            "hormozi-pop",
+            "karaoke-fill",
+            "highlight-pill",
+            "typewriter",
+            "blur-reveal"
+          ],
+          "default": "hormozi-pop"
+        },
+        "wordsPerCaption": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 3
+        },
+        "emphasisAuto": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "words": {
+      "type": "array",
+      "description": "Word-level timestamps (populated automatically by v9 WhisperX or supplied directly)",
+      "items": {
+        "type": "object",
+        "required": [
+          "word",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "score": {
+            "type": "number"
+          },
+          "emphasis": {
+            "type": "boolean"
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -1325,6 +1472,10 @@
               }
             }
           }
+        },
+        "transcribe": {
+          "type": "boolean",
+          "description": "v9: when true on a video track, auto-transcribe its audio with faster-whisper + WhisperX"
         }
       },
       "required": [

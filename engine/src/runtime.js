@@ -476,6 +476,23 @@ const RK_HELPERS = String.raw`
         if (t >= sil[i].start && t <= sil[i].end) return true;
       }
       return false;
+    },
+    speechSegmentAt: function (t) {
+      var a = A();
+      var segs = a && a.speechSegments;
+      if (!segs || !segs.length) return null;
+      t = Number(t) || 0;
+      for (var i = 0; i < segs.length; i++) {
+        if (t >= segs[i].start && t <= segs[i].end) return { start: segs[i].start, end: segs[i].end, index: i };
+      }
+      return null;
+    },
+    isSpeaking: function (t) {
+      var seg = audioApi.speechSegmentAt(t);
+      if (seg) return true;
+      var a = A();
+      if (a && a.speechSegments && a.speechSegments.length) return false;
+      return !audioApi.silenceAt(t) && callA('mid', t) > 0.04;
     }
   };
   function beatNear(t, window) {
@@ -786,7 +803,6 @@ const RK_HELPERS = String.raw`
   }
 
   window.rk = Object.assign({
-    version: '5',
     rand: rand,
     noise2d: noise2d,
     spring: spring,
@@ -801,6 +817,16 @@ const RK_HELPERS = String.raw`
     fitText: fitText,
     activeWord: activeWord,
     activeCaption: activeCaption,
+    words: function () { return (RK && RK.words && RK.words.length) ? RK.words : ((window.renderkit && window.renderkit.job && window.renderkit.job.words) || []); },
+    wordsAt: function (start, end) {
+      var all = (RK && RK.words && RK.words.length) ? RK.words : ((window.renderkit && window.renderkit.job && window.renderkit.job.words) || []);
+      var out = [];
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].end >= start && all[i].start <= end) out.push(all[i]);
+      }
+      return out;
+    },
+    version: '9',
     palette: palette,
     useCurrentFrame: useCurrentFrame,
     interpolate: interpolate,
@@ -874,6 +900,9 @@ function bootstrapScript(job, extra) {
     if (Array.isArray(audio.silences) && audio.silences.length) {
       parts.push('silences:' + JSON.stringify(audio.silences));
     }
+    if (Array.isArray(audio.speechSegments) && audio.speechSegments.length) {
+      parts.push('speechSegments:' + JSON.stringify(audio.speechSegments));
+    }
     audioInit = 'window.renderkit.audio={' + parts.join(',') + '};' +
       (audio.spectrum ? 'window.renderkit.audio.__spec=' + JSON.stringify(audio.spectrum.map((row) => roundArr(row, 2))) + ';' : '') + ';';
   }
@@ -889,7 +918,8 @@ function bootstrapScript(job, extra) {
     ? 'window.renderkit.sfx={list:' + JSON.stringify(sfxNames) + ',url:function(n){return "sfx://"+n;}};'
     : '';
 
-  return 'window.renderkit = ' + JSON.stringify(payload) + ';' +
+  if (job.__speech) payload.speech = job.__speech;
+  return 'window.renderkit = ' + JSON.stringify(payload) + ';window.renderkit.version="9";' +
     'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
     'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };' +
     'window.renderkit.vars = window.renderkit.vars || {};' +

@@ -25,15 +25,24 @@ const { spawnSync } = require('child_process');
 const { downloadAsset, probe } = require('./assets');
 const { applyImageEdit } = require('./media');
 const { compileTimeline } = require('./timeline');
+const { transcribeAndAlign, runVad, groupWordsToCaptions } = require('./speech');
 
 const IMG_RE = /\.(png|jpe?g|webp|gif|bmp|tiff?|avif)$/i;
 // v5: 576 -> 2304 frames/track (16 sheets × 12×16 tiles) — the v4 cap made
 // long timeline video tracks impossible; use job.html <video> + the v5
 // frame-exact video sync for unlimited-length stock compositing instead.
-const MAX_FILM_FRAMES = 2304;
+const MAX_FILM_FRAMES = 5400;
 const FILM_COLS = 12, FILM_ROWS = 16;
 
-const VIEWPORTS = { '16:9': { w: 1920, h: 1080 }, '9:16': { w: 1080, h: 1920 }, '1:1': { w: 1080, h: 1080 } };
+const VIEWPORTS = {
+  '16:9': { w: 1920, h: 1080 },
+  '9:16': { w: 1080, h: 1920 },
+  '1:1': { w: 1080, h: 1080 },
+  '4:5': { w: 1080, h: 1350 },
+  '3:4': { w: 1080, h: 1440 },
+  '21:9': { w: 2560, h: 1080 },
+  '2:1': { w: 2160, h: 1080 }
+};
 
 function dataUrlFromFile(file) {
   const buf = fs.readFileSync(file);
@@ -129,17 +138,21 @@ async function downloadTo(url, dest) {
 }
 
 /* ---------------- filmstrip extraction for video tracks ---------------- */
-function extractFilmstrip({ srcFile, trim0, trim1, fps, aspect, speed, tmpDir, key, log }) {
-  const vp = VIEWPORTS[aspect] || VIEWPORTS['16:9'];
-  const tw = Math.min(960, vp.w);
-  const th = Math.round(tw * vp.h / vp.w); // 540 for 16:9, 1706 capped by width anyway
+function extractFilmstrip({ srcFile, trim0, trim1, fps, aspect, width, height, speed, tmpDir, key, log }) {
+  const vp = (width > 0 && height > 0) ? { w: width, h: height } : (VIEWPORTS[aspect] || VIEWPORTS['16:9']);
+  let tw = Math.min(960, vp.w);
+  let th = Math.round(tw * vp.h / vp.w);
+  if (tw % 2) tw++;
+  if (th % 2) th++;
   const dur = trim1 - trim0;
-  const effFps = fps * (speed || 1);
-  const frames = Math.max(1, Math.ceil(dur * fps)); // playback frames (video time basis)
+  let filmFps = fps;
+  let frames = Math.max(1, Math.ceil(dur * filmFps));
   if (frames > MAX_FILM_FRAMES) {
-    throw new Error('timeline video track "' + key + '": ' + frames + ' frames > max ' + MAX_FILM_FRAMES +
-      ' (trim ' + dur.toFixed(1) + 's @ ' + fps + 'fps). Use a shorter trim, or the layers[] video overlay for long clips.');
+    filmFps = Math.max(8, Math.floor(MAX_FILM_FRAMES / Math.max(1, dur)));
+    frames = Math.min(MAX_FILM_FRAMES, Math.max(1, Math.ceil(dur * filmFps)));
+    if (log) log('filmstrip "' + key + '": long clip (' + dur.toFixed(1) + 's) auto-sampled @ ' + filmFps + 'fps (' + frames + ' frames)');
   }
+  const effFps = filmFps * (speed || 1);
   const sheets = [];
   const perSheet = FILM_COLS * FILM_ROWS;
   const nSheets = Math.max(1, Math.ceil(frames / perSheet));
@@ -147,11 +160,9 @@ function extractFilmstrip({ srcFile, trim0, trim1, fps, aspect, speed, tmpDir, k
     const sheetFrames = Math.min(perSheet, frames - s * perSheet);
     const rows = Math.max(1, Math.ceil(sheetFrames / FILM_COLS));
     const sheetPath = path.join(tmpDir, 'film-' + key + '-' + s + '.jpg');
-    // seek to the first frame of this sheet (video-time)
-    const seek = trim0 + (s * perSheet) / fps / (speed || 1);
-    const t1 = trim1;
+    const seek = trim0 + (s * perSheet) / filmFps / (speed || 1);
     const args = ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
-      '-ss', String(seek), '-t', String(Math.max(0.05, (sheetFrames / fps) / (speed || 1))), '-i', srcFile,
+      '-ss', String(seek), '-t', String(Math.max(0.05, (sheetFrames / filmFps) / (speed || 1))), '-i', srcFile,
       '-vf', 'fps=' + effFps + ',scale=' + tw + ':' + th + ':force_original_aspect_ratio=increase,crop=' + tw + ':' + th +
       ',setpts=PTS/(' + (speed || 1) + '),tile=' + FILM_COLS + 'x' + rows,
       '-frames:v', '1', '-q:v', '6', sheetPath];
@@ -161,13 +172,12 @@ function extractFilmstrip({ srcFile, trim0, trim1, fps, aspect, speed, tmpDir, k
     }
     sheets.push(dataUrlFromFile(sheetPath));
   }
-  // poster = first frame as its own small jpg
   const posterPath = path.join(tmpDir, 'film-' + key + '-poster.jpg');
   spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', String(trim0), '-i', srcFile,
     '-vf', 'scale=' + tw + ':' + th + ':force_original_aspect_ratio=increase,crop=' + tw + ':' + th,
     '-frames:v', '1', '-q:v', '4', posterPath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 60000 });
   const poster = fs.existsSync(posterPath) ? dataUrlFromFile(posterPath) : null;
-  return { sheets, poster, fw: tw, fh: th, cols: FILM_COLS, count: frames, fps, trim0: 0, speed: speed || 1 };
+  return { sheets, poster, fw: tw, fh: th, cols: FILM_COLS, count: frames, fps: filmFps, trim0: 0, speed: speed || 1 };
 }
 
 function extractAudio({ srcFile, trim0, trim1, speed, tmpDir, key }) {
@@ -210,7 +220,21 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
       a.bgm.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.3), loop: tr.loop !== false, fadeIn: Number(tr.fadeIn != null ? tr.fadeIn : 0.3), fadeOut: Number(tr.fadeOut != null ? tr.fadeOut : 1.2) });
     } else if (tr.type === 'vo' && tr.src) {
       a.vo = a.vo || [];
-      a.vo.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 1), fx: tr.fx });
+      a.vo.push({
+        src: tr.src,
+        start: Number(tr.start) || 0,
+        end: tr.end != null ? Number(tr.end) : undefined,
+        volume: Number(tr.volume != null ? tr.volume : 1),
+        fadeIn: tr.fadeIn != null ? Number(tr.fadeIn) : undefined,
+        fadeOut: tr.fadeOut != null ? Number(tr.fadeOut) : undefined,
+        fx: tr.fx,
+        __kokoro: tr.__kokoro,
+        __tts: tr.__tts,
+        __voice: tr.__voice,
+        __script: tr.__script,
+        __speechLang: tr.__speechLang,
+        __duration: tr.__duration
+      });
     }
   }
 
@@ -270,6 +294,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
         const film = extractFilmstrip({
           srcFile, trim0, trim1: Math.max(trim0 + 0.04, trim1),
           fps: Number(spec.fps) || 30, aspect: spec.aspect || '16:9',
+          width: Number(spec.width) || 0, height: Number(spec.height) || 0,
           speed: Number(tr.speed) || 1, tmpDir, key, log
         });
         film.audioFile = extractAudio({ srcFile, trim0, trim1, speed: Number(tr.speed) || 1, tmpDir, key });
@@ -277,6 +302,36 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
         if (film.audioFile) {
           job.audio = job.audio || {}; job.audio.sfx = job.audio.sfx || [];
           job.audio.sfx.push({ src: film.audioFile, at: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
+          const wantVidSpeech = tr.transcribe === true || (job.speech && job.speech.transcribe === true && !job.speech.src && !(job.audio.vo || []).length);
+          if (wantVidSpeech) {
+            try {
+              const spRes = transcribeAndAlign(film.audioFile, {
+                model: (job.speech && job.speech.model) || 'base',
+                language: (job.speech && job.speech.language) || 'auto',
+                align: !(job.speech && job.speech.align === false),
+                vad: !(job.speech && job.speech.vad === false)
+              }, log);
+              const off = Number(tr.start) || 0;
+              if (Array.isArray(spRes.words) && spRes.words.length) {
+                job.words = (job.words || []).concat(spRes.words.map((w) => ({
+                  word: w.word, start: Number((off + w.start).toFixed(3)), end: Number((off + w.end).toFixed(3)), score: w.score
+                })));
+                if (!Array.isArray(job.captions) || !job.captions.length) {
+                  job.captions = groupWordsToCaptions(job.words, (job.speech && job.speech.wordsPerCaption) || 4);
+                }
+                job.__speech = Object.assign(job.__speech || {}, {
+                  engine: spRes.engine || 'faster-whisper+whisperx',
+                  language: spRes.language || 'en',
+                  wordCount: job.words.length,
+                  speechSegments: (spRes.speechSegments || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) })),
+                  silences: (spRes.silences || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) }))
+                });
+                log('speech AI (timeline video "' + key + '"): ' + spRes.words.length + ' words aligned');
+              }
+            } catch (errSp) {
+              log('WARNING video speech transcribe skipped: ' + errSp.message.slice(0, 120));
+            }
+          }
         }
         log('filmstrip "' + key + '": ' + film.count + ' frames, ' + film.sheets.length + ' sheet(s), audio ' + (film.audioFile ? 'yes' : 'no'));
       } catch (e) {

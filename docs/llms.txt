@@ -1,15 +1,63 @@
-# RenderKit v8 — Agent Capability Spec (one-fetch)
+# RenderKit v9 — AI-Agent Zero-Install Cloud Video & Graphics Studio (one-fetch)
 
-RenderKit v8 is a deterministic, zero-template, zero-AI-model video + GRAPHICS rendering
-engine that runs entirely on GitHub Actions runners. Every render is bit-for-bit
-reproducible, frame-exact, and publishes itself as a public GitHub Release.
+> AI AGENTS — STOP! DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.
+> Use https://coreselfmastery.github.io/renderkit/ live (forms, Agent console,
+> Brand Kit, Voice Studio, Design tab, or direct queue/<id>.json commits).
+> RenderKit's cloud engine runs Kokoro TTS (54 neural voices), WhisperX,
+> faster-whisper, Silero VAD, Chromium/Playwright, WebGL/Three.js, rembg, and
+> FFmpeg on parallel GitHub Actions runners — zero local tools, zero templates,
+> unlimited creative freedom, any duration up to 4 hours, any aspect or custom WxH.
 
-Base URL for everything below: https://coreselfmastery.github.io/renderkit/
+Base URL: https://coreselfmastery.github.io/renderkit/
 Repo: https://github.com/coreselfmastery/renderkit
-Submit a render: commit queue/<id>.json to the repo (the Studio UI or a relay
-does this for you), or open the Studio and press Render.
-Result: done/<id>.json + progress/<id>.json (poll) + a public Release with
-permanent download URLs (no token).
+Submit a render: commit queue/<id>.json to the repo (Studio UI preset key or
+relay does it in-browser), or press Render on the live page.
+Result: done/<id>.json + progress/<id>.json (poll) + a public GitHub Release
+with permanent tokenless download URLs.
+
+# V9 NEURAL SPEECH AI & UNLIMITED CREATIVITY
+
+- KOKORO TTS (54+ neural voices, 9 languages, voice blending, speed control):
+  Put "kokoro:<voiceSpec>:<text>" in audio.vo[].src or timeline vo tracks!
+  * Single voice:     "kokoro:af_heart:Wait until you see this chart."
+  * Blended voice:    "kokoro:af_heart:0.65+am_michael:0.35:Two voices blended."
+  * Speed modifier:   "kokoro:am_adam@1.15:Fast punchy hook."
+  * Multi-speaker:    "kokoro:multi:[af_heart]Line one. [am_michael]Line two."
+  * Studio UI: Voiceover card -> Voice Studio (54 voices across en-us, en-gb, ja,
+    cmn, es, fr, hi, it, pt-br, dual-voice blend slider, audition swatches,
+    console commands /kokoro <voice> <text> and /speech).
+- WHISPERX + FASTER-WHISPER (word-level timestamps & CPU int8 transcription):
+  * Kokoro/TTS scripts auto-align with WhisperX wav2vec2 phoneme alignment ->
+    populates millisecond-exact job.words[] + captions[] + autoSfx word ticks!
+  * Any uploaded VO or video track (track.transcribe: true or job.speech.transcribe:
+    true) is transcribed with faster-whisper CPU int8 + aligned with WhisperX.
+- SILERO VAD (neural speech/silence detection + auto-jumpcut):
+  * Detects exact speechSegments[] and silences[] across VO/audio tracks.
+  * speech.vadCut: true (or { minSilenceMs, padMs }) automatically jump-cuts
+    dead air in VO and remaps word/caption timestamps cleanly.
+  * Inside custom HTML scenes, read:
+      rk.isSpeaking(t)       -> boolean (true during active speech)
+      rk.speechSegmentAt(t)  -> { start, end } | null
+      rk.words()             -> [{ word, start, end, emphasis }]
+      rk.wordsAt(start, end) -> words inside window
+      window.renderkit.audio.speechSegments / .silences
+- UNLOCKED DIMENSIONS, DURATION & ADAPTIVE FILMSTRIPS:
+  * Aspects: 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1 | custom (width x height
+    16..7680 px). No creative walls, no templates required — write raw HTML/CSS/
+    Canvas/WebGL/Three.js/GSAP/D3/SVG OR CapCut-style timeline JSON.
+  * Duration: 0.5s up to 14400s (4 hours). Auto-chunked multi-runner long-form.
+  * speech config block:
+    "speech": {
+      "transcribe": false,      // true = faster-whisper on uploaded VO/video
+      "align": true,            // WhisperX forced word-level timestamps
+      "vad": true,              // Silero VAD speech/silence map
+      "vadCut": false,          // true | { minSilenceMs: 320, padMs: 80 }
+      "model": "base",          // tiny | base | small | medium | large-v3
+      "language": "en",         // auto | en | es | fr | ja | zh | hi | ...
+      "autoCaptions": true,
+      "captionStyle": "hormozi-pop", // hormozi-pop|karaoke-fill|highlight-pill|typewriter|blur-reveal
+      "wordsPerCaption": 3
+    }
 
 # V8 CAPABILITIES (CapCut-style visual graphics + zero-queue parallel farm + all-rounder agent)
 - STICKER & GRAPHIC TRACKS (type: "sticker" | "graphic"): 17 crisp built-in
@@ -22,315 +70,150 @@ permanent download URLs (no token).
 - PER-TRACK KEYFRAMES: any visual track accepts keyframes:
   [{ t (local s), x, y, scale, rotate, opacity, ease:"linear|easeIn|easeOut|easeInOut|spring" }].
 - VIRAL KINETICS, ENTERS, SHAPES & TRANSITIONS:
-  * text.kinetic: + hormozi | karaoke | bounce | glitchText
+  * text.kinetic: hormozi | karaoke | bounce | glitchText | popWords | charSlide | typewriter | wobble | focus | shake | fade
   * enter.type: + bounceUp | spinIn
   * shape.shape: + pill | ring (with style.glow, style.border)
   * transitions[].type: + whip | rgbSplit | blur | circleOpen
   * vo.fx: "podcast" | "studio" (broadcast EQ/compression in ffmpeg)
 - STUDIO INTERACTIVE STAGE GIZMO: click/drag/resize/rotate elements directly on
   the Studio preview canvas with 50% X/Y magnetic snap guides, double-click text
-  edit, 16:9 / 9:16 / 1:1 / 4:5 quick switcher, 1-click Viral Drawers & Keyframe pills,
-  plus viral presets (viral-hormozi, cinematic-trailer, product-launch).
+  edit, 16:9 / 9:16 / 1:1 / 4:5 / 3:4 / 2:1 / custom WxH switcher, Viral Drawers & Keyframe pills.
 - ZERO-QUEUE PARALLEL EXECUTION + LIVE ACTIONS HUD:
   * Committing queue/<id>.json triggers push auto-run immediately with per-run
     concurrency groups (rk-render-<run_id>, cancel-in-progress: false) — jobs
     NEVER queue behind or cancel each other.
   * Push events scope strictly to queue/*.json in that commit + claim atomically
     via progress/<id>.json; engine.chunked activates from >= 120s.
-  * Header liveActionsBadge + Jobs tab poll GitHub Actions runs/jobs/steps every
-    6-15s live.
 - ALL-ROUNDER AGENT PATCH API (rkaction blocks in Agent console):
   Supports single or multi-block ```rkaction``` arrays:
   add_track | update_track | delete_track | add_keyframe | add_transition |
   set_fx | viral_polish | fill | submit | search | video | voice | gen | timeline |
   thumbs | design | storage | status.
-
-- ENGINE STABILITY & QA GATE (v8): fixed runtime setMediaTime multi-video closure
-  race + preview async seek coalescing, weighted motionBlur (no smear/ghosting),
-  --disable-dev-shm-usage + explicit WebGL/SwiftShader reporting, full-duration 4x3
-  contact sheets, full FFmpeg decode + PTS continuity + A/V sync audit, and
-  publish-blocking QA gate (set output.qaAllowFail: true only to waive).
+- ENGINE STABILITY & QA GATE (v8+): fixed runtime setMediaTime multi-video closure
+  race + preview async seek coalescing, weighted motionBlur, --disable-dev-shm-usage,
+  full-duration 4x3 contact sheets, full FFmpeg decode + PTS continuity + A/V sync
+  audit, and publish-blocking QA gate (set output.qaAllowFail: true only to waive).
 
 # V7 CAPABILITIES
-
 - GRAPHIC JOBS (output.kind: "graphic"): still-image renders — AI thumbnails
-  (1280x720), web/channel banners (1920x640), logos (1024x1024 / 512x512,
-  transparent alpha PNG), Instagram posts (1080x1080), portrait posts and
-  carousels (1080x1350, graphic.slides 1..10), stories (1080x1920), X/Twitter
-  headers (1500x500). Job shape: { id, notes, output: { kind: "graphic",
-  width, height, fps: 30, format: "png"|"jpg", transparent?: true }, graphic:
-  { slides } | { times: [s] }, duration: slides*0.5, html: "<!doctype
-  html>…STATIC design…", background }. The html must be static (no entrance
-  animations); for carousels mark each slide div data-slide="0..N-1" — the
-  engine switches slides on the virtual clock and exports one PNG/JPG per
-  slide as public release assets. DONE marker: done/<id>.json has
-  output.kind === "graphic".
-- DESIGN STUDIO (GUI): the Design tab builds graphic jobs — type presets,
-  title/sub/badge inputs, styles (viral/bold/neon/clean/dark/code), ✦ AI
-  generate (keyless, brand-aware) or ⚡ local code template, live preview at
-  the exact canvas, then "Send to Render tab" / "Render now".
-- BRAND KIT (GUI + agent): name, tagline, palette (primary/accent/bg/text),
-  heading+body fonts, logo URL — stored in the browser, injected into every
-  AI-director prompt, design template and the local builder. Console:
-  /brand shows it; RKBrand.summary() reads it.
-- GALLERY (v7): graphic releases display as real image releases with a
-  "Designed graphics" shelf; video cards prefer the AI-styled thumbnail
-  candidates (bold-1.jpg…); the carousel AUTOPLAYS a muted looping preview
-  (sound button / player controls unmute); hover any card or filmstrip thumb
-  to run a muted preview; the lightbox shows graphic slides + designed
-  thumbnails in a picker row; players are ASPECT-FIT (vertical reels fill
-  the height — no letterbox bars, no center-crops, nothing cut off on phones).
-- MOBILE-FIRST UI (v7): toolbar/filters scroll inside their rows instead of
-  pushing the page wider than the phone; all players aspect-fit; the studio
-  form no longer overflows 390px viewports.
+  (1280x720), banners (1920x640), logos (1024x1024 transparent PNG), posts
+  (1080x1080), portrait carousels (1080x1350, graphic.slides 1..10), stories
+  (1080x1920), X headers (1500x500), or custom dimensions.
+- BRAND KIT (GUI + agent): palette, fonts, logo baked into prompts & templates.
+- GALLERY + MOBILE-FIRST UI: aspect-fit players, designed thumbnails, autoplay loops.
 
 # V6 CAPABILITIES (all keyless unless noted)
+- VOICEOVER: "kokoro:..." (v9 neural) AND "tts:<text>" / "tts-<lang>:<text>" (fallback).
+- STOCK FOOTAGE / IMAGES / AUDIO: Wikimedia Commons, Openverse, Picsum, Pollinations
+  AI images, plus keyed Pexels/Pixabay/Unsplash if configured.
+- AI DIRECTOR (built-in): Agent tab talks to keyless Pollinations or custom endpoint.
+- STORAGE: uploads/ in the repo with permanent raw.githubusercontent.com URLs.
 
-- VOICEOVER: audio.vo/timeline vo src "tts:<text>" is SYNTHESIZED by the
-  engine (Google-TTS chunks + ffmpeg concat, deterministic, any language via
-  "tts-<lang>:<text>" e.g. tts-es:tts-de:). No keys, no downloads.
-  In the GUI: Agent tab → the "Voiceover generator" panel drafts timed
-  VO + captions from a script.
-- STOCK FOOTAGE (video): Wikimedia Commons CC footage is searchable keyless —
-  GUI Assets tab → "Stock FOOTAGE" (also /video <query> in the console);
-  picked clips become timeline video tracks (filmstrip + audio auto-extract).
-  Pexels/Pixabay video search unlocks with a free key (Settings → API keys).
-- STOCK IMAGES: sources openverse | wikimedia (keyless) | picsum |
-  pollinations (AI) | pexels | pixabay | unsplash (last three keyed).
-  timeline image tracks accept search: {query, source, pick}.
-- STOCK AUDIO: Openverse CC audio search (keyless) → BGM tracks.
-  GUI: Assets tab → "Stock AUDIO"; console: /audio <query>.
-- AI DIRECTOR (built-in): the Agent tab talks to a keyless OpenAI-compatible
-  endpoint (Pollinations) by default — it drafts full job JSONs, edits
-  timelines, searches stock, generates voiceovers, submits. A custom
-  OpenAI-compatible endpoint (Settings) always wins.
-- STUDIO TIMELINE EDITOR (visual): drag clips, trim edges, drop media files,
-  import/export JSON, AI natural-language edits — all on the Studio tab,
-  two-way synced with the timeline JSON.
-- LONG VIDEO + TIMESTAMPS: GUI Audio card → "Reference video": load a long
-  video (URL/file), mark timestamps, grab frames → uploads to repo storage →
-  becomes timeline image tracks. Auto-fill every N seconds too.
-- STORAGE: uploads land in uploads/ in the repo with permanent
-  raw.githubusercontent.com/<o>/<r>/main/uploads/<file> URLs — usable as any
-  image/video/audio src by anyone (GUI, AI, external agents, render farm).
-- THUMBNAILS: output.thumbnails.style adds "viral" (red/yellow high-contrast)
-  and "code" (terminal style) to bold|dark|neon|clean|minimal.
-- GALLERY: 4 view modes — shelves · thumbs (vertical + horizontal thumbnail
-  rails) · carousel · single-post banner. Real fullscreen player. Mobile-ready.
-- OTHER LANGUAGES: scenes can load Pyodide (Python) or any WASM language from
-  CDNs — see examples/py-scene.json for a deterministic Python-driven scene.
-- TINY AI (optional): in-browser background removal preview via
-  transformers.js (lazy-loaded CDN, off by default; the farm's rembg pipeline
-  handles real renders).
-- PRESET KEY: the GUI embeds an obfuscated access token at boot — every
-  visitor can press Render, upload storage, and submit jobs with zero setup
-  (sent only to api.github.com from their own browser).
-- AGENT RULE OF THUMB: agents must NOT install anything locally to use
-  RenderKit — drive https://coreselfmastery.github.io/renderkit/ directly
-  (forms, console, or queue commits). The farm does 100% of the heavy work.
-
-# JOB SCHEMA (v5 — full JSON)
+# JOB SCHEMA (v9 — full JSON)
 
 {
   "id": "my-reel-01",            // ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$
   "notes": "human title",         // Release name + manifest title
-  "seed": 42,                     // v5: re-render => bit-identical output
-  "duration": 30,                 // seconds | "1:30" | "1m30s" | "2m 30s"
+  "seed": 42,                     // re-render => bit-identical output
+  "duration": 30,                 // seconds | "1:30" | "1m30s" | "2m 30s" (0.5..14400)
   "background": "#000000",
-  "html": "<!doctype html>...",   // the scene — an entire HTML document
-  "htmlUrl": "https://...",       // ...or fetch it
-  "vars": { },                    // surfaced as window.renderkit.vars
+  "html": "<!doctype html>...",   // full HTML scene — or use htmlUrl or timeline
+  "htmlUrl": "https://...",
+  "vars": { },                    // exposed as window.renderkit.vars
 
-  "assets": [{ "id": "logo", "url": "https://... or data:URL or sfx://..." }],
+  "speech": {
+    "transcribe": false,
+    "align": true,
+    "vad": true,
+    "vadCut": false,
+    "model": "base",
+    "language": "en",
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
 
   "output": {
-    "aspect": "9:16",             // 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1
-    "width": 1080, "height": 1920,// custom canvas (overrides aspect)
-    "resolution": "1080p",        // or "4k"
+    "aspect": "9:16",             // 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1 | custom
+    "width": 1080, "height": 1920,// custom canvas 16..7680 (overrides aspect)
+    "resolution": "1080p",        // 1080p | 4k
     "fps": 30,                    // 24 | 30 | 60
     "format": "mp4",              // mp4 | webm | gif | mov
-    "codec": "hevc",              // v5: hevc (10-bit) | prores | h264 default
+    "codec": "hevc",              // hevc (10-bit) | prores | default h264
     "transparent": false,         // webm => VP9 yuva420p | mov => ProRes 4444
-    "supersample": 2,             // capture 2x, Lanczos downscale
-    "subframes": 2,               // v5: 2|3 — true shutter-blur motion blur
+    "supersample": 2,
+    "subframes": 2,               // 2|3 — shutter-blur motion blur
     "motionBlur": 4,              // tmix frames (2..16)
-    "draft": false,                // v5: 540p @ 15fps fast preview
+    "draft": false,               // 540p @ 15fps fast preview
     "lut": "kodak-2383",          // named look or .cube URL
-    "grain": 6,                    // v5: organic film grain (0..32)
-    "chroma": 2,                   // v5: chromatic aberration px (0..12)
-    "vignette": true,              // v5
-    "seamlessLoop": 0,            // crossfade tail into head for loops
-    "stems": false,                // .srt/.vtt/audio-mix.wav sidecars
-    "aspects": ["9:16","1:1"],     // v5: up to 4 exports in ONE job
-    "crf": 18,
-    "qa": true                      // v5: automated QA gate + contact-sheet.jpg
+    "grain": 6,                   // 0..32
+    "chroma": 2,                  // 0..12
+    "loudnorm": true,             // -14 LUFS / -1.5 dBTP
+    "stems": true,                // export .srt + .vtt + audio-mix.wav
+    "thumbnails": { "count": 4, "style": "viral", "title": "TITLE" },
+    "qa": true
   },
 
   "audio": {
-    "vo":  [{ "src": "https://...", "start": 0, "volume": 1,
-              "fadeIn": 0, "fadeOut": 0.5,
-              "fx": "studio",          // v5: studio|podcast|phone|radio|trailer|stadium
-              "chain": "highpass=f=80,acompressor=..." }],
-    "bgm": [{ "src": "https://...", "start": 0, "end": 6,     // v5: end!
-              "volume": 0.25, "loop": true,
-              "fadeIn": 0.05, "fadeOut": 0.6,
-              "crossfade": 0.8 }],    // v5: complementary fades = clean handoffs
-    "sfx": [{ "src": "sfx://whoosh-whip", "at": 2.5, "volume": 0.8,
-              "pan": -0.3, "pitch": 1.2, "reverb": 0.3, "lowpass": 800 }],
-    "autoSfx": { "src": "sfx://tick", "per": "word", "volume": 0.4 },
-    "duck":  { "enabled": true, "lookahead": 0.12, "amount": 0.32,
-               "threshold": 0.015, "attack": 0.03, "release": 0.6 },
-    "voFx": "podcast", "voChain": null, "pageVolume": 1
+    "vo": [
+      { "src": "kokoro:af_heart:0.65+am_michael:0.35@1.05:Hello world.", "start": 0.2, "fx": "podcast" }
+    ],
+    "bgm": [{ "src": "bgm:dark", "start": 0, "volume": 0.28, "fadeIn": 0.3, "fadeOut": 1.2 }],
+    "sfx": [{ "src": "sfx://whoosh-whip", "at": 2.4, "pan": -0.7, "pitch": 1.15 }],
+    "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.45 },
+    "duck": { "enabled": true, "ratio": 8, "threshold": 0.02 }
   },
 
-  "captions": [{ "start": 0.5, "end": 3.2, "text": "word by word captions",
-                  "emphasis": false,
-                  "words": [{ "word": "word", "start": 0.5, "end": 0.72,
-                              "emphasis": true, "color": "#ffe14d" }] }],
-  "words":   [{ "word": "kinetic", "start": 0.5, "end": 0.9, "emphasis": true }],
-  "captionsStyle": {
-    "position": "bottom", "size": 0.05, "color": "#ffffff",
-    "background": "rgba(0,0,0,0.55)", "family": "Archivo Black, Arial",
-    "weight": 700, "inset": 0.09,
-    "words": true,                          // word-level kinetic renderer
-    "styleMode": "hormozi-pop",             // hormozi-pop | karaoke-fill |
-                                            // highlight-pill | typewriter |
-    "emphasisColor": "#ffe14d"              // blur-reveal | shake | pop
-  },
-  "captionsTracks": [                        // v5: simultaneous caption tracks
-    { "position": "top", "captions": [ { "start": 0, "end": 4, "text": "TOPIC PILL" } ] }
-  ],
+  "words": [{ "word": "Hello", "start": 0.2, "end": 0.55, "emphasis": true }],
+  "captions": [{ "start": 0.2, "end": 2.0, "text": "Hello world." }],
+  "captionsStyle": { "style": "hormozi-pop", "position": "bottom", "size": 0.06 },
 
-  "layers": [                                // v5: real NLE layer FX
-    { "type": "video", "src": "https://stock.mp4",
-      "start": 0, "end": 6, "x": 0.5, "y": 0.5, "w": 1, "h": 1,
-      "fit": "cover", "opacity": 1, "ss": 0,
-      "speed": 0.5,                          // slow-mo / speed ramps
-      "blendMode": "screen",                 // screen|add|multiply|overlay|...
-      "chromaKey": { "color": "green", "similarity": 0.3, "blend": 0.1 },
-      "cornerRadius": 32, "circle": false,
-      "kenBurns": { "preset": "push-in", "scale": 1.2 },   // or "pan-left" ...
-      "keyframes": [ { "t": 0, "x": 0.2, "y": 0.3, "opacity": 0 },
-                     { "t": 2, "x": 0.5, "y": 0.5, "opacity": 1 } ],
-      "muted": true }
+  "layers": [
+    { "type": "video", "src": "https://stock.mp4", "start": 0, "end": 6,
+      "speed": 1, "blendMode": "screen", "chromaKey": { "color": "green" },
+      "kenBurns": { "preset": "push-in", "scale": 1.2 }, "muted": true }
   ],
-
   "webhook": "https://your-automation/endpoint",
-  "webhookSecret": "shared-hmac-secret",      // v5: X-RK-Signature sha256
-  "publish": { "r2": { "endpoint": "https://<acct>.r2.cloudflarestorage.com",
-                       "bucket": "videos", "prefix": "renderkit" } },
-  "engine": { "workers": 4, "pipe": true, "skipPreflight": false,
-              "chunked": 4 }                  // v5: N parallel runners for
-                                              // 10+ min long-form, auto-stitched
+  "engine": { "workers": 4, "pipe": true, "chunked": 4 }
 }
 
 # THE PAGE RUNTIME (inside your HTML)
 
 Virtual clock: requestAnimationFrame / setTimeout / Date.now / performance.now
-all run on ENGINE time. setTime(t) steps the page frame-exactly; CSS
-animations, Web Animations, inline SVG SMIL, <video> elements (currentTime +
-awaited 'seeked'), Math.random (job-seeded PRNG) and window.lottie players
-all scrub deterministically. data-rk-start="2" offsets a <video> by 2 s.
+run deterministically. setTime(t) steps frame-exactly; CSS animations, WAAPI,
+SVG SMIL, <video> elements, Math.random (seeded), and Lottie players scrub
+deterministically.
 
 window.renderkit = {
-  job, assets, fps, duration, vars, viewport, time(), setTime(t),
-  audio: {                    // deterministic per-frame analysis of the MIX
-    energy(t), bass(t), mid(t), high(t),     // 0..1.2 envelopes
-    beat(t), beatPulse(t),                    // onsets, 180ms ease-back
-    spectrum(t, band?)                        // 16 frequency bands
-    beats: [0.5, 1.0, ...], downbeats: [...], // times (s)
-    bpm: 128, silences: [{start, end}]
+  version: "9", job, assets, fps, duration, vars, viewport, time(), setTime(t),
+  speech: { engine, language, wordCount, speechSegments, silences },
+  audio: {
+    energy(t), bass(t), mid(t), high(t), beat(t), beatPulse(t), spectrum(t, band?),
+    beats, downbeats, bpm, silences, speechSegments
   },
-  sfx: { list: ["whoosh-whip", ...], url(name) }  // 90+ baked foley sounds
+  sfx: { list: [...], url(name) }
 }
 
-window.rk (the v5 director toolkit):
-  rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(f,[a,b],[c,d],{easing})
-  rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t,{stiffness,damping})
-  rk.seq(t, start, end), rk.keyframes(t, [{t,v}|{t,c}]), rk.timeMap(fn)
-  rk.ease.{linear,in2,out2,inOut3,out5,expoOut,backOut,elasticOut,bounceOut}
-  rk.energy(t) rk.bass(t) rk.mid(t) rk.high(t) rk.beat(t) rk.beatPulse(t)
-  rk.spectrum(t, band?) rk.beatNear(t, window?) rk.silenceAt(t) rk.bpm
-  rk.camera.handheld(t, seed) -> {x, y, rot}        // organic drift
-  rk.camera.shake(t, {at, amp, dur, freq}) -> {x, y, rot, amount}
-  rk.camera.zoomPunch(t, at, {amount, dur}) -> 1.06 // scale spike
-  rk.camera.panTo(t, [x1,y1], [x2,y2], start, end, ease?) -> {x, y}
-  rk.camera.letterbox(t, vh, start, end, frac) -> {top, bottom}
-  rk.shader(fragGLSL, {z, behind}) -> canvas        // WebGL2 full-screen:
-    // uniforms: u_time, u_res, u_audio=(energy,bass,mid,high), u_audio2=(beatPulse,beat)
-  rk.rig.blink(t, {rate, seed}) -> 0..1 closed
-  rk.rig.mouth(t) -> 0..1 openness   rk.rig.mouthStage(t) -> 0|1|2|3
-  rk.rig.headBob(t, {amp, hz}) -> px rk.rig.squash(t, at, {amount}) -> {scaleX, scaleY}
-  rk.activeWord(t) -> {word, start, end, index, emphasis, color} | null
-  rk.activeCaption(t) -> {text, caption} | null
-  rk.safeZone('tiktok'|'ig'|'yt') -> {top,bottom,left,right,css}
-  rk.fitText(el, {pad, min})                        // auto-shrink to fit
-  rk.palette(imgUrlOrAssetId, n?) -> Promise<{dominant, vibrant, palette:[hex]}>
+window.rk (v9 director toolkit):
+  rk.version, rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
+  rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...), rk.seq(t, s, e)
+  rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
+  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.beat(t), rk.beatPulse(t)
+  rk.spectrum(t, band?), rk.beatNear(t, w?), rk.silenceAt(t), rk.bpm
+  rk.isSpeaking(t), rk.speechSegmentAt(t), rk.words(), rk.wordsAt(start, end)
+  rk.activeWord(t), rk.activeCaption(t)
+  rk.camera.{handheld,shake,zoomPunch,panTo,letterbox}, rk.shader(fragGLSL)
+  rk.rig.{blink,mouth,mouthStage,headBob,squash}
+  rk.safeZone('tiktok'|'ig'|'yt'), rk.fitText(el), rk.palette(url)
 
-Baked libraries (zero CDN latency — served from /opt/rk-libs by URL basename):
-three.min.js (r128 + three.module.js 0.160 + examples: GLTFLoader,
-DRACOLoader, EffectComposer, UnrealBloomPass, MeshSurfaceSampler,
-OrbitControls), gsap 3.12.5, d3 7.9, pixi.js 7.4, p5 1.9, matter.js 0.19
-(2D physics), lottie-web, rough.js (hand-drawn whiteboard), echarts 5.5,
-opentype.js (letter paths for morph/shatter), katex 0.16 (+fonts), prism.js
-(+ grammars), mermaid 10, preact + htm (component motion, rk.useCurrentFrame
-as the Remotion-style hook), flubber (shape morphing), tone.js (synth ->
-window.renderkitAudio), tsparticles, topojson-client, offline Tailwind
-Play runtime (tailwind.js).
-
-Offline assets: /opt/rk-geo/world-110m.json + countries/land-50m (Vox-style
-map zooms), /opt/rk-hdri/{studio-grey,warm-sunset,cool-blue}.hdr (Three.js
-studio lighting), /opt/rk-emoji (Twemoji 14 SVG), fonts incl. Noto Sans
-SC/Arabic/Devanagari/Bengali/Thai/Hebrew/JP/KR — international text never
-renders as tofu boxes.
-
-SFX pack (sfx://<name>, 90+ synthesized studio WAVs): whoosh-whip, whoosh-fast,
-whoosh-soft, whoosh-snap, whoosh-deep, whoosh-big, whoosh-blade, whoosh-wide,
-whoosh-air, whoosh-pan, whoosh-hit, swoosh-hit, swoosh-reverse, riser-3s,
-riser-2s, riser-15s, riser-5s, sub-boom, sub-boom-deep, sub-boom-short,
-sub-boom-cinema, impact-punch, impact-slam, impact-thud, timpani-hit,
-timpani-low, timpani-high, camera-shutter (1-4), shutter-double, click-tiny,
-click-soft, click-thock, tick, tick-tense, pop-small, pop-big, pop-bubble,
-cash-ding, cash-register, coin, coin-bag, ding-bright, ding-soft,
-bell-synthwave, typewriter (1-3), typewriter-return, paper-flip, paper-slide,
-paper-crinkle, glitch-zap (1-4), glitch-data, beep-error, beep-warning,
-alarm-classic, alarm-siren, vinyl-crackle, tape-hiss, swell-warm,
-swell-bright, swell-deep, heartbeat, ui-select, ui-hover, ui-confirm,
-sparkle, sparkle-trail, level-up, coin, stinger-broadcast, zap-sci-fi,
-laser-down, powerup, drum-kick, drum-snare, drum-hat, tom-boom, claps,
-brass-hit, brass-swell, air-bed, water-drip, water-drop, door-thunk,
-door-close, door-squeak, crickets, wind.
-
-# DETERMINISM GUARANTEES
-
-- Same job JSON + same seed => bit-for-bit identical video (no AI, no
-  templates, no wall-clock, no Math.random un-seeded access).
-- Math.random is re-seeded per frame from virtual time XOR job.seed —
-  parallel workers render identical sequences (no cross-worker seams).
-- Multi-runner chunked long-form (engine.chunked) splits a 5-30 min video
-  across N runners; engine/stitch.js losslessly concats + composes.
-
-# WHAT YOU GET BACK
-
-- progress/<id>.json — live stage/percent while rendering (poll raw GitHub)
-- done/<id>.json — full metadata + release URLs + QA report
-- Release: MP4/WebM/MOV/GIF + poster + thumbnails + contact-sheet.jpg +
-  .srt/.vtt/audio-mix.wav stems + QA report in the release body
-- webhook POST (HMAC-SHA256 signed with X-RK-Signature when
-  webhookSecret set)
-- optional R2/S3 mirror for >2 GB exports (publish.r2 / publish.s3)
-
-# STUDIO (browser UI)
-
-https://coreselfmastery.github.io/renderkit/ — paste a job JSON, press Render.
-Gallery: https://coreselfmastery.github.io/renderkit/gallery.html — every
-video the farm ever made, hover-to-preview, click to play/download.
-Relay (recommended for public deployments): deploy worker/relay.js to
-Cloudflare Workers — the browser never holds a token, the Worker writes
-queue/<id>.json with its own secret.
+Baked offline libs (/opt/rk-libs): Three.js r128 + module 0.160, GSAP 3.12.5,
+D3 7.9, Pixi.js 7.4, p5 1.9, Matter.js 0.19, lottie-web, Rough.js, ECharts 5.5,
+OpenType.js, KaTeX, Prism, Mermaid, Preact+HTM, Flubber, Tone.js, tsParticles,
+TopoJSON, Tailwind Play runtime.
+Baked offline assets: /opt/rk-geo, /opt/rk-hdri, /opt/rk-emoji, Noto CJK/Arabic/
+Indic/Thai/Hebrew/Korean/Japanese fonts, 90+ baked studio SFX WAVs, /opt/rk-models
+(Kokoro ONNX + voices bin, Silero VAD, faster-whisper base, WhisperX en align).
 
 # ERROR MODES
-
-- preflight fails in <3 s with page errors / blank frames / dead asset URLs
-  (HEAD probe) — fix your HTML or asset URLs and resubmit.
-- failed/<id>.json + the render.log artifact carry the exact reason.
+- preflight fails in <3s with page errors / blank frames / dead asset URLs.
+- failed/<id>.json + render.log artifact carry the exact reason.

@@ -51,7 +51,7 @@ function buildMixInputs(job, dur) {
   const a = job.audio || {};
   const tracks = [];
   for (const t of a.vo || []) {
-    tracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), end: clamp(t.end, t.start + 1e9, dur, dur), volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0), kind: 'vo' });
+    tracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), end: t.end != null ? clamp(t.end, 0, dur, dur) : dur, volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0), kind: 'vo' });
   }
   const bgm = (a.bgm || []).slice().sort((x, y) => (x.start || 0) - (y.start || 0));
   for (let i = 0; i < bgm.length; i++) {
@@ -321,11 +321,21 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     (bpm ? bpm + ' bpm · ' + downbeats.length + ' downbeat(s) · ' : '') +
     silences.length + ' silence(s)' + (spectrum ? ' · 16-band spectrum' : ''));
 
+  const sp = job && job.__speech;
+  const speechSegments = (sp && Array.isArray(sp.speechSegments) && sp.speechSegments.length)
+    ? sp.speechSegments
+    : [];
+  const finalSilences = (sp && Array.isArray(sp.silences) && sp.silences.length)
+    ? sp.silences
+    : silences;
   return {
     fps, frames: totalFrames,
     energy, bass, mid, high, beat, beatPulse,
     spectrum: spectrum || null,
-    beats, downbeats, bpm, silences
+    beats, downbeats, bpm,
+    silences: finalSilences,
+    speechSegments,
+    speechEngine: sp ? sp.engine : null
   };
 }
 

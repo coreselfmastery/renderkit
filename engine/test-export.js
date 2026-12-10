@@ -333,6 +333,131 @@ function testFrontendModules() {
   console.log('PASS [6/6] frontend design.js custom dimensions & timeline parity check');
 }
 
+
+async function testV9SpeechAndBugfixes() {
+  const speech = require('./src/speech');
+  const { MAX_DURATION } = require('./src/util');
+  const { ASPECTS, outputSpec } = require('./src/render');
+  const { RK_HELPERS } = require('./src/runtime');
+
+  // 1) Duration & Aspects unlocked
+  assert.strictEqual(MAX_DURATION, 14400, 'Expected MAX_DURATION to be 14400 (4h)');
+  ['16:9', '9:16', '1:1', '4:5', '3:4', '21:9', '2:1', 'custom'].forEach((a) => {
+    assert(ASPECTS.includes(a), 'ASPECTS missing ' + a);
+  });
+  const spec34 = outputSpec({ output: { aspect: '3:4', resolution: '1080p', fps: 30 } });
+  assert.strictEqual(spec34.width, 1080);
+  assert.strictEqual(spec34.height, 1440);
+
+  // 2) Kokoro catalog & parser
+  assert(Array.isArray(speech.KOKORO_VOICES) && speech.KOKORO_VOICES.length >= 50, 'Expected 50+ Kokoro voices');
+  assert.strictEqual(speech.isKokoroSrc('kokoro:af_heart:Hello world'), true);
+  assert.strictEqual(speech.isKokoroSrc('tts:Hello world'), false);
+
+  const p1 = speech.parseKokoroSrc('kokoro:af_heart:0.65+am_michael:0.35@1.15:Hello world!');
+  assert.strictEqual(p1.voice, 'af_heart:0.65+am_michael:0.35');
+  assert(Math.abs(p1.speed - 1.15) < 0.001, 'Speed should parse 1.15');
+  assert.strictEqual(p1.text, 'Hello world!');
+
+  const pMulti = speech.parseKokoroSrc('kokoro:multi:[af_heart]Hi! [am_michael]Hello!');
+  assert.strictEqual(pMulti.voice, 'multi');
+  assert.strictEqual(pMulti.text, '[af_heart]Hi! [am_michael]Hello!');
+
+  // 3) Silero VAD / FFmpeg fallback + VAD jumpcut + WhisperX knownText alignment fallback
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-v9-speech-'));
+  try {
+    const wavPath = path.join(tmp, 'speech_gap.wav');
+    // Build a 3.6s wav: 1.0s tone -> 1.6s silence -> 1.0s tone
+    runFfmpeg([
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1.0',
+      '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=1.6',
+      '-f', 'lavfi', '-i', 'sine=frequency=520:duration=1.0',
+      '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[out]',
+      '-map', '[out]', '-ar', '24000', '-ac', '1', wavPath
+    ]);
+    const vad = speech.runVad(wavPath, { minSilenceMs: 400 }, () => {});
+    assert(vad && Array.isArray(vad.speechSegments) && vad.speechSegments.length >= 1, 'Expected speechSegments from VAD');
+    assert(Array.isArray(vad.silences) && vad.silences.length >= 1, 'Expected silence gap detected in VAD');
+
+    const aligned = speech.transcribeAndAlign(wavPath, {
+      knownText: 'Stop installing local tools today',
+      language: 'en',
+      vad: true
+    }, () => {});
+    assert(aligned && aligned.words.length === 5, 'Expected 5 aligned words, got ' + (aligned && aligned.words.length));
+    for (let i = 1; i < aligned.words.length; i++) {
+      assert(aligned.words[i].start >= aligned.words[i - 1].start, 'Words must be monotonic');
+    }
+
+    const cutOut = path.join(tmp, 'cut.wav');
+    const cutRes = speech.applyVadJumpCut(wavPath, vad, { minSilenceMs: 400, padMs: 50 }, cutOut, () => {});
+    assert(cutRes && fs.existsSync(cutOut) && cutRes.removedSec > 0.5, 'Expected VAD jumpcut to trim middle silence');
+    assert(typeof cutRes.remapTime === 'function' && cutRes.remapTime(3.0) < 3.0, 'Expected remapTime to compress post-cut times');
+
+    const caps = speech.groupWordsToCaptions(aligned.words, 2);
+    assert(caps.length === 3, 'Expected 5 words grouped by 2 into 3 captions');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // 4) Runtime v9 speech helpers (rk.isSpeaking, rk.speechSegmentAt, rk.words, rk.wordsAt)
+  let rTime = 0.7;
+  const rSb = {
+    Math, Number, String, Array, Object, Boolean, JSON, Promise, console, document: { querySelectorAll: () => [] },
+    renderkit: {
+      job: {
+        words: [
+          { word: 'Zero', start: 0.2, end: 0.6, emphasis: true },
+          { word: 'setup', start: 0.6, end: 1.0, emphasis: false }
+        ],
+        captions: [{ start: 0.2, end: 1.0, text: 'Zero setup' }]
+      },
+      duration: 5,
+      fps: 30,
+      time: () => rTime,
+      speech: {
+        engine: 'whisperx',
+        language: 'en',
+        speechSegments: [{ start: 0.2, end: 1.1 }],
+        silences: [{ start: 1.1, end: 2.5 }]
+      },
+      audio: {
+        energy: () => 0.5, bass: () => 0.4, mid: () => 0.3, high: () => 0.2,
+        beat: () => 0, beatPulse: () => 0, spectrum: () => 0.3,
+        beats: [], silences: [{ start: 1.1, end: 2.5 }],
+        speechSegments: [{ start: 0.2, end: 1.1 }], bpm: 120
+      }
+    }
+  };
+  rSb.window = rSb;
+  vm.runInNewContext(RK_HELPERS, rSb);
+  assert.strictEqual(rSb.rk.version, '9', 'Expected rk.version === 9');
+  assert.strictEqual(rSb.rk.isSpeaking(0.7), true, 'Expected rk.isSpeaking(0.7) === true');
+  assert.strictEqual(rSb.rk.isSpeaking(1.8), false, 'Expected rk.isSpeaking(1.8) === false');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(rSb.rk.speechSegmentAt(0.7))), { start: 0.2, end: 1.1, index: 0 });
+  assert.strictEqual(rSb.rk.words().length, 2);
+  assert.strictEqual(rSb.rk.wordsAt(0.55, 0.95).length, 2);
+
+  // 5) Fixed static bugs verification (compose.js squeezeh trim & kenBurns li.end, audio-dsp vo clamp, relay Buffer guard)
+  const composeSrc = fs.readFileSync(path.join(__dirname, 'src/compose.js'), 'utf8');
+  assert(!composeSrc.includes("' squeezeh'"), 'compose.js still contains leading-space squeezeh typo');
+  assert(composeSrc.includes('li.end - start'), 'compose.js kenBurns should use li.end - start (not out-of-scope end)');
+  const dspSrc = fs.readFileSync(path.join(__dirname, 'src/audio-dsp.js'), 'utf8');
+  assert(!dspSrc.includes('t.start + 1e9'), 'audio-dsp.js still has inverted vo end clamp');
+  const relaySrc = fs.readFileSync(path.join(__dirname, '../worker/relay.js'), 'utf8');
+  assert(!/[^a-zA-Z0-9_]Buffer.from/.test(relaySrc) || relaySrc.includes("typeof Buffer !== 'undefined'"), 'relay.js needs CF Worker Buffer guard');
+
+  // 6) Verify preview-runtime.js synced & v9 example + schema valid
+  const pr = fs.readFileSync(path.join(__dirname, '../docs/preview-runtime.js'), 'utf8');
+  assert(pr.includes('isSpeaking'), 'docs/preview-runtime.js missing v9 isSpeaking — regenerate via scripts/gen-preview-runtime.js');
+  const v9Ex = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/v9-kokoro-whisperx-vad.json'), 'utf8'));
+  assert(v9Ex.speech && v9Ex.audio && v9Ex.audio.vo[0].src.startsWith('kokoro:'), 'v9 example incomplete');
+  JSON.parse(fs.readFileSync(path.join(__dirname, '../schema/renderkit-job.schema.json'), 'utf8'));
+
+  console.log('PASS [7/7] v9 Kokoro/WhisperX/faster-whisper/Silero VAD, runtime v9 helpers & bugfix regressions');
+}
+
 (async function main() {
   const target = process.argv[2];
   if (target) {
@@ -343,6 +468,7 @@ function testFrontendModules() {
   testTimelineAndEngineFixes();
   testExportsWithFfmpeg();
   testFrontendModules();
+  await testV9SpeechAndBugfixes();
   console.log('ALL EXPORT STABILITY & QA TESTS PASSED.');
 })().catch((e) => {
   console.error('TEST FAILED:', e);

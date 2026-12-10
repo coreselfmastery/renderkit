@@ -53,7 +53,8 @@ export default {
       const repo = env.OWNER + '/' + env.REPO;
       const path = '/repos/' + repo + '/contents/queue/' + encodeURIComponent(id) + '.json';
       // 3) write via the GitHub contents API
-      const payload = Buffer.from(JSON.stringify(job, null, 2)).toString('base64');
+      const rawJson = JSON.stringify(job, null, 2);
+      const payload = typeof Buffer !== 'undefined' ? Buffer.from(rawJson).toString('base64') : btoa(unescape(encodeURIComponent(rawJson)));
       let sha = null;
       const head = await gh(env, 'GET', path);
       if (head && head.sha) sha = head.sha; // overwrite in-flight same-id job

@@ -66,6 +66,7 @@ window.RKPreview = (function () {
   /* ---------- scene doc builder ---------- */
   function buildSceneDoc(html, job) {
     const runtime = window.__RK_RUNTIME_SRC__ || '';
+    const helpers = window.__RK_HELPERS_SRC__ || '';
     const payload = {
       job: job || {},
       assets: Object.fromEntries((job && job.assets || []).map((a) => [a.id, a.url])),
@@ -77,8 +78,12 @@ window.RKPreview = (function () {
     const boot =
       '<script>' + runtime + '</scr' + 'ipt>' +
       '<script>window.renderkit = JSON.parse(decodeURIComponent("' + payloadEnc + '"));' +
+      'window.renderkit.version = "9";' +
       'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
-      'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };</scr' + 'ipt>';
+      'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };' +
+      'if(window.__RK__){window.__RK__.fps=' + Number(st.fps || 30) + ';window.__RK__.duration=' + Number(st.dur || 0) + ';}' +
+      'window.renderkit.audio = window.renderkit.audio || { energy:function(){return 0}, bass:function(){return 0}, mid:function(){return 0}, high:function(){return 0}, beat:function(){return 0}, beatPulse:function(){return 0}, spectrum:function(){return 0}, beats:[], silences:[], speechSegments:[], bpm:120 };</scr' + 'ipt>' +
+      (helpers ? '<script>' + helpers.replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>' : '');
     let doc = String(html || '');
     if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot);
     else if (/<html[^>]*>/i.test(doc)) doc = doc.replace(/<html([^>]*)>/i, '<html$1><head>' + boot + '</head>');
@@ -244,6 +249,27 @@ window.RKPreview = (function () {
     const a = st.job.audio;
     const mk = (track, kind) => {
       try {
+        const rawSrc = String(track.src || '').trim();
+        if (/^(kokoro:|tts(?:-[a-z-]+)?:)/i.test(rawSrc)) {
+          const textOnly = rawSrc.replace(/^kokoro:(?:[a-z0-9_+.:@-]+:)?/i, '').replace(/^tts(?:-[a-z-]+)?:/i, '').trim();
+          st.audio.push({
+            kind, src: rawSrc, syntheticSpeech: textOnly,
+            start: Number(track.start || 0), dur: Math.max(0.8, textOnly.split(/\s+/).length / 2.7),
+            volume: track.volume == null ? 1 : Number(track.volume),
+            el: { paused: true, pause() {}, play: async () => {} }
+          });
+          return;
+        }
+        if (/^(sfx|synth|bgm):/i.test(rawSrc)) {
+          st.audio.push({
+            kind, src: rawSrc, sfxSynth: rawSrc,
+            start: kind === 'sfx' ? (track.at || 0) : (track.start || 0),
+            at: track.at || 0,
+            volume: track.volume == null ? (kind === 'bgm' ? 0.25 : 0.8) : Number(track.volume),
+            el: { paused: true, pause() {}, play: async () => {} }
+          });
+          return;
+        }
         const el = new Audio();
         el.preload = 'auto';
         el.src = track.src;
@@ -287,6 +313,14 @@ window.RKPreview = (function () {
               if (t > item.start + item.dur) { if (!el.paused) el.pause(); continue; }
             }
           } else if (!el.paused) el.pause();
+        } else if (item.sfxSynth && lastT != null && item.kind === 'sfx') {
+          if (item.at > lastT && item.at <= t && window.RKSfx && RKSfx.play) {
+            RKSfx.play(item.sfxSynth, clamp(item.volume, 0, 1));
+          }
+        } else if (item.syntheticSpeech) {
+          if (lastT != null && item.start > lastT && item.start <= t && window.RK_APIS && RK_APIS.speakPreview) {
+            RK_APIS.speakPreview(item.syntheticSpeech);
+          }
         } else if (item.kind === 'vo') {
           if (t >= item.start && t <= item.start + (item.dur || 1e9)) {
             if (el.paused && st.playing) { el.currentTime = clamp(t - item.start, 0, item.dur || 1e9); el.play().catch(() => {}); }
@@ -305,6 +339,7 @@ window.RKPreview = (function () {
 
   function stopAudio() {
     st.audio.forEach((i) => { try { i.el.pause(); } catch (e) {} });
+    try { if (window.RK_APIS && RK_APIS.stopSpeak) RK_APIS.stopSpeak(); } catch (e) {}
   }
 
   /* ---------- clock ---------- */

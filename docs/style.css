@@ -489,3 +489,69 @@ header { box-shadow: 0 4px 24px rgba(0, 0, 0, .28); }
   .v8-insp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-actions-pill { padding: 4px 9px; font-size: 11px; }
 }
+
+
+/* RenderKit v9 — AI-Agent Zero-Install Hero + Kokoro 54-Voice Studio + Speech AI */
+.v9-agent-hero {
+  background: linear-gradient(135deg, rgba(124,92,255,.16), rgba(34,211,167,.10) 60%, rgba(124,92,255,.06));
+  border: 1px solid rgba(124,92,255,.42);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.v9-agent-hero h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.v9-agent-hero p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 780px;
+}
+.v9-hero-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vo-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 6px;
+  max-height: 185px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.vo-swatch {
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: inherit;
+}
+.vo-swatch:hover { border-color: var(--accent2); }
+.vo-swatch.active { border-color: var(--accent); background: rgba(124,92,255,.18); }
+.vo-swatch b { font-size: 11.5px; }
+.vo-swatch span { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v9-speech-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(34,211,167,.3);
+  background: rgba(34,211,167,.05);
+}

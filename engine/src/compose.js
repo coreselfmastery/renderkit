@@ -49,7 +49,7 @@ const VO_FX = {
 };
 
 const BLENDS = ['screen', 'add', 'multiply', 'overlay', 'softlight', 'hardlight', 'colordodge', 'lighten', 'darken', 'difference', 'exclusion', 'normal'];
-const XFADES = ['fade', 'dissolve', 'wipeleft', 'wiperight', 'wipeup', 'wipedown', 'slideleft', 'slideright', 'slideup', 'slidedown', 'circlecrop', 'rectcrop', 'distance', 'fadeblack', 'fadewhite', 'radial', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown', 'circleopen', 'circleclose', 'vertclose', 'vertopen', 'horzclose', 'horzopen', 'dissolve', 'pixelize', 'diagtl', 'diagtr', 'diagbl', 'diagbr', 'hlslice', 'hrslice', 'vuslice', 'vdslice', 'hblur', 'fadegrays', 'hlwind', 'hrwind', 'vwipe', 'wipetl', 'wipetr', 'wipebl', 'wipebr', ' squeezeh', 'squeezev', 'zoomin'];
+const XFADES = ['fade', 'dissolve', 'wipeleft', 'wiperight', 'wipeup', 'wipedown', 'slideleft', 'slideright', 'slideup', 'slidedown', 'circlecrop', 'rectcrop', 'distance', 'fadeblack', 'fadewhite', 'radial', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown', 'circleopen', 'circleclose', 'vertclose', 'vertopen', 'horzclose', 'horzopen', 'dissolve', 'pixelize', 'diagtl', 'diagtr', 'diagbl', 'diagbr', 'hlslice', 'hrslice', 'vuslice', 'vdslice', 'hblur', 'fadegrays', 'hlwind', 'hrwind', 'vwipe', 'wipetl', 'wipetr', 'wipebl', 'wipebr', 'squeezeh', 'squeezev', 'zoomin'];
 
 function srtTime(sec) {
   const s = Math.max(0, Number(sec) || 0);
@@ -549,7 +549,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
         const kb = typeof L.kenBurns === 'string' ? { preset: L.kenBurns } : (L.kenBurns || {});
         const preset = kb.preset || 'push-in';
         const maxZ = clamp(kb.scale, 1.02, 2.5, 1.18);
-        const frames = Math.max(2, Math.round((end - start) * fps));
+        const frames = Math.max(2, Math.round((li.end - start) * fps));
         const rate = (maxZ - 1) / frames;
         let zExpr = 'min(1+' + rate.toFixed(6) + '*on,' + maxZ.toFixed(4) + ')';
         let xExpr = '(iw-iw/zoom)/2', yExpr = '(ih-ih/zoom)/2';

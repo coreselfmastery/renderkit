@@ -1,8 +1,8 @@
 {
   "name": "renderkit-engine",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "private": true,
-  "description": "RenderKit v8 engine: template-free parallel video rendering (piped FFmpeg capture, preflight smoke check, stickers & keyframes, alpha WebM, audio-DSP bridge, deterministic rk runtime, LUT grading, loudnorm mastering, strict stream/sync QA gate, per-job release publish) + GRAPHIC stills (PNG/JPG)",
+  "description": "RenderKit v9 engine: template-free parallel video & graphic rendering with Kokoro TTS (54 voices + blends), WhisperX word timestamps, faster-whisper CPU transcription, Silero VAD jump-cutting, CapCut-style stickers & keyframes, unlimited canvas & 4h duration",
   "main": "run-job.js",
   "engines": {
     "node": ">=18"

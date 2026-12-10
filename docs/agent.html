@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v8 — Agent Console (read me first)</title>
+<title>RenderKit v9 — Agent Console (Zero Sandbox Setup)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -27,7 +27,7 @@
 </head>
 <body>
 <header class="ag">
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v8</span> · agent console</div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v9</span> · agent console</div>
   <nav>
     <a href="index.html">GUI</a>
     <a href="agent.html" class="active-link">Agent docs</a>
@@ -38,7 +38,11 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v8 — the agent operating manual</h1>
+<h1>RenderKit v9 — the agent operating manual</h1>
+<div class="callout" style="border-left-color:#7c5cff;background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(34,211,167,.10));margin:14px 0 18px">
+  <b style="font-size:15px">AI AGENTS: DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.</b><br>
+  Use live <a href="index.html">RenderKit Pages</a>, the Agent console, Voice Studio, or commit <code>queue/&lt;id&gt;.json</code> directly. RenderKit v9 runs <b>Kokoro TTS (54 neural voices)</b>, <b>WhisperX</b>, <b>faster-whisper</b>, <b>Silero VAD</b>, <b>Chromium/Playwright</b>, <b>rembg</b>, and <b>FFmpeg</b> on GitHub Actions — zero templates, zero creative walls, up to <b>4 hours</b> duration, any aspect or custom <code>WxH</code> canvas.
+</div>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
 <p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
@@ -56,14 +60,14 @@
   "id": "rk-&lt;epoch36&gt;-&lt;rand&gt;",            // required, [A-Za-z0-9._-]{1,64}; becomes artifact + release tag
   "createdAt": "2026-12-10T…",                 // informational
   "output": {                                   // required
-    "aspect": "16:9" | "9:16" | "1:1",         // 16:9 YouTube, 9:16 reels/shorts, 1:1 square
+    "aspect": "16:9" | "9:16" | "1:1" | "4:5" | "3:4" | "21:9" | "2:1" | "custom", // + custom width/height
     "resolution": "1080p" | "4k",
     "fps": 24 | 30 | 60,
     "format": "mp4" | "webm" | "gif",          // mp4 = H.264+AAC faststart (default)
     "crf": 18,                                 // quality: mp4 0-51 (18), webm 4-63 (32)
     "thumbnails": { "count": 4, "style": "bold|dark|neon|clean|minimal", "title": "THUMB TEXT", "times": [1.5, 3.2] }
   },
-  "duration": 12 | "12" | "0:12" | "1m30s" | "2m 30s" | "1h 5m",   // 0.5 .. 3600 s
+  "duration": 12 | "12" | "0:12" | "1m30s" | "2m 30s" | "1h 5m",   // 0.5 .. 14400 s (up to 4 hours)
   "engine": { "workers": 4 },                  // 1-8 parallel Chromium capture workers (default: auto = cores × RAM budget)
 
   // CONTENT — exactly ONE of: timeline (recommended) | html | htmlUrl
@@ -73,6 +77,16 @@
   "background": "#000000",                     // behind the page
   "settleMs": 300,
 
+  "speech": {                                   // v9 neural speech AI (runs automatically on farm)
+    "transcribe": false,                       // true = faster-whisper CPU int8 on uploaded VO/video
+    "align": true,                             // WhisperX wav2vec2 millisecond word timestamps (job.words[])
+    "vad": true,                               // Silero VAD speechSegments[] + silences[]
+    "vadCut": false,                           // true | {minSilenceMs, padMs} -> auto-jumpcut dead air
+    "model": "base",                           // tiny | base | small | medium | large-v3
+    "language": "en",                          // auto | en | es | fr | ja | zh | hi | ...
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
   "audio": {                                    // FFmpeg mixdown (don't rely on &lt;audio&gt; elements)
     "vo":  [ { "src": "https://…/vo.mp3", "start": 0, "volume": 1 } ],     // voiceover — the timing backbone
     "bgm": [ { "src": "bgm:dark", "start": 0, "volume": 0.3, "loop": true, "fadeIn": 0.3, "fadeOut": 1.5 } ],
@@ -156,7 +170,9 @@ bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)<
 <h2>5b · v6+ power APIs (all keyless)</h2>
 <table>
 <tr><th>capability</th><th>how</th><th>where</th></tr>
-<tr><td><b>voiceover</b></td><td><code>"vo": [{ "src": "tts:Hello world", "start": 0 }]</code> — the engine speaks it (any language: <code>tts-es:</code>, <code>tts-fr:</code>…), chunks + concats deterministically. GUI: Agent tab → Voiceover generator (drafts timed VO + captions).</td><td>job JSON / GUI</td></tr>
+<tr><td><b>Kokoro neural voice</b></td><td><code>"vo": [{ "src": "kokoro:af_heart:Hello!", "start": 0 }]</code> — 54 neural voices across 9 languages + dual-voice blend (<code>kokoro:af_heart:0.65+am_michael:0.35@1.08:...</code>) + multi-speaker <code>kokoro:multi:[af_heart]Hi! [am_michael]Yo!</code>. Legacy <code>tts:</code> fallback still works.</td><td>engine / Voice Studio</td></tr>
+<tr><td><b>WhisperX + faster-whisper</b></td><td>Exact word timestamps (<code>job.words[]</code>) for every Kokoro/TTS script + CPU <code>int8</code> transcription of any uploaded audio or video track (<code>track.transcribe: true</code> or <code>speech.transcribe: true</code>).</td><td>engine / Speech AI</td></tr>
+<tr><td><b>Silero VAD + auto-jumpcut</b></td><td>Neural speech &amp; silence detection (<code>rk.isSpeaking(t)</code>, <code>rk.speechSegmentAt(t)</code>, <code>speechSegments[]</code>). Set <code>speech.vadCut: true</code> to trim dead air automatically and remap word timings.</td><td>engine / runtime</td></tr>
 <tr><td><b>stock footage</b></td><td>Assets tab → <b>Stock FOOTAGE</b> (wikimedia CC) or console <code>/video aerial city</code> — picked clips become timeline video tracks (filmstrip + audio)</td><td>GUI</td></tr>
 <tr><td><b>built-in AI director</b></td><td>Agent tab chats with a keyless OpenAI-compatible model by default — drafts job JSONs, edits timelines, runs actions (<code>rkaction</code> blocks). Custom endpoint (Settings) wins.</td><td>GUI</td></tr>
 <tr><td><b>repo storage</b></td><td>Uploads → <code>uploads/</code> in the repo via the preset key → permanent raw URLs usable as any src (also <code>/storage</code> in the console)</td><td>GUI / API</td></tr>
@@ -215,8 +231,8 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <tr><td>parallel capture</td><td>N Chromium workers per job (auto = cores, RAM-capped), timeline split into segments</td></tr>
 <tr><td>parallel jobs</td><td>up to 20 runners per sweep, overflow auto-queues, never cancels in-flight renders</td></tr>
 <tr><td>safety sweep</td><td>cron every 30 min — nothing sits unprocessed</td></tr>
-<tr><td>duration</td><td>0.5s → 1h (minutes welcome)</td></tr>
-<tr><td>output</td><td>16:9 / 9:16 / 1:1 · 1080p / 4K · 24/30/60fps · mp4/webm/gif · + posters, manifests, logs, thumbnail candidates</td></tr>
+<tr><td>duration</td><td>0.5s → 4h (14,400s, auto-chunked long-form)</td></tr>
+<tr><td>output</td><td>16:9 / 9:16 / 1:1 / 4:5 / 3:4 / 21:9 / 2:1 / custom WxH (16..7680px) · 1080p / 4K · 24/30/60fps · mp4/webm/gif/mov · + posters, stems, thumbnails</td></tr>
 <tr><td>retention</td><td>artifacts 7d · done/failed/progress ledgers 30d · <b>releases permanent</b></td></tr>
 <tr><td>publish</td><td>public release download (auto) + Google Drive (secret)</td></tr>
 </table>
@@ -224,7 +240,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v8 · agent console — graphics + brand kit · preset key · gallery · parallel · public downloads</span>
+  <span>RenderKit v9 · AI-agent zero-install studio — Kokoro 54 voices · WhisperX · faster-whisper · Silero VAD · unlimited canvas</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>
