@@ -1,9 +1,16 @@
 {
   "id": "rk-v7-launch-graphic",
-  "stage": "capture",
-  "percent": 62,
-  "updatedAt": "2026-12-10T15:52:42.268Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T15:52:52.930Z",
   "framesDone": 2,
   "framesTotal": 3,
-  "note": "slide 2/3"
+  "note": "slide 2/3",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-launch-graphic/rk-v7-launch-graphic-03.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-launch-graphic"
 }
