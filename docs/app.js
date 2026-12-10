@@ -1,4 +1,4 @@
-/* RenderKit v3 — agent-first GUI (vanilla JS, no dependencies)
+/* RenderKit v4 — agent-first GUI (vanilla JS, no dependencies)
  * v3: timeline JSON jobs, synth SFX names, stock+AI asset panel, live render
  * progress (progress/*.json), public release downloads, agentic console with
  * local commands + rkaction protocol. Keyless everything. */
@@ -1175,7 +1175,7 @@ function localBuilder(desc) {
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent — an agentic video-director harness for RenderKit v3 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
+  'You are RenderKit Agent — an agentic video-director harness for RenderKit v4 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
   'RENDER FACTS: jobs render via GitHub Actions (keyless); every finished video gets a PUBLIC release download URL; live progress lands in progress/<id>.json in the repo. The repo owner/repo is in window.RK_CONFIG of the page you run on.\n' +
   'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
   'TRACK TYPES: image (src | search{query,source:openverse|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src,trim,speed), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo.\n' +

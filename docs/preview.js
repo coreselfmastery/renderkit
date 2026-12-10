@@ -1,4 +1,4 @@
-/* RenderKit v2 — preview player.
+/* RenderKit v4 — preview player.
  * Scene mode: renders the form's HTML inside an iframe driven by the SAME
  * virtual-clock runtime as the render engine (docs/preview-runtime.js is
  * generated from engine/src/runtime.js), so play / pause / seek are exact.

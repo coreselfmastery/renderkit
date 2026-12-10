@@ -1,4 +1,4 @@
-/* RenderKit v3 — docs/sfx.js
+/* RenderKit v4 — docs/sfx.js
  * Browser (WebAudio) synthesis for the engine's synth sound names, so the
  * GUI preview plays "sfx:whoosh" / "bgm:dark" exactly like the render farm.
  * Mirrors engine/src/sfx.js recipes (same names, same durations).

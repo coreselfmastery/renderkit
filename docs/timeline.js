@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * timeline.js — RenderKit v3 timeline compiler.
+ * timeline.js — RenderKit v4 timeline compiler.
  *
  * Turns a declarative multi-track timeline JSON (job.timeline) into a complete
  * HTML document that runs under RenderKit's virtual clock — the SAME engine

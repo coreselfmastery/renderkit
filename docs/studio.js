@@ -1,4 +1,4 @@
-/* RenderKit v3 — docs/studio.js
+/* RenderKit v4 — docs/studio.js
  * Studio tab: multi-track timeline JSON editor + style presets + track
  * templates + live virtual-clock preview (same engine compiler as the farm).
  */
