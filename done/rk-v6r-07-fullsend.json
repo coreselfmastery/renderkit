@@ -1,0 +1,301 @@
+{
+  "id": "rk-v6r-07-fullsend",
+  "notes": "Full Send — 0 to 100% · whip cuts (v6 reel pack 7/10)",
+  "duration": "10s",
+  "background": "#12060e",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "FULL SEND"
+    }
+  },
+  "timeline": {
+    "background": "#12060e",
+    "parallax": 1,
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "t": 6.2,
+          "zoom": 1,
+          "x": 0,
+          "y": 0,
+          "ease": "inout"
+        },
+        {
+          "t": 10,
+          "zoom": 1.07,
+          "x": -0.02,
+          "y": 0.01,
+          "ease": "inout"
+        }
+      ]
+    },
+    "fx": {
+      "grain": 0.06,
+      "vignette": 0.5
+    },
+    "tracks": [
+      {
+        "type": "shape",
+        "shape": "rect",
+        "start": 0,
+        "end": 10,
+        "style": {
+          "color": "#1c060f",
+          "x": 0.5,
+          "y": 0.5,
+          "w": 1,
+          "h": 1,
+          "opacity": 0.6
+        }
+      },
+      {
+        "type": "text",
+        "text": "ZERO TO FULL SEND",
+        "start": 0.3,
+        "end": 2.7,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "FULL",
+          "SEND"
+        ],
+        "style": {
+          "size": 8.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "caps": true,
+          "stroke": "#000"
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 100,
+        "start": 3,
+        "end": 5.8,
+        "suffix": "%",
+        "format": "smart",
+        "pop": true,
+        "style": {
+          "size": 16,
+          "color": "#ff3355",
+          "y": 0.48
+        }
+      },
+      {
+        "type": "text",
+        "text": "MAX VELOCITY",
+        "start": 6.6,
+        "end": 9.3,
+        "kinetic": "focus",
+        "stagger": 0.14,
+        "hold": 0.2,
+        "style": {
+          "size": 11,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.62,
+          "caps": true
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "underline",
+        "start": 6.6,
+        "end": 9.3,
+        "style": {
+          "color": "#ff3355",
+          "x": 0.5,
+          "y": 0.7,
+          "w": 0.5
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.42,
+        "loop": true,
+        "__synth": "dark"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-swoosh.wav",
+        "at": 0.35,
+        "volume": 0.6,
+        "__synth": "swoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-airhorn.wav",
+        "at": 2.4,
+        "volume": 0.4,
+        "__synth": "airhorn"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-swoosh.wav",
+        "at": 4.6,
+        "volume": 0.6,
+        "__synth": "swoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-downer.wav",
+        "at": 6.15,
+        "volume": 0.5,
+        "__synth": "downer"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-impact.wav",
+        "at": 9.1,
+        "volume": 0.75,
+        "__synth": "impact"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 2.95,
+        "type": "flash",
+        "dur": 0.22,
+        "color": "#ffffff"
+      },
+      {
+        "at": 6.2,
+        "type": "ink",
+        "dur": 0.3,
+        "color": "#000000"
+      },
+      {
+        "at": 6.35,
+        "type": "flash",
+        "dur": 0.2,
+        "color": "#ff3355"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.7,
+      "text": "zero to full send"
+    },
+    {
+      "start": 3,
+      "end": 5.8,
+      "text": "one hundred percent"
+    },
+    {
+      "start": 6.6,
+      "end": 9.3,
+      "text": "max velocity"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.042
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v6r-07-fullsend.json",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.42,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-swoosh.wav",
+        "at": 0.35,
+        "volume": 0.6
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-airhorn.wav",
+        "at": 2.4,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-swoosh.wav",
+        "at": 4.6,
+        "volume": 0.6
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-downer.wav",
+        "at": 6.15,
+        "volume": 0.5
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-07-fullsend/.media/sfx-sfx-impact.wav",
+        "at": 9.1,
+        "volume": 0.75
+      }
+    ]
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 26805,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T13:10:11.687Z",
+  "runId": 48553001627,
+  "release": {
+    "tag": "rk-rk-v6r-07-fullsend",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-07-fullsend",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.vtt"
+  ],
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 3231984,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 49.2,
+      "blackPct": 0.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
