@@ -2,8 +2,16 @@
   "id": "rk-v3-08-aibubble",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:36:10.084Z",
+  "updatedAt": "2026-12-10T05:42:54Z",
   "note": "resolving timeline media (stock/AI/images/videos)",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-08-aibubble"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/rk-v3-08-aibubble.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/rk-v3-08-aibubble-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-08-aibubble",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-08-aibubble/rk-v3-08-aibubble.mp4"
 }
