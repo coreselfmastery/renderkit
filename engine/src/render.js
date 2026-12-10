@@ -108,7 +108,7 @@ async function injectCaptions(page, job, spec) {
 }
 
 /** capture one contiguous frame range [start,end) in its own browser. */
-async function captureSegment({ job, spec, html, framesDir, seg, log, tag, duration, fps }) {
+async function captureSegment({ job, spec, html, framesDir, seg, log, tag, duration, fps, onFrame }) {
   const { chromium } = require('playwright');
   const total = Math.max(1, Math.round(duration * fps));
   const segLen = seg.end - seg.start;
@@ -178,6 +178,7 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
       }
       if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
       const done = i - seg.start + 1;
+      if (onFrame) onFrame();
       if (done % Math.max(30, Math.round(fps)) === 0 || i === seg.end - 1) {
         log(tag + ' frame ' + done + '/' + segLen + ' (t=' + t.toFixed(2) + 's)');
       }
@@ -192,7 +193,7 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
   }
 }
 
-async function captureFrames({ job, framesDir, log }) {
+async function captureFrames({ job, framesDir, log, onProgress }) {
   const spec = outputSpec(job);
   const fps = spec.fps;
   const duration = clamp(parseDuration(job.duration), 0.5, 3600, 6);
@@ -209,11 +210,16 @@ async function captureFrames({ job, framesDir, log }) {
       ' -> ' + spec.width + 'x' + spec.height + ', ' + fps + 'fps, ' + total + ' frames, ' + duration + 's');
 
   const t0 = Date.now();
+  let capturedSoFar = 0;
+  const onFrame = () => {
+    capturedSoFar++;
+    if (onProgress) onProgress(capturedSoFar / total, capturedSoFar, total);
+  };
   if (segments.length === 1) {
-    await captureSegment({ job, spec, html, framesDir, seg: segments[0], log, tag: '[cap]', duration, fps });
+    await captureSegment({ job, spec, html, framesDir, seg: segments[0], log, tag: '[cap]', duration, fps, onFrame });
   } else {
     const results = await Promise.all(segments.map((seg) =>
-      captureSegment({ job, spec, html, framesDir, seg, log, tag: '[cap w' + seg.w + ']', duration, fps })
+      captureSegment({ job, spec, html, framesDir, seg, log, tag: '[cap w' + seg.w + ']', duration, fps, onFrame })
         .catch((e) => { e.__seg = seg.w; throw e; })
     ));
     const captured = results.reduce((a, b) => a + b, 0);

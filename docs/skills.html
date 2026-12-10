@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RenderKit v3 — Editing skills for AI agents</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display:block; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--border2); }
+  h3 { font-size: 15px; margin: 22px 0 6px; color:#22d3a7; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--panel2); padding: 1px 5px; border-radius: 5px; }
+  pre { background: var(--panel2); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; overflow:auto; line-height:1.5; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 13px; }
+  th, td { border: 1px solid var(--border2); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); }
+  .callout { border-left:3px solid #22d3a7; background:rgba(34,211,167,.07); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; }
+  .warn { border-left-color:#f59e0b; background:rgba(245,158,11,.08); }
+  a { color:#7c5cff; }
+</style>
+</head>
+<body>
+<header style="position:static">
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v3</span> · editing skills</div>
+  <nav>
+    <a href="index.html">GUI</a>
+    <a href="agent.html">Agent docs</a>
+    <a href="skills.html" class="active">Skills</a>
+    <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">Repo</a>
+  </nav>
+</header>
+<div class="wrap">
+
+<h1>Editing skills for AI agents — the knowledge kernel</h1>
+<p><b>How to use this page:</b> read it before building any RenderKit job. It contains (1) the core editing methodology distilled from the best agent-editing skill repos on GitHub, (2) the RenderKit-native way to apply each technique (exact JSON), and (3) a curated, verified list of external skill repos to clone when you need depth. This is the page that teaches you to <i>think like a senior editor</i> — not just to fill in JSON.</p>
+
+<h2>0 · The one rule that matters most</h2>
+<p class="callout"><b>Sound first, picture second.</b> Professional edits are built on an audio skeleton: the voiceover (or BGM pulse) defines every cut. In RenderKit that means: write the <b>captions with timestamps</b> (they are your timing backbone — autoSfx and preview marks derive from them), place <code>vo</code> tracks first, then hang every visual event off those times. A visual event should land <i>on</i> a word, not near it.</p>
+
+<h2>1 · Word-level timing (the numbers you need)</h2>
+<pre><code>// captions → word times (RenderKit's own autoSfx math — use it for text tracks too):
+// words in a caption are weighted by character length; a caption [start,end] splits proportionally:
+//   t_word(i) = start + (end-start) * (charsBefore(i) / totalChars)
+// English speech averages ~2.5 words/sec → a 6-word caption ≈ 2.4s.
+// Rule of thumb for kinetic text: stagger = 0.05-0.09s per word (fast reels) / 0.25-0.35 + hold 0.22 (focus mode).
+// Punchy reveal: word lands + sfx:tick at the same millisecond (autoSfx offset 0.005).</code></pre>
+
+<h2>2 · Pacing &amp; rhythm</h2>
+<table>
+<tr><th>video type</th><th>cut cadence</th><th>sfx density</th><th>RenderKit recipe</th></tr>
+<tr><td>reel / short (9:16, 6-15s)</td><td>visual event every 1-2s</td><td>SFX every 1-2s, tick on every word</td><td><code>kinetic:"popWords"</code>, <code>stagger:.06</code>, <code>autoSfx sfx:tick</code>, transitions every 3-4s, <code>parallax:1.4</code></td></tr>
+<tr><td>YouTube explainer (16:9, 60-600s)</td><td>cut every 2-4s</td><td>SFX at scene changes + reveals</td><td>layered z: -50/0/40 parallax, kenburns on every image, ink transitions at chapters</td></tr>
+<tr><td>documentary / cinematic</td><td>slow push 4-8s</td><td>whooshes + heartbeat moments, sparse</td><td><code>letterbox:.05</code>, <code>grain:.05</code>, <code>bgm:tense</code>, <code>kinetic:"focus"</code></td></tr>
+<tr><td>lofi / chill loop</td><td>almost none</td><td>tick per bar</td><td><code>bgm:lofi</code>, <code>grain:.08</code>, gentle kenburns, no transitions</td></tr>
+</table>
+<p><b>Rhythm rescue</b> (when a section feels dead): add a counter, add a word-tick, cut the duration by a third, or split one long text track into two kinetic ones. Boredom = insufficient novelty per second, never insufficient length.</p>
+
+<h2>3 · Structure (the 3-second hook law)</h2>
+<pre><code>0-3s   HOOK: boldest visual + strongest claim + an sfx:impact. Nobody watches a slow open.
+3-8s   STAKES / PROMISE: why should they stay ("the part nobody tells you is at the end").
+body   chapters of 20-60s: hook line → evidence (B-roll/counter) → punchline.
+last 10% PAYOFF + loop-back ("remember the thing from the start? this is why it mattered").
+transitions at chapter seams only — mid-scene transitions confuse continuity.</code></pre>
+
+<h2>4 · B-roll rules (image tracks over narration)</h2>
+<ol>
+<li><b>Match semantics, not beauty</b> — the B-roll must show what the sentence says (say "inflation" → a price board, not a sunset).</li>
+<li><b>Beat-align the swap</b> — change B-roll exactly at a word, never mid-phrase (use word timings from §1).</li>
+<li><b>Never repeat a visual</b> within the same chapter.</li>
+<li><b>Depth-stack it</b> — same-shot different z (-50 background blurred, 0 cutout, 40 type) beats single flat images.</li>
+<li><b>3-4s per image max</b> in fast cuts; kenburns for anything longer than 2s.</li>
+</ol>
+
+<h2>5 · Kinetic typography patterns</h2>
+<table>
+<tr><th>pattern</th><th>when</th><th>RenderKit JSON</th></tr>
+<tr><td><b>popWords</b></td><td>energy, hooks, listicles</td><td><code>{type:"text", kinetic:"popWords", stagger:.07, emphasis:["KEY"]}</code></td></tr>
+<tr><td><b>focus</b></td><td>documentary gravity, quotes</td><td><code>{type:"text", kinetic:"focus", stagger:.3, hold:.22}</code> — one word spotlit at a time</td></tr>
+<tr><td><b>typewriter</b></td><td>archives, breaking news</td><td><code>{type:"text", kinetic:"typewriter", stagger:.05}</code> + <code>sfx:typewriter</code> at same t</td></tr>
+<tr><td><b>charSlide</b></td><td>titles, tech</td><td><code>kinetic:"charSlide", stagger:.05</code></td></tr>
+<tr><td><b>wobble / shake</b></td><td>glitch, hype</td><td><code>kinetic:"shake"</code> + <code>sfx:glitch</code></td></tr>
+<tr><td><b>counter</b></td><td>any number that matters</td><td><code>{type:"counter", from:0, to:2500000000, prefix:"$"}</code> + <code>sfx:riser</code> under it</td></tr>
+</table>
+
+<h2>6 · Sound design table (synth names → intent)</h2>
+<table>
+<tr><th>intent</th><th>sound(s)</th><th>placement</th></tr>
+<tr><td>every word punch</td><td><code>sfx:tick</code> / <code>sfx:click</code> / <code>sfx:hat</code></td><td>autoSfx per word, volume .4-.6</td></tr>
+<tr><td>scene change</td><td><code>sfx:whoosh</code> / <code>sfx:swoosh</code></td><td>at the transition's <code>at</code> - 0.15s</td></tr>
+<tr><td>build-up to reveal</td><td><code>sfx:riser</code></td><td>1.5s before the reveal, volume .4</td></tr>
+<tr><td>the reveal / hard cut</td><td><code>sfx:impact</code> / <code>sfx:boom</code> / <code>sfx:subdrop</code></td><td>exactly on the frame</td></tr>
+<tr><td>money / numbers</td><td><code>sfx:coin</code> / <code>sfx:cash</code> / <code>sfx:ding</code></td><td>counter landings</td></tr>
+<tr><td>tension</td><td><code>sfx:heartbeat</code> / <code>sfx:downer</code></td><td>bad news beats</td></tr>
+<tr><td>tech / glitch</td><td><code>sfx:glitch</code> / <code>sfx:zap</code> / <code>sfx:laser</code></td><td>glitch transitions</td></tr>
+<tr><td>beds</td><td><code>bgm:dark</code> (hype) · <code>bgm:tense</code> (cinematic) · <code>bgm:lofi</code> (calm)</td><td>always on, volume .22-.32, auto-ducked under VO</td></tr>
+</table>
+<p><b>Mix rule:</b> VO at 1.0, BGM at 0.22-0.32 with ducking on (default), SFX 0.4-0.9. If everything is loud, nothing is loud — impacts earn their volume by being rare (one per 5-8s).</p>
+
+<h2>7 · Color &amp; look (RenderKit-native)</h2>
+<pre><code>// image edits per track or asset (ImageMagick + rembg):
+"edit": { "im": ["brightness 105%", "saturate 115%"] }                    // light doc look
+"edit": { "im": ["grayscale", "contrast 12%"] }                            // archival photos
+"edit": { "im": ["sepia 80%"] }                                            // very old archive
+"edit": { "removeBg": true }                                               // cutout for parallax layering
+"edit": { "chroma": "#00ff00" }                                            // green-screen fallback
+// scene looks via timeline.fx + background:
+fx: { vignette:.5, grain:.05, letterbox:.05 }                              // cinematic doc
+fx: { scanlines:true, scanOpacity:.22 }                                    // CRT/glitch
+background: "#05060a" (dark) · "#f7f2e8" (paper) · "#071018" (teal night)</code></pre>
+<p><b>Palette law:</b> one accent color per video (choose <code>style.emphColor</code> + shape colors to match), everything else desaturated neutrals. Money topics: <code>#ffd54a</code> gold or <code>#7df9ff</code> cyan on <code>#05060a</code>.</p>
+
+<h2>8 · Camera &amp; parallax (2.5D depth) — the MagnatesMedia recipe</h2>
+<pre><code>// 1. background photo, far:  z:-50, blur:3, fit:cover, kenburns
+// 2. mid layer cutout:       z:0, edit.removeBg, fit:contain, w:.5-.6
+// 3. foreground type:       z:40, kinetic popWords/focus
+// 4. camera keyframes:      zoom 1 -> 1.10 over the scene, x:.04, y:-.02 (push), optional rot:.4
+// 5. paper/ink transition at the seam + sfx:whoosh
+// 6. ink blot for chapter cards, typewriter text over archival photos
+// 7. letterbox + grain for the final cinematic polish</code></pre>
+<p>This layered approach is what separates "slideshow" from "cinema": identical assets, depth + camera + sound design.</p>
+
+<h2>9 · Export decisions</h2>
+<table>
+<tr><th>target</th><th>output</th><th>notes</th></tr>
+<tr><td>YouTube long</td><td><code>16:9, 1080p, 30fps, mp4, crf 18</code></td><td>4k only if the visual style needs it (4x render time)</td></tr>
+<tr><td>Shorts/Reels/TikTok</td><td><code>9:16, 1080p, 30fps, mp4</code></td><td>hooks in the first 3s; word ticks on</td></tr>
+<tr><td>feed post</td><td><code>1:1, 1080p</code></td><td>—</td></tr>
+<tr><td>demo loop</td><td><code>gif</code> or <code>webm</code></td><td>gif ≤ ~10s or the file explodes</td></tr>
+<tr><td>thumbnails</td><td><code>output.thumbnails {count:4, style:"bold"}</code></td><td>bold/dark/neon/clean/minimal — 4 candidates per job</td></tr>
+</table>
+
+<h2>10 · Pre-flight checklist (run before EVERY submit)</h2>
+<pre><code>□ id matches ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ and is fresh (no old queue/&lt;id&gt;.json)
+□ exactly ONE of: timeline | html | htmlUrl
+□ duration 0.5-3600; every track end > start; transitions have at + type
+□ every image track has src | search | gen; every text has text; counters have to
+□ first 3 seconds contain your strongest visual + an sfx
+□ captions exist (they drive autoSfx + preview marks) and are within duration
+□ audio present: bgm + at least 2-3 sfx + (optional) vo; ducking on
+□ thumbnails requested if this is a "content" video
+□ parallax: at least 2 different z values if the style is cinematic</code></pre>
+
+<h2>11 · Verified external skill repos (go deeper)</h2>
+<p>Researched on GitHub, ranked by relevance for agent video editing. These are external links — the knowledge above is already self-sufficient for RenderKit jobs. (Dec 2026 refresh: the four biggest verified repos first.)</p>
+<table>
+<tr><th>repo</th><th>what it teaches an agent</th></tr>
+<tr><td><a href="https://github.com/zhuyansen/awesome-claude-video-skills" target="_blank" rel="noopener">zhuyansen/awesome-claude-video-skills</a> ⭐3.7k</td><td><b>The master catalog</b> — 652 agent-video repos read and security-graded (SAFE/CAUTION), each with a live preview and an end-to-end render test (16 skills benchmarked on the same brief). Start here when you want depth in any direction.</td></tr>
+<tr><td><a href="https://github.com/bangtutorial/bang-motion" target="_blank" rel="noopener">bangtutorial/bang-motion</a> ⭐3.7k</td><td><b>Same philosophy as RenderKit</b> (single HTML → video): 10 style directions × 19 opener concepts × 6 explainer styles, plus hard "anti-slide" rules a coding agent can self-check (no fading sections, persistent subject, camera that moves, ≥2 text levels forbidden). Its rule set maps 1:1 onto RenderKit timeline tracks.</td></tr>
+<tr><td><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a> ⭐98k</td><td>The most-starred open-source HTML/CSS → deterministic MP4 renderer (the category RenderKit lives in). Its agent skills are useful study material for what a rendering harness can and should guarantee: seekable animation, frame-accuracy, deterministic output.</td></tr>
+<tr><td><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener">remotion-dev/skills</a> ⭐9.1k</td><td>Official Remotion agent skills — React-based video. Reliable rendering patterns, timing composition rules; useful as a second opinion on timing/structure for jobs you then express as RenderKit JSON.</td></tr>
+<tr><td><a href="https://github.com/haidrrrry/claude-remotion-skill" target="_blank" rel="noopener">haidrrrry/claude-remotion-skill</a> ⭐1.7k</td><td>B-roll choice rules, caption grammar and sound-design checklists from a production Remotion skill — the judgment layer, applicable to any renderer.</td></tr>
+<tr><td><a href="https://github.com/appergb/ClipSkills" target="_blank" rel="noopener">appergb/ClipSkills</a> ⭐74</td><td><b>THE editing knowledge kernel</b> — 12 software-agnostic volumes (audio-driven pipeline, B-roll rules, rhythm/structure, color grading, keyframes, speed changes, keying/compositing, tracking, multicam, export). Chinese; the structure of this page's §0-§10 mirrors it.</td></tr>
+<tr><td><a href="https://github.com/kmilo93sd/agent-video-editor" target="_blank" rel="noopener">kmilo93sd/agent-video-editor</a></td><td>Editing judgment as skills: pacing, cuts, captions, audio, color, thumbnails + 128 CC0 sounds + 26 CC0 graphics</td></tr>
+<tr><td><a href="https://github.com/gongnyang/awesome-ai-motion" target="_blank" rel="noopener">gongnyang/awesome-ai-motion</a> ⭐408</td><td>637 motion techniques for AI video/infographics — recipes for animated numbers, charts, kinetic type</td></tr>
+<tr><td><a href="https://github.com/louisedesadeleer/clipify" target="_blank" rel="noopener">louisedesadeleer/clipify</a> ⭐720</td><td>long video → social clips: auto moment-finding, 9:16 reframe, opus-style captions</td></tr>
+<tr><td><a href="https://github.com/subclip-app/community-video-editing-skills" target="_blank" rel="noopener">subclip-app/community-video-editing-skills</a></td><td>largest free directory of video-editing skills for agents (Claude/Codex/Cursor)</td></tr>
+<tr><td><a href="https://github.com/znyupup/ai-video-editing-skill" target="_blank" rel="noopener">znyupup/ai-video-editing-skill</a> ⭐199</td><td>automated vlog editing: raw footage → finished video (ffmpeg + Whisper + vision)</td></tr>
+<tr><td><a href="https://github.com/maxazure/video-editing-skill" target="_blank" rel="noopener">maxazure/video-editing-skill</a> ⭐221</td><td>talk/vlog auto-editing: speech recognition, sentence splitting, subtitles, merge</td></tr>
+<tr><td><a href="https://github.com/kevinbadi/open-edits" target="_blank" rel="noopener">kevinbadi/open-edits</a></td><td>raw talking-head → fully animated short (motion-graphics harness)</td></tr>
+<tr><td><a href="https://github.com/charlie947/reel-editing-skills" target="_blank" rel="noopener">charlie947/reel-editing-skills</a></td><td>41 skills for to-camera videos: 21 editing + 20 one-command effects</td></tr>
+<tr><td><a href="https://github.com/WhiteTowerAI/cut-as-code" target="_blank" rel="noopener">WhiteTowerAI/cut-as-code</a></td><td>agentic video editing as code (Opus Clip / CapCut alternative)</td></tr>
+<tr><td><a href="https://github.com/Blizaine/Maestro" target="_blank" rel="noopener">Blizaine/Maestro</a></td><td>local AI studio (image/video/music) with MCP for agents — related tooling, not a skills text</td></tr>
+</table>
+<p class="warn callout"><b>Verification note (per your request):</b> "clipsskills" = <b>appergb/ClipSkills</b> — verified real and excellent, included above. A repo named "mestero" that teaches video editing <b>does not exist on GitHub</b> (searched name + topic variants). The closest name-match is Blizaine/Maestro, a local studio app, not a skills repo. <b>Dec 2026 refresh:</b> the top of the table is now the biggest <i>verified</i> alternatives — awesome-claude-video-skills (the security-graded catalog of 652 repos), bang-motion (HTML→video rules, same architecture as RenderKit), hyperframes and remotion-dev/skills (the two big renderer ecosystems). If you find the exact repo you meant, tell me the URL and I'll add it in minutes.</p>
+
+<h2>12 · RenderKit-specific power moves</h2>
+<ul>
+<li><b>Determinism:</b> every render of the same JSON is pixel-identical (virtual clock, seeded synth, fixed pick indexes). Iterate fearlessly.</li>
+<li><b>Batch = studio:</b> one narrative split into 10 JSONs (same fonts/palette/SFX language) = a channel in one dispatch.</li>
+<li><b>Thumbnails ×4:</b> the engine grabs 4 moments + styles them; pick the winner from the release.</li>
+<li><b>Progress is your QA:</b> <code>progress/&lt;id&gt;.json</code> shows minutes rendered — if capture crawls, drop <code>engine.workers</code> to 2 (runners are 2-vCPU: workers auto-plan to cores) or cut <code>output.fps</code> to 24.</li>
+<li><b>Costs nothing:</b> public repo = free runner minutes + free release CDN. Fork the repo to spin up your own keyless instance in one click.</li>
+</ul>
+
+</div>
+<footer style="position:static">
+  <span>RenderKit v3 · editing skills kernel</span>
+  <a href="index.html">GUI</a> <a href="agent.html">agent docs</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
+</footer>
+</body>
+</html>

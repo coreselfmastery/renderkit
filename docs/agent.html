@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RenderKit v3 — Agent Console (read me first)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display:block; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--border2); color:var(--text); }
+  h3 { font-size: 15px; margin: 22px 0 6px; color:var(--accent2,#22d3a7); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--panel2); padding: 1px 5px; border-radius: 5px; }
+  pre { background: var(--panel2); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; overflow:auto; line-height:1.5; }
+  pre code { background:none; padding:0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 13px; }
+  th, td { border: 1px solid var(--border2); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); }
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; background:linear-gradient(90deg,#22d3a7,#7c5cff); color:#04121a; font-weight:800; font-size:11px; margin-right:4px; }
+  .callout { border-left:3px solid #22d3a7; background:rgba(34,211,167,.07); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; }
+  .warn { border-left-color:#f59e0b; background:rgba(245,158,11,.08); }
+  a { color:#7c5cff; }
+  header.ag { position:static; }
+</style>
+</head>
+<body>
+<header class="ag">
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v3</span> · agent console</div>
+  <nav>
+    <a href="index.html">GUI</a>
+    <a href="agent.html" class="active-link">Agent docs</a>
+    <a href="skills.html">Editing skills</a>
+    <a href="https://github.com/coreselfmastery/renderkit/actions" target="_blank" rel="noopener">Actions</a>
+    <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">Repo</a>
+  </nav>
+</header>
+<div class="wrap">
+
+<h1>RenderKit v3 — the agent operating manual</h1>
+<p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
+<p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
+
+<h2>1 · Submit a job (3 ways — pick one)</h2>
+<table>
+<tr><th>path</th><th>how</th><th>auth</th></tr>
+<tr><td><b>A. keyless web-UI</b></td><td>Generate the JSON (this page gives you the exact shape), then: <code>https://github.com/&lt;owner&gt;/renderkit/upload/main/queue</code> → paste as a new file <code>&lt;id&gt;.json</code> → “Commit changes” → open <code>…/actions/workflows/render.yml</code> → “Run workflow”. Even without dispatch, a 30-minute safety sweep renders everything in <code>queue/</code>.</td><td>none (browser session)</td></tr>
+<tr><td><b>B. GitHub API</b></td><td><code>PUT /repos/&lt;owner&gt;/renderkit/contents/queue/&lt;id&gt;.json</code> (base64 content), then <code>POST /repos/&lt;owner&gt;/renderkit/dispatches {"event_type":"renderkit-render"}</code></td><td>any PAT with Contents RW + Actions RW</td></tr>
+<tr><td><b>C. gh CLI</b></td><td><code>gh api …/contents/queue/&lt;id&gt;.json -f message=… -f content=…</code> then <code>gh workflow run Render --repo &lt;owner&gt;/renderkit</code></td><td>logged-in gh</td></tr>
+</table>
+<p>Batch? Commit 100 job files (one commit, git trees API or the GUI Batch modal). One sweep = up to 20 parallel runners; the cap is 100 jobs per run — dispatch again for the next wave. Want 500 videos? Loop 5 times. <b>Never cancels in-flight renders</b> — dispatches just queue up.</p>
+
+<h2>2 · The job JSON — complete field reference</h2>
+<pre><code>{
+  "id": "rk-&lt;epoch36&gt;-&lt;rand&gt;",            // required, [A-Za-z0-9._-]{1,64}; becomes artifact + release tag
+  "createdAt": "2026-12-10T…",                 // informational
+  "output": {                                   // required
+    "aspect": "16:9" | "9:16" | "1:1",         // 16:9 YouTube, 9:16 reels/shorts, 1:1 square
+    "resolution": "1080p" | "4k",
+    "fps": 24 | 30 | 60,
+    "format": "mp4" | "webm" | "gif",          // mp4 = H.264+AAC faststart (default)
+    "crf": 18,                                 // quality: mp4 0-51 (18), webm 4-63 (32)
+    "thumbnails": { "count": 4, "style": "bold|dark|neon|clean|minimal", "title": "THUMB TEXT", "times": [1.5, 3.2] }
+  },
+  "duration": 12 | "12" | "0:12" | "1m30s" | "2m 30s" | "1h 5m",   // 0.5 .. 3600 s
+  "engine": { "workers": 4 },                  // 1-8 parallel Chromium capture workers (default: auto = cores × RAM budget)
+
+  // CONTENT — exactly ONE of: timeline (recommended) | html | htmlUrl
+  "timeline": { /* see section 3 — multi-track cinematic description */ },
+  "html": "&lt;!doctype html&gt; …complete document…",   // any CSS/JS/CDN; runs under a deterministic virtual clock
+  "htmlUrl": "https://…/scene.html",
+  "background": "#000000",                     // behind the page
+  "settleMs": 300,
+
+  "audio": {                                    // FFmpeg mixdown (don't rely on &lt;audio&gt; elements)
+    "vo":  [ { "src": "https://…/vo.mp3", "start": 0, "volume": 1 } ],     // voiceover — the timing backbone
+    "bgm": [ { "src": "bgm:dark", "start": 0, "volume": 0.3, "loop": true, "fadeIn": 0.3, "fadeOut": 1.5 } ],
+    "sfx": [ { "src": "sfx:impact", "at": 2.4, "volume": 0.9 } ],          // one-shots at exact seconds
+    "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.5, "offset": 0.005, "minGap": 0.08 }, // tick on EVERY word
+    "duck": { "enabled": true, "threshold": 0.02, "ratio": 8, "attack": 8, "release": 350 }  // BGM auto-duck under VO
+  },
+  "captions":   [ { "start": 0.2, "end": 2.4, "text": "burned-in caption" } ],   // also the autoSfx timing source
+  "captionsStyle": { "position": "bottom|top|center", "size": 0.05, "color": "#fff", "background": "rgba(0,0,0,.55)" },
+  "watermark":  { "text": "© me", "position": "bottom-right", "w": 0.22, "opacity": 0.85 },
+  "layers": [ { "type": "image", "src": "…|assetId", "start": 0, "end": 6, "x": 0.5, "y": 0.5, "w": 1, "opacity": 1, "fit": "contain", "edit": { "removeBg": true } } ],  // FFmpeg overlays
+  "assets": [ { "id": "badge", "url": "https://…", "kind": "image", "edit": { "im": ["blur 6"] } } ],
+  "publish": { "gdrive": { "folderId": "…", "share": true } },   // needs repo secret GDRIVE_CREDENTIALS; releases are automatic
+  "script": "narration text…", "notes": "job title"
+}</code></pre>
+<p class="hint">Full machine schema: <code>schema/renderkit-job.schema.json</code> (raw URL: <code>https://raw.githubusercontent.com/&lt;owner&gt;/renderkit/main/schema/renderkit-job.schema.json</code>).</p>
+
+<h2>3 · The <span class="pill">timeline</span> — multi-track video in pure JSON</h2>
+<p>The timeline compiles to the exact same virtual-clock HTML path the engine renders — so <b>what the GUI preview shows is what renders</b>. Gaps are fine (silence/black between tracks is fine); tracks overlap freely; order = z-order.</p>
+<pre><code>"timeline": {
+  "background": "#05060a",
+  "fonts": [ { "family": "Archivo Black", "gfont": true }, { "family": "Inter", "gfont": true } ],
+  "camera": { "keyframes": [                                            // 2.5D camera — THE parallax driver
+    { "t": 0,  "zoom": 1,    "x": 0,    "y": 0,    "rot": 0 },
+    { "t": 12, "zoom": 1.08, "x": 0.04, "y": -0.02, "rot": 0.5, "ease": "inout" }
+  ]},
+  "parallax": 1,                         // strength multiplier (0 = off)
+  "fx": { "grain": 0.05, "vignette": 0.5, "letterbox": 0.05, "scanlines": false, "scanOpacity": 0.18 },
+  "tracks": [ /* image | video | text | shape | counter | audio | bgm | vo — see below */ ],
+  "transitions": [ { "at": 6, "type": "ink", "dur": 0.6, "color": "#05060a", "accent": "#e33", "dir": "left" } ]
+}</code></pre>
+
+<h3>track types — all fields</h3>
+<table>
+<tr><th>type</th><th>required</th><th>key fields</th></tr>
+<tr><td><b>image</b></td><td>src | search | gen</td><td><code>start,end,z</code> (depth → parallax), <code>x,y,w,h</code> (fractions), <code>fit:cover|contain</code>, <code>opacity</code>, <code>blur</code> (soft backplate), <code>rounded</code>, <code>kenburns: true | {from:{zoom,x,y},to:{…}}</code>, <code>enter:{type:popIn,dur:.45}</code>, <code>exit:{type:slideL,dur:.3}</code>, <code>edit:{removeBg,chroma,im:[]}</code><br><b>src resolution:</b> <code>search: {query, source:"openverse|picsum|pollinations|pixabay|unsplash|pexels", pick, orientation}</code> · <code>gen: {prompt, w, h, seed, model:"flux"}</code> (keyless AI image)</td></tr>
+<tr><td><b>video</b></td><td>src</td><td><code>trim:[startSec,endSec]</code> (≤ 576 frames), <code>speed</code>, <code>volume</code>, audio auto-extracted into the mix; same x/y/w/opacity/enter/exit as image</td></tr>
+<tr><td><b>text</b></td><td>text</td><td><code>kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade|none</code> (focus = word-by-word spotlight, the MagnatesMedia look), <code>stagger</code> (s per word), <code>hold</code> (focus), <code>emphasis:["WORD"]</code>, <code>style:{size: vh-rem, color, emphColor, family, weight, x, y, w, align, valign, lineHeight, caps, tracking, stroke, shadow, bg}</code></td></tr>
+<tr><td><b>counter</b></td><td>to</td><td><code>from,to,prefix,suffix,decimals,format:"smart"|"$#,###"|"%1.2fB"</code>, <code>pop:true</code> — smart prints 2.5B / 340K etc.; eased count-up = the money moment</td></tr>
+<tr><td><b>shape</b></td><td>—</td><td><code>shape: rect|bar|circle|underline|stripe|block</code>, <code>style:{color,x,y,w,h,rotate,opacity}</code> — scrims, bars, underline accents</td></tr>
+<tr><td><b>audio / bgm / vo</b></td><td>src</td><td>audio: <code>at</code> (exact seconds) · bgm: <code>start, volume, loop, fadeIn/out</code> · vo: <code>start, volume</code> — src may be a <b>synth name</b>, URL, or asset id</td></tr>
+</table>
+
+<h3>transitions (at exact seconds)</h3>
+<p><code>fade · flash · ink · paper · glitch · zoom · wipe · slide · burn</code> — <code>{at, type, dur (default .5), color, accent, dir}</code>. <b>ink</b> = growing black blot (the documentary look); <b>paper</b> = cutout card sweep; <b>glitch</b> = RGB slice tears; <b>burn</b> = radial burn-through.</p>
+
+<h3>camera + z = real parallax (MagnatesMedia recipe)</h3>
+<pre><code>// layered 2D + 3D depth: far photo, mid cutout, near type — camera push separates them
+"tracks": [
+  { "type":"image", "search":{"query":"old factory floor photo","source":"openverse"}, "z": -50, "w":1, "fit":"cover", "blur":3, "kenburns":true },
+  { "type":"image", "src":"…person.jpg", "z": 0,   "w":.55, "x":.5, "y":.55, "fit":"contain", "edit":{"removeBg":true} },  // cutout
+  { "type":"text",  "text":"THE MEN WHO SOLD THE WORLD", "z": 40, "kinetic":"popWords", "stagger":.08,
+    "style":{"size":9,"family":"Archivo Black","y":.35} }
+],
+"camera": { "keyframes": [ {"t":0,"zoom":1}, {"t":10,"zoom":1.12,"x":.05,"y":-.03} ] }</code></pre>
+<p>Camera zoom/pan moves each layer at a rate proportional to its <code>z</code> → genuine 2.5D parallax. Add <code>rot</code> keyframes for subtle 3D-style rotations, <code>fx.letterbox</code> + <code>fx.grain</code> for the cinema feel.</p>
+
+<h2>4 · Synth sounds — 34 names, zero downloads</h2>
+<p>Anywhere an audio <code>src</code> goes, write <code>"sfx:&lt;name&gt;"</code> or <code>"bgm:&lt;name&gt;"</code>. The engine synthesizes them locally with ffmpeg (deterministic). Keyless, offline, instant.</p>
+<pre><code>sfx: tick  click  pop  snap  blip  typewriter  hat           // ticks & clicks — autoSfx heroes
+sfx: whoosh  whooshlong  swoosh  riser  downer                 // whooshes & risers
+sfx: impact  boom  subdrop  kick  drumhit  punch              // impacts & booms
+sfx: coin  cash  ding  bell  sparkle  alarm  shutter          // money & brights
+sfx: glitch  zap  laser  heartbeat  airhorn  bass             // glitch / tech
+bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)</code></pre>
+<p class="callout">Fast-paced edit recipe: <code>autoSfx {src:"sfx:tick", per:"word"}</code> = a tick on <b>every word</b>; add <code>sfx:whoosh</code> at every scene change, <code>sfx:riser</code> 1.5s before each reveal, <code>sfx:impact</code> on the reveal, <code>bgm:dark</code> under everything with auto-ducking under VO.</p>
+
+<h2>5 · Stock photos & AI images (keyless by default)</h2>
+<table>
+<tr><th>source</th><th>how</th><th>keyless?</th></tr>
+<tr><td>openverse</td><td>CC image search: <code>search:{query, source:"openverse", pick}</code></td><td>✓ default</td></tr>
+<tr><td>picsum</td><td>deterministic random photography: <code>search:{query, source:"picsum"}</code></td><td>✓</td></tr>
+<tr><td>pollinations</td><td>AI generation: <code>gen:{prompt, w, h, seed}</code> (flux model)</td><td>✓</td></tr>
+<tr><td>pixabay / unsplash / pexels</td><td>same <code>search:{…, source}</code> — activates when the repo secrets <code>PIXABAY_API_KEY</code> / <code>UNSPLASH_ACCESS_KEY</code> / <code>PEXELS_API_KEY</code> are set</td><td>repo secrets</td></tr>
+<tr><td>any URL / data: / repo path</td><td><code>src</code> directly</td><td>✓</td></tr>
+</table>
+
+<h2>6 · Track the render (live) + get the file</h2>
+<pre><code>// live progress (public repo — no auth needed):
+GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/progress/&lt;id&gt;.json
+// → { "stage":"capture", "percent":47, "framesDone":846, "framesTotal":1800, "minutesRendered":0.5, "updatedAt":"…" }
+
+// when done, the state flips to { "stage":"done", "percent":100, "downloads":[…] } and the video is at:
+https://github.com/&lt;owner&gt;/renderkit/releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4        // PUBLIC, permanent, tokenless
+
+// or the zip artifact (7-day retention):
+https://api.github.com/repos/&lt;owner&gt;/renderkit/actions/artifacts/&lt;id&gt;/zip     // needs auth
+
+// run status:
+GET https://api.github.com/repos/&lt;owner&gt;/renderkit/actions/runs?per_page=5
+// done ledger (30-day retention):
+GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt;.json     // has release.downloads[]</code></pre>
+<p class="callout"><b>Google Drive too?</b> If the repo secret <code>GDRIVE_CREDENTIALS</code> is set, every video is also pushed to Drive with an anyone-with-link URL recorded in <code>done/&lt;id&gt;.gdrive.json</code> and the artifact. Releases need <b>nothing</b> — they're automatic.</p>
+
+<h2>7 · End-to-end agent recipe (copy this flow)</h2>
+<pre><code>1. INVENT: pick a story, write the hook first 3 seconds. Fast pacing: a visual event every 2-4s.
+2. DRAFT: build the job JSON — timeline with 3-6 image/gen/search tracks (z: -50/0/40), 2-4 kinetic text
+   tracks, a counter if numbers matter, transitions at scene cuts, captions (timing backbone),
+   audio: bgm:dark + sfx:whoosh/riser/impact + autoSfx sfx:tick per word + vo if you have TTS audio.
+3. VALIDATE locally: id pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$, duration 0.5-3600, one of
+   timeline|html|htmlUrl, every track has type+required fields, end>start, transitions have at+type.
+4. SUBMIT: PUT queue/&lt;id&gt;.json (or web upload) + dispatch "renderkit-render".
+5. POLL progress/&lt;id&gt;.json every ~20s (unauthenticated ok on public repos; respect rate limits).
+6. FETCH the release URL from progress (stage:done → downloads[0]) and hand it back to the user.
+7. THUMBNAILS: output.thumbnails {count:4, style:"bold", title:"…"} — pick from the 4 candidates.</code></pre>
+<p>Deep editing knowledge (pacing, B-roll, color, sound design): the <a href="skills.html">skills page</a> — same origin, one click. It distills the 12-volume ClipSkills kernel + curated external skill repos.</p>
+
+<h2>8 · What renders on GitHub (the "backend power")</h2>
+<table>
+<tr><th>capability</th><th>spec</th></tr>
+<tr><td>parallel capture</td><td>N Chromium workers per job (auto = cores, RAM-capped), timeline split into segments</td></tr>
+<tr><td>parallel jobs</td><td>up to 20 runners per sweep, overflow auto-queues, never cancels in-flight renders</td></tr>
+<tr><td>safety sweep</td><td>cron every 30 min — nothing sits unprocessed</td></tr>
+<tr><td>duration</td><td>0.5s → 1h (minutes welcome)</td></tr>
+<tr><td>output</td><td>16:9 / 9:16 / 1:1 · 1080p / 4K · 24/30/60fps · mp4/webm/gif · + posters, manifests, logs, thumbnail candidates</td></tr>
+<tr><td>retention</td><td>artifacts 7d · done/failed/progress ledgers 30d · <b>releases permanent</b></td></tr>
+<tr><td>publish</td><td>public release download (auto) + Google Drive (secret)</td></tr>
+</table>
+
+<p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases.</p>
+</div>
+<footer style="position:static">
+  <span>RenderKit v3 · agent console — keyless · parallel · public downloads</span>
+  <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
+</footer>
+</body>
+</html>

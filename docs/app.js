@@ -1,7 +1,7 @@
-/* RenderKit v2 — agent-first GUI (vanilla JS, no dependencies)
- * v2: keyless mode (no GitHub token required), fork auto-detect, preview
- * player wiring, minutes+seconds duration, watermark / removeBg / autoSfx /
- * ducking / workers / format / Drive-publish inputs. */
+/* RenderKit v3 — agent-first GUI (vanilla JS, no dependencies)
+ * v3: timeline JSON jobs, synth SFX names, stock+AI asset panel, live render
+ * progress (progress/*.json), public release downloads, agentic console with
+ * local commands + rkaction protocol. Keyless everything. */
 (function () {
 'use strict';
 
@@ -31,7 +31,7 @@ async function copy(text) {
   catch (e) { toast('Clipboard blocked — copy manually', 'err'); }
 }
 
-/* duration parsing — same grammar as the engine (seconds, "mm:ss", "1m30s", "1.5m", "2m 30s") */
+/* duration parsing — same grammar as the engine */
 function parseDur(v) {
   if (v == null || v === '') return NaN;
   if (typeof v === 'number') return isFinite(v) ? v : NaN;
@@ -66,7 +66,6 @@ function fmtDur(sec) {
 
 /* ---------------- settings + fork autodetect ---------------- */
 function detectFromLocation() {
-  // hosted at <user>.github.io/<repo> -> default owner/repo to the fork
   try {
     const h = location.hostname || '';
     const m = /^([a-z0-9-]+)\.github\.io$/i.exec(h);
@@ -77,6 +76,7 @@ function detectFromLocation() {
   } catch (e) {}
   return null;
 }
+window.RK_GUI_REPO = (CFG.owner || 'coreselfmastery') + '/' + (CFG.repo || 'renderkit');
 const DEFAULT_SETTINGS = (function () {
   const det = detectFromLocation();
   if (det) return { token: '', owner: det.owner, repo: det.repo, branch: 'main', detected: true, aiUrl: '', aiKey: '', aiModel: '' };
@@ -94,8 +94,9 @@ function loadSettings() {
 function saveSettings() { localStorage.setItem(LS_KEY, JSON.stringify(settings)); }
 function repoPath() { return '/repos/' + settings.owner + '/' + settings.repo; }
 function pagesUrl() { return 'https://' + settings.owner + '.github.io/' + settings.repo + '/'; }
+function rawBase() { return 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + settings.branch; }
 
-/* ---------------- GitHub API (token OPTIONAL — public repos work keyless) ---------------- */
+/* ---------------- GitHub API (token OPTIONAL) ---------------- */
 async function api(path, opts = {}) {
   const headers = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   if (settings.token) headers['Authorization'] = 'Bearer ' + settings.token;
@@ -113,6 +114,11 @@ async function api(path, opts = {}) {
   if (res.status === 204) return null;
   return res.json();
 }
+async function rawText(path) {
+  const res = await fetch(rawBase() + '/' + path.replace(/^\/+/, ''));
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.text();
+}
 
 /* ---------------- tabs ---------------- */
 $$('nav button').forEach((b) => b.addEventListener('click', () => activateTab(b.dataset.tab)));
@@ -121,6 +127,7 @@ function activateTab(name) {
   $$('main > section').forEach((s) => { s.hidden = s.id !== 'tab-' + name; });
   if (name === 'jobs') refreshJobs();
   if (name === 'guide') loadGuide();
+  if (name === 'assets') initAssetsTab();
   if (name === 'render') setTimeout(() => RKPreview.state && (RKPreview.state.lastRAF = 0), 0);
 }
 
@@ -140,13 +147,13 @@ const ROW_DEFS = {
     { k: 'removeBg', chk: 1, w: 62, title: 'remove this layer image background' },
     { k: 'im', ph: 'photo edits…', w: 150, title: 'ImageMagick edit ops' } ] },
   vo: { mount: '#rowsVo', fields: [
-    { k: 'src', ph: 'URL / path / asset id', w: 320 }, { k: 'start', num: 1, ph: '0', w: 58 },
+    { k: 'src', ph: 'URL / path / asset id / sfx:…', w: 320 }, { k: 'start', num: 1, ph: '0', w: 58 },
     { k: 'volume', num: 1, ph: '1', w: 62 }, { k: 'fadeIn', num: 1, ph: '0', w: 58 }, { k: 'fadeOut', num: 1, ph: '0', w: 60 } ] },
   bgm: { mount: '#rowsBgm', fields: [
-    { k: 'src', ph: 'URL / path / asset id', w: 300 }, { k: 'start', num: 1, ph: '0', w: 54 },
+    { k: 'src', ph: 'bgm:dark / URL / path / asset id', w: 300 }, { k: 'start', num: 1, ph: '0', w: 54 },
     { k: 'volume', num: 1, ph: '.25', w: 60 }, { k: 'loop', chk: 1, w: 44 }, { k: 'fadeIn', num: 1, ph: '.3', w: 52 }, { k: 'fadeOut', num: 1, ph: '1.5', w: 56 } ] },
   sfx: { mount: '#rowsSfx', fields: [
-    { k: 'src', ph: 'URL / path / asset id', w: 320 }, { k: 'at', num: 1, ph: 's', w: 62 }, { k: 'volume', num: 1, ph: '.8', w: 66 } ] },
+    { k: 'src', ph: 'sfx:impact / URL / asset id', w: 320 }, { k: 'at', num: 1, ph: 's', w: 62 }, { k: 'volume', num: 1, ph: '.8', w: 66 } ] },
   caps: { mount: '#rowsCaps', fields: [
     { k: 'start', num: 1, ph: '0', w: 60 }, { k: 'end', num: 1, ph: '3', w: 60 }, { k: 'text', ph: 'caption text…', w: 420 } ] }
 };
@@ -199,7 +206,7 @@ function collectRows(type) {
 function clearRows(type) { $$(ROW_DEFS[type].mount + ' .dyn-row').forEach((r) => r.remove()); }
 $$('button[data-add]').forEach((b) => b.addEventListener('click', () => addRow(b.dataset.add)));
 
-/* ---------------- duration inputs (minutes + seconds + raw) ---------------- */
+/* ---------------- duration inputs ---------------- */
 function durFromInputs() {
   const min = Number($('#fDurMin').value) || 0;
   const sec = Number($('#fDurSec').value) || 0;
@@ -229,6 +236,40 @@ $('#fDurRaw').addEventListener('input', (e) => {
   } else e.target.classList.add('bad-input');
 });
 
+/* ---------------- timeline state (Studio tab ↔ job) ---------------- */
+let jobTimeline = null; // set by Studio "→ Use in Render tab" / examples / agent actions
+window.RK_GUI_USE_TIMELINE = function (tl) {
+  jobTimeline = tl;
+  $('#fHtml').value = ''; // timeline replaces html
+  refreshPreview();
+  toast('Timeline attached to the job — ' + (tl.tracks || []).length + ' track(s). Preview it in the Render tab.', 'ok');
+  activateTab('render');
+};
+
+/* browser-side preview compile for timeline jobs (search/gen -> preview URLs) */
+function compilePreviewHtml(job) {
+  if (!window.RKTimeline) return '';
+  const j = JSON.parse(JSON.stringify(job));
+  (j.timeline.tracks || []).forEach((tr) => {
+    if (tr.type === 'image' && tr.search) {
+      if (tr.search.source === 'pollinations') tr.src = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(tr.search.query) + '?width=1280&height=720&nologo=true';
+      else tr.src = 'https://picsum.photos/seed/' + encodeURIComponent(String(tr.search.query).replace(/\W+/g, '-').slice(0, 40)) + '/1280/720';
+      tr.search = undefined;
+    } else if (tr.type === 'image' && tr.gen) {
+      tr.src = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(tr.gen.prompt) + '?width=' + (tr.gen.w || 1280) + '&height=' + (tr.gen.h || 720) + '&seed=' + (tr.gen.seed || 42) + '&nologo=true';
+      tr.gen = undefined;
+    } else if (tr.type === 'image' && tr.src && !/^(https?:|data:)/.test(tr.src)) {
+      tr.src = rawBase() + '/' + String(tr.src).replace(/^\/+/, '');
+    } else if (tr.type === 'audio' && window.RKSfx && window.RKSfx.isSynth(tr.src)) {
+      tr.src = 'data:,'; // engine handles synth; preview fires via RKSfx in preview.js
+    } else if ((tr.type === 'bgm' || tr.type === 'vo') && window.RKSfx && window.RKSfx.isSynth(tr.src)) {
+      tr.src = 'data:,';
+    }
+  });
+  try { return window.RKTimeline.compileTimeline(j, { media: {} }); }
+  catch (e) { toast('timeline compile error: ' + e.message, 'err'); return ''; }
+}
+
 /* ---------------- job collect / validate / fill ---------------- */
 function collectJob() {
   const job = {
@@ -239,6 +280,13 @@ function collectJob() {
     html: $('#fHtml').value,
     background: $('#fBg').value || '#000000'
   };
+  if (jobTimeline) job.timeline = jobTimeline;
+  const thumbMode = $('#fThumbMode').value;
+  if (thumbMode) {
+    job.output.thumbnails = thumbMode === 'true' ? true : { count: 4, style: thumbMode };
+    const tt = $('#fThumbTitle').value.trim();
+    if (tt) job.output.thumbnails.title = tt;
+  }
   const workers = $('#fWorkers').value;
   if (workers) job.engine = { workers: Number(workers) };
   if ($('#fBase').value.trim()) job.baseUrl = $('#fBase').value.trim();
@@ -315,6 +363,8 @@ function collectJob() {
   }
   return job;
 }
+window.RK_GUI_COLLECT = collectJob;
+
 function validateJob(job) {
   const errs = [];
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(job.id || '')) errs.push('id: required, [A-Za-z0-9._-], max 64 chars');
@@ -323,14 +373,26 @@ function validateJob(job) {
   if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
   if (!['mp4', 'webm', 'gif'].includes(job.output.format)) errs.push('format must be mp4/webm/gif');
   if (!(job.duration >= 0.5 && job.duration <= 3600)) errs.push('duration must be 0.5..3600 s (minutes welcome: 2m30s / 2:30)');
-  if (!(job.html && job.html.trim()) && !job.htmlUrl) errs.push('html document (or htmlUrl) required');
+  if (!(job.html && job.html.trim()) && !job.htmlUrl && !job.timeline) errs.push('html document, htmlUrl, or timeline (Studio tab) required');
   if ((job.html || '').includes('<script') && !/<\/script>/i.test(job.html || '')) errs.push('html: unclosed <script> tag');
+  if (job.timeline) {
+    if (!Array.isArray(job.timeline.tracks)) errs.push('timeline.tracks: required array');
+    (job.timeline.tracks || []).forEach((tr, i) => {
+      if (!tr.type) errs.push('timeline track ' + i + ': type required');
+      if (['image', 'video', 'audio', 'bgm', 'vo'].includes(tr.type) && !tr.src && !(tr.type === 'image' && (tr.search || tr.gen))) errs.push('timeline track ' + i + ' (' + tr.type + '): src / search / gen required');
+      if (tr.type === 'text' && !tr.text) errs.push('timeline track ' + i + ' (text): text required');
+      if (tr.type === 'counter' && tr.to == null) errs.push('timeline track ' + i + ' (counter): to required');
+      if (tr.end != null && tr.start != null && !(tr.end > tr.start)) errs.push('timeline track ' + i + ': end must be > start');
+    });
+    (job.timeline.transitions || []).forEach((t, i) => { if (t.at == null || !t.type) errs.push('transition ' + i + ': at and type required'); });
+  }
   (job.captions || []).forEach((c, i) => { if (!(c.end > c.start)) errs.push('caption ' + (i + 1) + ': end must be > start'); });
   (job.layers || []).forEach((l, i) => { if (!l.src) errs.push('layer ' + (i + 1) + ': src required'); });
   (job.assets || []).forEach((a, i) => { if (!a.id || !a.url) errs.push('asset ' + (i + 1) + ': id and url required'); });
   if (job.engine && job.engine.workers != null && !(job.engine.workers >= 1 && job.engine.workers <= 8)) errs.push('engine.workers: 1..8');
   return errs;
 }
+
 function fillForm(job) {
   $('#fId').value = job.id || uid();
   if (job.output) {
@@ -339,6 +401,9 @@ function fillForm(job) {
     $('#fFps').value = String(job.output.fps || 30);
     $('#fFormat').value = job.output.format || 'mp4';
   }
+  const th = job.output && job.output.thumbnails;
+  $('#fThumbMode').value = th === true ? 'true' : (th && th.style) ? th.style : '';
+  $('#fThumbTitle').value = (th && th.title) || '';
   setDurInputs(parseDur(job.duration) || 6);
   $('#fHtml').value = job.html || '';
   $('#fBg').value = job.background || '#000000';
@@ -347,6 +412,10 @@ function fillForm(job) {
   $('#fScript').value = job.script || '';
   $('#fNotes').value = job.notes || '';
   $('#fWorkers').value = (job.engine && job.engine.workers) ? String(job.engine.workers) : '';
+  jobTimeline = job.timeline || null;
+  if (jobTimeline && document.getElementById('tlJson')) {
+    document.getElementById('tlJson').value = JSON.stringify(jobTimeline, null, 2);
+  }
   ['assets', 'layers', 'vo', 'bgm', 'sfx', 'caps'].forEach(clearRows);
   (job.assets || []).forEach((a) => addRow('assets', Object.assign({}, a,
     a.edit ? { removeBg: !!a.edit.removeBg, chroma: a.edit.chroma || '', im: (a.edit.im || []).join(', ') } : {})));
@@ -388,20 +457,25 @@ function fillForm(job) {
   refreshPreview();
   toast('Form filled from job JSON', 'ok');
 }
+window.RK_GUI_FILL = fillForm;
 
 /* ---------------- preview wiring ---------------- */
 let pvTimer = null;
 function refreshPreview() {
-  try { RKPreview.applyJob(collectJob()); } catch (e) { /* preview best-effort */ }
+  try {
+    const job = collectJob();
+    if (job.timeline && !job.html.trim()) {
+      job.html = compilePreviewHtml(job); // preview via browser compiler
+    }
+    RKPreview.applyJob(job);
+  } catch (e) { /* preview best-effort */ }
 }
 function debouncedRefreshPreview(ms) {
   clearTimeout(pvTimer);
   pvTimer = setTimeout(refreshPreview, ms || 700);
 }
-window.RK_FORM_CHANGED = function (field, value) {
-  updateDurEcho();
-};
-['fAspect', 'fRes', 'fFps'].forEach((id) => $('#' + id).addEventListener('change', refreshPreview));
+window.RK_FORM_CHANGED = function (field, value) { updateDurEcho(); };
+['fAspect', 'fRes', 'fFps', 'fThumbMode'].forEach((id) => $('#' + id).addEventListener('change', refreshPreview));
 $('#fHtml').addEventListener('input', () => debouncedRefreshPreview(900));
 ['fDurMin', 'fDurSec'].forEach((id) => $('#' + id).addEventListener('input', () => {
   const d = durFromInputs();
@@ -422,10 +496,8 @@ $('#fExample').addEventListener('change', async (e) => {
   const name = e.target.value;
   if (!name) return;
   try {
-    const url = 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + settings.branch + '/examples/' + name + '.json';
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    fillForm(await res.json());
+    const txt = await rawText('examples/' + name + '.json');
+    fillForm(JSON.parse(txt));
   } catch (err) { toast('Could not load example: ' + err.message, 'err'); }
   e.target.value = '';
 });
@@ -468,7 +540,7 @@ function openKeylessFlow(job) {
     '<li><a href="' + uploadUrl + '" target="_blank" rel="noopener"><b>open the repo upload page ↗</b></a> — drag the file in, “Commit changes” directly on the website (no API).</li>' +
     '<li><a href="' + runUrl + '" target="_blank" rel="noopener"><b>open the Render workflow ↗</b></a> — click “Run workflow” (sweep renders ALL pending jobs in parallel). Even without this, the 30-minute safety sweep picks your job up automatically.</li>' +
     '</ol>' +
-    '<p class="hint">Want strangers/other agents to use YOUR copy of RenderKit with zero tokens? <a href="' + forkUrl + '" target="_blank" rel="noopener">Fork / use as template</a> — their fork runs on its own free built-in GITHUB_TOKEN, GUI included at <span class="mono">' + esc(settings.owner === CFG.owner && !DEFAULT_SETTINGS.detected ? pagesUrl() : settings.owner + '.github.io/' + settings.repo + '/') + '</span>.</p>' +
+    '<p class="hint">Want strangers/other agents to use YOUR copy of RenderKit with zero tokens? <a href="' + forkUrl + '" target="_blank" rel="noopener">Fork / use as template</a> — their fork runs on its own free built-in GITHUB_TOKEN, GUI included.</p>' +
     '<p class="hint">For fully-automated commits+dispatch from this GUI, paste a token in <b>Settings</b> anytime.</p>' +
     '</div></div></div>';
   $('#mClose').addEventListener('click', () => { root.innerHTML = ''; });
@@ -488,8 +560,6 @@ async function commitJobFile(job) {
   return res.commit.sha;
 }
 async function dispatchRender() {
-  // NOTE: client_payload only allows a narrow set of keys ("jobId" is
-  // rejected with 422) — the sweep picks up ALL pending jobs anyway.
   await api(repoPath() + '/dispatches', {
     method: 'POST',
     body: { event_type: 'renderkit-render' }
@@ -502,7 +572,7 @@ $('#btnSubmit').addEventListener('click', async () => {
   const job = collectJob();
   const errs = validateJob(job);
   if (errs.length) { openModal('Job JSON — fix these first', JSON.stringify(job, null, 2), errs); return; }
-  if (!settings.token) { openKeylessFlow(job); return; } // keyless: no token needed
+  if (!settings.token) { openKeylessFlow(job); return; }
   const btn = $('#btnSubmit'); btn.disabled = true; btn.textContent = 'Submitting…';
   resetStatusUI();
   try {
@@ -527,7 +597,7 @@ $('#btnBatch').addEventListener('click', () => {
     '<div class="modal-back"><div class="modal">' +
     '<div class="m-head"><h2>Batch submit</h2><button class="btn small" id="mClose">✕ close</button></div>' +
     '<div class="m-body">' +
-    '<p class="hint">Paste an array of job JSONs (or pick .json files). All are committed in ONE commit, then one sweep renders them in parallel (up to 20 concurrent runners, rest auto-queued).</p>' +
+    '<p class="hint">Paste an array of job JSONs (or pick .json files). All are committed in ONE commit, then one sweep renders them in parallel (up to 20 concurrent runners, rest auto-queued). 100? 500? — the sweep cap is 100 per run; dispatch again for the next wave, or raise it in the workflow.</p>' +
     '<input type="file" id="bFiles" accept=".json,application/json" multiple style="margin:8px 0">' +
     '<textarea id="bText" class="code" spellcheck="false" placeholder=\'[ { "id": "rk-…", … }, { … } ]\'></textarea>' +
     '<div style="margin-top:12px"><button class="btn primary" id="bGo">Submit batch</button></div>' +
@@ -611,7 +681,6 @@ function setStep(id, cls, html) {
 function startPolling(sha, jobIds) {
   pollState.sha = sha;
   const started = Date.now();
-  // keyless (no token): slower polling — unauthenticated API is rate-limited
   pollState.timer = setInterval(async () => {
     try {
       if (!pollState.runId) {
@@ -636,8 +705,8 @@ function startPolling(sha, jobIds) {
       $('#pipelineSummary').innerHTML =
         '<p style="margin:4px 0"><span class="badge ' + (run.conclusion === 'success' ? 'success' : run.conclusion ? 'failure' : run.status === 'in_progress' ? 'running' : 'queued') + '"><span class="b-led"></span>' +
         esc(run.conclusion || run.status) + '</span></p>' +
-        '<p class="hint">' + doneCount + '/' + rj.length + ' runner jobs finished' + (jobIds ? ' · submitted: <span class="mono">' + esc(String(jobIds).slice(0, 120)) + '</span>' : '') + '</p>' +
-        '<p class="hint"><a href="' + run.html_url + '" target="_blank" rel="noopener">open run ↗</a>' + (run.conclusion === 'success' ? ' · artifacts: <a href="' + run.html_url + '" target="_blank" rel="noopener">download on the run page (logged-in browser)</a>' : '') + '</p>';
+        '<p class="hint">' + doneCount + '/' + rj.length + ' runner jobs finished · submitted: <span class="mono">' + esc(String(jobIds).slice(0, 120)) + '</span></p>' +
+        '<p class="hint"><a href="' + run.html_url + '" target="_blank" rel="noopener">open run ↗</a> · live percent in the <b>Jobs</b> tab</p>';
       if (settings.token) {
         try {
           const arts = await api(repoPath() + '/actions/runs/' + pollState.runId + '/artifacts?per_page=100');
@@ -648,6 +717,7 @@ function startPolling(sha, jobIds) {
         clearInterval(pollState.timer); pollState.timer = null;
         setStep('stRun', run.conclusion === 'success' ? 'ok' : 'bad', '<a href="' + run.html_url + '" target="_blank" rel="noopener">run #' + run.run_number + '</a> — ' + esc(run.conclusion || 'completed'));
         toast('Run ' + run.conclusion, run.conclusion === 'success' ? 'ok' : 'err');
+        if (String(jobIds).split(',').length === 1) refreshJobs();
       }
     } catch (e) { /* transient network / rate limit — keep polling */ }
   }, settings.token ? 4000 : 15000);
@@ -683,11 +753,11 @@ async function downloadArtifact(id, name) {
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     toast('Saved ' + name + '.zip', 'ok');
   } catch (e) {
-    toast('Browser download failed (' + e.message + ') — use curl/gh, or the run page in a logged-in browser', 'err');
+    toast('Browser download failed (' + e.message + ') — use curl/gh, or the public release link in the Jobs tab', 'err');
   }
 }
 
-/* ---------------- Jobs tab ---------------- */
+/* ---------------- Jobs tab (v3: live progress + public downloads) ---------------- */
 async function listDirJson(dir, max) {
   const list = await api(repoPath() + '/contents/' + dir + '?per_page=100');
   if (!Array.isArray(list)) return [];
@@ -700,6 +770,7 @@ async function listDirJson(dir, max) {
   }
   return out;
 }
+let jobsPollTimer = null;
 async function refreshJobs() {
   const fill = (sel, html) => { $(sel + ' tbody').innerHTML = html || '<tr><td colspan="5" class="hint">empty</td></tr>'; };
   try {
@@ -712,10 +783,15 @@ async function refreshJobs() {
   } catch (e) { fill('#queueTable', '<tr><td colspan="5" class="hint">' + esc(e.message) + '</td></tr>'); }
   try {
     const d = await listDirJson('done', 40);
-    fill('#doneTable', d.map((x) =>
-      '<tr><td class="mono">' + esc(x.name) + '</td><td>' + esc(fmtDate(x.meta.renderedAt)) + '</td>' +
-      '<td>' + fmtBytes((x.meta.artifact || {}).sizeBytes) + '</td>' +
-      '<td><a href="https://github.com/' + settings.owner + '/' + settings.repo + '/actions/runs/' + (x.meta.runId || '') + '" target="_blank" rel="noopener">#' + esc(x.meta.runId || '?') + '</a></td></tr>').join(''));
+    fill('#doneTable', d.map((x) => {
+      const dl = (x.meta.release && x.meta.release.downloads) || [];
+      const rel = x.meta.release;
+      return '<tr><td class="mono">' + esc(x.name) + '</td><td>' + esc(fmtDate(x.meta.renderedAt)) + '</td>' +
+        '<td>' + fmtBytes((x.meta.artifact || {}).sizeBytes) + '</td>' +
+        '<td>' + (dl.length
+          ? '<a class="btn tiny good" href="' + esc(dl[0]) + '" download>⬇ video</a> ' + (rel ? '<a href="' + esc(rel.url) + '" target="_blank" rel="noopener">release ↗</a>' : '')
+          : (x.meta.artifact ? '<span class="hint">artifact (run #' + esc(x.meta.runId || '?') + ')</span>' : '')) + '</td></tr>';
+    }).join(''));
   } catch (e) { fill('#doneTable', ''); }
   try {
     const f = await listDirJson('failed', 40);
@@ -735,6 +811,37 @@ async function refreshJobs() {
       loadRunArtifacts(Number(b.dataset.run));
     }));
   } catch (e) { fill('#runsTable', '<tr><td colspan="5" class="hint">' + esc(e.message) + '</td></tr>'); }
+  refreshProgressTable();
+  if (!jobsPollTimer) jobsPollTimer = setInterval(() => {
+    if (!$('#tab-jobs').hidden) refreshProgressTable();
+  }, 20000);
+}
+async function refreshProgressTable() {
+  const tb = $('#progressTable tbody');
+  if (!tb) return;
+  try {
+    const list = await api(repoPath() + '/contents/progress?per_page=100');
+    if (!Array.isArray(list) || !list.length) { tb.innerHTML = '<tr><td colspan="6" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
+    const rows = [];
+    for (const f of list.filter((x) => x.name.endsWith('.json')).slice(0, 25)) {
+      try {
+        const d = await api(repoPath() + '/contents/progress/' + f.name);
+        const p = JSON.parse(unb64(d.content));
+        const pct = Math.round(Number(p.percent) || 0);
+        const stage = String(p.stage || '?');
+        const stageCls = stage === 'done' ? 'ok' : stage === 'failed' ? 'bad' : 'run';
+        rows.push('<tr><td class="mono">' + esc(p.id || f.name.replace(/\.json$/, '')) + '</td>' +
+          '<td><span class="badge ' + (stage === 'done' ? 'success' : stage === 'failed' ? 'failure' : 'running') + '"><span class="b-led"></span>' + esc(stage) + '</span></td>' +
+          '<td style="min-width:110px"><div class="pbar"><div class="pfill ' + stageCls + '" style="width:' + pct + '%"></div><span class="ptxt">' + pct + '%</span></div></td>' +
+          '<td class="mono">' + (p.framesDone != null ? p.framesDone + '/' + (p.framesTotal || '?') : '—') + '</td>' +
+          '<td class="mono">' + (p.minutesRendered != null ? p.minutesRendered + 'm' : '—') + '</td>' +
+          '<td class="hint">' + esc(fmtDate(p.updatedAt)) + (p.download ? ' · <a href="' + esc(p.download) + '" download>⬇</a>' : '') + '</td></tr>');
+      } catch (e) { /* skip unreadable */ }
+    }
+    tb.innerHTML = rows.join('') || '<tr><td colspan="6" class="hint">no active renders</td></tr>';
+  } catch (e) {
+    tb.innerHTML = '<tr><td colspan="6" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
+  }
 }
 $('#btnRefreshJobs').addEventListener('click', refreshJobs);
 $('#btnLoadArtifacts').addEventListener('click', () => {
@@ -747,6 +854,114 @@ async function loadRunArtifacts(runId) {
     renderArtifacts('#runArtifactsTable', arts.artifacts || []);
   } catch (e) { toast('Could not load artifacts: ' + e.message + ' (needs a token in Settings)', 'err'); }
 }
+
+/* ---------------- Assets tab ---------------- */
+let assetsInit = false;
+function initAssetsTab() {
+  if (!assetsInit) { assetsInit = true; buildSfxBank(); checkApiStatus(); }
+}
+function buildSfxBank() {
+  const bank = $('#sfxBank'), bb = $('#bgmBank');
+  if (!window.RKSfx || !bank || !bb) return;
+  const names = window.RKSfx.names();
+  bank.innerHTML = names.filter((n) => !['dark', 'tense', 'lofi'].includes(n)).map((n) =>
+    '<button class="btn tiny sfx-pill" data-sfx="' + n + '">▶ ' + esc(n) + '</button>').join('');
+  bb.innerHTML = ['dark', 'tense', 'lofi'].map((n) =>
+    '<button class="btn tiny sfx-pill" data-bgm="' + n + '">♪ bgm:' + esc(n) + '</button> <button class="btn tiny" data-bgmstop="1">■ stop</button>').join('');
+  $$('[data-sfx]', bank).forEach((b) => b.addEventListener('click', () => {
+    window.RKSfx.play(b.dataset.sfx, 0.9);
+  }));
+  $$('[data-bgm]', bb).forEach((b) => b.addEventListener('click', () => {
+    window.RKSfx.stopAll(); window.RKSfx.startBgm(b.dataset.bgm, 0.3);
+  }));
+  $$('[data-bgmstop]', bb).forEach((b) => b.addEventListener('click', () => window.RKSfx.stopAll()));
+}
+async function checkApiStatus() {
+  const tb = $('#apiStatusTable tbody');
+  if (!tb) return;
+  const rows = [
+    ['openverse', 'CC stock search (default)', check(() => fetch('https://api.openverse.org/v1/images/?q=test&page_size=1', { signal: AbortSignal.timeout(8000) }).then((r) => r.ok))],
+    ['picsum', 'keyless photo fallback', check(() => fetch('https://picsum.photos/seed/x/10/10', { signal: AbortSignal.timeout(8000) }).then((r) => r.ok))],
+    ['pollinations', 'keyless AI image gen', check(() => fetch('https://image.pollinations.ai/prompt/test?width=64&height=64&nologo=true', { signal: AbortSignal.timeout(30000) }).then((r) => r.ok))],
+    ['pixabay', 'stock search upgrade', Promise.resolve(null)],   // secret-gated
+    ['unsplash', 'stock search upgrade', Promise.resolve(null)],
+    ['pexels', 'stock search upgrade', Promise.resolve(null)],
+    ['ffmpeg SFX synth', '31 sounds + 3 bgm beds — local', Promise.resolve(true)],
+    ['GitHub API', 'repo + renders backend', check(() => api(repoPath()).then(() => true).catch(() => false))]
+  ];
+  function check(fn) { return fn().catch(() => false); }
+  tb.innerHTML = rows.map((r) => '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td class="hint">checking…</td></tr>').join('');
+  await Promise.all(rows.map(async (r, i) => {
+    const v = await r[2];
+    const cell = tb.children[i] && tb.children[i].children[2];
+    if (!cell) return;
+    if (v === null) cell.innerHTML = '<span class="badge queued">repo secret</span> <span class="hint">set PIXABAY_API_KEY etc. to enable</span>';
+    else if (v) cell.innerHTML = '<span class="badge success"><span class="b-led"></span>live · keyless</span>';
+    else cell.innerHTML = '<span class="badge failure">unreachable</span>';
+  }));
+}
+
+async function stockSearch(query, source) {
+  if (source === 'picsum') {
+    return [{ thumb: 'https://picsum.photos/seed/' + encodeURIComponent(query.replace(/\W+/g, '-')) + '/320/180', full: 'https://picsum.photos/seed/' + encodeURIComponent(query.replace(/\W+/g, '-')) + '/1600/900', alt: query }];
+  }
+  if (source === 'pollinations') {
+    return [{ thumb: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(query) + '?width=320&height=180&nologo=true', full: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(query) + '?width=1920&height=1080&nologo=true', alt: query }];
+  }
+  // openverse (CORS-friendly public CC search)
+  const res = await fetch('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) + '&page_size=12&mature=false', { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  return (d.results || []).map((r) => ({ thumb: r.thumbnail || r.url, full: r.url, alt: (r.title || '').slice(0, 60) }));
+}
+function renderAssetGrid(el, items, onPick) {
+  el.innerHTML = items.map((it, i) =>
+    '<div class="asset-cell" data-i="' + i + '"><img src="' + esc(it.thumb) + '" alt="' + esc(it.alt || '') + '" loading="lazy"><span class="asset-cap">' + esc(it.alt || '') + '</span></div>'
+  ).join('') || '<p class="hint">no results — try another query/source</p>';
+  $$('.asset-cell', el).forEach((c) => c.addEventListener('click', () => onPick(items[Number(c.dataset.i)])));
+}
+$('#stGo') && $('#stGo').addEventListener('click', async () => {
+  const q = $('#stQuery').value.trim(), src = $('#stSource').value;
+  if (!q) return toast('type a query first', 'err');
+  $('#stResults').innerHTML = '<p class="hint">searching ' + esc(src) + '…</p>';
+  try {
+    const items = await stockSearch(q, src);
+    renderAssetGrid($('#stResults'), items, (it) => {
+      addRow('assets', { id: 'img' + Date.now().toString(36).slice(-4), url: it.full, kind: 'image' });
+      toast('Added as asset — find it in the Render tab "Named assets"', 'ok');
+    });
+  } catch (e) { $('#stResults').innerHTML = '<p class="hint">search failed: ' + esc(e.message) + ' — try picsum/pollinations</p>'; }
+});
+$('#genGo') && $('#genGo').addEventListener('click', () => {
+  const p = $('#genPrompt').value.trim();
+  if (!p) return toast('type a prompt first', 'err');
+  const size = ($('#genSize').value || '1920x1080').split('x');
+  const seed = Number($('#genSeed').value) || 42;
+  const variants = [seed, seed + 1, seed + 2, seed + 3];
+  const items = variants.map((s) => ({
+    thumb: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(p) + '?width=320&height=' + Math.round(320 * size[1] / size[0]) + '&seed=' + s + '&nologo=true',
+    full: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(p) + '?width=' + size[0] + '&height=' + size[1] + '&seed=' + s + '&nologo=true',
+    alt: 'seed ' + s
+  }));
+  renderAssetGrid($('#genResults'), items, (it) => {
+    addRow('assets', { id: 'gen' + Date.now().toString(36).slice(-4), url: it.full, kind: 'image' });
+    toast('Added as asset (URL is deterministic — the engine regenerates the same image at render time)', 'ok');
+  });
+});
+
+/* bgm quick links */
+['tryBgmDark', 'tryBgmTense', 'tryBgmLofi'].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!window.RKSfx) return;
+    window.RKSfx.stopAll();
+    window.RKSfx.startBgm(id.replace('tryBgm', '').toLowerCase(), 0.3);
+    toast('Previewing ' + id.replace('tryBgm', 'bgm:') + ' — synthesized in your browser; the engine synthesizes the same bed at render time', 'ok');
+  });
+});
+const osb = document.getElementById('openSfxBank');
+if (osb) osb.addEventListener('click', (e) => { e.preventDefault(); activateTab('assets'); });
 
 /* ---------------- guide ---------------- */
 let guideLoaded = false;
@@ -762,11 +977,213 @@ async function loadGuide() {
   }
 }
 
-/* ---------------- AI chat ---------------- */
+/* =====================================================================
+ * AGENT CONSOLE (agentic harness — local commands + optional model)
+ * =================================================================== */
+const HELP_TEXT =
+'**RenderKit Agent Console** — keyless agentic harness.\n' +
+'Local commands (no AI endpoint needed):\n' +
+'`/help` — this list\n' +
+'`/sfxlist` — all 34 synth sound names\n' +
+'`/sfx whoosh` — hear one\n' +
+'`/search city skyline night` — stock search (openverse)\n' +
+'`/gen cinematic gold vault` — AI-generate images (keyless)\n' +
+'`/timeline finance-doc` — load a full timeline preset into the Studio editor\n' +
+'`/timeline-list` — list the 10 presets\n' +
+'`/example v3-finance-doc` — load a full example job into the Render form\n' +
+'`/schema` — the job JSON cheat-sheet\n' +
+'`/build a 12s vertical reel about compound interest with word ticks` — local builder: drafts a complete timeline job\n' +
+'`/progress` — live render progress table\n' +
+'`/done` — finished jobs + public download links\n' +
+'`/submit` — validate & submit the current job (keyless flow if no token)\n' +
+'With an AI endpoint configured (Settings), the model can also emit ```rkaction {"do":"..."} ``` blocks executed here: fill / search / gen / timeline / submit.';
+
+function chatPush(role, html) {
+  const box = $('#chatMsgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if (role === 'user') div.textContent = html;
+  else div.innerHTML = renderMarkdownLite(html);
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+function renderMarkdownLite(text) {
+  // minimal: `code`, **bold**, line breaks, ```blocks``` handled by caller
+  let s = esc(String(text));
+  s = s.replace(/```(\w*)\n([\s\S]*?)```/g, (m, l, body) => '<pre>' + body.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>') + '</pre>');
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/\n/g, '<br>');
+  return s;
+}
+function extractAction(reply) {
+  const m = /```rkaction\s*(\{[\s\S]*?\})\s*```/.exec(reply);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch (e) { return null; }
+}
+
+async function handleCommand(cmdline) {
+  const [rawCmd, ...rest] = cmdline.trim().split(/\s+/);
+  const arg = cmdline.trim().slice(rawCmd.length).trim();
+  const cmd = rawCmd.toLowerCase();
+  if (!cmd.startsWith('/')) return null; // not a local command
+  switch (cmd) {
+    case '/help': return HELP_TEXT;
+    case '/sfxlist': {
+      const n = window.RKSfx ? window.RKSfx.names() : [];
+      return '**31 SFX** (use as `sfx:<name>`):\n' + n.filter((x) => !['dark', 'tense', 'lofi'].includes(x)).join(', ') +
+        '\n\n**3 BGM beds** (use as `bgm:<name>`): dark, tense, lofi';
+    }
+    case '/sfx': {
+      if (window.RKSfx) window.RKSfx.play(arg.toLowerCase(), 0.9);
+      return 'playing `sfx:' + arg + '` (WebAudio preview — the engine synthesizes it with ffmpeg at render time)';
+    }
+    case '/search': {
+      const items = await stockSearch(arg, 'openverse').catch((e) => { throw new Error('search failed: ' + e.message); });
+      chatPush('assistant', '**openverse results** for "' + esc(arg) + '" — click an image to add it as an asset:');
+      const grid = document.createElement('div');
+      grid.className = 'asset-grid';
+      renderAssetGrid(grid, items, (it) => {
+        addRow('assets', { id: 'img' + Date.now().toString(36).slice(-4), url: it.full, kind: 'image' });
+        toast('Asset added (Render tab)', 'ok');
+      });
+      $('#chatMsgs').appendChild(grid);
+      $('#chatMsgs').scrollTop = 1e9;
+      return null;
+    }
+    case '/gen': {
+      const items = [42, 43, 44, 45].map((seed) => ({
+        thumb: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(arg) + '?width=320&height=180&seed=' + seed + '&nologo=true',
+        full: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(arg) + '?width=1920&height=1080&seed=' + seed + '&nologo=true',
+        alt: 'seed ' + seed
+      }));
+      chatPush('assistant', '**AI images** (pollinations, keyless) — click to add as asset:');
+      const grid = document.createElement('div');
+      grid.className = 'asset-grid';
+      renderAssetGrid(grid, items, (it) => {
+        addRow('assets', { id: 'gen' + Date.now().toString(36).slice(-4), url: it.full, kind: 'image' });
+        toast('Asset added (Render tab)', 'ok');
+      });
+      $('#chatMsgs').appendChild(grid);
+      $('#chatMsgs').scrollTop = 1e9;
+      return null;
+    }
+    case '/timeline-list': {
+      const p = window.RKStudio && window.RKStudio.PRESETS;
+      return p ? '**10 timeline presets**:\n' + Object.keys(p).map((k) => '- `' + k + '`').join('\n') : 'studio not loaded';
+    }
+    case '/timeline': {
+      const p = (window.RKStudio && window.RKStudio.PRESETS) || {};
+      const key = arg.toLowerCase().replace(/\s+/g, '-');
+      if (!p[key]) return 'unknown preset — try /timeline-list';
+      const tl = p[key];
+      document.getElementById('tlJson').value = JSON.stringify(tl, null, 2);
+      window.RK_GUI_USE_TIMELINE(tl);
+      return 'timeline preset **' + key + '** loaded into the Studio editor AND attached to the job. Preview it in the Render tab. Edit the JSON in Studio, then "→ Use in Render tab".';
+    }
+    case '/example': {
+      try {
+        const txt = await rawText('examples/' + arg.replace(/^v3-?/, '') + '.json');
+        fillForm(JSON.parse(txt));
+        return 'example **' + arg + '** loaded into the Render form';
+      } catch (e) { return 'example not found — the list is in the Render tab example picker'; }
+    }
+    case '/schema': {
+      return '```json\n' + JSON.stringify({
+        id: 'rk-myvideo', createdAt: new Date().toISOString(),
+        output: { aspect: '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: 'THUMB TITLE' } },
+        duration: '12', engine: { workers: 4 },
+        timeline: {
+          background: '#05060a',
+          fonts: [{ family: 'Archivo Black', gfont: true }],
+          camera: { keyframes: [{ t: 0, zoom: 1 }, { t: 12, zoom: 1.08, x: .04, y: -.02 }] },
+          parallax: 1, fx: { grain: .05, vignette: .5, letterbox: .05 },
+          tracks: [
+            { type: 'image', search: { query: '…', source: 'openverse', pick: 0 }, start: 0, end: 6, z: -30, w: 1, fit: 'cover', kenburns: true },
+            { type: 'image', gen: { prompt: '…', w: 1920, h: 1080, seed: 42 }, start: 6, end: 12, z: -30, w: 1, fit: 'cover' },
+            { type: 'text', text: 'KINETIC HEADLINE', start: .3, end: 4, kinetic: 'popWords', stagger: .08, emphasis: ['HEADLINE'], style: { size: 9, color: '#fff', family: 'Archivo Black', y: .4 } },
+            { type: 'counter', from: 0, to: 2500000000, start: .5, end: 8, prefix: '$', style: { size: 12, color: '#7df9ff', y: .62 } },
+            { type: 'shape', shape: 'underline', start: .5, end: 4, style: { color: '#ffd54a', x: .5, y: .52, w: .4 } },
+            { type: 'audio', src: 'sfx:impact', at: .1, volume: .9 },
+            { type: 'audio', src: 'sfx:whoosh', at: 5.9, volume: .7 },
+            { type: 'bgm', src: 'bgm:dark', start: 0, volume: .3 },
+            { type: 'vo', src: 'https://…/vo.mp3', start: 0, volume: 1 }
+          ],
+          transitions: [{ at: 6, type: 'ink', dur: .6 }]
+        },
+        audio: { vo: [{ src: '…', start: 0 }], bgm: [{ src: 'bgm:dark', volume: .3 }], sfx: [{ src: 'sfx:impact', at: 2 }], autoSfx: { src: 'sfx:tick', per: 'word', volume: .5 }, duck: { enabled: true } },
+        captions: [{ start: .2, end: 2.4, text: 'caption text' }],
+        watermark: { text: '© me', position: 'bottom-right' },
+        publish: { gdrive: { folderId: '…' } }
+      }, null, 1).slice(0, 3000) + '\n```';
+    }
+    case '/build': {
+      const job = localBuilder(arg || cmdline);
+      fillForm(job);
+      return 'drafted a complete **timeline job** from your description and loaded it into the form. Check the preview, adjust anything, then `/submit`.\n\n- aspect: ' + job.output.aspect + ' · duration: ' + job.duration + 's\n- tracks: ' + (job.timeline.tracks || []).length + ' · sfx: ' + (job.timeline.tracks || []).filter((t) => t.type === 'audio').length + ' · bgm: ' + ((job.timeline.tracks || []).some((t) => t.type === 'bgm') ? 'yes' : 'no');
+    }
+    case '/progress': { refreshProgressTable(); activateTab('jobs'); return 'opening the Jobs tab — live progress table'; }
+    case '/done': { refreshJobs(); activateTab('jobs'); return 'opening the Jobs tab — done table has public ⬇ links'; }
+    case '/submit': {
+      const job = collectJob();
+      const errs = validateJob(job);
+      if (errs.length) return '✗ fix first:\n' + errs.map((e) => '- ' + e).join('\n');
+      $('#btnSubmit').click();
+      return 'submitting ' + job.id + '… (keyless flow if no token is set)';
+    }
+    default:
+      return 'unknown command — /help lists everything';
+  }
+}
+
+/* local builder: description -> complete timeline job (deterministic heuristics) */
+function localBuilder(desc) {
+  const d = String(desc || '').toLowerCase();
+  const vertical = /(vertical|reel|short|tiktok|9:16)/.test(d);
+  const fast = !(d.includes('slow') || /(lofi|chill|calm)/.test(d));
+  const durMatch = /(\d+(?:\.\d+)?)\s*(s|sec|seconds)\b/.exec(d);
+  const dur = durMatch ? Math.min(60, Math.max(4, Number(durMatch[1]))) : 10;
+  const topic = (desc || 'the story').replace(/\b(a|an|the)\b/gi, '').replace(/\b(fast|quick|vertical|reel|short)\b/gi, '').trim() || 'money';
+  const tl = {
+    background: '#05060a',
+    fonts: [{ family: 'Archivo Black', gfont: true }],
+    camera: { keyframes: [{ t: 0, zoom: 1 }, { t: dur, zoom: 1 + (fast ? 0.09 : 0.04), x: 0.04, y: -0.02 }] },
+    parallax: fast ? 1.3 : 1,
+    fx: { grain: 0.05, vignette: 0.45, letterbox: vertical ? 0 : 0.05 },
+    tracks: [
+      { type: 'image', search: { query: topic.slice(0, 60), source: 'openverse', pick: 0 }, start: 0, end: Math.min(dur, 6), z: -30, w: 1, fit: 'cover', kenburns: true },
+      { type: 'text', text: topic.toUpperCase().slice(0, 60), start: 0.3, end: dur * 0.45, kinetic: 'popWords', stagger: fast ? 0.06 : 0.1, style: { size: vertical ? 7 : 9, color: '#fff', family: 'Archivo Black', y: 0.4 } },
+      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: dur * 0.7, prefix: '$', style: { size: vertical ? 10 : 12, color: '#7df9ff', y: 0.63 } },
+      { type: 'text', text: 'watch till the end', start: dur * 0.55, end: dur - 0.2, kinetic: 'focus', stagger: 0.25, style: { size: 6, color: '#ffd54a', family: 'Archivo Black', y: 0.5 } },
+      { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.9 },
+      ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.7 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.6 }] : []),
+      { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.3 },
+      { type: 'audio', src: 'sfx:boom', at: Math.max(0.1, dur - 0.5), volume: 0.8 }
+    ],
+    transitions: [{ at: dur * 0.5, type: 'ink', dur: 0.5 }]
+  };
+  const caps = [{ start: 0.3, end: Math.min(dur * 0.4, 3), text: topic.slice(0, 60) }];
+  return {
+    id: uid(), createdAt: new Date().toISOString(),
+    notes: 'agent build: ' + topic.slice(0, 40),
+    output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: topic.toUpperCase().slice(0, 30) } },
+    duration: dur,
+    timeline: tl,
+    captions: caps
+  };
+}
+
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Assistant. RenderKit v2 renders videos from a single JSON job: the page described by "html" (a COMPLETE HTML document, any CSS/JS/CDN libs) is captured frame-by-frame in headless Chromium under a deterministic virtual clock (requestAnimationFrame, setTimeout, CSS/Web Animations and <video> all driven by virtual time; window.renderkit = {job, assets, fps, duration, time()} is available). ' +
-  'Job fields: id (^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$), output{aspect:"16:9"|"9:16"|"1:1", resolution:"1080p"|"4k", fps:24|30|60, format:"mp4"|"webm"|"gif"}, duration (0.5-3600 seconds; minutes allowed: number, "2:30", "2m30s", "1.5m", "90s"), engine{workers:1-8} (parallel Chromium capture workers, default = all cores), html (string, required), background, assets[{id,url,kind,edit:{removeBg:true|{model}, chroma:"#00ff00", im:["blur 6","brightness 110%","vignette","grayscale","rotate 90"…]}}], layers[{type:"image"|"video",src,start,end,x,y,w,opacity,fit,edit}] (FFmpeg overlays on top; x/y are CENTER fractions, w is width fraction; edit.removeBg strips backgrounds), audio{vo:[{src,start,volume,fadeIn,fadeOut}], bgm:[{src,volume,loop,fadeIn,fadeOut}], sfx:[{src,at,volume}], autoSfx:{src,per:"word"|"caption",volume} (a sound on every word — derive timing from captions), duck:{enabled,threshold,ratio}} (BGM auto-ducks under voiceover), watermark{text|src, position:"bottom-right"|…,w,opacity,margin}, captions[{start,end,text}] (burned-in), captionsStyle{position,size,color,background}, publish{gdrive:{folderId,filename,share}}. ' +
-  'When asked for a video, output ONE complete job JSON in a single ```json code block, nothing else. Make the HTML visually excellent: gradients, big typography, tasteful animation. Use requestAnimationFrame loops reading window.renderkit.time(). Prefer 1080p/30fps unless told otherwise. Use minutes-friendly durations for long videos.';
+  'You are RenderKit Agent — an agentic video-director harness for RenderKit v3 (GitHub-rendered video). You can produce complete job JSONs AND drive the GUI with actions.\n' +
+  'RENDER FACTS: jobs render via GitHub Actions (keyless); every finished video gets a PUBLIC release download URL; live progress lands in progress/<id>.json in the repo. The repo owner/repo is in window.RK_CONFIG of the page you run on.\n' +
+  'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
+  'TRACK TYPES: image (src | search{query,source:openverse|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src,trim,speed), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo.\n' +
+  'SYNTH SOUNDS (keyless, no downloads): sfx: tick click pop snap blip typewriter hat whoosh whooshlong swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. BGM beds: bgm:dark (120bpm trap pulse), bgm:tense (cinematic), bgm:lofi (85bpm).\n' +
+  'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1, resolution, fps, format mp4|webm|gif, thumbnails{count,style bold|dark|neon|clean|minimal,title}}, duration (seconds or "1m30s"), audio{vo[],bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
+  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
+  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
+  'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block.';
 let chatHistory = [];
 function renderChatMsg(role, content) {
   const div = document.createElement('div');
@@ -776,14 +1193,14 @@ function renderChatMsg(role, content) {
     const parts = String(content).split(/```/);
     parts.forEach((p, i) => {
       if (i % 2 === 0) {
-        if (p.trim()) { const s = document.createElement('span'); s.textContent = p.trim(); div.appendChild(s); }
+        if (p.trim()) { const s = document.createElement('span'); s.innerHTML = renderMarkdownLite(p.trim()); div.appendChild(s); }
       } else {
         const body = p.replace(/^[a-zA-Z]*\n/, '');
         const pre = document.createElement('pre'); pre.textContent = body;
         div.appendChild(pre);
         try {
           const parsed = JSON.parse(body);
-          if (parsed && typeof parsed === 'object' && (parsed.html || parsed.output)) {
+          if (parsed && typeof parsed === 'object' && (parsed.html || parsed.output || parsed.timeline)) {
             const b = document.createElement('button');
             b.className = 'btn small good';
             b.textContent = '→ fill Render form';
@@ -797,15 +1214,49 @@ function renderChatMsg(role, content) {
   $('#chatMsgs').appendChild(div);
   $('#chatMsgs').scrollTop = $('#chatMsgs').scrollHeight;
 }
+async function executeAction(act) {
+  if (!act || !act.do) return '*(empty action)*';
+  switch (act.do) {
+    case 'search': {
+      const items = await stockSearch(act.query || '', act.source || 'openverse').catch((e) => []);
+      const grid = document.createElement('div');
+      grid.className = 'asset-grid';
+      renderAssetGrid(grid, items, (it) => addRow('assets', { id: 'img' + Date.now().toString(36).slice(-4), url: it.full, kind: 'image' }));
+      chatPush('assistant', '**search results** for "' + esc(act.query || '') + '" — click to add as asset:');
+      $('#chatMsgs').appendChild(grid);
+      return null;
+    }
+    case 'gen': return handleCommand('/gen ' + (act.prompt || 'abstract'));
+    case 'timeline': return handleCommand('/timeline ' + (act.preset || 'finance-doc'));
+    case 'fill': {
+      if (act.job) { fillForm(act.job); return 'job filled into the Render form — check the preview'; }
+      return 'action.fill needs a job object';
+    }
+    case 'submit': return handleCommand('/submit');
+    default: return 'unknown action: ' + act.do;
+  }
+}
 $('#btnChatSend').addEventListener('click', sendChat);
 $('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
 async function sendChat() {
   const text = $('#chatInput').value.trim();
   if (!text) return;
-  if (!settings.aiUrl || !settings.aiKey) { toast('Configure the AI endpoint & key in Settings first', 'err'); activateTab('settings'); return; }
   $('#chatInput').value = '';
-  renderChatMsg('user', text);
+  chatPush('user', text);
   chatHistory.push({ role: 'user', content: text });
+  // 1) local commands — work with NO endpoint configured
+  if (text.startsWith('/')) {
+    const out = await handleCommand(text).catch((e) => '✗ ' + e.message);
+    if (out != null) chatPush('assistant', out);
+    return;
+  }
+  // 2) AI endpoint mode (agentic)
+  if (!settings.aiUrl || !settings.aiKey) {
+    const out = await handleCommand('/build ' + text).catch((e) => null);
+    if (out) { chatPush('assistant', out); return; }
+    chatPush('assistant', 'No AI endpoint configured — but the local harness still works: try `/build ' + text.replace(/`/g, '') + '` to draft a job, or set an OpenAI-compatible endpoint in Settings.');
+    return;
+  }
   const btn = $('#btnChatSend'); btn.disabled = true;
   const thinking = document.createElement('div');
   thinking.className = 'msg assistant'; thinking.textContent = '…';
@@ -822,6 +1273,13 @@ async function sendChat() {
     thinking.remove();
     renderChatMsg('assistant', reply.content || '(empty reply)');
     chatHistory.push({ role: 'assistant', content: reply.content || '' });
+    // execute embedded actions (agent harness)
+    const act = extractAction(reply.content || '');
+    if (act) {
+      chatPush('assistant', '⚡ executing action: `' + esc(JSON.stringify(act).slice(0, 120)) + '`');
+      const out = await executeAction(act).catch((e) => '✗ ' + e.message);
+      if (out) chatPush('assistant', out);
+    }
   } catch (e) {
     thinking.textContent = 'Error: ' + e.message;
     toast('AI request failed: ' + e.message, 'err');
@@ -878,7 +1336,6 @@ async function testConnection(verbose) {
       setConn(true, '@' + user.login + extra);
       if (verbose) toast('Connected as @' + user.login + extra, 'ok');
     } else {
-      // keyless: verify the repo is publicly reachable
       const r = await api(repoPath());
       const pub = r && !r.private;
       setConn(!!pub, pub ? 'public · keyless' : 'private repo (token needed)');
@@ -898,10 +1355,11 @@ function updateRepoHints() {
   $('#footRepo').href = 'https://github.com/' + settings.owner + '/' + settings.repo;
   $('#footActions').href = 'https://github.com/' + settings.owner + '/' + settings.repo + '/actions';
   $('#footSchema').href = 'https://github.com/' + settings.owner + '/' + settings.repo + '/blob/' + settings.branch + '/schema/renderkit-job.schema.json';
+  window.RK_GUI_REPO = settings.owner + '/' + settings.repo;
   $('#keylessBanner').hidden = !!settings.token;
   const forkNote = DEFAULT_SETTINGS.detected ? 'Fork detected (' + esc(settings.owner) + '/' + esc(settings.repo) + ') — renders run on YOUR free built-in GITHUB_TOKEN. ' : '';
   $('#keylessBody').innerHTML = forkNote +
-    'Preview works fully offline. Press Render to get the job file + one-click links to commit it via the GitHub web UI and start the render from the Actions tab (a 30-min safety sweep also picks up new jobs automatically). Set a token in <b>Settings</b> for the fully-automated flow.';
+    'Preview works fully offline. Press Render to get the job file + one-click links to commit it via the GitHub web UI (or set a token for the automated flow). Every finished video also gets a <b>public release download</b> — see the Jobs tab.';
 }
 
 /* ---------------- init ---------------- */
@@ -911,6 +1369,8 @@ updateRepoHints();
 updateDurEcho();
 setDurInputs(6);
 if (window.RKPreview && RKPreview.init) RKPreview.init();
+if (window.RKStudio && RKStudio.init) RKStudio.init();
 if (settings.token) testConnection(false);
-else testConnection(false); // keyless public check
+else testConnection(false);
+chatPush('assistant', HELP_TEXT.split('\n').slice(0, 3).join('\n') + '\n(full list: `/help`)');
 })();

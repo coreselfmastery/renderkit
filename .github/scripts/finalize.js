@@ -2,22 +2,29 @@
 'use strict';
 
 /**
- * finalize.js — runs after the render matrix.
- *  - job produced an artifact  -> queue/<id>.json  => done/<id>.json  (with status)
- *  - job failed (no artifact)  -> attempts+1; >= 2 attempts => failed/<id>.json,
- *                                 otherwise stays in queue/ for the next sweep
- *  - deletes done/ and failed/ entries older than 30 days
- * Uses the Contents API with the workflow's GITHUB_TOKEN (contents: write).
+ * finalize.js — runs after the render matrix (v3).
+ *  - job produced media  -> queue/<id>.json => done/<id>.json (with status + downloads)
+ *  - PUBLIC RELEASE (v3): every rendered video is published as a GitHub Release
+ *    asset (rk-<id> tag) — a permanent, tokenless, CDN-backed download URL:
+ *        https://github.com/<owner>/<repo>/releases/download/rk-<id>/<id>.mp4
+ *    written into done/<id>.json + progress/<id>.json so the GUI / agents can
+ *    fetch it with zero authentication. (GDRIVE push, if configured, also runs.)
+ *  - job failed (no artifact)  -> attempts+1; >= 2 attempts => failed/<id>.json
+ *  - cleanup: done/ failed/ progress/ entries older than 30 days
+ * Uses the workflow GITHUB_TOKEN (contents: write).
  */
 
 const fs = require('fs');
+const { Readable } = require('stream');
 
 const API = 'https://api.github.com';
+const UPLOADS = 'https://uploads.github.com';
 const REPO = process.env.GITHUB_REPOSITORY;
 const RUN_ID = process.env.RUN_ID;
 const TOKEN = process.env.GH_TOKEN;
 const MAX_ATTEMPTS = 2;
 const RETENTION_DAYS = 30;
+const RELEASE_MAX_BYTES = 1.5 * 1024 * 1024 * 1024; // keep clear of the 2GB asset cap
 
 if (!REPO || !RUN_ID || !TOKEN) {
   console.error('[finalize] missing env (GH_TOKEN / GITHUB_REPOSITORY / RUN_ID)');
@@ -31,8 +38,8 @@ const headers = {
   'User-Agent': 'renderkit-finalize'
 };
 
-async function gh(path, init = {}) {
-  const res = await fetch(API + path, { ...init, headers: { ...headers, ...(init.headers || {}) } });
+async function gh(path, init = {}, base) {
+  const res = await fetch((base || API) + path, { ...init, headers: { ...headers, ...(init.headers || {}) } });
   if (res.status === 409) throw Object.assign(new Error('conflict 409'), { conflict: true });
   if (!res.ok) {
     const body = await res.text().catch(() => '');
@@ -84,6 +91,7 @@ async function withRetry(fn, label) {
   }
 }
 
+/* ---------------- releases (v3: public tokenless downloads) ---------------- */
 async function listArtifacts() {
   const all = [];
   for (let page = 1; page <= 3; page++) {
@@ -94,12 +102,73 @@ async function listArtifacts() {
   return all;
 }
 
+async function createRelease(job, art) {
+  // Release asset must be fetched from the artifact zip — re-download in the
+  // runner? No: artifacts are zips. Instead we re-run? Simpler & robust: create
+  // the release and pull the media OUT of the just-uploaded artifact zip via the
+  // archive endpoint.
+  const tag = 'rk-' + job.id;
+  const notes = (job.notes || job.id).slice(0, 80);
+  let rel;
+  try {
+    rel = await gh('/repos/' + REPO + '/releases/tags/' + tag);
+  } catch (e) { /* 404 = create */ }
+  if (!rel) {
+    rel = await gh('/repos/' + REPO + '/releases', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tag_name: tag,
+        name: 'renderkit · ' + notes,
+        body: '**RenderKit v3 render** — job `' + job.id + '`\n\n' +
+          'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
+          'Public permanent download below — no token needed.\n' +
+          (job.script ? '\nScript:\n```\n' + String(job.script).slice(0, 4000) + '\n```' : ''),
+        draft: false,
+        prerelease: false
+      })
+    });
+  }
+  // download the artifact zip and pull media out
+  const zipUrl = art.archive_download_url;
+  const res = await fetch(zipUrl, { headers });
+  if (!res.ok) throw new Error('artifact download HTTP ' + res.status);
+  const zipBuf = Buffer.from(await res.arrayBuffer());
+  const tmpZip = '/tmp/' + tag + '.zip';
+  fs.writeFileSync(tmpZip, zipBuf);
+  // unzip via system unzip (present on ubuntu runners)
+  const outDir = '/tmp/' + tag;
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  const { spawnSync } = require('child_process');
+  const uz = spawnSync('unzip', ['-o', tmpZip, '-d', outDir], { encoding: 'utf8' });
+  if (uz.error || uz.status !== 0) throw new Error('unzip failed: ' + String(uz.stderr || uz.error || '').slice(0, 200));
+  // upload media files (video first, then poster/thumbs) — skip logs/manifests
+  const files = fs.readdirSync(outDir)
+    .filter((f) => /\.(mp4|webm|gif|jpg|jpeg|png)$/i.test(f) && fs.statSync(outDir + '/' + f).size > 1000)
+    .filter((f) => fs.statSync(outDir + '/' + f).size <= RELEASE_MAX_BYTES)
+    .sort((a, b) => (b.match(/\.(mp4|webm|gif)$/) ? 1 : 0) - (a.match(/\.(mp4|webm|gif)$/) ? 1 : 0));
+  const uploaded = [];
+  for (const f of files) {
+    const size = fs.statSync(outDir + '/' + f).size;
+    const stream = Readable.toWeb ? Readable.toWeb(fs.createReadStream(outDir + '/' + f)) : undefined;
+    const body = stream ? stream : fs.readFileSync(outDir + '/' + f);
+    const asset = await gh('/repos/' + REPO + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(size) },
+      body
+    }, UPLOADS).catch((e) => { console.error('[finalize] asset upload failed (' + f + '): ' + e.message); return null; });
+    if (asset) uploaded.push(asset.browser_download_url);
+  }
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.rmSync(tmpZip, { force: true });
+  return { releaseUrl: rel.html_url, downloads: uploaded, tag };
+}
+
 function epochFromId(id) {
   const m = /^rk-([a-z0-9]+)-/i.exec(String(id));
   if (!m) return null;
   const t = parseInt(m[1], 36);
-  // sanity: must look like epoch MILLISECONDS (after 2001). Ids that don't
-  // follow the rk-<epoch36>-<rand> convention are never auto-deleted.
   if (!isFinite(t) || t < 1e12) return null;
   return t;
 }
@@ -130,7 +199,7 @@ async function main() {
   }
   const artifacts = await listArtifacts().catch((e) => { console.error('[finalize] artifacts list failed: ' + e.message); return []; });
   const artByName = new Map(artifacts.map((a) => [a.name, a]));
-  const summary = ['### RenderKit sweep', '', '| job | status |', '|---|---|'];
+  const summary = ['### RenderKit sweep (v3)', '', '| job | status | downloads |', '|---|---|---|'];
 
   for (const j of jobs) {
     const id = j.id;
@@ -140,19 +209,42 @@ async function main() {
     if (!cur) { console.log('[finalize] ' + id + ': queue file already gone, skip'); continue; }
 
     if (art && !art.expired) {
+      // ---- public release (v3) ----
+      let release = null;
+      try {
+        release = await createRelease(cur.json, art);
+        console.log('[finalize] ' + id + ': release ' + (release ? release.tag + ' — ' + release.downloads.length + ' file(s)' : 'skipped'));
+      } catch (e) {
+        console.error('[finalize] ' + id + ': release creation failed — artifacts still downloadable: ' + e.message);
+      }
+
       const done = Object.assign({}, cur.json, {
         status: 'rendered',
         renderedAt: new Date().toISOString(),
         runId: Number(RUN_ID),
-        artifact: { id: art.id, name: art.name, sizeBytes: art.size_in_bytes, url: art.archive_download_url }
+        artifact: { id: art.id, name: art.name, sizeBytes: art.size_in_bytes, url: art.archive_download_url },
+        release: release ? { tag: release.tag, url: release.releaseUrl, downloads: release.downloads } : undefined
       });
       const ok = await withRetry(async () => {
         await putContents('done/' + id + '.json', done, 'renderkit: done ' + id);
         await deleteContents(qpath, cur.sha, 'renderkit: dequeue ' + id);
       }, 'done ' + id);
-      summary.push('| ' + id + ' | rendered (' + (art.size_in_bytes / 1048576).toFixed(1) + ' MB) |');
-      console.log('[finalize] ' + id + ': rendered');
-      if (!ok) summary.push('| ' + id + ' | rendered (bookkeeping partial — will re-finalize) |');
+      summary.push('| ' + id + ' | rendered (' + (art.size_in_bytes / 1048576).toFixed(1) + ' MB)' +
+        (release ? ' | [' + release.downloads.length + ' public file(s)](' + release.releaseUrl + ')' : ' | (artifact only)') + ' |');
+      console.log('[finalize] ' + id + ': rendered' + (release ? ' + released' : ''));
+      if (!ok) summary.push('| ' + id + ' | rendered (bookkeeping partial — will re-finalize) | |');
+
+      // final progress state with download URLs (agents poll this file)
+      try {
+        const pp = await getContents('progress/' + id + '.json');
+        const finalState = Object.assign({}, (pp && pp.json) || {}, {
+          stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
+          download: release ? release.downloads[0] : undefined,
+          downloads: release ? release.downloads : [],
+          releaseUrl: release ? release.releaseUrl : undefined
+        });
+        await withRetry(() => putContents('progress/' + id + '.json', finalState, 'renderkit: progress done ' + id, pp && pp.sha), 'progress done ' + id);
+      } catch (e) { /* best-effort */ }
     } else {
       const attempts = (cur.json.attempts || 0) + 1;
       cur.json.attempts = attempts;
@@ -163,17 +255,22 @@ async function main() {
           await putContents('failed/' + id + '.json', failedJob, 'renderkit: failed ' + id);
           await deleteContents(qpath, cur.sha, 'renderkit: dequeue failed ' + id);
         }, 'failed ' + id);
-        summary.push('| ' + id + ' | FAILED (attempt ' + attempts + ') |');
+        summary.push('| ' + id + ' | FAILED (attempt ' + attempts + ') | |');
         console.log('[finalize] ' + id + ': failed (moved to failed/)');
+        try {
+          const pp = await getContents('progress/' + id + '.json');
+          const fs2 = Object.assign({}, (pp && pp.json) || {}, { stage: 'failed', percent: 100, updatedAt: new Date().toISOString() });
+          await withRetry(() => putContents('progress/' + id + '.json', fs2, 'renderkit: progress failed ' + id, pp && pp.sha), 'progress failed ' + id);
+        } catch (e) {}
       } else {
         await withRetry(() => putContents(qpath, cur.json, 'renderkit: retry ' + id + ' (attempt ' + attempts + ')', cur.sha), 'retry ' + id);
-        summary.push('| ' + id + ' | retry queued (attempt ' + attempts + ') |');
+        summary.push('| ' + id + ' | retry queued (attempt ' + attempts + ') | |');
         console.log('[finalize] ' + id + ': retry pending');
       }
     }
   }
 
-  const cleaned = (await cleanupOld('done')) + (await cleanupOld('failed'));
+  const cleaned = (await cleanupOld('done')) + (await cleanupOld('failed')) + (await cleanupOld('progress'));
   if (cleaned) summary.push('', '_cleanup: removed ' + cleaned + ' file(s) older than ' + RETENTION_DAYS + ' days_');
 
   if (process.env.GITHUB_STEP_SUMMARY) {

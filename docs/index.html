@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v2 — keyless AI-agent video rendering</title>
+<title>RenderKit v3 — keyless AI-agent video studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v2</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v3</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
+    <button data-tab="studio">Studio</button>
+    <button data-tab="assets">Assets</button>
     <button data-tab="jobs">Jobs</button>
     <button data-tab="guide">Guide</button>
-    <button data-tab="ai">AI Chat</button>
+    <button data-tab="ai">Agent</button>
+    <button data-tab="skills">Skills</button>
     <button data-tab="settings">Settings</button>
   </nav>
   <div class="conn" id="connBadge"><span class="led"></span><span id="connText">keyless</span></div>
@@ -70,14 +73,29 @@
               <option value="promo-vertical">promo-vertical (layers/audio)</option>
               <option value="threejs-cube">threejs-cube (WebGL/CDN)</option>
               <option value="v2-showcase">v2-showcase (watermark/removeBg/autoSfx)</option>
+              <option value="v3-finance-doc">v3-finance-doc (timeline/parallax/ink)</option>
+              <option value="v3-reel-hook">v3-reel-hook (vertical/fast/word-ticks)</option>
+              <option value="v3-kinetic-quote">v3-kinetic-quote (typography focus)</option>
+              <option value="v3-countdown">v3-countdown (listicle counters)</option>
+              <option value="v3-dataviz">v3-dataviz (counters/shapes/bars)</option>
+              <option value="v3-ai-slideshow">v3-ai-slideshow (AI-gen images)</option>
+              <option value="v3-story-stock">v3-story-stock (stock search)</option>
+              <option value="v3-glitch-promo">v3-glitch-promo (glitch/neon)</option>
+              <option value="v3-lofi-loop">v3-lofi-loop (lofi/grain)</option>
+              <option value="v3-news-explainer">v3-news-explainer (bars/shapes)</option>
             </select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Thumbnails (v3 — multiple candidates)</label>
+            <select id="fThumbMode"><option value="">off</option><option value="true">on — 4 bold candidates</option><option value="dark">on — dark style</option><option value="neon">on — neon style</option><option value="clean">on — clean style</option></select></div>
+          <div class="field"><label>Thumb title (uses notes if empty)</label><input id="fThumbTitle" placeholder="THE MONEY MACHINE" style="width:220px"></div>
         </div>
       </div>
 
       <div class="card">
         <h2>HTML / CSS / JS scene <span style="font-weight:400;color:var(--muted);font-size:12.5px">(one complete document — any framework, CDN links allowed)</span></h2>
-        <textarea id="fHtml" class="code" spellcheck="false" placeholder="<!doctype html> … full document …"></textarea>
-        <p class="hint">Your page runs under a deterministic virtual clock — identical in the preview and in the render farm. <code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code>. Optionally define <code>window.renderkitReady = () => promise</code> to signal readiness.</p>
+        <textarea id="fHtml" class="code" spellcheck="false" placeholder="<!doctype html> … full document …  — or leave empty and build in the Studio tab with a timeline JSON"></textarea>
+        <p class="hint">Your page runs under a deterministic virtual clock — identical in the preview and in the render farm. <code>window.renderkit</code> exposes <code>{ job, assets, fps, duration, time() }</code>. Optionally define <code>window.renderkitReady = () => promise</code>.</p>
       </div>
 
       <div class="card">
@@ -101,20 +119,20 @@
         </details>
 
         <details>
-          <summary>Audio — voiceover / BGM / SFX / autoSFX / ducking</summary>
+          <summary>Audio — voiceover / BGM / SFX / autoSFX / ducking <span class="tagv3">synth names: sfx:whoosh · bgm:dark</span></summary>
           <div class="inner">
-            <h3>Voiceover</h3>
+            <h3>Voiceover <span style="font-weight:400;font-size:12px;color:var(--muted)">— the timing backbone: align captions &amp; SFX to these starts</span></h3>
             <div id="rowsVo" class="dyn-rows"></div>
             <button class="btn small" data-add="vo">+ vo track</button>
-            <h3 style="margin-top:14px">Background music</h3>
+            <h3 style="margin-top:14px">Background music <span style="font-weight:400;font-size:12px;color:var(--muted)">— try <a href="#" id="tryBgmDark" class="mono">bgm:dark</a> / <a href="#" id="tryBgmTense" class="mono">bgm:tense</a> / <a href="#" id="tryBgmLofi" class="mono">bgm:lofi</a> (synthesized, keyless)</span></h3>
             <div id="rowsBgm" class="dyn-rows"></div>
             <button class="btn small" data-add="bgm">+ bgm track</button>
-            <h3 style="margin-top:14px">Sound effects</h3>
+            <h3 style="margin-top:14px">Sound effects <span style="font-weight:400;font-size:12px;color:var(--muted)">— 31 synth names, zero downloads (<a href="#" id="openSfxBank">SFX bank</a>)</span></h3>
             <div id="rowsSfx" class="dyn-rows"></div>
             <button class="btn small" data-add="sfx">+ sfx</button>
             <h3 style="margin-top:14px">autoSFX — a sound on <i>every word</i> (or caption)</h3>
             <div class="row">
-              <div class="field"><label>src</label><input id="fAutoSfxSrc" class="mono" placeholder="https://… tick.mp3 / asset id" style="width:280px"></div>
+              <div class="field"><label>src</label><input id="fAutoSfxSrc" class="mono" placeholder="sfx:tick / https://… / asset id" style="width:280px"></div>
               <div class="field"><label>per</label>
                 <select id="fAutoSfxPer"><option value="word">word</option><option value="caption">caption</option></select></div>
               <div class="field"><label>volume</label><input id="fAutoSfxVol" type="number" step="0.05" min="0" max="10" value="0.5" style="width:74px"></div>
@@ -130,7 +148,7 @@
         </details>
 
         <details>
-          <summary>Captions (burned in, HTML-rendered)</summary>
+          <summary>Captions (burned in, HTML-rendered) <span class="tagv3">also drive autoSFX + preview marks</span></summary>
           <div class="inner">
             <div class="row">
               <div class="field"><label>Position</label>
@@ -178,8 +196,8 @@
               <div class="field"><label>share link</label>
                 <select id="fGdShare"><option value="on">anyone with link</option><option value="off">private</option></select></div>
             </div>
-            <p class="hint">Drive publishing needs the repo secret <code>GDRIVE_CREDENTIALS</code> (service-account or OAuth JSON) — see the Guide tab. Without it this is silently skipped.</p>
-            <div class="field"><label>Voiceover script (reference / for the AI tab)</label>
+            <p class="hint"><b>v3:</b> every finished job is also auto-published as a <b>public GitHub Release</b> (tokenless permanent download URL) — no settings needed. Drive publishing needs the repo secret <code>GDRIVE_CREDENTIALS</code>.</p>
+            <div class="field"><label>Voiceover script (reference / for the Agent tab)</label>
               <textarea id="fScript" class="code small" placeholder="The narration text with timestamps…"></textarea></div>
             <div class="field" style="margin-top:10px"><label>Notes</label><input id="fNotes" placeholder="free-form job title/notes" style="width:100%"></div>
           </div>
@@ -202,7 +220,7 @@
             <iframe id="pvFrame" title="scene preview" style="border:0;transform-origin:0 0;background:#000"></iframe>
             <video id="pvVideo" playsinline controlslist="nodownload" style="display:none;background:#000"></video>
             <div id="pvCaption" class="pv-caption" style="display:none"></div>
-            <div id="pvPlaceholder" class="pv-placeholder"><span>Paste your HTML scene → hit <b>↻ reload</b> below.<br>Or switch to <b>Video</b> and paste / drop any video.</span></div>
+            <div id="pvPlaceholder" class="pv-placeholder"><span>Paste your HTML scene → hit <b>↻ reload</b> below.<br>Or build a <b>timeline</b> in the Studio tab — it previews here too.<br>Or switch to <b>Video</b> and paste / drop any video.</span></div>
           </div>
         </div>
 
@@ -226,7 +244,8 @@
             <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
           </select>
           <label class="pv-chk"><input type="checkbox" id="pvAudio" checked>audio</label>
-          <label class="pv-chk"><input type="checkbox" id="pvCaps" checked>captions</label>
+          <label class="pv-chk"><input type="checkbox" id="pvCaps" checked>caps</label>
+          <button class="btn small" id="pvFullscreen" title="toggle fullscreen stage">⤢ full</button>
           <button class="btn small" id="pvReload" title="reload scene from the form">↻ reload</button>
         </div>
 
@@ -267,12 +286,110 @@
   </div>
 </section>
 
+<!-- ============ STUDIO TAB (timeline builder) ============ -->
+<section id="tab-studio" hidden>
+  <div class="grid">
+    <div class="col" style="flex:1.25">
+      <div class="card">
+        <h2>Studio — multi-track timeline <span class="tagv3">v3: camera · parallax · kinetic type · counters · transitions</span></h2>
+        <p class="hint" style="margin:2px 0 10px">The timeline is the fast path to cinematic videos: <b>text / image / video / shape / counter / audio / bgm / vo tracks</b> with gaps, z-depth parallax, 2.5D camera keyframes, kenburns, 8 kinetic-typography modes, 9 film transitions — compiled to the exact same engine the render farm runs. Nothing touches an editor GUI; an agent (or you) writes JSON.</p>
+        <div class="studio-presets">
+          <label>Style presets (click loads a full timeline into the editor):</label>
+          <div>
+            <button class="btn small" data-tlpreset="finance-doc">finance-doc (MagnatesMedia style)</button>
+            <button class="btn small" data-tlpreset="reel-hook">reel-hook (9:16 fast)</button>
+            <button class="btn small" data-tlpreset="kinetic-quote">kinetic-quote</button>
+            <button class="btn small" data-tlpreset="countdown">countdown listicle</button>
+            <button class="btn small" data-tlpreset="dataviz">dataviz numbers</button>
+            <button class="btn small" data-tlpreset="ai-slideshow">AI slideshow</button>
+            <button class="btn small" data-tlpreset="story-stock">stock story</button>
+            <button class="btn small" data-tlpreset="glitch-promo">glitch promo</button>
+            <button class="btn small" data-tlpreset="lofi-loop">lofi loop</button>
+            <button class="btn small" data-tlpreset="news-bar">news explainer</button>
+          </div>
+        </div>
+        <textarea id="tlJson" class="code tall" spellcheck="false" placeholder='{ "background": "#05060a", "camera": { "keyframes": [...] }, "tracks": [ ... ] }'></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="btnTlValidate">Validate timeline</button>
+          <button class="btn primary" id="btnTlApply">→ Use in Render tab</button>
+          <button class="btn" id="btnTlFromRender">← Load current job's timeline</button>
+          <button class="btn" id="btnTlPreview">▶ Preview here</button>
+        </div>
+        <p class="hint" id="tlMsg">Track templates — click to append: <span id="tlTemplates"></span></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card preview-card">
+        <h2>Studio preview</h2>
+        <div class="pv-stage-wrap" id="pvStageWrap2"><div class="pv-stage" id="pvStage2">
+          <iframe id="pvFrame2" title="studio preview" style="border:0;transform-origin:0 0;background:#000"></iframe>
+        </div></div>
+        <div class="pv-bar">
+          <button class="btn small primary pv-playbtn" id="tlPlay">▶</button>
+          <div class="pv-timeline"><input type="range" id="tlSeek" min="0" max="6000" step="10" value="0"><div class="pv-track"><div id="tlFill"></div></div></div>
+          <span class="pv-time mono" id="tlTime">0:00.0 / 0:00.0</span>
+        </div>
+        <p class="hint">Same virtual clock as the engine — scrub, play, pause. Stock-search &amp; AI-gen tracks preview via picsum/pollinations URLs (the engine re-resolves the real source at render time).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSETS TAB ============ -->
+<section id="tab-assets" hidden>
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <h2>Stock photo search <span class="tagv3">keyless: openverse + picsum · upgrades: pixabay / unsplash / pexels</span></h2>
+        <div class="row">
+          <div class="field"><label>query</label><input id="stQuery" placeholder="city skyline night" style="width:300px"></div>
+          <div class="field"><label>source</label>
+            <select id="stSource"><option value="openverse">openverse (CC search)</option><option value="picsum">picsum (random)</option><option value="pollinations">pollinations (AI)</option></select></div>
+          <button class="btn primary" id="stGo">Search</button>
+        </div>
+        <div id="stResults" class="asset-grid"></div>
+        <p class="hint">In the render farm, image tracks use <code>search: {query, source, pick}</code> — the engine downloads &amp; processes it. Pixabay/Unsplash/Pexels activate automatically when the repo secrets <code>PIXABAY_API_KEY</code> / <code>UNSPLASH_ACCESS_KEY</code> / <code>PEXELS_API_KEY</code> are set.</p>
+      </div>
+      <div class="card">
+        <h2>AI image generation <span class="tagv3">keyless — pollinations</span></h2>
+        <div class="row">
+          <div class="field"><label>prompt</label><input id="genPrompt" placeholder="cinematic gold vault interior, dramatic light" style="width:340px"></div>
+          <div class="field"><label>size</label><select id="genSize"><option value="1920x1080">1920×1080</option><option value="1080x1920">1080×1920</option><option value="1024x1024">1024×1024</option></select></div>
+          <div class="field"><label>seed</label><input id="genSeed" type="number" value="42" style="width:80px"></div>
+          <button class="btn primary" id="genGo">Generate</button>
+        </div>
+        <div id="genResults" class="asset-grid"></div>
+        <p class="hint">Generated images can be added as <b>assets</b> or as a <b>timeline image track</b> (engine re-generates deterministically at render time — no upload needed).</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>SFX bank <span class="tagv3">31 synthesized sounds · zero downloads · keyless</span></h2>
+        <p class="hint" style="margin:2px 0 8px">Click to hear. These names work in <b>any</b> audio src: <code>{src:'sfx:impact', at:2.4}</code>, autoSfx, timeline audio tracks — synthesized locally by ffmpeg (engine) / WebAudio (preview).</p>
+        <div id="sfxBank" class="sfx-bank"></div>
+        <h3 style="margin-top:16px">BGM beds (looped, synthesized)</h3>
+        <div id="bgmBank" class="sfx-bank"></div>
+      </div>
+      <div class="card">
+        <h2>API status</h2>
+        <table id="apiStatusTable"><thead><tr><th>service</th><th>role</th><th>status</th></tr></thead><tbody></tbody></table>
+        <p class="hint">Green = keyless &amp; live. Pixabay / Unsplash / Pexels show <b>secret</b> state — add the repo secret and every render (and this GUI) can use them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ JOBS TAB ============ -->
 <section id="tab-jobs" hidden>
   <div class="grid">
     <div class="col">
       <div class="card">
-        <h2>Pending queue <button class="btn small" id="btnRefreshJobs" style="float:right">↻ refresh</button></h2>
+        <h2>Live render progress <button class="btn small" id="btnRefreshJobs" style="float:right">↻ refresh</button></h2>
+        <table id="progressTable"><thead><tr><th>id</th><th>stage</th><th>%</th><th>frames</th><th>minutes</th><th>updated</th></tr></thead><tbody></tbody></table>
+        <p class="hint">Polled from <code>progress/&lt;id&gt;.json</code> — committed live by the render farm (public repo = pollable keyless, ~every 5% of capture).</p>
+      </div>
+      <div class="card">
+        <h2>Pending queue</h2>
         <table id="queueTable"><thead><tr><th>id</th><th>created</th><th>output</th><th>duration</th><th>attempts</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="card">
@@ -282,8 +399,9 @@
     </div>
     <div class="col">
       <div class="card">
-        <h2>Done</h2>
-        <table id="doneTable"><thead><tr><th>id</th><th>rendered</th><th>size</th><th>run</th></tr></thead><tbody></tbody></table>
+        <h2>Done <span class="tagv3">public downloads — no token</span></h2>
+        <table id="doneTable"><thead><tr><th>id</th><th>rendered</th><th>size</th><th>download</th></tr></thead><tbody></tbody></table>
+        <p class="hint">Every finished video is published as a GitHub Release asset — a permanent CDN URL anyone (or any agent) can fetch: <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code></p>
       </div>
       <div class="card">
         <h2>Failed</h2>
@@ -303,19 +421,24 @@
   <article id="guideContent"><p>Loading guide…</p></article>
 </section>
 
-<!-- ============ AI TAB ============ -->
+<!-- ============ AGENT TAB (agentic harness) ============ -->
 <section id="tab-ai" hidden>
   <div class="card" style="max-width:980px">
-    <h2>AI assistant <span style="font-weight:400;color:var(--muted);font-size:12.5px">(optional — configure endpoint/key in Settings)</span></h2>
+    <h2>Agent console <span class="tagv3">agentic harness — works keyless</span></h2>
+    <p class="hint" style="margin:2px 0 10px">A local command engine (no AI endpoint needed) + an optional OpenAI-compatible model that can execute <b>actions</b>. Commands: <code>/help</code> · <code>/sfx &lt;name&gt;</code> · <code>/sfxlist</code> · <code>/search &lt;query&gt;</code> · <code>/gen &lt;prompt&gt;</code> · <code>/timeline &lt;preset&gt;</code> · <code>/example &lt;name&gt;</code> · <code>/schema</code> · <code>/build &lt;description&gt;</code> · <code>/progress</code> · <code>/done</code> · <code>/submit</code>. The model (if configured) can answer with ```rkaction {"do":"search|timeline|gen|fill|submit", ...}``` blocks — executed right here.</p>
     <div id="chatBox">
       <div id="chatMsgs"></div>
       <div class="chat-input-row">
-        <textarea id="chatInput" placeholder="Ask for a job JSON, e.g. 'vertical 2-minute promo for a coffee brand with captions, bgm and a word-tick SFX'…"></textarea>
+        <textarea id="chatInput" placeholder="e.g. /build a fast 12s finance reel about compound interest with word ticks and an ink transition"></textarea>
         <button class="btn primary" id="btnChatSend" style="align-self:end">Send</button>
       </div>
     </div>
-    <p class="hint">Any OpenAI-compatible <code>/chat/completions</code> endpoint works. The built-in system prompt teaches the model the RenderKit v2 job schema (minutes, watermark, removeBg, autoSfx, ducking, workers, Drive publish); JSON blocks it produces get a <b>→ fill form</b> button.</p>
   </div>
+</section>
+
+<!-- ============ SKILLS TAB ============ -->
+<section id="tab-skills" hidden>
+  <iframe id="skillsFrame" src="skills.html" title="editing skills for AI agents" style="width:100%;min-height:78vh;border:1px solid var(--border2);border-radius:12px;background:var(--panel)"></iframe>
 </section>
 
 <!-- ============ SETTINGS TAB ============ -->
@@ -343,14 +466,14 @@
     </div>
     <div class="col">
       <div class="card">
-        <h2>AI endpoint (optional)</h2>
+        <h2>AI endpoint (optional — the console has local commands too)</h2>
         <div class="field"><label>Base URL (OpenAI-compatible)</label><input id="sAiUrl" placeholder="https://api.openai.com/v1" style="width:100%"></div>
         <div class="row" style="margin-top:10px">
           <div class="field"><label>Model</label><input id="sAiModel" placeholder="gpt-4o-mini" style="width:200px"></div>
           <div class="field"><label>API key</label><input id="sAiKey" type="password" placeholder="sk-…" style="width:240px"></div>
         </div>
         <button class="btn primary" id="btnSaveAi" style="margin-top:10px">Save AI settings</button>
-        <p class="hint">Used only by the AI Chat tab, called directly from your browser.</p>
+        <p class="hint">Used only by the Agent console, called directly from your browser.</p>
       </div>
     </div>
   </div>
@@ -359,18 +482,23 @@
 </main>
 
 <footer>
-  <span>RenderKit v2 — template-free video rendering for AI agents · keyless · parallel</span>
+  <span>RenderKit v3 — timeline JSON · synth SFX · stock+AI images · live progress · public downloads · keyless · parallel</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>
+  <a id="footAgent" href="agent.html" target="_blank" rel="noopener">agent console ↗</a>
+  <a id="footSkills" href="skills.html" target="_blank" rel="noopener">skills ↗</a>
 </footer>
 
 <div id="toasts"></div>
 <div id="modalRoot"></div>
 
 <script src="config.js"></script>
+<script src="timeline.js"></script>
+<script src="sfx.js"></script>
 <script src="preview-runtime.js"></script>
 <script src="preview.js"></script>
+<script src="studio.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

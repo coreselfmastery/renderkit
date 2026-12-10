@@ -75,38 +75,41 @@ window.RKPreview = (function () {
     return doc;
   }
 
-  /* ---------- stage sizing ---------- */
+  /* ---------- stage sizing (v3 fix: vertical aspects were shrinking to ~236px) ---------- */
   function layoutStage() {
     const wrap = $id('pvStageWrap');
     const s = spec(st.aspect, st.res);
-    const availW = wrap.clientWidth || 640;
-    const maxH = Math.min(560, window.innerHeight * 0.52 || 420);
-    let scale, w, h;
-    if (s.vp.w / s.vp.h >= 1) { // landscape / square
-      w = availW; h = w * s.vp.h / s.vp.w;
-      if (h > maxH) { h = maxH; w = h * s.vp.w / s.vp.h; }
-    } else { // vertical
-      h = maxH; w = h * s.vp.w / s.vp.h;
-      if (w > availW) { w = availW; h = w * s.vp.h / s.vp.w; }
+    const availW = (wrap.parentElement && wrap.parentElement.clientWidth) || wrap.clientWidth || 640;
+    // generous height budget: vertical videos get up to 78% of the viewport now
+    const maxH = Math.min(Math.max(420, window.innerHeight * 0.78), 860);
+    let w, h;
+    const ar = s.vp.w / s.vp.h;
+    // fit BOTH dimensions independently: landscape is width-capped, vertical is height-capped
+    w = Math.min(availW, maxH * ar);
+    h = w / ar;
+    if (h > maxH) { h = maxH; w = h * ar; }
+    // fullscreen mode: use the whole viewport (minus bar) with aspect letterboxing
+    if (st.fullscreen) {
+      const fsW = window.innerWidth - 24, fsH = window.innerHeight - 24;
+      w = Math.min(fsW, fsH * ar); h = w / ar;
     }
     wrap.style.aspectRatio = 'auto';
-    wrap.style.width = w + 'px';
-    wrap.style.height = h + 'px';
+    wrap.style.width = Math.round(w) + 'px';
+    wrap.style.height = Math.round(h) + 'px';
     wrap.style.margin = '0 auto';
+    wrap.classList.toggle('fs', !!st.fullscreen);
     const frame = $id('pvFrame');
     const vid = $id('pvVideo');
-    scale = w / s.w;
+    const scale = w / s.w;
     frame.style.width = s.w + 'px';
     frame.style.height = s.h + 'px';
     frame.style.transform = 'scale(' + scale + ')';
+    frame.style.transformOrigin = '0 0';
     frame.style.display = st.mode === 'scene' ? 'block' : 'none';
     vid.style.display = st.mode === 'video' ? 'block' : 'none';
-    // video fills stage (object-fit controlled by class)
     vid.style.width = '100%';
     vid.style.height = '100%';
     $id('pvPlaceholder').style.display = (st.mode === 'scene' && !st.ready) ? 'flex' : 'none';
-    const guide = $id('pvGuide');
-    if (guide) guide.style.display = (st.mode === 'video' && st.showGuide) ? 'block' : 'none';
   }
 
   /* ---------- timeline ---------- */
@@ -402,6 +405,9 @@ window.RKPreview = (function () {
     $id('pvCaps').addEventListener('change', (e) => { st.capsOn = e.target.checked; paintUI(); });
     $id('pvReload').addEventListener('click', () => { if (st.job) loadScene(st.job, true); });
     $id('pvCover').addEventListener('click', () => { st.cover = !st.cover; setVideoFraming(); $id('pvCover').textContent = st.cover ? 'cover' : 'fit'; });
+    const fsBtn = document.getElementById('pvFullscreen');
+    if (fsBtn) fsBtn.addEventListener('click', () => { st.fullscreen = !st.fullscreen; fsBtn.textContent = st.fullscreen ? '⤡ exit' : '⤢ full'; layoutStage(); });
+    window.addEventListener('resize', () => layoutStage());
 
     // aspect + res pickers on the preview bar
     document.querySelectorAll('#pvAspects button').forEach((b) => b.addEventListener('click', () => {

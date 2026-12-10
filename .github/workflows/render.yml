@@ -107,6 +107,14 @@ jobs:
       - name: Render job (parallel frame capture — full runner hardware)
         env:
           JOB_ID: ${{ matrix.job.id }}
+          # v3: live progress commits to progress/<id>.json (publicly pollable by the GUI/agents)
+          RK_PROGRESS_REPO: ${{ github.repository }}
+          RK_RUN_ID: ${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # optional stock-search upgrades (keyless: openverse/picsum/pollinations)
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node engine/run-job.js --job "queue/${JOB_ID}.json" --out "out/${JOB_ID}"
 
       - name: Push to Google Drive (optional)
