@@ -1,0 +1,58 @@
+{
+  "id": "fin-06-dividend-snowball-mxh5k41v",
+  "createdAt": "2026-12-10T06:04:49.406Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "crf": 18,
+    "thumbnails": {
+      "count": 2,
+      "style": "neon",
+      "title": "Finance #06"
+    }
+  },
+  "duration": 16,
+  "background": "#07080C",
+  "settleMs": 400,
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Dividend Snowball</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#060D0B}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#10B981\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#10B981\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#10B981\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"Year 1 dividends feel tiny — maybe enough for coffee.\"],[4.5,10.5,\"When payouts buy more shares, your shares buy more shares.\"],[10.5,16,\"By Year 25, your portfolio pays your monthly bills.\"]];\n      function render(t){\n        ctx.fillStyle=\"#060D0B\";ctx.fillRect(0,0,W,H);\n        grid(t);\n        words([{t:\"THE\"},{t:\"DIVIDEND\"},{t:\"SNOWBALL\",a:true}],t,0.09,W/2,285,112,92,2);\n        var p=easeIO(clamp((t-1.0)/11.0,0,1));\n        var yr=1+Math.round(p*24);\n        var annualDiv=Math.round(420*Math.pow(1.16,yr-1));\n        var cx=W/2, cy=830;\n        for(var r=1;r<=5;r++){\n          var rad=(55+r*52)*(0.45+0.65*p);\n          ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);\n          ctx.strokeStyle=\"rgba(16,185,129,\"+(0.12+0.12*r)+\")\";ctx.lineWidth=4;ctx.stroke();\n          var ang=t*(0.6+r*0.22)+r;\n          ctx.beginPath();ctx.arc(cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,10,0,Math.PI*2);\n          ctx.fillStyle=\"#34D399\";ctx.fill();\n        }\n        ctx.beginPath();ctx.arc(cx,cy,80+85*p,0,Math.PI*2);\n        ctx.fillStyle=\"rgba(16,185,129,0.22)\";ctx.fill();\n        ctx.strokeStyle=\"#10B981\";ctx.lineWidth=5;ctx.stroke();\n        ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n        ctx.font=\"700 30px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#A7F3D0\";\n        ctx.fillText(\"YEAR \"+yr,cx,cy-42);\n        ctx.font=\"800 66px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"$\"+annualDiv.toLocaleString(\"en-US\")+\"/yr\",cx,cy+24);\n        ctx.fillStyle=\"#0C1714\";rr(86,1220,908,195,24);ctx.fill();\n        ctx.strokeStyle=\"rgba(16,185,129,0.4)\";ctx.lineWidth=2;ctx.stroke();\n        ctx.font=\"600 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#34D399\";\n        ctx.fillText(\"MONTHLY PASSIVE CASHFLOW\",W/2,1282);\n        ctx.font=\"800 64px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"$\"+Math.round(annualDiv/12).toLocaleString(\"en-US\")+\" / mo\",W/2,1352);\n        hud(t,16,\"06 · DIVIDEND SNOWBALL\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:lofi",
+        "start": 0,
+        "volume": 0.28,
+        "loop": true
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:pop",
+        "at": 0.15,
+        "volume": 0.8
+      },
+      {
+        "src": "sfx:coin",
+        "at": 3.5,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:coin",
+        "at": 6.5,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:ding",
+        "at": 9.5,
+        "volume": 0.75
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 12.2,
+        "volume": 0.75
+      }
+    ]
+  },
+  "notes": "Finance #06: How Dividend Reinvestment Snowballs Exponentially"
+}
