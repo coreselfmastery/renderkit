@@ -1,10 +1,8 @@
 {
   "id": "rk-v6r-05-rules",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T13:09:16.423Z",
-  "note": "html job",
-  "durationSeconds": 10,
-  "fps": 30,
-  "workers": null
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T13:09:18.627Z",
+  "framesTotal": 300,
+  "note": "Chromium frame capture"
 }
