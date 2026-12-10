@@ -3,6 +3,12 @@ name: Render
 on:
   repository_dispatch:
     types: [renderkit-render]
+  push:
+    # v3: committing/queueing jobs auto-renders instantly — no dispatch needed.
+    # progress/done/failed commits never match this filter, so no loops.
+    branches: [main]
+    paths:
+      - "queue/**"
   workflow_dispatch:
     inputs:
       job_id:

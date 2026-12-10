@@ -1,0 +1,587 @@
+{
+ "id": "rk-v3-06-arkhipov",
+ "title": "The Man Who Saved The World \u2014 cold war history mini-doc",
+ "output": {
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "thumbnails": {
+   "count": 4,
+   "style": "dark",
+   "title": "The Man Who Saved The World \u2014 cold war h"
+  }
+ },
+ "duration": "34s",
+ "engine": {
+  "workers": 4
+ },
+ "timeline": {
+  "background": "#060608",
+  "parallax": 1,
+  "camera": {
+   "keyframes": [
+    {
+     "t": 0,
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 34,
+     "zoom": 1.06,
+     "x": 0.02,
+     "y": -0.01
+    }
+   ]
+  },
+  "fx": {
+   "grain": 0.09,
+   "vignette": 0.55,
+   "letterbox": 0.07
+  },
+  "tracks": [
+   {
+    "type": "bgm",
+    "src": "bgm:tense",
+    "start": 0,
+    "volume": 0.28,
+    "loop": true
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "soviet submarine b-59 dark ocean cold war",
+     "seed": 61
+    },
+    "start": 0,
+    "end": 3.4,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "ONE MAN SAVED THE WORLD",
+    "start": 0.2,
+    "end": 3.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "ONE",
+     "WORLD"
+    ],
+    "style": {
+     "size": 7,
+     "color": "#e8e4da",
+     "family": "Archivo Black",
+     "y": 0.4,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "cuban missile crisis map 1962 newspaper",
+     "seed": 62
+    },
+    "start": 3.4,
+    "end": 6.6,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "1962. the CUBAN crisis.",
+    "start": 3.6,
+    "end": 6.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "CUBAN"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#e8e4da",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "destroyer ship dropping depth charges b/w",
+     "seed": 63
+    },
+    "start": 6.6,
+    "end": 9.8,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "US ships TRAP a soviet sub",
+    "start": 6.8,
+    "end": 9.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "TRAP"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ff5470",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "submarine interior dark sonar screens tense",
+     "seed": 64
+    },
+    "start": 9.8,
+    "end": 13.0,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "depth charges EXPLODE around them",
+    "start": 10.0,
+    "end": 12.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "EXPLODE"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "nuclear torpedo vintage weapon schematic b/w",
+     "seed": 65
+    },
+    "start": 13.0,
+    "end": 16.2,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "one TORPEDO. nuclear tip.",
+    "start": 13.2,
+    "end": 16.0,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "TORPEDO",
+     "nuclear"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "three officers voting submarine dark room",
+     "seed": 66
+    },
+    "start": 16.2,
+    "end": 19.4,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "the vote needs THREE yes",
+    "start": 16.4,
+    "end": 19.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "THREE"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#e8e4da",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "portrait man soviet naval officer vintage",
+     "seed": 67
+    },
+    "start": 19.4,
+    "end": 22.6,
+    "z": -25,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "TWO say fire.",
+    "start": 19.6,
+    "end": 20.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "TWO",
+     "fire"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#ff5470",
+     "family": "Archivo Black",
+     "y": 0.44,
+     "caps": true
+    }
+   },
+   {
+    "type": "text",
+    "text": "ARKHIPOV says NO.",
+    "start": 21.0,
+    "end": 22.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "ARKHIPOV",
+     "NO"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#7df9ff",
+     "family": "Archivo Black",
+     "y": 0.58,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "calm ocean surface sunrise hope",
+     "seed": 68
+    },
+    "start": 22.6,
+    "end": 25.8,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "he alone stops WORLD WAR 3",
+    "start": 22.8,
+    "end": 25.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "alone",
+     "WAR"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "earth from space peaceful night",
+     "seed": 69
+    },
+    "start": 25.8,
+    "end": 33.8,
+    "z": -55,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "the man you never KNEW",
+    "start": 26.0,
+    "end": 28.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "never",
+     "KNEW"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#e8e4da",
+     "family": "Archivo Black",
+     "y": 0.45,
+     "caps": true
+    }
+   },
+   {
+    "type": "text",
+    "text": "saved EVERYTHING",
+    "start": 28.8,
+    "end": 33.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "EVERYTHING"
+    ],
+    "style": {
+     "size": 7,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 0.1,
+    "volume": 0.9
+   },
+   {
+    "type": "audio",
+    "src": "sfx:heartbeat",
+    "at": 3.6,
+    "volume": 0.55
+   },
+   {
+    "type": "audio",
+    "src": "sfx:downer",
+    "at": 6.8,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:glitch",
+    "at": 10.0,
+    "volume": 0.55
+   },
+   {
+    "type": "audio",
+    "src": "sfx:heartbeat",
+    "at": 13.2,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 16.4,
+    "volume": 0.7
+   },
+   {
+    "type": "audio",
+    "src": "sfx:snap",
+    "at": 19.6,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:pop",
+    "at": 21.0,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:riser",
+    "at": 22.4,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 22.6,
+    "volume": 0.9
+   },
+   {
+    "type": "audio",
+    "src": "sfx:downer",
+    "at": 25.8,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:riser",
+    "at": 28.4,
+    "volume": 0.5
+   }
+  ],
+  "transitions": [
+   {
+    "at": 3.4,
+    "type": "paper",
+    "dur": 0.45,
+    "color": "#e8e4da"
+   },
+   {
+    "at": 6.6,
+    "type": "ink",
+    "dur": 0.4,
+    "color": "#000"
+   },
+   {
+    "at": 9.8,
+    "type": "flash",
+    "dur": 0.18,
+    "color": "#fff"
+   },
+   {
+    "at": 13.0,
+    "type": "paper",
+    "dur": 0.45,
+    "color": "#e8e4da"
+   },
+   {
+    "at": 16.2,
+    "type": "ink",
+    "dur": 0.4,
+    "color": "#000"
+   },
+   {
+    "at": 19.4,
+    "type": "fade",
+    "dur": 0.35,
+    "color": "#000"
+   },
+   {
+    "at": 22.6,
+    "type": "flash",
+    "dur": 0.18,
+    "color": "#fff"
+   },
+   {
+    "at": 25.8,
+    "type": "ink",
+    "dur": 0.45,
+    "color": "#000"
+   }
+  ]
+ },
+ "audio": {
+  "autoSfx": {
+   "src": "sfx:tick",
+   "per": "word",
+   "volume": 0.32
+  },
+  "duck": {
+   "enabled": true,
+   "ratio": 6,
+   "threshold": -28
+  }
+ },
+ "captions": [
+  {
+   "start": 0.2,
+   "end": 3.2,
+   "text": "one man saved the world"
+  },
+  {
+   "start": 3.6,
+   "end": 6.4,
+   "text": "1962. the cuban missile crisis"
+  },
+  {
+   "start": 6.8,
+   "end": 9.6,
+   "text": "us ships trap a soviet sub"
+  },
+  {
+   "start": 10.0,
+   "end": 12.8,
+   "text": "depth charges explode around them"
+  },
+  {
+   "start": 13.2,
+   "end": 16.0,
+   "text": "one torpedo with a nuclear tip"
+  },
+  {
+   "start": 16.4,
+   "end": 19.2,
+   "text": "the launch vote needs three"
+  },
+  {
+   "start": 19.6,
+   "end": 22.4,
+   "text": "two say fire. arkhipov says no"
+  },
+  {
+   "start": 22.8,
+   "end": 25.6,
+   "text": "he alone stops world war three"
+  },
+  {
+   "start": 26.0,
+   "end": 33.6,
+   "text": "the man you never knew saved everything"
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.045
+ },
+ "notes": "The Man Who Saved The World \u2014 cold war history mini-doc"
+}

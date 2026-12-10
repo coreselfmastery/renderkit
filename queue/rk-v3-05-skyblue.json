@@ -1,0 +1,483 @@
+{
+ "id": "rk-v3-05-skyblue",
+ "title": "Why the Sky Is Blue \u2014 science explainer",
+ "output": {
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "thumbnails": {
+   "count": 4,
+   "style": "bold",
+   "title": "Why the Sky Is Blue \u2014 science explainer"
+  }
+ },
+ "duration": "26s",
+ "engine": {
+  "workers": 4
+ },
+ "timeline": {
+  "background": "#04121f",
+  "parallax": 1,
+  "camera": {
+   "keyframes": [
+    {
+     "t": 0,
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 26,
+     "zoom": 1.06,
+     "x": 0.02,
+     "y": -0.01
+    }
+   ]
+  },
+  "fx": {
+   "grain": 0.03,
+   "vignette": 0.35
+  },
+  "tracks": [
+   {
+    "type": "bgm",
+    "src": "bgm:lofi",
+    "start": 0,
+    "volume": 0.28,
+    "loop": true
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "sunlight rays through atmosphere from space view",
+     "seed": 51
+    },
+    "start": 0,
+    "end": 3.2,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "WHY IS THE SKY BLUE?",
+    "start": 0.2,
+    "end": 3.0,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "BLUE"
+    ],
+    "style": {
+     "size": 7.5,
+     "color": "#7df9ff",
+     "family": "Archivo Black",
+     "y": 0.4,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "sun spectrum rainbow prism white light split",
+     "seed": 52
+    },
+    "start": 3.2,
+    "end": 6.4,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "sunlight is ALL COLORS",
+    "start": 3.4,
+    "end": 6.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "ALL",
+     "COLORS"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "air molecules atmosphere blue scattering",
+     "seed": 53
+    },
+    "start": 6.4,
+    "end": 9.6,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "air molecules SCATTER it",
+    "start": 6.6,
+    "end": 9.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "SCATTER"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#7df9ff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "blue light waves short bouncing",
+     "seed": 54
+    },
+    "start": 9.6,
+    "end": 12.8,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "blue bounces the MOST",
+    "start": 9.8,
+    "end": 12.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "MOST"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "sky deep blue day clouds",
+     "seed": 55
+    },
+    "start": 12.8,
+    "end": 16.0,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "so the sky GLOWS blue",
+    "start": 13.0,
+    "end": 15.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "GLOWS"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#7df9ff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "sunset orange red sky dramatic",
+     "seed": 56
+    },
+    "start": 16.0,
+    "end": 19.2,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "at sunset light travels FARTHER",
+    "start": 16.2,
+    "end": 18.9,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "FARTHER"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "red light rays horizon sunset ocean",
+     "seed": 57
+    },
+    "start": 19.2,
+    "end": 22.4,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "only RED survives",
+    "start": 19.4,
+    "end": 22.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "RED"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ff8a5c",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "night stars sky milky way",
+     "seed": 58
+    },
+    "start": 22.4,
+    "end": 25.8,
+    "z": -55,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "no air in space? BLACK sky.",
+    "start": 22.6,
+    "end": 25.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "BLACK"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 0.1,
+    "volume": 0.85
+   },
+   {
+    "type": "audio",
+    "src": "sfx:laser",
+    "at": 3.2,
+    "volume": 0.55
+   },
+   {
+    "type": "audio",
+    "src": "sfx:blip",
+    "at": 6.6,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 9.6,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:riser",
+    "at": 12.6,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 12.8,
+    "volume": 0.8
+   },
+   {
+    "type": "audio",
+    "src": "sfx:downer",
+    "at": 16.0,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:pop",
+    "at": 19.4,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 22.4,
+    "volume": 0.6
+   }
+  ],
+  "transitions": [
+   {
+    "at": 3.2,
+    "type": "flash",
+    "dur": 0.22,
+    "color": "#7df9ff"
+   },
+   {
+    "at": 6.4,
+    "type": "zoom",
+    "dur": 0.3,
+    "color": "#04121f"
+   },
+   {
+    "at": 9.6,
+    "type": "glitch",
+    "dur": 0.3,
+    "color": "#04121f",
+    "accent": "#7df9ff"
+   },
+   {
+    "at": 12.8,
+    "type": "flash",
+    "dur": 0.22,
+    "color": "#fff"
+   },
+   {
+    "at": 16.0,
+    "type": "fade",
+    "dur": 0.4,
+    "color": "#04121f"
+   },
+   {
+    "at": 19.2,
+    "type": "flash",
+    "dur": 0.22,
+    "color": "#ffd54a"
+   },
+   {
+    "at": 22.4,
+    "type": "ink",
+    "dur": 0.4,
+    "color": "#000"
+   }
+  ]
+ },
+ "audio": {
+  "autoSfx": {
+   "src": "sfx:tick",
+   "per": "word",
+   "volume": 0.32
+  },
+  "duck": {
+   "enabled": true,
+   "ratio": 6,
+   "threshold": -28
+  }
+ },
+ "captions": [
+  {
+   "start": 0.2,
+   "end": 3.0,
+   "text": "why is the sky blue?"
+  },
+  {
+   "start": 3.4,
+   "end": 6.2,
+   "text": "sunlight is all colors"
+  },
+  {
+   "start": 6.6,
+   "end": 9.4,
+   "text": "air molecules scatter light"
+  },
+  {
+   "start": 9.8,
+   "end": 12.6,
+   "text": "blue bounces the most"
+  },
+  {
+   "start": 13.0,
+   "end": 15.8,
+   "text": "so the sky glows blue"
+  },
+  {
+   "start": 16.2,
+   "end": 18.9,
+   "text": "at sunset light travels farther"
+  },
+  {
+   "start": 19.4,
+   "end": 22.2,
+   "text": "only red survives"
+  },
+  {
+   "start": 22.6,
+   "end": 25.6,
+   "text": "in space the sky is black"
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.045
+ },
+ "notes": "Why the Sky Is Blue \u2014 science explainer"
+}

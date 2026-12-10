@@ -1,0 +1,465 @@
+{
+ "id": "rk-v3-04-tempo-promo",
+ "title": "Tempo \u2014 SaaS promo reel (vertical)",
+ "output": {
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "thumbnails": {
+   "count": 4,
+   "style": "clean",
+   "title": "Tempo \u2014 SaaS promo reel (vertical)"
+  }
+ },
+ "duration": "24s",
+ "engine": {
+  "workers": 4
+ },
+ "timeline": {
+  "background": "#f4f6ff",
+  "parallax": 1,
+  "camera": {
+   "keyframes": [
+    {
+     "t": 0,
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 24,
+     "zoom": 1.06,
+     "x": 0.02,
+     "y": -0.01
+    }
+   ]
+  },
+  "fx": {
+   "grain": 0.02,
+   "vignette": 0.2
+  },
+  "tracks": [
+   {
+    "type": "bgm",
+    "src": "bgm:lofi",
+    "start": 0,
+    "volume": 0.28,
+    "loop": true
+   },
+   {
+    "type": "shape",
+    "shape": "rect",
+    "start": 0,
+    "end": 24,
+    "style": {
+     "color": "#5b8cff",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 1,
+     "h": 1,
+     "opacity": 0.16
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "minimal gradient pastel abstract shapes soft",
+     "seed": 41
+    },
+    "start": 0,
+    "end": 3.0,
+    "z": -50,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true,
+    "opacity": 0.5
+   },
+   {
+    "type": "text",
+    "text": "meet TEMPO",
+    "start": 0.2,
+    "end": 2.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "TEMPO"
+    ],
+    "style": {
+     "size": 8,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.42,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "clean habit tracker app on phone mockup pastel",
+     "seed": 42
+    },
+    "start": 3.0,
+    "end": 6.4,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "habits that actually STICK",
+    "start": 3.2,
+    "end": 6.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "STICK"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "person running sunrise motivated",
+     "seed": 43
+    },
+    "start": 6.4,
+    "end": 9.8,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "3 minutes a day. that's IT.",
+    "start": 6.6,
+    "end": 9.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "that's",
+     "IT"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "calendar streak checkmarks green",
+     "seed": 44
+    },
+    "start": 9.8,
+    "end": 13.2,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "counter",
+    "from": 0,
+    "to": 87,
+    "start": 10.0,
+    "end": 13.0,
+    "prefix": "",
+    "suffix": "%",
+    "format": "smart",
+    "pop": true,
+    "style": {
+     "size": 11,
+     "color": "#12b76a",
+     "y": 0.42
+    }
+   },
+   {
+    "type": "text",
+    "text": "87% stick after 30 days",
+    "start": 10.0,
+    "end": 13.0,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": null,
+    "style": {
+     "size": 5,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.62,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "friends high five celebration light",
+     "seed": 45
+    },
+    "start": 13.2,
+    "end": 16.6,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "your streak becomes your IDENTITY",
+    "start": 13.4,
+    "end": 16.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "IDENTITY"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "phone app screen dark mode simple beautiful",
+     "seed": 46
+    },
+    "start": 16.6,
+    "end": 20.0,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "free forever. no CARD.",
+    "start": 16.8,
+    "end": 19.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "free",
+     "CARD"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "app icon download phones colorful",
+     "seed": 47
+    },
+    "start": 20.0,
+    "end": 23.8,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "TEMPO. START TODAY.",
+    "start": 20.2,
+    "end": 23.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "START",
+     "TODAY"
+    ],
+    "style": {
+     "size": 7,
+     "color": "#1a1f36",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "audio",
+    "src": "sfx:pop",
+    "at": 0.1,
+    "volume": 0.7
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 3.0,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:blip",
+    "at": 6.6,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:coin",
+    "at": 10.0,
+    "volume": 0.7
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 13.2,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:pop",
+    "at": 16.8,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:riser",
+    "at": 19.8,
+    "volume": 0.5
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 20.0,
+    "volume": 0.85
+   }
+  ],
+  "transitions": [
+   {
+    "at": 3.0,
+    "type": "slide",
+    "dur": 0.28,
+    "color": "#f4f6ff",
+    "dir": "left"
+   },
+   {
+    "at": 6.4,
+    "type": "slide",
+    "dur": 0.28,
+    "color": "#f4f6ff",
+    "dir": "up"
+   },
+   {
+    "at": 9.8,
+    "type": "flash",
+    "dur": 0.2,
+    "color": "#5b8cff"
+   },
+   {
+    "at": 13.2,
+    "type": "slide",
+    "dur": 0.28,
+    "color": "#f4f6ff",
+    "dir": "right"
+   },
+   {
+    "at": 16.6,
+    "type": "wipe",
+    "dur": 0.28,
+    "color": "#f4f6ff"
+   },
+   {
+    "at": 20.0,
+    "type": "zoom",
+    "dur": 0.3,
+    "color": "#f4f6ff"
+   }
+  ]
+ },
+ "audio": {
+  "autoSfx": {
+   "src": "sfx:tick",
+   "per": "word",
+   "volume": 0.32
+  },
+  "duck": {
+   "enabled": true,
+   "ratio": 6,
+   "threshold": -28
+  }
+ },
+ "captions": [
+  {
+   "start": 0.2,
+   "end": 2.8,
+   "text": "meet tempo"
+  },
+  {
+   "start": 3.2,
+   "end": 6.2,
+   "text": "habits that actually stick"
+  },
+  {
+   "start": 6.6,
+   "end": 9.6,
+   "text": "three minutes a day"
+  },
+  {
+   "start": 10.0,
+   "end": 13.0,
+   "text": "87 percent stick for 30 days"
+  },
+  {
+   "start": 13.4,
+   "end": 16.4,
+   "text": "your streak becomes identity"
+  },
+  {
+   "start": 16.8,
+   "end": 19.8,
+   "text": "free forever"
+  },
+  {
+   "start": 20.2,
+   "end": 23.6,
+   "text": "start today"
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.042
+ },
+ "notes": "Tempo \u2014 SaaS promo reel (vertical)"
+}

@@ -1,0 +1,523 @@
+{
+ "id": "rk-v3-01-painting",
+ "title": "The $500M Painting \u2014 MagnatesMedia-style finance mini-doc",
+ "output": {
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "thumbnails": {
+   "count": 4,
+   "style": "bold",
+   "title": "The $500M Painting \u2014 MagnatesMedia-style"
+  }
+ },
+ "duration": "30s",
+ "engine": {
+  "workers": 4
+ },
+ "timeline": {
+  "background": "#0d0a05",
+  "parallax": 1,
+  "camera": {
+   "keyframes": [
+    {
+     "t": 0,
+     "zoom": 1,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 30,
+     "zoom": 1.06,
+     "x": 0.02,
+     "y": -0.01
+    }
+   ]
+  },
+  "fx": {
+   "grain": 0.06,
+   "vignette": 0.5,
+   "letterbox": 0.05
+  },
+  "tracks": [
+   {
+    "type": "bgm",
+    "src": "bgm:dark",
+    "start": 0,
+    "volume": 0.28,
+    "loop": true
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "old master oil painting of aristocrat in golden frame, museum wall, dramatic light",
+     "seed": 11
+    },
+    "start": 0,
+    "end": 3.2,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "THE $500 MILLION PAINTING",
+    "start": 0.2,
+    "end": 2.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "$500",
+     "MILLION"
+    ],
+    "style": {
+     "size": 8,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.38,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "abstract expressionist huge mural painting dark museum",
+     "seed": 12
+    },
+    "start": 3.2,
+    "end": 6.2,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "sold for HALF A BILLION dollars",
+    "start": 3.4,
+    "end": 6.0,
+    "kinetic": "popWords",
+    "stagger": 0.05,
+    "emphasis": [
+     "HALF",
+     "BILLION"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.55,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "art auction room packed audience gavel",
+     "seed": 13
+    },
+    "start": 6.2,
+    "end": 9.4,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "counter",
+    "from": 0,
+    "to": 500000000,
+    "start": 6.4,
+    "end": 9.2,
+    "prefix": "$",
+    "suffix": "",
+    "format": "smart",
+    "pop": true,
+    "style": {
+     "size": 13,
+     "color": "#ffd54a",
+     "y": 0.44
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "newspaper front page stack vintage yellowed",
+     "seed": 14
+    },
+    "start": 9.4,
+    "end": 12.6,
+    "z": -55,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "one painting. ONE BIDDER.",
+    "start": 9.6,
+    "end": 12.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "ONE",
+     "BIDDER"
+    ],
+    "style": {
+     "size": 7,
+     "color": "#f7f2e8",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "private jet window golden sunset clouds",
+     "seed": 15
+    },
+    "start": 12.6,
+    "end": 15.8,
+    "z": -35,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "the buyer? a PRINCE.",
+    "start": 12.8,
+    "end": 15.6,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "PRINCE"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "empty dark gallery single spotlight on painting",
+     "seed": 16
+    },
+    "start": 15.8,
+    "end": 19.0,
+    "z": -45,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "now NOBODY can see it.",
+    "start": 16.0,
+    "end": 18.8,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "NOBODY"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#e8e4da",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "bank vault door massive steel",
+     "seed": 17
+    },
+    "start": 19.0,
+    "end": 22.4,
+    "z": -40,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "stored like GOLD. freeports. secrecy.",
+    "start": 19.2,
+    "end": 22.2,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "GOLD",
+     "freeports"
+    ],
+    "style": {
+     "size": 5.5,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.55,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "art gallery visitors looking at empty frame",
+     "seed": 18
+    },
+    "start": 22.4,
+    "end": 25.6,
+    "z": -30,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "art as an ASSET class.",
+    "start": 22.6,
+    "end": 25.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "ASSET"
+    ],
+    "style": {
+     "size": 6,
+     "color": "#ffffff",
+     "family": "Archivo Black",
+     "y": 0.45,
+     "caps": true
+    }
+   },
+   {
+    "type": "image",
+    "gen": {
+     "prompt": "stock market candlestick chart neon gold",
+     "seed": 19
+    },
+    "start": 25.6,
+    "end": 29.6,
+    "z": -50,
+    "w": 1,
+    "h": 1,
+    "x": 0.5,
+    "y": 0.5,
+    "fit": "cover",
+    "kenburns": true
+   },
+   {
+    "type": "text",
+    "text": "the ultimate UNSEEN wealth.",
+    "start": 25.8,
+    "end": 29.4,
+    "kinetic": "popWords",
+    "stagger": 0.06,
+    "emphasis": [
+     "UNSEEN"
+    ],
+    "style": {
+     "size": 6.5,
+     "color": "#ffd54a",
+     "family": "Archivo Black",
+     "y": 0.5,
+     "caps": true
+    }
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 0.1,
+    "volume": 0.85
+   },
+   {
+    "type": "audio",
+    "src": "sfx:coin",
+    "at": 6.4,
+    "volume": 0.8
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 3.2,
+    "volume": 0.7
+   },
+   {
+    "type": "audio",
+    "src": "sfx:whoosh",
+    "at": 9.4,
+    "volume": 0.65
+   },
+   {
+    "type": "audio",
+    "src": "sfx:downer",
+    "at": 15.8,
+    "volume": 0.6
+   },
+   {
+    "type": "audio",
+    "src": "sfx:riser",
+    "at": 25.4,
+    "volume": 0.55
+   },
+   {
+    "type": "audio",
+    "src": "sfx:impact",
+    "at": 25.6,
+    "volume": 0.9
+   },
+   {
+    "type": "audio",
+    "src": "sfx:pop",
+    "at": 12.8,
+    "volume": 0.6
+   }
+  ],
+  "transitions": [
+   {
+    "at": 3.2,
+    "type": "paper",
+    "dur": 0.5,
+    "color": "#f7f2e8"
+   },
+   {
+    "at": 6.3,
+    "type": "flash",
+    "dur": 0.25,
+    "color": "#ffd54a"
+   },
+   {
+    "at": 9.4,
+    "type": "ink",
+    "dur": 0.45,
+    "color": "#000"
+   },
+   {
+    "at": 12.6,
+    "type": "paper",
+    "dur": 0.5,
+    "color": "#f7f2e8"
+   },
+   {
+    "at": 15.8,
+    "type": "ink",
+    "dur": 0.45,
+    "color": "#000"
+   },
+   {
+    "at": 19.0,
+    "type": "burn",
+    "dur": 0.5,
+    "color": "#1a0d00"
+   },
+   {
+    "at": 22.4,
+    "type": "paper",
+    "dur": 0.5,
+    "color": "#f7f2e8"
+   },
+   {
+    "at": 25.6,
+    "type": "flash",
+    "dur": 0.25,
+    "color": "#ffd54a"
+   }
+  ]
+ },
+ "audio": {
+  "autoSfx": {
+   "src": "sfx:tick",
+   "per": "word",
+   "volume": 0.32
+  },
+  "duck": {
+   "enabled": true,
+   "ratio": 6,
+   "threshold": -28
+  }
+ },
+ "captions": [
+  {
+   "start": 0.2,
+   "end": 2.8,
+   "text": "the half-billion-dollar painting"
+  },
+  {
+   "start": 3.4,
+   "end": 6.0,
+   "text": "sold at auction in 2017"
+  },
+  {
+   "start": 6.4,
+   "end": 9.2,
+   "text": "five hundred million dollars"
+  },
+  {
+   "start": 9.6,
+   "end": 12.4,
+   "text": "one painting. one anonymous bidder."
+  },
+  {
+   "start": 12.8,
+   "end": 15.6,
+   "text": "rumor says a saudi prince"
+  },
+  {
+   "start": 16.0,
+   "end": 18.8,
+   "text": "nobody has seen it since"
+  },
+  {
+   "start": 19.2,
+   "end": 22.2,
+   "text": "locked in a tax-free freeport"
+  },
+  {
+   "start": 22.6,
+   "end": 25.4,
+   "text": "art became an asset class"
+  },
+  {
+   "start": 25.8,
+   "end": 29.4,
+   "text": "the ultimate unseen wealth"
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.045
+ },
+ "notes": "The $500M Painting \u2014 MagnatesMedia-style finance mini-doc"
+}
