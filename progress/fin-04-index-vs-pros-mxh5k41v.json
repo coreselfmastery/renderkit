@@ -1,8 +1,9 @@
 {
   "id": "fin-04-index-vs-pros-mxh5k41v",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T06:06:23.999Z",
+  "percent": 20,
+  "updatedAt": "2026-12-10T06:06:29.866Z",
+  "framesDone": 31,
   "framesTotal": 480,
-  "note": "Chromium frame capture"
+  "minutesRendered": 1
 }
