@@ -1,7 +1,7 @@
 {
   "id": "rk-v6-launch-reel",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-10T11:09:03.889Z",
-  "note": "generating thumbnail candidates"
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-10T11:09:06.933Z",
+  "note": "publishing public release"
 }
