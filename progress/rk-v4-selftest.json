@@ -1,8 +1,7 @@
 {
   "id": "rk-v4-selftest",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T07:12:19.839Z",
-  "framesTotal": 180,
-  "note": "Chromium frame capture"
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-10T07:12:21.872Z",
+  "note": "preflight: all 3 probe frames look blank/black (44684B@0.2s 59737B@3.0s 61670B@5.9s) — check that your scene draws visible content before 0.2s"
 }
