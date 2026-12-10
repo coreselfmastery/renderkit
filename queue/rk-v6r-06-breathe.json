@@ -1,0 +1,71 @@
+{
+ "id": "rk-v6r-06-breathe",
+ "notes": "Breathe — ocean waves · inhale exhale (v6 reel pack 6/10)",
+ "duration": 10,
+ "background": "#031528",
+ "output": {
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "format": "mp4",
+  "motionBlur": 4,
+  "stems": true,
+  "thumbnails": {
+   "count": 2,
+   "style": "clean",
+   "title": "BREATHE"
+  }
+ },
+ "audio": {
+  "bgm": [
+   {
+    "src": "bgm:lofi",
+    "start": 0,
+    "volume": 0.42,
+    "loop": true
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx:bell",
+    "at": 0.3,
+    "volume": 0.35
+   },
+   {
+    "src": "sfx:sparkle",
+    "at": 4.9,
+    "volume": 0.3
+   },
+   {
+    "src": "sfx:bell",
+    "at": 9.2,
+    "volume": 0.35
+   }
+  ]
+ },
+ "captions": [
+  {
+   "start": 0.4,
+   "end": 3.9,
+   "text": "inhale."
+  },
+  {
+   "start": 4.0,
+   "end": 7.6,
+   "text": "exhale."
+  },
+  {
+   "start": 8.0,
+   "end": 9.7,
+   "text": "again. daily."
+  }
+ ],
+ "captionsStyle": {
+  "position": "bottom",
+  "size": 0.04
+ },
+ "engine": {
+  "workers": 2
+ },
+ "html": "<!doctype html><html><head><meta charset=\"utf-8\"><style>\nhtml,body{margin:0;height:100%;overflow:hidden;background:#031528}\ncanvas{position:absolute;inset:0;width:100%;height:100%;display:block}\n</style></head><body><canvas id=\"c\"></canvas><script>\nvar RK=window.renderkit||{};\nvar VP=(RK&&RK.viewport)||{w:1080,h:1920};\nvar W=VP.w||1080,H=VP.h||1920;\nvar S=Math.min(W/1080,H/1920);\nvar DUR=(RK&&RK.duration)||10;\nvar CV=document.getElementById('c'),X=CV.getContext('2d');\nCV.width=W;CV.height=H;\nvar _s=1234567;function rnd(){_s=(_s*1664525+1013904223)%4294967296;return _s/4294967296;}\nfunction cl(x){return x<0?0:x>1?1:x;}\nfunction eo(x){x=cl(x);return 1-Math.pow(1-x,3);}\nfunction eio(x){x=cl(x);return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}\nfunction bk(x){x=cl(x);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\nfunction hx(c){var p=parseInt(c.slice(1),16);return[(p>>16)&255,(p>>8)&255,p&255];}\nfunction lc(a,b,x){var A=hx(a),B=hx(b);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*x)+','+Math.round(A[1]+(B[1]-A[1])*x)+','+Math.round(A[2]+(B[2]-A[2])*x)+')';}\nvar AU=(RK&&RK.audio)||null;\nfunction NRG(t){return (AU&&AU.energy)?Math.max(0,Math.min(1.2,AU.energy(t))):0.25+0.2*Math.sin(t*3.14);}\nfunction BEAT(t){return (AU&&AU.beat)?AU.beat(t):0;}\nfunction T(){return (RK&&RK.time)?RK.time():0;}\n\nvar P=[];for(var i=0;i<110;i++)P.push({x:rnd()*W,y:rnd()*H,r:(1.5+rnd()*4)*S,v:H*0.03+rnd()*H*0.08,a:0.08+rnd()*0.16});\nvar CA=[];for(var i=0;i<12;i++)CA.push({x:rnd(),y:0.5+rnd()*0.45,r:0.07+rnd()*0.13,ph:rnd()*6.2832,sp:0.5+rnd()*1.2});\nfunction draw(t){\n  var g=X.createLinearGradient(0,0,0,H);\n  g.addColorStop(0,'#031528');g.addColorStop(0.55,'#0a3d54');g.addColorStop(1,'#065a72');\n  X.fillStyle=g;X.fillRect(0,0,W,H);\n  var breath=0.5+0.5*Math.sin((t/8)*6.2832-1.5708);\n  // ripple rings\n  for(var k=0;k<3;k++){\n    var ph=((t*1.2)+k/3)%1;\n    X.strokeStyle='rgba(120,230,220,'+(0.62*(1-ph))+')';\n    X.lineWidth=2.5*S;\n    X.beginPath();X.arc(W/2,H*0.40,(0.10+0.38*ph)*W,0,6.2832);X.stroke();}\n  // waves (5 bands, breathing amplitude)\n  for(var b=0;b<5;b++){\n    var y0=H*0.62+b*H*0.035;\n    X.beginPath();X.moveTo(0,H);X.lineTo(0,y0);\n    for(var x=0;x<=W;x+=12*S){\n      var y=y0+Math.sin((x/W)*4*Math.PI+t*(1.35+b*0.22)+b*1.3)*(0.020+0.048*breath*(1+b*0.14))*H;\n      X.lineTo(x,y);}\n    X.lineTo(W,H);X.closePath();\n    var wg=X.createLinearGradient(0,y0-40*S,0,H);\n    wg.addColorStop(0,'rgba(46,196,182,'+(0.42-0.06*b)+')');\n    wg.addColorStop(1,'rgba(6,26,58,0.05)');\n    X.fillStyle=wg;X.fill();}\n  // bubbles\n  for(var i=0;i<P.length;i++){var p=P[i];\n    var yy=((p.y-t*p.v)%H+H)%H;\n    var xx2=p.x+Math.sin(t*0.8+p.r)*30*S;\n    X.strokeStyle='rgba(200,240,255,'+p.a+')';X.lineWidth=1.5*S;\n    X.beginPath();X.arc(xx2,yy,p.r,0,6.2832);X.stroke();}\n  // v6r3: full-frame diagonal light sweep (5s cycle)\n  var swp=0.5+0.5*Math.sin((t/5)*6.2832-1.5708);\n  var sx=((t/5)%1)*(W+1500*S)-750*S;\n  var sgr=X.createLinearGradient(sx-460*S,0,sx+460*S,H);\n  sgr.addColorStop(0,'rgba(180,240,235,0)');\n  sgr.addColorStop(0.5,'rgba(200,250,245,'+(0.15*swp).toFixed(3)+')');\n  sgr.addColorStop(1,'rgba(180,240,235,0)');\n  X.fillStyle=sgr;X.fillRect(0,0,W,H);\n  // v6r3: gentle global luma breathing (4s period)\n  X.fillStyle='rgba(190,245,255,'+(0.05+0.04*Math.sin(t*1.5708)).toFixed(3)+')';\n  X.fillRect(0,0,W,H);\n  // v6r2: drifting caustic light dapples\n  for(var i=0;i<CA.length;i++){var c2=CA[i];\n    var cx3=c2.x*W+45*S*Math.sin(t*c2.sp+c2.ph),cy3=c2.y*H+35*S*Math.cos(t*c2.sp*0.7+c2.ph);\n    var cg3=X.createRadialGradient(cx3,cy3,0,cx3,cy3,W*c2.r);\n    cg3.addColorStop(0,'rgba(190,245,255,0.30)');cg3.addColorStop(1,'rgba(190,245,255,0)');\n    X.fillStyle=cg3;X.fillRect(0,0,W,H);}\n  // text\n  X.textAlign='center';X.textBaseline='middle';\n  var lp=cl((t-0.3)/0.9);\n  var fs=(96+16*breath)*S;\n  X.font='900 '+Math.round(fs)+'px \"Archivo Black\",\"Arial Black\",sans-serif';\n  X.fillStyle='rgba(235,250,255,'+(0.92*eo(lp))+')';\n  X.shadowColor='rgba(120,220,230,0.85)';X.shadowBlur=34*S;\n  X.fillText('BREATHE',W/2,H*0.335);\n  X.shadowBlur=0;\n  var mode=breath>0.5?'inhale':'exhale';\n  X.font='500 '+Math.round(38*S)+'px \"Segoe UI\",Arial,sans-serif';\n  X.fillStyle='rgba(180,235,235,'+(0.55+0.4*breath)*eo(lp)+')';\n  X.fillText(mode,W/2,H*0.335+92*S);\n  var vg=X.createRadialGradient(W/2,H*0.5,W*0.35,W/2,H*0.5,W*1.05);\n  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(2,10,24,0.5)');\n  X.fillStyle=vg;X.fillRect(0,0,W,H);\n}\n\nrequestAnimationFrame(function loop(){draw(T());requestAnimationFrame(loop);});\n</script></body></html>"
+}
