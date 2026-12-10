@@ -2,8 +2,16 @@
   "id": "rk-v3-10-renderkit-ident",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:36:21.393Z",
+  "updatedAt": "2026-12-10T05:42:05Z",
   "note": "timeline compiled",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-10-renderkit-ident"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/rk-v3-10-renderkit-ident.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/rk-v3-10-renderkit-ident-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-10-renderkit-ident",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/rk-v3-10-renderkit-ident.mp4"
 }
