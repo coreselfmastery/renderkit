@@ -1,7 +1,9 @@
 {
   "id": "rk-v7-launch-graphic",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T15:52:39.379Z",
-  "note": "graphic still capture (PNG/JPG)"
+  "percent": 62,
+  "updatedAt": "2026-12-10T15:52:42.268Z",
+  "framesDone": 2,
+  "framesTotal": 3,
+  "note": "slide 2/3"
 }
