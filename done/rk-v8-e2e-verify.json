@@ -1,0 +1,342 @@
+{
+  "id": "rk-v8-e2e-verify",
+  "notes": "RenderKit v8 E2E production verification — stickers, keyframes, Hormozi captions, whip/rgbSplit transitions, strict QA gate",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "qa": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RENDERKIT V8 VERIFIED"
+    }
+  },
+  "duration": 10,
+  "timeline": {
+    "background": "#05070e",
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "t": 5,
+          "zoom": 1.08,
+          "x": 0.02,
+          "y": -0.01
+        },
+        {
+          "t": 10,
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "parallax": 1,
+    "fx": {
+      "grain": 0.04,
+      "vignette": 0.42,
+      "letterbox": 0.04
+    },
+    "tracks": [
+      {
+        "type": "shape",
+        "shape": "circle",
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "style": {
+          "color": "rgba(124,92,255,0.34)",
+          "glow": "#7c5cff",
+          "x": 0.3,
+          "y": 0.45,
+          "w": 0.42
+        },
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 0.25,
+            "y": 0.4,
+            "scale": 0.9
+          },
+          {
+            "t": 5,
+            "x": 0.72,
+            "y": 0.55,
+            "scale": 1.2
+          },
+          {
+            "t": 10,
+            "x": 0.3,
+            "y": 0.45,
+            "scale": 0.95
+          }
+        ]
+      },
+      {
+        "type": "shape",
+        "shape": "ring",
+        "start": 0,
+        "end": 10,
+        "z": -20,
+        "style": {
+          "color": "#22d3a7",
+          "glow": "#22d3a7",
+          "x": 0.7,
+          "y": 0.5,
+          "w": 0.28
+        },
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 0.75,
+            "y": 0.5,
+            "scale": 0.85,
+            "rotate": 0
+          },
+          {
+            "t": 10,
+            "x": 0.28,
+            "y": 0.48,
+            "scale": 1.15,
+            "rotate": 180
+          }
+        ]
+      },
+      {
+        "type": "sticker",
+        "preset": "progress-bar",
+        "start": 0,
+        "end": 10,
+        "z": 40,
+        "style": {
+          "x": 0.5,
+          "y": 0.035,
+          "w": 0.92,
+          "h": 0.014,
+          "accent": "#22d3a7"
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "pill-tag",
+        "text": "RENDERKIT V8 LIVE",
+        "start": 0.2,
+        "end": 4.8,
+        "z": 30,
+        "style": {
+          "x": 0.5,
+          "y": 0.22,
+          "w": 0.28,
+          "accent": "#22d3a7"
+        },
+        "enter": {
+          "type": "bounceUp",
+          "dur": 0.35
+        }
+      },
+      {
+        "type": "text",
+        "text": "FRAME EXACT ZERO QUEUE RENDERING",
+        "start": 0.3,
+        "end": 4.9,
+        "z": 25,
+        "kinetic": "hormozi",
+        "stagger": 0.08,
+        "hold": 0.25,
+        "emphasis": [
+          "ZERO",
+          "QUEUE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "emphColor": "#ffd54a",
+          "stroke": "#000000",
+          "strokeWidth": 0.35,
+          "family": "Archivo Black",
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "lower-third",
+        "text": "STRICT STREAM QA GATE",
+        "sub": "PTS continuity · A/V sync · zero freezes",
+        "start": 5.1,
+        "end": 9.8,
+        "z": 30,
+        "style": {
+          "x": 0.34,
+          "y": 0.78,
+          "w": 0.48,
+          "accent": "#22d3a7"
+        },
+        "enter": {
+          "type": "slideL",
+          "dur": 0.35
+        },
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 0.28,
+            "y": 0.78,
+            "scale": 0.95,
+            "ease": "spring"
+          },
+          {
+            "t": 1.2,
+            "x": 0.35,
+            "y": 0.78,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 300,
+        "suffix": " FRAMES",
+        "format": "smart",
+        "start": 5.1,
+        "end": 9.8,
+        "z": 25,
+        "style": {
+          "size": 11,
+          "color": "#ffd54a",
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "V8 VERIFIED",
+        "start": 6.2,
+        "end": 9.8,
+        "z": 35,
+        "style": {
+          "x": 0.76,
+          "y": 0.78,
+          "w": 0.26
+        },
+        "enter": {
+          "type": "popIn",
+          "dur": 0.3
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.32,
+        "__synth": "dark"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-sfx-whoosh.wav",
+        "at": 4.85,
+        "volume": 0.8,
+        "__synth": "whoosh"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 5,
+        "type": "whip",
+        "dur": 0.35
+      }
+    ]
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v8-e2e-verify.json",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.32,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v8-e2e-verify/.media/sfx-sfx-whoosh.wav",
+        "at": 4.85,
+        "volume": 0.8
+      }
+    ]
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 37735,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T17:34:48.208Z",
+  "runId": 48605137063,
+  "release": {
+    "tag": "rk-rk-v8-e2e-verify",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v8-e2e-verify",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 3853318,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 300,
+      "expectedFrames": 300,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 10,
+      "audioDuration": 10,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 300,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
