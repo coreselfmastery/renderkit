@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-03-nokia",
-  "title": "How Nokia Lost Everything — business case study",
+  "title": "How Nokia Lost Everything \u2014 business case study",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "How Nokia Lost Everything — business cas"
+      "title": "How Nokia Lost Everything \u2014 business cas"
     }
   },
   "duration": "32s",
@@ -549,7 +549,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "How Nokia Lost Everything — business case study",
+  "notes": "How Nokia Lost Everything \u2014 business case study",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:39.146Z",
   "runId": 48480312390,
@@ -562,6 +562,13 @@
   "release": {
     "tag": "rk-rk-v3-03-nokia",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-03-nokia",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/rk-v3-03-nokia.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-03-nokia/rk-v3-03-nokia-poster.jpg"
+    ]
   }
 }
