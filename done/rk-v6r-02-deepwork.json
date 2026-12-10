@@ -77,10 +77,10 @@
   },
   "__file": "/__w/renderkit/renderkit/queue/rk-v6r-02-deepwork.json",
   "htmlOmitted": true,
-  "htmlBytes": 3814,
+  "htmlBytes": 4367,
   "status": "rendered",
-  "renderedAt": "2026-12-10T13:09:57.169Z",
-  "runId": 48553001627,
+  "renderedAt": "2026-12-10T13:14:56.295Z",
+  "runId": 48553872821,
   "release": {
     "tag": "rk-rk-v6r-02-deepwork",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-02-deepwork",
@@ -106,16 +106,16 @@
     "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.vtt"
   ],
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 10,
       "expectedSeconds": 10,
       "durationDrift": 0,
-      "sizeBytes": 1633309,
+      "sizeBytes": 2322586,
       "codec": "h264",
       "width": 1080,
       "height": 1920,
-      "frozenPct": 91.9,
+      "frozenPct": 24.9,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
