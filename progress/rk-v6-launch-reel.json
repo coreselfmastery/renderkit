@@ -1,0 +1,10 @@
+{
+  "id": "rk-v6-launch-reel",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T11:05:56.979Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null
+}
