@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v7 — Agent Console (read me first)</title>
+<title>RenderKit v8 — Agent Console (read me first)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -38,7 +38,7 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v7 — the agent operating manual</h1>
+<h1>RenderKit v8 — the agent operating manual</h1>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
 <p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
@@ -110,14 +110,15 @@
 <tr><th>type</th><th>required</th><th>key fields</th></tr>
 <tr><td><b>image</b></td><td>src | search | gen</td><td><code>start,end,z</code> (depth → parallax), <code>x,y,w,h</code> (fractions), <code>fit:cover|contain</code>, <code>opacity</code>, <code>blur</code> (soft backplate), <code>rounded</code>, <code>kenburns: true | {from:{zoom,x,y},to:{…}}</code>, <code>enter:{type:popIn,dur:.45}</code>, <code>exit:{type:slideL,dur:.3}</code>, <code>edit:{removeBg,chroma,im:[]}</code><br><b>src resolution:</b> <code>search: {query, source:"openverse|picsum|pollinations|pixabay|unsplash|pexels", pick, orientation}</code> · <code>gen: {prompt, w, h, seed, model:"flux"}</code> (keyless AI image)</td></tr>
 <tr><td><b>video</b></td><td>src</td><td><code>trim:[startSec,endSec]</code> (≤ 576 frames), <code>speed</code>, <code>volume</code>, audio auto-extracted into the mix; same x/y/w/opacity/enter/exit as image</td></tr>
-<tr><td><b>text</b></td><td>text</td><td><code>kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade|none</code> (focus = word-by-word spotlight, the MagnatesMedia look), <code>stagger</code> (s per word), <code>hold</code> (focus), <code>emphasis:["WORD"]</code>, <code>style:{size: vh-rem, color, emphColor, family, weight, x, y, w, align, valign, lineHeight, caps, tracking, stroke, shadow, bg}</code></td></tr>
+<tr><td><b>text</b></td><td>text</td><td><code>kinetic: hormozi|karaoke|bounce|glitchText|popWords|charSlide|typewriter|wobble|focus|shake|fade|none</code> (focus = word-by-word spotlight, the MagnatesMedia look), <code>stagger</code> (s per word), <code>hold</code> (focus), <code>emphasis:["WORD"]</code>, <code>style:{size: vh-rem, color, emphColor, family, weight, x, y, w, align, valign, lineHeight, caps, tracking, stroke, shadow, bg}</code></td></tr>
 <tr><td><b>counter</b></td><td>to</td><td><code>from,to,prefix,suffix,decimals,format:"smart"|"$#,###"|"%1.2fB"</code>, <code>pop:true</code> — smart prints 2.5B / 340K etc.; eased count-up = the money moment</td></tr>
 <tr><td><b>shape</b></td><td>—</td><td><code>shape: rect|bar|circle|underline|stripe|block</code>, <code>style:{color,x,y,w,h,rotate,opacity}</code> — scrims, bars, underline accents</td></tr>
+<tr><td><b>sticker / graphic</b></td><td>preset | html | svg</td><td><code>preset: subscribe|like-bell|badge-live|arrow-up|arrow-right|arrow-curve|lower-third|callout|progress-bar|check-badge|star-burst|sparkle-frame|pill-tag|glass-card|flame|crown|emoji</code>, <code>text</code>, <code>sub</code>, <code>style:{x,y,w,h,rotate,accent,color,bg}</code>, <code>keyframes:[{t,x,y,scale,rotate,opacity,ease}]</code> — CapCut-style draggable overlays</td></tr>
 <tr><td><b>audio / bgm / vo</b></td><td>src</td><td>audio: <code>at</code> (exact seconds) · bgm: <code>start, volume, loop, fadeIn/out</code> · vo: <code>start, volume</code> — src may be a <b>synth name</b>, URL, or asset id</td></tr>
 </table>
 
 <h3>transitions (at exact seconds)</h3>
-<p><code>fade · flash · ink · paper · glitch · zoom · wipe · slide · burn</code> — <code>{at, type, dur (default .5), color, accent, dir}</code>. <b>ink</b> = growing black blot (the documentary look); <b>paper</b> = cutout card sweep; <b>glitch</b> = RGB slice tears; <b>burn</b> = radial burn-through.</p>
+<p><code>fade · flash · whip · rgbSplit · blur · circleOpen · ink · paper · glitch · zoom · wipe · slide · burn</code> — <code>{at, type, dur (default .5), color, accent, dir}</code>. <b>ink</b> = growing black blot (the documentary look); <b>paper</b> = cutout card sweep; <b>glitch</b> = RGB slice tears; <b>burn</b> = radial burn-through.</p>
 
 <h3>camera + z = real parallax (MagnatesMedia recipe)</h3>
 <pre><code>// layered 2D + 3D depth: far photo, mid cutout, near type — camera push separates them
@@ -167,6 +168,17 @@ bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)<
 </table>
 <p class="callout"><b>Agent rule of thumb:</b> never install anything locally. Drive <code>https://coreselfmastery.github.io/renderkit/</code> directly — forms, Agent console, or queue commits. The GitHub Actions farm does all the heavy work.</p>
 
+<h2>5c · v8 — Visual canvas gizmo, keyframes &amp; zero-queue parallel API</h2>
+<div class="callout"><b>No queueing, no cancelling:</b> every <code>push</code> touching <code>queue/&lt;id&gt;.json</code> starts in its own parallel workflow group immediately and claims its job via <code>progress/&lt;id&gt;.json</code>. Avoid sending duplicate manual <code>repository_dispatch</code> events after pushing <code>queue/</code> — pushing alone triggers immediately.</div>
+<p>In addition to full job JSON (<code>fill</code> / <code>submit</code>), agents talking to the Studio Agent console can emit one or more <code>rkaction</code> blocks to patch live timelines granularly:</p>
+<pre><code>```rkaction
+[
+  {"do":"add_track","track":{"type":"sticker","preset":"subscribe","text":"SUBSCRIBE","start":1.5,"end":5,"style":{"x":0.5,"y":0.82,"w":0.44},"keyframes":[{"t":0,"x":0.5,"y":0.95,"scale":0.7,"ease":"spring"},{"t":0.4,"x":0.5,"y":0.82,"scale":1}]}},
+  {"do":"add_transition","transition":{"at":3,"type":"whip","dur":0.35}},
+  {"do":"set_fx","fx":{"grain":0.04,"vignette":0.45}},
+  {"do":"viral_polish"}
+]
+```</code></pre>
 <h2>6 · Track the render (live) + get the file</h2>
 <pre><code>// live progress (public repo — no auth needed):
 GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/progress/&lt;id&gt;.json
@@ -212,7 +224,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v7 · agent console — graphics + brand kit · preset key · gallery · parallel · public downloads</span>
+  <span>RenderKit v8 · agent console — graphics + brand kit · preset key · gallery · parallel · public downloads</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>

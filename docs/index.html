@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v7 — zero-setup video + graphics studio · AI director · brand kit · stock footage · tts: voiceover · storage · gallery</title>
+<title>RenderKit v8 — CapCut-style visual video + graphics studio · parallel zero-queue farm · live Actions monitor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v7</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v8</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
     <button data-tab="studio">Studio</button>
@@ -24,6 +24,7 @@
     <button data-tab="skills">Skills</button>
     <button data-tab="settings">Settings</button>
   </nav>
+  <button type="button" class="live-actions-pill" id="liveActionsBadge" title="Live GitHub Actions monitor — click to open Jobs tab"><span class="led"></span><span id="liveActionsText">actions</span></button>
   <div class="conn" id="connBadge"><span class="led"></span><span id="connText">keyless</span></div>
 </header>
 
@@ -32,11 +33,16 @@
 <!-- ============ RENDER TAB ============ -->
 <section id="tab-render">
   <div id="keylessBanner" class="keyless-banner" hidden>
-    <b>v7 — the access key is preset. Just build and press Render.</b>
-    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job, powers repo storage uploads and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with 4 view modes + hover-preview + play + download. v7 adds the <b>Design studio</b> (AI thumbnails · banners · logos · carousels · posts) and the <b>Brand Kit</b> (colors + typography).</span>
+    <b>v8 — CapCut-style visual studio + zero-queue parallel farm + live Actions monitor.</b>
+    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job, powers repo storage uploads and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with 4 view modes + hover-preview + play + download. v7 adds the <b>Design studio</b> (AI thumbnails · banners · logos · carousels · posts) and the <b>Brand Kit</b> (colors + typography). <b>v8</b> adds click/drag/resize/rotate stage gizmos, 17+ vector stickers &amp; lower-thirds, per-track keyframes, Hormozi/karaoke viral captions, whip/rgbSplit transitions, all-rounder agent patch actions, and zero-queue parallel Actions (no job cancellation!).</span>
   </div>
 
   <div class="v5-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
+    <span class="tagv3">v8 · interactive canvas gizmo — drag · resize · rotate · snap</span>
+    <span class="tagv3">v8 · 17+ stickers, lower-thirds, CTAs &amp; progress bars</span>
+    <span class="tagv3">v8 · per-track keyframes &amp; Hormozi / karaoke captions</span>
+    <span class="tagv3">v8 · zero-queue parallel runs — no cancelling + live Actions monitor</span>
+    <span class="tagv3">v8 · all-rounder AI agent patch API (rkaction)</span>
     <span class="tagv3">v7 · GRAPHIC jobs — AI thumbnails · banners · logos · carousels · IG posts</span>
     <span class="tagv3">v7 · Brand Kit — colors · typography · logo, baked into AI + templates</span>
     <span class="tagv3">v7 · mobile-first UI — aspect-fit reels, nothing cut off</span>
@@ -354,6 +360,9 @@
         <div class="studio-presets">
           <label>Style presets (click loads a full timeline into the editor):</label>
           <div>
+            <button class="btn small primary" data-tlpreset="viral-hormozi">🔥 viral-hormozi (9:16 + stickers)</button>
+            <button class="btn small" data-tlpreset="cinematic-trailer">🎬 cinematic-trailer</button>
+            <button class="btn small" data-tlpreset="product-launch">🚀 product-launch</button>
             <button class="btn small" data-tlpreset="finance-doc">finance-doc (MagnatesMedia style)</button>
             <button class="btn small" data-tlpreset="reel-hook">reel-hook (9:16 fast)</button>
             <button class="btn small" data-tlpreset="kinetic-quote">kinetic-quote</button>
@@ -564,7 +573,7 @@
   <div class="grid">
     <div class="col">
       <div class="card">
-        <h2>Live render progress <button class="btn small" id="btnRefreshJobs" style="float:right">↻ refresh</button></h2>
+        <h2>Live Actions &amp; Render Progress <span class="tagv3">auto-refresh 6s · zero-queue parallel</span> <button class="btn small" id="btnRefreshJobs" style="float:right">↻ refresh</button></h2>
         <table id="progressTable"><thead><tr><th>id</th><th>stage</th><th>%</th><th>frames</th><th>minutes</th><th>updated</th></tr></thead><tbody></tbody></table>
         <p class="hint">Polled from <code>progress/&lt;id&gt;.json</code> — committed live by the render farm (public repo = pollable keyless, ~every 5% of capture).</p>
       </div>
@@ -573,7 +582,7 @@
         <table id="queueTable"><thead><tr><th>id</th><th>created</th><th>output</th><th>duration</th><th>attempts</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="card">
-        <h2>Recent workflow runs</h2>
+        <h2>Recent workflow runs <span class="hint" style="font-weight:400;font-size:12px">— every job runs in parallel without cancelling</span></h2>
         <table id="runsTable"><thead><tr><th>run</th><th>event</th><th>status</th><th>created</th><th></th></tr></thead><tbody></tbody></table>
       </div>
     </div>
@@ -675,7 +684,7 @@
 </main>
 
 <footer>
-  <span>RenderKit v7 — AI director · graphics studio (thumbnails/banners/logos/carousels/posts) · brand kit · stock footage · tts: voiceover · storage · timeline editor · gallery (real thumbnails · carousel · banner) · mobile-first · deterministic farm · preset key · parallel</span>
+  <span>RenderKit v8 — interactive CapCut-style canvas gizmo · stickers &amp; keyframes · viral Hormozi/karaoke captions · AI director + all-rounder patch agent · graphics studio · brand kit · zero-queue parallel farm · live Actions monitor · gallery</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>
@@ -699,6 +708,7 @@
 <script src="preview.js"></script>
 <script src="timeline-editor.js"></script>
 <script src="studio.js"></script>
+<script src="v8-studio.js"></script>
 <script src="design.js"></script>
 <script src="app.js"></script>
 <script src="v4.js"></script>

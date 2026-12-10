@@ -28,9 +28,10 @@ permissions:
   actions: write
   packages: read
 
-# NEVER cancels an in-flight render: new dispatches just queue up and run after.
+# v8: per-run concurrency group -> EVERY new job starts IMMEDIATELY in parallel
+# with zero queueing behind other jobs and zero cancellation.
 concurrency:
-  group: renderkit-render
+  group: rk-render-${{ github.run_id }}
   cancel-in-progress: false
 
 # Optional auto-push of rendered videos to Google Drive:
@@ -58,6 +59,11 @@ jobs:
         env:
           JOB_ID: ${{ github.event.client_payload.jobId || inputs.job_id || '' }}
           LIMIT: ${{ inputs.limit || '100' }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           MATRIX=$(node .github/scripts/plan.js)
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"

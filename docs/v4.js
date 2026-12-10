@@ -60,15 +60,7 @@ function addGalleryLink() {
   a.href = 'gallery.html';
   a.innerHTML = '<span class="gal-dot"></span>Gallery';
   nav.appendChild(a);
-  const foot = $('#footAgent');
-  if (foot && foot.parentElement) {
-    const fl = document.createElement('a');
-    fl.href = 'gallery.html';
-    fl.target = '_blank';
-    fl.rel = 'noopener';
-    fl.textContent = 'gallery ↗';
-    foot.parentElement.insertBefore(fl, foot);
-  }
+  
 }
 
 /* 2. safe-zone overlays on the preview stage */
@@ -113,7 +105,7 @@ function presetMode() {
   const gh = $('#tab-settings .card');
   if (gh) {
     const h2 = gh.querySelector('h2');
-    if (h2) h2.innerHTML = 'GitHub <span style="font-weight:400;color:var(--good);font-size:12.5px">v4 preset key active — nothing to configure</span>';
+    if (h2) h2.innerHTML = 'GitHub <span style="font-weight:400;color:var(--good);font-size:12.5px">v8 preset key active — instant parallel render ready</span>';
     const badge = document.createElement('div');
     badge.className = 'preset-badge';
     badge.innerHTML = '<b>● preset key on</b> every visitor can Render one-click. The embedded (obfuscated) key only ever talks to <span class="mono">api.github.com</span> from your own browser. Power users can still override it below.';
@@ -139,7 +131,9 @@ function addV4OutputChips() {
     { k: 'motionBlur', label: 'motion blur 6', title: 'output.motionBlur — tmix shutter blur' },
     { k: 'lut', label: 'LUT kodak-2383', title: 'output.lut — cinema color grade' },
     { k: 'supersample', label: 'supersample 2×', title: 'output.supersample — render 2x, Lanczos downscale' },
-    { k: 'stems', label: 'stems srt/vtt/wav', title: 'output.stems — captions + audio-mix export' }
+    { k: 'stems', label: 'stems srt/vtt/wav', title: 'output.stems — captions + audio-mix export' },
+    { k: 'cyberpunk', label: 'LUT cyberpunk', title: 'output.lut — neon cyberpunk grade' },
+    { k: 'draft', label: 'fast draft 540p', title: 'output.draft — rapid 540p15 preview render' }
   ];
   const state = {};
   chips.forEach((c) => {
@@ -173,6 +167,8 @@ function addV4OutputChips() {
         if (k === 'lut') job.output.lut = 'kodak-2383';
         if (k === 'supersample') job.output.supersample = 2;
         if (k === 'stems') job.output.stems = true;
+        if (k === 'cyberpunk') job.output.lut = 'cyberpunk';
+        if (k === 'draft') job.output.draft = true;
       });
       return job;
     };

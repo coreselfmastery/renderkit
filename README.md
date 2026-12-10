@@ -1,5 +1,7 @@
-# RenderKit v7 — the programmatic video + GRAPHICS studio that runs on GitHub Actions
+# RenderKit v8 — the CapCut-style visual + agentic video & graphics studio on GitHub Actions
 
+> **v8 release**: CapCut-style interactive canvas stage gizmo (drag/resize/rotate/snap/inline-edit) · 17 built-in vector stickers & overlays (`subscribe`, `lower-third`, `callout`, `progress-bar`, arrows, badges) · per-track keyframes (`x/y/scale/rotate/opacity` + `spring` easing) · Hormozi & karaoke viral captions · `whip` / `rgbSplit` / `blur` / `circleOpen` transitions · all-rounder AI agent patch actions (`rkaction` `add_track`/`update_track`/`add_keyframe`/`viral_polish`) · zero-queue parallel execution (no job queueing or cancellation) + Live GitHub Actions monitor HUD · `engine.chunked` lowered to `>= 120s` + VO `podcast`/`studio` FX.
+>
 > **v7 release**: GRAPHIC jobs — AI thumbnails, banners, logos, carousels, single/Instagram posts, stories and X headers rendered as public PNG/JPG releases (same farm, same deterministic engine) · **Design studio** tab (✦ keyless AI generate or ⚡ code templates, live preview at the exact canvas) · **Brand Kit** — colors + typography + logo baked into every AI prompt, template and builder · gallery: **real designed thumbnails**, image releases, auto-playing muted carousel previews, hover-anywhere previews, **aspect-fit players** (vertical reels fill the screen — no more letterboxed/cut-off phones) · **mobile-first UI** (toolbar, filters, players and the studio form no longer overflow phone viewports).
 
 > **v6 release**: built-in keyless AI director · stock FOOTAGE search (wikimedia) · tts: voiceovers in any language ·

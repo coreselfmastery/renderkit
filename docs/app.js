@@ -131,7 +131,8 @@ function activateTab(name) {
   if (name === 'guide') loadGuide();
   if (name === 'assets') initAssetsTab();
   if (name === 'render') setTimeout(() => RKPreview.state && (RKPreview.state.lastRAF = 0), 0);
-  // v7: re-layout anything sized while hidden (preview stage, design stage)
+  if (name === 'design' && window.RK_DESIGN_LAYOUT) setTimeout(() => window.RK_DESIGN_LAYOUT(), 20);
+  if (name === 'studio' && window.RKStudio && window.RKStudio.layout) setTimeout(() => window.RKStudio.layout(), 20);
   window.dispatchEvent(new Event('resize'));
 }
 window.activateTabRK = activateTab;
@@ -651,11 +652,10 @@ $('#btnSubmit').addEventListener('click', async () => {
     setStep('stCommit', 'running', 'committing queue/' + job.id + '.json …');
     const sha = await commitJobFile(job);
     setStep('stCommit', 'ok', 'committed <a href="https://github.com/' + settings.owner + '/' + settings.repo + '/blob/' + settings.branch + '/queue/' + job.id + '.json" target="_blank" rel="noopener">queue/' + job.id + '.json</a>');
-    setStep('stDispatch', 'running', 'dispatching render workflow…');
-    await dispatchRender();
-    setStep('stDispatch', 'ok', 'dispatched');
-    setStep('stRun', 'running', 'waiting for run to appear…');
+    setStep('stDispatch', 'ok', 'auto-triggered instant parallel run via push');
+    setStep('stRun', 'running', 'starting live runner…');
     startPolling(sha, job.id);
+    if (window.RK_REFRESH_LIVE_ACTIONS) setTimeout(window.RK_REFRESH_LIVE_ACTIONS, 1500);
   } catch (e) {
     toast('Submit failed: ' + e.message, 'err');
     setStep('stDispatch', 'bad', e.message.slice(0, 300));
@@ -708,9 +708,7 @@ $('#btnBatch').addEventListener('click', () => {
       setStep('stCommit', 'running', 'committing ' + jobs.length + ' job file(s)…');
       const sha = await commitMany(jobs.map((j) => ({ path: 'queue/' + j.id + '.json', content: JSON.stringify(j, null, 2) })), 'renderkit: queue ' + jobs.length + ' job(s)');
       setStep('stCommit', 'ok', 'committed ' + jobs.length + ' job(s)');
-      setStep('stDispatch', 'running', 'dispatching…');
-      await dispatchRender();
-      setStep('stDispatch', 'ok', 'dispatched');
+      setStep('stDispatch', 'ok', 'auto-triggered parallel sweep via push');
       setStep('stRun', 'running', 'waiting for run…');
       startPolling(sha, jobs.map((j) => j.id).join(', '));
       root.innerHTML = '';
@@ -908,12 +906,31 @@ async function refreshJobs() {
       '<td><a href="https://github.com/' + settings.owner + '/' + settings.repo + '/actions/runs/' + (x.meta.runId || '') + '" target="_blank" rel="noopener">#' + esc(x.meta.runId || '?') + '</a></td></tr>').join(''));
   } catch (e) { fill('#failedTable', ''); }
   try {
-    const runs = await api(repoPath() + '/actions/runs?per_page=10');
-    fill('#runsTable', (runs.workflow_runs || []).map((r) =>
-      '<tr><td class="mono">#' + r.run_number + '</td><td>' + esc(r.event) + '</td>' +
-      '<td><span class="badge ' + (r.conclusion === 'success' ? 'success' : r.conclusion ? 'failure' : r.status === 'in_progress' ? 'running' : 'queued') + '"><span class="b-led"></span>' + esc(r.conclusion || r.status) + '</span></td>' +
-      '<td>' + esc(fmtDate(r.created_at)) + '</td>' +
-      '<td><button class="btn small" data-run="' + r.id + '">artifacts</button> <a href="' + r.html_url + '" target="_blank" rel="noopener">↗</a></td></tr>').join(''));
+    const runs = await api(repoPath() + '/actions/runs?per_page=15');
+    const list = runs.workflow_runs || [];
+    updateLiveActionsBadge(list);
+    // Fetch live job/step breakdown for up to 5 active runs in parallel
+    const activeRuns = list.filter((r) => r.status === 'in_progress' || r.status === 'queued' || r.status === 'pending').slice(0, 5);
+    const jobDetails = {};
+    await Promise.all(activeRuns.map(async (r) => {
+      try {
+        const jd = await api(repoPath() + '/actions/runs/' + r.id + '/jobs?per_page=20');
+        const jobs = jd.jobs || [];
+        const runningJob = jobs.find((j) => j.status === 'in_progress') || jobs[0];
+        const step = runningJob && (runningJob.steps || []).find((s) => s.status === 'in_progress');
+        const doneCount = jobs.filter((j) => j.status === 'completed').length;
+        jobDetails[r.id] = { total: jobs.length, done: doneCount, step: step ? step.name : (runningJob ? runningJob.name : '') };
+      } catch (e) {}
+    }));
+    fill('#runsTable', list.map((r) => {
+      const det = jobDetails[r.id];
+      const elapsed = r.updated_at && r.created_at ? Math.max(0, Math.round((new Date(r.updated_at) - new Date(r.created_at)) / 1000)) : 0;
+      const stepHint = det ? ('<div class="hint" style="margin:2px 0 0">' + esc(det.done + '/' + det.total + ' jobs' + (det.step ? ' · ' + det.step : '')) + '</div>') : '';
+      return '<tr><td class="mono">#' + r.run_number + ' <span class="hint">' + esc(r.name || '') + '</span></td><td>' + esc(r.event) + '</td>' +
+        '<td><span class="badge ' + (r.conclusion === 'success' ? 'success' : r.conclusion ? 'failure' : r.status === 'in_progress' ? 'running' : 'queued') + '"><span class="b-led"></span>' + esc(r.conclusion || r.status) + '</span>' + stepHint + '</td>' +
+        '<td>' + esc(fmtDate(r.created_at)) + (elapsed ? ' <span class="hint">(' + elapsed + 's)</span>' : '') + '</td>' +
+        '<td><button class="btn small" data-run="' + r.id + '">artifacts</button> <a class="btn small" href="' + r.html_url + '" target="_blank" rel="noopener">logs ↗</a></td></tr>';
+    }).join(''));
     $$('#runsTable button[data-run]').forEach((b) => b.addEventListener('click', async () => {
       $('#runIdInput').value = b.dataset.run;
       loadRunArtifacts(Number(b.dataset.run));
@@ -921,8 +938,8 @@ async function refreshJobs() {
   } catch (e) { fill('#runsTable', '<tr><td colspan="5" class="hint">' + esc(e.message) + '</td></tr>'); }
   refreshProgressTable();
   if (!jobsPollTimer) jobsPollTimer = setInterval(() => {
-    if (!$('#tab-jobs').hidden) refreshProgressTable();
-  }, 20000);
+    if (!$('#tab-jobs').hidden) refreshJobs();
+  }, 6000);
 }
 async function refreshProgressTable() {
   const tb = $('#progressTable tbody');
@@ -951,6 +968,27 @@ async function refreshProgressTable() {
     tb.innerHTML = '<tr><td colspan="6" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
   }
 }
+
+function updateLiveActionsBadge(runs) {
+  const b = $('#liveActionsBadge');
+  const txt = $('#liveActionsText');
+  if (!b || !txt) return;
+  const active = (runs || []).filter((r) => r.status === 'in_progress' || r.status === 'queued' || r.status === 'pending' || r.status === 'waiting');
+  b.classList.toggle('is-active', active.length > 0);
+  txt.textContent = active.length ? (active.length + ' action' + (active.length === 1 ? '' : 's') + ' live') : 'actions idle';
+}
+async function refreshLiveActionsBadge() {
+  try {
+    const runs = await api(repoPath() + '/actions/runs?per_page=10');
+    updateLiveActionsBadge(runs.workflow_runs || []);
+  } catch (e) {}
+}
+window.RK_REFRESH_LIVE_ACTIONS = refreshLiveActionsBadge;
+const lab = $('#liveActionsBadge');
+if (lab) lab.addEventListener('click', () => activateTab('jobs'));
+setTimeout(refreshLiveActionsBadge, 1200);
+setInterval(refreshLiveActionsBadge, 15000);
+
 $('#btnRefreshJobs').addEventListener('click', refreshJobs);
 $('#btnLoadArtifacts').addEventListener('click', () => {
   const id = Number($('#runIdInput').value.trim());
@@ -1146,10 +1184,22 @@ function renderMarkdownLite(text) {
   s = s.replace(/\n/g, '<br>');
   return s;
 }
+function extractActions(reply) {
+  const out = [];
+  const re = /```rkaction\s*([\s\S]*?)```/g;
+  let m;
+  while ((m = re.exec(String(reply || '')))) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      if (Array.isArray(parsed)) out.push(...parsed);
+      else if (parsed && typeof parsed === 'object') out.push(parsed);
+    } catch (e) {}
+  }
+  return out;
+}
 function extractAction(reply) {
-  const m = /```rkaction\s*(\{[\s\S]*?\})\s*```/.exec(reply);
-  if (!m) return null;
-  try { return JSON.parse(m[1]); } catch (e) { return null; }
+  const all = extractActions(reply);
+  return all.length ? all[0] : null;
 }
 
 async function handleCommand(cmdline) {
@@ -1267,7 +1317,7 @@ async function handleCommand(cmdline) {
     }
     case '/timeline-list': {
       const p = window.RKStudio && window.RKStudio.PRESETS;
-      return p ? '**10 timeline presets**:\n' + Object.keys(p).map((k) => '- `' + k + '`').join('\n') : 'studio not loaded';
+      return p ? '**' + Object.keys(p).length + ' timeline presets**:\n' + Object.keys(p).map((k) => '- `' + k + '`').join('\n') : 'studio not loaded';
     }
     case '/timeline': {
       const p = (window.RKStudio && window.RKStudio.PRESETS) || {};
@@ -1403,16 +1453,16 @@ function localBuilder(desc) {
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent — the built-in AI director of RenderKit v7 (GitHub-rendered video + GRAPHICS). You can produce complete job JSONs AND drive the GUI with actions.\n' +
+  'You are RenderKit Agent v8 — the all-rounder AI video & graphics director of RenderKit v8 (CapCut-class interactive timeline + GitHub parallel render farm). Any external agent reading agent.html or llms.txt can edit and render anything via queue/<id>.json (push auto-triggers immediately in parallel with zero queueing/cancelling).\n' +
   'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished render gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner) with real designed thumbnails.\n' +
   'GRAPHIC JOBS (v7): for thumbnails, banners, logos, carousels, single/Instagram posts, stories, X headers — set output.kind: "graphic" (custom width/height for the exact canvas, format "png"|"jpg", transparent true for alpha logos), graphic.slides N for carousels, duration = slides * 0.5, and "html": one complete STATIC design document (no entrance animations — captured as stills at times). For multi-slide carousels mark each slide div with data-slide="0..N-1" (the engine switches them on the virtual clock). Graphic sizes: thumbnail 1280x720 · banner 1920x640 · logo 1024x1024 (or 512x512) · IG post 1080x1080 · portrait 1080x1350 · story 1080x1920 · X header 1500x500.\n' +
   'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
-  'TRACK TYPES: image (src | search{query,source:openverse|wikimedia|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src — wikimedia CC footage works keyless, ask me to search), text (text, kinetic: popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|underline, style{color,x,y,w,h}), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo (src "tts:text" — KEYLESS synthesized voiceover in any language via tts-<lang>:).\n' +
+  'TRACK TYPES: image (src | search{query,source:openverse|wikimedia|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src — wikimedia CC footage works keyless, ask me to search), text (text, kinetic: hormozi|karaoke|bounce|glitchText|popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|pill|ring|underline, style{color,x,y,w,h,glow,border,rotate}), sticker|graphic (preset: subscribe|like-bell|badge-live|arrow-up|arrow-right|arrow-curve|lower-third|callout|progress-bar|star-burst|check-badge|flame|crown|sparkle-frame|pill-tag|glass-card|emoji, text, sub, style{x,y,w,h,rotate,accent,color,bg}, keyframes:[{t,x,y,scale,rotate,opacity,ease}]), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo (src "tts:text" — KEYLESS synthesized voiceover in any language via tts-<lang>:).\n' +
   'SYNTH SOUNDS (keyless, no downloads): sfx: tick click pop snap blip typewriter hat whoosh whooshlong swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. BGM beds: bgm:dark (120bpm trap pulse), bgm:tense (cinematic), bgm:lofi (85bpm).\n' +
   'STOCK/AI APIs (all keyless unless noted): openverse images+audio, wikimedia images+VIDEO footage, picsum, pollinations AI images. Keyed (user keys in Settings): pexels, pixabay, unsplash.\n' +
   'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1|4:5|21:9, resolution, fps, format, thumbnails{count,style: bold|dark|neon|clean|minimal|viral|code,title}}, duration (seconds or "1m30s"), audio{vo[](src may be "tts:text"),bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
   'STORAGE: RKStorage uploads files to the repo (uploads/) with permanent raw URLs — use them as srcs.\n' +
-  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"design","desc":"viral thumbnail: TITLE"} (v7 graphics) or {"do":"storage"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
+  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"design","desc":"viral thumbnail: TITLE"} (v7 graphics) or {"do":"storage"} or {"do":"add_track","track":{...}} or {"do":"update_track","index":0,"patch":{...}} or {"do":"delete_track","index":0} or {"do":"add_keyframe","index":0,"keyframe":{"t":1,"x":0.5,"y":0.3,"scale":1.2,"ease":"spring"}} or {"do":"add_transition","transition":{"at":3,"type":"whip","dur":0.4}} or {"do":"set_fx","fx":{"grain":0.05,"vignette":0.45,"letterbox":0.08}} or {"do":"viral_polish"} or {"do":"status"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
   'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, tts: voiceover with ducked BGM for explainers. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
   'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block. When asked for a graphic (thumbnail/banner/logo/carousel/post), output a complete graphic job JSON (output.kind: "graphic") with the full static HTML design in ONE ```json block.';
 let chatHistory = [];
@@ -1476,6 +1526,81 @@ async function executeAction(act) {
       if (act.job) { fillForm(act.job); return 'job filled into the Render form — check the preview'; }
       return 'action.fill needs a job object';
     }
+    case 'add_track': {
+      const m = (window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel()) || { background: '#05060a', tracks: [] };
+      m.tracks = m.tracks || [];
+      if (!act.track) return 'add_track needs track object';
+      m.tracks.push(act.track);
+      if (window.RKTimelineEditor && RKTimelineEditor.setModel) RKTimelineEditor.setModel(m, true);
+      if (window.RK_GUI_USE_TIMELINE) window.RK_GUI_USE_TIMELINE(m);
+      return 'added ' + (act.track.preset || act.track.type) + ' track (total ' + m.tracks.length + ')';
+    }
+    case 'update_track': {
+      const m = window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel();
+      const idx = Number(act.index);
+      if (!m || !m.tracks || !m.tracks[idx]) return 'track #' + idx + ' not found';
+      const tr = m.tracks[idx];
+      const p = act.patch || {};
+      if (p.style) { tr.style = Object.assign(tr.style || {}, p.style); delete p.style; }
+      Object.assign(tr, p);
+      RKTimelineEditor.setModel(m, true);
+      if (window.RK_GUI_USE_TIMELINE) window.RK_GUI_USE_TIMELINE(m);
+      return 'updated track #' + idx;
+    }
+    case 'delete_track': {
+      const m = window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel();
+      const idx = Number(act.index);
+      if (!m || !m.tracks || !m.tracks[idx]) return 'track #' + idx + ' not found';
+      m.tracks.splice(idx, 1);
+      RKTimelineEditor.setModel(m, true);
+      return 'deleted track #' + idx;
+    }
+    case 'add_keyframe': {
+      const m = window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel();
+      const idx = Number(act.index);
+      if (!m || !m.tracks || !m.tracks[idx]) return 'track #' + idx + ' not found';
+      const tr = m.tracks[idx];
+      tr.keyframes = tr.keyframes || [];
+      tr.keyframes.push(act.keyframe || { t: 1, scale: 1.15, ease: 'spring' });
+      tr.keyframes.sort((a, b) => a.t - b.t);
+      RKTimelineEditor.setModel(m, true);
+      return 'added keyframe to track #' + idx;
+    }
+    case 'add_transition': {
+      const m = (window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel()) || { background: '#05060a', tracks: [] };
+      m.transitions = m.transitions || [];
+      m.transitions.push(act.transition || { at: 3, type: 'whip', dur: 0.4 });
+      if (window.RKTimelineEditor && RKTimelineEditor.setModel) RKTimelineEditor.setModel(m, true);
+      return 'added ' + ((act.transition && act.transition.type) || 'whip') + ' transition';
+    }
+    case 'set_fx': {
+      const m = (window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel()) || { background: '#05060a', tracks: [] };
+      m.fx = Object.assign(m.fx || {}, act.fx || {});
+      if (window.RKTimelineEditor && RKTimelineEditor.setModel) RKTimelineEditor.setModel(m, true);
+      return 'updated timeline FX';
+    }
+    case 'viral_polish': {
+      const m = (window.RKTimelineEditor && RKTimelineEditor.getModel && RKTimelineEditor.getModel()) || { background: '#05060a', tracks: [] };
+      m.tracks = m.tracks || [];
+      const dur = m.tracks.reduce((mx, t) => Math.max(mx, Number(t.end) || 0), 6);
+      if (!m.tracks.some((t) => t.preset === 'progress-bar')) {
+        m.tracks.push({ type: 'sticker', preset: 'progress-bar', start: 0, end: dur, z: 45, style: { x: 0.5, y: 0.035, w: 0.9, h: 0.014, accent: '#22d3a7' } });
+      }
+      m.tracks.forEach((t) => {
+        if (t.type === 'text' && (!t.kinetic || t.kinetic === 'fade')) {
+          t.kinetic = 'hormozi';
+          t.style = Object.assign({ emphColor: '#ffd54a', stroke: '#000', strokeWidth: 0.35 }, t.style || {});
+        }
+      });
+      m.fx = Object.assign({ grain: 0.04, vignette: 0.4 }, m.fx || {});
+      if (window.RKTimelineEditor && RKTimelineEditor.setModel) RKTimelineEditor.setModel(m, true);
+      return 'applied viral v8 polish (progress bar + hormozi kinetic captions + vignette)';
+    }
+    case 'status': {
+      refreshJobs();
+      activateTab('jobs');
+      return 'opened Jobs & Live Actions monitor';
+    }
     case 'submit': return handleCommand('/submit');
     default: return 'unknown action: ' + act.do;
   }
@@ -1506,8 +1631,8 @@ async function sendChat() {
       thinking.remove();
       renderChatMsg('assistant', reply.content || '(empty reply)');
       chatHistory.push({ role: 'assistant', content: reply.content || '' });
-      const act = extractAction(reply.content || '');
-      if (act) {
+      const acts = extractActions(reply.content || '');
+      for (const act of acts) {
         chatPush('assistant', '⚡ executing action: `' + esc(JSON.stringify(act).slice(0, 120)) + '`');
         const out = await executeAction(act).catch((e) => '✗ ' + e.message);
         if (out) chatPush('assistant', out);

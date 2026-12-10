@@ -250,7 +250,7 @@ function render() {
 
 /* ---------------- stats ---------------- */
 function updateStats(list) {
-  const all = list.length ? list : VIDEOS;
+  const all = Array.isArray(list) ? list : VIDEOS;
   const dur = all.reduce((a, v) => a + (Number(v.duration) || 0), 0);
   const bytes = all.reduce((a, v) => a + (Number(v.bytes) || 0), 0);
   $('#statCount').textContent = all.length;
@@ -289,7 +289,7 @@ function shelfHtml(def, items) {
     '<section class="shelf" data-key="' + esc(def.key) + '">' +
     '<div class="shelf-head">' +
     '<h2><span class="shelf-ic">' + def.icon + '</span> ' + esc(def.title) + '</h2>' +
-    '<span class="shelf-count">' + items.length + ' video' + (items.length === 1 ? '' : 's') + '</span>' +
+    '<span class="shelf-count">' + items.length + (def.key === 'graphic' ? ' graphic' : ' item') + (items.length === 1 ? '' : 's') + '</span>' +
     '<span class="shelf-desc">' + esc(def.desc) + '</span>' +
     '</div>' +
     '<div class="shelf-grid">' + cards + '</div>' +
@@ -300,7 +300,7 @@ function shelfHtml(def, items) {
 /* ---------------- view: thumbs (v6 thumbnail gallery) ---------------- */
 function thumbsViewHtml(list) {
   const verts = list.filter((v) => v.cls === '9:16');
-  const horiz = list.filter((v) => v.cls === '16:9' || v.cls === 'other' || v.cls === 'unknown');
+  const horiz = list.filter((v) => v.cls === '16:9' || v.cls === '1:1' || v.cls === 'other' || v.cls === 'unknown');
   let html = '';
 
   html += railHtml('Vertical wall — 9:16 thumbnails', verts, 'thumb-v');
@@ -679,7 +679,8 @@ document.addEventListener('fullscreenchange', () => { /* button text refresh */ 
 $('#lbCopyUrl').addEventListener('click', async () => {
   const v = VIDEOS[LB_INDEX];
   if (!v) return;
-  try { await navigator.clipboard.writeText(v.video); toast('Direct URL copied — paste it anywhere'); }
+  const copySrc = v.kind === 'graphic' ? ((v.images && v.images[0]) || v.poster || v.rel.html_url) : (v.video || v.rel.html_url);
+  try { await navigator.clipboard.writeText(copySrc); toast('Direct URL copied — paste it anywhere'); }
   catch (e) { toast('Clipboard blocked — copy from the address bar', 'err'); }
 });
 document.addEventListener('keydown', (e) => {

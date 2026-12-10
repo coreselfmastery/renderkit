@@ -99,7 +99,7 @@ async function searchVideos(query, source) {
     const d = await jfetch('https://pixabay.com/api/videos/?key=' + encodeURIComponent(KEYS.pixabay) + '&q=' + encodeURIComponent(q) + '&per_page=16');
     return (d.hits || []).map((h) => {
       const f = (h.videos || {}).large || (h.videos || {}).medium || (h.videos || {}).small || {};
-      return { thumb: (h.videos && h.videos.large && h.videos.large.image) || h.picture_id, full: f.url, alt: h.tags, kind: 'video', meta: { duration: h.duration, w: f.width, h: f.height } };
+      return { thumb: (f && f.thumbnail) || (h.videos && h.videos.medium && h.videos.medium.thumbnail) || '', full: f.url, alt: h.tags, kind: 'video', meta: { duration: h.duration, w: f.width, h: f.height } };
     }).filter((x) => x.full);
   }
   // wikimedia commons — keyless CC footage
@@ -188,25 +188,17 @@ function speakSeconds(text) {
 let rmbgLoading = null;
 async function removeBgBrowser(file) {
   if (!rmbgLoading) {
-    rmbgLoading = (async () => {
-      await new Promise((ok, bad) => {
-        const s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/dist/transformers.min.js';
-        s.onload = ok; s.onerror = () => bad(new Error('transformers.js CDN unreachable'));
-        document.head.appendChild(s);
-      })();
-      return true;
-    })();
+    rmbgLoading = import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/dist/transformers.min.js');
   }
-  await rmbgLoading;
-  const TF = window.Transformers || window.transformers;
-  if (!TF) throw new Error('tiny AI model unavailable (transformers.js failed to load)');
-  const { RMBG } = TF; // pipeline via env
+  const TF = await rmbgLoading;
+  if (!TF || !TF.pipeline) throw new Error('tiny AI model unavailable (transformers.js failed to load)');
   if (!window.__rkRmbg) {
     window.__rkRmbg = await TF.pipeline('background-removal', 'briaai/RMBG-1.4', { progress_callback: () => {} });
   }
-  const url = await window.__rkRmbg(file); // returns blob url
-  return url;
+  const out = await window.__rkRmbg(file);
+  if (typeof out === 'string') return out;
+  if (out && typeof out.toBlob === 'function') return URL.createObjectURL(await out.toBlob());
+  return out;
 }
 
 /* =================== status table =================== */

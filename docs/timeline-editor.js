@@ -22,7 +22,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
 const LANES = [
   { id: 'visual', title: 'Visuals — image / video', types: ['image', 'video'], color: '#7c5cff' },
   { id: 'text', title: 'Text — kinetic type', types: ['text'], color: '#22d3a7' },
-  { id: 'obj', title: 'Shapes & counters', types: ['shape', 'counter'], color: '#ffd54a' },
+  { id: 'obj', title: 'Graphics, stickers & shapes', types: ['sticker', 'graphic', 'shape', 'counter'], color: '#ffd54a' },
   { id: 'audio', title: 'Audio — sfx / bgm / vo', types: ['audio', 'bgm', 'vo'], color: '#ff5c7d' }
 ];
 
@@ -50,11 +50,17 @@ function readJson() {
   } catch (e) {}
   return null;
 }
+function notifySelect() {
+  if (window.RK_STUDIO_SELECT) {
+    try { window.RK_STUDIO_SELECT(E.sel, E.model); } catch (e) {}
+  }
+}
 function writeJson() {
   const ta = $('#tlJson');
   if (!ta || !E.model) return;
   ta.value = JSON.stringify(E.model, null, 2);
   if (window.RK_STUDIO_EDITOR_CHANGED) window.RK_STUDIO_EDITOR_CHANGED();
+  notifySelect();
 }
 
 /* ---------------- render ---------------- */
@@ -109,6 +115,28 @@ function refresh(fromJson) {
     });
     wrap.appendChild(row);
   });
+  // transitions lane
+  const trRow = document.createElement('div');
+  trRow.className = 'tle-lane';
+  trRow.dataset.lane = 'transitions';
+  trRow.innerHTML = '<div class="tle-lane-label" style="--lane:#38bdf8">Transitions &amp; Cuts</div><div class="tle-track" style="width:' + (secs * E.pxPerSec) + 'px"></div>';
+  const trTrack = trRow.querySelector('.tle-track');
+  (E.model.transitions || []).forEach((tn, ti) => {
+    const m = document.createElement('button');
+    m.type = 'button';
+    m.className = 'tle-tr-pin';
+    m.style.left = ((Number(tn.at) || 0) * E.pxPerSec) + 'px';
+    m.textContent = '◆ ' + (tn.type || 'fade');
+    m.title = 'Click to remove transition ' + tn.type + ' @ ' + tn.at + 's';
+    m.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      E.model.transitions.splice(ti, 1);
+      writeJson();
+      refresh(false);
+    });
+    trTrack.appendChild(m);
+  });
+  wrap.appendChild(trRow);
   E.root.appendChild(wrap);
 
   // ai edit box
@@ -132,7 +160,8 @@ function clipEl(tr, i, color) {
   el.style.left = (start * E.pxPerSec) + 'px';
   el.style.width = Math.max(14, (end - start) * E.pxPerSec) + 'px';
   el.style.setProperty('--clip', color);
-  const label = tr.type === 'text' ? (tr.text || '').slice(0, 40) :
+  const label = (tr.type === 'sticker' || tr.type === 'graphic') ? ((tr.preset || tr.sticker || 'sticker') + (tr.text ? ': ' + tr.text : '')).slice(0, 40) :
+    tr.type === 'text' ? (tr.text || '').slice(0, 40) :
     tr.type === 'audio' || tr.type === 'bgm' || tr.type === 'vo' ? String(tr.src || '').slice(0, 34) :
     tr.type === 'counter' ? (tr.prefix || '') + (tr.to || '') + (tr.suffix || '') :
     tr.type === 'shape' ? (tr.shape || 'shape') : (tr.src || tr.search && tr.search.query || tr.gen && tr.gen.prompt || '').slice(0, 40);
@@ -210,7 +239,7 @@ async function aiEdit() {
   const goBtn = $('#tleAiGo');
   goBtn.disabled = true;
   try {
-    const sys = 'You are RenderKit Studio v6 timeline editor. You receive the current timeline JSON and ONE instruction. Return the COMPLETE updated timeline JSON only — no prose, no markdown fences. Keep every field style the same. Allowed vocabulary: tracks types image{search{query,source,pick}|gen{prompt,w,h,seed}|src,z,w,fit,kenburns,blur}, video{src,trim,speed}, text{text,kinetic:popWords|charSlide|typewriter|wobble|focus|shake|fade,stagger,emphasis[],style{size,color,family,y,x,w,caps,emphColor,stroke,shadow}}, shape{shape:rect|bar|circle|underline,style{color,x,y,w,h}}, counter{from,to,prefix,suffix,format}, audio{src:"sfx:NAME",at,volume}, bgm{src:"bgm:dark|tense|lofi",start,volume}, vo{src:"tts:text",start,volume}. Also camera.keyframes[{t,zoom,x,y}], fx{grain,vignette,letterbox}, transitions[{at,type,dur}], background, fonts. sfx names: tick click pop snap blip typewriter hat whoosh swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. Respond with JSON only.';
+    const sys = 'You are RenderKit Studio v8 timeline editor (CapCut-class). Supports sticker{preset:subscribe|like-bell|badge-live|arrow-up|arrow-right|arrow-curve|lower-third|callout|progress-bar|star-burst|check-badge|flame|crown|sparkle-frame|pill-tag|glass-card|emoji,text,sub,style{x,y,w,h,rotate,accent,color,bg},keyframes:[{t,x,y,scale,rotate,opacity,ease}]}, text with kinetic:hormozi|karaoke|bounce|glitchText|popWords|charSlide|typewriter|wobble|focus|shake|fade, transitions:whip|rgbSplit|blur|circleOpen|ink|glitch|flash|zoom|wipe|slide|burn|fade|paper. Original v6 guide:  You receive the current timeline JSON and ONE instruction. Return the COMPLETE updated timeline JSON only — no prose, no markdown fences. Keep every field style the same. Allowed vocabulary: tracks types image{search{query,source,pick}|gen{prompt,w,h,seed}|src,z,w,fit,kenburns,blur}, video{src,trim,speed}, text{text,kinetic:popWords|charSlide|typewriter|wobble|focus|shake|fade,stagger,emphasis[],style{size,color,family,y,x,w,caps,emphColor,stroke,shadow}}, shape{shape:rect|bar|circle|underline,style{color,x,y,w,h}}, counter{from,to,prefix,suffix,format}, audio{src:"sfx:NAME",at,volume}, bgm{src:"bgm:dark|tense|lofi",start,volume}, vo{src:"tts:text",start,volume}. Also camera.keyframes[{t,zoom,x,y}], fx{grain,vignette,letterbox}, transitions[{at,type,dur}], background, fonts. sfx names: tick click pop snap blip typewriter hat whoosh swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. Respond with JSON only.';
     const reply = await RK_APIS.aiChat([
       { role: 'system', content: sys },
       { role: 'user', content: 'Instruction: ' + q + '\n\nCurrent timeline JSON:\n' + JSON.stringify(E.model) }
@@ -234,12 +263,13 @@ async function aiEdit() {
 function bindPointer(root) {
   root.addEventListener('pointerdown', (ev) => {
     const clip = ev.target.closest('.tle-clip');
-    if (!clip) { E.sel = -1; refresh(false); return; }
+    if (!clip) { E.sel = -1; notifySelect(); refresh(false); return; }
     const i = Number(clip.dataset.i);
     const tr = E.model.tracks[i];
     if (!tr) return;
     E.sel = i;
     clip.classList.add('sel');
+    notifySelect();
     const mode = ev.target.classList.contains('l') ? 'trimL' : ev.target.classList.contains('r') ? 'trimR' : 'move';
     const start0 = Number(tr.start) || 0;
     const end0 = Number(tr.end != null ? tr.end : start0 + 3);
@@ -273,8 +303,9 @@ function bindPointer(root) {
         delete tr.__preview;
         writeJson();
       }
-      if (mode === 'move' && !moved) openProps(i); // tap without drag = open editor
+      if (mode === 'move' && !moved && !window.RK_V8_INSPECTOR) openProps(i);
       refresh(false);
+      notifySelect();
     };
     clip.addEventListener('pointermove', onMove);
     clip.addEventListener('pointerup', onUp);
@@ -365,7 +396,19 @@ function init() {
   window.addEventListener('resize', () => { if (E.root) refresh(false); });
 }
 
-window.RKTimelineEditor = { init, refresh };
+window.RKTimelineEditor = {
+  init,
+  refresh,
+  select(i) { E.sel = i; refresh(false); notifySelect(); },
+  getSelected() { return E.sel; },
+  getModel() { return E.model; },
+  setModel(m, reloadPreview) {
+    E.model = m;
+    writeJson();
+    refresh(false);
+    if (reloadPreview && window.RKStudio && window.RKStudio.previewCurrent) window.RKStudio.previewCurrent();
+  }
+};
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 })();

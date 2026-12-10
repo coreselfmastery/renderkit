@@ -15,6 +15,10 @@ window.RKStudio = (function () {
     'video': { type: 'video', src: 'https://…/clip.mp4', trim: [0, 3], start: 0, end: 3, w: .8, volume: .8 },
     'text popWords': { type: 'text', text: 'THE MARKET NEVER SLEEPS', start: .2, end: 3, kinetic: 'popWords', stagger: .08, emphasis: ['MARKET'], style: { size: 9, color: '#ffffff', family: 'Archivo Black', y: .4 } },
     'text focus (magnates)': { type: 'text', text: 'every bubble is the same movie', start: .2, end: 4, kinetic: 'focus', stagger: .3, hold: .22, style: { size: 6, color: '#ffffff', family: 'Archivo Black', y: .5 } },
+    'text hormozi': { type: 'text', text: 'WATCH THIS SECRET TRICK', start: .2, end: 3.2, kinetic: 'hormozi', stagger: .05, hold: .25, style: { size: 9.5, color: '#ffffff', emphColor: '#ffd54a', stroke: '#000000', strokeWidth: 0.4, family: 'Archivo Black', y: .52 } },
+    'sticker subscribe': { type: 'sticker', preset: 'subscribe', text: 'SUBSCRIBE', start: 1, end: 5, style: { x: .5, y: .82, w: .44 }, enter: { type: 'popIn', dur: .35 } },
+    'sticker lower-third': { type: 'sticker', preset: 'lower-third', text: 'RENDERKIT V8', sub: 'AI Video Studio', start: .5, end: 4.5, style: { x: .36, y: .82, w: .54, accent: '#22d3a7' }, enter: { type: 'slideL', dur: .4 } },
+    'sticker progress-bar': { type: 'sticker', preset: 'progress-bar', start: 0, end: 6, style: { x: .5, y: .035, w: .9, h: .015, accent: '#22d3a7' } },
     'counter': { type: 'counter', from: 0, to: 2500000000, start: .4, end: 5.6, prefix: '$', format: 'smart', style: { size: 12, color: '#7df9ff', y: .62 } },
     'shape bar': { type: 'shape', shape: 'bar', start: 0, end: 6, style: { color: '#1a1a3a', x: .5, y: .5, w: 1, h: 1 } },
     'shape underline': { type: 'shape', shape: 'underline', start: .3, end: 3, style: { color: '#ffd54a', x: .5, y: .55, w: .4 } },
@@ -162,6 +166,58 @@ window.RKStudio = (function () {
         { type: 'audio', src: 'sfx:hat', at: 1.0, volume: .4 }
       ]
     },
+    'viral-hormozi': {
+      background: '#05060c',
+      fonts: [{ family: 'Archivo Black', gfont: true }, { family: 'Inter', gfont: true }],
+      parallax: 1.3,
+      fx: { grain: .04, vignette: .42 },
+      tracks: [
+        { type: 'image', search: { query: 'neon cyber city night', source: 'openverse', pick: 0 }, start: 0, end: 6, z: -30, w: 1, fit: 'cover', blur: 1, kenburns: true },
+        { type: 'shape', shape: 'bar', start: 0, end: 6, style: { color: 'rgba(5,7,14,0.48)', x: .5, y: .5, w: 1, h: 1 } },
+        { type: 'sticker', preset: 'progress-bar', start: 0, end: 6, z: 40, style: { x: .5, y: .035, w: .9, h: .014, accent: '#22d3a7' } },
+        { type: 'sticker', preset: 'badge-live', text: 'VIRAL V8', start: .2, end: 5.8, z: 30, style: { x: .24, y: .12, w: .28 }, enter: { type: 'popIn', dur: .3 } },
+        { type: 'text', text: 'STOP SCROLLING RIGHT NOW', start: .15, end: 2.8, z: 25, kinetic: 'hormozi', stagger: .05, hold: .25, style: { size: 9.5, color: '#ffffff', emphColor: '#ffd54a', stroke: '#000', strokeWidth: .45, family: 'Archivo Black', y: .45 } },
+        { type: 'text', text: 'THIS ONE MOVE CHANGES EVERYTHING', start: 3.0, end: 5.8, z: 25, kinetic: 'hormozi', stagger: .05, hold: .24, style: { size: 8.5, color: '#ffffff', emphColor: '#22d3a7', stroke: '#000', strokeWidth: .45, family: 'Archivo Black', y: .45 } },
+        { type: 'sticker', preset: 'arrow-up', start: 3.4, end: 5.8, z: 32, style: { x: .5, y: .66, w: .14, accent: '#ffd54a' }, keyframes: [{ t: 0, x: .5, y: .72, scale: .8 }, { t: .4, x: .5, y: .64, scale: 1.08, ease: 'spring' }] },
+        { type: 'sticker', preset: 'subscribe', text: 'FOLLOW FOR PART 2', start: 3.5, end: 5.9, z: 35, style: { x: .5, y: .82, w: .62 }, enter: { type: 'bounceUp', dur: .35 } },
+        { type: 'bgm', src: 'bgm:dark', start: 0, volume: .32 },
+        { type: 'audio', src: 'sfx:impact', at: .1, volume: .85 },
+        { type: 'audio', src: 'sfx:whoosh', at: 2.95, volume: .8 },
+        { type: 'audio', src: 'sfx:pop', at: 3.5, volume: .75 }
+      ],
+      transitions: [{ at: 2.95, type: 'whip', dur: .35 }]
+    },
+    'cinematic-trailer': {
+      background: '#040508',
+      fonts: [{ family: 'Archivo Black', gfont: true }, { family: 'Inter', gfont: true }],
+      camera: { keyframes: [{ t: 0, zoom: 1 }, { t: 6, zoom: 1.12, x: .02, ease: 'inout' }] },
+      fx: { grain: .07, vignette: .55, letterbox: .12 },
+      tracks: [
+        { type: 'image', gen: { prompt: 'epic futuristic space station orbit, moody cinema light, photorealistic', w: 1920, h: 1080, seed: 77 }, start: 0, end: 6, z: -30, w: 1, fit: 'cover', kenburns: true },
+        { type: 'text', text: 'THE FUTURE ARRIVES', start: .4, end: 2.8, kinetic: 'charSlide', stagger: .04, style: { size: 7.5, color: '#fff', family: 'Archivo Black', y: .46 } },
+        { type: 'counter', from: 2020, to: 2026, decimals: 0, start: 3.2, end: 5.6, style: { size: 18, color: '#22d3a7', y: .46 } },
+        { type: 'sticker', preset: 'lower-third', text: 'RENDERKIT V8 ENGINE', sub: 'ZERO-SETUP CINEMA PIPELINE', start: 1.0, end: 5.5, z: 30, style: { x: .34, y: .80, w: .46, accent: '#7c5cff' }, enter: { type: 'slideL', dur: .45 } },
+        { type: 'bgm', src: 'bgm:tense', start: 0, volume: .35 },
+        { type: 'audio', src: 'sfx:riser', at: .2, volume: .5 },
+        { type: 'audio', src: 'sfx:boom', at: 3.1, volume: .85 }
+      ],
+      transitions: [{ at: 3.0, type: 'burn', dur: .6, accent: '#7c5cff' }]
+    },
+    'product-launch': {
+      background: '#070b14',
+      fonts: [{ family: 'Archivo Black', gfont: true }, { family: 'Inter', gfont: true }],
+      fx: { vignette: .35 },
+      tracks: [
+        { type: 'shape', shape: 'ring', start: 0, end: 6, z: 5, style: { x: .5, y: .5, w: .42, color: 'rgba(124,92,255,0.28)', glow: '#7c5cff' } },
+        { type: 'sticker', preset: 'pill-tag', text: 'JUST LAUNCHED · V8', start: .2, end: 5.8, z: 25, style: { x: .5, y: .22, w: .28, accent: '#22d3a7' }, enter: { type: 'popIn', dur: .35 } },
+        { type: 'text', text: 'CREATE IN SECONDS', start: .4, end: 3.2, z: 20, kinetic: 'popWords', stagger: .08, emphasis: ['SECONDS'], style: { size: 8.5, color: '#fff', emphColor: '#22d3a7', family: 'Archivo Black', y: .45 } },
+        { type: 'sticker', preset: 'callout', text: '10× FASTER WORKFLOW', sub: 'Drag, keyframe & publish from any browser', start: 2.2, end: 5.8, z: 30, style: { x: .5, y: .68, w: .48, accent: '#7c5cff' }, enter: { type: 'slideUp', dur: .4 } },
+        { type: 'bgm', src: 'bgm:lofi', start: 0, volume: .28 },
+        { type: 'audio', src: 'sfx:ding', at: .3, volume: .6 },
+        { type: 'audio', src: 'sfx:whoosh', at: 2.2, volume: .7 }
+      ],
+      transitions: [{ at: 2.2, type: 'rgbSplit', dur: .3 }]
+    },
     'news-bar': {
       background: '#0a0a12',
       fonts: [{ family: 'Archivo Black', gfont: true }, { family: 'Inter', gfont: true }],
@@ -219,8 +275,10 @@ window.RKStudio = (function () {
     pvState.dur = Math.max(0.5, Number(job.duration) || 6);
     pvState.t = 0; pvState.playing = false;
     frame.srcdoc = html;
+    const keepT = pvState.preserveTime ? pvState.t : 0;
+    pvState.preserveTime = false;
     frame.onload = () => {
-      setTimeout(() => { seek(0); layout(); }, 350);
+      setTimeout(() => { seek(keepT); layout(); }, 180);
     };
     return null;
   }
@@ -230,7 +288,8 @@ window.RKStudio = (function () {
     const frame = document.getElementById('pvFrame2');
     const job = pvJob || {};
     const aspect = (job.output && job.output.aspect) || '16:9';
-    const VPS = { '16:9': [16, 9], '9:16': [9, 16], '1:1': [1, 1] };
+    if (window.RK_STUDIO_LAYOUT) { try { window.RK_STUDIO_LAYOUT(aspect); } catch (e) {} }
+    const VPS = { '16:9': [16, 9], '9:16': [9, 16], '1:1': [1, 1], '4:5': [4, 5], '3:4': [3, 4], '21:9': [21, 9], '2:1': [2, 1] };
     const [aw, ah] = VPS[aspect] || VPS['16:9'];
     const ar = aw / ah;
     const availW = (wrap.parentElement && wrap.parentElement.clientWidth) || 560;
@@ -246,7 +305,7 @@ window.RKStudio = (function () {
     frame.style.transform = 'scale(1)';
     frame.style.width = Math.round(w / (ar >= 1 ? (16 / 9) / ar : 1)) + 'px';
     // simpler: set iframe to the aspect's base viewport and scale
-    const BASE = { '16:9': [960, 540], '9:16': [540, 960], '1:1': [540, 540] };
+    const BASE = { '16:9': [960, 540], '9:16': [540, 960], '1:1': [540, 540], '4:5': [540, 675], '3:4': [540, 720], '21:9': [1280, 540], '2:1': [1080, 540] };
     const [bw, bh] = BASE[aspect] || BASE['16:9'];
     frame.style.width = bw + 'px';
     frame.style.height = bh + 'px';
@@ -257,6 +316,7 @@ window.RKStudio = (function () {
   function applyT(t) {
     const win = document.getElementById('pvFrame2').contentWindow;
     if (win && win.__RK__) { try { win.__RK__.setTime(t); } catch (e) {} }
+    if (window.RK_STUDIO_TIME_CHANGE) { try { window.RK_STUDIO_TIME_CHANGE(t, pvState.dur); } catch (e) {} }
   }
   function seek(t) { pvState.t = Math.max(0, Math.min(t, pvState.dur)); applyT(pvState.t); paint(); }
   function paint() {
@@ -350,7 +410,8 @@ window.RKStudio = (function () {
         const ta = document.getElementById('tlJson');
         ta.value = JSON.stringify(p, null, 2);
         editorRefresh();
-        loadPreview({ timeline: JSON.parse(JSON.stringify(p)), output: { aspect: b.dataset.tlpreset === 'reel-hook' ? '9:16' : '16:9', fps: 30 }, duration: 6 });
+        const asp = (b.dataset.tlpreset === 'reel-hook' || b.dataset.tlpreset === 'viral-hormozi') ? '9:16' : '16:9';
+        loadPreview({ timeline: JSON.parse(JSON.stringify(p)), output: { aspect: asp, fps: 30 }, duration: 6 });
         msg('preset "' + b.dataset.tlpreset + '" loaded — edit visually or as JSON, then "→ Use in Render tab"');
       });
     });
@@ -424,5 +485,14 @@ window.RKStudio = (function () {
     return errs;
   }
 
-  return { init, PRESETS, TRACK_TEMPLATES, validateTimeline, loadPreview };
+  function previewCurrent(preserveTime) {
+    const obj = safeParse((document.getElementById('tlJson') || {}).value);
+    if (!obj) return 'invalid JSON';
+    const collected = (window.RK_GUI_COLLECT && window.RK_GUI_COLLECT()) || {};
+    const aspect = (pvJob && pvJob.output && pvJob.output.aspect) || (collected.output && collected.output.aspect) || '16:9';
+    const dur = Math.max(Number(collected.duration) || 0, (obj.tracks || []).reduce((m, t) => Math.max(m, Number(t.end) || 0), 0), 6);
+    pvState.preserveTime = !!preserveTime;
+    return loadPreview({ timeline: obj, output: { aspect, fps: 30 }, duration: dur });
+  }
+  return { init, PRESETS, TRACK_TEMPLATES, validateTimeline, loadPreview, previewCurrent, seek, getTime: () => pvState.t, getDuration: () => pvState.dur, layout, setAspect: (asp) => { if (!pvJob) pvJob = { output: { aspect: asp } }; else pvJob.output.aspect = asp; previewCurrent(true); } };
 })();

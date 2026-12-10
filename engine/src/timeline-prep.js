@@ -210,7 +210,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
       a.bgm.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.3), loop: tr.loop !== false, fadeIn: Number(tr.fadeIn != null ? tr.fadeIn : 0.3), fadeOut: Number(tr.fadeOut != null ? tr.fadeOut : 1.2) });
     } else if (tr.type === 'vo' && tr.src) {
       a.vo = a.vo || [];
-      a.vo.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 1) });
+      a.vo.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 1), fx: tr.fx });
     }
   }
 

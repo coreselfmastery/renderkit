@@ -260,7 +260,7 @@ window.RKDesign = (function () {
 
   function refreshTypeUI() {
     const t = curType();
-    const T = TYPES[t];
+    const T = TYPES[t] || { w: 1080, h: 1080, alpha: false };
     const cw = $('#dzCustomWrap'), sw = $('#dzSlidesWrap');
     if (cw) cw.hidden = t !== 'custom';
     if (sw) sw.hidden = !(t === 'carousel');
@@ -467,5 +467,6 @@ window.RKDesign = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
 
-  return { buildGraphicHtml, buildJob, TYPES, STYLES, aiSystemPrompt };
+  window.RK_DESIGN_LAYOUT = dzLayout;
+  return { buildGraphicHtml, buildJob, TYPES, STYLES, aiSystemPrompt, layout: dzLayout };
 })();

@@ -1,6 +1,6 @@
-# RenderKit v7 — Agent Capability Spec (one-fetch)
+# RenderKit v8 — Agent Capability Spec (one-fetch)
 
-RenderKit v7 is a deterministic, zero-template, zero-AI-model video + GRAPHICS rendering
+RenderKit v8 is a deterministic, zero-template, zero-AI-model video + GRAPHICS rendering
 engine that runs entirely on GitHub Actions runners. Every render is bit-for-bit
 reproducible, frame-exact, and publishes itself as a public GitHub Release.
 
@@ -11,7 +11,41 @@ does this for you), or open the Studio and press Render.
 Result: done/<id>.json + progress/<id>.json (poll) + a public Release with
 permanent download URLs (no token).
 
-# V7 CAPABILITIES (new — all keyless unless noted)
+# V8 CAPABILITIES (CapCut-style visual graphics + zero-queue parallel farm + all-rounder agent)
+- STICKER & GRAPHIC TRACKS (type: "sticker" | "graphic"): 17 crisp built-in
+  SVG/HTML overlay presets that render bit-exact in Studio AND headless Chromium:
+  subscribe | like-bell | badge-live | arrow-up | arrow-right | arrow-curve |
+  lower-third | callout | progress-bar | check-badge | star-burst | sparkle-frame |
+  pill-tag | glass-card | flame | crown | emoji.
+  Fields: { type:"sticker", preset, text, sub, html?, svg?, start, end, z,
+  style:{ x, y, w, h, rotate, accent, color, bg, opacity }, enter, exit, keyframes }.
+- PER-TRACK KEYFRAMES: any visual track accepts keyframes:
+  [{ t (local s), x, y, scale, rotate, opacity, ease:"linear|easeIn|easeOut|easeInOut|spring" }].
+- VIRAL KINETICS, ENTERS, SHAPES & TRANSITIONS:
+  * text.kinetic: + hormozi | karaoke | bounce | glitchText
+  * enter.type: + bounceUp | spinIn
+  * shape.shape: + pill | ring (with style.glow, style.border)
+  * transitions[].type: + whip | rgbSplit | blur | circleOpen
+  * vo.fx: "podcast" | "studio" (broadcast EQ/compression in ffmpeg)
+- STUDIO INTERACTIVE STAGE GIZMO: click/drag/resize/rotate elements directly on
+  the Studio preview canvas with 50% X/Y magnetic snap guides, double-click text
+  edit, 16:9 / 9:16 / 1:1 / 4:5 quick switcher, 1-click Viral Drawers & Keyframe pills,
+  plus viral presets (viral-hormozi, cinematic-trailer, product-launch).
+- ZERO-QUEUE PARALLEL EXECUTION + LIVE ACTIONS HUD:
+  * Committing queue/<id>.json triggers push auto-run immediately with per-run
+    concurrency groups (rk-render-<run_id>, cancel-in-progress: false) — jobs
+    NEVER queue behind or cancel each other.
+  * Push events scope strictly to queue/*.json in that commit + claim atomically
+    via progress/<id>.json; engine.chunked activates from >= 120s.
+  * Header liveActionsBadge + Jobs tab poll GitHub Actions runs/jobs/steps every
+    6-15s live.
+- ALL-ROUNDER AGENT PATCH API (rkaction blocks in Agent console):
+  Supports single or multi-block ```rkaction``` arrays:
+  add_track | update_track | delete_track | add_keyframe | add_transition |
+  set_fx | viral_polish | fill | submit | search | video | voice | gen | timeline |
+  thumbs | design | storage | status.
+
+# V7 CAPABILITIES
 
 - GRAPHIC JOBS (output.kind: "graphic"): still-image renders — AI thumbnails
   (1280x720), web/channel banners (1920x640), logos (1024x1024 / 512x512,

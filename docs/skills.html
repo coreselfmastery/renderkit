@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v7 — Editing skills for AI agents</title>
+<title>RenderKit v8 — Editing skills for AI agents</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -24,7 +24,7 @@
 </head>
 <body>
 <header style="position:static">
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v7</span> · editing skills</div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v8</span> · editing skills</div>
   <nav>
     <a href="index.html">GUI</a>
     <a href="agent.html">Agent docs</a>
@@ -180,5 +180,13 @@ background: "#05060a" (dark) · "#f7f2e8" (paper) · "#071018" (teal night)</cod
   <span>RenderKit v7 · editing skills kernel</span>
   <a href="index.html">GUI</a> <a href="agent.html">agent docs</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
+<h2>13 · v8 Viral Polish — Stickers, Keyframes &amp; Hormozi Captions</h2>
+<ul>
+  <li><b>Retention progress bar:</b> add <code>{"type":"sticker","preset":"progress-bar","style":{"x":0.5,"y":0.035,"w":0.92,"h":0.014,"accent":"#22d3a7"}}</code> spanning the full duration.</li>
+  <li><b>Lower-thirds &amp; callouts:</b> introduce speakers/sections with <code>preset: "lower-third"</code> or <code>preset: "callout"</code>, plus CTA drops (<code>subscribe</code>, <code>like-bell</code>, <code>arrow-curve</code>) using <code>enter: {type:"bounceUp"}</code>.</li>
+  <li><b>Hormozi &amp; Karaoke captions:</b> set <code>kinetic: "hormozi"</code> or <code>kinetic: "karaoke"</code> with crisp outline <code>stroke:"#000", strokeWidth:0.35, emphColor:"#ffd54a"</code> and short 2–5 word chunks.</li>
+  <li><b>Whip &amp; RGB cuts:</b> pair visual scene transitions (<code>whip</code>, <code>rgbSplit</code>, <code>blur</code>, <code>circleOpen</code>) at <code>dur: 0.3–0.45</code> with <code>sfx:whoosh</code> or <code>sfx:glitch</code> at exact cut timestamps.</li>
+</ul>
+
 </body>
 </html>

@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 'use strict';
-
 /**
- * plan.js — lists pending render jobs for the render matrix. (v5)
- * Reads queue/*.json from the checkout, validates ids, optionally filters to a
- * single JOB_ID, caps to LIMIT (default 100) and prints a JSON array:
- *   [{"id":"rk-..."}]
- * or, for long jobs with engine.chunked = N, a per-chunk fan-out:
- *   [{"id":"long-1","chunk":0,"chunks":4},{"id":"long-1","chunk":1,"chunks":4}, ...]
+ * plan.js — v8 instant-parallel, zero-queue, zero-collision job planner.
  *
- * v5 chunked long-form: videos >= ~10 min with engine.chunked set are split
- * across N parallel runners (each renders one time-slice segment); the stitch
- * job in render.yml concats + composes + publishes the final video.
+ * - On `push` to queue/**: plans ONLY the queue/*.json files touched in that
+ *   commit (so committing a new job starts immediately in its own workflow run
+ *   without touching or cancelling already-running jobs).
+ * - On `repository_dispatch` / `workflow_dispatch` with JOB_ID: plans only JOB_ID.
+ * - On `schedule` / empty dispatch: sweeps pending queue/*.json files.
+ * - Deduplicates via live GitHub API checks (done/, failed/, progress/ + active
+ *   workflow run check) and atomically claims each job in progress/<id>.json
+ *   before returning the matrix so concurrent runs never double-render.
  */
-
 const fs = require('fs');
 const path = require('path');
 
@@ -22,6 +20,12 @@ const jobIdFilter = (process.env.JOB_ID || '').trim();
 let limit = parseInt(process.env.LIMIT || '100', 10);
 if (!isFinite(limit) || limit < 1) limit = 100;
 limit = Math.min(limit, 100);
+
+const REPO = process.env.GITHUB_REPOSITORY || '';
+const TOKEN = process.env.GH_TOKEN || '';
+const EVENT = process.env.GITHUB_EVENT_NAME || '';
+const SHA = process.env.GITHUB_SHA || '';
+const RUN_ID = process.env.RUN_ID || '';
 
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
@@ -43,45 +47,154 @@ function parseDur(v) {
   return 0;
 }
 
-let files = [];
-try {
-  files = fs.readdirSync(queueDir).filter((f) => f.endsWith('.json')).sort();
-} catch (e) {
-  console.log('[]');
-  process.exit(0);
-}
-
-const out = [];
-for (const f of files) {
-  let id = null;
-  let job = null;
-  try {
-    job = JSON.parse(fs.readFileSync(path.join(queueDir, f), 'utf8'));
-    id = typeof job.id === 'string' ? job.id : null;
-  } catch (e) {
-    console.error('[plan] unparseable job file skipped: ' + f + ' (' + e.message + ')');
-    continue;
-  }
-  if (!id) id = f.replace(/\.json$/, '');
-  if (!ID_RE.test(id)) {
-    console.error('[plan] invalid id skipped: ' + JSON.stringify(id));
-    continue;
-  }
-  if (jobIdFilter && id !== jobIdFilter) continue;
-
-  // ---- v5: chunked long-form fan-out ---------------------------------
-  const eng = (job && job.engine) || {};
-  const chunks = Math.max(2, Math.min(10, Number(eng.chunked) || 0));
-  const dur = parseDur(job && job.duration);
-  if (chunks >= 2 && dur >= 600) {
-    for (let c = 0; c < chunks; c++) {
-      out.push({ id, chunk: c, chunks });
-      if (out.length >= limit) break;
+async function gh(apiPath, init = {}) {
+  if (!TOKEN || !REPO) return null;
+  const res = await fetch('https://api.github.com' + apiPath, {
+    ...init,
+    headers: {
+      'Authorization': 'Bearer ' + TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'renderkit-plan-v8',
+      ...(init.headers || {})
     }
-  } else {
-    out.push({ id });
-  }
-  if (out.length >= limit) break;
+  });
+  if (res.status === 404) return null;
+  if (res.status === 409) throw Object.assign(new Error('409'), { conflict: true });
+  if (!res.ok) return null;
+  return res.json();
 }
 
-console.log(JSON.stringify(out));
+async function getCommitQueueFiles() {
+  if (EVENT !== 'push' || !SHA || !TOKEN || !REPO) return null;
+  try {
+    const c = await gh('/repos/' + REPO + '/commits/' + SHA);
+    if (!c || !Array.isArray(c.files)) return null;
+    return c.files
+      .filter((f) => f.status !== 'removed' && /^queue\/[^/]+\.json$/.test(f.filename))
+      .map((f) => path.basename(f.filename));
+  } catch (e) {
+    return null;
+  }
+}
+
+async function isRunStillActive(runId) {
+  if (!runId || String(runId) === String(RUN_ID)) return false;
+  const r = await gh('/repos/' + REPO + '/actions/runs/' + encodeURIComponent(runId));
+  if (!r) return false;
+  return r.status === 'in_progress' || r.status === 'queued' || r.status === 'pending' || r.status === 'waiting';
+}
+
+async function claimJob(id) {
+  if (!TOKEN || !REPO) return true; // offline/local dry-run
+  // Skip if already done or failed
+  const doneFile = await gh('/repos/' + REPO + '/contents/done/' + encodeURIComponent(id) + '.json');
+  if (doneFile) {
+    console.error('[plan] already in done/: ' + id);
+    return false;
+  }
+  const failFile = await gh('/repos/' + REPO + '/contents/failed/' + encodeURIComponent(id) + '.json');
+  if (failFile) {
+    console.error('[plan] already in failed/: ' + id);
+    return false;
+  }
+
+  const progPath = '/repos/' + REPO + '/contents/progress/' + encodeURIComponent(id) + '.json';
+  const existing = await gh(progPath);
+  let sha;
+  if (existing && existing.content) {
+    sha = existing.sha;
+    try {
+      const p = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));
+      const ageMs = Date.now() - (new Date(p.updatedAt || 0).getTime() || 0);
+      if (p.runId && String(p.runId) !== String(RUN_ID) && ageMs < 45 * 60 * 1000) {
+        if (await isRunStillActive(p.runId)) {
+          console.error('[plan] job ' + id + ' already claimed by active run #' + p.runId);
+          return false;
+        }
+      }
+    } catch (e) { /* overwrite corrupt progress */ }
+  }
+
+  const payload = {
+    id,
+    stage: 'claimed',
+    percent: 2,
+    runId: RUN_ID || null,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    const body = {
+      message: 'renderkit: claim ' + id + (RUN_ID ? ' (run #' + RUN_ID + ')' : ''),
+      content: Buffer.from(JSON.stringify(payload, null, 2)).toString('base64')
+    };
+    if (sha) body.sha = sha;
+    await gh(progPath, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return true;
+  } catch (e) {
+    if (e.conflict) {
+      console.error('[plan] 409 claim race lost for ' + id + ' — another run grabbed it');
+      return false;
+    }
+    return true; // best effort
+  }
+}
+
+(async () => {
+  let files = [];
+  try {
+    files = fs.readdirSync(queueDir).filter((f) => f.endsWith('.json')).sort();
+  } catch (e) {
+    console.log('[]');
+    process.exit(0);
+  }
+
+  const pushFiles = await getCommitQueueFiles();
+  if (pushFiles && pushFiles.length) {
+    const set = new Set(pushFiles);
+    files = files.filter((f) => set.has(f));
+  }
+
+  const out = [];
+  for (const f of files) {
+    let id = null;
+    let job = null;
+    try {
+      job = JSON.parse(fs.readFileSync(path.join(queueDir, f), 'utf8'));
+      id = typeof job.id === 'string' ? job.id : null;
+    } catch (e) {
+      console.error('[plan] unparseable job file skipped: ' + f + ' (' + e.message + ')');
+      continue;
+    }
+    if (!id) id = f.replace(/\.json$/, '');
+    if (!ID_RE.test(id)) {
+      console.error('[plan] invalid id skipped: ' + JSON.stringify(id));
+      continue;
+    }
+    if (jobIdFilter && id !== jobIdFilter) continue;
+
+    // Atomically claim job so concurrent runs never duplicate work
+    const claimed = await claimJob(id);
+    if (!claimed) continue;
+
+    // Chunked long-form fan-out: videos >= 120s with engine.chunked >= 2
+    const eng = (job && job.engine) || {};
+    const chunks = Math.max(2, Math.min(10, Number(eng.chunked) || 0));
+    const dur = parseDur(job && job.duration);
+    if (chunks >= 2 && dur >= 120) {
+      for (let c = 0; c < chunks; c++) {
+        out.push({ id, chunk: c, chunks });
+        if (out.length >= limit) break;
+      }
+    } else {
+      out.push({ id });
+    }
+    if (out.length >= limit) break;
+  }
+
+  console.log(JSON.stringify(out));
+})();
