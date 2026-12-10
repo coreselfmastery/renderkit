@@ -1,8 +1,35 @@
 {
   "id": "rk-v6r-05-rules",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T13:09:18.627Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T13:09:50.207Z",
   "framesTotal": 300,
-  "note": "Chromium frame capture"
+  "note": "Chromium frame capture",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-05-rules/rk-v6r-05-rules.vtt"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-05-rules",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 849352,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 72.4,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
