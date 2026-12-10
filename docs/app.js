@@ -368,10 +368,10 @@ window.RK_GUI_COLLECT = collectJob;
 function validateJob(job) {
   const errs = [];
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(job.id || '')) errs.push('id: required, [A-Za-z0-9._-], max 64 chars');
-  if (!['16:9', '9:16', '1:1'].includes(job.output.aspect)) errs.push('aspect invalid');
+  if (!['16:9', '9:16', '1:1', '4:5', '3:4', '21:9', '2:1', 'custom'].includes(job.output.aspect)) errs.push('aspect invalid');
   if (!['1080p', '4k'].includes(job.output.resolution)) errs.push('resolution invalid');
   if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
-  if (!['mp4', 'webm', 'gif'].includes(job.output.format)) errs.push('format must be mp4/webm/gif');
+  if (!['mp4', 'webm', 'gif', 'mov'].includes(job.output.format)) errs.push('format must be mp4/webm/gif/mov');
   if (!(job.duration >= 0.5 && job.duration <= 3600)) errs.push('duration must be 0.5..3600 s (minutes welcome: 2m30s / 2:30)');
   if (!(job.html && job.html.trim()) && !job.htmlUrl && !job.timeline) errs.push('html document, htmlUrl, or timeline (Studio tab) required');
   if ((job.html || '').includes('<script') && !/<\/script>/i.test(job.html || '')) errs.push('html: unclosed <script> tag');

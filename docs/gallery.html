@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RenderKit v4 — Gallery · every video the farm made</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y2='28' width='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="g.css">
+</head>
+<body>
+
+<header class="gal-head">
+  <div class="gal-head-inner">
+    <a class="gal-brand" href="index.html"><span class="dot"></span>RenderKit <span class="v">v4</span></a>
+    <nav class="gal-nav">
+      <a href="index.html">Studio ↗</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="agent.html" target="_blank" rel="noopener">Agent ↗</a>
+      <a href="guide.html" target="_blank" rel="noopener">Guide ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gal-main">
+
+  <section class="gal-hero">
+    <div>
+      <h1>Video Gallery</h1>
+      <p class="gal-sub">Every video the render farm has ever made — play it, download it, ship it. Public releases, no login, no tokens.</p>
+    </div>
+    <div class="gal-stats" id="galStats">
+      <div class="stat"><span class="stat-n" id="statCount">–</span><span class="stat-l">videos</span></div>
+      <div class="stat"><span class="stat-n" id="statDur">–</span><span class="stat-l">total runtime</span></div>
+      <div class="stat"><span class="stat-n" id="statSize">–</span><span class="stat-l">rendered</span></div>
+    </div>
+  </section>
+
+  <section class="gal-tools">
+    <input id="galSearch" type="search" placeholder="search titles, ids, topics…  ( / to focus )" autocomplete="off">
+    <div class="gal-tabs" id="galTabs">
+      <button data-f="all" class="active">All</button>
+      <button data-f="9:16">Vertical · 9:16</button>
+      <button data-f="16:9">Horizontal · 16:9</button>
+      <button data-f="1:1">Square · 1:1</button>
+      <button data-f="other">Other</button>
+    </div>
+    <div class="gal-sort">
+      <label>sort</label>
+      <select id="galSort">
+        <option value="new">newest first</option>
+        <option value="old">oldest first</option>
+        <option value="big">biggest</option>
+        <option value="long">longest</option>
+      </select>
+      <button class="btn-refresh" id="galRefresh" title="reload releases">↻</button>
+    </div>
+  </section>
+
+  <div id="galStatus" class="gal-status">loading releases…</div>
+
+  <!-- shelves get injected here -->
+  <div id="galShelves"></div>
+
+</main>
+
+<!-- lightbox player -->
+<div id="lb" class="lb" hidden>
+  <div class="lb-back" id="lbBack"></div>
+  <div class="lb-card">
+    <div class="lb-head">
+      <div class="lb-title" id="lbTitle">—</div>
+      <button class="lb-close" id="lbClose" title="close (Esc)">✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <video id="lbVideo" controls playsinline></video>
+      <button class="lb-nav prev" id="lbPrev" title="previous (←)">‹</button>
+      <button class="lb-nav next" id="lbNext" title="next (→)">›</button>
+    </div>
+    <div class="lb-meta" id="lbMeta"></div>
+    <div class="lb-actions">
+      <a class="lb-btn primary" id="lbDownload" download>⬇ Download MP4</a>
+      <button class="lb-btn" id="lbCopyUrl">copy direct URL</button>
+      <a class="lb-btn" id="lbRelease" target="_blank" rel="noopener">release page ↗</a>
+      <a class="lb-btn" id="lbReplay" download>⬇ all files</a>
+    </div>
+  </div>
+</div>
+
+<footer class="gal-foot">
+  <span>RenderKit v4 — gallery · every render is a public GitHub Release (permanent, tokenless downloads)</span>
+  <a href="index.html">back to the studio</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="rk-boot.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

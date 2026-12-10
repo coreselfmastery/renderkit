@@ -1,101 +1,170 @@
-# RenderKit v3
+# RenderKit v4 — the programmatic video studio that runs on GitHub Actions
 
-**Template-free, AI-agent-driven video rendering that lives entirely on GitHub — and works for anyone with zero API keys.**
+Write **any** creative code (HTML / CSS / Canvas / WebGL / Three.js / GSAP / Lottie / your own shaders), submit a job JSON, and free GitHub runners render it into a finished, mastered MP4 — then auto-publish it as a **public, tokenless download** that lands in the **Gallery**.
 
-HTML/CSS/JS in — or now a **declarative JSON timeline** in — finished video out. No templates, no timeline editors. If it renders in a browser, RenderKit renders it to video. Full creative freedom: any duration (minutes welcome), any framework, BGM/SFX on every word, background removal, image edits, watermarks — rendered in parallel on all available hardware.
+**v4 headline changes:**
 
-**v3 — what's new (all keyless):**
-- **JSON multi-track timeline** — the v3 headline. One declarative `timeline` object (image / video / text / shape / counter / audio / bgm / vo tracks, camera keyframes with 2.5D parallax, kenburns, kinetic typography, style-matched transitions: fade/flash/ink/paper/glitch/zoom/wipe/slide/burn, film FX: grain/vignette/letterbox/scanlines). The GUI Studio tab previews it with the same virtual-clock engine, no GUI fiddling required for agents.
-- **Synthesized SFX bank** — 31 one-shots + 3 BGM beds (`sfx:impact`, `bgm:dark`, …) synthesized deterministically by ffmpeg. Zero downloads, zero keys, word-paced `autoSfx` ticks included.
-- **Stock + AI assets** — keyless image tracks: `search:{source: openverse|picsum|pollinations}` and `gen:{prompt}` (keyless AI images); optional pixabay/unsplash/pexels activate automatically when repo secrets are set (status panel in the GUI).
-- **AI thumbnails** — multi-option thumbnail candidates (bold/dark/neon/clean/minimal) on every render.
-- **Live progress** — renders commit `progress/<id>.json` as they run; the GUI polls total minutes, pending/finished, frames.
-- **Auto-publish releases** — every finished video lands as a public GitHub Release asset (`releases/download/rk-<id>/<id>.mp4`) — permanent tokenless download URL.
-- **Instant queueing** — pushing to `queue/` now triggers the Render workflow immediately (plus the 30-min safety sweep).
-- **Agent console pages** — `agent.html` (self-documenting: everything an agent must read to drive RenderKit), `skills.html` (editing-skills knowledge kernel + verified external skill repos).
-
-<!-- v2 feature list below still applies and is extended by v3 above -->
-
-
-- **Keyless** — no GitHub token required to use it: fork/template → renders run on the built-in free `GITHUB_TOKEN`; or commit jobs via the web UI and press *Run workflow*. A PAT is optional (fully-automated mode).
-- **Preview** — paste your HTML and the GUI plays it with the *same virtual-clock runtime as the render farm*: pause, scrub anywhere on the timeline, frame-step, pick the aspect ratio on the preview bar. Paste/drop any video → auto-probed (duration, resolution, aspect) with the same timeline.
-- **GUI** — static, agent-operable control panel on **GitHub Pages** (fill form → preview → Render → download artifact)
-- **Backend** — **GitHub Actions** runners: headless Chromium (Playwright) captures frames under a deterministic virtual clock; FFmpeg mixes audio, composites layers, encodes
-- **Parallel engine** — the timeline is split into segments captured by N Chromium workers at once (auto = CPU cores, capped by RAM; override with `engine.workers`); x264/x264/VP9 encoders use every core explicitly
-- **Audio** — voiceover + BGM (auto-ducked under speech via sidechain compression) + SFX + **autoSFX: a tick on every word** derived from caption timing
-- **Image power** — per-asset `edit` pipelines: `removeBg` (AI via rembg — auto-installed on CI; chromakey fallback) + ImageMagick ops (`blur 6`, `brightness 110%`, `vignette`, `rotate 90`, `grayscale`, any raw option) + text/image **watermarks**
-- **Durations** — `90`, `"1:30"`, `"01:30.5"`, `"1m30s"`, `"2m 30s"`, `"1h 5m"` — seconds *and* minutes, up to 1 hour
-- **Output** — 16:9 / 9:16 / 1:1 · 1080p / 4K · 24/30/60 fps · **MP4 / WebM / GIF** (faststart MP4 default)
-- **Scale** — batch 100+ jobs per sweep: one matrix job per video, up to 20 parallel runners, overflow auto-queues (older jobs are **never cancelled**), artifacts appear one-by-one
-- **Publish** — optional Google Drive auto-push: every rendered video lands in your Drive folder with an anyone-with-link share URL that agents can fetch back into chat (`done/<id>.gdrive.json`)
-- **Extras** — optional OpenAI-compatible AI chat built into the GUI, full local install (same engine, no GitHub), self-hosted runner path for unlimited parallelism
-
-## Links
-
-| What | Where |
+| Area | What changed |
 |---|---|
-| GUI (agent console) | https://coreselfmastery.github.io/renderkit/ |
-| Usage guide | the **Guide** tab of the GUI (source: `docs/guide.html`) |
-| Render workflow runs | https://github.com/coreselfmastery/renderkit/actions |
-| Job JSON schema | [`schema/renderkit-job.schema.json`](schema/renderkit-job.schema.json) |
-| Examples | [`examples/`](examples) — CSS+captions, vertical promo (layers/audio), Three.js WebGL, **v2-showcase** (minutes + workers + watermark + autoSfx + removeBg) |
+| Gallery | `docs/gallery.html` — every video ever made, in **Vertical Reels (9:16)** and **Horizontal (16:9)** shelves (+ square/other), play in a lightbox straight from the release CDN, one-click download, search/filter/sort/stats |
+| Zero setup | The access key is **preset** (embedded obfuscated, sent only to `api.github.com`) — anyone can open the site and press Render. No GitHub screen, no token pasting |
+| Speed | Piped capture (0 disk frame writes instead of 900), per-worker FFmpeg encoders, **per-job Release publish inside the worker**, milestone-throttled progress commits, optional pre-baked runner image (`ghcr.io/<owner>/renderkit-v4`) |
+| Fail-fast | 3-frame **preflight smoke check** before the burn: page errors, blank frames and crash diagnostics in <2s |
+| Determinism | `Math.random` is frame-seeded — parallel workers produce identical random sequences, no seams. Plus the `window.rk` runtime: `rand`, `noise2d`, `spring`, `seq`, `keyframes`, `timeMap`, `ease.*` |
+| Audio-reactive | `window.renderkit.audio.energy/bass/mid/high/beat(t)` — a real DSP pass over the mixed track, 100% deterministic. Procedural page audio via `window.renderkitAudio()` (OfflineAudioContext → auto-mixed) |
+| Finishing | -14 LUFS loudnorm mastering, `output.lut` film grades (`.cube` or named looks), `output.motionBlur` tmix shutter blur, `output.seamlessLoop` tail crossfade, `output.stems` (srt/vtt/wav) |
+| Formats | Alpha output (`output.transparent` → VP9 yuva420p WebM / ProRes 4444 MOV), arbitrary `width`×`height`, 4:5 / 21:9 / 2:1 aspects, `supersample: 2` Lanczos, `mov` format |
+| SFX/BGM | 31 synthesized SFX + 3 BGM beds (keyless, offline, deterministic), stereo pan + pitch per cue, autoSFX per word/caption, VO ducking |
+| Multi-aspect | `output.aspects: ["16:9","9:16"]` — one responsive scene renders several crops in one job |
+| Webhooks | `job.webhook` gets `{id, status, mp4Url, thumbUrls, srtUrl, renderSeconds}` the moment the release is ready |
+| Git hygiene | `done/<id>.json` records metadata + release URLs with heavy inline `html` stripped — clones stay fast after 1000+ scenes |
 
-## Zero-token ways to use RenderKit
+---
 
-1. **Fork / Use this template** (for anyone) — your fork's renders run on its own free built-in `GITHUB_TOKEN`, its GUI publishes to `<you>.github.io/renderkit` and auto-detects the fork. No keys anywhere.
-2. **Web-UI flow** (repo owner/collaborator) — GUI → Render (keyless mode) downloads `queue/<id>.json` → upload it on the repo's web upload page → press *Run workflow* on the Actions tab (or just wait: the 30-minute safety sweep picks up new jobs automatically).
-3. **CLI with `gh`** — `gh workflow run Render --repo <owner>/renderkit` uses your logged-in gh, no pasted PAT.
-4. **Optional PAT mode** — paste a fine-grained PAT in Settings for fully-automated commit+dispatch from the GUI (classic: `repo`+`workflow`; fine-grained: Contents RW, Actions RW, Metadata R).
+## Quickstart (human)
 
-## Quick start (agent, keyless)
+1. Open the **Studio**: https://coreselfmastery.github.io/renderkit/
+2. Pick an example or build a timeline in the **Studio** tab — the preview runs the exact same virtual clock the farm uses.
+3. Press **▶ Render**. The preset key commits `queue/<id>.json` and dispatches the workflow automatically — you just watch the live progress bar (stage, %, frames, minutes).
+4. When it finishes: the video auto-publishes as a public GitHub Release and appears in the **Gallery** — play it and download it from there (permanent URL, no auth ever).
 
-1. Open the GUI → **Render** tab → pick preset → paste your complete HTML document → set duration (minutes + seconds) → **↻ reload** and play the preview with the timeline.
-2. Add layers/audio/captions if needed; toggle watermark / autoSfx / ducking; set `workers` for parallel capture.
-3. **▶ Render** → keyless flow (download job file → web upload → Run workflow) or automated flow if a token is set.
-4. Download `renderkit-<id>` artifact when it appears (in-GUI button, `gh run download`, or the run page in a logged-in browser). If `GDRIVE_CREDENTIALS` is configured, the finished video is also in your Drive with a share link.
-
-CLI-only flow: commit `queue/<id>.json` → trigger the workflow (dispatch, `gh workflow run`, or the web UI) → `gh run download`. Or skip GitHub entirely:
+## Quickstart (agent / CLI)
 
 ```bash
-git clone https://github.com/coreselfmastery/renderkit && cd renderkit/engine
-npm install
-npx playwright install chromium      # ffmpeg + ImageMagick on PATH too
-node run-job.js --job ../examples/v2-showcase.json --out out/v2
+# submit any job file straight to the queue
+curl -X PUT \
+  -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/OWNER/REPO/contents/queue/my-job.json \
+  -d '{"message":"renderkit: queue my-job","content":"<base64 job json>"}'
+# then trigger the sweep (optional — a 30-min safety sweep also picks jobs up)
+curl -X POST -H "Authorization: Bearer $TOKEN" \
+  https://api.github.com/repos/OWNER/REPO/dispatches \
+  -d '{"event_type":"renderkit-render"}'
+# poll progress (public, tokenless)
+curl https://raw.githubusercontent.com/OWNER/REPO/main/progress/my-job.json
+# done — permanent public download
+curl -LO https://github.com/OWNER/REPO/releases/download/rk-my-job/my-job.mp4
 ```
 
-## How rendering works
+The **Agent tab** in the GUI (and `docs/agent.html`) is an agentic console with local commands (`/build`, `/timeline`, `/sfx`, `/gen`, `/submit`, `/progress`, `/done`) — no AI endpoint needed.
+
+---
+
+## The v4 job JSON
+
+```jsonc
+{
+  "id": "rk-anything-unique",
+  "notes": "shows as the gallery/release title",
+  "duration": "1:30",                  // seconds, "90", "1m30s", "2m 30s"…
+  "html": "<!doctype html>… your scene …",   // or htmlUrl, or timeline
+  "background": "#000000",
+  "output": {
+    "aspect": "16:9",                  // 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1
+    "width": 1080, "height": 1350,     // …or arbitrary custom canvas (16..7680)
+    "resolution": "1080p",             // 1080p | 4k (with aspect) — ignored for custom
+    "fps": 30,                         // 24 | 30 | 60
+    "format": "mp4",                   // mp4 | webm | gif | mov
+    "transparent": true,               // alpha — requires webm (VP9 yuva420p) or mov (ProRes 4444)
+    "supersample": 2,                  // render 2x, Lanczos downscale (razor text)
+    "motionBlur": 6,                   // tmix shutter frames (4 | 8 …)
+    "lut": "kodak-2383",               // kodak-2383 | teal-orange | noir | bleach-bypass | warm-vintage | cyberpunk | https://…/x.cube
+    "loudnorm": true,                  // default: -14 LUFS / -1.5 dBTP mastering
+    "seamlessLoop": 0.4,               // tail crossfaded into head — infinite loops
+    "stems": true,                     // export .srt + .vtt + audio-mix.wav
+    "aspects": ["16:9", "9:16"],       // optional multi-crop from one responsive scene
+    "thumbnails": { "count": 4, "style": "bold", "title": "THUMB" },
+    "crf": 18, "jpegQuality": 92
+  },
+  "vars": { "ticker": "$RK", "score": 42 },   // read via window.renderkit.vars — batch personalization
+  "audio": {
+    "vo":  [{ "src": "https://…/vo.mp3", "start": 0 }],
+    "bgm": [{ "src": "bgm:dark", "volume": 0.3 }],
+    "sfx": [{ "src": "sfx:whoosh", "at": 2.4, "pan": -0.8, "pitch": 1.15 }],
+    "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.5 },
+    "duck": { "enabled": true, "ratio": 8, "threshold": 0.02 }
+  },
+  "captions":   [{ "start": 0.4, "end": 2.6, "text": "burned-in captions" }],
+  "captionsStyle": { "position": "bottom", "size": 0.05 },
+  "layers":     [{ "type": "video", "src": "https://…/broll.mp4", "start": 0, "end": 4 }],
+  "assets":     [{ "id": "logo", "url": "https://…/logo.png", "edit": { "removeBg": true } }],
+  "watermark":  { "text": "© me", "position": "bottom-right" },
+  "webhook":    "https://…/done-hook",   // POSTed when the release is ready
+  "engine":     { "workers": 4, "pipe": true, "skipPreflight": false }
+}
+```
+
+Full v3 capabilities (timeline JSON with camera/parallax/kinetic type/counters/transitions, stock+AI image search, removeBg, ImageMagick edits, Drive publish) are all still here — see the **Guide** tab and `schema/renderkit-job.schema.json`.
+
+---
+
+## Inside the page — the deterministic runtime
+
+Every page runs under a virtual clock; render time is stepped frame-by-frame, identical in the preview and on the farm.
+
+```js
+// time & scene data
+window.renderkit.time()            // current virtual seconds
+window.renderkit.vars               // your job.vars
+window.renderkit.viewport           // { w, h, isPortrait } — multi-aspect aware
+
+// v4 deterministic helpers (Math.random is frame-seeded automatically!)
+rk.rand(0, 1)                       // deterministic random
+rk.noise2d(x, y)                    // 2D simplex noise
+rk.spring(t, { stiffness: 170, damping: 26 })   // analytical physics
+rk.seq(t, 0, 6)                     // clamped 0..1 chapter progress
+rk.keyframes(t, [{ t: 0, c: '#000' }, { t: 10, c: '#fff' }])
+rk.timeMap(fn)                      // speed ramps / whip cuts
+rk.ease.backOut, rk.ease.elasticOut // easing curves
+
+// v4 audio-reactive bridge (real DSP over the mixed track)
+window.renderkit.audio.energy(t)   // 0..1.2 RMS loudness
+window.renderkit.audio.bass(t)     // 20–160 Hz envelope
+window.renderkit.audio.mid(t), .high(t)
+window.renderkit.audio.beat(t)     // 1 on beat frames
+```
+
+Procedural WebAudio (synths/chords generated *inside* the page) is captured via an optional hook and mixed automatically:
+
+```js
+window.renderkitAudio = async (duration, sampleRate) => {
+  const ctx = new OfflineAudioContext(2, duration * sampleRate, sampleRate);
+  // …build your synth…
+  return await ctx.startRendering();    // an AudioBuffer
+};
+```
+
+Lottie rigs are frame-bound automatically (`goToAndStop(t * fps)`), Three.js/GSAP/D3 resolve from pinned local copies when running on the baked runner image.
+
+---
+
+## Speed design (why v4 renders faster)
+
+- **Piped capture** — each parallel Chromium worker streams JPEG buffers straight into its own FFmpeg (`image2pipe → H.264` segment). Zero intermediate frame files; encoding overlaps capture.
+- **Per-job Release publish** — each matrix worker uploads its own GitHub Release the moment its MP4 exists. No end-of-run 90-second finalize bottleneck; `release.downloads` is populated by the job itself.
+- **Milestone progress commits** — `progress/<id>.json` remote PUTs only at 25/50/75% + stage changes; 20 parallel runners no longer fight over git push locks.
+- **Pre-baked runner image** — `docker build -f Dockerfile.runner` → `ghcr.io/<owner>/renderkit-v4:main`. Chromium + Node + ffmpeg + ImageMagick + engine deps + top fonts + three/gsap/d3 baked in; runner startup ~5s instead of ~60s of installs. `render.yml` runs the matrix in that container (build it once via the **Build Runner Image** workflow).
+- **3-frame preflight** — broken scenes die in seconds with a real diagnosis instead of burning a full runner.
+
+## Repository layout
 
 ```
-queue/<id>.json ──▶ plan (list pending) ──▶ matrix: one runner per job
-                                              │  [media stage] removeBg / ImageMagick / watermark prep
-                                              │  N parallel Chromium workers (timeline split)
-                                              │  virtual clock: rAF/setTimeout/CSS anims/<video> scrubbed
-                                              │  screenshot every 1/fps s → JPEG frames (global numbering)
-                                              │  FFmpeg: + layers + VO/BGM/SFX/autoSfx mix (VO ducking)
-                                              │  → H.264/AAC MP4 | VP9 WebM | palette GIF
-                                              ▼
-                                    artifact renderkit-<id> (video, poster, manifest, log, gdrive.json?)
-                                              │
-                              optional: Google Drive push (share link recorded)
-                                              │
-                                    finalize: queue/ → done/ (+30d cleanup)
+docs/            the GUI (index/studio/preview/agent/guide/skills) + gallery.html + gallery.js
+engine/          the render engine (run-job.js + src/*)
+  src/render.js      capture: preflight, pipe encoders, alpha PNG path, local asset routes
+  src/compose.js    FFmpeg: concat, layers, LUT, motion blur, loudnorm, stems, loops
+  src/runtime.js    virtual clock + rk helpers + audio bridge injection
+  src/audio-dsp.js  the deterministic DSP pass (energy/bass/mid/high/beat)
+  src/publish.js    per-job release publish + done/ + webhook
+queue/ done/ progress/ failed/    job state (public, pollable, tokenless)
+.github/workflows/render.yml      the farm (20 parallel runners)
+.github/workflows/build-runner.yml  builds the v4 container image
+Dockerfile.runner                 the image recipe
 ```
 
-- Never cancels in-flight renders (`concurrency` + `cancel-in-progress: false`); a dispatch during a running sweep simply queues a follow-up sweep. A 30-minute scheduled sweep guarantees nothing is left behind.
-- Failed renders produce an artifact with `render.log` + `result.json` for debugging, and are retried once automatically.
-- Parallelism: per job, N capture workers (default `min(cores, RAM/1.2GB, 4)`, override `engine.workers` 1–8 or `RK_WORKERS` env); per sweep, up to 20 runners (GitHub cap; raise with self-hosted).
+## Notes
 
-## Google Drive publishing (optional)
-
-1. Repo → Settings → Secrets → `GDRIVE_CREDENTIALS` = a JSON: service account (`{private_key, client_email}` — share a Drive folder with the service-account email) **or** OAuth (`{client_id, client_secret, refresh_token}`).
-2. Optional vars: `GDRIVE_FOLDER_ID`, `GDRIVE_SHARE` (default `true` = anyone-with-link).
-3. Per job: `publish.gdrive = { folderId, filename, share }`.
-4. After each render the video is uploaded + shared; the link is written into the artifact (`gdrive.json`, `result.json`) and committed to `done/<id>.gdrive.json` — an agent (or human) can fetch it from the repo or the artifact.
-
-## Security
-
-Tokens are never committed; jobs run with the ephemeral `GITHUB_TOKEN` (public repo = free standard-runner minutes). Jobs are code — don't paste secrets into `html`. Rotate any token pasted into chats. See the Guide tab for details.
-
-## License
-
-MIT
+- Pages deploys only on `docs/**` changes; queue/progress/done commits never trigger it.
+- `done/*.json` keeps metadata + release URLs (html stripped) so clones stay lean; everything creative lives in Releases.
+- The preset key in `docs/config.js` is obfuscated and only ever sent to `api.github.com` from the visitor's own browser. Replace it (or delete it and return to keyless mode) by editing that one file.
+- Fork it and it runs on your own free built-in `GITHUB_TOKEN` — gallery, studio and all.
