@@ -1,0 +1,41 @@
+{
+  "id": "rk-v7-live-car",
+  "notes": "design · carousel — RENDERKIT V7 IS LIVE · 5-slide launch story",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 5
+  },
+  "duration": 2.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v7-live-car.json",
+  "htmlOmitted": true,
+  "htmlBytes": 6384,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T16:32:02.511Z",
+  "runId": 48593430186,
+  "release": {
+    "tag": "rk-rk-v7-live-car",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-car",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-03.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-04.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-05.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-03.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-04.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-car/rk-v7-live-car-05.png"
+  ]
+}
