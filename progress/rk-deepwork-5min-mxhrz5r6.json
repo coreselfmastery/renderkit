@@ -1,7 +1,7 @@
 {
   "id": "rk-deepwork-5min-mxhrz5r6",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-10T16:42:15.213Z",
-  "note": "FFmpeg mix + encode"
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-10T16:45:36.190Z",
+  "note": "generating thumbnail candidates"
 }
