@@ -83,8 +83,11 @@ function audioChain(idx, p, dur) {
     parts.push('asetrate=44100*' + clamp(p.pitch, 0.25, 4, 1).toFixed(4) + ',aresample=44100');
   }
   if (p.pan != null && p.pan !== 0) {
+    // NOTE: the pan filter's channel-expression grammar does NOT accept
+    // parentheses — distribute the mix gain over each input channel.
     const { l, r } = panFactors(p.pan);
-    parts.push('pan=stereo|c0=' + (0.5 * l).toFixed(4) + '*(c0+c1)|c1=' + (0.5 * r).toFixed(4) + '*(c0+c1)');
+    const L = (0.5 * l).toFixed(4), R = (0.5 * r).toFixed(4);
+    parts.push('pan=stereo|c0=' + L + '*c0+' + L + '*c1|c1=' + R + '*c0+' + R + '*c1');
   }
   if (p.start > 0) parts.push('adelay=' + Math.round(p.start * 1000) + ':all=1');
   parts.push('aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo');
