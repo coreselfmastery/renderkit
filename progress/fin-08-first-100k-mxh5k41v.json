@@ -1,9 +1,17 @@
 {
   "id": "fin-08-first-100k-mxh5k41v",
-  "stage": "capture",
-  "percent": 20,
-  "updatedAt": "2026-12-10T06:05:44.994Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:08:17.336Z",
   "framesDone": 31,
   "framesTotal": 480,
-  "minutesRendered": 1
+  "minutesRendered": 1,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-08-first-100k-mxh5k41v"
 }
