@@ -1,0 +1,33 @@
+{
+  "id": "rk-v7-live-banner",
+  "notes": "design · banner — RENDERKIT V7 IS LIVE · video + graphics from code",
+  "output": {
+    "kind": "graphic",
+    "width": 1920,
+    "height": 640,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 1
+  },
+  "duration": 0.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v7-live-banner.json",
+  "htmlOmitted": true,
+  "htmlBytes": 2820,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T16:30:30.583Z",
+  "runId": 48593401808,
+  "release": {
+    "tag": "rk-rk-v7-live-banner",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-banner",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-banner/rk-v7-live-banner.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-banner/rk-v7-live-banner.png"
+  ]
+}
