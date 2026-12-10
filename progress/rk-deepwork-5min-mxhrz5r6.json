@@ -1,10 +1,8 @@
 {
   "id": "rk-deepwork-5min-mxhrz5r6",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T16:37:24.764Z",
-  "note": "html job",
-  "durationSeconds": 300,
-  "fps": 24,
-  "workers": null
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T16:37:32.516Z",
+  "framesTotal": 7200,
+  "note": "Chromium frame capture"
 }
