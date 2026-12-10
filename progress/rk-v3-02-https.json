@@ -2,9 +2,17 @@
   "id": "rk-v3-02-https",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:35.722Z",
+  "updatedAt": "2026-12-10T05:41:15Z",
   "framesTotal": 840,
   "note": "Chromium frame capture",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-02-https"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/rk-v3-02-https.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/rk-v3-02-https-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-02-https",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/rk-v3-02-https.mp4"
 }
