@@ -1,8 +1,32 @@
 {
   "id": "rk-v6r-09-typerun",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T13:09:23.494Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T13:09:56.598Z",
   "framesTotal": 300,
-  "note": "Chromium frame capture"
+  "note": "Chromium frame capture",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/rk-v6r-09-typerun.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/rk-v6r-09-typerun.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/code-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/code-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-09-typerun/rk-v6r-09-typerun-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-09-typerun",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 1145722,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 28.6,
+      "blackPct": 22.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
