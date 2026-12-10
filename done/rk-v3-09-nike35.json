@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-09-nike35",
-  "title": "The $35 Nike Logo — brand origin story",
+  "title": "The $35 Nike Logo \u2014 brand origin story",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "clean",
-      "title": "The $35 Nike Logo — brand origin story"
+      "title": "The $35 Nike Logo \u2014 brand origin story"
     }
   },
   "duration": "28s",
@@ -500,7 +500,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "The $35 Nike Logo — brand origin story",
+  "notes": "The $35 Nike Logo \u2014 brand origin story",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:36:13.208Z",
   "runId": 48480312390,
@@ -513,6 +513,13 @@
   "release": {
     "tag": "rk-rk-v3-09-nike35",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-09-nike35",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/rk-v3-09-nike35.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/rk-v3-09-nike35-poster.jpg"
+    ]
   }
 }
