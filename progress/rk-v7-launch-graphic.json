@@ -1,0 +1,10 @@
+{
+  "id": "rk-v7-launch-graphic",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T15:52:37.872Z",
+  "note": "html job",
+  "durationSeconds": 1.5,
+  "fps": 30,
+  "workers": null
+}
