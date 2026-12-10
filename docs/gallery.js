@@ -112,6 +112,7 @@ let SORT = 'new';
 let VIEW = (window.RK_CONFIG || {}).galleryView || 'shelves';
 let LB_INDEX = -1;
 let CAR_INDEX = 0;
+let CAR_TIMER = null;
 
 function classify(v) {
   const a = (v.aspect || '').replace(/\s/g, '');
@@ -364,6 +365,34 @@ function bindCarousel() {
   // autoplay muted preview in the carousel
   const v = $('#carVideo');
   if (v) { v.muted = false; }
+  // v6r: auto-rotate every 7s — paused while the visitor watches, hovers or the tab is hidden
+  clearInterval(CAR_TIMER);
+  CAR_TIMER = setInterval(() => {
+    if (VIEW !== 'carousel' || document.hidden) return;
+    const vid = document.getElementById('carVideo');
+    if (vid && !vid.paused && !vid.ended) return;
+    const stage = document.querySelector('.car-stage');
+    if (stage && stage.matches(':hover')) return;
+    const l = filtered();
+    if (!l.length) return;
+    CAR_INDEX = (CAR_INDEX + 1) % l.length;
+    render();
+  }, 7000);
+  // v6r: touch swipe on the carousel stage
+  const st = document.querySelector('.car-stage');
+  if (st) {
+    let tx0 = 0, ty0 = 0;
+    st.addEventListener('touchstart', (e) => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+    st.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
+      const l = filtered();
+      if (!l.length) return;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        CAR_INDEX = (CAR_INDEX + (dx < 0 ? 1 : -1) + l.length) % l.length;
+        render();
+      }
+    }, { passive: true });
+  }
 }
 
 /* ---------------- view: banner (v6 single-post hero) ---------------- */
@@ -534,6 +563,12 @@ $('#lbCopyUrl').addEventListener('click', async () => {
 document.addEventListener('keydown', (e) => {
   if ($('#lb').hidden) {
     if (e.key === '/' && document.activeElement !== $('#galSearch')) { e.preventDefault(); $('#galSearch').focus(); }
+    if (VIEW === 'carousel' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      const l = filtered();
+      if (!l.length) return;
+      CAR_INDEX = (CAR_INDEX + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length;
+      render();
+    }
     return;
   }
   if (e.key === 'Escape') { if (isFullscreen()) exitFullscreen(); else closeLb(); }
