@@ -1,0 +1,109 @@
+{
+  "id": "rk-v4-final-16x9",
+  "notes": "RenderKit v4 final validation — audio-reactive grid · stems · LUT · motion blur",
+  "duration": "8",
+  "background": "#05060a",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 4,
+    "lut": "teal-orange",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "RENDERKIT V4"
+    }
+  },
+  "engine": {
+    "workers": 2
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v4-final-16x9/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.4,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v4-final-16x9/.media/sfx-sfx-impact.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v4-final-16x9/.media/sfx-sfx-whoosh.wav",
+        "at": 2.5,
+        "volume": 0.5,
+        "pan": -0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v4-final-16x9/.media/sfx-sfx-sparkle.wav",
+        "at": 6.2,
+        "volume": 0.6,
+        "pitch": 1.2,
+        "__synth": "sparkle"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.2,
+      "text": "RenderKit v4 — audio-reactive, deterministic"
+    },
+    {
+      "start": 2.6,
+      "end": 4.4,
+      "text": "the DSP bridge drives every bar from the real mix"
+    },
+    {
+      "start": 4.8,
+      "end": 6.4,
+      "text": "srt + vtt + wav stems ship with the release"
+    },
+    {
+      "start": 6.6,
+      "end": 7.8,
+      "text": "zero setup — press render, get a video"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v4-final-16x9.json",
+  "htmlOmitted": true,
+  "htmlBytes": 3880,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T08:30:47.698Z",
+  "runId": 48505060816,
+  "release": {
+    "tag": "rk-rk-v4-final-16x9",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v4-final-16x9",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-final-16x9/rk-v4-final-16x9.vtt"
+  ]
+}
