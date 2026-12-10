@@ -2,7 +2,7 @@
   "id": "rk-v7-live-reel",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T16:41:58.150Z",
+  "updatedAt": "2026-12-10T16:55:10.464Z",
   "note": "publishing public release",
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-reel/rk-v7-live-reel.mp4",
   "downloads": [
@@ -21,11 +21,11 @@
       "durationSeconds": 60,
       "expectedSeconds": 60,
       "durationDrift": 0,
-      "sizeBytes": 15660695,
+      "sizeBytes": 15676271,
       "codec": "h264",
       "width": 1080,
       "height": 1920,
-      "frozenPct": 80.5,
+      "frozenPct": 79.1,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
