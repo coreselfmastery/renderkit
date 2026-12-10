@@ -1,10 +1,7 @@
 {
   "id": "rk-v3-09-nike35",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T05:33:53.085Z",
-  "note": "html job",
-  "durationSeconds": 28,
-  "fps": 30,
-  "workers": null
+  "stage": "media",
+  "percent": 5,
+  "updatedAt": "2026-12-10T05:33:54.833Z",
+  "note": "resolving timeline media (stock/AI/images/videos)"
 }
