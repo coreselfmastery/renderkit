@@ -1,7 +1,15 @@
 {
   "id": "rk-v4-selftest",
-  "stage": "failed",
+  "stage": "done",
   "percent": 100,
   "note": "re-queued after v4 fix",
-  "updatedAt": "2026-12-10T07:17:49.912Z"
+  "updatedAt": "2026-12-10T07:20:55.971Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-selftest/rk-v4-selftest.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-selftest/rk-v4-selftest.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-selftest/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-selftest/rk-v4-selftest-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v4-selftest/rk-v4-selftest-audio-mix.wav"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v4-selftest"
 }
