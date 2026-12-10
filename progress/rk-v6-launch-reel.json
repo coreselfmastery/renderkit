@@ -2,7 +2,7 @@
   "id": "rk-v6-launch-reel",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T11:09:18.347Z",
+  "updatedAt": "2026-12-10T12:09:33.885Z",
   "note": "publishing public release",
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6-launch-reel/rk-v6-launch-reel.mp4",
   "downloads": [
@@ -16,17 +16,17 @@
   ],
   "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6-launch-reel",
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 60,
       "expectedSeconds": 60,
       "durationDrift": 0,
-      "sizeBytes": 8576535,
+      "sizeBytes": 18336451,
       "codec": "h264",
       "width": 1080,
       "height": 1920,
-      "frozenPct": 62.1,
-      "blackPct": 0.4,
+      "frozenPct": 62.5,
+      "blackPct": 0.6,
       "contactSheet": "contact-sheet.jpg"
     }
   }
