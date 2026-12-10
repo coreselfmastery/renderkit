@@ -15,7 +15,6 @@
  */
 
 const fs = require('fs');
-const { Readable } = require('stream');
 
 const API = 'https://api.github.com';
 const UPLOADS = 'https://uploads.github.com';
@@ -151,8 +150,12 @@ async function createRelease(job, art) {
   const uploaded = [];
   for (const f of files) {
     const size = fs.statSync(outDir + '/' + f).size;
-    const stream = Readable.toWeb ? Readable.toWeb(fs.createReadStream(outDir + '/' + f)) : undefined;
-    const body = stream ? stream : fs.readFileSync(outDir + '/' + f);
+    // Always send a Buffer body: stream bodies require duplex:'half' in
+    // Node>=18 fetch and uploads.github.com rejects chunked transfer-encoding
+    // anyway (it demands a Content-Length), which caused "duplex option is
+    // required" and empty releases. Files here are at most a few tens of MB,
+    // so a Buffer is safe and simple.
+    const body = fs.readFileSync(outDir + '/' + f);
     const asset = await gh('/repos/' + REPO + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
       method: 'POST',
       headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(size) },
