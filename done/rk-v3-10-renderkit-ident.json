@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-10-renderkit-ident",
-  "title": "RenderKit v3 — capability showcase ident",
+  "title": "RenderKit v3 \u2014 capability showcase ident",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "neon",
-      "title": "RenderKit v3 — capability showcase ident"
+      "title": "RenderKit v3 \u2014 capability showcase ident"
     }
   },
   "duration": "22s",
@@ -202,7 +202,7 @@
       },
       {
         "type": "text",
-        "text": "16:9 · 9:16 · 1:1 · 4K · 60fps",
+        "text": "16:9 \u00b7 9:16 \u00b7 1:1 \u00b7 4K \u00b7 60fps",
         "start": 12,
         "end": 14.6,
         "kinetic": "popWords",
@@ -456,7 +456,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "RenderKit v3 — capability showcase ident",
+  "notes": "RenderKit v3 \u2014 capability showcase ident",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:36:18.902Z",
   "runId": 48480312390,
@@ -469,6 +469,13 @@
   "release": {
     "tag": "rk-rk-v3-10-renderkit-ident",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-10-renderkit-ident",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/rk-v3-10-renderkit-ident.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/neon-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-10-renderkit-ident/rk-v3-10-renderkit-ident-poster.jpg"
+    ]
   }
 }
