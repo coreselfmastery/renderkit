@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-02-https",
-  "title": "How HTTPS Works — teal tech explainer",
+  "title": "How HTTPS Works \u2014 teal tech explainer",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "How HTTPS Works — teal tech explainer"
+      "title": "How HTTPS Works \u2014 teal tech explainer"
     }
   },
   "duration": "28s",
@@ -499,7 +499,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "How HTTPS Works — teal tech explainer",
+  "notes": "How HTTPS Works \u2014 teal tech explainer",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:33.340Z",
   "runId": 48480312390,
@@ -512,6 +512,13 @@
   "release": {
     "tag": "rk-rk-v3-02-https",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-02-https",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/rk-v3-02-https.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-02-https/rk-v3-02-https-poster.jpg"
+    ]
   }
 }
