@@ -17,96 +17,7 @@
     ],
     "sfx": []
   },
-  "captions": [
-    {
-      "start": 0.4,
-      "end": 1.6,
-      "text": "word-exact",
-      "words": [
-        {
-          "word": "word-exact",
-          "start": 0.4,
-          "end": 1.6,
-          "emphasis": true
-        }
-      ]
-    },
-    {
-      "start": 1.6,
-      "end": 3,
-      "text": "kinetic captions",
-      "words": [
-        {
-          "word": "kinetic",
-          "start": 1.6,
-          "end": 2.3,
-          "emphasis": true
-        },
-        {
-          "word": "captions",
-          "start": 2.3,
-          "end": 3,
-          "emphasis": false
-        }
-      ]
-    },
-    {
-      "start": 3,
-      "end": 4.4,
-      "text": "beat-locked shaders",
-      "words": [
-        {
-          "word": "beat-locked",
-          "start": 3,
-          "end": 3.7,
-          "emphasis": true
-        },
-        {
-          "word": "shaders",
-          "start": 3.7,
-          "end": 4.4,
-          "emphasis": false
-        }
-      ]
-    },
-    {
-      "start": 4.4,
-      "end": 5.6,
-      "text": "zero AI · pure code",
-      "words": [
-        {
-          "word": "zero",
-          "start": 4.4,
-          "end": 4.64,
-          "emphasis": true
-        },
-        {
-          "word": "AI",
-          "start": 4.64,
-          "end": 4.88,
-          "emphasis": false
-        },
-        {
-          "word": "·",
-          "start": 4.88,
-          "end": 5.12,
-          "emphasis": false
-        },
-        {
-          "word": "pure",
-          "start": 5.12,
-          "end": 5.36,
-          "emphasis": false
-        },
-        {
-          "word": "code",
-          "start": 5.36,
-          "end": 5.6,
-          "emphasis": false
-        }
-      ]
-    }
-  ],
+  "captions": "4",
   "captionsStyle": {
     "position": "bottom",
     "size": 0.045,
@@ -127,25 +38,39 @@
     "grain": 4,
     "qa": true
   },
-  "htmlBytes": 3695,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v5-selftest.json",
   "htmlOmitted": true,
+  "htmlBytes": 3695,
   "status": "rendered",
-  "renderedAt": "2026-12-10T09:56:31.765Z",
-  "runId": 48519527054,
-  "artifact": {
-    "id": 16392435003,
-    "name": "renderkit-rk-v5-selftest",
-    "sizeBytes": 5694497,
-    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16392435003/zip"
-  },
+  "renderedAt": "2026-12-10T10:17:06.923Z",
+  "runId": 48523128903,
   "release": {
     "tag": "rk-rk-v5-selftest",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v5-selftest",
     "downloads": [
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4"
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest-poster.jpg"
     ]
   },
   "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4"
-  ]
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest-poster.jpg"
+  ],
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 6,
+      "expectedSeconds": 6,
+      "durationDrift": 0,
+      "sizeBytes": 3198403,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frozenPct": 100,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
