@@ -42,8 +42,8 @@
   "htmlOmitted": true,
   "htmlBytes": 3695,
   "status": "rendered",
-  "renderedAt": "2026-12-10T10:17:06.923Z",
-  "runId": 48523128903,
+  "renderedAt": "2026-12-10T10:21:52.715Z",
+  "runId": 48523955933,
   "release": {
     "tag": "rk-rk-v5-selftest",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v5-selftest",
@@ -59,7 +59,7 @@
     "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v5-selftest/rk-v5-selftest-poster.jpg"
   ],
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 6,
       "expectedSeconds": 6,
@@ -68,7 +68,7 @@
       "codec": "h264",
       "width": 1920,
       "height": 1080,
-      "frozenPct": 100,
+      "frozenPct": 29.4,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
