@@ -1,10 +1,8 @@
 {
   "id": "rk-v4-final-9x16",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T08:30:05.026Z",
-  "note": "html job",
-  "durationSeconds": 8,
-  "fps": 30,
-  "workers": null
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T08:30:07.050Z",
+  "framesTotal": 240,
+  "note": "Chromium frame capture"
 }
