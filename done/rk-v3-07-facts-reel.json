@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-07-facts-reel",
-  "title": "5 Facts That Sound Fake — energetic countdown reel (vertical)",
+  "title": "5 Facts That Sound Fake \u2014 energetic countdown reel (vertical)",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "5 Facts That Sound Fake — energetic coun"
+      "title": "5 Facts That Sound Fake \u2014 energetic coun"
     }
   },
   "duration": "30s",
@@ -589,7 +589,7 @@
     "position": "bottom",
     "size": 0.042
   },
-  "notes": "5 Facts That Sound Fake — energetic countdown reel (vertical)",
+  "notes": "5 Facts That Sound Fake \u2014 energetic countdown reel (vertical)",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:36:02.104Z",
   "runId": 48480312390,
@@ -602,6 +602,13 @@
   "release": {
     "tag": "rk-rk-v3-07-facts-reel",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-07-facts-reel",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/rk-v3-07-facts-reel.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-07-facts-reel/rk-v3-07-facts-reel-poster.jpg"
+    ]
   }
 }
