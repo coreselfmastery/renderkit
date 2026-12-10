@@ -48,7 +48,7 @@ const VIEWPORTS = {
 const ASPECTS = Object.keys(VIEWPORTS).concat('custom');
 
 const RK_LIB_DIR = '/opt/rk-libs';
-const RK_SFX_DIR = '/opt/rk-sfx';
+const RK_SFX_DIR = fs.existsSync('/opt/rk-sfx') ? '/opt/rk-sfx' : path.resolve(__dirname, '../../sfx-pack');
 const LIB_FILES = {
   'three.min.js': ['three.js', 'three.min.js', 'three.module.js'],
   'three.module.js': ['three.module.js'],

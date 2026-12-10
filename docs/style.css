@@ -428,6 +428,11 @@ header { box-shadow: 0 4px 24px rgba(0, 0, 0, .28); }
 .v8-g-corner.tr { right: -6px; top: -6px; cursor: nesw-resize; }
 .v8-g-corner.bl { left: -6px; bottom: -6px; cursor: nesw-resize; }
 .v8-g-corner.br { right: -6px; bottom: -6px; cursor: nwse-resize; }
+.v8-inline-edit {
+  position: absolute; z-index: 25; background: #0c101b; color: #fff;
+  border: 2px solid var(--accent2); border-radius: 6px; padding: 6px 10px;
+  font: 700 13px/1.2 inherit; box-shadow: 0 8px 24px rgba(0,0,0,.65); outline: none;
+}
 
 /* Studio CapCut-style Drawer & Property Inspector */
 .v8-asp-bar { float: right; display: inline-flex; gap: 4px; align-items: center; }

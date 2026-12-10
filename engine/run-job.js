@@ -180,7 +180,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v7 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v8 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -391,7 +391,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v7',
+      engine: 'RenderKit v8',
       qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,

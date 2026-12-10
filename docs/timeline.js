@@ -208,7 +208,7 @@ function compileTimeline(job, ctx) {
       const glowT = s.glow ? ('filter:drop-shadow(0 0 ' + num(s.glowSize, 1.8) + 'rem ' + css(s.glow, color) + ');') : '';
       const shadow = s.shadow !== false ? ('text-shadow:' + (s.shadow || '0 0.6rem 2.4rem rgba(0,0,0,0.65)') + ';') : '';
       const bgst = s.bg ? ('background:' + s.bg + ';padding:0.3em 0.55em;border-radius:0.18em;') : '';
-      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + shadow + bgst + 'will-change:transform,opacity;}');
+      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" style="z-index:' + (100 + Math.round(z)) + '"></div>');
       runners.push({ key, type: 'text', tr, start, end, z });
     } else if (type === 'shape') {
@@ -362,7 +362,7 @@ function buildRuntime() {
         var e = ease(b.ease || a.ease || 'inout', p);
         return {
           zoom: num(a.zoom, 1) + (num(b.zoom, 1) - num(a.zoom, 1)) * e,
-          x: num(a.x, 0) + (num(b.x, 0) - num(b.x, 0)) * e,
+          x: num(a.x, 0) + (num(b.x, 0) - num(a.x, 0)) * e,
           y: num(a.y, 0) + (num(b.y, 0) - num(a.y, 0)) * e,
           rot: num(a.rot, 0) + (num(b.rot, 0) - num(a.rot, 0)) * e
         };
@@ -373,8 +373,9 @@ function buildRuntime() {
     function num(v, d) { v = Number(v); return isFinite(v) ? v : d; }
     function ease(mode, p) {
       if (mode === 'linear') return p;
-      if (mode === 'in') return p * p;
-      if (mode === 'out') return 1 - (1 - p) * (1 - p);
+      if (mode === 'in' || mode === 'easeIn') return p * p;
+      if (mode === 'out' || mode === 'easeOut') return 1 - (1 - p) * (1 - p);
+      if (mode === 'spring') return easeBack(p);
       return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     }
   }
@@ -396,8 +397,8 @@ function buildRuntime() {
   /* -------- per-track keyframe interpolation (v8) -------- */
   function kfEase(mode, p) {
     if (mode === 'linear') return p;
-    if (mode === 'in') return p * p;
-    if (mode === 'out') return 1 - Math.pow(1 - p, 3);
+    if (mode === 'in' || mode === 'easeIn') return p * p;
+    if (mode === 'out' || mode === 'easeOut') return 1 - Math.pow(1 - p, 3);
     if (mode === 'spring') return easeBack(p);
     return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
   }
@@ -576,7 +577,8 @@ function buildRuntime() {
   }
 
   /* -------- transitions -------- */
-  function applyTransition(tn, t) {
+  function applyTransition(tn, t, stageT) {
+    stageT = stageT || '';
     var el = trEls[tn.i];
     if (!el) return;
     var t0 = tn.at - tn.dur / 2, t1 = tn.at + tn.dur / 2;
@@ -648,7 +650,7 @@ function buildRuntime() {
       }
       case 'slide': {
         var sx = (p < 0.5 ? -1 : 1) * Math.sin(Math.PI * p) * 12;
-        stage.style.transform = 'translateX(' + (sx) + '%)';
+        stage.style.transform = stageT + ' translateX(' + (sx) + '%)';
         el.style.opacity = String(Math.sin(Math.PI * p) * 0.5);
         el.style.background = tn.color;
         break;
@@ -663,7 +665,7 @@ function buildRuntime() {
       }
       case 'whip': {
         var wx = (p < 0.5 ? (1 - p * 2) : -(p - 0.5) * 2) * 18;
-        stage.style.transform = 'translateX(' + wx + '%)';
+        stage.style.transform = stageT + ' translateX(' + wx + '%)';
         stage.style.filter = 'blur(' + (Math.sin(Math.PI * p) * 10).toFixed(1) + 'px)';
         el.style.opacity = String(Math.sin(Math.PI * p) * 0.35);
         el.style.background = tn.color;
@@ -673,7 +675,7 @@ function buildRuntime() {
         var rg = Math.sin(Math.PI * p);
         el.style.opacity = String(rg * 0.85);
         el.style.background = 'linear-gradient(90deg, rgba(255,0,70,0.45), transparent 35%, transparent 65%, rgba(0,240,255,0.45))';
-        stage.style.transform = 'scale(' + (1 + rg * 0.04) + ') translateX(' + (Math.sin(p * 24) * 1.4 * rg) + '%)';
+        stage.style.transform = stageT + ' scale(' + (1 + rg * 0.04) + ') translateX(' + (Math.sin(p * 24) * 1.4 * rg) + '%)';
         break;
       }
       case 'blur': {
@@ -693,9 +695,7 @@ function buildRuntime() {
       default:
         el.style.opacity = String(1 - Math.abs(p - 0.5) * 2);
     }
-    if (tn.type !== 'zoom') stage.style.zoom = '';
-    if (tn.type !== 'blur' && tn.type !== 'whip') stage.style.filter = '';
-    if (tn.type !== 'slide') { /* stage transform handled by camera below */ }
+    /* stage zoom/filter reset before transition loop in draw() */
   }
 
   /* -------- per-frame update -------- */
@@ -710,6 +710,8 @@ function buildRuntime() {
     // stage: camera
     var stageT = 'translate(' + (-c.x * W) + 'px,' + (-c.y * H) + 'px) scale(' + c.zoom + ')' + (c.rot ? ' rotate(' + c.rot + 'deg)' : '');
     stage.style.transform = stageT;
+    stage.style.zoom = '';
+    stage.style.filter = '';
 
     RK.runners.forEach(function (runner) {
       var el = els[runner.key];
@@ -795,7 +797,7 @@ function buildRuntime() {
       }
     });
 
-    RK.transitions.forEach(function (tn) { applyTransition(tn, t); });
+    RK.transitions.forEach(function (tn) { applyTransition(tn, t, stageT); });
   }
 
   function updateText(runner, el, tIn, op, W, H) {
@@ -835,7 +837,7 @@ function buildRuntime() {
         case 'focus':
           // magnates-style word focus: each word takes the spotlight in turn
           var hold = Number(tr.hold != null ? tr.hold : 0.22);
-          var cur = Math.floor(clamp01((tIn) / (stag + hold)));
+          var cur = Math.floor(Math.max(0, tIn) / Math.max(0.05, stag + hold));
           var isCur = (i === Math.min(cur, nodes.length - 1));
           segOp = isCur ? 1 : 0.26;
           sc = isCur ? 1.02 : 0.99;

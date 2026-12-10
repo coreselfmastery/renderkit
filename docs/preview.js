@@ -355,12 +355,10 @@ window.RKPreview = (function () {
     st.job = job;
     st.mode = 'scene';
     const o = (job && job.output) || {};
-    // v7: graphic/custom jobs carry exact width/height — preview at that canvas
-    CUSTOM = (o.kind === 'graphic' && Number(o.width) > 0 && Number(o.height) > 0)
+    // v8: jobs with explicit output.width + output.height preview at that exact canvas
+    CUSTOM = (Number(o.width) > 0 && Number(o.height) > 0)
       ? { w: Number(o.width), h: Number(o.height) }
-      : (String(o.aspect) === 'custom' && Number(o.width) > 0 && Number(o.height) > 0)
-        ? { w: Number(o.width), h: Number(o.height) }
-        : null;
+      : null;
     st.aspect = CUSTOM ? 'custom' : (o.aspect || '16:9');
     st.res = (o.resolution) || '1080p';
     st.fps = Number(o.fps || 30);

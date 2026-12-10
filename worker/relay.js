@@ -43,7 +43,8 @@ export default {
       }
       // 2) job must look like a renderkit job — ONLY queue/*.json writes allowed
       const id = String((job && job.id) || '');
-      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id) || !job.duration || !(job.html || job.htmlUrl || job.timeline)) {
+      const isGraphic = !!(job && job.output && job.output.kind === 'graphic');
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id) || (!isGraphic && !job.duration) || !(job.html || job.htmlUrl || job.timeline)) {
         return Response.json({ error: 'invalid job: needs id, duration, html|htmlUrl|timeline' }, { status: 422, headers: cors });
       }
       if (String(job.html || '').length > 600000) {

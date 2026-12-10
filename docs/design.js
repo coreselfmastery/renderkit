@@ -52,9 +52,25 @@ window.RKDesign = (function () {
   /* ================= local template generator ================= */
   /* Builds a complete static HTML design document from {type,title,sub,style,badge,slides,seed}. */
 
+  function resolveSpec(cfg) {
+    const rawType = cfg && cfg.type;
+    const base = TYPES[rawType] || (rawType === 'custom'
+      ? { w: 1080, h: 1080, label: 'Custom graphic', slides: 1, alpha: false }
+      : TYPES.thumbnail);
+    const w = Math.max(16, Math.min(7680, Number(cfg && cfg.w) || base.w));
+    const h = Math.max(16, Math.min(7680, Number(cfg && cfg.h) || base.h));
+    return {
+      type: TYPES[rawType] ? rawType : (rawType === 'custom' ? 'custom' : 'thumbnail'),
+      w, h,
+      label: rawType === 'custom' ? ('Custom ' + w + '×' + h) : base.label,
+      slides: base.slides || 1,
+      alpha: cfg && cfg.alpha != null ? !!cfg.alpha : !!base.alpha
+    };
+  }
+
   function buildGraphicHtml(cfg) {
-    const type = TYPES[cfg.type] ? cfg.type : 'thumbnail';
-    const T = TYPES[type];
+    const T = resolveSpec(cfg);
+    const type = T.type;
     const b = brand();
     const c = b.colors;
     const heading = b.fonts.heading || 'Archivo Black';
@@ -189,7 +205,7 @@ window.RKDesign = (function () {
 
   function buildJob(html, opts) {
     const type = opts.type;
-    const T = TYPES[type] || TYPES.thumbnail;
+    const T = resolveSpec(opts);
     const slides = Math.max(1, Math.min(10, Number(opts.slides) || T.slides || 1));
     const fmt = (T.alpha || opts.fmt === 'png') ? 'png' : (opts.fmt || 'png');
     return {
@@ -215,12 +231,12 @@ window.RKDesign = (function () {
   /* ================= AI generation ================= */
 
   function aiSystemPrompt(cfg) {
-    const T = TYPES[cfg.type] || TYPES.thumbnail;
+    const T = resolveSpec(cfg);
     const b = brand();
     const brandLine = (window.RKBrand && RKBrand.hasBrand && RKBrand.hasBrand())
       ? ('BRAND KIT (follow it): ' + RKBrand.summary()) : '';
     return 'You are RenderKit Design — an elite graphic designer that outputs complete static HTML designs.\n' +
-      'TASK: design a ' + (TYPES[cfg.type] || TYPES.thumbnail).label + ' as ONE self-contained HTML document.\n' +
+      'TASK: design a ' + T.label + ' as ONE self-contained HTML document.\n' +
       'HARD RULES:\n' +
       '- canvas: exactly ' + T.w + 'x' + T.h + ' CSS pixels — html,body {width:100%;height:100%;margin:0;overflow:hidden}. Use vw/vh or px sized for that canvas.\n' +
       '- STATIC design: no entrance animations, no JS motion, no video. It is captured as a still image.\n' +
@@ -265,7 +281,11 @@ window.RKDesign = (function () {
     if (cw) cw.hidden = t !== 'custom';
     if (sw) sw.hidden = !(t === 'carousel');
     const info = $('#dzSizeInfo');
-    if (info) info.textContent = t === 'custom' ? 'custom size — set W×H below' : (T.w + ' × ' + T.h + (T.alpha ? ' · transparent PNG' : ''));
+    if (info) {
+      const cwVal = Math.max(16, Math.min(7680, parseInt(($('#dzW') || {}).value, 10) || 1080));
+      const chVal = Math.max(16, Math.min(7680, parseInt(($('#dzH') || {}).value, 10) || 1080));
+      info.textContent = t === 'custom' ? (cwVal + ' × ' + chVal + ' · custom') : (T.w + ' × ' + T.h + (T.alpha ? ' · transparent PNG' : ''));
+    }
     const fmt = $('#dzFmt');
     if (fmt && T.alpha) fmt.value = 'png';
     const alpha = $('#dzAlpha');
@@ -331,7 +351,7 @@ window.RKDesign = (function () {
     const cfg = cfgFromUI();
     const T = TYPES[cfg.type] || TYPES.thumbnail;
     const job = buildJob(html, {
-      type: cfg.type, title: cfg.title, slides: cfg.slides,
+      type: cfg.type, w: cfg.w, h: cfg.h, title: cfg.title, slides: cfg.slides,
       notes: 'design · ' + cfg.type + (cfg.title ? ' — ' + cfg.title.slice(0, 48) : ''),
       fmt: T.alpha ? 'png' : cfg.fmt
     });
@@ -403,8 +423,12 @@ window.RKDesign = (function () {
       preview(buildGraphicHtml(cfgFromUI()));
     });
 
-    // preview refresh on resize
+    // preview refresh on resize & custom size inputs
     window.addEventListener('resize', dzLayout);
+    ['#dzW', '#dzH', '#dzSlides'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.addEventListener('input', () => refreshTypeUI());
+    });
 
     // re-preview the hand-edited HTML textarea
     const rep = $('#dzPreviewHtml');
@@ -432,7 +456,7 @@ window.RKDesign = (function () {
 
     refreshTypeUI();
     // initial sample template so the tab is never blank
-    preview(buildGraphicHtml({ type: 'thumbnail', title: 'YOUR NEXT VIDEO', sub: 'designed by the RenderKit v7 design studio', badge: 'v7', style: 'viral', slides: 1, seed: 42 }));
+    preview(buildGraphicHtml({ type: 'thumbnail', title: 'YOUR NEXT VIDEO', sub: 'designed by the RenderKit v8 design studio', badge: 'v8', style: 'viral', slides: 1, seed: 42 }));
   }
 
   /* agent console hook: "/design thumbnail about X" → fills the Design tab */

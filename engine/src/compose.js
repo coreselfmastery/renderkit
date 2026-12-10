@@ -479,7 +479,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       args.push('-loop', '1', '-t', String(dur), '-i', x.file);
     } else {
       const seek = clamp(L.ss, 0, 1e9, 0);
-      const span = (L.to != null ? clamp(L.to, seek, 1e9, seek + dur) : clamp(L.te, seek + 1e9, 1e9, 1e9)) - seek;
+      const span = (L.to != null ? clamp(L.to, seek, 1e9, seek + dur) : clamp(L.te, seek, 1e9, 1e9)) - seek;
       const dd = end - clamp(L.start, 0, dur, 0);
       args.push('-ss', String(seek));
       if (speed !== 1 || Number.isFinite(span)) args.push('-t', String(span / speed));

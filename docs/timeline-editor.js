@@ -406,7 +406,7 @@ window.RKTimelineEditor = {
     E.model = m;
     writeJson();
     refresh(false);
-    if (reloadPreview && window.RKStudio && window.RKStudio.previewCurrent) window.RKStudio.previewCurrent();
+    if (reloadPreview && window.RKStudio && window.RKStudio.previewCurrent) window.RKStudio.previewCurrent(true);
   }
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

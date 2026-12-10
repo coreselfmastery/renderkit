@@ -154,6 +154,10 @@
       return;
     }
     const el = frameElementForTrack(selIndex);
+    positionGizmo(g, ov, el, tr, selIndex);
+  }
+
+  function positionGizmo(g, ov, el, tr, idx, rotOverride) {
     const f = $('#pvFrame2');
     const ovRect = ov.getBoundingClientRect();
     if (!el || !f || !f.contentWindow || !ovRect.width || el.style.display === 'none') {
@@ -175,7 +179,8 @@
     g.style.width = width + 'px';
     g.style.height = height + 'px';
     const lbl = $('#v8GLabel');
-    if (lbl) lbl.textContent = '#' + (selIndex + 1) + ' ' + (tr.preset || tr.sticker || tr.type);
+    const rotVal = rotOverride != null ? Math.round(rotOverride) : Math.round(trackCoords(tr).rotate || 0);
+    if (lbl) lbl.textContent = '#' + (idx + 1) + ' ' + (tr.preset || tr.sticker || tr.type) + (rotVal ? (' · ' + rotVal + '°') : '');
   }
 
   function bindOverlayEvents(ov) {
@@ -200,19 +205,82 @@
       if (hit >= 0) startDrag(ev, 'move', m);
     });
 
-    ov.addEventListener('dblclick', (ev) => {
+    ov.addEventListener('dblclick', () => {
       const m = getModel();
       if (!m || selIndex < 0 || !m.tracks[selIndex]) return;
       const tr = m.tracks[selIndex];
       if (tr.type === 'text' || tr.type === 'sticker' || tr.type === 'graphic') {
-        const cur = tr.text || '';
-        const next = window.prompt('Edit text:', cur);
-        if (next !== null) {
-          tr.text = next;
-          commitModel(m, true);
-        }
+        openInlineTextEditor(ov, m, tr);
       }
     });
+  }
+
+  function openInlineTextEditor(ov, m, tr) {
+    const prev = ov.querySelector('.v8-inline-edit');
+    if (prev) prev.remove();
+    const g = $('#v8Gizmo');
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'v8-inline-edit';
+    inp.value = tr.text || '';
+    const gx = g && !g.hidden ? parseFloat(g.style.left || '40') : 40;
+    const gy = g && !g.hidden ? parseFloat(g.style.top || '40') : 40;
+    const gw = g && !g.hidden ? Math.max(160, parseFloat(g.style.width || '220')) : 220;
+    inp.style.left = Math.max(8, Math.min(ov.clientWidth - gw - 8, gx)) + 'px';
+    inp.style.top = Math.max(8, Math.min(ov.clientHeight - 40, gy)) + 'px';
+    inp.style.width = Math.min(Math.max(160, gw), Math.max(160, ov.clientWidth - 16)) + 'px';
+    let done = false;
+    const finish = (apply) => {
+      if (done) return;
+      done = true;
+      if (apply && inp.value !== (tr.text || '')) {
+        tr.text = inp.value;
+        commitModel(m, true);
+      }
+      inp.remove();
+    };
+    inp.addEventListener('pointerdown', (e) => e.stopPropagation());
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    });
+    inp.addEventListener('blur', () => finish(true));
+    ov.appendChild(inp);
+    inp.focus();
+    inp.select();
+  }
+
+  function applyLiveElPreview(tr, el, next) {
+    if (!el) return;
+    if (tr.type === 'text') {
+      el.style.left = ((next.x - (next.w || 0.86) / 2) * 100) + '%';
+      el.style.top = (next.y * 100) + '%';
+      el.style.width = ((next.w || 0.86) * 100) + '%';
+      el.style.fontSize = next.size + 'rem';
+    } else if (tr.type === 'shape') {
+      const h = Number(tr.style && tr.style.h != null ? tr.style.h : 0.08);
+      el.style.left = ((next.x - (next.w || 0.4) / 2) * 100) + '%';
+      el.style.top = ((next.y - h / 2) * 100) + '%';
+      el.style.width = ((next.w || 0.4) * 100) + '%';
+    } else if (tr.type === 'image' || tr.type === 'video') {
+      const h = Number(tr.h != null ? tr.h : 1);
+      el.style.left = ((next.x - (next.w || 1) / 2) * 100) + '%';
+      el.style.top = ((next.y - h / 2) * 100) + '%';
+      el.style.width = ((next.w || 1) * 100) + '%';
+    } else if (tr.type === 'counter' || tr.type === 'sticker' || tr.type === 'graphic') {
+      el.style.left = (next.x * 100) + '%';
+      el.style.top = (next.y * 100) + '%';
+      if (tr.type === 'counter') el.style.fontSize = next.size + 'rem';
+      else el.style.width = (next.w * 100) + '%';
+    }
+    const curT = String(el.style.transform || '');
+    const rotVal = Math.round(next.rotate || 0);
+    const rotPart = rotVal ? (' rotate(' + rotVal + 'deg)') : '';
+    if (/\s*rotate\([^)]*\)/.test(curT)) {
+      el.style.transform = curT.replace(/\s*rotate\([^)]*\)/, rotPart);
+    } else if (rotPart) {
+      el.style.transform = curT ? (curT + rotPart) : rotPart.trim();
+    }
   }
 
   function startDrag(ev, mode, m) {
@@ -259,20 +327,11 @@
         }
       }
       writeTrackCoords(tr, next);
-      // live preview nudge inside iframe
+      // live preview nudge inside iframe + live gizmo box/rotation sync
       const el = frameElementForTrack(selIndex);
       if (el) {
-        if (tr.type === 'text') {
-          el.style.left = ((next.x - (next.w || 0.86) / 2) * 100) + '%';
-          el.style.top = (next.y * 100) + '%';
-          el.style.width = ((next.w || 0.86) * 100) + '%';
-          el.style.fontSize = next.size + 'rem';
-        } else if (tr.type === 'counter' || tr.type === 'sticker' || tr.type === 'graphic') {
-          el.style.left = (next.x * 100) + '%';
-          el.style.top = (next.y * 100) + '%';
-          if (tr.type === 'counter') el.style.fontSize = next.size + 'rem';
-          else el.style.width = (next.w * 100) + '%';
-        }
+        applyLiveElPreview(tr, el, next);
+        positionGizmo(g, ov, el, tr, selIndex, next.rotate);
       }
     };
 

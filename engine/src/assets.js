@@ -12,18 +12,19 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const MAX_ASSET_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
-const RK_SFX_DIR = '/opt/rk-sfx';
+const RK_SFX_DIR = fs.existsSync('/opt/rk-sfx') ? '/opt/rk-sfx' : path.resolve(__dirname, '../../sfx-pack');
 
 /** v5: resolve sfx://names to baked pack files (returns local path or null). */
 function resolveSfxUrl(url) {
   const m = /^sfx:\/\/([a-z0-9][a-z0-9-]{0,63})$/i.exec(String(url).trim());
   if (!m) return null;
   const name = m[1].toLowerCase();
-  const file = path.join(RK_SFX_DIR, name + '.wav');
+  const dir = RK_SFX_DIR;
+  const file = path.join(dir, name + '.wav');
   if (fs.existsSync(file)) return file;
-  const all = fs.existsSync(RK_SFX_DIR) ? fs.readdirSync(RK_SFX_DIR).filter((f) => /^\.(wav|mp3|ogg)$/i.test(f)) : [];
+  const all = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(wav|mp3|ogg)$/i.test(f)).sort() : [];
   const fuzzy = all.find((f) => f.replace(/\.[^.]+$/, '').toLowerCase().startsWith(name)) || null;
-  if (fuzzy) return path.join(RK_SFX_DIR, fuzzy);
+  if (fuzzy) return path.join(dir, fuzzy);
   throw new Error('sfx://"' + name + '" not in the baked pack (' + all.length + ' sounds) — list: ' +
     all.slice(0, 40).map((f) => f.replace(/\.[^.]+$/, '')).join(', '));
 }

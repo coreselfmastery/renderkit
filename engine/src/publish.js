@@ -127,10 +127,10 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
     : '';
   const isGraphic = (job.output || {}).kind === 'graphic';
   const headline = isGraphic
-    ? '**RenderKit v7 graphic** — job `' + job.id + '`\n\n' +
+    ? '**RenderKit v8 graphic** — job `' + job.id + '`\n\n' +
       'Slides: ' + ((job.graphic && job.graphic.slides) || 1) + ' · ' + JSON.stringify(job.output || {}) + '\n\n' +
       'Public permanent download below — no token needed.\n'
-    : '**RenderKit v7 render** — job `' + job.id + '`\n\n' +
+    : '**RenderKit v8 render** — job `' + job.id + '`\n\n' +
       'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
       (qaLines ? qaLines + '\n' : '') +
       'Public permanent download below — no token needed.\n';
@@ -157,7 +157,7 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          body: '**RenderKit v7 render** — job `' + job.id + '`\n\n' +
+          body: '**RenderKit v8 render** — job `' + job.id + '`\n\n' +
             'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
             qaLines + '\n' +
             'Public permanent download below — no token needed.\n'

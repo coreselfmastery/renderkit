@@ -273,10 +273,10 @@ window.RKStudio = (function () {
     catch (e) { return 'compile error: ' + e.message; }
     pvJob = job;
     pvState.dur = Math.max(0.5, Number(job.duration) || 6);
-    pvState.t = 0; pvState.playing = false;
-    frame.srcdoc = html;
-    const keepT = pvState.preserveTime ? pvState.t : 0;
+    const keepT = pvState.preserveTime ? Math.max(0, Math.min(pvState.dur, pvState.t || 0)) : 0;
     pvState.preserveTime = false;
+    pvState.t = keepT; pvState.playing = false;
+    frame.srcdoc = html;
     frame.onload = () => {
       setTimeout(() => { seek(keepT); layout(); }, 180);
     };
@@ -298,13 +298,6 @@ window.RKStudio = (function () {
     if (h > maxH) { h = maxH; w = h * ar; }
     wrap.style.width = Math.round(w) + 'px';
     wrap.style.height = Math.round(h) + 'px';
-    const scale = w / (ar >= 1 ? 1920 * (aw / ah >= 1 ? 1 : ah / aw) : 1080);
-    const vw = ar >= 1 ? Math.round(w * (16 / 9) * (ar >= 1 ? 1 : 1)) : 0;
-    frame.style.width = (ar >= 1 ? Math.round(h * ar) : Math.round(h * ar)) + 'px';
-    frame.style.height = Math.round(h) + 'px';
-    frame.style.transform = 'scale(1)';
-    frame.style.width = Math.round(w / (ar >= 1 ? (16 / 9) / ar : 1)) + 'px';
-    // simpler: set iframe to the aspect's base viewport and scale
     const BASE = { '16:9': [960, 540], '9:16': [540, 960], '1:1': [540, 540], '4:5': [540, 675], '3:4': [540, 720], '21:9': [1280, 540], '2:1': [1080, 540] };
     const [bw, bh] = BASE[aspect] || BASE['16:9'];
     frame.style.width = bw + 'px';

@@ -483,7 +483,7 @@ function bannerHtml(list) {
     '<span>· ' + fmtBytes(v.bytes) + '</span>' +
     '<span>· ' + esc(fmtDate(v.dateIso)) + '</span></div>' +
     '<p class="banner-notes">' + esc((v.notes || (graphic
-      ? 'Designed by the RenderKit v7 graphics studio — code-rendered PNG/JPG release, public download forever.'
+      ? 'Designed by the RenderKit v8 graphics studio — code-rendered PNG/JPG release, public download forever.'
       : 'Rendered by the RenderKit farm — deterministic, zero-setup, public download URL forever.')).slice(0, 200)) + '</p>' +
     '<div class="car-actions">' +
     '<a class="lb-btn primary" href="' + esc(graphic ? (v.images && v.images[0]) || v.video : v.video) + '" download>⬇ Download ' + (graphic ? 'image' : 'MP4') + '</a>' +

@@ -1141,7 +1141,7 @@ async function loadGuide() {
  * AGENT CONSOLE (agentic harness — local commands + optional model)
  * =================================================================== */
 const HELP_TEXT =
-'**RenderKit Agent Console v7** — agentic harness with a built-in keyless AI director.\n' +
+'**RenderKit Agent Console v8** — agentic harness with a built-in keyless AI director.\n' +
 'Local commands (no AI endpoint needed):\n' +
 '`/help` — this list\n' +
 '`/sfxlist` — all 34 synth sound names\n' +

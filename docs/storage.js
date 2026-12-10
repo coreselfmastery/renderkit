@@ -45,7 +45,19 @@ async function api(path, opts) {
 /* ---------- GitHub repo storage ---------- */
 async function ghPut(name, blobOrText) {
   const b64 = blobOrText instanceof Blob
-    ? await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(btoa(new Uint8Array(r.result).reduce((s, b) => s + String.fromCharCode(b), ''))); r.readAsArrayBuffer(blobOrText); })
+    ? await new Promise((ok, bad) => {
+        const r = new FileReader();
+        r.onerror = () => bad(r.error || new Error('Failed to read file'));
+        r.onload = () => {
+          const bytes = new Uint8Array(r.result);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          }
+          ok(btoa(bin));
+        };
+        r.readAsArrayBuffer(blobOrText);
+      })
     : btoa(unescape(encodeURIComponent(String(blobOrText))));
   const safe = String(name).replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
   const path = DIR + '/' + (Date.now().toString(36)) + '-' + safe;
@@ -67,12 +79,16 @@ async function ghList() {
 }
 
 async function ghDel(name) {
-  const d = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + DIR + '/' + encodeURIComponent(name));
+  const refQ = CFG.branch ? ('?ref=' + encodeURIComponent(CFG.branch)) : '';
+  const d = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + DIR + '/' + encodeURIComponent(name) + refQ);
   const sha = (d && d.sha) || '';
+  const headers = { 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  const t = token();
+  if (t) headers['Authorization'] = 'Bearer ' + t;
   const res = await fetch(API + '/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + DIR + '/' + encodeURIComponent(name), {
     method: 'DELETE',
-    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'storage: delete ' + name, sha })
+    headers,
+    body: JSON.stringify({ message: 'storage: delete ' + name, sha, branch: CFG.branch })
   });
   if (!res.ok) throw new Error('GitHub delete ' + res.status);
   return true;

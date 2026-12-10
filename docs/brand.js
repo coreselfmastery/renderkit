@@ -127,9 +127,20 @@ window.RKBrand = (function () {
       spec.style.setProperty('--b', "'" + brand.fonts.body + "'");
     }
     const logoPrev = el('bkLogoPrev');
-    if (logoPrev) logoPrev.innerHTML = brand.logoUrl
-      ? '<img src="' + brand.logoUrl + '" alt="logo">'
-      : '<span class="hint">no logo yet — paste a URL or upload one</span>';
+    if (logoPrev) {
+      logoPrev.innerHTML = '';
+      if (brand.logoUrl) {
+        const img = document.createElement('img');
+        img.src = brand.logoUrl;
+        img.alt = 'logo';
+        logoPrev.appendChild(img);
+      } else {
+        const sp = document.createElement('span');
+        sp.className = 'hint';
+        sp.textContent = 'no logo yet — paste a URL or upload one';
+        logoPrev.appendChild(sp);
+      }
+    }
     const status = el('bkStatus');
     if (status) status.textContent = hasBrand() ? 'active — used by AI prompts, designs and the local builder' : 'empty — defaults are used';
   }
@@ -193,7 +204,18 @@ window.RKBrand = (function () {
       const css = cssVars();
       (navigator.clipboard ? navigator.clipboard.writeText(css) : Promise.reject())
         .then(() => localToast('CSS variables copied — paste into any scene'))
-        .catch(() => { window.prompt('Copy the CSS variables:', css); });
+        .catch(() => {
+          const root = document.getElementById('modalRoot');
+          if (root) {
+            root.innerHTML = '<div class="modal-back"><div class="modal"><div class="m-head"><h2>Brand CSS variables</h2><button class="btn small" id="bkModalClose">✕ close</button></div><div class="m-body"><textarea id="bkCssOut" class="code" readonly style="min-height:110px"></textarea></div></div></div>';
+            const ta = document.getElementById('bkCssOut');
+            if (ta) { ta.value = css; ta.focus(); ta.select(); }
+            const cl = document.getElementById('bkModalClose');
+            if (cl) cl.addEventListener('click', () => { root.innerHTML = ''; });
+          } else {
+            localToast(css);
+          }
+        });
     });
 
     const upBtn = el('bkUpload');

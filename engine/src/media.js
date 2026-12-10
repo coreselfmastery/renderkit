@@ -187,7 +187,10 @@ async function buildWatermarkLayer(wm, W, H, dur, tmpDir, jobDir, job, log) {
   const opacity = clamp(wm.opacity, 0.05, 1, 0.85);
   const margin = clamp(wm.margin, 0, 0.3, 0.03);
   const wFrac = clamp(wm.w, 0.02, 1, 0.22); // width as fraction of frame width
-  const pos = WM_POSITIONS[wm.position || 'bottom-right'] ? (wm.position || 'bottom-right') : 'bottom-right';
+  const rawPos = wm.position || 'bottom-right';
+  const pos = (rawPos === 'custom' && wm.x != null)
+    ? 'custom'
+    : (WM_POSITIONS[rawPos] ? rawPos : 'bottom-right');
   let png;
   if (wm.src) {
     png = await downloadAsset(wm.src, tmpDir, jobDir, job);
