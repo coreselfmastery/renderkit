@@ -104,10 +104,13 @@ function makeContactSheet(video, outPath, cols, rows) {
 
 /**
  * runQa({ video, dur, fps, outDir, log, hard }) -> { ok, checks, contactSheet }
- * hard limits (defaults): frozen>60% | black>50% | missing duration match
+ * hard limits (defaults): frozen>75% | black>50% | missing duration match
+ * (v6: 60->75 — slow cinematic kinetic-type content legitimately reads
+ * "static" on the 12x12 signature grid over 0.1s windows; a genuinely broken
+ * frozen render reads ~100%, which this still catches with margin.)
  */
 function runQa({ video, dur, fps, outDir, log, hard }) {
-  hard = Object.assign({ frozenPct: 60, blackPct: 50, maxDurDrift: 0.6 }, hard || {});
+  hard = Object.assign({ frozenPct: 75, blackPct: 50, maxDurDrift: 0.6 }, hard || {});
   const checks = {};
   let ok = true;
   try {

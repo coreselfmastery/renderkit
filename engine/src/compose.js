@@ -146,6 +146,9 @@ function expandAutoSfx(job, dur) {
 
 function ffmpeg(args, log, timeoutMin) {
   const t0 = Date.now();
+  if (process.env.RK_DEBUG_FF) { // debug: dump the argv for offline diagnosis
+    try { fs.writeFileSync('/tmp/ff-args.json', JSON.stringify(args)); } catch (e) {}
+  }
   const r = spawnSync('ffmpeg', args, { encoding: 'utf8', maxBuffer: 50 * 1024 * 1024, timeout: (timeoutMin || 10) * 60000 });
   if (r.error || r.status !== 0) {
     throw new Error('ffmpeg failed (' + (r.error ? r.error.code + ' — is ffmpeg installed and on PATH?' : r.status) + '): ' +
@@ -301,7 +304,10 @@ function keyframeExpr(kfs, fallback) {
       expr = 'if(lt(t,' + Number(k.t).toFixed(3) + '),' + fallback + ',' + v + ')';
     }
   }
-  return expr;
+  // v6 fix: escape commas so if(lt(t,x),a,b) chains parse as filter option
+  // values (ffmpeg splits filter args on unescaped ',' — same convention as
+  // the enable=between(t\,x\,y) escapes used elsewhere in this file).
+  return expr.replace(/,/g, '\\,');
 }
 
 async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, capture }) {
@@ -504,9 +510,10 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   const baseChain = (label) => '[0:v]' + (baseParts.length ? baseParts.join(',') + label : label);
 
   // ---- v5 layer FX pass -------------------------------------------------
-  // Layers with blendMode/keyframed opacity use the blend path (full-frame);
-  // everything else uses the classic overlay path with FX pre-applied.
-  const blendLayers = layersIn.filter((x) => x.L.blendMode || (x.L.keyframes && x.L.keyframes.some((k) => Number.isFinite(Number(k.opacity)))));
+  // Layers with blendMode use the blend path (full-frame; static opacity —
+  // see the v6 note below); everything else uses the classic overlay path
+  // with FX pre-applied (x/y/opacity keyframing with t-expressions).
+  const blendLayers = layersIn.filter((x) => x.L.blendMode);
 
   if (layerIdx.length) {
     graph.push(baseChain('[b0]'));
@@ -588,12 +595,16 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       const next = '[b' + (n + 1) + ']';
       if (isBlend) {
         const mode = BLENDS.includes(String(L.blendMode).toLowerCase()) ? String(L.blendMode).toLowerCase() : 'normal';
-        const opExpr = keyframeExpr((L.keyframes || []).filter((k) => Number.isFinite(Number(k.opacity))).map((k) => ({ t: k.t, v: clamp(k.opacity, 0, 1, 1) })), clamp(L.opacity, 0, 1, 1));
+        // v6 fix: blend's all_opacity cannot host if(lt(t..),..,..) expressions in
+        // current ffmpeg builds (eval context registers no t/n at option-set time)
+        // — use the static opacity; the enable= window still gates the layer.
+        // Moving compositing belongs on the classic overlay path (t-expressions OK).
+        const opStatic = clamp(L.opacity, 0, 1, 1);
         graph.push(curLayer + 'format=rgba[bl' + n + ']');
         graph.push(cur + 'format=rgba[bb' + n + ']');
-        graph.push('[bb' + n + '][bl' + n + ']blend=all_mode=' + mode + ':all_opacity=' + opExpr +
+        graph.push('[bb' + n + '][bl' + n + ']blend=all_mode=' + mode + ':all_opacity=' + opStatic.toFixed(4) +
           ':enable=between(t\\,' + start.toFixed(3) + '\\,' + li.end.toFixed(3) + ')' + next);
-        log('layer FX: blend ' + mode + ' opacity=' + opExpr.slice(0, 40));
+        log('layer FX: blend ' + mode + ' opacity=' + opStatic.toFixed(2) + ' (static — keyframed opacity not supported by blend; enable window ' + start.toFixed(1) + '-' + li.end.toFixed(1) + 's)');
       } else {
         // classic overlay path with keyframed x/y (piecewise expressions)
         const kx = (L.keyframes || []).filter((k) => Number.isFinite(Number(k.x)));
