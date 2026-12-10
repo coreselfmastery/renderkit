@@ -2,8 +2,16 @@
   "id": "rk-v3-01-painting",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:30.391Z",
+  "updatedAt": "2026-12-10T05:42:29Z",
   "note": "timeline compiled",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-01-painting"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/rk-v3-01-painting.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/rk-v3-01-painting-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-01-painting",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/rk-v3-01-painting.mp4"
 }
