@@ -316,8 +316,11 @@ async function publishJob({ job, outDir, result, log, qa }) {
     qa: qa || undefined
   });
   const q = await getContents(token, repo, 'queue/' + job.id + '.json');
+  // v5.1: done/<id>.json may already exist (re-render of the same id) — fetch
+  // its sha so the contents PUT updates instead of 422ing.
+  const donePrev = await getContents(token, repo, 'done/' + job.id + '.json').catch(() => null);
   const okDone = await withRetry(async () => {
-    await putContents(token, repo, 'done/' + job.id + '.json', done, 'renderkit: done ' + job.id);
+    await putContents(token, repo, 'done/' + job.id + '.json', done, 'renderkit: done ' + job.id, donePrev && donePrev.sha);
     if (q) await deleteContents(token, repo, 'queue/' + job.id + '.json', q.sha, 'renderkit: dequeue ' + job.id);
   }, 'done ' + job.id, log);
 

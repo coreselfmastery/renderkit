@@ -55,7 +55,7 @@ function frameSignatures(video, maxFrames) {
     }
     mean /= FSZ;
     for (let b = 0; b < 8; b++) sig[b] = Math.round(sig[b] / (FSZ / 8));
-    frames.push({ mean, sig: sig.join(','), t: i });
+    frames.push({ mean, sig: sig.join(','), t: i, raw: sig });
   }
   return frames;
 }
@@ -133,8 +133,13 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
     const frames = frameSignatures(video, 4000);
     if (frames && frames.length > 2) {
       let frozen = 0, black = 0;
+      // v5.1: mean-abs-diff between consecutive sampled band signatures —
+      // exact-hash equality flagged slow cinematic scenes as frozen.
       for (let i = 1; i < frames.length; i++) {
-        if (frames[i].sig === frames[i - 1].sig) frozen++;
+        let dsum = 0;
+        const a = frames[i - 1].raw, b = frames[i].raw;
+        for (let b2 = 0; b2 < 8; b2++) dsum += Math.abs(a[b2] - b[b2]);
+        if (dsum / 8 < 1.2) frozen++; // effectively identical at band level
       }
       for (const f of frames) if (f.mean < 6) black++;
       checks.frozenPct = Number((frozen / (frames.length - 1) * 100).toFixed(1));
