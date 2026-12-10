@@ -159,7 +159,7 @@ async function createRelease(job, art) {
   if (uz.error || uz.status !== 0) throw new Error('unzip failed: ' + String(uz.stderr || uz.error || '').slice(0, 200));
   // upload media files (video first, then poster/thumbs) — skip logs/manifests
   const files = fs.readdirSync(outDir)
-    .filter((f) => /\.(mp4|webm|mov|gif|jpg|jpeg|png|srt|vtt|wav)$/i.test(f) && fs.statSync(outDir + '/' + f).size > 1000)
+    .filter((f) => /\.(mp4|webm|mov|gif|jpg|jpeg|png|srt|vtt|wav)$/i.test(f) && fs.statSync(outDir + '/' + f).size > (/\.(srt|vtt)$/i.test(f) ? 40 : 1000))
     .filter((f) => fs.statSync(outDir + '/' + f).size <= RELEASE_MAX_BYTES)
     .filter((f) => !/^(seg-|f0)/.test(f))
     .sort((a, b) => (b.match(/\.(mp4|webm|mov|gif)$/) ? 1 : 0) - (a.match(/\.(mp4|webm|mov|gif)$/) ? 1 : 0));

@@ -143,7 +143,7 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log }) 
   // upload local media (video first, then poster/thumbs, then stems) — skip logs/manifests
   const names = fs.readdirSync(outDir)
     .filter((f) => MEDIA_RE.test(f) || STEM_RE.test(f))
-    .filter((f) => fs.statSync(path.join(outDir, f)).size > 1000)
+    .filter((f) => fs.statSync(path.join(outDir, f)).size > (/\.(srt|vtt)$/i.test(f) ? 40 : 1000))
     .filter((f) => fs.statSync(path.join(outDir, f)).size <= RELEASE_MAX_BYTES)
     .filter((f) => !/^(seg-|f0)/.test(f)) // skip intermediates
     .sort((a, b) => {
