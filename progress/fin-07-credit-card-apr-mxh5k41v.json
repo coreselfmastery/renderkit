@@ -1,9 +1,9 @@
 {
   "id": "fin-07-credit-card-apr-mxh5k41v",
   "stage": "capture",
-  "percent": 60,
-  "updatedAt": "2026-12-10T06:06:06.767Z",
-  "framesDone": 287,
+  "percent": 70,
+  "updatedAt": "2026-12-10T06:06:08.097Z",
+  "framesDone": 351,
   "framesTotal": 450,
-  "minutesRendered": 9.6
+  "minutesRendered": 11.7
 }
