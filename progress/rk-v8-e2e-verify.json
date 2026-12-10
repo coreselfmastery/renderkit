@@ -1,7 +1,43 @@
 {
   "id": "rk-v8-e2e-verify",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48605137063",
-  "updatedAt": "2026-12-10T17:31:17.695Z"
+  "updatedAt": "2026-12-10T17:34:51.086Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/rk-v8-e2e-verify-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v8-e2e-verify/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v8-e2e-verify",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 3853318,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 300,
+      "expectedFrames": 300,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 10,
+      "audioDuration": 10,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 300,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
