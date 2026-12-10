@@ -1,0 +1,10 @@
+{
+  "id": "rk-v7-live-car",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T16:31:51.177Z",
+  "note": "html job",
+  "durationSeconds": 2.5,
+  "fps": 30,
+  "workers": null
+}
