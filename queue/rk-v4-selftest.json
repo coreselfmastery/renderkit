@@ -1,0 +1,32 @@
+{
+  "id": "rk-v4-selftest",
+  "createdAt": "2026-12-10T07:10:00.000Z",
+  "notes": "RenderKit v4 selftest — audio-reactive + deterministic rk runtime",
+  "duration": "6",
+  "background": "#05060a",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 4,
+    "lut": "teal-orange",
+    "stems": true,
+    "thumbnails": { "count": 1, "style": "bold", "title": "RENDERKIT v4" }
+  },
+  "engine": { "workers": 2 },
+  "audio": {
+    "bgm": [{ "src": "bgm:dark", "start": 0, "volume": 0.45 }],
+    "sfx": [
+      { "src": "sfx:impact", "at": 0.1, "volume": 0.9 },
+      { "src": "sfx:whoosh", "at": 3.0, "volume": 0.5, "pan": -0.7 },
+      { "src": "sfx:sparkle", "at": 5.2, "volume": 0.6, "pitch": 1.25 }
+    ]
+  },
+  "captions": [
+    { "start": 0.4, "end": 2.4, "text": "RenderKit v4 — every render is deterministic" },
+    { "start": 3.2, "end": 5.6, "text": "audio-reactive · piped capture · one-click render" }
+  ],
+  "captionsStyle": { "position": "bottom", "size": 0.042 },
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  html,body{margin:0;background:#05060a;overflow:hidden;font-family:Inter,Arial,sans-serif}\n  #stage{position:fixed;inset:0}\n  canvas{display:block}\n  .title{position:absolute;top:18%;width:100%;text-align:center;font-size:84px;font-weight:900;\n    color:#fff;letter-spacing:2px;text-shadow:0 0 40px rgba(124,92,255,.55)}\n  .sub{position:absolute;top:34%;width:100%;text-align:center;font-size:26px;color:#22d3a7;font-weight:700;opacity:0}\n</style>\n</head>\n<body>\n<div id=\"stage\"><canvas id=\"c\"></canvas></div>\n<div class=\"title\" id=\"title\">RENDERKIT v4</div>\n<div class=\"sub\" id=\"sub\">deterministic · audio-reactive · zero-setup</div>\n<script>\n  // v4 selftest scene: exercises window.rk (spring, noise2d, rand, seq),\n  // window.renderkit.audio (energy/bass/beat) and the virtual clock.\n  const cv = document.getElementById('c');\n  const ctx = cv.getContext('2d');\n  const W = cv.width = 1920, H = cv.height = 1080;\n  const title = document.getElementById('title');\n  const sub = document.getElementById('sub');\n\n  // deterministic particles (rk.rand re-seeds per frame — identical across workers)\n  function frame() {\n    const t = window.renderkit.time();\n    const a = (window.renderkit.audio) || { energy: () => 0.3, bass: () => 0.2, beat: () => 0 };\n\n    ctx.fillStyle = '#05060a';\n    ctx.fillRect(0, 0, W, H);\n\n    // audio-reactive radial pulse (the DSP bridge in action)\n    const e = a.energy(t), b = a.bass(t), beat = a.beat(t);\n    const glow = ctx.createRadialGradient(W / 2, H / 2, 20 + b * 300, W / 2, H / 2, 900);\n    glow.addColorStop(0, 'rgba(34,211,167,' + (0.05 + b * 0.35).toFixed(3) + ')');\n    glow.addColorStop(1, 'rgba(5,6,10,0)');\n    ctx.fillStyle = glow;\n    ctx.fillRect(0, 0, W, H);\n\n    // bar visualizer from the audio bridge\n    const N = 48;\n    for (let i = 0; i < N; i++) {\n      const x = (i + 0.5) * W / N;\n      const n1 = rk.noise2d(i * 0.35, t * 2.2);\n      const h = (0.12 + Math.abs(n1) * 0.22 + e * 0.55) * H;\n      const beatKick = beat * 0.08;\n      ctx.fillStyle = 'rgba(124,92,255,' + (0.35 + e * 0.5).toFixed(3) + ')';\n      ctx.fillRect(x - 8, H - h - 60 - beatKick * H, 16, h);\n    }\n\n    // deterministic particle field (rk.rand — same sequence every run)\n    for (let i = 0; i < 60; i++) {\n      const px = rk.rand(0, W), py = rk.rand(0, H), s = rk.rand(1.5, 4.5);\n      ctx.fillStyle = 'rgba(232,234,242,' + rk.rand(0.05, 0.35).toFixed(3) + ')';\n      ctx.fillRect(px, py, s, s);\n    }\n\n    // title: analytical spring pop + beat scale kick\n    const sp = rk.spring(rk.seq(t, 0.1, 1.2), { stiffness: 130, damping: 14 });\n    const sc = 0.6 + 0.4 * sp + beat * 0.05;\n    title.style.transform = 'scale(' + sc.toFixed(3) + ')';\n    title.style.opacity = String(Math.min(1, rk.seq(t, 0.1, 0.8)));\n\n    // subtitle: keyframed color + ease-in\n    const io = rk.ease.inOut3(rk.seq(t, 1.4, 2.6));\n    sub.style.opacity = io.toFixed(3);\n    sub.style.color = rk.keyframes(t, [\n      { t: 1.4, c: '#22d3a7' },\n      { t: 3.4, c: '#7c5cff' },\n      { t: 6, c: '#ffd54a' }\n    ]);\n\n    // vignette\n    ctx.fillStyle = 'rgba(0,0,0,0.25)';\n    ctx.fillRect(0, 0, W, 90); ctx.fillRect(0, H - 90, W, 90);\n  }\n\n  // the engine drives virtual time; just render on rAF ticks\n  window.requestAnimationFrame(function loop() { frame(); window.requestAnimationFrame(loop); });\n</script>\n</body>\n</html>"
+}
