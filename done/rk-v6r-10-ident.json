@@ -1,0 +1,142 @@
+{
+  "id": "rk-v6r-10-ident",
+  "notes": "RenderKit v6 — the ident · feature chips (v6 reel pack 10/10)",
+  "duration": 10,
+  "background": "#070510",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "motionBlur": 4,
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RENDERKIT V6"
+    }
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.4,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-riser.wav",
+        "at": 0.1,
+        "volume": 0.45,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-impact.wav",
+        "at": 0.65,
+        "volume": 0.7,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-sparkle.wav",
+        "at": 2.6,
+        "volume": 0.4,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-whoosh.wav",
+        "at": 5,
+        "volume": 0.5,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-impact.wav",
+        "at": 6.7,
+        "volume": 0.7,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-10-ident/.media/sfx-sfx-sparkle.wav",
+        "at": 9.3,
+        "volume": 0.45,
+        "__synth": "sparkle"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.6,
+      "text": "one engine. zero templates."
+    },
+    {
+      "start": 3,
+      "end": 5.2,
+      "text": "one hundred percent deterministic."
+    },
+    {
+      "start": 5.6,
+      "end": 7.4,
+      "text": "any aspect. any length."
+    },
+    {
+      "start": 8,
+      "end": 9.7,
+      "text": "press render."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v6r-10-ident.json",
+  "htmlOmitted": true,
+  "htmlBytes": 4747,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T13:10:04.363Z",
+  "runId": 48553001627,
+  "release": {
+    "tag": "rk-rk-v6r-10-ident",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-10-ident",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/viral-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-10-ident/rk-v6r-10-ident.vtt"
+  ],
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 2917320,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 30.6,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
