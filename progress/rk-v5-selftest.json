@@ -1,0 +1,10 @@
+{
+  "id": "rk-v5-selftest",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T09:55:56.103Z",
+  "note": "html job",
+  "durationSeconds": 6,
+  "fps": 30,
+  "workers": null
+}
