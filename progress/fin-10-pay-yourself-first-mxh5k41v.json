@@ -1,8 +1,16 @@
 {
   "id": "fin-10-pay-yourself-first-mxh5k41v",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T06:06:26.087Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:08:36.394Z",
   "framesTotal": 480,
-  "note": "Chromium frame capture"
+  "note": "Chromium frame capture",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-10-pay-yourself-first-mxh5k41v"
 }
