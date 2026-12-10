@@ -1,0 +1,10 @@
+{
+  "id": "rk-v6r-07-fullsend",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T13:09:20.810Z",
+  "note": "html job",
+  "durationSeconds": 10,
+  "fps": 30,
+  "workers": null
+}
