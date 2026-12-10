@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-01-painting",
-  "title": "The $500M Painting — MagnatesMedia-style finance mini-doc",
+  "title": "The $500M Painting \u2014 MagnatesMedia-style finance mini-doc",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "bold",
-      "title": "The $500M Painting — MagnatesMedia-style"
+      "title": "The $500M Painting \u2014 MagnatesMedia-style"
     }
   },
   "duration": "30s",
@@ -519,7 +519,7 @@
     "position": "bottom",
     "size": 0.045
   },
-  "notes": "The $500M Painting — MagnatesMedia-style finance mini-doc",
+  "notes": "The $500M Painting \u2014 MagnatesMedia-style finance mini-doc",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:27.577Z",
   "runId": 48480312390,
@@ -532,6 +532,13 @@
   "release": {
     "tag": "rk-rk-v3-01-painting",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-01-painting",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/rk-v3-01-painting.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/bold-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-01-painting/rk-v3-01-painting-poster.jpg"
+    ]
   }
 }
