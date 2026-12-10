@@ -1,9 +1,34 @@
 {
   "id": "rk-v6r-banner",
-  "stage": "capture",
-  "percent": 25,
-  "updatedAt": "2026-12-10T13:09:26.311Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T13:10:10.300Z",
   "framesDone": 25,
   "framesTotal": 180,
-  "minutesRendered": 0.8
+  "minutesRendered": 0.8,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/rk-v6r-banner-loop.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/rk-v6r-banner-loop.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/rk-v6r-banner.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/clean-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/clean-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/rk-v6r-banner-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-banner",
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 6,
+      "expectedSeconds": 6,
+      "durationDrift": 0,
+      "sizeBytes": 2665121,
+      "codec": "h264",
+      "width": 2560,
+      "height": 1080,
+      "frozenPct": 91,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
