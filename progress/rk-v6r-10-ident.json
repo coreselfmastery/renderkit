@@ -1,9 +1,7 @@
 {
   "id": "rk-v6r-10-ident",
-  "stage": "capture",
-  "percent": 75,
-  "updatedAt": "2026-12-10T13:09:40.048Z",
-  "framesDone": 255,
-  "framesTotal": 300,
-  "minutesRendered": 8.5
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-10T13:09:42.089Z",
+  "note": "FFmpeg mix + encode"
 }
