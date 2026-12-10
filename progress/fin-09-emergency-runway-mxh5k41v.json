@@ -1,8 +1,9 @@
 {
   "id": "fin-09-emergency-runway-mxh5k41v",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T06:06:21.539Z",
+  "percent": 30,
+  "updatedAt": "2026-12-10T06:06:28.197Z",
+  "framesDone": 94,
   "framesTotal": 450,
-  "note": "Chromium frame capture"
+  "minutesRendered": 3.1
 }
