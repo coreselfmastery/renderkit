@@ -1,8 +1,8 @@
 {
   "id": "rk-v6r-06-breathe",
-  "stage": "done",
+  "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-10T13:10:14.352Z",
+  "updatedAt": "2026-12-10T13:10:56.831Z",
   "framesTotal": 300,
   "note": "Chromium frame capture",
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-06-breathe/rk-v6r-06-breathe.mp4",
