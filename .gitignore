@@ -8,3 +8,6 @@ out/
 
 # local dev
 .test/
+-e 
+__pycache__/
+*.pyc
