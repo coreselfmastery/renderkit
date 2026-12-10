@@ -1,9 +1,11 @@
 {
   "id": "rk-v3-07-facts-reel",
-  "stage": "capture",
-  "percent": 40,
-  "updatedAt": "2026-12-10T05:34:19.000Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:36:04.549Z",
   "framesDone": 315,
   "framesTotal": 900,
-  "minutesRendered": 10.5
+  "minutesRendered": 10.5,
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-07-facts-reel"
 }
