@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
   "title": "RenderKit Job (v8)",
-  "description": "One RenderKit v8 render job. Drop queue/<id>.json via GUI, API, or CLI \u2014 runs immediately in parallel with zero queueing and zero cancellation. Supports CapCut-style sticker/graphic tracks (17+ presets), per-track keyframes, Hormozi/karaoke viral captions, whip/rgbSplit/blur/circleOpen transitions, synth SFX/BGM, keyless tts: voiceovers, still graphic jobs (thumbnails/banners/logos/carousels), and public GitHub Releases.",
+  "description": "One RenderKit v8 render job. Drop queue/<id>.json via GUI, API, or CLI — runs immediately in parallel with zero queueing and zero cancellation. Supports CapCut-style sticker/graphic tracks (17+ presets), per-track keyframes, Hormozi/karaoke viral captions, whip/rgbSplit/blur/circleOpen transitions, synth SFX/BGM, keyless tts: voiceovers, still graphic jobs (thumbnails/banners/logos/carousels), and public GitHub Releases.",
   "type": "object",
   "required": [
     "id",
@@ -32,7 +32,7 @@
             "video",
             "graphic"
           ],
-          "description": "video (default) | graphic \u2014 v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
+          "description": "video (default) | graphic — v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
         },
         "aspect": {
           "type": "string",
@@ -75,7 +75,7 @@
         },
         "crf": {
           "type": "number",
-          "description": "Quality override \u2014 mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
+          "description": "Quality override — mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
         },
         "jpegQuality": {
           "type": "integer",
@@ -126,6 +126,16 @@
               }
             }
           ]
+        },
+        "qa": {
+          "type": "boolean",
+          "default": true,
+          "description": "v8 quality gate (full ffmpeg decode, PTS continuity, A/V sync drift, consecutive identical frames, black frames, full-duration 4x3 contact sheet)"
+        },
+        "qaAllowFail": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, log QA failures without blocking release publishing"
         }
       }
     },
@@ -165,7 +175,7 @@
     },
     "timeline": {
       "type": "object",
-      "description": "v3: declarative multi-track timeline \u2014 compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
+      "description": "v3: declarative multi-track timeline — compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
       "required": [
         "tracks"
       ],
@@ -201,7 +211,7 @@
         },
         "camera": {
           "type": "object",
-          "description": "2.5D virtual camera keyframes \u2014 zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
+          "description": "2.5D virtual camera keyframes — zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
           "properties": {
             "keyframes": {
               "type": "array",
@@ -232,7 +242,7 @@
                   "rot": {
                     "type": "number",
                     "default": 0,
-                    "description": "degrees \u2014 subtle 3D-style rotation"
+                    "description": "degrees — subtle 3D-style rotation"
                   },
                   "ease": {
                     "type": "string",
@@ -290,14 +300,14 @@
         },
         "tracks": {
           "type": "array",
-          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine \u2014 nothing is required to fill the timeline.",
+          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine — nothing is required to fill the timeline.",
           "items": {
             "$ref": "#/definitions/track"
           }
         },
         "transitions": {
           "type": "array",
-          "description": "Film transitions at exact seconds \u2014 fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
+          "description": "Film transitions at exact seconds — fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
           "items": {
             "type": "object",
             "required": [
@@ -513,11 +523,11 @@
     },
     "audio": {
       "type": "object",
-      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' \u2026 (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) \u2014 synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
+      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' … (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) — synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
       "properties": {
         "vo": {
           "type": "array",
-          "description": "Voiceover tracks \u2014 the timing backbone. Align captions/SFX to these starts.",
+          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts.",
           "items": {
             "type": "object",
             "required": [
@@ -593,7 +603,7 @@
         },
         "sfx": {
           "type": "array",
-          "description": "One-shot sound effects \u2014 at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}",
+          "description": "One-shot sound effects — at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}",
           "items": {
             "type": "object",
             "required": [
@@ -607,7 +617,7 @@
                 "type": "number",
                 "minimum": 0,
                 "default": 0,
-                "description": "Play at (seconds \u2014 mm:ss strings also accepted)"
+                "description": "Play at (seconds — mm:ss strings also accepted)"
               },
               "volume": {
                 "type": "number",
@@ -620,7 +630,7 @@
         },
         "autoSfx": {
           "type": "object",
-          "description": "SFX automatically fired from caption timing \u2014 a tick on EVERY word (or every caption)",
+          "description": "SFX automatically fired from caption timing — a tick on EVERY word (or every caption)",
           "required": [
             "src"
           ],
@@ -875,7 +885,7 @@
         },
         "end": {
           "type": "number",
-          "description": "until (s) \u2014 gaps between tracks are fine"
+          "description": "until (s) — gaps between tracks are fine"
         },
         "z": {
           "type": "number",
@@ -953,7 +963,7 @@
             "pick": {
               "type": "integer",
               "default": 0,
-              "description": "Which result (0-based) \u2014 flip through candidates"
+              "description": "Which result (0-based) — flip through candidates"
             },
             "orientation": {
               "type": "string",
@@ -1138,7 +1148,7 @@
             "size": {
               "type": "number",
               "default": 8,
-              "description": "font size in vh-rem units (8 \u2248 8% of height)"
+              "description": "font size in vh-rem units (8 ≈ 8% of height)"
             },
             "weight": {
               "type": [
@@ -1323,10 +1333,10 @@
     },
     "edit": {
       "type": "object",
-      "description": "Image edit pipeline. Runs BEFORE capture/compose \u2014 processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
+      "description": "Image edit pipeline. Runs BEFORE capture/compose — processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
       "properties": {
         "removeBg": {
-          "description": "Remove the background: true (AI via rembg \u2014 auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} \u2014 THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
+          "description": "Remove the background: true (AI via rembg — auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} — THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
           "anyOf": [
             {
               "type": "boolean"

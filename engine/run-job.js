@@ -222,7 +222,7 @@ async function main() {
       fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
         id,
         createdAt: new Date().toISOString(),
-        engine: 'RenderKit v7',
+        engine: 'RenderKit v8',
         output: {
           kind: 'graphic',
           files: cap.files.map((f) => path.basename(f)),
@@ -265,7 +265,7 @@ async function main() {
     } else if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
       const info0 = engineInfo();
-      log('RenderKit v7 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      log('RenderKit v8 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
       const framesDir0 = path.join(outDir, '.frames');
       const cap0 = await captureFrames({ job, framesDir: framesDir0, log, outDir, extra });
       const seg0 = (cap0.segments || [])[0];
@@ -333,9 +333,15 @@ async function main() {
       const jobOut = job.output || {};
       let qa = null;
       if (jobOut.qa !== false) {
-        await prog.report('qa', { percent: 90, note: 'v5 quality gate (frozen/black/duration/audio + contact sheet)' });
+        await prog.report('qa', { percent: 90, note: 'v8 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)' });
         qa = runQa({ video: outPath, dur: cap.duration, fps: cap.fps, outDir, log });
-        log('qa gate: ' + (qa.ok ? 'PASS' : 'FAIL') + ' — ' + JSON.stringify(qa.checks).slice(0, 240));
+        log('qa gate: ' + (qa.ok ? 'PASS' : 'FAIL') + ' — ' + JSON.stringify(qa.checks).slice(0, 280));
+        if (!qa.ok && jobOut.qaAllowFail !== true) {
+          throw new Error('QA gate blocked publish: ' + ((qa.reasons && qa.reasons.length) ? qa.reasons.join('; ') : 'checks failed'));
+        }
+        if (!qa.ok && jobOut.qaAllowFail === true) {
+          log('qa gate: FAIL waived because output.qaAllowFail === true');
+        }
       }
       outputs.push({
         file: path.basename(outPath), outPath, spec: runSpec,
@@ -422,7 +428,7 @@ async function main() {
         audioDSP: extra.audio ? true : undefined,
         sfxPack: (extra.sfxNames || []).length || undefined,
         preflight: 'ok',
-        qa: (outputs[0] && outputs[0].qa) ? (outputs[0].qa.ok ? 'pass' : 'fail') : undefined
+        qa: (outputs[0] && outputs[0].qa) ? (outputs[0].qa.ok ? 'pass' : (job.output && job.output.qaAllowFail ? 'fail-waived' : 'fail')) : undefined
       },
       jobTitle: job.notes || job.id
     }, null, 2));

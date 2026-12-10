@@ -45,6 +45,12 @@ permanent download URLs (no token).
   set_fx | viral_polish | fill | submit | search | video | voice | gen | timeline |
   thumbs | design | storage | status.
 
+- ENGINE STABILITY & QA GATE (v8): fixed runtime setMediaTime multi-video closure
+  race + preview async seek coalescing, weighted motionBlur (no smear/ghosting),
+  --disable-dev-shm-usage + explicit WebGL/SwiftShader reporting, full-duration 4x3
+  contact sheets, full FFmpeg decode + PTS continuity + A/V sync audit, and
+  publish-blocking QA gate (set output.qaAllowFail: true only to waive).
+
 # V7 CAPABILITIES
 
 - GRAPHIC JOBS (output.kind: "graphic"): still-image renders — AI thumbnails

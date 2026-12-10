@@ -128,7 +128,7 @@ function addV4OutputChips() {
   host.style.margin = '10px 0 0';
   const chips = [
     { k: 'transparent', label: 'alpha WebM', title: 'output.transparent — VP9 yuva420p, drops over any footage' },
-    { k: 'motionBlur', label: 'motion blur 6', title: 'output.motionBlur — tmix shutter blur' },
+    { k: 'subframes', label: 'shutter blur 2×', title: 'output.subframes: 2 — true sub-exposure shutter blur without ghosting' },
     { k: 'lut', label: 'LUT kodak-2383', title: 'output.lut — cinema color grade' },
     { k: 'supersample', label: 'supersample 2×', title: 'output.supersample — render 2x, Lanczos downscale' },
     { k: 'stems', label: 'stems srt/vtt/wav', title: 'output.stems — captions + audio-mix export' },
@@ -163,7 +163,7 @@ function addV4OutputChips() {
       Object.keys(state).forEach((k) => {
         if (!state[k]) return;
         if (k === 'transparent') job.output.transparent = true;
-        if (k === 'motionBlur') job.output.motionBlur = 6;
+        if (k === 'subframes') job.output.subframes = 2;
         if (k === 'lut') job.output.lut = 'kodak-2383';
         if (k === 'supersample') job.output.supersample = 2;
         if (k === 'stems') job.output.stems = true;

@@ -203,11 +203,37 @@ window.RKPreview = (function () {
     return null;
   }
 
-  /* ---------- scene apply ---------- */
+  /* ---------- scene apply (v8: coalesced async seek guard) ---------- */
   function applyScene(t) {
     const win = $id('pvFrame').contentWindow;
-    if (win && win.__RK__) {
-      try { win.__RK__.setTime(t); } catch (e) { /* mid-reload */ }
+    if (!win || !win.__RK__) return;
+    if (st.applyingScene) {
+      st.pendingSceneT = t;
+      return;
+    }
+    st.applyingScene = true;
+    let p = null;
+    try { p = win.__RK__.setTime(t); } catch (e) { st.applyingScene = false; return; }
+    if (p && typeof p.then === 'function') {
+      const guard = setTimeout(() => {
+        st.applyingScene = false;
+        if (st.pendingSceneT != null) {
+          const next = st.pendingSceneT;
+          st.pendingSceneT = null;
+          applyScene(next);
+        }
+      }, 600);
+      p.then(() => {}, () => {}).finally(() => {
+        clearTimeout(guard);
+        st.applyingScene = false;
+        if (st.pendingSceneT != null) {
+          const next = st.pendingSceneT;
+          st.pendingSceneT = null;
+          applyScene(next);
+        }
+      });
+    } else {
+      st.applyingScene = false;
     }
   }
 
@@ -283,7 +309,7 @@ window.RKPreview = (function () {
 
   /* ---------- clock ---------- */
   function tick(now) {
-    const dt = st.lastRAF ? (now - st.lastRAF) / 1000 : 0;
+    const dt = st.lastRAF ? Math.min(0.1, Math.max(0, (now - st.lastRAF) / 1000)) : 0;
     st.lastRAF = now;
     const prevT = st.t;
     if (st.playing && st.ready) {
@@ -341,7 +367,7 @@ window.RKPreview = (function () {
     st.dur = Math.max(0.5, Number(job.duration) || 6);
     if (!keepT) st.t = 0;
     st.t = clamp(st.t, 0, st.dur);
-    st.ready = false;
+    st.ready = false; st.applyingScene = false; st.pendingSceneT = null;
     setPlaying(false);
     stopAudio();
     st.audio = [];

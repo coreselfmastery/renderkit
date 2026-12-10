@@ -638,9 +638,12 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   // ---- v4 finishing: motion blur + LUT --------------------------------
   const motionBlur = Math.round(clamp(out.motionBlur, 1, 16, 0));
   if (motionBlur >= 2) {
-    graph.push(vLabel + 'tmix=frames=' + motionBlur + '[vblur]');
+    // v8: weighted trailing curve favoring current frame so shutter blur never ghosts/smears
+    const weights = [];
+    for (let wi = 0; wi < motionBlur; wi++) weights.push(Math.max(1, Math.round(Math.pow(2, wi))));
+    graph.push(vLabel + 'tmix=frames=' + motionBlur + ':weights=\'' + weights.join(' ') + '\':normalize=1[vblur]');
     vLabel = '[vblur]';
-    log('motion blur: tmix x' + motionBlur);
+    log('motion blur: weighted tmix x' + motionBlur + ' (weights ' + weights.join('/') + ')');
   }
   if (!transparent) {
     // v5 finishing stack: LUT -> chromatic aberration -> film grain -> vignette

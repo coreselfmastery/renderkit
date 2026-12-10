@@ -234,18 +234,25 @@ function listSfxNames() {
 }
 
 /** GPU auto-detect: hardware GL when /dev/dri exists, SwiftShader otherwise. */
-function launchArgs() {
+let _glLogged = false;
+function launchArgs(log) {
   const args = [
     '--force-color-profile=srgb',
     '--hide-scrollbars',
     '--mute-audio',
+    '--disable-dev-shm-usage',
+    '--enable-webgl',
+    '--ignore-gpu-blocklist',
     '--enable-unsafe-swiftshader'
   ];
   const gl = process.env.RK_GL;
-  if (gl === 'angle' || (!gl && fs.existsSync('/dev/dri'))) {
+  const hasDri = fs.existsSync('/dev/dri');
+  if (gl === 'angle' || (!gl && hasDri)) {
     args.push('--use-gl=angle', '--use-angle=gpu');
-  } else if (gl === 'swiftshader') {
-    args.push('--use-angle=swiftshader');
+    if (log && !_glLogged) { _glLogged = true; log('gl: hardware ANGLE GPU (/dev/dri)'); }
+  } else {
+    if (gl === 'swiftshader' || !hasDri) args.push('--use-angle=swiftshader');
+    if (log && !_glLogged) { _glLogged = true; log('gl: SwiftShader software WebGL (no /dev/dri GPU device on runner)'); }
   }
   return args;
 }
@@ -515,7 +522,7 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
   const transparent = mode === 'png';
   const subframes = mode === 'pipe' ? spec.subframes : 1;
 
-  const browser = await chromium.launch({ args: launchArgs() });
+  const browser = await chromium.launch({ args: launchArgs(log) });
   const t0 = Date.now();
   let encoder = null;
   const segFile = path.join(outDir, 'seg-' + seg.w + '.mp4');
@@ -634,7 +641,7 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
   const probeTs = [Math.min(0.2, duration / 2), duration / 2, Math.max(0, duration - 0.1)];
   const diag = [];
   try {
-    browser = await chromium.launch({ args: launchArgs() });
+    browser = await chromium.launch({ args: launchArgs(log) });
     const context = await browser.newContext({
       viewport: { width: spec.viewport.w, height: spec.viewport.h },
       deviceScaleFactor: 1
@@ -809,7 +816,7 @@ async function captureStills({ job, outDir, log, extra, onProgress }) {
   const background = job.background || '#000000';
   log('graphic: ' + spec.width + 'x' + spec.height + ' ' + imgFmt.toUpperCase() +
       (transparent ? ' (alpha)' : '') + ' — ' + times.length + ' slide(s) @ t=' + times.map((t) => t.toFixed(2)).join(', ') + 's');
-  const browser = await chromium.launch({ args: launchArgs() });
+  const browser = await chromium.launch({ args: launchArgs(log) });
   const t0 = Date.now();
   const files = [];
   try {

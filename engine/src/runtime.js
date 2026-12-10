@@ -24,6 +24,7 @@ const VIRTUAL_RUNTIME = String.raw`
 (function () {
   if (window.__RK__) return;
   var realSetTimeout = window.setTimeout.bind(window);
+  var realClearTimeout = window.clearTimeout.bind(window);
   var RK = window.__RK__ = {
     time: 0,
     fps: 30,
@@ -205,7 +206,61 @@ const VIRTUAL_RUNTIME = String.raw`
     } catch (e) {}
   }
 
-  /* ---- v5 frame-exact <video> sync (with data-rk-start offsets) ---- */
+  /* ---- v8 frame-exact <video> sync (per-element closure, no var leak) ---- */
+  function computeVideoTarget(el, local) {
+    var d = el.duration;
+    if (isFinite(d) && d > 0) {
+      return el.loop
+        ? (local >= 0 ? (local % d) : (d - ((-local) % d)))
+        : (local < 0 ? 0 : Math.min(local, Math.max(0, d - 0.001)));
+    }
+    return Math.max(0, local);
+  }
+  function seekOneVideo(el, local) {
+    try { if (!el.paused) el.pause(); } catch (e) {}
+    var target = computeVideoTarget(el, local);
+    if (Math.abs((el.currentTime || 0) - target) <= 0.002 && (el.readyState || 0) >= 2) {
+      return null;
+    }
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = null;
+      var cleanup = function () {
+        el.removeEventListener('seeked', onDone);
+        el.removeEventListener('error', onDone);
+        el.removeEventListener('loadedmetadata', onMeta);
+        if (timer) { try { realClearTimeout(timer); } catch (e) {} timer = null; }
+      };
+      var onDone = function () {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve();
+      };
+      var doSeek = function () {
+        if (done) return;
+        var tgt = computeVideoTarget(el, local);
+        if (Math.abs((el.currentTime || 0) - tgt) <= 0.002) {
+          onDone();
+          return;
+        }
+        try {
+          el.currentTime = tgt;
+        } catch (e) {
+          onDone();
+        }
+      };
+      var onMeta = function () { doSeek(); };
+      el.addEventListener('seeked', onDone);
+      el.addEventListener('error', onDone);
+      timer = realSetTimeout(onDone, 500);
+      if ((el.readyState || 0) < 1 && !isFinite(el.duration)) {
+        el.addEventListener('loadedmetadata', onMeta);
+      } else {
+        doSeek();
+      }
+    });
+  }
   function setMediaTime(t) {
     var waits = [];
     var els = document.querySelectorAll('video');
@@ -217,34 +272,10 @@ const VIRTUAL_RUNTIME = String.raw`
         var os = el.getAttribute && el.getAttribute('data-rk-start');
         if (os != null && os !== '') off = Number(os) || 0;
       } catch (e) {}
-      var local = t - off;
-      var d = el.duration;
-      var target;
-      if (isFinite(d) && d > 0) {
-        target = el.loop
-          ? (local >= 0 ? (local % d) : (d - ((-local) % d)))
-          : (local < 0 ? 0 : Math.min(local, Math.max(0, d - 0.001)));
-      } else {
-        target = Math.max(0, local);
-      }
-      if (Math.abs((el.currentTime || 0) - target) > 0.002) {
-        try {
-          waits.push(new Promise(function (resolve) {
-            var done = false;
-            var finish = function () {
-              if (done) return;
-              done = true;
-              el.removeEventListener('seeked', finish);
-              resolve();
-            };
-            el.addEventListener('seeked', finish);
-            realSetTimeout(finish, 500);
-          }));
-          el.currentTime = target;
-        } catch (e) {}
-      }
+      var p = seekOneVideo(el, t - off);
+      if (p) waits.push(p);
     }
-    return Promise.all(waits);
+    return waits.length ? Promise.all(waits) : Promise.resolve();
   }
 
   RK.setTime = function (t) {

@@ -315,7 +315,28 @@ window.RKStudio = (function () {
 
   function applyT(t) {
     const win = document.getElementById('pvFrame2').contentWindow;
-    if (win && win.__RK__) { try { win.__RK__.setTime(t); } catch (e) {} }
+    if (win && win.__RK__) {
+      if (pvState.applying) {
+        pvState.pendingT = t;
+      } else {
+        pvState.applying = true;
+        let p = null;
+        try { p = win.__RK__.setTime(t); } catch (e) { pvState.applying = false; }
+        if (p && typeof p.then === 'function') {
+          const guard = setTimeout(() => {
+            pvState.applying = false;
+            if (pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
+          }, 600);
+          p.then(() => {}, () => {}).finally(() => {
+            clearTimeout(guard);
+            pvState.applying = false;
+            if (pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
+          });
+        } else {
+          pvState.applying = false;
+        }
+      }
+    }
     if (window.RK_STUDIO_TIME_CHANGE) { try { window.RK_STUDIO_TIME_CHANGE(t, pvState.dur); } catch (e) {} }
   }
   function seek(t) { pvState.t = Math.max(0, Math.min(t, pvState.dur)); applyT(pvState.t); paint(); }
@@ -330,7 +351,7 @@ window.RKStudio = (function () {
   function fmt(t) { const m = Math.floor(t / 60); const s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
 
   function tick(now) {
-    const dt = pvState.lastRAF ? (now - pvState.lastRAF) / 1000 : 0;
+    const dt = pvState.lastRAF ? Math.min(0.1, Math.max(0, (now - pvState.lastRAF) / 1000)) : 0;
     pvState.lastRAF = now;
     if (pvState.playing) {
       pvState.t = Math.min(pvState.dur, pvState.t + dt);
