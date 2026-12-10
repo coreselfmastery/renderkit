@@ -1,9 +1,9 @@
 {
   "id": "rk-v7-live-reel",
   "stage": "capture",
-  "percent": 50,
-  "updatedAt": "2026-12-10T16:33:17.220Z",
-  "framesDone": 888,
+  "percent": 75,
+  "updatedAt": "2026-12-10T16:34:14.983Z",
+  "framesDone": 1530,
   "framesTotal": 1800,
-  "minutesRendered": 29.6
+  "minutesRendered": 51
 }
