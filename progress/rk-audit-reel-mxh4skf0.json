@@ -2,10 +2,18 @@
   "id": "rk-audit-reel-mxh4skf0",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:45:40.668Z",
+  "updatedAt": "2026-12-10T05:46:15Z",
   "framesDone": 701,
   "framesTotal": 900,
   "minutesRendered": 23.4,
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-audit-reel-mxh4skf0"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/rk-audit-reel-mxh4skf0.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/neon-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/rk-audit-reel-mxh4skf0-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-audit-reel-mxh4skf0",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-audit-reel-mxh4skf0/rk-audit-reel-mxh4skf0.mp4"
 }
