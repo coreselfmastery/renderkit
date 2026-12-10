@@ -1,8 +1,9 @@
 {
   "id": "fin-02-rule-of-72-mxh5k41v",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T06:05:51.207Z",
+  "percent": 20,
+  "updatedAt": "2026-12-10T06:05:55.285Z",
+  "framesDone": 29,
   "framesTotal": 450,
-  "note": "Chromium frame capture"
+  "minutesRendered": 1
 }
