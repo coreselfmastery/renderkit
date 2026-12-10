@@ -1,0 +1,123 @@
+{
+  "id": "rk-v6r-02-deepwork",
+  "notes": "Deep Work — focus timer · breathing ring (v6 reel pack 2/10)",
+  "duration": 10,
+  "background": "#071023",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "stems": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "minimal",
+      "title": "DEEP WORK"
+    }
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-02-deepwork/.media/sfx-bgm-lofi.wav",
+        "start": 0,
+        "volume": 0.4,
+        "loop": true,
+        "__synth": "lofi"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-02-deepwork/.media/sfx-sfx-tick.wav",
+        "at": 0.6,
+        "volume": 0.25,
+        "__synth": "tick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-02-deepwork/.media/sfx-sfx-bell.wav",
+        "at": 4.9,
+        "volume": 0.4,
+        "__synth": "bell"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v6r-02-deepwork/.media/sfx-sfx-sparkle.wav",
+        "at": 9.2,
+        "volume": 0.3,
+        "__synth": "sparkle"
+      }
+    ]
+  },
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.6,
+      "text": "one task. one tab."
+    },
+    {
+      "start": 3,
+      "end": 5.4,
+      "text": "fifty minutes of nothing else."
+    },
+    {
+      "start": 5.8,
+      "end": 8.4,
+      "text": "that's the whole trick."
+    },
+    {
+      "start": 8.6,
+      "end": 9.8,
+      "text": "deep work."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.04
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v6r-02-deepwork.json",
+  "htmlOmitted": true,
+  "htmlBytes": 3814,
+  "status": "rendered",
+  "renderedAt": "2026-12-10T13:09:57.169Z",
+  "runId": 48553001627,
+  "release": {
+    "tag": "rk-rk-v6r-02-deepwork",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-02-deepwork",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/minimal-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-02-deepwork/rk-v6r-02-deepwork.vtt"
+  ],
+  "qa": {
+    "ok": false,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 1633309,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 91.9,
+      "blackPct": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
