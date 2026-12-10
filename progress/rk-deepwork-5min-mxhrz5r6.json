@@ -1,9 +1,7 @@
 {
   "id": "rk-deepwork-5min-mxhrz5r6",
-  "stage": "capture",
-  "percent": 75,
-  "updatedAt": "2026-12-10T16:41:31.586Z",
-  "framesDone": 6120,
-  "framesTotal": 7200,
-  "minutesRendered": 255
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-10T16:42:15.213Z",
+  "note": "FFmpeg mix + encode"
 }
