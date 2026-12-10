@@ -2,8 +2,16 @@
   "id": "rk-v3-09-nike35",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:36:15.526Z",
+  "updatedAt": "2026-12-10T05:41:34Z",
   "note": "resolving timeline media (stock/AI/images/videos)",
-  "downloads": [],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-09-nike35"
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/rk-v3-09-nike35.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/clean-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/rk-v3-09-nike35-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-09-nike35",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-09-nike35/rk-v3-09-nike35.mp4"
 }
