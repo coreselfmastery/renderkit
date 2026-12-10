@@ -1,8 +1,9 @@
 {
   "id": "rk-v6-launch-reel",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-10T11:06:08.907Z",
+  "percent": 25,
+  "updatedAt": "2026-12-10T11:06:25.967Z",
+  "framesDone": 245,
   "framesTotal": 1800,
-  "note": "Chromium frame capture"
+  "minutesRendered": 8.2
 }
