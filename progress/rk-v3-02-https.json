@@ -1,7 +1,8 @@
 {
   "id": "rk-v3-02-https",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-10T05:33:28.266Z",
-  "note": "timeline compiled"
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-10T05:33:29.542Z",
+  "framesTotal": 840,
+  "note": "Chromium frame capture"
 }
