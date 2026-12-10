@@ -1,7 +1,9 @@
 {
   "id": "rk-v3-06-arkhipov",
-  "stage": "media",
-  "percent": 5,
-  "updatedAt": "2026-12-10T05:33:30.164Z",
-  "note": "resolving timeline media (stock/AI/images/videos)"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T05:35:58.753Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-06-arkhipov"
 }
