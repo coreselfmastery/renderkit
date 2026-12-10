@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://coreselfmastery.github.io/renderkit/schema/job.v5.json",
+  "title": "RenderKit v5 job",
+  "type": "object",
+  "required": ["id", "duration", "html"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "notes": { "type": "string", "maxLength": 200 },
+    "seed": { "type": "number", "minimum": 0 },
+    "duration": { "type": ["number", "string"], "description": "seconds, '1:30', '1m30s', '2m 30s'" },
+    "background": { "type": "string" },
+    "html": { "type": "string" },
+    "htmlUrl": { "type": "string", "format": "uri" },
+    "baseUrl": { "type": "string" },
+    "vars": { "type": "object" },
+    "assets": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "url"], "properties": {
+        "id": { "type": "string" }, "url": { "type": "string", "description": "http(s), data:, or sfx://<name>" } } }
+    },
+    "output": { "type": "object", "properties": {
+      "aspect": { "enum": ["16:9", "9:16", "1:1", "4:5", "3:4", "21:9", "2:1"] },
+      "width": { "type": "integer", "minimum": 16, "maximum": 7680 },
+      "height": { "type": "integer", "minimum": 16, "maximum": 7680 },
+      "resolution": { "enum": ["1080p", "4k"] },
+      "fps": { "enum": [24, 30, 60] },
+      "format": { "enum": ["mp4", "webm", "gif", "mov"] },
+      "codec": { "enum": ["hevc", "prores"] },
+      "transparent": { "type": "boolean" },
+      "supersample": { "enum": [1, 2, true, false] },
+      "subframes": { "enum": [2, 3], "description": "v5 true shutter-blur" },
+      "motionBlur": { "type": "integer", "minimum": 2, "maximum": 16 },
+      "draft": { "type": "boolean", "description": "v5 540p@15fps preview" },
+      "lut": { "type": "string" },
+      "grain": { "type": "integer", "minimum": 0, "maximum": 32 },
+      "chroma": { "type": "integer", "minimum": 0, "maximum": 12 },
+      "vignette": { "type": ["boolean", "string"] },
+      "seamlessLoop": { "type": "number", "minimum": 0, "maximum": 3 },
+      "stems": { "type": "boolean" },
+      "aspects": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "enum": ["16:9", "9:16", "1:1", "4:5", "3:4", "21:9", "2:1"] } },
+      "crf": { "type": "integer" },
+      "qa": { "type": "boolean", "description": "v5 automated QA gate" },
+      "thumbnails": { "type": ["boolean", "object"] }
+    } },
+    "audio": { "type": "object", "properties": {
+      "vo": { "type": "array", "items": { "type": "object", "properties": {
+        "src": { "type": "string" }, "start": { "type": "number" }, "end": { "type": "number" },
+        "volume": { "type": "number" }, "fadeIn": { "type": "number" }, "fadeOut": { "type": "number" },
+        "fx": { "enum": ["studio", "podcast", "phone", "radio", "trailer", "stadium"] },
+        "chain": { "type": "string", "description": "raw FFmpeg filter chain" } } } },
+      "bgm": { "type": "array", "items": { "type": "object", "properties": {
+        "src": { "type": "string" }, "start": { "type": "number" }, "end": { "type": "number" },
+        "volume": { "type": "number" }, "loop": { "type": "boolean" },
+        "fadeIn": { "type": "number" }, "fadeOut": { "type": "number" },
+        "crossfade": { "type": "number", "minimum": 0.1, "maximum": 8 } } } },
+      "sfx": { "type": "array", "items": { "type": "object", "properties": {
+        "src": { "type": "string", "description": "sfx://<name> from the baked pack" },
+        "at": { "type": "number" }, "volume": { "type": "number" },
+        "pan": { "type": "number", "minimum": -1, "maximum": 1 },
+        "pitch": { "type": "number" }, "reverb": { "type": "number" },
+        "lowpass": { "type": "number" } } } },
+      "autoSfx": { "type": "object", "properties": {
+        "src": { "type": "string" }, "per": { "enum": ["word", "caption"] },
+        "volume": { "type": "number" }, "pan": { "type": "number" } } },
+      "duck": { "type": "object", "properties": {
+        "enabled": { "type": "boolean" }, "lookahead": { "type": "number" },
+        "amount": { "type": "number" }, "threshold": { "type": "number" },
+        "attack": { "type": "number" }, "release": { "type": "number" } } },
+      "voFx": { "enum": ["studio", "podcast", "phone", "radio", "trailer", "stadium"] },
+      "voChain": { "type": "string" },
+      "pageVolume": { "type": "number" }
+    } },
+    "captions": { "type": "array", "items": { "type": "object", "required": ["start", "end", "text"], "properties": {
+      "start": { "type": "number" }, "end": { "type": "number" }, "text": { "type": "string" },
+      "emphasis": { "type": "boolean" },
+      "words": { "type": "array", "items": { "type": "object", "required": ["word", "start"], "properties": {
+        "word": { "type": "string" }, "start": { "type": "number" }, "end": { "type": "number" },
+        "emphasis": { "type": "boolean" }, "color": { "type": "string" } } } } } } },
+    "words": { "type": "array", "description": "v5 flat word track (TTS/Whisper timestamps)",
+      "items": { "type": "object", "required": ["word", "start", "end"], "properties": {
+        "word": { "type": "string" }, "start": { "type": "number" }, "end": { "type": "number" },
+        "emphasis": { "type": "boolean" }, "color": { "type": "string" } } } },
+    "captionsStyle": { "type": "object", "properties": {
+      "position": { "enum": ["bottom", "top", "center"] }, "size": { "type": "number" },
+      "color": { "type": "string" }, "background": { "type": "string" },
+      "family": { "type": "string" }, "weight": { "type": "number" }, "inset": { "type": "number" },
+      "words": { "type": "boolean" },
+      "styleMode": { "enum": ["hormozi-pop", "karaoke-fill", "highlight-pill", "typewriter", "blur-reveal", "shake", "pop"] },
+      "emphasisColor": { "type": "string" }, "fillColor": { "type": "string" },
+      "pillColor": { "type": "string" }, "pillText": { "type": "string" } } },
+    "captionsTracks": { "type": "array", "description": "v5 simultaneous tracks (top pill, subtitles, callouts)",
+      "items": { "type": "object", "required": ["captions"], "properties": {
+        "position": { "enum": ["bottom", "top", "center"] }, "captions": { "type": "array" },
+        "size": { "type": "number" }, "color": { "type": "string" }, "mode": { "type": "string" } } } },
+    "layers": { "type": "array", "items": { "type": "object", "required": ["src"], "properties": {
+      "type": { "enum": ["video", "image"] }, "src": { "type": "string" },
+      "start": { "type": "number" }, "end": { "type": "number" },
+      "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+      "fit": { "enum": ["cover", "contain"] }, "opacity": { "type": "number" },
+      "ss": { "type": "number" }, "speed": { "type": "number", "minimum": 0.25, "maximum": 4 },
+      "blendMode": { "enum": ["screen", "add", "multiply", "overlay", "softlight", "hardlight", "colordodge", "lighten", "darken", "difference", "exclusion", "normal"] },
+      "chromaKey": { "type": ["string", "object"] },
+      "kenBurns": { "type": ["string", "object"] },
+      "cornerRadius": { "type": "number" }, "circle": { "type": "boolean" },
+      "rotate": { "type": "number" }, "muted": { "type": "boolean" },
+      "keyframes": { "type": "array", "items": { "type": "object", "properties": {
+        "t": { "type": "number" }, "x": { "type": "number" }, "y": { "type": "number" },
+        "rotate": { "type": "number" }, "opacity": { "type": "number" } } } } } },
+    "webhook": { "type": "string", "format": "uri" },
+    "webhookSecret": { "type": "string" },
+    "publish": { "type": "object", "properties": {
+      "r2": { "type": "object" }, "s3": { "type": "object" }, "gdrive": { "type": "object" } } },
+    "engine": { "type": "object", "properties": {
+      "workers": { "type": "integer", "minimum": 1, "maximum": 8 },
+      "pipe": { "type": "boolean" }, "skipPreflight": { "type": "boolean" },
+      "chunked": { "type": "integer", "minimum": 2, "maximum": 10,
+        "description": "v5: split long-form across N parallel runners (>=10 min jobs)" } } },
+    "watermark": { "type": "object" }
+  }
+}

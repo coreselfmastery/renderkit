@@ -2,7 +2,9 @@
 
 /**
  * assets.js — src resolution, download and ffprobe (shared by compose + media).
- * (unchanged from v3 — kept identical so v4 is a drop-in)
+ * v5: sfx://<name> resolves to the baked studio pack at /opt/rk-sfx/<name>.wav
+ * (80-150 synthesized foley sounds baked into the runner image — instant,
+ * zero downloads, zero 404s).
  */
 
 const fs = require('fs');
@@ -10,6 +12,21 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const MAX_ASSET_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
+const RK_SFX_DIR = '/opt/rk-sfx';
+
+/** v5: resolve sfx://names to baked pack files (returns local path or null). */
+function resolveSfxUrl(url) {
+  const m = /^sfx:\/\/([a-z0-9][a-z0-9-]{0,63})$/i.exec(String(url).trim());
+  if (!m) return null;
+  const name = m[1].toLowerCase();
+  const file = path.join(RK_SFX_DIR, name + '.wav');
+  if (fs.existsSync(file)) return file;
+  const all = fs.existsSync(RK_SFX_DIR) ? fs.readdirSync(RK_SFX_DIR).filter((f) => /^\.(wav|mp3|ogg)$/i.test(f)) : [];
+  const fuzzy = all.find((f) => f.replace(/\.[^.]+$/, '').toLowerCase().startsWith(name)) || null;
+  if (fuzzy) return path.join(RK_SFX_DIR, fuzzy);
+  throw new Error('sfx://"' + name + '" not in the baked pack (' + all.length + ' sounds) — list: ' +
+    all.slice(0, 40).map((f) => f.replace(/\.[^.]+$/, '')).join(', '));
+}
 
 function probe(file) {
   const r = spawnSync('ffprobe', [
@@ -40,6 +57,11 @@ function resolveSrc(src, job) {
 
 async function downloadAsset(src, tmpDir, jobDir, job) {
   const url = resolveSrc(src, job);
+  // v5: baked studio SFX pack (sfx://whoosh-whip, sfx://sub-boom, …)
+  if (/^sfx:\/\//i.test(url)) {
+    const local = resolveSfxUrl(url);
+    if (local) return local;
+  }
   if (url.startsWith('data:')) {
     const m = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(url);
     if (!m) throw new Error('bad data: URL');
@@ -78,4 +100,4 @@ async function downloadAsset(src, tmpDir, jobDir, job) {
   return hit;
 }
 
-module.exports = { probe, resolveSrc, downloadAsset, MAX_ASSET_BYTES };
+module.exports = { probe, resolveSrc, downloadAsset, MAX_ASSET_BYTES, resolveSfxUrl };

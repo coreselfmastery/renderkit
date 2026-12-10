@@ -2,22 +2,23 @@
 'use strict';
 
 /**
- * RenderKit engine CLI — one job in, one finished video out. (v4)
+ * RenderKit engine CLI — one job in, one finished video out. (v5)
  *
  *   node run-job.js --job <path-or-url> [--out DIR] [--frames DIR] [--keep-frames]
  *
  * Stages: load job -> validate -> synth SFX expansion -> timeline prep ->
  * audio DSP bridge (v4) -> media preprocessing (removeBg / ImageMagick /
- * watermark prep) -> 3-frame preflight (v4) -> parallel frame capture
- * (N Chromium workers, piped into per-worker FFmpeg encoders — v4) ->
- * compose with FFmpeg (audio mix + ducking + -14 LUFS mastering + layers +
- * LUT / motion blur / stems / seamless loop + encode) -> thumbnails ->
- * PUBLISH Release per job (v4, inside the worker) -> manifest -> exit 0.
+ * watermark prep) -> 3-frame preflight (v4) + asset probe (v5) -> parallel
+ * frame capture (N Chromium workers, piped into per-worker FFmpeg encoders —
+ * v4; v5: subframe shutter blur + draft mode) -> compose with FFmpeg (audio mix
+ * + lookahead ducking + -14 LUFS mastering + layer FX + LUT / motion blur /
+ * stems / seamless loop + encode) -> v5 automated QA gate + contact sheet ->
+ * thumbnails -> PUBLISH Release per job (inside the worker) -> manifest.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { captureFrames, outputSpec, ASPECTS } = require('./src/render');
+const { captureFrames, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
 const { parseDuration, fmtDuration, engineInfo, MIN_DURATION, MAX_DURATION } = require('./src/util');
@@ -27,6 +28,8 @@ const { createProgress } = require('./src/progress');
 const { generateThumbnails } = require('./src/thumbs');
 const { computeAudioDSP } = require('./src/audio-dsp');
 const { publishJob } = require('./src/publish');
+const { runQa } = require('./src/qa');
+const { VO_FX } = require('./src/compose');
 
 function parseArgs(argv) {
   const out = {};
@@ -74,9 +77,15 @@ function validate(job) {
     if (o.motionBlur != null) need(Number(o.motionBlur) >= 2 && Number(o.motionBlur) <= 16, 'output.motionBlur: 2..16 (shutter frames)');
     if (o.supersample != null) need([1, 2, true, false].includes(o.supersample), 'output.supersample: 1 | 2');
     if (Array.isArray(o.aspects)) {
-      need(o.aspects.length >= 2 && o.aspects.length <= 3, 'output.aspects: 2..3 of 16:9 | 9:16 | 1:1 | 4:5');
+      need(o.aspects.length >= 2 && o.aspects.length <= 4, 'output.aspects: 2..4 of 16:9 | 9:16 | 1:1 | 4:5');
       o.aspects.forEach((a) => need(ASPECTS.includes(a), 'output.aspects entry must be a known aspect: ' + ASPECTS.join(' | ')));
     }
+    if (o.subframes != null) need([2, 3].includes(Number(o.subframes)), 'output.subframes: 2 | 3 (sub-exposure shutter blur)');
+    if (o.draft != null) need(o.draft === true || o.draft === false, 'output.draft: boolean (540p @ 15fps fast preview)');
+    if (o.codec != null) need(['hevc', 'prores', undefined].includes(o.codec), 'output.codec: hevc | prores (default: h264)');
+    if (o.grain != null) need(Number(o.grain) >= 0 && Number(o.grain) <= 32, 'output.grain: 0..32');
+    if (o.chroma != null) need(Number(o.chroma) >= 0 && Number(o.chroma) <= 12, 'output.chroma: 0..12 px');
+    if (job.seed != null) need(Number.isFinite(Number(job.seed)) && job.seed >= 0, 'seed: non-negative number (deterministic re-renders)');
     let d = null;
     try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s"…)'); }
     if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 1 hour; minutes are fine: "2:30" = 2m 30s)');
@@ -91,6 +100,17 @@ function validate(job) {
     }
     if (job.audio && job.audio.autoSfx && job.audio.autoSfx.src) {
       need(['word', 'caption', undefined].includes(job.audio.autoSfx.per), 'audio.autoSfx.per: word | caption');
+    }
+    const VO_FX_KEYS = Object.keys(VO_FX).concat(['studio', 'podcast', 'phone', 'radio', 'trailer', 'stadium']);
+    for (const t of (job.audio && job.audio.vo) || []) {
+      if (t.fx) need(VO_FX_KEYS.includes(String(t.fx)), 'audio.vo[].fx: one of ' + VO_FX_KEYS.join(' | '));
+    }
+    for (const t of (job.audio && job.audio.bgm) || []) {
+      if (t.end != null) need(Number(t.end) > (Number(t.start) || 0), 'audio.bgm[].end must be > start');
+      if (t.crossfade != null) need(Number(t.crossfade) >= 0.1 && Number(t.crossfade) <= 8, 'audio.bgm[].crossfade: 0.1..8 seconds');
+    }
+    if (Array.isArray(job.words)) {
+      job.words.forEach((w) => need(w && typeof w.word === 'string' && Number.isFinite(Number(w.start)) && Number.isFinite(Number(w.end)), 'words[]: every entry needs {word, start, end}'));
     }
     if (job.webhook != null) {
       need(/^https?:\/\//i.test(String(job.webhook)), 'webhook: must be an http(s) URL');
@@ -136,7 +156,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v4 — job ' + id + ' (' + spec.format + ', ' + fmtDuration(dur) + ')');
+    log('RenderKit v5 — job ' + id + ' (' + spec.format + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -154,15 +174,41 @@ async function main() {
 
     // ---- stage (v4): deterministic audio DSP bridge -------------------
     const audioDSP = await computeAudioDSP({ job, dur, fps: spec.fps, jobDir, log });
+    const sfxNames = listSfxNames();
+    if (sfxNames.length) log('sfx pack: ' + sfxNames.length + ' baked studio sounds available (sfx://<name>)');
     const extra = {
       audio: audioDSP,
-      viewport: null // filled per-aspect below
+      viewport: null, // filled per-aspect below
+      sfxNames
     };
 
     // ---- stage: media preprocessing (removeBg / ImageMagick / watermark prep)
     const replacements = await preprocessJobMedia({ job, tmpDir: mediaDir, jobDir, log });
     applyMediaReplacements(job, replacements);
 
+    // ---- v5 chunked long-form: this worker renders ONE slice only ---------
+    // (stitch.js in the workflow concats all slices + composes + publishes)
+    if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
+      job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
+      const info0 = engineInfo();
+      log('RenderKit v5 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      const framesDir0 = path.join(outDir, '.frames');
+      const cap0 = await captureFrames({ job, framesDir: framesDir0, log, outDir, extra });
+      const seg0 = (cap0.segments || [])[0];
+      if (!seg0) throw new Error('chunk produced no segment');
+      fs.writeFileSync(path.join(outDir, 'chunk.json'), JSON.stringify({
+        id, chunk: job.__slice.i, chunks: job.__slice.n,
+        seg: path.basename(seg0), fps: cap0.fps,
+        duration: cap0.duration, total: cap0.total,
+        width: cap0.spec.width, height: cap0.spec.height, spec: cap0.spec
+      }, null, 2));
+      if (job.__pageAudio && fs.existsSync(job.__pageAudio)) {
+        fs.copyFileSync(job.__pageAudio, path.join(outDir, 'page-audio.wav'));
+      }
+      log('chunk done: ' + path.basename(seg0) + ' (stitch job will finalize)');
+      result = { id, status: 'chunk', chunk: job.__slice.i, chunks: job.__slice.n, seg: path.basename(seg0) };
+      // chunk workers never publish/finish the job itself
+    } else {
     // ---- the render pipeline, once per aspect (multi-aspect aware) -----
     const aspects = (Array.isArray(job.output.aspects) && job.output.aspects.length > 1)
       ? job.output.aspects.filter((a, i, arr) => arr.indexOf(a) === i).slice(0, 3)
@@ -208,9 +254,17 @@ async function main() {
         W: runSpec.width, H: runSpec.height,
         dur: cap.duration, fps: cap.fps, log, workers: cap.workers, capture: cap
       });
+
+      // ---- stage (v5): automated QA gate + contact sheet -----------------
+      let qa = null;
+      if (out.qa !== false) {
+        await prog.report('qa', { percent: 90, note: 'v5 quality gate (frozen/black/duration/audio + contact sheet)' });
+        qa = runQa({ video: outPath, dur: cap.duration, fps: cap.fps, outDir, log });
+        log('qa gate: ' + (qa.ok ? 'PASS' : 'FAIL') + ' — ' + JSON.stringify(qa.checks).slice(0, 240));
+      }
       outputs.push({
         file: path.basename(outPath), outPath, spec: runSpec,
-        capture: cap, stems: (res && res.stems) || []
+        capture: cap, stems: (res && res.stems) || [], qa
       });
 
       // poster: first frame of a segment (pipe) or first frames file (disk)
@@ -256,7 +310,8 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v4',
+      engine: 'RenderKit v5',
+      qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,
         bytes: size,
@@ -290,7 +345,9 @@ async function main() {
         timeline: job.timeline ? true : undefined,
         sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0,
         audioDSP: extra.audio ? true : undefined,
-        preflight: 'ok'
+        sfxPack: (extra.sfxNames || []).length || undefined,
+        preflight: 'ok',
+        qa: (outputs[0] && outputs[0].qa) ? (outputs[0].qa.ok ? 'pass' : 'fail') : undefined
       },
       jobTitle: job.notes || job.id
     }, null, 2));
@@ -300,7 +357,7 @@ async function main() {
     if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
       await prog.report('publish', { percent: 97, note: 'publishing public release' });
       try {
-        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log });
+        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log, qa: (outputs[0] && outputs[0].qa) || null });
       } catch (e) {
         log('publish: failed (finalize will fall back) — ' + e.message);
       }
@@ -318,6 +375,7 @@ async function main() {
         ((Date.now() - t0) / 1000).toFixed(1) + 's total (' + main.capture.workers + ' capture worker(s)' +
         (release ? ', published' : '') + ')');
     await prog.report('done', { percent: 100, note: 'rendered OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), download: release ? release.downloads[0] : undefined });
+    } // end full-pipeline else (non-chunked path)
   } catch (e) {
     result = { id, status: 'error', error: String((e && e.message) || e) };
     log('FAILED: ' + result.error);
@@ -326,7 +384,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, 'result.json'), JSON.stringify(result, null, 2));
   }
 
-  if (result.status !== 'ok') {
+  if (result.status !== 'ok' && result.status !== 'chunk') {
     console.error(JSON.stringify(result));
     process.exit(1);
   }

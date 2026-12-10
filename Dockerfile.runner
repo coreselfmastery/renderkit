@@ -1,19 +1,25 @@
-# RenderKit v4 pre-baked runner image
+# RenderKit v5 pre-baked runner image
 #
-#   ghcr.io/<owner>/renderkit-v4:main
+#   ghcr.io/<owner>/renderkit-v5:main
 #
 # Everything a render needs, in one layer:
 #   - Playwright image base (Node 22 + Chromium + OS libs, browsers at /ms-playwright)
-#   - engine/node_modules (playwright 1.57.0 pinned by engine/package-lock.json —
-#     must equal the image tag below)
+#   - engine/node_modules (pinned by engine/package-lock.json)
 #   - ffmpeg + ffprobe, ImageMagick, unzip, git
-#   - top Google Fonts installed system-wide (TTF) — the engine serves them
-#     locally via the fonts.gstatic.com interception: zero CDN latency
-#   - three.min.js / gsap.min.js / d3.min.js pinned in /opt/rk-libs — pages
-#     loading them from any CDN get the local copy
+#   - top Google Fonts (incl. Arabic + Devanagari) installed system-wide (TTF)
+#     — the engine serves them locally via the fonts.gstatic.com interception
+#   - /opt/rk-libs — the v5 creative arsenal (zero CDN delay):
+#     three + three.module + examples, gsap, d3, pixi.js, p5, matter.js,
+#     lottie-web, rough.js, echarts, opentype.js, katex (+css+fonts), prism,
+#     mermaid, preact + htm, flubber, tone.js, tsparticles, topojson,
+#     offline Tailwind Play runtime
+#   - /opt/rk-geo — world/countries GeoJSON (Vox-style map zooms, no map APIs)
+#   - /opt/rk-hdri — 3 generated studio-light HDRIs (metallic/glass look good)
+#   - /opt/rk-emoji/twemoji — Twitter emoji pack (sharp at 4K)
+#   - /opt/rk-sfx — 90+ synthesized studio foley WAVs (sfx://<name>)
 #
 # Result: `container:` in render.yml — runner startup drops from ~60s of
-# npm ci + playwright install + apt-get to ~5s.
+# npm ci + playwright install + apt-get + CDN fetches to ~5s.
 
 FROM mcr.microsoft.com/playwright:v1.57.0-noble
 
@@ -31,7 +37,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
       ffmpeg imagemagick unzip curl ca-certificates fontconfig git && \
     rm -rf /var/lib/apt/lists/*
 
-# ---- top creative Google Fonts (TTF, fc-indexed) ---------------------------
+# ---- top creative Google Fonts + v5 international (TTF, fc-indexed) --------
 # plain curl UA -> Google returns TTF urls (fontconfig cannot index woff2;
 # the engine's gstatic interception reads via fc-match, so TTF is required)
 RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
@@ -42,7 +48,12 @@ RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
                "Lato:wght@700;900" "Anton" "Lexend:wght@700" "Space+Grotesk:wght@500;700" \
                "DM+Sans:wght@400;700" "Manrope:wght@700;800" "Source+Sans+3:wght@400;700" \
                "Noto+Sans:wght@400;700;900" "Noto+Serif:wght@400;700;900" \
-               "Noto+Sans+SC:wght@400;700;900"; do \
+               "Noto+Sans+SC:wght@400;700;900" \
+               "Noto+Sans+Arabic:wght@400;700;900" \
+               "Noto+Sans+Devanagari:wght@400;700;900" \
+               "Noto+Sans+Bengali:wght@400;700" "Noto+Sans+Thai:wght@400;700" \
+               "Noto+Sans+Hebrew:wght@400;700" "Noto+Sans+JP:wght@400;700" \
+               "Noto+Sans+KR:wght@400;700"; do \
       css=$(curl -sfL "https://fonts.googleapis.com/css2?family=${fam}" || true); \
       if [ -n "$css" ]; then \
         echo "$css" | grep -oE 'https://fonts\.gstatic\.com/[^) ]+' | sort -u | while read -r u; do \
@@ -52,12 +63,92 @@ RUN mkdir -p /usr/local/share/fonts/rk && cd /usr/local/share/fonts/rk && \
     done; \
     fc-cache -f >/dev/null 2>&1 || true
 
-# ---- pinned creative libraries --------------------------------------------
-RUN mkdir -p /opt/rk-libs && cd /opt/rk-libs && \
-    curl -sfL -o three.min.js  https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js || true; \
-    curl -sfL -o three.module.js https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js || true; \
-    curl -sfL -o gsap.min.js   https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js || true; \
-    curl -sfL -o d3.min.js     https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js || true; \
+# ---- the v5 creative arsenal — pinned JS libraries -------------------------
+RUN mkdir -p /opt/rk-libs /opt/rk-libs/three-examples /opt/rk-geo /opt/rk-hdri /opt/rk-emoji && cd /opt/rk-libs && \
+    curl -sfL -o three.min.js       https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js || true; \
+    curl -sfL -o three.module.js    https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js || true; \
+    curl -sfL -o gsap.min.js        https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js || true; \
+    curl -sfL -o d3.min.js          https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js || true; \
+    curl -sfL -o pixi.min.js        https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js || true; \
+    curl -sfL -o p5.min.js          https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js || true; \
+    curl -sfL -o matter.min.js      https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js || true; \
+    curl -sfL -o lottie.min.js      https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js || true; \
+    curl -sfL -o rough.min.js       https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js || true; \
+    curl -sfL -o echarts.min.js     https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js || true; \
+    curl -sfL -o opentype.min.js    https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js || true; \
+    curl -sfL -o katex.min.js       https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js || true; \
+    curl -sfL -o katex.min.css      https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css || true; \
+    curl -sfL -o prism.min.js       https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js || true; \
+    curl -sfL -o prism-default.css  https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css || true; \
+    curl -sfL -o mermaid.min.js     https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js || true; \
+    curl -sfL -o preact.min.js      https://cdn.jsdelivr.net/npm/preact@10.22.1/dist/preact.min.js || true; \
+    curl -sfL -o htm.min.js         https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js || true; \
+    curl -sfL -o flubber.min.js     https://cdn.jsdelivr.net/npm/flubber@0.4.2/lib/flubber.umd.js || true; \
+    curl -sfL -o tone.min.js        https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js || true; \
+    curl -sfL -o topojson.min.js    https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js || true; \
+    curl -sfL -o tsparticles.min.js https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js || true; \
+    curl -sfL -o tailwind.js        https://cdn.tailwindcss.com/3.4.16 || true; \
+    mkdir -p katex-fonts && cd katex-fonts && \
+    curl -sfL https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/ -o /dev/null || true; \
+    for f in KaTeX_Main-Regular KaTeX_Main-Bold KaTeX_Main-Italic KaTeX_Math-Italic KaTeX_Size1-Regular KaTeX_Size2-Regular KaTeX_AMS-Regular; do \
+      curl -sfL -o "${f}.woff2" "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/${f}.woff2" || true; \
+    done; \
+    cd /opt/rk-libs && \
+    for g in json python javascript css bash c cpp java go rust; do \
+      curl -sfL -o "prism-${g}.min.js" "https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-${g}.min.js" || true; \
+    done; \
     ls -la
+
+# ---- three.js example modules (GLTFLoader, DRACO, EffectComposer, bloom…) ----
+RUN cd /opt/rk-libs/three-examples && \
+    for f in GLTFLoader.js DRACOLoader.js EffectComposer.js RenderPass.js \
+             ShaderPass.js Pass.js CopyShader.js UnrealBloomPass.js \
+             LuminosityHighPassShader.js MeshSurfaceSampler.js \
+             OrbitControls.js RectAreaLightHelper.js RoomEnvironment.js; do \
+      curl -sfL -o "$f" "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/${f}" || true; \
+    done; ls -la
+
+# ---- offline geo data (Vox-style map zooms without map APIs) --------------
+RUN cd /opt/rk-geo && \
+    curl -sfL -o world-110m.json  https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/world-110m.json || true; \
+    curl -sfL -o countries-110m.json https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json || true; \
+    curl -sfL -o land-110m.json   https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json || true; \
+    curl -sfL -o world-50m.json   https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/world-50m.json || true; \
+    ls -la
+
+# ---- studio HDRI light maps (generated with ImageMagick — radiance .hdr) ----
+RUN cd /opt/rk-hdri && \
+    magick -size 1024x512 gradient:gray60-gray95 -rotate 0 +level 15%,90% -colorspace Gray \
+      -define quantum:format=floating-point -depth 32 gray:studio-grey.hdr 2>/dev/null || \
+    convert -size 1024x512 gradient:gray60-gray95 +level 15%,90% -colorspace Gray \
+      -define quantum:format=floating-point -depth 32 gray:studio-grey.hdr 2>/dev/null || true; \
+    magick -size 1024x512 gradient: \
+      'rgb(255,214,170)-rgb(120,140,200)' -define quantum:format=floating-point -depth 32 \
+      srgb:warm-sunset.hdr 2>/dev/null || \
+    convert -size 1024x512 gradient:'rgb(255,214,170)-rgb(120,140,200)' \
+      -define quantum:format=floating-point -depth 32 srgb:warm-sunset.hdr 2>/dev/null || true; \
+    magick -size 1024x512 gradient:'rgb(170,200,255)-rgb(20,30,60)' \
+      -define quantum:format=floating-point -depth 32 srgb:cool-blue.hdr 2>/dev/null || \
+    convert -size 1024x512 gradient:'rgb(170,200,255)-rgb(20,30,60)' \
+      -define quantum:format=floating-point -depth 32 srgb:cool-blue.hdr 2>/dev/null || true; \
+    ls -la || true
+
+# ---- Twemoji pack (Apple/Twitter-sharp emoji at 4K) -------------------------
+RUN cd /opt/rk-emoji && \
+    curl -sfL https://github.com/twitter/twemoji/archive/refs/tags/v14.0.2.tar.gz -o tw.tar.gz || true; \
+    if [ -f tw.tar.gz ]; then \
+      tar -xzf tw.tar.gz --strip-components=2 -C . twemoji-14.0.2/assets/svg 2>/dev/null || \
+      tar -xzf tw.tar.gz && mv twemoji-14.0.2/assets/svg ./svg; \
+    fi; \
+    mkdir -p /opt/rk-libs/twemoji && \
+    if [ -d svg ]; then cp svg/1f5*.svg svg/26*.svg /opt/rk-libs/twemoji/ 2>/dev/null || true; \
+      cp -r svg /opt/rk-emoji/svg 2>/dev/null || true; \
+      for f in /opt/rk-emoji/svg/*.svg; do :; done; \
+    fi; \
+    rm -f tw.tar.gz; ls | head -3; ls svg 2>/dev/null | wc -l
+
+# ---- the v5 studio SFX pack (90+ synthesized foley WAVs) -------------------
+COPY sfx-pack/ /opt/rk-sfx/
+RUN ls /opt/rk-sfx | wc -l
 
 WORKDIR /workspace

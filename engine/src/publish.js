@@ -1,30 +1,25 @@
 'use strict';
 
 /**
- * publish.js — RenderKit v4: per-job GitHub Release upload, run INSIDE each
+ * publish.js — RenderKit v5: per-job GitHub Release upload, run INSIDE each
  * parallel render worker the moment the MP4 finishes.
  *
- * v3 bottleneck: all 10 renders finished, then finalize.js spent ~90s
- * sequentially downloading artifact zips and creating releases one by one.
- * v4: every worker publishes its own Release immediately when its file is
- * done — a 20-video batch saves ~90+ seconds, and `downloads` in
- * done/<id>.json is populated by the job that actually rendered it.
- *
- * Also does:
- *   - done/<id>.json with release URLs + heavy `html` stripped (keeps the
- *     main git history lean — clone stays fast after 1000+ scenes)
- *   - removes queue/<id>.json
- *   - final progress/<id>.json state (agents poll this)
- *   - optional completion webhook: job.webhook -> POST {id, status, mp4Url,
- *     thumbUrls, srtUrl, renderSeconds}
+ * v5 additions:
+ *   - S3 / Cloudflare R2 upload (pure-Node SigV4, zero deps) for huge
+ *     4K / ProRes / long-form exports over the 2 GB release limit
+ *   - HMAC-SHA256 signed webhooks (X-RK-Signature) for Z.ai pipelines
+ *   - QA report embedded into the Release body + done/<id>.json
+ *   - contact-sheet.jpg uploaded alongside the video
  *
  * Env: RK_PUBLISH_REPO, GITHUB_TOKEN, RK_RUN_ID (all provided by render.yml).
+ * Optional: RK_S3_* / RK_R2_* env vars or job.publish.r2 / job.publish.s3.
  * Every failure here is logged and swallowed — finalize.js still acts as the
  * safety net (artifact + old release path) if this step fails.
  */
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const API = 'https://api.github.com';
 const UPLOADS = 'https://uploads.github.com';
@@ -117,9 +112,19 @@ function slimDone(job, extra) {
   return Object.assign(slim, extra);
 }
 
-async function createReleaseAndUpload({ token, repo, runId, job, outDir, log }) {
+async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa }) {
   const tag = 'rk-' + job.id;
   const notes = (job.notes || job.id).slice(0, 80);
+  const qaLines = (qa && qa.checks)
+    ? ['**QA report (v5 automated gate)**',
+       '- duration: ' + (qa.checks.durationSeconds || '?') + 's (drift ' + (qa.checks.durationDrift || 0) + 's)',
+       '- frozen frames: ' + (qa.checks.frozenPct != null ? qa.checks.frozenPct + '%' : 'n/a') +
+       ' · black frames: ' + (qa.checks.blackPct != null ? qa.checks.blackPct + '%' : 'n/a'),
+       '- audio peak: ' + (qa.checks.audioPeakDb != null ? qa.checks.audioPeakDb + ' dBFS' : 'n/a (silent)') +
+       (qa.checks.audioClipped ? ' · clipped samples: ' + qa.checks.audioClipped : ''),
+       '- status: ' + (qa.ok ? 'PASS' : 'CHECK FAILED — see render.log'),
+       ''].join('\n')
+    : '';
   let rel;
   try {
     rel = await gh(token, '/repos/' + repo + '/releases/tags/' + tag);
@@ -131,8 +136,9 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log }) 
       body: JSON.stringify({
         tag_name: tag,
         name: 'renderkit · ' + notes,
-        body: '**RenderKit v4 render** — job `' + job.id + '`\n\n' +
+        body: '**RenderKit v5 render** — job `' + job.id + '`\n\n' +
           'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
+          (qaLines ? qaLines + '\n' : '') +
           'Public permanent download below — no token needed.\n',
         draft: false,
         prerelease: false
@@ -170,16 +176,87 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log }) 
   return { releaseUrl: rel.html_url, downloads: uploaded, tag };
 }
 
-async function postWebhook(url, payload, log) {
+/* ---------------------------------------------------------------------------
+ * v5 S3 / Cloudflare R2 upload — AWS Signature V4 in pure Node (zero deps).
+ * Works with any S3-compatible endpoint (R2: https://<account>.r2.cloudflarestorage.com).
+ * ------------------------------------------------------------------------- */
+function hmac(key, data) { return crypto.createHmac('sha256', key).update(data).digest(); }
+function sha256hex(data) { return crypto.createHash('sha256').update(data).digest('hex'); }
+
+async function s3Put({ accessKey, secretKey, endpoint, bucket, region, key, file, log }) {
+  const host = new URL(endpoint).host;
+  const payloadHash = sha256hex(fs.readFileSync(file));
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.[\d]+/g, ''); // 20260110T120000Z
+  const dateStamp = amzDate.slice(0, 8);
+  const canonicalUri = '/' + bucket + '/' + key.split('/').map(encodeURIComponent).join('/');
+  const canonicalHeaders = 'host:' + host + '\nx-amz-content-sha256:' + payloadHash + '\nx-amz-date:' + amzDate + '\n';
+  const signedHeaders = 'host;x-amz-content-sha256;x-amz-date';
+  const canonicalRequest = ['PUT', canonicalUri, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
+  const scope = dateStamp + '/' + (region || 'auto') + '/s3/aws4_request';
+  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope, sha256hex(canonicalRequest)].join('\n');
+  const kDate = hmac('AWS4' + secretKey, dateStamp);
+  const kRegion = hmac(kDate, region || 'auto');
+  const kService = hmac(kRegion, 's3');
+  const kSigning = hmac(kService, 'aws4_request');
+  const signature = crypto.createHmac('sha256', kSigning).update(stringToSign).digest('hex');
+  const url = 'https://' + host + canonicalUri;
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'AWS4-HMAC-SHA256 Credential=' + accessKey + '/' + scope + ',SignedHeaders=' + signedHeaders + ',Signature=' + signature,
+      'x-amz-content-sha256': payloadHash,
+      'x-amz-date': amzDate,
+      'Content-Type': 'application/octet-stream',
+      'Content-Length': String(fs.statSync(file).size)
+    },
+    body: fs.readFileSync(file),
+    signal: AbortSignal.timeout(300000)
+  });
+  if (!res.ok) throw new Error('S3/R2 upload HTTP ' + res.status + ' — ' + (await res.text().catch(() => '')).slice(0, 200));
+  return url;
+}
+
+async function uploadToR2orS3(job, mediaFile, log) {
+  const cfg = (job.publish && (job.publish.r2 || job.publish.s3)) || null;
+  const envCfg = {
+    endpoint: process.env.RK_R2_ENDPOINT || process.env.RK_S3_ENDPOINT,
+    accessKey: process.env.RK_R2_ACCESS_KEY || process.env.RK_S3_ACCESS_KEY || process.env.RK_S3_ACCESS_KEY_ID,
+    secretKey: process.env.RK_R2_SECRET_KEY || process.env.RK_S3_SECRET_KEY,
+    bucket: process.env.RK_R2_BUCKET || process.env.RK_S3_BUCKET
+  };
+  const c = Object.assign({}, envCfg, cfg || {});
+  if (!c.endpoint || !c.accessKey || !c.secretKey || !c.bucket) return null;
+  const key = (c.prefix || 'renderkit') + '/' + job.id + '/' + path.basename(mediaFile);
+  try {
+    const url = await s3Put({
+      accessKey: c.accessKey, secretKey: c.secretKey,
+      endpoint: c.endpoint, bucket: c.bucket, region: c.region || 'auto',
+      key, file: mediaFile, log
+    });
+    log('publish: S3/R2 upload OK -> ' + url);
+    return url;
+  } catch (e) {
+    log('publish: WARNING S3/R2 upload failed: ' + e.message.slice(0, 200));
+    return null;
+  }
+}
+
+async function postWebhook(url, payload, log, secret) {
   if (!url || !/^https?:\/\//i.test(String(url))) return false;
   try {
+    const body = JSON.stringify(payload);
+    const headers = { 'Content-Type': 'application/json' };
+    if (secret) {
+      headers['X-RK-Signature'] = 'sha256=' + crypto.createHmac('sha256', secret).update(body).digest('hex');
+    }
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      headers,
+      body,
       signal: AbortSignal.timeout(10000)
     });
-    log('webhook: POST -> ' + res.status);
+    log('webhook: POST -> ' + res.status + (secret ? ' (HMAC signed)' : ''));
     return res.ok;
   } catch (e) {
     log('webhook: failed (best-effort): ' + e.message);
@@ -188,10 +265,10 @@ async function postWebhook(url, payload, log) {
 }
 
 /**
- * publishJob — full v4 publish flow. Returns { releaseUrl, downloads, tag }
+ * publishJob — full v5 publish flow. Returns { releaseUrl, downloads, tag, mirrors }
  * or null when it could not complete (finalize will fall back).
  */
-async function publishJob({ job, outDir, result, log }) {
+async function publishJob({ job, outDir, result, log, qa }) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.RK_PUBLISH_REPO;
   const runId = process.env.RK_RUN_ID;
@@ -199,7 +276,7 @@ async function publishJob({ job, outDir, result, log }) {
 
   let release = null;
   try {
-    release = await createReleaseAndUpload({ token, repo, runId, job, outDir, log });
+    release = await createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa });
     log('publish: release ' + release.tag + ' — ' + release.downloads.length + ' public file(s): ' +
       release.downloads.slice(0, 3).join(' '));
   } catch (e) {
@@ -207,13 +284,36 @@ async function publishJob({ job, outDir, result, log }) {
     return null;
   }
 
+  // ---- v5: S3 / Cloudflare R2 mirror for files over the release cap ------
+  const mirrors = [];
+  try {
+    const big = fs.readdirSync(outDir)
+      .filter((f) => /\.(mp4|webm|mov)$/i.test(f))
+      .map((f) => path.join(outDir, f))
+      .filter((f) => fs.statSync(f).size > RELEASE_MAX_BYTES)
+      .sort((a, b) => fs.statSync(b).size - fs.statSync(a).size);
+    for (const f of big) {
+      const url = await uploadToR2orS3(job, f, log);
+      if (url) mirrors.push({ file: path.basename(f), url });
+    }
+    if (!big.length && (job.publish && (job.publish.r2 || job.publish.s3))) {
+      const main = path.join(outDir, release.downloads[0] ? path.basename(release.downloads[0]) : (job.id + '.mp4'));
+      if (fs.existsSync(main)) {
+        const url = await uploadToR2orS3(job, main, log);
+        if (url) mirrors.push({ file: path.basename(main), url });
+      }
+    }
+  } catch (e) { log('publish: WARNING mirror pass failed: ' + e.message.slice(0, 160)); }
+
   // done/<id>.json (html stripped, downloads populated — v3 bugfix)
   const done = slimDone(job, {
     status: 'rendered',
     renderedAt: new Date().toISOString(),
     runId: runId ? Number(runId) : undefined,
     release: { tag: release.tag, url: release.releaseUrl, downloads: release.downloads },
-    downloads: release.downloads
+    downloads: release.downloads,
+    mirrors: mirrors.length ? mirrors : undefined,
+    qa: qa || undefined
   });
   const q = await getContents(token, repo, 'queue/' + job.id + '.json');
   const okDone = await withRetry(async () => {
@@ -225,25 +325,30 @@ async function publishJob({ job, outDir, result, log }) {
   const pp = await getContents(token, repo, 'progress/' + job.id + '.json');
   const finalState = Object.assign({}, (pp && pp.json) || {}, {
     stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
-    download: release.downloads[0],
+    download: release.downloads[0] || (mirrors[0] && mirrors[0].url),
     downloads: release.downloads,
-    releaseUrl: release.releaseUrl
+    releaseUrl: release.releaseUrl,
+    mirrors: mirrors.length ? mirrors.map((m) => m.url) : undefined,
+    qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined
   });
   await withRetry(() => putContents(token, repo, 'progress/' + job.id + '.json', finalState, 'renderkit: progress done ' + job.id, pp && pp.sha), 'progress done ' + job.id, log);
 
-  // completion webhook (Discord/Slack/n8n/own backend)
+  // completion webhook (Discord/Slack/n8n/Z.ai) — v5: HMAC-SHA256 signed
   if (job.webhook) {
+    const secret = job.webhookSecret || process.env.RK_WEBHOOK_SECRET || null;
     await postWebhook(job.webhook, {
       id: job.id, status: 'rendered',
       mp4Url: release.downloads[0] || null,
+      mirrors: mirrors.length ? mirrors : undefined,
       thumbUrls: release.downloads.filter((u) => /\.(jpg|png)$/i.test(u)),
       srtUrl: release.downloads.find((u) => /\.srt$/i.test(u)) || null,
       releaseUrl: release.releaseUrl,
+      qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined,
       renderSeconds: result && result.seconds
-    }, log);
+    }, log, secret);
   }
   if (!okDone) log('publish: WARNING done/ bookkeeping incomplete — finalize may re-finalize');
-  return release;
+  return Object.assign({}, release, { mirrors });
 }
 
-module.exports = { publishJob };
+module.exports = { publishJob, s3Put, postWebhook };

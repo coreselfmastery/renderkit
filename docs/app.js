@@ -548,6 +548,30 @@ function openKeylessFlow(job) {
   root.firstChild.addEventListener('click', (e) => { if (e.target === root.firstChild) root.innerHTML = ''; });
 }
 
+/* ---------------- v5 relay submit (zero-token, Worker-held PAT) ---------------- */
+async function submitViaRelay(job) {
+  const cfg = window.RK_CONFIG || {};
+  if (!cfg.relayUrl) return null; // no relay configured — direct API path
+  try {
+    const key = localStorage.getItem('renderkit.relayKey') || '';
+    const res = await fetch(cfg.relayUrl.replace(/\/$/, '') + '/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, job })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.queued) {
+      toast('Relay rejected the job (' + (d.error || res.status) + ') — falling back to direct submit', 'err');
+      return null;
+    }
+    toast('Submitted through the relay — zero tokens in this browser', 'ok');
+    return d;
+  } catch (e) {
+    toast('Relay unreachable — falling back to direct submit', 'err');
+    return null;
+  }
+}
+
 /* ---------------- submit ---------------- */
 async function commitJobFile(job) {
   const path = 'queue/' + job.id + '.json';
@@ -572,6 +596,13 @@ $('#btnSubmit').addEventListener('click', async () => {
   const job = collectJob();
   const errs = validateJob(job);
   if (errs.length) { openModal('Job JSON — fix these first', JSON.stringify(job, null, 2), errs); return; }
+  // v5: relay first (zero-token path when configured), then preset/token, then keyless
+  const relayed = await submitViaRelay(job);
+  if (relayed) {
+    pollState.sha = null; pollState.runId = null; pollState.done = false;
+    startRelayPolling(job, relayed);
+    return;
+  }
   if (!settings.token) { openKeylessFlow(job); return; }
   const btn = $('#btnSubmit'); btn.disabled = true; btn.textContent = 'Submitting…';
   resetStatusUI();
@@ -678,6 +709,42 @@ function setStep(id, cls, html) {
   el.className = cls === 'ok' ? 'ok' : cls === 'bad' ? 'bad' : cls;
   el.innerHTML = html;
 }
+/* v5: poll the relay submission via progress/<id>.json (raw GitHub, tokenless). */
+function startRelayPolling(job, relayed) {
+  resetStatusUI();
+  setStep('stCommit', 'ok', 'queued via relay — <span class="mono">queue/' + esc(job.id) + '.json</span>');
+  setStep('stDispatch', 'ok', 'the 30-min sweep (or a push to queue/) triggers the render farm automatically');
+  const raw = 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + settings.branch + '/progress/' + encodeURIComponent(job.id) + '.json';
+  let last = 0;
+  pollState.timer = setInterval(async () => {
+    try {
+      const res = await fetch(raw + '?t=' + Date.now());
+      if (!res.ok) return;
+      const p = await res.json();
+      if (!p || !p.percent) return;
+      if (p.percent !== last) {
+        last = p.percent;
+        $('#pipelineSummary').innerHTML =
+          '<p style="margin:4px 0"><span class="badge running"><span class="b-led"></span>' +
+          esc(p.stage || 'rendering') + ' — ' + Math.round(p.percent) + '%</span></p>' +
+          '<p class="hint">' + esc(p.note || '') + '</p>';
+      }
+      if (p.stage === 'done' || p.percent >= 100) {
+        clearInterval(pollState.timer); pollState.timer = null;
+        setStep('stRun', 'ok', 'rendered — <a href="' + esc(p.releaseUrl || (relayed.progress || '')) + '" target="_blank" rel="noopener">release ↗</a>');
+        toast('Rendered! ' + (p.download ? 'Downloading…' : 'Check the Gallery'), 'ok');
+        if (p.download) window.open(p.download, '_blank', 'noopener');
+        refreshJobs();
+      }
+      if (p.stage === 'failed') {
+        clearInterval(pollState.timer); pollState.timer = null;
+        setStep('stRun', 'bad', 'failed — ' + esc(p.note || ''));
+        toast('Render failed — see failed/<id>.json', 'err');
+      }
+    } catch (e) { /* transient raw fetch failure — keep polling */ }
+  }, 4000);
+}
+
 function startPolling(sha, jobIds) {
   pollState.sha = sha;
   const started = Date.now();

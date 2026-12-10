@@ -1,9 +1,10 @@
 name: Build Runner Image
 
-# Builds the RenderKit v4 pre-baked runner image:
-#   ghcr.io/<owner>/renderkit-v4:main
-# (Node 22 + Chromium + ffmpeg + ImageMagick + engine deps + top fonts +
-#  three/gsap/d3 pinned — runner startup ~5s instead of ~60s of installs)
+# Builds the RenderKit v5 pre-baked runner image:
+#   ghcr.io/<owner>/renderkit-v5:main
+# (Node 22 + Chromium + ffmpeg + ImageMagick + engine deps + top fonts incl.
+#  Arabic/Devanagari + the /opt/rk-libs creative arsenal + /opt/rk-sfx foley
+#  pack + geo/HDRI/twemoji — runner startup ~5s instead of ~60s of installs)
 #
 # Trigger manually here, or it refreshes weekly (fonts/libs stay current).
 # After the first green run, render.yml runs the matrix `container:` on it.
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -34,21 +35,25 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build & push ghcr.io/${{ github.repository_owner }}/renderkit-v4:main
+      - name: Build & push ghcr.io/${{ github.repository_owner }}/renderkit-v5:main
         uses: docker/build-push-action@v6
         with:
           context: .
           file: Dockerfile.runner
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/renderkit-v4:main
+          tags: ghcr.io/${{ github.repository_owner }}/renderkit-v5:main
 
-      - name: Smoke check (image has node, ffmpeg, fonts, libs)
+      - name: Smoke check (node, ffmpeg, fonts, libs, sfx pack, geo, hdri)
         run: |
-          docker run --rm ghcr.io/${{ github.repository_owner }}/renderkit-v4:main sh -c '
+          docker run --rm ghcr.io/${{ github.repository_owner }}/renderkit-v5:main sh -c '
             node -v &&
             ffmpeg -version | head -1 &&
-            magick -version | head -1 || convert -version | head -1 &&
-            fc-list | wc -l &&
-            ls /opt/rk-libs | head -4 &&
+            (magick -version | head -1 || convert -version | head -1) &&
+            echo "fonts: $(fc-list | wc -l)" &&
+            echo "libs: $(ls /opt/rk-libs | wc -l)" &&
+            echo "three-examples: $(ls /opt/rk-libs/three-examples | wc -l)" &&
+            echo "sfx: $(ls /opt/rk-sfx | wc -l)" &&
+            echo "geo: $(ls /opt/rk-geo | wc -l)" &&
+            echo "hdri: $(ls /opt/rk-hdri | wc -l)" &&
             ls /opt/renderkit-engine/node_modules | head -4
           '

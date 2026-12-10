@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v4 — zero-setup video studio · gallery · alpha · audio-reactive</title>
+<title>RenderKit v5 — zero-setup video studio · words[] captions · layer FX · shaders · foley pack</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v4</span></div>
+  <div class="brand"><span class="dot"></span>RenderKit <span class="v">v5</span></div>
   <nav>
     <button data-tab="render" class="active">Render</button>
     <button data-tab="studio">Studio</button>
@@ -30,8 +30,19 @@
 <!-- ============ RENDER TAB ============ -->
 <section id="tab-render">
   <div id="keylessBanner" class="keyless-banner" hidden>
-    <b>v4 — the access key is preset. Just build and press Render.</b>
-    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job and dispatches the render farm automatically — no setup, no login, no GitHub screen. Fully automated for every visitor. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with play + download.</span>
+    <b>v5 — the access key is preset. Just build and press Render.</b>
+    <span id="keylessBody">The embedded preset key (obfuscated, sent only to api.github.com) commits your job and dispatches the render farm automatically — no setup, no login, no GitHub screen. Every finished video lands in the <a href="gallery.html"><b>Gallery</b></a> with hover-preview + play + download.</span>
+  </div>
+
+  <div class="v5-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
+    <span class="tagv3">v5 · word-level captions (words[])</span>
+    <span class="tagv3">v5 · 90+ baked foley — sfx://whoosh-whip</span>
+    <span class="tagv3">v5 · layer FX · blend · chromaKey · kenBurns</span>
+    <span class="tagv3">v5 · rk.shader GLSL · rk.camera · rk.rig</span>
+    <span class="tagv3">v5 · 16-band spectrum · bpm · downbeats</span>
+    <span class="tagv3">v5 · subframe shutter blur · draft 540p</span>
+    <span class="tagv3">v5 · multi-BGM chapters · lookahead ducking</span>
+    <span class="tagv3">v5 · QA gate · contact sheet · hevc/prores</span>
   </div>
 
   <div class="grid">
@@ -291,7 +302,7 @@
   <div class="grid">
     <div class="col" style="flex:1.25">
       <div class="card">
-        <h2>Studio — multi-track timeline <span class="tagv3">v4: camera · parallax · kinetic type · counters · transitions · beat-sync via renderkit.audio</span></h2>
+        <h2>Studio — multi-track timeline <span class="tagv3">v5: camera · parallax · kinetic type · counters · transitions · beat-sync via renderkit.audio</span></h2>
         <p class="hint" style="margin:2px 0 10px">The timeline is the fast path to cinematic videos: <b>text / image / video / shape / counter / audio / bgm / vo tracks</b> with gaps, z-depth parallax, 2.5D camera keyframes, kenburns, 8 kinetic-typography modes, 9 film transitions — compiled to the exact same engine the render farm runs. Nothing touches an editor GUI; an agent (or you) writes JSON.</p>
         <div class="studio-presets">
           <label>Style presets (click loads a full timeline into the editor):</label>
@@ -482,7 +493,7 @@
 </main>
 
 <footer>
-  <span>RenderKit v4 — gallery · piped capture · alpha WebM · audio-reactive DSP · deterministic rk runtime · -14 LUFS · preset key · parallel</span>
+  <span>RenderKit v5 — gallery · hover-preview · piped capture · alpha WebM · audio-reactive DSP · deterministic rk runtime · -14 LUFS · preset key · parallel</span>
   <a id="footRepo" href="#" target="_blank" rel="noopener">repository</a>
   <a id="footActions" href="#" target="_blank" rel="noopener">actions</a>
   <a id="footSchema" href="#" target="_blank" rel="noopener">job schema</a>

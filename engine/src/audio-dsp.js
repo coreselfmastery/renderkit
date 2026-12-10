@@ -1,21 +1,30 @@
 'use strict';
 
 /**
- * audio-dsp.js — RenderKit v4 deterministic audio-reactive DSP bridge.
+ * audio-dsp.js — RenderKit v5 deterministic audio-reactive DSP bridge.
  *
  * BEFORE Chromium launches, the engine decodes the job's mixed audio track
  * (VO + BGM + SFX with volumes/starts/fades/loops — the same mix compose will
  * build, minus ducking) to mono f32 PCM with FFmpeg, then computes per-frame:
  *
- *   energy(t)  RMS loudness   0..~1
- *   bass(t)    sub-bass band  20–160 Hz envelope
- *   mid(t)     mids band       160–2000 Hz envelope
- *   high(t)    highs band      2k–8k Hz envelope
- *   beat(t)    1 on beat frames (onset flux detection + refractory window)
+ *   energy(t)     RMS loudness          0..~1.2
+ *   bass(t)       sub-bass band         20–160 Hz envelope
+ *   mid(t)        mids band             160–2000 Hz envelope
+ *   high(t)       highs band            2k–8k Hz envelope
+ *   beat(t)       1 on beat frames      (onset flux + refractory window)
+ *   beatPulse(t)  transient envelope    snaps to 1.0 on a hit, eases back
+ *   spectrum(t)   16 frequency bands    per-frame band energies (v5)
  *
- * The arrays are injected into the page as window.renderkit.audio so custom
- * Canvas/WebGL shaders and typography pulse in lockstep with the music —
- * 100% deterministic (same numbers every run), zero AI, zero guesswork.
+ * And whole-track metadata (v5):
+ *   beats[]       times (seconds) of every detected beat
+ *   downbeats[]   times of the 4/4 grid downbeats
+ *   bpm           estimated tempo (median inter-beat interval)
+ *   silences[]    [{start, end}] natural pauses (>= 0.35 s)
+ *
+ * The arrays are injected into the page as window.renderkit.audio (data lives
+ * under .data, functions never overwrite arrays — the v4 key-collision bug is
+ * fixed in runtime.js) so custom Canvas/WebGL shaders and typography pulse in
+ * lockstep with the music — 100% deterministic, zero AI, zero guesswork.
  */
 
 const fs = require('fs');
@@ -25,6 +34,7 @@ const { downloadAsset } = require('./assets');
 const { clamp } = require('./util');
 
 const SR = 16000; // analysis sample rate — plenty for RMS bands
+const SPECTRUM_MAX_FRAMES = 9000; // spectrum data cap (keeps the injected blob sane)
 
 /* one-pole low-pass envelopes for band separation */
 function onePoleLP(cutoff) {
@@ -33,20 +43,38 @@ function onePoleLP(cutoff) {
 }
 
 /**
- * Build the preview mix command exactly like compose's (no ducking — ducking
- * is a final-mix polish; reactive visuals key off the raw mix energy).
+ * Build the preview mix inputs exactly like compose v5 (end/crossfade aware —
+ * fades are applied in GLOBAL time AFTER adelay, matching the fixed compose
+ * graph so the reactive preview equals the audible result).
  */
-function buildMixInputs(job, dur, tmpDir, jobDir) {
+function buildMixInputs(job, dur) {
   const a = job.audio || {};
   const tracks = [];
   for (const t of a.vo || []) {
-    tracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0), kind: 'vo' });
+    tracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), end: clamp(t.end, t.start + 1e9, dur, dur), volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0), kind: 'vo' });
   }
-  for (const t of a.bgm || []) {
-    tracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), volume: clamp(t.volume, 0, 10, 0.25), fadeIn: clamp(t.fadeIn, 0, 10, 0.3), fadeOut: clamp(t.fadeOut, 0, 10, 1.5), loop: t.loop !== false, kind: 'bgm' });
+  const bgm = (a.bgm || []).slice().sort((x, y) => (x.start || 0) - (y.start || 0));
+  for (let i = 0; i < bgm.length; i++) {
+    const t = bgm[i];
+    const start = clamp(t.start, 0, dur, 0);
+    let end = t.end != null ? clamp(t.end, start + 0.05, dur, dur) : dur;
+    let fadeIn = clamp(t.fadeIn, 0, 10, 0.3);
+    let fadeOut = clamp(t.fadeOut, 0, 10, 1.5);
+    // v5 crossfade: next BGM starting before this one ends -> complementary fades
+    const next = bgm[i + 1];
+    if (next && t.crossfade !== 0) {
+      const ns = clamp(next.start, 0, dur, dur);
+      if (ns < end - 0.05) {
+        const overlap = end - ns;
+        fadeOut = Math.max(fadeOut, Math.min(overlap, clamp(t.crossfade, 0.1, 8, overlap)));
+        fadeIn = Math.max(fadeIn, Math.min(overlap, clamp(next.crossfade, 0.1, 8, overlap)));
+        end = ns + fadeOut; // fade tail overlaps the next track's fade-in
+      }
+    }
+    tracks.push({ src: t.src, start, end, volume: clamp(t.volume, 0, 10, 0.25), fadeIn, fadeOut, loop: t.loop !== false, kind: 'bgm' });
   }
   for (const t of a.sfx || []) {
-    tracks.push({ src: t.src, start: clamp(t.at, 0, dur, 0), volume: clamp(t.volume, 0, 10, 0.8), kind: 'sfx' });
+    tracks.push({ src: t.src, start: clamp(t.at, 0, dur, 0), end: dur, volume: clamp(t.volume, 0, 10, 0.8), fadeIn: 0, fadeOut: 0, kind: 'sfx' });
   }
   return tracks;
 }
@@ -54,17 +82,19 @@ function buildMixInputs(job, dur, tmpDir, jobDir) {
 function mixGraph(tracks, dur) {
   const graph = [];
   const labels = [];
-  // NOTE: unlike compose there is no video input 0 here — tracks start at
-  // input index 0 directly.
+  // v5 fade model: adelay FIRST, then afade with GLOBAL st values, then trim.
   tracks.forEach((t, i) => {
     const parts = [];
     if (t.volume !== 1) parts.push('volume=' + t.volume.toFixed(3));
-    if (t.fadeIn > 0) parts.push('afade=t=in:st=' + t.start.toFixed(3) + ':d=' + Math.min(t.fadeIn, dur));
-    if (t.fadeOut > 0) {
-      const st = t.start + Math.max(0.05, dur - t.start - t.fadeOut);
-      if (st < dur) parts.push('afade=t=out:st=' + st.toFixed(3) + ':d=' + Math.min(t.fadeOut, dur));
-    }
     if (t.start > 0) parts.push('adelay=' + Math.round(t.start * 1000) + ':all=1');
+    if (t.fadeIn > 0 && t.fadeIn <= (t.end - t.start)) {
+      parts.push('afade=t=in:st=' + t.start.toFixed(3) + ':d=' + t.fadeIn.toFixed(3));
+    }
+    if (t.fadeOut > 0) {
+      const st = Math.max(0, t.end - t.fadeOut);
+      if (st < t.end) parts.push('afade=t=out:st=' + st.toFixed(3) + ':d=' + Math.min(t.fadeOut, t.end - st).toFixed(3));
+    }
+    if (t.end < dur) parts.push('atrim=0:' + t.end.toFixed(3) + ',apad');
     parts.push('aformat=sample_fmts=fltp:sample_rates=' + SR + ':channel_layouts=stereo');
     graph.push('[' + i + ':a]' + parts.join(',') + '[a' + i + ']');
     labels.push('[a' + i + ']');
@@ -94,11 +124,12 @@ function decodePcm(args) {
 }
 
 /**
- * computeAudioDSP — returns { fps, frames, energy, bass, mid, high, beat } or
- * null when the job has no audio at all.
+ * computeAudioDSP — returns { fps, frames, energy, bass, mid, high, beat,
+ * beatPulse, spectrum, beats, downbeats, bpm, silences } or null when the job
+ * has no audio at all.
  */
 async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
-  const tracks = buildMixInputs(job, dur, null, jobDir);
+  const tracks = buildMixInputs(job, dur);
   if (!tracks.length) return null;
 
   const tmpDir = path.join(path.dirname(path.resolve(job.__file || '.')), '.dsp-tmp');
@@ -141,9 +172,21 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   const totalFrames = Math.max(1, Math.round(dur * fps));
   const spf = samples.length / dur; // samples per second (actual)
 
-  // envelopes over the whole signal (streaming filters), then per-frame RMS
+  // ---- envelope machinery -------------------------------------------------
   const lpLow = onePoleLP(160);   // sub-bass + bass region
   const lpMid = onePoleLP(2000);  // up to mids
+
+  // v5: 16-band spectrum — shared one-pole ladder at geometric cutoffs
+  const SPEC_LO = 60, SPEC_HI = 7000;
+  const specCutoffs = [];
+  for (let k = 0; k <= 16; k++) {
+    specCutoffs.push(SPEC_LO * Math.pow(SPEC_HI / SPEC_LO, k / 16));
+  }
+  const specLPs = specCutoffs.map((f) => onePoleLP(f));
+  const accSpec = [];
+  const wantSpectrum = totalFrames <= SPECTRUM_MAX_FRAMES;
+  if (wantSpectrum) for (let b = 0; b < 16; b++) accSpec.push(new Array(totalFrames).fill(0));
+
   const n = samples.length;
   const acc = new Array(totalFrames).fill(0);
   const accBass = new Array(totalFrames).fill(0);
@@ -164,6 +207,17 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
       accMid[f] += midF * midF;
       accHigh[f] += high * high;
       counts[f]++;
+      if (wantSpectrum) {
+        // band b energy = (LP_{b+1}(x) - LP_b(x))^2 — a cheap band-pass ladder
+        for (let b = 0; b < 16; b++) {
+          const v = specLPs[b + 1].run(x) - specLPs[b].prev;
+          accSpec[b][f] += v * v;
+        }
+      } else {
+        for (let b = 0; b < 16; b++) specLPs[b + 1].run(x); // keep the ladder warm
+      }
+    } else if (!wantSpectrum) {
+      for (let b = 0; b < 16; b++) specLPs[b + 1].run(x);
     }
   }
 
@@ -182,15 +236,31 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     mid[f] = cl(mid[f]); high[f] = cl(high[f]);
   }
 
-  // ---- beat detection: onset flux vs local mean + refractory ----
+  // spectrum (16 bands per frame, normalized 0..1.2, then smoothed)
+  let spectrum = null;
+  if (wantSpectrum) {
+    spectrum = [];
+    const bandGain = 8.0;
+    for (let f = 0; f < totalFrames; f++) {
+      const c = Math.max(1, counts[f]);
+      const row = new Array(16);
+      for (let b = 0; b < 16; b++) {
+        row[b] = cl(Math.sqrt(accSpec[b][f] / c) * bandGain);
+      }
+      spectrum.push(row);
+    }
+  }
+
+  // ---- beat detection: onset flux vs local mean + refractory --------------
   const beat = new Array(totalFrames).fill(0);
+  const flux = new Array(totalFrames).fill(0);
   const win = Math.max(1, Math.round(0.35 * fps));   // ±0.35 s local window
   const refr = Math.max(1, Math.round(0.12 * fps));  // 120 ms refractory
-  const flux = new Array(totalFrames).fill(0);
   for (let f = 1; f < totalFrames; f++) {
     flux[f] = Math.max(0, (energy[f] + bass[f]) - (energy[f - 1] + bass[f - 1]));
   }
   let lastBeat = -1e9;
+  const beats = []; // times in seconds
   for (let f = 0; f < totalFrames; f++) {
     let sum = 0, cnt = 0;
     for (let k = f - win; k <= f + win; k++) {
@@ -199,14 +269,64 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     const mean = cnt ? sum / cnt : 0;
     const loud = energy[f] > 0.02;
     const isBeat = loud && flux[f] > Math.max(0.012, 1.5 * mean) && (f - lastBeat) >= refr;
-    if (isBeat) { beat[f] = 1; lastBeat = f; }
+    if (isBeat) { beat[f] = 1; lastBeat = f; beats.push(Number((f / fps).toFixed(3))); }
   }
 
-  const beats = beat.reduce((a, b) => a + b, 0);
-  log('audioDSP: bridge armed — ' + totalFrames + ' frames · ' + beats + ' beat(s) detected (' +
-    (beats / Math.max(0.001, dur)).toFixed(1) + ' bpm-ish)');
+  // ---- v5 beatPulse: snap to 1.0 on the beat, exponential ease-back -------
+  const beatPulse = new Array(totalFrames).fill(0);
+  const decay = Math.exp(-1 / Math.max(1, 0.18 * fps)); // 180 ms time constant
+  for (let f = 0; f < totalFrames; f++) {
+    beatPulse[f] = Math.max(beat[f], (f > 0 ? beatPulse[f - 1] : 0) * decay);
+  }
 
-  return { fps, frames: totalFrames, energy, bass, mid, high, beat };
+  // ---- v5 bpm + downbeat grid ---------------------------------------------
+  let bpm = 0, downbeats = [];
+  if (beats.length >= 4) {
+    const dts = [];
+    for (let i = 1; i < beats.length; i++) dts.push(beats[i] - beats[i - 1]);
+    const sorted = dts.slice().sort((a, b) => a - b);
+    let median = sorted[Math.floor(sorted.length / 2)];
+    // fold to a musical 60..180 bpm range (octave ambiguity)
+    while (median > 0 && 60 / median > 1.8) median *= 2;   // too fast -> halve tempo
+    while (median > 0 && 60 / median < 0.55) median /= 2; // too slow -> double
+    bpm = Math.round(600 / median) / 10; // 60/median, 1 decimal
+    // 4/4 grid: anchor on the beat with the strongest flux, then every 4th
+    if (beats.length >= 5) {
+      let anchor = 0, best = -1;
+      for (let i = 0; i < beats.length; i++) {
+        const f = Math.round(beats[i] * fps);
+        if (f >= 0 && f < totalFrames && flux[f] > best) { best = flux[f]; anchor = i; }
+      }
+      for (let i = anchor; i < beats.length; i += 4) downbeats.push(beats[i]);
+      for (let i = anchor - 4; i >= 0; i -= 4) downbeats.push(beats[i]);
+      downbeats.sort((a, b) => a - b);
+    }
+  }
+
+  // ---- v5 silences: natural pauses >= 0.35 s -------------------------------
+  const silences = [];
+  let sStart = -1;
+  for (let f = 0; f <= totalFrames; f++) {
+    const quiet = f < totalFrames && energy[f] < 0.02;
+    if (quiet && sStart < 0) sStart = f;
+    if (!quiet && sStart >= 0) {
+      const d = (f - sStart) / fps;
+      if (d >= 0.35) silences.push({ start: Number((sStart / fps).toFixed(2)), end: Number((f / fps).toFixed(2)) });
+      sStart = -1;
+    }
+  }
+
+  const beatsCount = beat.reduce((a, b) => a + b, 0);
+  log('audioDSP: bridge armed — ' + totalFrames + ' frames · ' + beatsCount + ' beat(s) · ' +
+    (bpm ? bpm + ' bpm · ' + downbeats.length + ' downbeat(s) · ' : '') +
+    silences.length + ' silence(s)' + (spectrum ? ' · 16-band spectrum' : ''));
+
+  return {
+    fps, frames: totalFrames,
+    energy, bass, mid, high, beat, beatPulse,
+    spectrum: spectrum || null,
+    beats, downbeats, bpm, silences
+  };
 }
 
 module.exports = { computeAudioDSP };

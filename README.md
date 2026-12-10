@@ -1,4 +1,13 @@
-# RenderKit v4 — the programmatic video studio that runs on GitHub Actions
+# RenderKit v5 — the programmatic video studio that runs on GitHub Actions
+
+> **v5 release**: fixed audio-reactive bridge (window.renderkit.audio never returns 0 again),
+> multi-BGM chapters with end/crossfade + corrected fadeIn timing, word-level kinetic captions
+> (words[] + hormozi-pop/karaoke-fill/highlight-pill/typewriter/blur-reveal), 90+ baked studio
+> foley sounds (sfx://whoosh-whip), layer FX (blendMode/chromaKey/kenBurns/keyframes/speed),
+> rk.shader GLSL + rk.camera + rk.rig + rk.spectrum(16-band) + rk.palette, true subframe
+> shutter blur, draft 540p previews, deterministic job.seed, lookahead BGM ducking, HEVC/ProRes,
+> automated QA gate + contact-sheet, R2/S3 mirrors + HMAC webhooks, multi-runner chunked
+> long-form, gallery hover-to-preview, docs/llms.txt agent spec + zero-token Worker relay.
 
 Write **any** creative code (HTML / CSS / Canvas / WebGL / Three.js / GSAP / Lottie / your own shaders), submit a job JSON, and free GitHub runners render it into a finished, mastered MP4 — then auto-publish it as a **public, tokenless download** that lands in the **Gallery**.
 
@@ -143,7 +152,7 @@ Lottie rigs are frame-bound automatically (`goToAndStop(t * fps)`), Three.js/GSA
 - **Piped capture** — each parallel Chromium worker streams JPEG buffers straight into its own FFmpeg (`image2pipe → H.264` segment). Zero intermediate frame files; encoding overlaps capture.
 - **Per-job Release publish** — each matrix worker uploads its own GitHub Release the moment its MP4 exists. No end-of-run 90-second finalize bottleneck; `release.downloads` is populated by the job itself.
 - **Milestone progress commits** — `progress/<id>.json` remote PUTs only at 25/50/75% + stage changes; 20 parallel runners no longer fight over git push locks.
-- **Pre-baked runner image** — `docker build -f Dockerfile.runner` → `ghcr.io/<owner>/renderkit-v4:main`. Chromium + Node + ffmpeg + ImageMagick + engine deps + top fonts + three/gsap/d3 baked in; runner startup ~5s instead of ~60s of installs. `render.yml` runs the matrix in that container (build it once via the **Build Runner Image** workflow).
+- **Pre-baked runner image** — `docker build -f Dockerfile.runner` → `ghcr.io/<owner>/renderkit-v5:main`. Chromium + Node + ffmpeg + ImageMagick + engine deps + top fonts + three/gsap/d3 baked in; runner startup ~5s instead of ~60s of installs. `render.yml` runs the matrix in that container (build it once via the **Build Runner Image** workflow).
 - **3-frame preflight** — broken scenes die in seconds with a real diagnosis instead of burning a full runner.
 
 ## Repository layout

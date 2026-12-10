@@ -1,6 +1,8 @@
 'use strict';
 
 /**
+ * RenderKit v5 virtual runtime + creative toolkit.
+ *
  * VIRTUAL_RUNTIME is injected with context.addInitScript() BEFORE any page
  * script runs. It replaces the wall clock with an engine-driven virtual clock:
  *
@@ -8,14 +10,16 @@
  *   - setTimeout / setInterval -> fire on virtual time
  *   - performance.now / Date.now -> virtual time
  *   - CSS animations / Web Animations -> currentTime scrubbed
- *   - <video> elements -> currentTime seeked to the virtual time
- *   - Math.random -> deterministic, frame-seeded PRNG (v4)
+ *   - <video> elements -> currentTime seeked to virtual time (frame-exact,
+ *     awaited via the 'seeked' event) + data-rk-start offsets (v5)
+ *   - inline SVG SMIL animations -> pauseAnimations + setCurrentTime (v5)
+ *   - WebGL contexts -> preserveDrawingBuffer auto-patched (v5) so
+ *     Three.js / Pixi / rk.shader canvases never capture cleared frames
+ *   - Math.random -> deterministic PRNG re-seeded per frame from the virtual
+ *     time XOR job seed (v5) — bit-identical re-renders of the same job
  *   - window.lottie players -> goToAndStop frame binding (v4)
- *
- * v4 determinism: Math.random() is re-seeded from the virtual time on every
- * setTime() call, so parallel workers (frames 0-300 vs 301-600) generate the
- * IDENTICAL random sequence for a given frame — no seams between segments.
  */
+
 const VIRTUAL_RUNTIME = String.raw`
 (function () {
   if (window.__RK__) return;
@@ -32,13 +36,36 @@ const VIRTUAL_RUNTIME = String.raw`
     onFrame: null,
     errors: [],
     seed: 1,
-    lottie: []
+    seedBase: 0,          // v5: job.seed — bit-for-bit deterministic re-renders
+    lottie: [],
+    words: []              // v5: word-level caption timestamps
   };
   RK.realTimeout = realSetTimeout;
 
-  /* ---- deterministic frame-seeded PRNG (xorshift32) ---- */
+  /* ---- v5 WebGL preserveDrawingBuffer auto-patch ----
+   * Wrapped before any page script (init scripts run first) so every
+   * getContext('webgl'|'webgl2') — Three.js, Pixi, custom shaders — gets a
+   * buffer that survives between rAF ticks: page.screenshot() then captures
+   * real GPU pixels instead of an accidental cleared/black frame. */
+  try {
+    var realGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type) {
+      if ((type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') &&
+          arguments.length < 2) {
+        return realGetContext.call(this, type, { preserveDrawingBuffer: true, antialias: true, alpha: true });
+      }
+      if ((type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') &&
+          arguments.length >= 2 && arguments[1] && arguments[1].preserveDrawingBuffer == null) {
+        arguments[1] = Object.assign({}, arguments[1], { preserveDrawingBuffer: true });
+      }
+      return realGetContext.apply(this, arguments);
+    };
+  } catch (e) {}
+
+  /* ---- deterministic frame-seeded PRNG (xorshift32), v5: mixed with job seed ---- */
   function reseed(t) {
-    var s = (Math.floor(Math.max(0, t) * 1000) * 2654435761) >>> 0;
+    var s = (Math.floor(Math.max(0, t) * 1000) * 2654435761) ^ RK.seedBase;
+    s = s >>> 0;
     RK.seed = (s === 0) ? 0x9E3779B9 : s;
   }
   RK.reseed = reseed;
@@ -94,10 +121,7 @@ const VIRTUAL_RUNTIME = String.raw`
     return Promise.resolve();
   };
 
-  /* ---- lottie-web binding (v4) ----
-   * Monkey-patches lottie.loadAnimation the moment the lottie lib lands on
-   * window (script order independent); every animation is scrubbed to the
-   * virtual time with goToAndStop(frame, true) on each setTime(). */
+  /* ---- lottie-web binding (v4) ---- */
   try {
     var _lottieLib = null;
     function hookLottie(lib) {
@@ -123,6 +147,26 @@ const VIRTUAL_RUNTIME = String.raw`
     for (var i = 0; i < RK.lottie.length; i++) {
       try { RK.lottie[i].goToAndStop(frame, true); } catch (e) {}
     }
+  }
+
+  /* ---- v5 inline SVG SMIL sync ----
+   * Every <svg> that declares SMIL (<animate>/<animateTransform>/<set>) gets
+   * paused once and scrubbed to virtual time on every setTime(). */
+  var smilSeen = new WeakSet();
+  function syncSvgSmil(t) {
+    try {
+      var svgs = document.querySelectorAll('svg');
+      for (var i = 0; i < svgs.length; i++) {
+        var svg = svgs[i];
+        var hasSmil = svg.querySelector('animate, animateTransform, animateMotion, set');
+        if (!hasSmil) continue;
+        if (!smilSeen.has(svg)) {
+          smilSeen.add(svg);
+          try { svg.pauseAnimations(); } catch (e) {}
+        }
+        try { svg.setCurrentTime(t); } catch (e) {}
+      }
+    } catch (e) {}
   }
 
   function runTimers(t) {
@@ -161,16 +205,28 @@ const VIRTUAL_RUNTIME = String.raw`
     } catch (e) {}
   }
 
+  /* ---- v5 frame-exact <video> sync (with data-rk-start offsets) ---- */
   function setMediaTime(t) {
     var waits = [];
     var els = document.querySelectorAll('video');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (!el.src && !el.currentSrc && !el.srcObject) continue;
+      var off = 0;
+      try {
+        var os = el.getAttribute && el.getAttribute('data-rk-start');
+        if (os != null && os !== '') off = Number(os) || 0;
+      } catch (e) {}
+      var local = t - off;
       var d = el.duration;
-      var target = (isFinite(d) && d > 0)
-        ? (el.loop ? (t % d) : Math.min(t, Math.max(0, d - 0.001)))
-        : t;
+      var target;
+      if (isFinite(d) && d > 0) {
+        target = el.loop
+          ? (local >= 0 ? (local % d) : (d - ((-local) % d)))
+          : (local < 0 ? 0 : Math.min(local, Math.max(0, d - 0.001)));
+      } else {
+        target = Math.max(0, local);
+      }
       if (Math.abs((el.currentTime || 0) - target) > 0.002) {
         try {
           waits.push(new Promise(function (resolve) {
@@ -193,11 +249,12 @@ const VIRTUAL_RUNTIME = String.raw`
 
   RK.setTime = function (t) {
     RK.time = Number(t) || 0;
-    reseed(RK.time); // v4: deterministic Math.random per frame
+    reseed(RK.time); // deterministic Math.random per frame (^ job seed)
     runTimers(RK.time);
     fireRaf(RK.time);
     syncAnimations(RK.time);
     updateLottie(RK.time);
+    syncSvgSmil(RK.time);
     if (typeof RK.onFrame === 'function') {
       try { RK.onFrame(RK.time); } catch (e) {}
     }
@@ -207,18 +264,24 @@ const VIRTUAL_RUNTIME = String.raw`
 `;
 
 /**
- * RK_HELPERS (v4) — the ~4 KB window.rk creative runtime injected into every
- * page after VIRTUAL_RUNTIME. Deterministic physics/timeline helpers so
- * creative code never rewrites boilerplate:
+ * RK_HELPERS (v5) — the ~12 KB window.rk creative runtime injected into every
+ * page after VIRTUAL_RUNTIME. Deterministic director toolkit so creative code
+ * never rewrites boilerplate:
  *
- *   rk.rand(min, max)         deterministic random (virtual-clock seeded)
- *   rk.noise2d(x, y)          2D simplex noise, deterministic
- *   rk.spring(t, opts)        analytical damped spring 0 -> 1
- *   rk.seq(t, start, end)    clamped 0..1 chapter progress
- *   rk.keyframes(t, stops)    multi-stop interpolation (numbers or colors)
- *   rk.timeMap(fn)            wrap a time-warp fn (global speed ramps)
- *   rk.beat(t), rk.energy(t) shortcuts to window.renderkit.audio (if present)
- *   rk.ease.*                 standard easing curves
+ *   TIME & CHAOS      rk.time · rk.frame() · rk.rand · rk.noise2d · rk.spring ·
+ *                     rk.seq · rk.keyframes · rk.timeMap · rk.ease.* · rk.useCurrentFrame
+ *   AUDIO-REACTIVE    rk.energy(t) rk.bass(t) rk.mid(t) rk.high(t) rk.beat(t)
+ *                     rk.beatPulse(t) rk.spectrum(t[, band]) rk.bpm rk.beats
+ *                     rk.downbeats rk.silences rk.silenceAt(t) (renderkit.audio bridge)
+ *   CAMERA RIG        rk.camera.shake(t,o) handheld(t,seed) zoomPunch(t,at,o)
+ *                     panTo(t,from,to,s,e) letterbox(t,from,to)
+ *   SHADERS           rk.shader(frag, opts) — one-line WebGL2 GLSL background/
+ *                     overlay synced to t + audio uniforms
+ *   CHARACTER RIG     rk.rig.blink(t,o) mouth(t) headBob(t,o) squash(t,at,o)
+ *   CAPTIONS          rk.activeWord(t) — word-exact kinetic captions
+ *   LAYOUT            rk.safeZone('tiktok'|'ig'|'yt') · rk.fitText(el)
+ *   COLOR             rk.palette(imgUrl|assetId[, n]) — dominant + vibrant hex
+ *   REMOTION SHIM     rk.interpolate(frame, [a,b], [c,d], {easing})
  */
 const RK_HELPERS = String.raw`
 (function () {
@@ -257,7 +320,7 @@ const RK_HELPERS = String.raw`
     return 70 * (n0 + n1 + n2);
   }
 
-  /* ---- analytical spring 0 -> 1 (stiffness ~170, damping ~26 feel like GSAP) ---- */
+  /* ---- analytical spring 0 -> 1 ---- */
   function spring(t, opts) {
     opts = opts || {};
     var from = opts.from != null ? opts.from : 0;
@@ -269,15 +332,14 @@ const RK_HELPERS = String.raw`
     if (t <= 0) return from;
     var delta = to - from;
     if (!delta) return to;
-    if (zeta < 1) { // underdamped (the juicy case)
+    if (zeta < 1) {
       var wd = omega * Math.sqrt(1 - zeta * zeta);
       return to - delta * Math.exp(-zeta * omega * t) *
         (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
     }
-    if (Math.abs(zeta - 1) < 1e-6) { // critically damped
+    if (Math.abs(zeta - 1) < 1e-6) {
       return to - delta * (1 + omega * t) * Math.exp(-omega * t);
     }
-    // overdamped: roots c1 < c2 < 0, x(0)=from, x'(0)=0
     var root = Math.sqrt(zeta * zeta - 1);
     var c1 = -omega * (zeta + root);
     var c2 = -omega * (zeta - root);
@@ -325,7 +387,7 @@ const RK_HELPERS = String.raw`
     return [Number(m[1]), Number(m[2]), Number(m[3])];
   }
 
-  /* ---- time mapping (speed ramps: rk.timeMap(fn)(t)) ---- */
+  /* ---- time mapping (speed ramps) ---- */
   function timeMap(fn) {
     return function (t) { return fn(Number(t)); };
   }
@@ -353,7 +415,347 @@ const RK_HELPERS = String.raw`
     }
   };
 
-  window.rk = {
+  /* ================= audio bridge shortcuts (v5) =================
+   * window.renderkit.audio now stores arrays under .data and functions read
+   * from there — no key collision, values are real, never 0-by-accident. */
+  function A() { return window.renderkit && window.renderkit.audio; }
+  function callA(name, t, dflt) {
+    var a = A();
+    if (!a || typeof a[name] !== 'function') return dflt || 0;
+    return a[name](Math.max(0, Number(t) || 0));
+  }
+  var audioApi = {
+    energy: function (t) { return callA('energy', t); },
+    bass: function (t) { return callA('bass', t); },
+    mid: function (t) { return callA('mid', t); },
+    high: function (t) { return callA('high', t); },
+    beat: function (t) { return callA('beat', t); },
+    beatPulse: function (t) { return callA('beatPulse', t); },
+    spectrum: function (t, band) {
+      var a = A();
+      if (!a || typeof a.spectrum !== 'function') return band == null ? null : 0;
+      return a.spectrum(Number(t) || 0, band);
+    },
+    silenceAt: function (t) {
+      var a = A();
+      var sil = a && a.silences;
+      if (!sil || !sil.length) return false;
+      t = Number(t) || 0;
+      for (var i = 0; i < sil.length; i++) {
+        if (t >= sil[i].start && t <= sil[i].end) return true;
+      }
+      return false;
+    }
+  };
+  function beatNear(t, window) {
+    var a = A();
+    var beats = a && a.beats;
+    if (!beats || !beats.length) return false;
+    t = Number(t) || 0;
+    var w = window == null ? 0.05 : window;
+    for (var i = 0; i < beats.length; i++) {
+      if (Math.abs(beats[i] - t) <= w) return true;
+      if (beats[i] > t + w) break;
+    }
+    return false;
+  }
+
+  /* ================= camera rig (v5) ================= */
+  var camera = {
+    /* organic handheld drift — return {x, y, rot} in px / deg */
+    handheld: function (t, seed) {
+      var s = seed == null ? 0 : Number(seed);
+      var x = noise2d(t * 0.7 + s, s * 0.13);
+      var y = noise2d(s * 0.31, t * 0.65 + s);
+      var r = noise2d(t * 0.35 + s, t * 0.4 + s * 7);
+      return { x: x * 6, y: y * 5, rot: r * 0.7 };
+    },
+    /* impact shake: kick-drum punch decaying from t0 */
+    shake: function (t, opts) {
+      opts = opts || {};
+      var from = opts.at != null ? opts.at : 0;
+      var amp = opts.amp != null ? opts.amp : 14;   // px
+      var dur = opts.dur != null ? opts.dur : 0.35; // s
+      var freq = opts.freq != null ? opts.freq : 24; // Hz wobble
+      var dt = t - from;
+      if (dt < 0 || dt > dur) return { x: 0, y: 0, rot: 0, amount: 0 };
+      var k = Math.exp(-4.2 * dt / dur) * (1 - dt / dur);
+      var a = amp * k;
+      return {
+        x: Math.sin(dt * freq * 6.283) * a,
+        y: Math.cos(dt * freq * 6.283 * 1.13) * a * 0.8,
+        rot: Math.sin(dt * freq * 3.1) * k * 0.6,
+        amount: k
+      };
+    },
+    /* zoom punch: scale spike right at the impact, eased back to 1 */
+    zoomPunch: function (t, at, opts) {
+      opts = opts || {};
+      var amount = opts.amount != null ? opts.amount : 0.06;
+      var dur = opts.dur != null ? opts.dur : 0.3;
+      var dt = Number(t) - Number(at);
+      if (dt < 0 || dt > dur) return 1;
+      var k = Math.exp(-5 * dt / dur);
+      return 1 + amount * k;
+    },
+    /* smooth pan between two normalized points over [start, end] */
+    panTo: function (t, from, to, start, end, e) {
+      var p = seq(t, start, end);
+      if (e && ease[e]) p = ease[e](p);
+      return {
+        x: from[0] + (to[0] - from[0]) * p,
+        y: from[1] + (to[1] - from[1]) * p
+      };
+    },
+    /* animated cinema letterbox: bar height (px) growing in over [start, end] */
+    letterbox: function (t, vh, start, end, frac) {
+      var p = seq(t, start, end);
+      p = ease.inOut3(p);
+      return { top: p * (vh * (frac || 0.11)), bottom: p * (vh * (frac || 0.11)) };
+    }
+  };
+
+  /* ================= one-line GLSL shader (v5) =================
+   * rk.shader(frag, {z, behind, width, height}) -> canvas element.
+   * The fragment shader gets: u_time, u_res, u_audio {energy,bass,mid,high,beat,beatPulse},
+   * and re-renders once per virtual frame (rAF is engine-stepped). */
+  function rkShader(frag, opts) {
+    opts = opts || {};
+    var RKa = function () { return (window.renderkit && window.renderkit.audio) || {}; };
+    var cv = document.createElement('canvas');
+    cv.width = opts.width || (window.innerWidth || 1920);
+    cv.height = opts.height || (window.innerHeight || 1080);
+    var css = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;';
+    css += 'z-index:' + (opts.z != null ? opts.z : (opts.behind ? 0 : 2147483000)) + ';';
+    cv.setAttribute('style', css);
+    var gl = cv.getContext('webgl2') || cv.getContext('webgl');
+    if (!gl) { if (!opts.quiet) console.warn('[rk.shader] WebGL unavailable — canvas returned inert'); return cv; }
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    function compile(type, src) {
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.warn('[rk.shader] ' + gl.getShaderInfoLog(sh));
+        return null;
+      }
+      return sh;
+    }
+    var v = compile(gl.VERTEX_SHADER, vs);
+    var f = compile(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nuniform float u_time;uniform vec2 u_res;\nuniform vec4 u_audio;uniform vec4 u_audio2;\n' + frag);
+    if (!v || !f) return cv;
+    var pr = gl.createProgram();
+    gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+    gl.useProgram(pr);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(pr, 'u_time');
+    var uR = gl.getUniformLocation(pr, 'u_res');
+    var uA = gl.getUniformLocation(pr, 'u_audio');
+    var uA2 = gl.getUniformLocation(pr, 'u_audio2');
+    function draw() {
+      try {
+        var a = RKa();
+        var e = typeof a.energy === 'function' ? a.energy(rk.time) : 0;
+        var b = typeof a.bass === 'function' ? a.bass(rk.time) : 0;
+        var m = typeof a.mid === 'function' ? a.mid(rk.time) : 0;
+        var h = typeof a.high === 'function' ? a.high(rk.time) : 0;
+        var bp = typeof a.beatPulse === 'function' ? a.beatPulse(rk.time) : 0;
+        var bt = typeof a.beat === 'function' ? a.beat(rk.time) : 0;
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform1f(uT, rk.time);
+        gl.uniform2f(uR, cv.width, cv.height);
+        gl.uniform4f(uA, e, b, m, h);
+        gl.uniform4f(uA2, bp, bt, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } catch (e) {}
+      requestAnimationFrame(draw);
+    }
+    (document.body || document.documentElement).appendChild(cv);
+    requestAnimationFrame(draw);
+    return cv;
+  }
+
+  /* ================= character rig (v5) ================= */
+  var rig = {
+    /* auto-blink: 1 = fully closed, 0 = open. Deterministic per (id, t). */
+    blink: function (t, opts) {
+      opts = opts || {};
+      var rate = opts.rate != null ? opts.rate : 0.28;     // avg blinks/sec-ish
+      var seed = (opts.seed || 0) * 1e3 + 7;
+      var cycle = Math.floor((t + seed) * (rate / 0.3));
+      var h = Math.abs(Math.sin(cycle * 12.9898 + seed * 0.7) * 43758.5453);
+      var hit = h - Math.floor(h);
+      if (hit > 0.86) {
+        // inside a blink: closed amount over ~130 ms triangle
+        var phase = ((t + seed) * (rate / 0.3)) % 1;
+        var k = 1 - Math.abs(0.5 - phase) * 2;
+        return Math.max(0, k);
+      }
+      return 0;
+    },
+    /* mouth openness 0..1 driven by VO mid/high energy */
+    mouth: function (t) {
+      var a = A();
+      if (!a) return 0;
+      var m = callA('mid', t), h = callA('high', t);
+      var v = Math.min(1.15, m * 0.75 + h * 0.45);
+      return Math.max(0, v);
+    },
+    /* 4-stage mouth shape: 0 closed / 1 small / 2 mid / 3 wide */
+    mouthStage: function (t) {
+      var o = rig.mouth(t);
+      if (o < 0.12) return 0;
+      if (o < 0.32) return 1;
+      if (o < 0.6) return 2;
+      return 3;
+    },
+    /* speech head-bob: px offset bobbing with cadence */
+    headBob: function (t, opts) {
+      opts = opts || {};
+      var amp = opts.amp != null ? opts.amp : 5;
+      var hz = opts.hz != null ? opts.hz : 2.2;
+      var e = callA('mid', t);
+      return Math.sin(t * hz * 6.283) * amp * (0.25 + e);
+    },
+    /* squash-and-stretch spring from an impact time */
+    squash: function (t, at, opts) {
+      opts = opts || {};
+      var amount = opts.amount != null ? opts.amount : 0.18;
+      var sx = spring(t - at, { stiffness: opts.stiffness || 260, damping: opts.damping || 14 });
+      var k = 1 - sx;
+      return { scaleX: 1 + amount * k, scaleY: 1 - amount * k, k: k };
+    }
+  };
+
+  /* ================= safe zones + auto-fit (v5) ================= */
+  var SAFE_ZONES = {
+    tiktok: { top: 0.09, bottom: 0.22, left: 0.06, right: 0.06 },   // Shorts/Reels UI: caption + right rail
+    ig: { top: 0.12, bottom: 0.18, left: 0.05, right: 0.05 },        // IG Reels: top title + bottom CTA
+    yt: { top: 0.07, bottom: 0.12, left: 0.05, right: 0.14 }        // YouTube Shorts: title + like rail
+  };
+  function safeZone(name) {
+    var z = SAFE_ZONES[String(name || '').toLowerCase()] || SAFE_ZONES.tiktok;
+    return { top: z.top, bottom: z.bottom, left: z.left, right: z.right,
+             css: 'top:' + (z.top * 100) + '%;bottom:' + (z.bottom * 100) + '%;left:' + (z.left * 100) + '%;right:' + (z.right * 100) + '%' };
+  }
+  /* shrink el's font-size until it fits parent box (or one line). Sync+deterministic. */
+  function fitText(el, opts) {
+    if (!el || !el.parentElement) return el;
+    opts = opts || {};
+    var pad = opts.pad != null ? opts.pad : 0.02;
+    var box = el.parentElement.getBoundingClientRect();
+    var maxW = box.width * (1 - pad * 2);
+    var size = parseFloat(window.getComputedStyle(el).fontSize) || 24;
+    var min = opts.min != null ? opts.min : 8;
+    var guard = 60;
+    el.style.whiteSpace = 'nowrap';
+    while (guard-- > 0 && size > min) {
+      if (el.scrollWidth <= maxW && el.scrollWidth > 0) break;
+      size -= Math.max(0.5, size * 0.06);
+      el.style.fontSize = size + 'px';
+    }
+    return el;
+  }
+
+  /* ================= word-exact captions (v5) ================= */
+  function activeWord(t) {
+    var words = RK && RK.words;
+    if (!words || !words.length) return null;
+    t = Number(t) || 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (t >= w.start && t < w.end) return { word: w.word, start: w.start, end: w.end, index: i, emphasis: !!w.emphasis, color: w.color || null };
+    }
+    return null;
+  }
+  function activeCaption(t) {
+    var caps = (window.renderkit && window.renderkit.job && window.renderkit.job.captions) || [];
+    for (var i = 0; i < caps.length; i++) {
+      if (t >= caps[i].start && t < caps[i].end) return { text: caps[i].text || '', index: i, caption: caps[i] };
+    }
+    return null;
+  }
+
+  /* ================= deterministic palette extractor (v5) =================
+   * rk.palette(src[, n]) -> Promise<{dominant:'#rrggbb', vibrant:'#rrggbb',
+   * palette:['#..', ...]}> — canvas median-cut; falls to null if CORS taints. */
+  function palette(src, n) {
+    n = Math.min(8, Math.max(2, Number(n) || 5));
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      var done = false;
+      var fail = function () { if (!done) { done = true; resolve(null); } };
+      img.onload = function () {
+        try {
+          var w = Math.min(96, img.naturalWidth || 96), h = Math.min(96, img.naturalHeight || 96);
+          var cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          var ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var d = ctx.getImageData(0, 0, w, h).data;
+          var px = [];
+          for (var i = 0; i < d.length; i += 4) {
+            px.push([d[i], d[i + 1], d[i + 2]]);
+          }
+          // median-cut-lite: bucket on top bits, pick most populated buckets
+          var buckets = {};
+          for (var j = 0; j < px.length; j++) {
+            var p = px[j];
+            var key = ((p[0] >> 5) << 6) | ((p[1] >> 5) << 3) | (p[2] >> 5);
+            (buckets[key] = buckets[key] || []).push(p);
+          }
+          var keys = Object.keys(buckets).sort(function (a, b) { return buckets[b].length - buckets[a].length; });
+          var cols = [];
+          for (var k = 0; k < Math.min(n, keys.length); k++) {
+            var bs = buckets[keys[k]];
+            var r = 0, g = 0, b = 0;
+            for (var q = 0; q < bs.length; q++) { r += bs[q][0]; g += bs[q][1]; b += bs[q][2]; }
+            r = Math.round(r / bs.length); g = Math.round(g / bs.length); b = Math.round(b / bs.length);
+            cols.push('#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1));
+          }
+          // vibrant = max (saturation * population) bucket
+          var best = cols[0], bestScore = -1;
+          for (var c = 0; c < cols.length; c++) {
+            var rgb = parseColor(cols[c]);
+            var mx = Math.max(rgb[0], rgb[1], rgb[2]), mn = Math.min(rgb[0], rgb[1], rgb[2]);
+            var sat = mx === 0 ? 0 : (mx - mn) / mx;
+            var score = sat * Math.log(1 + buckets[keys[c]].length);
+            if (score > bestScore) { bestScore = score; best = cols[c]; }
+          }
+          done = true;
+          resolve({ dominant: cols[0], vibrant: best, palette: cols });
+        } catch (e) { fail(); }
+      };
+      img.onerror = fail;
+      (window.__RK__ && window.__RK__.realTimeout ? window.__RK__.realTimeout(fail, 8000) : setTimeout(fail, 8000));
+      img.src = src;
+    });
+  }
+
+  /* ================= Remotion-style shim (v5) ================= */
+  function useCurrentFrame() { return Math.round((RK ? RK.time : 0) * (RK ? RK.fps || 30 : 30)); }
+  function interpolate(frame, inputRange, outputRange, options) {
+    options = options || {};
+    var f = Math.max(inputRange[0], Math.min(inputRange[inputRange.length - 1], frame));
+    for (var i = 0; i < inputRange.length - 1; i++) {
+      if (f >= inputRange[i] && f <= inputRange[i + 1]) {
+        var p = (f - inputRange[i]) / Math.max(1e-9, inputRange[i + 1] - inputRange[i]);
+        var e = options.easing;
+        if (e && ease[e]) p = ease[e](p);
+        var a = outputRange[i], b = outputRange[i + 1];
+        return a + (b - a) * p;
+      }
+    }
+    return outputRange[outputRange.length - 1];
+  }
+
+  window.rk = Object.assign({
+    version: '5',
     rand: rand,
     noise2d: noise2d,
     spring: spring,
@@ -361,16 +763,29 @@ const RK_HELPERS = String.raw`
     keyframes: keyframes,
     timeMap: timeMap,
     ease: ease,
-    get time() { return RK ? RK.time : 0; }
-  };
+    camera: camera,
+    shader: rkShader,
+    rig: rig,
+    safeZone: safeZone,
+    fitText: fitText,
+    activeWord: activeWord,
+    activeCaption: activeCaption,
+    palette: palette,
+    useCurrentFrame: useCurrentFrame,
+    interpolate: interpolate,
+    beatNear: beatNear,
+    get time() { return RK ? RK.time : 0; },
+    get frame() { return Math.round((RK ? RK.time : 0) * ((RK && RK.fps) || 30)); },
+    get audio() { return A(); }
+  }, audioApi);
 })();
 `;
 
 /**
  * Exposes window.renderkit = { job, assets, fps, duration, time(), viewport,
- * vars, audio } so page scripts read scene data, asset URLs, the current
- * virtual time, the live viewport (multi-aspect aware), user variables and
- * the deterministic audio-DSP bridge.
+ * vars, audio, sfx, words } so page scripts read scene data, asset URLs, the
+ * current virtual time, the live viewport (multi-aspect aware), user
+ * variables, the deterministic audio-DSP bridge and the baked SFX manifest.
  */
 function bootstrapScript(job, extra) {
   const out = job.output || {};
@@ -388,28 +803,91 @@ function bootstrapScript(job, extra) {
     }) : null
   };
   const audio = (extra && extra.audio) || null;
+  const sfxNames = (extra && extra.sfxNames) || [];
+  const seed = Number.isFinite(Number(job.seed)) ? Number(job.seed) >>> 0 : 0;
+
+  // ---- v5 audio bridge: arrays live under .data, functions read from there.
+  // (v4 bug: duplicate keys in one object literal — the function overwrote
+  // the array and every lookup returned 0.)
   let audioInit = '';
   if (audio && audio.frames) {
-    const fields = ['energy', 'bass', 'mid', 'high', 'beat'];
-    const present = fields.filter((f) => Array.isArray(audio[f]) && audio[f].length);
+    const seriesFields = ['energy', 'bass', 'mid', 'high', 'beat', 'beatPulse'];
+    const present = seriesFields.filter((f) => Array.isArray(audio[f]) && audio[f].length);
     const lookup = (field) =>
       'function(t){var f=Math.max(0,Math.round((t)*this.fps));' +
-      'if(f>=this.' + field + '.length)f=this.' + field + '.length-1;' +
-      'if(f<0)f=0;return this.' + field + '[f]||0;}';
-    audioInit = 'window.renderkit.audio={' +
-      'fps:' + Number(audio.fps) + ',' +
-      present.map((f) => f + ':' + JSON.stringify(roundArr(audio[f], 4))).join(',') +
-      (present.length ? ',' : '') +
-      present.map((f) => f + ':' + lookup(f)).join(',') +
-      '};';
+      'var d=this.data["' + field + '"];' +
+      'if(!d||!d.length)return 0;' +
+      'if(f>=d.length)f=d.length-1;' +
+      'if(f<0)f=0;return d[f];}';
+    const parts = [
+      'fps:' + Number(audio.fps),
+      'frames:' + Number(audio.frames),
+      'data:{' + present.map((f) => f + ':' + JSON.stringify(roundArr(audio[f], 4))).join(',') + '}'
+    ];
+    for (const f of present) parts.push(f + ':' + lookup(f));
+    if (audio.spectrum && audio.spectrum.length) {
+      const spec = audio.spectrum.map((row) => row.map((v) => Math.round(v * 100) / 100));
+      parts.push('spectrum:function(t,band){var f=Math.max(0,Math.round((t)*this.fps));' +
+        'var d=this.__spec;if(!d)return band==null?null:0;' +
+        'if(f>=d.length)f=d.length-1;' +
+        'if(band!=null){return d[f]&&d[f][Math.max(0,Math.min(15,band|0))]||0;}' +
+        'return d[f];}');
+    }
+    if (Array.isArray(audio.beats) && audio.beats.length) {
+      parts.push('beats:' + JSON.stringify(audio.beats));
+    }
+    if (Array.isArray(audio.downbeats) && audio.downbeats.length) {
+      parts.push('downbeats:' + JSON.stringify(audio.downbeats));
+    }
+    if (Number(audio.bpm) > 0) parts.push('bpm:' + Number(audio.bpm));
+    if (Array.isArray(audio.silences) && audio.silences.length) {
+      parts.push('silences:' + JSON.stringify(audio.silences));
+    }
+    audioInit = 'window.renderkit.audio={' + parts.join(',') + '};' +
+      (audio.spectrum ? 'window.renderkit.audio.__spec=' + JSON.stringify(audio.spectrum.map((row) => roundArr(row, 2))) + ';' : '') + ';';
   }
+
+  // ---- v5 word-level caption timestamps (job.words or captions[].words) ----
+  let wordsInit = '';
+  const words = collectWords(job);
+  if (words.length) {
+    wordsInit = 'window.__RK__&&(window.__RK__.words=' + JSON.stringify(words) + ');';
+  }
+
+  const sfxInit = sfxNames.length
+    ? 'window.renderkit.sfx={list:' + JSON.stringify(sfxNames) + ',url:function(n){return "sfx://"+n;}};'
+    : '';
+
   return 'window.renderkit = ' + JSON.stringify(payload) + ';' +
     'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
     'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };' +
     'window.renderkit.vars = window.renderkit.vars || {};' +
     audioInit +
+    sfxInit +
+    wordsInit +
     'window.__RK__ && (window.__RK__.fps = ' + Number((job.output && job.output.fps) || 30) + ');' +
-    'window.__RK__ && (window.__RK__.duration = ' + Number(job.duration || 0) + ');';
+    'window.__RK__ && (window.__RK__.duration = ' + Number(job.duration || 0) + ');' +
+    'window.__RK__ && (window.__RK__.seedBase = ' + seed + ');';
+}
+
+function collectWords(job) {
+  const out = [];
+  if (Array.isArray(job.words)) {
+    for (const w of job.words) {
+      if (w && typeof w.word === 'string' && Number.isFinite(Number(w.start))) {
+        out.push({ word: w.word, start: Number(w.start), end: Number(w.end != null ? w.end : Number(w.start) + 0.28), emphasis: !!w.emphasis, color: w.color || null });
+      }
+    }
+  }
+  for (const c of (Array.isArray(job.captions) ? job.captions : [])) {
+    for (const w of (Array.isArray(c.words) ? c.words : [])) {
+      if (w && typeof w.word === 'string' && Number.isFinite(Number(w.start))) {
+        out.push({ word: w.word, start: Number(w.start), end: Number(w.end != null ? w.end : Number(w.start) + 0.28), emphasis: !!(w.emphasis || c.emphasis), color: w.color || c.color || null });
+      }
+    }
+  }
+  out.sort((a, b) => a.start - b.start);
+  return out;
 }
 
 function roundArr(a, digits) {

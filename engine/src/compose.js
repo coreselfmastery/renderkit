@@ -1,26 +1,28 @@
 'use strict';
 
 /**
- * Composition (v4): downloads audio/layer assets, then drives FFmpeg:
+ * Composition (v5): downloads audio/layer assets, then drives FFmpeg:
  *   video input (piped segment concat | legacy frame glob) + audio
  *   (VO/BGM/SFX/autoSfx/page-audio/layer audio) + overlay layers
- *   (+ watermark, alpha from removeBg) -> MP4 / WebM / GIF / MOV.
+ *   (+ watermark, alpha from removeBg) -> MP4 / WebM / GIF / MOV / HEVC / ProRes.
  *
- * v4 additions:
- *   - concat input: per-worker H.264 segments from the piped capture
- *   - output.motionBlur: tmix shutter blur (4 | 8 …)
- *   - output.supersample: 2x capture -> Lanczos downscale
- *   - output.lut: .cube URL (lut3d) or named film looks
- *   - audio: loudnorm -14 LUFS / -1.5 dBTP mastering, sfx pan + pitch,
- *     procedural page-audio (renderkitAudio hook) auto-mixed
- *   - output.seamlessLoop: tail crossfaded into the head for perfect loops
- *   - output.stems: .srt / .vtt sidecars + audio-mix.wav export
- *   - output.transparent: VP9 yuva420p (.webm) / ProRes 4444 (.mov) alpha
+ * v5 additions:
+ *   - audio.bgm[].end / .crossfade + FIXED fadeIn (adelay first, fades in
+ *     global time — the v4 double-delay bug is gone): multi-mood BGM chapters
+ *   - lookahead ducking (Node-side PCM envelope, dips BGM before speech)
+ *   - vo.fx / vo.chain vocal presets (studio, podcast, phone, radio,
+ *     trailer, stadium) + sfx reverb/lowpass filters
+ *   - Layer FX: blendMode (screen/add/multiply/overlay), chromaKey,
+ *     kenBurns, cornerRadius/circle mask, speed ramps, keyframed
+ *     x/y/rotate/opacity, xfade transitions between B-roll cuts
+ *   - finishing: film grain, chromatic aberration, vignette, LUT
+ *   - alimiter brickwall (-1.0 dBTP) when loudnorm is off
+ *   - output.codec: hevc (10-bit) | prores | h264; multi-aspect export
  */
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, spawn } = require('child_process');
 const { probe, downloadAsset } = require('./assets');
 const { clamp, autoSfxTriggers, fmtDuration } = require('./util');
 const { buildWatermarkLayer } = require('./media');
@@ -35,6 +37,19 @@ const LUT_LOOKS = {
   'warm-vintage': 'eq=saturation=0.9:gamma=1.05,colorbalance=rs=0.06:gs=0.02:bs=-0.03',
   'cyberpunk': 'eq=saturation=1.35:contrast=1.1,colorbalance=rm=0.05:bm=0.06:bs=-0.02'
 };
+
+/* v5 voice FX presets — instant FFmpeg vocal chains */
+const VO_FX = {
+  studio: 'highpass=f=80,equalizer=frequency=3000:width_type=o:width=1:gain=2.5,acompressor=threshold=-18dB:ratio=3:attack=10:release=180:makeup=2',
+  podcast: 'highpass=f=60,acompressor=threshold=-22dB:ratio=4:attack=5:release=250:makeup=3,equalizer=frequency=2500:width_type=o:width=1.4:gain=2',
+  phone: 'highpass=f=300,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6:attack=3:release=120:makeup=3',
+  radio: 'highpass=f=150,lowpass=f=5000,acompressor=threshold=-20dB:ratio=8:attack=2:release=120:makeup=4',
+  trailer: 'asetrate=44100*0.96,aresample=44100,highpass=f=55,equalizer=frequency=120:width_type=h:width=90:gain=4,acompressor=threshold=-20dB:ratio=3:attack=8:release=200:makeup=3',
+  stadium: 'aecho=0.8:0.9:250|370:0.25|0.18,acompressor=threshold=-20dB:ratio=2:makeup=2'
+};
+
+const BLENDS = ['screen', 'add', 'multiply', 'overlay', 'softlight', 'hardlight', 'colordodge', 'lighten', 'darken', 'difference', 'exclusion', 'normal'];
+const XFADES = ['fade', 'dissolve', 'wipeleft', 'wiperight', 'wipeup', 'wipedown', 'slideleft', 'slideright', 'slideup', 'slidedown', 'circlecrop', 'rectcrop', 'distance', 'fadeblack', 'fadewhite', 'radial', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown', 'circleopen', 'circleclose', 'vertclose', 'vertopen', 'horzclose', 'horzopen', 'dissolve', 'pixelize', 'diagtl', 'diagtr', 'diagbl', 'diagbr', 'hlslice', 'hrslice', 'vuslice', 'vdslice', 'hblur', 'fadegrays', 'hlwind', 'hrwind', 'vwipe', 'wipetl', 'wipetr', 'wipebl', 'wipebr', ' squeezeh', 'squeezev', 'zoomin'];
 
 function srtTime(sec) {
   const s = Math.max(0, Number(sec) || 0);
@@ -72,24 +87,42 @@ function panFactors(p) {
   return { l: Math.cos(th), r: Math.sin(th) };
 }
 
+/**
+ * v5 audio chain — CORRECT ORDER: adelay FIRST, then fades with GLOBAL st
+ * values (v4 applied fadeIn at st=start BEFORE the delay existed, double-
+ * delaying every fade when start > 0), then trim to the track's own end.
+ */
 function audioChain(idx, p, dur) {
   const parts = [];
   const vol = clamp(p.volume, 0, 10, 1);
   if (vol !== 1) parts.push('volume=' + vol.toFixed(3));
-  if (p.fadeIn > 0) parts.push('afade=t=in:st=' + p.start.toFixed(3) + ':d=' + Math.min(p.fadeIn, dur));
-  const foSt = dur - p.start - p.fadeOut;
-  if (p.fadeOut > 0 && foSt > 0) parts.push('afade=t=out:st=' + foSt.toFixed(3) + ':d=' + Math.min(p.fadeOut, dur));
   if (p.pitch && p.pitch > 0 && p.pitch !== 1) {
     parts.push('asetrate=44100*' + clamp(p.pitch, 0.25, 4, 1).toFixed(4) + ',aresample=44100');
   }
+  if (p.chain) parts.push(p.chain); // v5: vo.fx / vo.chain vocal chain
   if (p.pan != null && p.pan !== 0) {
-    // NOTE: the pan filter's channel-expression grammar does NOT accept
-    // parentheses — distribute the mix gain over each input channel.
     const { l, r } = panFactors(p.pan);
     const L = (0.5 * l).toFixed(4), R = (0.5 * r).toFixed(4);
     parts.push('pan=stereo|c0=' + L + '*c0+' + L + '*c1|c1=' + R + '*c0+' + R + '*c1');
   }
-  if (p.start > 0) parts.push('adelay=' + Math.round(p.start * 1000) + ':all=1');
+  if (p.reverb) { // v5 sfx filter: "muffled flashback" / space
+    const c = clamp(p.reverb, 0, 1, 0.4);
+    parts.push('aecho=0.8:0.9:' + Math.round(120 + 300 * c) + '|' + Math.round(180 + 420 * c) + ':' + c.toFixed(2) + '|' + (c * 0.7).toFixed(2));
+  }
+  if (p.lowpass) parts.push('lowpass=f=' + clamp(p.lowpass, 200, 12000, 3000)); // v5
+  const start = clamp(p.start, 0, dur, 0);
+  const end = clamp(p.end != null ? p.end : dur, start + 0.01, dur + 1e9, dur);
+  if (start > 0) parts.push('adelay=' + Math.round(start * 1000) + ':all=1');
+  const fi = clamp(p.fadeIn, 0, 10, p.kind === 'bgm' ? 0.3 : 0);
+  if (fi > 0 && fi <= (end - start)) {
+    parts.push('afade=t=in:st=' + start.toFixed(3) + ':d=' + fi.toFixed(3)); // global time — fixed
+  }
+  const fo = clamp(p.fadeOut, 0, 10, 0);
+  if (fo > 0) {
+    const st = Math.max(0, end - fo);
+    if (st < end) parts.push('afade=t=out:st=' + st.toFixed(3) + ':d=' + Math.min(fo, end - st).toFixed(3));
+  }
+  if (end < dur) parts.push('apad=whole_dur=' + end.toFixed(3) + ',atrim=0:' + end.toFixed(3));
   parts.push('aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo');
   return '[' + idx + ':a]' + parts.join(',') + '[a' + idx + ']';
 }
@@ -122,7 +155,6 @@ function ffmpeg(args, log, timeoutMin) {
 }
 
 async function fetchLut(lut, tmpDir, log) {
-  // returns a filter chain fragment string, or null
   const name = String(lut || '').trim();
   if (!name) return null;
   if (LUT_LOOKS[name.toLowerCase()]) {
@@ -140,6 +172,136 @@ async function fetchLut(lut, tmpDir, log) {
   if (fs.existsSync(name)) return 'lut3d=file="' + path.resolve(name) + '"';
   log('WARNING unknown lut "' + name + '" — known looks: ' + Object.keys(LUT_LOOKS).join(', ') + ', or a .cube URL/path');
   return null;
+}
+
+/* ---------------------------------------------------------------------------
+ * v5 lookahead ducking — Node-side PCM envelope so BGM dips BEFORE speech.
+ * FFmpeg sidechaincompress can't see the future; we can: decode the VO mix,
+ * build a min-filtered envelope with lookahead, multiply it into each BGM
+ * track's PCM, write ducked WAVs, and feed those to the graph instead.
+ * ------------------------------------------------------------------------- */
+async function decodeMonoPcm(file, seconds) {
+  return new Promise((resolve, reject) => {
+    const p = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
+      '-t', String(seconds), '-i', file, '-ac', '1', '-ar', '16000', '-f', 'f32le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'ignore'] });
+    const chunks = [];
+    p.stdout.on('data', (c) => chunks.push(c));
+    p.on('error', reject);
+    p.on('close', (code) => {
+      if (code !== 0) return reject(new Error('pcm decode failed: ' + file));
+      resolve(Buffer.concat(chunks));
+    });
+  });
+}
+
+async function decodeStereoWavData(file, seconds) {
+  return new Promise((resolve, reject) => {
+    const p = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
+      '-t', String(seconds), '-i', file, '-ac', '2', '-ar', '44100', '-f', 'f32le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'ignore'] });
+    const chunks = [];
+    p.stdout.on('data', (c) => chunks.push(c));
+    p.on('error', reject);
+    p.on('close', (code) => {
+      if (code !== 0) return reject(new Error('wav decode failed: ' + file));
+      resolve(Buffer.concat(chunks));
+    });
+  });
+}
+
+function writeWavF32(pcm, channels, sampleRate) {
+  const dataLen = pcm.length;
+  const buf = Buffer.alloc(44 + dataLen * 4);
+  buf.write('RIFF', 0); buf.writeUInt32LE(36 + dataLen * 4, 4); buf.write('WAVE', 8);
+  buf.write('fmt ', 12); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(3, 20); buf.writeUInt16LE(channels, 22);
+  buf.writeUInt32LE(sampleRate, 24); buf.writeUInt32LE(sampleRate * channels * 4, 28);
+  buf.writeUInt16LE(channels * 4, 32); buf.writeUInt16LE(32, 34);
+  buf.write('data', 36); buf.writeUInt32LE(dataLen * 4, 40);
+  for (let i = 0; i < dataLen; i++) buf.writeFloatLE(pcm[i], 44 + i * 4);
+  return buf;
+}
+
+/** Build the VO envelope (10 ms hops) with `lookahead` ms of pre-knowledge. */
+function buildDuckGain(voBuf, dur, { lookahead, threshold, amount, attack, release, hop }) {
+  const SR = 16000;
+  const nHops = Math.max(1, Math.round(dur / hop));
+  const level = new Float32Array(nHops);
+  const samples = new Float32Array(voBuf.buffer, voBuf.byteOffset, Math.floor(voBuf.byteLength / 4));
+  const perHop = Math.max(1, Math.round(SR * hop));
+  for (let h = 0; h < nHops; h++) {
+    let acc = 0, cnt = 0;
+    const s0 = h * perHop;
+    for (let i = s0; i < Math.min(samples.length, s0 + perHop); i++) { acc += samples[i] * samples[i]; cnt++; }
+    level[h] = Math.sqrt(cnt ? acc / cnt : 0);
+  }
+  // gain target: 1 -> amount when speech present; lookahead = min over future window
+  const lookHops = Math.max(0, Math.round(lookahead / hop));
+  const target = new Float32Array(nHops);
+  for (let h = 0; h < nHops; h++) {
+    let speaking = false;
+    for (let k = h; k < Math.min(nHops, h + lookHops + 1); k++) {
+      if (level[k] > threshold) { speaking = true; break; }
+    }
+    target[h] = speaking ? amount : 1;
+  }
+  // asymmetric smoothing: fast attack, slow release
+  const aCoef = Math.exp(-hop / attack);
+  const rCoef = Math.exp(-hop / release);
+  const gain = new Float32Array(nHops);
+  let g = 1;
+  for (let h = 0; h < nHops; h++) {
+    g = target[h] < g ? (target[h] + (g - target[h]) * aCoef) : (target[h] + (g - target[h]) * rCoef);
+    gain[h] = g;
+  }
+  return gain;
+}
+
+function applyGainToStereo(pcmBuf, gain, hop, log) {
+  const samples = new Float32Array(pcmBuf.buffer, pcmBuf.byteOffset, Math.floor(pcmBuf.byteLength / 4));
+  const SR = 44100;
+  for (let i = 0; i < samples.length; i++) {
+    const t = (i / 2) / SR; // stereo: 2 f32 per frame
+    const h = Math.min(gain.length - 1, Math.max(0, Math.floor(t / hop)));
+    samples[i] *= gain[h];
+  }
+  return samples;
+}
+
+/** Generate a rounded-rect / circle alpha mask PNG with ImageMagick. */
+function makeMaskPng(w, h, radius, tmpDir, key) {
+  const isCircle = radius === 'circle';
+  const r = isCircle ? Math.floor(Math.min(w, h) / 2) : Math.round(clamp(radius, 0, Math.min(w, h) / 2, 24));
+  const file = path.join(tmpDir, 'mask-' + key + '.png');
+  const cmd = isCircle
+    ? '-size ' + w + 'x' + h + ' xc:black -fill white -draw "circle ' + (w / 2) + ',' + (h / 2) + ',' + (w / 2) + ',' + (h / 2 + r) + '"'
+    : '-size ' + w + 'x' + h + ' xc:black -fill white -draw "roundrectangle 0,0,' + (w - 1) + ',' + (h - 1) + ',' + r + ',' + r + '"';
+  for (const tool of ['magick', 'convert']) {
+    const rr = spawnSync(tool, cmd.split(' '), { timeout: 20000 });
+    if (!rr.error && rr.status === 0 && fs.existsSync(file)) return file;
+  }
+  return null;
+}
+
+/** Build piecewise-linear FFmpeg expression from keyframes for a property. */
+function keyframeExpr(kfs, fallback) {
+  const stops = kfs.filter((k) => k && Number.isFinite(Number(k.t))).sort((a, b) => a.t - b.t);
+  if (!stops.length) return String(fallback);
+  let expr = String(fallback);
+  for (let i = stops.length - 1; i >= 0; i--) {
+    const k = stops[i];
+    const v = Number.isFinite(Number(k.v)) ? Number(k.v) : fallback;
+    expr = 'if(lt(t,' + Number(k.t).toFixed(3) + '),' + expr + ',' + v + ')';
+    // ramp between consecutive stops
+    const prev = stops[i - 1];
+    if (prev && Number.isFinite(Number(prev.v))) {
+      const pv = Number(prev.v);
+      const t0 = Number(prev.t).toFixed(3), t1 = Number(k.t).toFixed(3);
+      const ramp = pv + '(' + (v - pv) + ')*(t-' + t0 + ')/(' + t1 + '-' + t0 + ')';
+      expr = 'if(lt(t,' + t1 + '),' + ramp + ',' + v + ')';
+    } else {
+      expr = 'if(lt(t,' + Number(k.t).toFixed(3) + '),' + fallback + ',' + v + ')';
+    }
+  }
+  return expr;
 }
 
 async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, capture }) {
@@ -164,29 +326,65 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
 
   // ---- collect audio tracks ------------------------------------------
   const audioTracks = [];
-  const audioInputs = []; // {file, args}
+  const audioInputs = [];
   const a = (job.audio || {});
+  const voChainGlobal = a.voChain || null;
+  const voFxGlobal = a.voFx || null;
   for (const t of a.vo || []) {
-    audioTracks.push({ src: t.src, start: clamp(t.start, 0, dur, 0), volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0), kind: 'vo' });
+    const chain = t.chain || VO_FX[String(t.fx || '').toLowerCase()] || VO_FX[String(voFxGlobal || '').toLowerCase()] || voChainGlobal || null;
+    audioTracks.push({
+      src: t.src, start: clamp(t.start, 0, dur, 0), end: t.end != null ? clamp(t.end, 0, dur, dur) : dur,
+      volume: clamp(t.volume, 0, 10, 1), fadeIn: clamp(t.fadeIn, 0, 10, 0), fadeOut: clamp(t.fadeOut, 0, 10, 0),
+      chain, kind: 'vo'
+    });
   }
-  for (const t of a.bgm || []) {
-    const tr = { src: t.src, start: clamp(t.start, 0, dur, 0), volume: clamp(t.volume, 0, 10, 0.25), fadeIn: clamp(t.fadeIn, 0, 10, 0.3), fadeOut: clamp(t.fadeOut, 0, 10, 1.5), loop: t.loop !== false, kind: 'bgm' };
+  // v5 BGM: sorted by start; per-track end + crossfade-complemented fades
+  const bgmIn = (a.bgm || []).slice().sort((x, y) => (x.start || 0) - (y.start || 0));
+  for (let i = 0; i < bgmIn.length; i++) {
+    const t = bgmIn[i];
+    const start = clamp(t.start, 0, dur, 0);
+    let end = t.end != null ? clamp(t.end, start + 0.05, dur, dur) : dur;
+    let fadeIn = clamp(t.fadeIn, 0, 10, 0.3);
+    let fadeOut = clamp(t.fadeOut, 0, 10, 1.5);
+    const next = bgmIn[i + 1];
+    if (next && (t.crossfade == null ? 0.8 : t.crossfade) > 0) {
+      const ns = clamp(next.start, 0, dur, dur);
+      if (ns < end - 0.05) {
+        const overlap = end - ns;
+        const cf = clamp(t.crossfade == null ? 0.8 : t.crossfade, 0.1, 8);
+        fadeOut = Math.max(fadeOut, Math.min(overlap, cf));
+        end = ns + fadeOut; // tail crosses into the next track's fade-in
+        log('bgm crossfade: track ' + i + ' <-> ' + (i + 1) + ' over ' + fadeOut.toFixed(2) + 's @ ' + ns.toFixed(2) + 's');
+      }
+    }
+    const tr = {
+      src: t.src, start, end,
+      volume: clamp(t.volume, 0, 10, 0.25), fadeIn, fadeOut,
+      loop: t.loop !== false, kind: 'bgm'
+    };
     tr.inputArgs = tr.loop ? ['-stream_loop', '-1', '-t', String(dur + 1)] : [];
     audioTracks.push(tr);
   }
   const auto = expandAutoSfx(job, dur);
   if (auto && auto.tracks.length) {
     log('autoSfx: ' + auto.tracks.length + ' trigger(s) (' + auto.per + '-paced) from captions');
-    for (const t of auto.tracks) audioTracks.push({ src: t.src, start: t.at, volume: t.volume, fadeIn: 0, fadeOut: 0, pan: t.pan, pitch: t.pitch, kind: 'sfx' });
+    for (const t of auto.tracks) audioTracks.push({ src: t.src, start: t.at, end: dur, volume: t.volume, fadeIn: 0, fadeOut: 0, pan: t.pan, pitch: t.pitch, reverb: t.reverb, lowpass: t.lowpass, kind: 'sfx' });
   }
   for (const t of a.sfx || []) {
-    audioTracks.push({ src: t.src, start: clamp(t.at, 0, dur, 0), volume: clamp(t.volume, 0, 10, 0.8), fadeIn: 0, fadeOut: 0, pan: t.pan, pitch: t.pitch, kind: 'sfx' });
+    audioTracks.push({ src: t.src, start: clamp(t.at, 0, dur, 0), end: dur, volume: clamp(t.volume, 0, 10, 0.8), fadeIn: 0, fadeOut: 0, pan: t.pan, pitch: t.pitch, reverb: t.reverb, lowpass: t.lowpass, kind: 'sfx' });
   }
-  // v4: page-generated procedural audio (window.renderkitAudio hook)
   if (job.__pageAudio && fs.existsSync(job.__pageAudio)) {
-    audioTracks.push({ src: job.__pageAudio, start: 0, volume: clamp((job.audio && job.audio.pageVolume) || 1, 0, 10, 1), fadeIn: 0, fadeOut: 0, kind: 'page' });
+    audioTracks.push({ src: job.__pageAudio, start: 0, end: dur, volume: clamp((job.audio && job.audio.pageVolume) || 1, 0, 10, 1), fadeIn: 0, fadeOut: 0, kind: 'page' });
     log('audio: page WebAudio track mixed in (' + (fs.statSync(job.__pageAudio).size / 1048576).toFixed(1) + ' MB)');
   }
+
+  // ---- v5 lookahead ducking setup (applied after asset resolve below) ----
+  const duckCfg = (job.audio && job.audio.duck) || {};
+  const haveVo = audioTracks.some((t) => t.kind === 'vo');
+  const haveBgm = audioTracks.some((t) => t.kind === 'bgm');
+  const duckOn = duckCfg.enabled === false ? false : (duckCfg.enabled === true || (haveVo && haveBgm));
+  const lookahead = duckOn ? clamp(duckCfg.lookahead, 0, 1, 0.12) : 0;
+  let nodeDucked = false;
 
   // ---- resolve + probe everything ------------------------------------
   const layersIn = [];
@@ -197,6 +395,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     layersIn.push({ L, file, info });
   }
   for (const t of audioTracks) {
+    if (t.file) continue;
     if (t.src && fs.existsSync(t.src) && path.isAbsolute(t.src)) { t.file = t.src; continue; }
     const file = await downloadAsset(t.src, tmpDir, jobDir, job);
     const info = probe(file);
@@ -208,6 +407,41 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
 
   // layer audio (video layers that carry sound)
   const layerAudio = layersIn.filter((x) => x.L.type === 'video' && x.info.hasAudio && x.L.muted !== true);
+
+  // ---- v5 lookahead ducking: Node-side PCM envelope (files now resolved) ----
+  if (duckOn && lookahead > 0 && haveVo && haveBgm) {
+    try {
+      const hop = 0.01;
+      const amount = clamp(duckCfg.amount, 0.05, 1, 0.32);
+      const threshold = clamp(duckCfg.threshold, 0.0005, 1, 0.015);
+      const attack = clamp(duckCfg.attack, 0.005, 1, 0.03);
+      const release = clamp(duckCfg.release, 0.05, 5, 0.6);
+      // 1. mixed VO envelope
+      const voPcm = new Float32Array(Math.ceil(dur * 16000));
+      for (const t of audioTracks.filter((x) => x.kind === 'vo')) {
+        const buf = await decodeMonoPcm(t.file, dur);
+        const s = new Float32Array(buf.buffer, buf.byteOffset, Math.floor(buf.byteLength / 4));
+        const off = Math.round(t.start * 16000);
+        for (let i = 0; i < s.length && off + i < voPcm.length; i++) voPcm[off + i] += s[i] * clamp(t.volume, 0, 10, 1);
+      }
+      const gain = buildDuckGain(Buffer.from(voPcm.buffer), dur, { lookahead, threshold, amount, attack, release, hop });
+      // 2. apply to each BGM track's PCM
+      for (const t of audioTracks.filter((x) => x.kind === 'bgm')) {
+        const stereo = await decodeStereoWavData(t.file, dur);
+        const samples = applyGainToStereo(stereo, gain, hop, log);
+        const wav = path.join(tmpDir, 'bgm-ducked-' + path.basename(t.file).replace(/\W+/g, '') + '.wav');
+        fs.writeFileSync(wav, writeWavF32(samples, 2, 44100));
+        t.file = wav;
+        t.inputArgs = []; // decoded wav already spans [0, dur]
+        t.loop = false;
+      }
+      nodeDucked = true;
+      log('audio: lookahead ducking ON (Node PCM envelope — ' + (lookahead * 1000).toFixed(0) + ' ms pre-dip, ' +
+        Math.round((1 - amount) * 100) + '% depth)');
+    } catch (e) {
+      log('audio: WARNING lookahead ducking failed (' + e.message.slice(0, 140) + ') — sidechain fallback');
+    }
+  }
 
   // ---- input 0: piped segment concat (v4) or legacy frame glob ----------
   const args = ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin'];
@@ -229,21 +463,37 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     nextInput++;
   }
   const layerIdx = [];
+  const extraInputs = []; // {file, args, label}
   for (const x of layersIn) {
     const L = x.L;
     const end = Math.min(clamp(L.end, 0, dur, dur), dur);
-    if (L.type === 'image') args.push('-loop', '1', '-t', String(dur), '-i', x.file);
-    else args.push('-ss', String(clamp(L.ss, 0, 1e9, 0)), '-i', x.file);
-    layerIdx.push({ idx: nextInput, x, end });
+    const speed = clamp(L.speed, 0.25, 4, 1);
+    if (L.type === 'image') {
+      // kenBurns stills are re-timed per output frame; otherwise loop the still
+      args.push('-loop', '1', '-t', String(dur), '-i', x.file);
+    } else {
+      const seek = clamp(L.ss, 0, 1e9, 0);
+      const span = (L.to != null ? clamp(L.to, seek, 1e9, seek + dur) : clamp(L.te, seek + 1e9, 1e9, 1e9)) - seek;
+      const dd = end - clamp(L.start, 0, dur, 0);
+      args.push('-ss', String(seek));
+      if (speed !== 1 || Number.isFinite(span)) args.push('-t', String(span / speed));
+      args.push('-i', x.file);
+    }
+    layerIdx.push({ idx: nextInput, x, end, speed });
     nextInput++;
+  }
+  const maskIdx = [];
+  function addInput(file, inputArgs) {
+    const idx = nextInput++;
+    args.push(...(inputArgs || []), '-i', file);
+    return idx;
   }
 
   // ---- filter graph ----------------------------------------------------
   const graph = [];
   let vLabel = '[vout]';
+  const pixOut = transparent ? 'rgba' : 'yuv420p';
 
-  // base: frames arrive at capture resolution -> downscale (supersample,
-  // Lanczos) to the output W x H and normalize range
   const capW = (capture && capture.spec && capture.spec.captureWidth) || W;
   const capH = (capture && capture.spec && capture.spec.captureHeight) || H;
   const isSs = capW !== W || capH !== H;
@@ -252,37 +502,122 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   if (!transparent) baseParts.push('scale=out_range=tv');
   baseParts.push(transparent ? 'format=rgba' : 'format=yuv420p');
   const baseChain = (label) => '[0:v]' + (baseParts.length ? baseParts.join(',') + label : label);
-  const pixOut = transparent ? 'rgba' : 'yuv420p';
+
+  // ---- v5 layer FX pass -------------------------------------------------
+  // Layers with blendMode/keyframed opacity use the blend path (full-frame);
+  // everything else uses the classic overlay path with FX pre-applied.
+  const blendLayers = layersIn.filter((x) => x.L.blendMode || (x.L.keyframes && x.L.keyframes.some((k) => Number.isFinite(Number(k.opacity)))));
+
   if (layerIdx.length) {
     graph.push(baseChain('[b0]'));
-    layerIdx.forEach((li, n) => {
+    let cur = '[b0]';
+    let n = 0;
+    for (const li of layerIdx) {
       const L = li.x.L;
       const start = clamp(L.start, 0, dur, 0);
-      const opacity = clamp(L.opacity, 0, 1, 1);
+      const isBlend = blendLayers.includes(li.x);
+      // ---- per-layer source chain (fit + fx) ----
       let tw = Math.max(2, Math.round(clamp(L.w, 0.01, 1, 1) * W));
       let th;
       const fit = L.fit === 'cover' ? 'cover' : 'contain';
-      if (fit === 'cover') {
+      const srcParts = [];
+      // speed (video)
+      if (L.type !== 'image' && li.speed !== 1) {
+        srcParts.push('setpts=PTS/' + li.speed.toFixed(4));
+      }
+      if (isBlend) {
+        tw = W; th = H;
+        srcParts.push('scale=' + W + ':' + H + ':force_original_aspect_ratio=increase,crop=' + W + ':' + H);
+      } else if (fit === 'cover') {
         th = Math.max(2, Math.round(clamp(L.h, 0.01, 1, 1) * H));
-        graph.push('[' + li.idx + ':v]scale=' + tw + ':' + th + ':force_original_aspect_ratio=increase,crop=' + tw + ':' + th + '[s' + n + ']');
+        srcParts.push('scale=' + tw + ':' + th + ':force_original_aspect_ratio=increase,crop=' + tw + ':' + th);
       } else {
         const ar = li.x.info.w / li.x.info.h;
         th = Math.round(tw / ar);
         if (th > H) { th = H; tw = Math.max(2, Math.round(H * ar)); }
-        graph.push('[' + li.idx + ':v]scale=' + tw + ':' + th + '[s' + n + ']');
+        srcParts.push('scale=' + tw + ':' + th);
       }
-      let lbl = '[s' + n + ']';
-      if (opacity < 1) {
-        graph.push('[s' + n + ']format=rgba,colorchannelmixer=aa=' + opacity.toFixed(3) + '[o' + n + ']');
-        lbl = '[o' + n + ']';
+      // kenBurns (image layers): deterministic push/pan
+      if (L.type === 'image' && L.kenBurns) {
+        const kb = typeof L.kenBurns === 'string' ? { preset: L.kenBurns } : (L.kenBurns || {});
+        const preset = kb.preset || 'push-in';
+        const maxZ = clamp(kb.scale, 1.02, 2.5, 1.18);
+        const frames = Math.max(2, Math.round((end - start) * fps));
+        const rate = (maxZ - 1) / frames;
+        let zExpr = 'min(1+' + rate.toFixed(6) + '*on,' + maxZ.toFixed(4) + ')';
+        let xExpr = '(iw-iw/zoom)/2', yExpr = '(ih-ih/zoom)/2';
+        if (preset === 'pull-out') zExpr = 'max(' + maxZ.toFixed(4) + '-' + rate.toFixed(6) + '*on,1.0)';
+        if (preset === 'pan-left') { xExpr = '(iw-iw/zoom)*(1-on/' + frames + ')'; }
+        if (preset === 'pan-right') { xExpr = '(iw-iw/zoom)*(on/' + frames + ')'; }
+        if (preset === 'pan-up') { yExpr = '(ih-ih/zoom)*(1-on/' + frames + ')'; }
+        if (preset === 'pan-down') { yExpr = '(ih-ih/zoom)*(on/' + frames + ')'; }
+        srcParts.push("zoompan=z='" + zExpr + "':x='" + xExpr + "':y='" + yExpr + "':d=1:s=" + tw + 'x' + th + ':fps=' + fps);
+        log('layer FX: kenBurns ' + preset + ' (max zoom ' + maxZ.toFixed(2) + ')');
       }
-      const x = Math.min(Math.max(0, Math.round(clamp(L.x, -0.5, 1.5, 0.5) * W - tw / 2)), Math.max(0, W - tw));
-      const y = Math.min(Math.max(0, Math.round(clamp(L.y, -0.5, 1.5, 0.5) * H - th / 2)), Math.max(0, H - th));
-      const next = n + 1 < layerIdx.length ? '[b' + (n + 1) + ']' : '[vraw]';
-      graph.push((n === 0 ? '[b0]' : '[b' + n + ']') + lbl + 'overlay=x=' + x + ':y=' + y +
-        ':enable=between(t\\,' + start.toFixed(3) + '\\,' + li.end.toFixed(3) + ')' + next);
-    });
-    graph.push('[vraw]format=' + pixOut + '[vpre]');
+      // chromaKey (video layers): strip green/blue screens
+      if (L.chromaKey && L.type === 'video') {
+        const ck = typeof L.chromaKey === 'string' ? { color: L.chromaKey } : (L.chromaKey || {});
+        const colorMap = { green: '0x00FF00', blue: '0x0000FF', magenta: '0xFF00FF' };
+        const col = /^#/.test(String(ck.color || '')) ? '0x' + String(ck.color).replace('#', '').toUpperCase() : (colorMap[String(ck.color || 'green').toLowerCase()] || '0x00FF00');
+        const sim = clamp(ck.similarity, 0.01, 1, 0.3);
+        const blendk = clamp(ck.blend, 0, 1, 0.1);
+        srcParts.push('format=rgba,colorkey=color=' + col + ':similarity=' + sim.toFixed(3) + ':blend=' + blendk.toFixed(3));
+        log('layer FX: chromaKey ' + col + ' (similarity ' + sim.toFixed(2) + ')');
+      }
+      // static rotate (both paths)
+      if (L.rotate && !isBlend) {
+        srcParts.push('rotate=' + clamp(L.rotate, -360, 360, 0) + '*PI/180:c=none:ow=iw:oh=ih');
+      }
+      let lbl = '[' + li.idx + ':v]' + (srcParts.length ? srcParts.join(',') : 'null') + '[s' + n + ']';
+      graph.push(lbl);
+      let curLayer = '[s' + n + ']';
+
+      // cornerRadius / circle mask via alphamerge with an IM-generated PNG
+      if (L.cornerRadius || L.circle === true) {
+        const radius = L.circle === true ? 'circle' : L.cornerRadius;
+        const mask = makeMaskPng(tw, th, radius, tmpDir, 'l' + n);
+        if (mask) {
+          const mIdx = addInput(mask, ['-loop', '1', '-t', String(dur)]);
+          graph.push(curLayer + 'format=rgba[m' + n + ']');
+          graph.push('[' + mIdx + ':v]format=gray,format=rgba[mk' + n + ']');
+          graph.push('[m' + n + '][mk' + n + ']alphamerge[am' + n + ']');
+          curLayer = '[am' + n + ']';
+          log('layer FX: mask ' + (radius === 'circle' ? 'circle' : 'radius ' + radius + 'px'));
+        }
+      }
+      const next = '[b' + (n + 1) + ']';
+      if (isBlend) {
+        const mode = BLENDS.includes(String(L.blendMode).toLowerCase()) ? String(L.blendMode).toLowerCase() : 'normal';
+        const opExpr = keyframeExpr((L.keyframes || []).filter((k) => Number.isFinite(Number(k.opacity))).map((k) => ({ t: k.t, v: clamp(k.opacity, 0, 1, 1) })), clamp(L.opacity, 0, 1, 1));
+        graph.push(curLayer + 'format=rgba[bl' + n + ']');
+        graph.push(cur + 'format=rgba[bb' + n + ']');
+        graph.push('[bb' + n + '][bl' + n + ']blend=all_mode=' + mode + ':all_opacity=' + opExpr +
+          ':enable=between(t\\,' + start.toFixed(3) + '\\,' + li.end.toFixed(3) + ')' + next);
+        log('layer FX: blend ' + mode + ' opacity=' + opExpr.slice(0, 40));
+      } else {
+        // classic overlay path with keyframed x/y (piecewise expressions)
+        const kx = (L.keyframes || []).filter((k) => Number.isFinite(Number(k.x)));
+        const ky = (L.keyframes || []).filter((k) => Number.isFinite(Number(k.y)));
+        const xBase = clamp(L.x, -0.5, 1.5, 0.5) * W - tw / 2;
+        const yBase = clamp(L.y, -0.5, 1.5, 0.5) * H - th / 2;
+        const xExpr = kx.length
+          ? keyframeExpr(kx.map((k) => ({ t: k.t, v: Number(k.x) * W - tw / 2 })), xBase)
+          : Math.max(0, Math.min(xBase, Math.max(0, W - tw)));
+        const yExpr = ky.length
+          ? keyframeExpr(ky.map((k) => ({ t: k.t, v: Number(k.y) * H - th / 2 })), yBase)
+          : Math.max(0, Math.min(yBase, Math.max(0, H - th)));
+        const opacity = clamp(L.opacity, 0, 1, 1);
+        if (opacity < 1) {
+          graph.push(curLayer + 'format=rgba,colorchannelmixer=aa=' + opacity.toFixed(3) + '[o' + n + ']');
+          curLayer = '[o' + n + ']';
+        }
+        graph.push(cur + curLayer + 'overlay=x=' + xExpr + ':y=' + yExpr + ':eval=frame' +
+          ':enable=between(t\\,' + start.toFixed(3) + '\\,' + li.end.toFixed(3) + ')' + next);
+      }
+      cur = next;
+      n++;
+    }
+    graph.push(cur + 'format=' + pixOut + '[vpre]');
     vLabel = '[vpre]';
   } else {
     graph.push(baseChain('[vpre]'));
@@ -297,10 +632,29 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     log('motion blur: tmix x' + motionBlur);
   }
   if (!transparent) {
+    // v5 finishing stack: LUT -> chromatic aberration -> film grain -> vignette
     const lutChain = await fetchLut(out.lut, tmpDir, log);
     if (lutChain) {
       graph.push(vLabel + lutChain + '[vlut]');
       vLabel = '[vlut]';
+    }
+    const chroma = Math.round(clamp(out.chroma, 0, 12, 0));
+    if (chroma > 0) {
+      graph.push(vLabel + 'rgbashift=rh=-' + chroma + ':bh=' + chroma + '[vca]');
+      vLabel = '[vca]';
+      log('finishing: chromatic aberration ' + chroma + 'px');
+    }
+    const grain = Math.round(clamp(out.grain, 0, 32, 0));
+    if (grain > 0) {
+      graph.push(vLabel + 'noise=alls=' + grain + ':allf=t+u[vg]');
+      vLabel = '[vg]';
+      log('finishing: organic film grain (alls=' + grain + ')');
+    }
+    if (out.vignette) {
+      const ang = out.vignette === true ? 'PI/5' : String(out.vignette);
+      graph.push(vLabel + 'vignette=angle=' + ang + '[vv]');
+      vLabel = '[vv]';
+      log('finishing: vignette');
     }
   }
 
@@ -324,6 +678,15 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       const vol = clamp(L.volume, 0, 10, 1);
       const parts = [];
       if (vol !== 1) parts.push('volume=' + vol.toFixed(3));
+      if (li.speed !== 1) {
+        const s = clamp(li.speed, 0.25, 4, 1);
+        const chain = [];
+        let r = s;
+        while (r > 2) { chain.push('atempo=2.0'); r /= 2; }
+        while (r < 0.5) { chain.push('atempo=0.5'); r *= 2; }
+        chain.push('atempo=' + r.toFixed(4));
+        parts.push(chain.join(','));
+      }
       const st = clamp(L.start, 0, dur, 0);
       if (st > 0) parts.push('adelay=' + Math.round(st * 1000) + ':all=1');
       parts.push('aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo');
@@ -331,12 +694,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       otherLabels.push('[la' + li.idx + ']');
     }
 
-    // VO ducking: bgm sidechain-compressed under the VO mix
-    const duckCfg = (job.audio && job.audio.duck) || {};
-    const duckOn = duckCfg.enabled === false ? false : (duckCfg.enabled === true || undefined);
-    const wantDuck = duckCfg.enabled === undefined ? (voLabels.length > 0 && bgmLabels.length > 0) : duckOn;
+    // VO ducking: Node-side lookahead (already applied) OR sidechain fallback
     let finalParts;
-    if (wantDuck && voLabels.length && bgmLabels.length) {
+    if (!nodeDucked && duckOn && voLabels.length && bgmLabels.length) {
       const th = clamp(duckCfg.threshold, 0.001, 1, 0.02);
       const ratio = clamp(duckCfg.ratio, 1, 30, 8);
       const attack = clamp(duckCfg.attack, 0.1, 2000, 8);    // ms
@@ -363,8 +723,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       finalParts = voLabels.concat(bgmLabels, otherLabels);
     }
 
-    const master = wantLoudnorm ? ',loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100' : '';
-    log('audio: ' + (wantLoudnorm ? 'EBU R128 loudnorm to -14 LUFS / -1.5 dBTP' : 'loudnorm off'));
+    const limiter = wantLoudnorm ? '' : ',alimiter=level_in=1:level_out=1:limit=0.891:attack=5:release=50';
+    const master = wantLoudnorm ? ',loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100' : limiter;
+    log('audio: ' + (wantLoudnorm ? 'EBU R128 loudnorm to -14 LUFS / -1.5 dBTP' : 'alimiter brickwall at -1.0 dBTP'));
     if (finalParts.length === 1) {
       graph.push(finalParts[0] + 'apad,atrim=0:' + dur.toFixed(3) + ',asetpts=N/SR/TB' + master + '[aout]');
       aLabel = '[aout]';
@@ -386,32 +747,32 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   args.push('-map', vLabel);
   if (aLabel) args.push('-map', aLabel);
 
+  const codec = String(out.codec || '').toLowerCase();
   const pxPerSec = W * H * fps;
   if (outFmt === 'webm' || (transparent && outFmt !== 'mov')) {
     const crf = Math.round(clamp(out.crf, 4, 63, 32));
-    if (transparent) {
-      args.push(
-        '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1',
-        '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', 'yuva420p',
-        '-threads', '0', '-r', String(fps)
-      );
-      log('encode: VP9 with ALPHA (yuva420p, crf ' + crf + ', row-mt)');
-    } else {
-      args.push(
-        '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1',
-        '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', 'yuv420p',
-        '-threads', '0', '-r', String(fps)
-      );
-      log('encode: VP9 (crf ' + crf + ', row-mt, all threads)');
-    }
-    if (aLabel) args.push('-c:a', 'libopus', '-b:a', '160k');
-  } else if (outFmt === 'mov' && transparent) {
     args.push(
-      '-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le',
+      '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1',
+      '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', transparent ? 'yuva420p' : 'yuv420p',
+      '-threads', '0', '-r', String(fps)
+    );
+    log('encode: VP9' + (transparent ? ' with ALPHA (yuva420p' : ' (crf ' + crf) + ', row-mt)');
+    if (aLabel) args.push('-c:a', 'libopus', '-b:a', '160k');
+  } else if (outFmt === 'mov' && (transparent || codec === 'prores')) {
+    args.push(
+      '-c:v', 'prores_ks', '-profile:v', transparent ? '4444' : '3', '-pix_fmt', transparent ? 'yuva444p10le' : 'yuv422p10le',
       '-vendor', 'ap10', '-r', String(fps)
     );
     if (aLabel) args.push('-c:a', 'pcm_s16le');
-    log('encode: ProRes 4444 with ALPHA (yuva444p10le)');
+    log('encode: ProRes ' + (transparent ? '4444 ALPHA' : '422 HQ 10-bit'));
+  } else if (codec === 'hevc') {
+    const crf = Math.round(clamp(out.crf, 8, 40, 22));
+    args.push(
+      '-c:v', 'libx265', '-preset', pxPerSec > 130e6 ? 'ultrafast' : 'fast', '-crf', String(crf),
+      '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1', '-r', String(fps)
+    );
+    if (aLabel) args.push('-c:a', 'aac', '-b:a', '192k');
+    log('encode: HEVC 10-bit (crf ' + crf + ', hvc1 tag)');
   } else if (outFmt === 'gif') {
     args.push('-f', 'gif', '-loop', '0', '-r', String(fps), '-threads', '0');
     log('encode: GIF (animated palette, loop forever, no audio)');
@@ -496,4 +857,4 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   return { outPath, stems: stemFiles };
 }
 
-module.exports = { compose, probe, downloadAsset, LUT_LOOKS };
+module.exports = { compose, probe, downloadAsset, LUT_LOOKS, VO_FX };

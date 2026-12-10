@@ -4,7 +4,7 @@ on:
   repository_dispatch:
     types: [renderkit-render]
   push:
-    # v3/v4: committing/queueing jobs auto-renders instantly — no dispatch needed.
+    # v3/v4/v5: committing/queueing jobs auto-renders instantly — no dispatch needed.
     # progress/done/failed commits never match this filter, so no loops.
     branches: [main]
     paths:
@@ -38,6 +38,11 @@ concurrency:
 # service-account JSON ({private_key, client_email}) or an OAuth refresh
 # ({client_id, client_secret, refresh_token}) + optional GDRIVE_FOLDER_ID var.
 # Per-job: job.publish.gdrive = { folderId, share, filename }.
+#
+# v5 optional envs (all read by engine/src/publish.js):
+#   RK_R2_ENDPOINT / RK_R2_ACCESS_KEY / RK_R2_SECRET_KEY / RK_R2_BUCKET
+#   RK_S3_* equivalents — mirrors big exports to Cloudflare R2 / any S3
+#   RK_WEBHOOK_SECRET — HMAC-signs job.webhook callbacks
 
 jobs:
   plan:
@@ -45,6 +50,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      chunked: ${{ steps.plan.outputs.chunked }}
     steps:
       - uses: actions/checkout@v4
       - name: List pending jobs
@@ -52,7 +58,12 @@ jobs:
         env:
           JOB_ID: ${{ github.event.client_payload.jobId || inputs.job_id || '' }}
           LIMIT: ${{ inputs.limit || '100' }}
-        run: echo "matrix=$(node .github/scripts/plan.js)" >> "$GITHUB_OUTPUT"
+        run: |
+          MATRIX=$(node .github/scripts/plan.js)
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          CHUNKED=$(node -e "const m=JSON.parse(process.argv[1]); console.log(m.some(x=>x.chunks)?'yes':'no')" "$MATRIX")
+          echo "chunked=$CHUNKED" >> "$GITHUB_OUTPUT"
+          echo "planned: $MATRIX"
 
   render:
     needs: plan
@@ -64,24 +75,33 @@ jobs:
       max-parallel: 20
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    # v4: the pre-baked runner image — Chromium + Node + ffmpeg + ImageMagick +
-    # engine deps + top fonts + three/gsap/d3 all inside. Startup ~5s instead
-    # of ~60s of npm ci + playwright install + apt-get. Built by the
-    # "Build Runner Image" workflow (docker/Dockerfile.runner).
+    # v5: the pre-baked runner image — Chromium + Node + ffmpeg + ImageMagick +
+    # engine deps + top fonts (incl. Arabic/Devanagari) + the /opt/rk-libs
+    # creative arsenal + /opt/rk-sfx foley pack. Startup ~5s.
     container:
-      image: ghcr.io/coreselfmastery/renderkit-v4:main
+      image: ghcr.io/coreselfmastery/renderkit-v5:main
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Render job (v4 — piped capture + per-job release publish)
+      - name: Shared asset cache (stock/fonts/LUTs across parallel workers)
+        uses: actions/cache@v4
+        with:
+          path: .rk-cache
+          key: rk-assets-${{ runner.os }}-v5
+          restore-keys: rk-assets-
+
+      - name: Render job (v5 — piped capture + per-job release publish)
         env:
           JOB_ID: ${{ matrix.job.id }}
+          # v5 chunked long-form (engine.chunked in the job JSON)
+          RK_SLICE: ${{ matrix.job.chunk }}
+          RK_SLICES: ${{ matrix.job.chunks }}
           # live progress commits to progress/<id>.json (milestone-throttled)
           RK_PROGRESS_REPO: ${{ github.repository }}
           RK_RUN_ID: ${{ github.run_id }}
-          # v4: each worker publishes its own GitHub Release the moment the
+          # each worker publishes its own GitHub Release the moment the
           # MP4 finishes (finalize only cleans up + failure handling)
           RK_PUBLISH_REPO: ${{ github.repository }}
           RK_PUBLISH: "1"
@@ -90,10 +110,24 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: node engine/run-job.js --job "queue/${JOB_ID}.json" --out "out/${JOB_ID}"
+          # optional S3/R2 mirror + HMAC webhook signing (v5)
+          RK_R2_ENDPOINT: ${{ secrets.RK_R2_ENDPOINT }}
+          RK_R2_ACCESS_KEY: ${{ secrets.RK_R2_ACCESS_KEY }}
+          RK_R2_SECRET_KEY: ${{ secrets.RK_R2_SECRET_KEY }}
+          RK_R2_BUCKET: ${{ secrets.RK_R2_BUCKET }}
+          RK_WEBHOOK_SECRET: ${{ secrets.RK_WEBHOOK_SECRET }}
+        run: |
+          mkdir -p "out/${JOB_ID}"
+          if [ -n "$RK_SLICES" ] && [ "$RK_SLICES" != "null" ] && [ "$RK_SLICES" -gt 1 ]; then
+            OUT="out/${JOB_ID}/chunk-${RK_SLICE}"
+            mkdir -p "$OUT"
+            node engine/run-job.js --job "queue/${JOB_ID}.json" --out "$OUT"
+          else
+            node engine/run-job.js --job "queue/${JOB_ID}.json" --out "out/${JOB_ID}"
+          fi
 
       - name: Push to Google Drive (optional)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.job.chunks == null }}
         env:
           DRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
           DRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
@@ -106,23 +140,76 @@ jobs:
           if [ -z "$MEDIA" ]; then echo "no rendered media produced — skip"; exit 0; fi
           node .github/scripts/gdrive.js --file "$MEDIA" --job "queue/${{ matrix.job.id }}.json"
 
-      - name: Upload artifact (per job, available as soon as this job finishes)
+      - name: Upload artifact (per job / per chunk)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: renderkit-${{ matrix.job.id }}
+          name: renderkit-${{ matrix.job.id }}${{ matrix.job.chunks != null && format('-chunk{0}', matrix.job.chunk) || '' }}
           path: out/${{ matrix.job.id }}
           retention-days: 7
           if-no-files-found: warn
 
-  finalize:
+  stitch:
     needs: [plan, render]
+    if: always() && needs.plan.outputs.chunked == 'yes' && !cancelled()
+    container:
+      image: ghcr.io/coreselfmastery/renderkit-v5:main
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: renderkit-*-chunk*
+          path: chunks
+          merge-multiple: false
+
+      - name: Organize chunks + stitch + publish
+        env:
+          RK_PUBLISH_REPO: ${{ github.repository }}
+          RK_RUN_ID: ${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RK_R2_ENDPOINT: ${{ secrets.RK_R2_ENDPOINT }}
+          RK_R2_ACCESS_KEY: ${{ secrets.RK_R2_ACCESS_KEY }}
+          RK_R2_SECRET_KEY: ${{ secrets.RK_R2_SECRET_KEY }}
+          RK_R2_BUCKET: ${{ secrets.RK_R2_BUCKET }}
+          RK_WEBHOOK_SECRET: ${{ secrets.RK_WEBHOOK_SECRET }}
+        run: |
+          ls -R chunks | head -50 || true
+          for d in chunks/renderkit-*-chunk*; do
+            [ -d "$d" ] || continue
+            ID=$(basename "$d" | sed 's/renderkit-//; s/-chunk[0-9]*$//')
+            CID=$(basename "$d" | sed 's/.*-chunk//')
+            mkdir -p "out/$ID"
+            cp -r "$d" "out/$ID/chunk-$CID"
+          done
+          for mf in out/*/chunk-*/chunk.json; do
+            [ -f "$mf" ] || continue
+            ID=$(basename "$(dirname "$(dirname "$mf")")")
+            echo "stitching $ID"
+            node engine/stitch.js --job "queue/$ID.json" --chunks "out/$ID" --out "out/$ID-stitched"
+            rm -rf "out/$ID"
+          done
+
+      - name: Upload stitched artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderkit-stitched
+          path: out/*-stitched
+          retention-days: 7
+          if-no-files-found: warn
+
+  finalize:
+    needs: [plan, render, stitch]
     if: always() && needs.plan.outputs.matrix != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Mark jobs done / failed + cleanup (v4 — skips runner-published jobs)
+      - name: Mark jobs done / failed + cleanup (v5 — skips runner-published jobs)
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}

@@ -220,6 +220,9 @@ async function main() {
 
   for (const j of jobs) {
     const id = j.id;
+    // v5: chunk-slice entries (j.chunks set) are owned by the stitch job —
+    // never fallback-publish a partial video from a chunk artifact here.
+    if (j.chunks) { console.log('[finalize] ' + id + ': chunk slice (stitch owns it) — skip'); continue; }
     const art = artByName.get('renderkit-' + id);
     const qpath = 'queue/' + id + '.json';
     const cur = await getContents(qpath);

@@ -1,28 +1,31 @@
 'use strict';
 
 /**
- * Frame capture (v4): loads the job's HTML into headless Chromium and steps
+ * Frame capture (v5): loads the job's HTML into headless Chromium and steps
  * virtual time frame by frame (0 .. duration).
  *
- * v4 capture modes:
- *   - PIPE (default): per-worker JPEG buffers are piped STRAIGHT into a
+ * Capture modes:
+ *   - PIPE (default): per-worker JPEG buffers piped STRAIGHT into a
  *     per-worker FFmpeg process (image2pipe -> H.264 intermediate segment).
- *     Zero intermediate frame files on disk; encoding overlaps with capture.
- *     A 900-frame job writes 0 .jpg files instead of 900.
- *   - PNG-DISK (output.transparent): frames captured with omitBackground to
- *     lossless PNG on disk, then encoded to VP9 yuva420p (alpha) / ProRes 4444.
- *   - JPEG-DISK (legacy, job.engine.pipe === false): the v3 path, kept as a
- *     debugging fallback.
+ *     Zero intermediate frame files on disk.
+ *   - PNG-DISK (output.transparent): alpha frames to lossless PNG, encoded
+ *     to VP9 yuva420p / ProRes 4444.
+ *   - JPEG-DISK (job.engine.pipe === false): legacy debugging fallback.
  *
- * Also new in v4:
- *   - preflight: 3-frame smoke check (t≈0.2s / mid / end) BEFORE the full
- *     burn — fails fast (<2s) with diagnostics on pageerror / blank frames.
- *   - arbitrary width x height (4:5, 21:9, custom banners…)
- *   - supersample: 2 -> render at 2x, Lanczos-downscale in compose
- *   - deterministic Math.random + window.rk helpers via runtime.js
- *   - audio-reactive window.renderkit.audio via audio-dsp.js
- *   - window.renderkitAudio() hook: procedural WebAudio rendered by the page
- *     (OfflineAudioContext) is captured to WAV and mixed by compose.
+ * v5 additions:
+ *   - output.subframes: 2|3 — true shutter-blur motion blur. N sub-exposures
+ *     per output frame are captured (t + s/(fps*N)) and averaged inside the
+ *     segment encoder with tmix — real 180-degree cinema blur, no tmix ghosting
+ *     of finished frames.
+ *   - output.draft: 540p @ 15fps fast preview render.
+ *   - job.seed: deterministic re-renders (PRNG seeded per frame ^ job seed).
+ *   - security: file:// and other non-http(s) schemes are blocked via
+ *     Playwright routes — untrusted job HTML can't read runner files.
+ *   - GPU auto-detect: hardware GL flags when /dev/dri is present.
+ *   - word-level kinetic captions (job.words / captions[].words) with
+ *     built-in retention styles (hormozi-pop, karaoke-fill, highlight-pill,
+ *     typewriter, blur-reveal) — chained onto any user onFrame handler.
+ *   - baked SFX manifest injected as window.renderkit.sfx.list.
  */
 
 const fs = require('fs');
@@ -42,6 +45,44 @@ const VIEWPORTS = {
 };
 const ASPECTS = Object.keys(VIEWPORTS).concat('custom');
 
+const RK_LIB_DIR = '/opt/rk-libs';
+const RK_SFX_DIR = '/opt/rk-sfx';
+const LIB_FILES = {
+  'three.min.js': ['three.js', 'three.min.js', 'three.module.js'],
+  'three.module.js': ['three.module.js'],
+  'gsap.min.js': ['gsap.min.js', 'gsap.js'],
+  'd3.min.js': ['d3.min.js', 'd3.js'],
+  'pixi.min.js': ['pixi.min.js', 'pixi.js'],
+  'p5.min.js': ['p5.min.js', 'p5.js'],
+  'matter.min.js': ['matter.min.js', 'matter.js'],
+  'lottie.min.js': ['lottie.min.js', 'lottie-web.min.js'],
+  'rough.min.js': ['rough.min.js', 'rough.js'],
+  'echarts.min.js': ['echarts.min.js', 'echarts.js'],
+  'opentype.min.js': ['opentype.min.js', 'opentype.js'],
+  'preact.min.js': ['preact.min.js', 'preact.umd.js'],
+  'htm.min.js': ['htm.min.js', 'htm.js'],
+  'tone.min.js': ['tone.min.js', 'Tone.js'],
+  'katex.min.js': ['katex.min.js', 'katex.js'],
+  'prism.min.js': ['prism.min.js', 'prism-core.min.js'],
+  'mermaid.min.js': ['mermaid.min.js', 'mermaid.js'],
+  'flubber.min.js': ['flubber.min.js', 'flubber.js'],
+  'tailwind.js': ['tailwind.js', 'cdn.tailwindcss.com.js'],
+  'topojson.min.js': ['topojson.min.js', 'topojson-client.min.js'],
+  'tsparticles.min.js': ['tsparticles.bundle.min.js', 'tsparticles.min.js']
+};
+
+function fcMatch(family) {
+  try {
+    const { spawnSync } = require('child_process');
+    const r = spawnSync('fc-match', ['-f', '%{file}', ':' + family], { timeout: 5000 });
+    if (r.status === 0) {
+      const f = String(r.stdout).trim();
+      if (f && fs.existsSync(f) && !/\.ttc$/i.test(f)) return f;
+    }
+  } catch (e) {}
+  return null;
+}
+
 function outputSpec(job) {
   const out = job.output || {};
   let vp, aspect;
@@ -52,23 +93,35 @@ function outputSpec(job) {
     vp = VIEWPORTS[out.aspect || '16:9'] || VIEWPORTS['16:9'];
     aspect = out.aspect || '16:9';
   }
+  let width = vp.w, height = vp.h;
   const dsf = (out.resolution === '4k') ? 2 : 1;
   const ss = (out.supersample === 2 || out.supersample === true) ? 2 : 1;
   const transparent = out.transparent === true;
   const fmt = (['mp4', 'webm', 'gif', 'mov'].includes(out.format) ? out.format : 'mp4');
-  const width = vp.w * dsf;
-  const height = vp.h * dsf;
+  // v5 draft mode: 540p on the short side @ 15fps — timing/framing checks in seconds
+  const draft = out.draft === true;
+  if (draft) {
+    const k = 540 / Math.min(vp.w, vp.h);
+    width = even(Math.round(vp.w * k));
+    height = even(Math.round(vp.h * k));
+  } else {
+    width = vp.w * dsf;
+    height = vp.h * dsf;
+  }
+  const subframes = [2, 3].includes(Number(out.subframes)) ? Number(out.subframes) : 1;
   return {
     width, height,
     captureWidth: width * ss,
     captureHeight: height * ss,
-    viewport: vp,
-    deviceScaleFactor: dsf * ss,          // what Chromium renders at
+    viewport: { w: draft ? width : vp.w, h: draft ? height : vp.h },
+    deviceScaleFactor: draft ? 1 : (dsf * ss),
     supersample: ss,
-    fps: Number(out.fps) || 30,
-    aspect, resolution: out.resolution === '4k' ? '4k' : '1080p',
+    fps: draft ? 15 : (Number(out.fps) || 30),
+    aspect, resolution: draft ? 'draft' : (out.resolution === '4k' ? '4k' : '1080p'),
     format: fmt,
     transparent,
+    draft,
+    subframes,
     jpegQuality: Math.round(clamp(out.jpegQuality, 40, 100, 92))
   };
 }
@@ -93,34 +146,17 @@ async function fetchHtml(job) {
 }
 
 /* ---------------------------------------------------------------------------
- * v4 local creative-library routes — serve baked-in copies of three.min.js /
- * gsap.min.js / d3.min.js and system-installed Google Fonts directly from the
- * runner image (fonts.gstatic.com woff2 intercepted and fulfilled locally),
- * so settle() resolves with zero external CDN latency. Gracefully absent on
- * plain ubuntu runners (requests then hit the network as before).
+ * local creative-library routes — baked libs (/opt/rk-libs), fonts, three
+ * examples, katex/prism/twemoji assets and the studio SFX pack, all served
+ * from the runner image so settle() resolves with zero CDN latency.
  * ------------------------------------------------------------------------- */
-const RK_LIB_DIR = '/opt/rk-libs';
-const LIB_FILES = {
-  'three.min.js': ['three.js', 'three.min.js', 'three.module.js'],
-  'gsap.min.js': ['gsap.min.js', 'gsap.js'],
-  'd3.min.js': ['d3.min.js', 'd3.js'],
-  'three.module.js': ['three.module.js']
-};
-
-function fcMatch(family) {
-  try {
-    const { spawnSync } = require('child_process');
-    const r = spawnSync('fc-match', ['-f', '%{file}', ':' + family], { timeout: 5000 });
-    if (r.status === 0) {
-      const f = String(r.stdout).trim();
-      if (f && fs.existsSync(f) && !/\.ttc$/i.test(f)) return f;
-    }
-  } catch (e) {}
-  return null;
-}
-
 async function installLocalAssetRoutes(context, log) {
   const hasLibs = fs.existsSync(RK_LIB_DIR);
+  // ---- v5 security: block file:// + non-http(s) schemes (always on) ----
+  await context.route(/^(file|ftp|sftp|data\/filesystem|blob):.*/i, (route) => {
+    log('security: blocked non-http(s) request ' + String(route.request().url()).slice(0, 90));
+    try { return route.abort(); } catch (e) {}
+  });
   if (!hasLibs) return; // plain runner — no baked libs, use the network
   await context.route('**/*.js', (route) => {
     const u = new URL(route.request().url());
@@ -132,6 +168,14 @@ async function installLocalAssetRoutes(context, log) {
         if (fs.existsSync(local)) {
           return route.fulfill({ path: local, contentType: 'application/javascript; charset=utf-8' });
         }
+      }
+    }
+    // three.js examples (GLTFLoader, EffectComposer, UnrealBloomPass…)
+    if (/three\/(examples|addons)\//i.test(u.pathname)) {
+      const exBase = path.basename(u.pathname);
+      const exLocal = path.join(RK_LIB_DIR, 'three-examples', exBase);
+      if (fs.existsSync(exLocal)) {
+        return route.fulfill({ path: exLocal, contentType: 'application/javascript; charset=utf-8' });
       }
     }
     return route.continue();
@@ -150,7 +194,58 @@ async function installLocalAssetRoutes(context, log) {
     } catch (e) {}
     return route.continue();
   });
-  log('local asset routes: /opt/rk-libs baked libs + system fonts (zero CDN latency)');
+  // katex / prism / mermaid CSS + fonts (basename match)
+  await context.route(/(katex|prism|mermaid)[^?]*\.(css|woff2?|ttf)$/i, (route) => {
+    const u = new URL(route.request().url());
+    const local = path.join(RK_LIB_DIR, path.basename(u.pathname));
+    if (fs.existsSync(local)) {
+      const ct = /\.css$/i.test(u.pathname) ? 'text/css' : (/\.woff2$/i.test(u.pathname) ? 'font/woff2' : 'font/ttf');
+      return route.fulfill({ path: local, contentType: ct });
+    }
+    return route.continue();
+  });
+  // twemoji SVG/PNG pack (jsdelivr twitter/twemoji CDN URLs -> local)
+  await context.route(/twemoji|twimg\.com\/emoji/i, (route) => {
+    const u = new URL(route.request().url());
+    const m = /([0-9a-f-]+)\.(svg|png)$/i.exec(u.pathname);
+    if (m) {
+      const local = path.join(RK_LIB_DIR, 'twemoji', m[1] + '.' + m[2]);
+      if (fs.existsSync(local)) {
+        return route.fulfill({ path: local, contentType: m[2] === 'svg' ? 'image/svg+xml' : 'image/png' });
+      }
+    }
+    return route.continue();
+  });
+  log('local asset routes: /opt/rk-libs baked libs + fonts (zero CDN latency) · file:// blocked');
+}
+
+function listSfxNames() {
+  try {
+    if (fs.existsSync(RK_SFX_DIR)) {
+      return fs.readdirSync(RK_SFX_DIR)
+        .filter((f) => /\.wav$/i.test(f))
+        .map((f) => f.replace(/\.wav$/i, ''))
+        .sort();
+    }
+  } catch (e) {}
+  return [];
+}
+
+/** GPU auto-detect: hardware GL when /dev/dri exists, SwiftShader otherwise. */
+function launchArgs() {
+  const args = [
+    '--force-color-profile=srgb',
+    '--hide-scrollbars',
+    '--mute-audio',
+    '--enable-unsafe-swiftshader'
+  ];
+  const gl = process.env.RK_GL;
+  if (gl === 'angle' || (!gl && fs.existsSync('/dev/dri'))) {
+    args.push('--use-gl=angle', '--use-angle=gpu');
+  } else if (gl === 'swiftshader') {
+    args.push('--use-angle=swiftshader');
+  }
+  return args;
 }
 
 async function settle(page, ms) {
@@ -175,40 +270,154 @@ async function settle(page, ms) {
   if (ms > 0) await page.waitForTimeout(ms);
 }
 
-/**
- * v4 BUGFIX: chain onto any user-defined onFrame handler instead of
- * clobbering window.__RK__.onFrame whenever job.captions is non-empty.
- */
+/* ---------------------------------------------------------------------------
+ * v5 word-level kinetic captions — chained onto any user onFrame handler.
+ * Styles: classic (default) | hormozi-pop | karaoke-fill | highlight-pill |
+ * typewriter | blur-reveal. Uses job.words / captions[].words when present.
+ * ------------------------------------------------------------------------- */
 async function injectCaptions(page, job, spec) {
-  const caps = Array.isArray(job.captions) ? job.captions : [];
-  if (!caps.length) return;
-  const style = Object.assign(
-    { position: 'bottom', size: 0.05, color: '#ffffff', background: 'rgba(0,0,0,0.55)', family: 'Arial, Helvetica, sans-serif', weight: 700, inset: 0.09 },
-    job.captionsStyle || {}
-  );
-  await page.evaluate(({ caps, style, vh }) => {
-    const el = document.createElement('div');
-    el.id = 'renderkit-captions';
-    const pos = style.position === 'top' ? 'top:' + (style.inset * 100) + '%' : (style.position === 'center' ? 'top:50%;transform:translate(-50%,-50%)' : 'bottom:' + (style.inset * 100) + '%');
-    el.setAttribute('style',
-      'position:fixed;left:50%;transform:translateX(-50%);' + pos + ';max-width:86%;' +
-      'padding:0.35em 0.7em;background:' + style.background + ';color:' + style.color + ';' +
-      'font-family:' + style.family + ';font-weight:' + style.weight + ';' +
-      'font-size:' + Math.round(style.size * vh) + 'px;text-align:center;border-radius:0.3em;' +
-      'line-height:1.35;z-index:2147483647;pointer-events:none;white-space:pre-wrap;');
-    el.textContent = '';
-    document.body.appendChild(el);
-    // v4: CHAIN onto the user handler — never clobber it
-    const prev = window.__RK__.onFrame;
+  const tracks = [];
+  // primary track (legacy shape) + optional extra tracks (job.captionsTracks)
+  const primary = Array.isArray(job.captions) ? job.captions : [];
+  if (primary.length) {
+    tracks.push({ caps: primary, style: Object.assign({ position: 'bottom', size: 0.05, color: '#ffffff', background: 'rgba(0,0,0,0.55)', family: 'Arial, Helvetica, sans-serif', weight: 700, inset: 0.09 }, job.captionsStyle || {}) });
+  }
+  for (const t of (Array.isArray(job.captionsTracks) ? job.captionsTracks : [])) {
+    if (Array.isArray(t.captions) && t.captions.length) {
+      tracks.push({ caps: t.captions, style: Object.assign({ position: t.position || 'top', size: (t.size || 0.04), color: t.color || '#ffe14d', background: 'none', family: t.family || 'Arial, Helvetica, sans-serif', weight: 800, inset: t.inset || 0.06, mode: t.mode || 'pill' }, t) });
+    }
+  }
+  if (!tracks.length) return;
+  const words = [];
+  for (const tr of tracks) {
+    for (const c of tr.caps) {
+      for (const w of (Array.isArray(c.words) ? c.words : [])) {
+        if (w && typeof w.word === 'string') words.push({ word: w.word, start: Number(w.start), end: Number(w.end != null ? w.end : Number(w.start) + 0.3), emphasis: !!(w.emphasis || c.emphasis), color: w.color || tr.style.color });
+      }
+    }
+  }
+  await page.evaluate(({ tracks, words, vh, accent }) => {
+    var host = document.createElement('div');
+    host.id = 'renderkit-captions';
+    host.setAttribute('style', 'position:fixed;inset:0;pointer-events:none;z-index:2147483647;');
+    document.body.appendChild(host);
+    var els = tracks.map(function (tr) {
+      var st = tr.style;
+      var el = document.createElement('div');
+      var pos = st.position === 'top' ? 'top:' + (st.inset * 100) + '%'
+        : st.position === 'center' ? 'top:50%;transform:translate(-50%,-50%)'
+        : 'bottom:' + (st.inset * 100) + '%';
+      el.setAttribute('style',
+        'position:fixed;left:50%;transform:translateX(-50%);' + pos + ';max-width:86%;' +
+        'padding:0.35em 0.7em;background:' + st.background + ';color:' + st.color + ';' +
+        'font-family:' + st.family + ';font-weight:' + st.weight + ';' +
+        'font-size:' + Math.round(st.size * vh) + 'px;text-align:center;border-radius:0.3em;' +
+        'line-height:1.35;white-space:pre-wrap;letter-spacing:0.01em;');
+      el.textContent = '';
+      host.appendChild(el);
+      return el;
+    });
+    var st0 = tracks[0].style;
+    var mode = st0.words || st0.style === 'words' ? 'words' : String(st0.styleMode || st0.wordsStyle || '');
+    // word-mode: pre-split into spans
+    function buildWordMode(cap) {
+      var ws = (cap.words && cap.words.length)
+        ? cap.words.map(function (w) { return { w: w.word, s: Number(w.start), e: Number(w.end != null ? w.end : Number(w.start) + 0.3), em: !!w.emphasis }; })
+        : String(cap.text || '').split(/\s+/).map(function (w, i, arr) {
+            var per = (cap.end - cap.start) / arr.length;
+            return { w: w, s: cap.start + i * per, e: cap.start + (i + 1) * per, em: false };
+          });
+      return ws;
+    }
+    var accent = window.__RK_CAPS_ACCENT__ = null;
+    // ---- frame update (chained!) ----
+    var prev = window.__RK__.onFrame;
     window.__RK__.onFrame = function (t) {
       if (typeof prev === 'function') { try { prev(t); } catch (e) {} }
-      let text = '';
-      for (const c of caps) {
-        if (t >= c.start && t < c.end) { text = c.text || ''; break; }
-      }
-      if (el.textContent !== text) el.textContent = text;
+      tracks.forEach(function (tr, ti) {
+        var el = els[ti];
+        var st = tr.style;
+        var cap = null;
+        for (var i = 0; i < tr.caps.length; i++) {
+          if (t >= tr.caps[i].start && t < tr.caps[i].end) { cap = tr.caps[i]; break; }
+        }
+        if (!cap) { if (el.textContent !== '') el.textContent = ''; if (el.__spans) el.__spans = null; return; }
+        var wordsMode = !!(cap.words && cap.words.length) || st.words === true;
+        if (!wordsMode) {
+          // classic / typewriter / blur-reveal text-level styles
+          var text = String(cap.text || '');
+          if (st.styleMode === 'typewriter' || st.typewriter) {
+            var p = Math.min(1, Math.max(0, (t - cap.start) / Math.max(0.001, (cap.end - cap.start))));
+            var n = Math.floor(p * text.length);
+            text = text.slice(0, n);
+          }
+          if (el.textContent !== text) el.textContent = text;
+          if (st.styleMode === 'blur-reveal' || st.blurReveal) {
+            var bp = Math.min(1, Math.max(0, (t - cap.start) / 0.35));
+            el.style.filter = 'blur(' + ((1 - bp) * 8).toFixed(2) + 'px)';
+            el.style.opacity = String(0.4 + 0.6 * bp);
+          }
+          return;
+        }
+        // word-level kinetic styles
+        var ws = el.__words;
+        if (el.__cap !== cap) {
+          el.__cap = cap;
+          ws = buildWordMode(cap);
+          el.__words = ws;
+          el.textContent = '';
+          ws.forEach(function (w) {
+            var sp = document.createElement('span');
+            sp.className = 'rk-w';
+            sp.textContent = w.w;
+            sp.setAttribute('style', 'display:inline-block;margin:0 0.18em;transition:none;' +
+              (w.em ? 'font-weight:900;' : '') + (w.em && st.emphasisColor ? 'color:' + st.emphasisColor + ';' : ''));
+            if (st.styleMode === 'karaoke-fill' || st.karaoke) {
+              sp.setAttribute('style', sp.getAttribute('style') + 'color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.35);background:clip;');
+            }
+            el.appendChild(sp);
+            el.appendChild(document.createTextNode(' '));
+          });
+          el.__spans = Array.prototype.slice.call(el.querySelectorAll('.rk-w'));
+        }
+        var spans = el.__spans;
+        if (!spans) return;
+        for (var k = 0; k < ws.length; k++) {
+          var w = ws[k], sp = spans[k];
+          var active = t >= w.s && t < w.e;
+          var past = t >= w.e;
+          var xform = 'none', extra = '';
+          if (st.styleMode === 'hormozi-pop' || st.pop) {
+            var sc = active ? 1.28 : past ? 1 : 0.94;
+            var op = active || past ? 1 : 0.35;
+            xform = 'scale(' + sc.toFixed(3) + ')';
+            extra = 'opacity:' + op.toFixed(2) + ';';
+            if (w.em && active) xform = 'scale(1.42) rotate(-2deg)';
+          } else if (st.styleMode === 'karaoke-fill' || st.karaoke) {
+            var f = Math.min(1, Math.max(0, (t - w.s) / Math.max(0.001, w.e - w.s)));
+            extra = 'background:linear-gradient(90deg,' + (st.fillColor || '#ffe14d') + ' ' + (f * 100).toFixed(1) + '%,rgba(255,255,255,0.25) ' + (f * 100).toFixed(1) + '%);' +
+              '-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;';
+          } else if (st.styleMode === 'highlight-pill' || st.pill) {
+            extra = active ? 'background:' + (st.pillColor || '#ffe14d') + ';color:' + (st.pillText || '#111') + ';padding:0.1em 0.35em;border-radius:0.25em;' : '';
+          } else if (st.styleMode === 'blur-reveal') {
+            extra = active || past ? 'filter:none;opacity:1;' : 'filter:blur(6px);opacity:0.2;';
+          } else if (st.styleMode === 'shake' || st.shake) {
+            if (active && w.em) {
+              var sh = (Math.random() * 2 - 1);
+              xform = 'translate(' + (sh * 3).toFixed(1) + 'px,' + (sh * -2).toFixed(1) + 'px)';
+            }
+          } else {
+            // default word style: subtle pop
+            var sc2 = active ? 1.12 : 1;
+            xform = 'scale(' + sc2.toFixed(3) + ')';
+            extra = active ? 'opacity:1;' : 'opacity:0.55;';
+          }
+          sp.setAttribute('style', 'display:inline-block;margin:0 0.18em;transform:' + xform + ';' + extra +
+            (w.em ? 'font-weight:900;' : ''));
+        }
+      });
     };
-  }, { caps, style, vh: spec.height });
+  }, { tracks, words, vh: spec.height, accent: null });
 }
 
 /** WAV bytes from a browser AudioBuffer pair (renderkitAudio hook). */
@@ -252,15 +461,24 @@ async function capturePageAudio(page, duration, log) {
 }
 
 /* ---------------------------------------------------------------------------
- * per-segment FFmpeg pipe writer
+ * per-segment FFmpeg pipe writer — v5: subframes N>1 averages N sub-exposure
+ * frames with tmix (true shutter blur) and emits exactly the output frames.
  * ------------------------------------------------------------------------- */
-function spawnSegmentEncoder({ segFile, fps, quality, log, tag }) {
+function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
+  const N = Math.max(1, Number(subframes) || 1);
   const args = [
     '-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
-    '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-',
+    '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps * N), '-i', '-'
+  ];
+  if (N > 1) {
+    // grouped averaging: tmix slides a window of N, select keeps every Nth
+    // output -> exactly one averaged frame per output frame, no ghosting.
+    args.push('-vf', 'tmix=frames=' + N + ',select=not(mod(n\\,' + N + '))');
+  }
+  args.push(
     '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10',
     '-pix_fmt', 'yuv420p', '-r', String(fps), segFile
-  ];
+  );
   const ff = spawn('ffmpeg', args);
   ff.stderr.on('data', (d) => log(tag + ' ffmpeg(seg): ' + String(d).trim().slice(0, 200)));
   let failed = false;
@@ -293,25 +511,14 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
   const segLen = seg.end - seg.start;
   const background = job.background || '#000000';
   const transparent = mode === 'png';
+  const subframes = mode === 'pipe' ? spec.subframes : 1;
 
-  const browser = await chromium.launch({
-    args: [
-      '--force-color-profile=srgb',
-      '--hide-scrollbars',
-      '--mute-audio',
-      // software WebGL fallback (SwiftShader) — headless Chrome 129+ disables
-      // it by default; this flag re-enables it. NOTE: do NOT add
-      // --use-angle=swiftshader — it forces ALL compositing through software
-      // GL and makes CSS filters (blur etc.) 10-50x slower.
-      '--enable-unsafe-swiftshader'
-    ]
-  });
+  const browser = await chromium.launch({ args: launchArgs() });
   const t0 = Date.now();
   let encoder = null;
   const segFile = path.join(outDir, 'seg-' + seg.w + '.mp4');
   try {
     const context = await browser.newContext({
-      // viewport x deviceScaleFactor = capture resolution (supersample-aware)
       viewport: { width: spec.viewport.w, height: spec.viewport.h },
       deviceScaleFactor: spec.deviceScaleFactor
     });
@@ -326,7 +533,6 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
 
     await page.setContent(html, { waitUntil: 'load', timeout: 120000 });
     if (transparent) {
-      // alpha output: neutralize opaque page backgrounds, keep content visible
       await page.addStyleTag({ content: 'html{background:transparent}body{background:transparent !important}' });
     }
     await page.addStyleTag({ content: 'html{background:' + (transparent ? 'transparent' : background) + '}' });
@@ -348,46 +554,51 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
     if (rkErrors.length) log(tag + ' page runtime errors (first 5): ' + rkErrors.slice(0, 5).join(' | ').slice(0, 600));
 
     if (mode === 'pipe') {
-      encoder = spawnSegmentEncoder({ segFile, fps, quality: spec.jpegQuality, log, tag });
+      encoder = spawnSegmentEncoder({ segFile, fps, quality: spec.jpegQuality, log, tag, subframes });
+      if (subframes > 1) log(tag + ' subframe motion blur: ' + subframes + ' sub-exposures/frame (tmix average)');
     }
 
     for (let i = seg.start; i < seg.end; i++) {
       const t = i / fps;
-      try {
-        await page.evaluate(async (tt) => { await window.__RK__.setTime(tt); }, t);
-      } catch (e) {
-        throw new Error('page crashed/eval failed at frame ' + i + ': ' + e.message);
-      }
-      let shotErr = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
+      // v5: N sub-exposures per output frame; the last is the frame's own time
+      const subs = subframes > 1 ? subframes : 1;
+      for (let s = 0; s < subs; s++) {
+        const tt = t + (s / (fps * subs));
         try {
-          if (mode === 'pipe') {
-            const buf = await page.screenshot({
-              type: 'jpeg', quality: spec.jpegQuality,
-              animations: 'allow', caret: 'hide', timeout: 90000
-            });
-            await encoder.write(buf);
-          } else {
-            await page.screenshot({
-              path: path.join(framesDir, (transparent ? 'f' : 'f') + String(i).padStart(6, '0') + (transparent ? '.png' : '.jpg')),
-              type: transparent ? 'png' : 'jpeg',
-              quality: transparent ? undefined : spec.jpegQuality,
-              omitBackground: !!transparent,
-              animations: 'allow', caret: 'hide', timeout: 90000
-            });
-          }
-          shotErr = null;
-          break;
+          await page.evaluate(async (t2) => { await window.__RK__.setTime(t2); }, tt);
         } catch (e) {
-          shotErr = e;
-          if (attempt === 0) {
-            log(tag + ' screenshot timeout at frame ' + i + ' — retrying with a longer budget ' +
-                '(heavy CSS filters like large blur() are expensive on 2-vCPU runners)');
-            await page.waitForTimeout(2000);
+          throw new Error('page crashed/eval failed at frame ' + i + ': ' + e.message);
+        }
+        let shotErr = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            if (mode === 'pipe') {
+              const buf = await page.screenshot({
+                type: 'jpeg', quality: spec.jpegQuality,
+                animations: 'allow', caret: 'hide', timeout: 90000
+              });
+              await encoder.write(buf);
+            } else {
+              await page.screenshot({
+                path: path.join(framesDir, 'f' + String(i).padStart(6, '0') + (transparent ? '.png' : '.jpg')),
+                type: transparent ? 'png' : 'jpeg',
+                quality: transparent ? undefined : spec.jpegQuality,
+                omitBackground: !!transparent,
+                animations: 'allow', caret: 'hide', timeout: 90000
+              });
+            }
+            shotErr = null;
+            break;
+          } catch (e) {
+            shotErr = e;
+            if (attempt === 0) {
+              log(tag + ' screenshot timeout at frame ' + i + ' — retrying with a longer budget');
+              await page.waitForTimeout(2000);
+            }
           }
         }
+        if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
       }
-      if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
       const done = i - seg.start + 1;
       if (onFrame) onFrame();
       if (done % Math.max(30, Math.round(fps)) === 0 || i === seg.end - 1) {
@@ -411,8 +622,8 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
 }
 
 /* ---------------------------------------------------------------------------
- * v4 preflight: 3-frame smoke check — fail in <2 s instead of burning a
- * full runner on a broken scene.
+ * preflight: 3-frame smoke check — fail in <2 s instead of burning a
+ * full runner on a broken scene. v5: also probes remote assets for 404s.
  * ------------------------------------------------------------------------- */
 async function preflight({ job, spec, html, duration, fps, extra, log }) {
   if (job.engine && job.engine.skipPreflight === true) return;
@@ -421,7 +632,7 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
   const probeTs = [Math.min(0.2, duration / 2), duration / 2, Math.max(0, duration - 0.1)];
   const diag = [];
   try {
-    browser = await chromium.launch({ args: ['--force-color-profile=srgb', '--hide-scrollbars', '--mute-audio', '--enable-unsafe-swiftshader'] });
+    browser = await chromium.launch({ args: launchArgs() });
     const context = await browser.newContext({
       viewport: { width: spec.viewport.w, height: spec.viewport.h },
       deviceScaleFactor: 1
@@ -434,6 +645,25 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    // v5 pre-flight asset probe: any remote src/asset that 404s fails fast (<3s)
+    const remote = [];
+    const pushUrl = (u) => { if (/^https?:\/\//i.test(String(u))) remote.push(String(u)); };
+    (job.assets || []).forEach((x) => pushUrl(x.url));
+    (job.layers || []).forEach((x) => pushUrl(x.src));
+    const a = job.audio || {};
+    (a.vo || []).forEach((x) => pushUrl(x.src));
+    (a.bgm || []).forEach((x) => pushUrl(x.src));
+    (a.sfx || []).forEach((x) => pushUrl(x.src));
+    const uniq = remote.filter((u, i) => remote.indexOf(u) === i).slice(0, 12);
+    for (const u of uniq) {
+      try {
+        const res = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(3000) });
+        if (!res.ok) diag.push('asset HTTP ' + res.status + ': ' + u.slice(0, 90));
+      } catch (e) { /* HEAD not allowed on some CDNs — ignore */ }
+    }
+    if (diag.some((d) => /^asset HTTP/.test(d))) {
+      throw new Error('preflight: ' + diag.slice(0, 3).join(' | '));
+    }
     await page.setContent(html, { waitUntil: 'load', timeout: 60000 });
     await settle(page, 300);
     await injectCaptions(page, job, spec);
@@ -449,8 +679,6 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     }
     const rkErrors = await page.evaluate(() => (window.__RK__ && window.__RK__.errors) || []).catch(() => []);
     if (rkErrors.length) errors.push(...rkErrors.slice(0, 3));
-    // a solid-black 1920x1080 JPEG at q80 is ~6-10 KB; real content is far
-    // bigger. Threshold scales with the probe's pixel area (full-HD baseline).
     const px = spec.viewport.w * spec.viewport.h;
     const blankLimit = Math.max(4000, Math.round(px / (1920 * 1080) * 11000));
     const blank = sizes.filter((s) => s.bytes < blankLimit).length;
@@ -466,7 +694,8 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
         sizes.map((s) => s.bytes + 'B@' + s.t.toFixed(1) + 's').join(' ') +
         ') — check that your scene draws visible content before ' + probeTs[0] + 's');
     }
-    log('preflight: OK (' + sizes.map((s) => Math.round(s.bytes / 1024) + 'KB@' + s.t.toFixed(1) + 's').join(' · ') + ')');
+    log('preflight: OK (' + sizes.map((s) => Math.round(s.bytes / 1024) + 'KB@' + s.t.toFixed(1) + 's').join(' · ') +
+        (uniq.length ? ' · ' + uniq.length + ' remote asset(s) reachable' : '') + ')');
   } finally {
     await browser && browser.close().catch(() => {});
   }
@@ -479,7 +708,18 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   const total = Math.max(1, Math.round(duration * fps));
 
   const { workers, info } = planWorkers(job, total);
-  const segments = splitFrames(total, workers);
+  let segments = splitFrames(total, workers);
+
+  // ---- v5 chunked long-form: this runner renders exactly one slice --------
+  // (set by run-job.js from RK_SLICE / RK_SLICES; the stitch job concats them)
+  const slice = job.__slice;
+  if (slice && Number(slice.n) > 1 && Number(slice.i) >= 0 && Number(slice.i) < Number(slice.n)) {
+    const chunkSegs = splitFrames(total, Number(slice.n));
+    const seg = chunkSegs[Number(slice.i)];
+    segments = [seg];
+    log('chunked render: slice ' + (Number(slice.i) + 1) + '/' + slice.n +
+        ' — frames [' + seg.start + ', ' + seg.end + ') of ' + total);
+  }
 
   fs.mkdirSync(framesDir, { recursive: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -491,11 +731,13 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   log('engine: ' + info.cores + ' cores (' + info.model + '), ' + info.memGB + ' GB RAM — ' + workers +
       ' parallel capture worker(s), ' + segments.length + ' segment(s) — mode: ' + mode +
       (spec.supersample > 1 ? ' (supersample x' + spec.supersample + ')' : '') +
-      (spec.transparent ? ' (alpha)' : ''));
+      (spec.subframes > 1 ? ' (subframe blur x' + spec.subframes + ')' : '') +
+      (spec.draft ? ' (DRAFT 540p@15)' : '') +
+      (spec.transparent ? ' (alpha)' : '')); 
   log('viewport ' + spec.viewport.w + 'x' + spec.viewport.h + ' -> capture ' + spec.captureWidth + 'x' + spec.captureHeight +
       ' -> output ' + spec.width + 'x' + spec.height + ', ' + fps + 'fps, ' + total + ' frames, ' + duration + 's');
 
-  // ---- v4 preflight (fail fast on broken pages) ----
+  // ---- preflight (fail fast on broken pages / dead asset URLs) ----
   await preflight({ job, spec, html, duration, fps, extra, log });
 
   const t0 = Date.now();
@@ -522,7 +764,6 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   }
 
   if (mode === 'disk' || mode === 'png') {
-    // verify the sequence is complete & contiguous (ffmpeg needs f000000..fNNNNNN)
     const ext = mode === 'png' ? '.png' : '.jpg';
     for (let i = 0; i < total; i++) {
       const p = path.join(framesDir, 'f' + String(i).padStart(6, '0') + ext);
@@ -537,4 +778,4 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   return { total, fps, duration, spec, workers, segments: segFiles.sort(), mode: 'pipe' };
 }
 
-module.exports = { captureFrames, outputSpec, VIEWPORTS, ASPECTS };
+module.exports = { captureFrames, outputSpec, VIEWPORTS, ASPECTS, listSfxNames };

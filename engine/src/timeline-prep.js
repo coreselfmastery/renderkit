@@ -27,7 +27,10 @@ const { applyImageEdit } = require('./media');
 const { compileTimeline } = require('./timeline');
 
 const IMG_RE = /\.(png|jpe?g|webp|gif|bmp|tiff?|avif)$/i;
-const MAX_FILM_FRAMES = 576;      // 3 sheets × 12×16 tiles @ 960px wide
+// v5: 576 -> 2304 frames/track (16 sheets × 12×16 tiles) — the v4 cap made
+// long timeline video tracks impossible; use job.html <video> + the v5
+// frame-exact video sync for unlimited-length stock compositing instead.
+const MAX_FILM_FRAMES = 2304;
 const FILM_COLS = 12, FILM_ROWS = 16;
 
 const VIEWPORTS = { '16:9': { w: 1920, h: 1080 }, '9:16': { w: 1080, h: 1920 }, '1:1': { w: 1080, h: 1080 } };

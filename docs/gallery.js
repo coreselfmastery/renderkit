@@ -1,9 +1,12 @@
-/* RenderKit v4 Gallery — every video the farm made, playable + downloadable.
+/* RenderKit v5 Gallery — every video the farm made, playable + downloadable.
  * Self-contained: reads the public releases API (with the preset key when
  * available for rate limits), enriches each entry from done/<id>.json via
  * raw.githubusercontent (no API quota), groups Vertical / Horizontal / Square
  * shelves exactly like a creator gallery, and plays videos straight from the
  * GitHub Release CDN in a lightbox.
+ *
+ * v5: hover-to-preview — hovering a card autoplays the video muted inline
+ * (poster swaps back on mouseleave), so the whole shelf feels alive.
  */
 (function () {
 'use strict';
@@ -207,7 +210,47 @@ function render() {
     e.stopPropagation();
     openLb(Number(el.dataset.play));
   }));
+  bindHoverPreview();
   updateStats(list);
+}
+
+/* ---------------- v5 hover-to-preview autoplay ---------------- */
+function bindHoverPreview() {
+  if (!(window.RK_CONFIG || {}).galleryHoverPlay) return;
+  $$('.vcard-thumb').forEach((thumb) => {
+    const idx = Number(thumb.dataset.play);
+    const v = VIDEOS[idx];
+    if (!v || !v.video) return;
+    let hv = null;
+    let poster = null;
+    const warm = () => {
+      if (hv) return hv;
+      poster = thumb.querySelector('img');
+      hv = document.createElement('video');
+      hv.src = v.video;
+      hv.muted = true;
+      hv.loop = true;
+      hv.playsInline = true;
+      hv.preload = 'none';
+      hv.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;');
+      if (poster) poster.style.display = 'none';
+      thumb.insertBefore(hv, poster || thumb.firstChild);
+      return hv;
+    };
+    thumb.addEventListener('mouseenter', () => {
+      const vid = warm();
+      vid.style.display = '';
+      if (poster) poster.style.display = 'none';
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+    });
+    thumb.addEventListener('mouseleave', () => {
+      if (!hv) return;
+      hv.pause();
+      if (poster) poster.style.display = '';
+      hv.style.display = 'none';
+    });
+  });
 }
 
 function shelfHtml(def, items) {
