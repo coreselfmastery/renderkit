@@ -1,7 +1,9 @@
 {
   "id": "rk-v4-selftest",
-  "stage": "failed",
+  "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T07:12:21.872Z",
-  "note": "preflight: all 3 probe frames look blank/black (44684B@0.2s 59737B@3.0s 61670B@5.9s) — check that your scene draws visible content before 0.2s"
+  "updatedAt": "2026-12-10T07:12:38.795Z",
+  "note": "preflight: all 3 probe frames look blank/black (44684B@0.2s 59737B@3.0s 61670B@5.9s) — check that your scene draws visible content before 0.2s",
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v4-selftest"
 }
