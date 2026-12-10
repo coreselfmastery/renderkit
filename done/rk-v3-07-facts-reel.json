@@ -1,0 +1,607 @@
+{
+  "id": "rk-v3-07-facts-reel",
+  "title": "5 Facts That Sound Fake — energetic countdown reel (vertical)",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "bold",
+      "title": "5 Facts That Sound Fake — energetic coun"
+    }
+  },
+  "duration": "30s",
+  "engine": {
+    "workers": 4
+  },
+  "timeline": {
+    "background": "#05060a",
+    "parallax": 1,
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "t": 30,
+          "zoom": 1.06,
+          "x": 0.02,
+          "y": -0.01
+        }
+      ]
+    },
+    "fx": {
+      "grain": 0.03,
+      "vignette": 0.3
+    },
+    "tracks": [
+      {
+        "type": "bgm",
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.28,
+        "loop": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "colorful gradient energy burst abstract",
+          "seed": 81
+        },
+        "start": 0,
+        "end": 3.4,
+        "z": -50,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "5 FACTS THAT SOUND FAKE",
+        "start": 0.2,
+        "end": 3.2,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "FAKE"
+        ],
+        "style": {
+          "size": 8,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.45,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "banana bunch glowing green",
+          "seed": 71
+        },
+        "start": 3.4,
+        "end": 8.7,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "5",
+        "start": 3.55,
+        "end": 4.4,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": null,
+        "style": {
+          "size": 13,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "bananas are RADIOACTIVE",
+        "start": 4.4,
+        "end": 8.4,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "emphasis": [
+          "bananas",
+          "are"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.55,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient honey jar gold",
+          "seed": 72
+        },
+        "start": 8.7,
+        "end": 14,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "4",
+        "start": 8.85,
+        "end": 9.7,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": null,
+        "style": {
+          "size": 13,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "honey NEVER spoils",
+        "start": 9.7,
+        "end": 13.7,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "emphasis": [
+          "honey",
+          "NEVER"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.55,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cute wombat cartoon",
+          "seed": 73
+        },
+        "start": 14,
+        "end": 19.3,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "3",
+        "start": 14.15,
+        "end": 15,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": null,
+        "style": {
+          "size": 13,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WOMBATS poop cubes",
+        "start": 15,
+        "end": 19,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "emphasis": [
+          "WOMBATS",
+          "poop"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.55,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "venus planet scorching",
+          "seed": 74
+        },
+        "start": 19.3,
+        "end": 24.6,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "2",
+        "start": 19.45,
+        "end": 20.3,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": null,
+        "style": {
+          "size": 13,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "VENUS days are longer than its years",
+        "start": 20.3,
+        "end": 24.3,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "emphasis": [
+          "VENUS",
+          "days"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.55,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "forest aerial endless green",
+          "seed": 75
+        },
+        "start": 24.6,
+        "end": 29.9,
+        "z": -40,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "1",
+        "start": 24.75,
+        "end": 25.6,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": null,
+        "style": {
+          "size": 13,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.32,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "there are more TREES than stars",
+        "start": 25.6,
+        "end": 29.6,
+        "kinetic": "popWords",
+        "stagger": 0.05,
+        "emphasis": [
+          "there",
+          "are"
+        ],
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.55,
+          "caps": true
+        }
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "universe stars cosmic wide",
+          "seed": 76
+        },
+        "start": 29.7,
+        "end": 29.8,
+        "z": -55,
+        "w": 1,
+        "h": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "follow for MORE",
+        "start": 26.4,
+        "end": 29.6,
+        "kinetic": "popWords",
+        "stagger": 0.06,
+        "emphasis": [
+          "MORE"
+        ],
+        "style": {
+          "size": 8,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.5,
+          "caps": true
+        }
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 0.1,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 3.2,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 3.4,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 3.55,
+        "volume": 0.75
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 3.4,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 4.4,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 8.85,
+        "volume": 0.75
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 8.7,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 9.7,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 14.15,
+        "volume": 0.75
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 14,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 15,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 19.45,
+        "volume": 0.75
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 19.3,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 20.3,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:pop",
+        "at": 24.75,
+        "volume": 0.75
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 24.6,
+        "volume": 0.65
+      },
+      {
+        "type": "audio",
+        "src": "sfx:blip",
+        "at": 25.6,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 26.4,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 26.6,
+        "volume": 0.9
+      }
+    ],
+    "transitions": [
+      {
+        "at": 3.4,
+        "type": "flash",
+        "dur": 0.2,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 3.4,
+        "type": "flash",
+        "dur": 0.18,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 8.7,
+        "type": "flash",
+        "dur": 0.18,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 14,
+        "type": "flash",
+        "dur": 0.18,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 19.3,
+        "type": "flash",
+        "dur": 0.18,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 24.6,
+        "type": "flash",
+        "dur": 0.18,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 26.6,
+        "type": "zoom",
+        "dur": 0.3,
+        "color": "#05060a"
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.32
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 6,
+      "threshold": -28
+    }
+  },
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 3.2,
+      "text": "five facts that sound fake"
+    },
+    {
+      "start": 3.55,
+      "end": 8.4,
+      "text": "bananas are radioactive"
+    },
+    {
+      "start": 8.85,
+      "end": 13.7,
+      "text": "honey never spoils"
+    },
+    {
+      "start": 14.15,
+      "end": 19,
+      "text": "wombats poop cubes"
+    },
+    {
+      "start": 19.45,
+      "end": 24.3,
+      "text": "venus days are longer than its years"
+    },
+    {
+      "start": 24.75,
+      "end": 29.6,
+      "text": "there are more trees than stars"
+    },
+    {
+      "start": 26.8,
+      "end": 29.6,
+      "text": "follow for more"
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.042
+  },
+  "notes": "5 Facts That Sound Fake — energetic countdown reel (vertical)",
+  "status": "rendered",
+  "renderedAt": "2026-12-10T05:36:02.104Z",
+  "runId": 48480312390,
+  "artifact": {
+    "id": 16368949060,
+    "name": "renderkit-rk-v3-07-facts-reel",
+    "sizeBytes": 9242110,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16368949060/zip"
+  },
+  "release": {
+    "tag": "rk-rk-v3-07-facts-reel",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-07-facts-reel",
+    "downloads": []
+  }
+}
