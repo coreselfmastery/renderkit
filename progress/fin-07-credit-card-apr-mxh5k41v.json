@@ -1,9 +1,17 @@
 {
   "id": "fin-07-credit-card-apr-mxh5k41v",
-  "stage": "capture",
-  "percent": 85,
-  "updatedAt": "2026-12-10T06:06:10.087Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:08:08.106Z",
   "framesDone": 447,
   "framesTotal": 450,
-  "minutesRendered": 14.9
+  "minutesRendered": 14.9,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-07-credit-card-apr-mxh5k41v"
 }
