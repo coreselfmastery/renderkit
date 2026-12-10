@@ -1,10 +1,37 @@
 {
   "id": "rk-v6r-07-fullsend",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-10T13:09:20.810Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T13:10:15.200Z",
   "note": "html job",
   "durationSeconds": 10,
   "fps": 30,
-  "workers": null
+  "workers": null,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-07-fullsend/rk-v6r-07-fullsend.vtt"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-07-fullsend",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 10,
+      "expectedSeconds": 10,
+      "durationDrift": 0,
+      "sizeBytes": 3231984,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "frozenPct": 49.2,
+      "blackPct": 0.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
