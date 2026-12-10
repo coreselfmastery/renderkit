@@ -1,7 +1,12 @@
 {
   "id": "rk-v7-live-banner",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-10T16:30:27.132Z",
-  "note": "publishing graphic release"
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T16:30:33.540Z",
+  "note": "publishing graphic release",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-banner/rk-v7-live-banner.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v7-live-banner/rk-v7-live-banner.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v7-live-banner"
 }
