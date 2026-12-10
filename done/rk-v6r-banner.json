@@ -40,10 +40,10 @@
   },
   "__file": "/__w/renderkit/renderkit/queue/rk-v6r-banner.json",
   "htmlOmitted": true,
-  "htmlBytes": 4552,
+  "htmlBytes": 5133,
   "status": "rendered",
-  "renderedAt": "2026-12-10T13:10:07.229Z",
-  "runId": 48553001627,
+  "renderedAt": "2026-12-10T13:15:12.623Z",
+  "runId": 48553872821,
   "release": {
     "tag": "rk-rk-v6r-banner",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-banner",
@@ -65,16 +65,16 @@
     "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-banner/rk-v6r-banner-poster.jpg"
   ],
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 6,
       "expectedSeconds": 6,
       "durationDrift": 0,
-      "sizeBytes": 2665121,
+      "sizeBytes": 4513224,
       "codec": "h264",
       "width": 2560,
       "height": 1080,
-      "frozenPct": 91,
+      "frozenPct": 1.1,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
