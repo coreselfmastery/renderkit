@@ -1,0 +1,10 @@
+{
+  "id": "rk-v6r-06-breathe",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-10T13:09:21.935Z",
+  "note": "html job",
+  "durationSeconds": 10,
+  "fps": 30,
+  "workers": null
+}
