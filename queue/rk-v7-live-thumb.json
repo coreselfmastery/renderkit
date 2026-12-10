@@ -1,0 +1,18 @@
+{
+  "id": "rk-v7-live-thumb",
+  "notes": "design · thumbnail — RENDERKIT V7 IS LIVE · AI makes the graphics",
+  "output": {
+    "kind": "graphic",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "png"
+  },
+  "graphic": {
+    "slides": 1
+  },
+  "duration": 0.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><link href='https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;900&display=swap' rel='stylesheet'>\n<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif}\nbody{background:radial-gradient(90% 120% at 12% 0%,#0d2030,#07070f 60%),radial-gradient(70% 90% at 100% 100%,#26081c,#07070f 70%)}\n.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);background-size:58px 58px}\n.wrap{position:absolute;inset:0;display:flex;align-items:center;padding:0 70px}\n.left{max-width:760px}\n.chip{display:inline-block;font-family:'Archivo Black','Arial Black',sans-serif;font-size:27px;letter-spacing:.12em;color:#03141c;background:#00e5ff;padding:12px 28px;border-radius:999px;box-shadow:0 0 50px rgba(0,229,255,.5)}\n.t{font-family:'Archivo Black','Arial Black',sans-serif;font-size:118px;line-height:.96;color:#fff;text-transform:uppercase;text-shadow:0 16px 60px rgba(0,0,0,.6);margin-top:26px;transform:rotate(-2deg)}\n.t b{color:#00e5ff;font-weight:inherit}\n.s{font-size:33px;font-weight:700;color:#9fdcff;margin-top:24px}\n.s b{color:#ff2ea6}\n.underline{width:430px;height:16px;border-radius:99px;background:linear-gradient(90deg,#00e5ff,#ff2ea6);margin-top:30px;box-shadow:0 10px 40px rgba(0,229,255,.35)}\n.right{position:absolute;right:84px;top:50%;transform:translateY(-50%) rotate(6deg) scale(1.25)}\n.url{position:absolute;left:70px;bottom:44px;font-size:26px;font-weight:700;letter-spacing:.08em;color:#8aa8c0}\n.mark{font-family:'Archivo Black','Arial Black',sans-serif;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00e5ff,#ff2ea6);color:#fff;box-shadow:0 30px 90px rgba(0,229,255,.3);position:relative}\n.mark:after{content:'';position:absolute;right:-.16em;bottom:-.16em;width:0;height:0;border-left:.42em solid #ff2ea6;border-top:.21em solid transparent;border-bottom:.21em solid transparent}\n</style></head><body>\n<div class='grid'></div>\n<div class='wrap'>\n  <div class='left'>\n    <span class='chip'>THE FARM NOW RENDERS</span>\n    <div class='t'>AI MAKES<br><b>THUMBNAILS</b><br>NOW</div>\n    <div class='s'>banners · logos · carousels · posts — <b>from one JSON</b></div>\n    <div class='underline'></div>\n  </div>\n</div>\n<div class='right mark' style='width:300px;height:300px;border-radius:74px;font-size:118px'>RK</div>\n<div class='url'>coreselfmastery.github.io/renderkit · V7</div>\n</body></html>"
+}
