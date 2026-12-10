@@ -1,0 +1,19 @@
+{
+  "id": "rk-v7-live-logo",
+  "notes": "design · logo — RENDERKIT V7 · alpha PNG brand mark",
+  "output": {
+    "kind": "graphic",
+    "width": 1024,
+    "height": 1024,
+    "fps": 30,
+    "format": "png",
+    "transparent": true
+  },
+  "graphic": {
+    "slides": 1
+  },
+  "duration": 0.5,
+  "background": "#07070f",
+  "settleMs": 400,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><link href='https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;900&display=swap' rel='stylesheet'>\n<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,Arial,sans-serif}\nhtml,body{background:transparent}\n.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}\n.mark{font-family:'Archivo Black','Arial Black',sans-serif;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00e5ff,#ff2ea6);color:#fff;box-shadow:0 30px 90px rgba(0,229,255,.3);position:relative}\n.mark:after{content:'';position:absolute;right:-.16em;bottom:-.16em;width:0;height:0;border-left:.42em solid #ff2ea6;border-top:.21em solid transparent;border-bottom:.21em solid transparent}\n.rk{width:640px;height:640px;border-radius:158px;font-size:268px}\n.wordmark{position:absolute;bottom:120px;width:100%;text-align:center;font-family:'Archivo Black','Arial Black',sans-serif;font-size:54px;letter-spacing:.24em;color:#e8fbff;text-transform:uppercase;opacity:.9}\n.wordmark b{color:#00e5ff;font-weight:inherit}\n.ring{position:absolute;width:880px;height:880px;border-radius:50%;border:3px dashed rgba(255,255,255,.16)}\n</style></head><body>\n<div class='stage'>\n  <div class='ring'></div>\n  <div class='mark rk'>RK</div>\n  <div class='wordmark'>RENDER<b>KIT</b> · V7</div>\n</div>\n</body></html>"
+}
