@@ -1,9 +1,17 @@
 {
   "id": "fin-01-compound-trap-mxh5k41v",
-  "stage": "capture",
-  "percent": 35,
-  "updatedAt": "2026-12-10T06:05:54.237Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-10T06:07:12.576Z",
   "framesDone": 134,
   "framesTotal": 480,
-  "minutesRendered": 4.5
+  "minutesRendered": 4.5,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-01-compound-trap-mxh5k41v"
 }
