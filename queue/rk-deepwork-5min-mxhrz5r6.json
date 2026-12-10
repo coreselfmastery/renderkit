@@ -1,0 +1,310 @@
+{
+  "id": "rk-deepwork-5min-mxhrz5r6",
+  "createdAt": "2026-12-10T16:32:22.242Z",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 24,
+    "format": "mp4",
+    "crf": 20,
+    "thumbnails": {
+      "count": 4,
+      "style": "bold",
+      "title": "5-MIN DEEP WORK"
+    }
+  },
+  "duration": 300,
+  "background": "#07090f",
+  "settleMs": 300,
+  "notes": "5-Minute Deep Work Masterclass — 10 chapters, TTS narration, captions, lofi bed & animated data visuals",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>5-Minute Deep Work Masterclass</title>\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #07090f; }\n  canvas { display: block; width: 1920px; height: 1080px; }\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1920\" height=\"1080\"></canvas>\n<script>\n(function () {\n  var canvas = document.getElementById('c');\n  var ctx = canvas.getContext('2d');\n  var W = 1920, H = 1080, DUR = 300;\n  var CHAPTERS = [{\"num\":\"01\",\"tag\":\"CHAPTER 01 · ATTENTION\",\"title\":\"The Hidden Attention Tax\",\"sub\":\"Every micro-check fractures deep cognitive momentum.\",\"metricLabel\":\"CONTEXT SWITCHES / DAY\",\"metricStart\":0,\"metricEnd\":96,\"suffix\":\"\",\"mode\":\"scatter\",\"accent\":\"#7c5cff\"},{\"num\":\"02\",\"tag\":\"CHAPTER 02 · RESIDUE\",\"title\":\"Attention Residue\",\"sub\":\"A 30-second distraction costs up to 23 minutes of depth.\",\"metricLabel\":\"RECOVERY LATENCY\",\"metricStart\":0,\"metricEnd\":23,\"suffix\":\" MIN\",\"mode\":\"bars\",\"accent\":\"#ff5c6c\"},{\"num\":\"03\",\"tag\":\"CHAPTER 03 · RHYTHM\",\"title\":\"The 90-Minute Ultradian Wave\",\"sub\":\"Work with your natural peak-and-trough energy cycle.\",\"metricLabel\":\"PEAK FOCUS BLOCK\",\"metricStart\":0,\"metricEnd\":90,\"suffix\":\" MIN\",\"mode\":\"wave\",\"accent\":\"#22d3a7\"},{\"num\":\"04\",\"tag\":\"CHAPTER 04 · CLARITY\",\"title\":\"Single-Task Architecture\",\"sub\":\"Collapse ten open tabs into one unmistakable priority.\",\"metricLabel\":\"ACTIVE PRIORITY\",\"metricStart\":10,\"metricEnd\":1,\"suffix\":\" GOAL\",\"mode\":\"converge\",\"accent\":\"#38bdf8\"},{\"num\":\"05\",\"tag\":\"CHAPTER 05 · ENVIRONMENT\",\"title\":\"Design Zero-Friction Space\",\"sub\":\"Make the right habit automatic and the distraction hard.\",\"metricLabel\":\"FRICTION REDUCTION\",\"metricStart\":0,\"metricEnd\":85,\"suffix\":\"%\",\"mode\":\"rings\",\"accent\":\"#a78bfa\"},{\"num\":\"06\",\"tag\":\"CHAPTER 06 · IGNITION\",\"title\":\"Crossing the 15-Minute Gate\",\"sub\":\"Resistance peaks early, then dissolves into flow.\",\"metricLabel\":\"FLOW THRESHOLD\",\"metricStart\":0,\"metricEnd\":15,\"suffix\":\" MIN\",\"mode\":\"gauge\",\"accent\":\"#f59e0b\"},{\"num\":\"07\",\"tag\":\"CHAPTER 07 · COMPOUNDING\",\"title\":\"One Hour Beats Eight\",\"sub\":\"Focused daily intensity compounds exponentially over a year.\",\"metricLabel\":\"ANNUAL COMPOUND\",\"metricStart\":1,\"metricEnd\":37.8,\"suffix\":\"×\",\"mode\":\"curve\",\"accent\":\"#22d3a7\"},{\"num\":\"08\",\"tag\":\"CHAPTER 08 · RECOVERY\",\"title\":\"The Deliberate Shutdown\",\"sub\":\"True rest reloads tomorrow's executive function.\",\"metricLabel\":\"COGNITIVE RESET\",\"metricStart\":0,\"metricEnd\":100,\"suffix\":\"%\",\"mode\":\"breathe\",\"accent\":\"#60a5fa\"},{\"num\":\"09\",\"tag\":\"CHAPTER 09 · CALIBRATION\",\"title\":\"The Weekly Depth Audit\",\"sub\":\"Measure hours of craft, not hours spent online.\",\"metricLabel\":\"DEEP HOURS / WEEK\",\"metricStart\":0,\"metricEnd\":15,\"suffix\":\" HRS\",\"mode\":\"radar\",\"accent\":\"#f472b6\"},{\"num\":\"10\",\"tag\":\"CHAPTER 10 · ACTION\",\"title\":\"Start Your Next Sprint Now\",\"sub\":\"Pick one thing. Set 25 minutes. Begin.\",\"metricLabel\":\"SESSION COMPLETE\",\"metricStart\":0,\"metricEnd\":5,\"suffix\":\":00\",\"mode\":\"finale\",\"accent\":\"#22d3a7\"}];\n\n  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }\n  function easeOut(x) { x = clamp(x, 0, 1); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }\n  function easeIO(x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }\n  function hash(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }\n  function rr(x, y, w, h, r) {\n    var rad = Math.min(r, w / 2, h / 2);\n    ctx.beginPath();\n    ctx.moveTo(x + rad, y);\n    ctx.arcTo(x + w, y, x + w, y + h, rad);\n    ctx.arcTo(x + w, y + h, x, y + h, rad);\n    ctx.arcTo(x, y + h, x, y, rad);\n    ctx.arcTo(x, y, x + w, y, rad);\n    ctx.closePath();\n  }\n\n  function hexRgba(hex, a) {\n    var h = hex.replace('#', '');\n    var r = parseInt(h.slice(0, 2), 16);\n    var g = parseInt(h.slice(2, 4), 16);\n    var b = parseInt(h.slice(4, 6), 16);\n    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';\n  }\n\n  function fmtTime(sec) {\n    var s = Math.max(0, Math.floor(sec));\n    var m = Math.floor(s / 60);\n    var rem = s % 60;\n    return m + ':' + (rem < 10 ? '0' : '') + rem;\n  }\n\n  function drawScene(t) {\n    var idx = clamp(Math.floor(t / 30), 0, CHAPTERS.length - 1);\n    var ch = CHAPTERS[idx];\n    var local = t - idx * 30;\n    var p = clamp(local / 30, 0, 1);\n    var enter = easeOut(local / 1.1);\n    var exit = 1 - easeIO((local - 28.8) / 1.2);\n    var vis = enter * exit;\n\n    // Background gradient\n    var bg = ctx.createRadialGradient(W * 0.68, H * 0.42, 80, W * 0.5, H * 0.5, W * 0.85);\n    bg.addColorStop(0, hexRgba(ch.accent, 0.16));\n    bg.addColorStop(0.55, '#0b101b');\n    bg.addColorStop(1, '#06080e');\n    ctx.fillStyle = bg;\n    ctx.fillRect(0, 0, W, H);\n\n    // Subtle moving grid\n    ctx.save();\n    ctx.strokeStyle = 'rgba(255,255,255,0.04)';\n    ctx.lineWidth = 1;\n    var sp = 80, ox = (t * 14) % sp, oy = (t * 9) % sp;\n    for (var gx = -sp + ox; gx < W; gx += sp) {\n      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();\n    }\n    for (var gy = -sp + oy; gy < H; gy += sp) {\n      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();\n    }\n    ctx.restore();\n\n    // Deterministic ambient particles\n    for (var i = 0; i < 36; i++) {\n      var px = ((hash(i * 3 + 1) * W) + t * (12 + hash(i * 5) * 18)) % W;\n      var py = ((hash(i * 7 + 2) * H) + Math.sin(t * 0.7 + i) * 28 + H) % H;\n      var pr = 1.5 + hash(i * 11) * 2.8;\n      ctx.fillStyle = hexRgba(ch.accent, 0.12 + 0.18 * Math.sin(t + i));\n      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();\n    }\n\n    // Top segmented chapter progress bar\n    ctx.save();\n    var barX = 88, barY = 54, barW = W - 176, segGap = 10;\n    var segW = (barW - segGap * (CHAPTERS.length - 1)) / CHAPTERS.length;\n    for (var s = 0; s < CHAPTERS.length; s++) {\n      var sx = barX + s * (segW + segGap);\n      ctx.fillStyle = 'rgba(255,255,255,0.10)';\n      rr(sx, barY, segW, 7, 3.5); ctx.fill();\n      var fill = s < idx ? 1 : s === idx ? p : 0;\n      if (fill > 0) {\n        ctx.fillStyle = s === idx ? ch.accent : 'rgba(255,255,255,0.55)';\n        rr(sx, barY, Math.max(6, segW * fill), 7, 3.5); ctx.fill();\n      }\n    }\n\n    // Top HUD text\n    ctx.font = '700 22px \"DejaVu Sans\", \"Liberation Sans\", sans-serif';\n    ctx.fillStyle = 'rgba(230,235,245,0.75)';\n    ctx.fillText('DEEP WORK MASTERCLASS · 5:00 EDITION', barX, 106);\n    ctx.textAlign = 'right';\n    ctx.fillStyle = ch.accent;\n    ctx.fillText(fmtTime(t) + ' / 5:00  ·  CHAPTER ' + ch.num + '/10', W - barX, 106);\n    ctx.textAlign = 'left';\n    ctx.restore();\n\n    // Left editorial column\n    ctx.save();\n    ctx.globalAlpha = vis;\n    var lx = 92, ly = 240 + (1 - enter) * 28;\n\n    // Chapter pill\n    ctx.fillStyle = hexRgba(ch.accent, 0.18);\n    ctx.strokeStyle = hexRgba(ch.accent, 0.55);\n    ctx.lineWidth = 2;\n    rr(lx, ly, 360, 46, 23); ctx.fill(); ctx.stroke();\n    ctx.fillStyle = ch.accent;\n    ctx.font = '700 20px \"DejaVu Sans\", sans-serif';\n    ctx.fillText(ch.tag, lx + 22, ly + 30);\n\n    // Big Chapter Title (word-wrapped cleanly)\n    ctx.fillStyle = '#f8fafc';\n    ctx.font = '800 72px \"DejaVu Sans\", \"Liberation Sans\", sans-serif';\n    var words = ch.title.split(' '), line = '', lines = [];\n    for (var w = 0; w < words.length; w++) {\n      var test = line ? line + ' ' + words[w] : words[w];\n      if (ctx.measureText(test).width > 780) { lines.push(line); line = words[w]; }\n      else line = test;\n    }\n    if (line) lines.push(line);\n    for (var li = 0; li < lines.length; li++) {\n      ctx.fillText(lines[li], lx, ly + 140 + li * 86);\n    }\n\n    // Subtitle\n    var subY = ly + 150 + lines.length * 86;\n    ctx.fillStyle = 'rgba(203,213,225,0.88)';\n    ctx.font = '500 32px \"DejaVu Sans\", sans-serif';\n    var swords = ch.sub.split(' '), sline = '', slines = [];\n    for (var sw = 0; sw < swords.length; sw++) {\n      var stest = sline ? sline + ' ' + swords[sw] : swords[sw];\n      if (ctx.measureText(stest).width > 760) { slines.push(sline); sline = swords[sw]; }\n      else sline = stest;\n    }\n    if (sline) slines.push(sline);\n    for (var si = 0; si < slines.length; si++) {\n      ctx.fillText(slines[si], lx, subY + si * 46);\n    }\n\n    // Animated KPI Card on bottom-left\n    var cardY = 690;\n    ctx.fillStyle = 'rgba(17,24,39,0.78)';\n    ctx.strokeStyle = 'rgba(255,255,255,0.12)';\n    ctx.lineWidth = 2;\n    rr(lx, cardY, 540, 175, 24); ctx.fill(); ctx.stroke();\n\n    ctx.fillStyle = 'rgba(148,163,184,0.9)';\n    ctx.font = '700 20px \"DejaVu Sans\", sans-serif';\n    ctx.fillText(ch.metricLabel, lx + 34, cardY + 52);\n\n    var prog = easeOut(clamp(local / 4.2, 0, 1));\n    var curVal = ch.metricStart + (ch.metricEnd - ch.metricStart) * prog;\n    var disp = (ch.metricEnd % 1 !== 0) ? curVal.toFixed(1) : Math.round(curVal);\n    ctx.fillStyle = ch.accent;\n    ctx.font = '800 78px \"DejaVu Sans\", sans-serif';\n    ctx.fillText(disp + ch.suffix, lx + 34, cardY + 138);\n    ctx.restore();\n\n    // Right Visual Stage Card\n    ctx.save();\n    ctx.globalAlpha = vis;\n    var rx = 960, ry = 185, rw = 868, rh = 680;\n    ctx.fillStyle = 'rgba(13,18,30,0.86)';\n    ctx.strokeStyle = hexRgba(ch.accent, 0.35);\n    ctx.lineWidth = 2.5;\n    rr(rx, ry, rw, rh, 32); ctx.fill(); ctx.stroke();\n\n    var cx = rx + rw / 2, cy = ry + rh / 2;\n    if (ch.mode === 'scatter') {\n      for (var k = 0; k < 28; k++) {\n        var ang = k * 0.9 + t * (0.4 + (k % 3) * 0.25);\n        var rad = 70 + (k % 5) * 44 + Math.sin(t * 2 + k) * 18;\n        var nx = cx + Math.cos(ang) * rad * 1.25;\n        var ny = cy + Math.sin(ang) * rad * 0.85;\n        ctx.fillStyle = k % 4 === 0 ? '#ff5c6c' : hexRgba(ch.accent, 0.72);\n        ctx.beginPath(); ctx.arc(nx, ny, 8 + (k % 3) * 4, 0, Math.PI * 2); ctx.fill();\n      }\n      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;\n      ctx.beginPath(); ctx.arc(cx, cy, 240, 0, Math.PI * 2); ctx.stroke();\n    } else if (ch.mode === 'bars') {\n      var labels = ['Email', 'Chat', 'Feed', 'Alert', 'Focus'];\n      var vals = [0.65, 0.82, 0.91, 0.74, 0.24 + 0.68 * p];\n      for (var b = 0; b < 5; b++) {\n        var bx = rx + 110 + b * 140;\n        var bh = vals[b] * 400 * easeOut(local / 2.2);\n        ctx.fillStyle = b === 4 ? '#22d3a7' : hexRgba(ch.accent, 0.78);\n        rr(bx, ry + 540 - bh, 86, bh, 14); ctx.fill();\n        ctx.fillStyle = 'rgba(226,232,240,0.8)';\n        ctx.font = '700 22px \"DejaVu Sans\", sans-serif';\n        ctx.textAlign = 'center';\n        ctx.fillText(labels[b], bx + 43, ry + 585);\n      }\n      ctx.textAlign = 'left';\n    } else if (ch.mode === 'wave' || ch.mode === 'breathe') {\n      ctx.lineWidth = 7;\n      for (var wl = 0; wl < 3; wl++) {\n        ctx.strokeStyle = hexRgba(ch.accent, wl === 0 ? 0.95 : 0.35);\n        ctx.beginPath();\n        for (var x = 0; x <= rw - 120; x += 12) {\n          var wx = rx + 60 + x;\n          var wy = cy + Math.sin(x * 0.015 + t * 1.4 + wl * 0.9) * (135 - wl * 32) * Math.cos(x * 0.004 - t * 0.4);\n          if (x === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);\n        }\n        ctx.stroke();\n      }\n    } else if (ch.mode === 'converge') {\n      var focus = easeIO(clamp(local / 6, 0, 1));\n      for (var n = 0; n < 12; n++) {\n        var a0 = (n / 12) * Math.PI * 2 + t * 0.2;\n        var r0 = 250 * (1 - focus * 0.72);\n        var sx0 = cx + Math.cos(a0) * r0, sy0 = cy + Math.sin(a0) * r0;\n        ctx.strokeStyle = hexRgba(ch.accent, 0.38); ctx.lineWidth = 3;\n        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(cx, cy); ctx.stroke();\n        ctx.fillStyle = 'rgba(255,255,255,0.65)';\n        ctx.beginPath(); ctx.arc(sx0, sy0, 9, 0, Math.PI * 2); ctx.fill();\n      }\n      ctx.fillStyle = ch.accent;\n      ctx.beginPath(); ctx.arc(cx, cy, 38 + Math.sin(t * 3) * 5, 0, Math.PI * 2); ctx.fill();\n    } else if (ch.mode === 'rings') {\n      for (var rg = 1; rg <= 5; rg++) {\n        var rr0 = rg * 52 + Math.sin(t * 1.5 - rg) * 8;\n        ctx.strokeStyle = hexRgba(ch.accent, 0.9 - rg * 0.14);\n        ctx.lineWidth = 8 - rg;\n        ctx.beginPath();\n        ctx.arc(cx, cy, rr0, t * (rg % 2 ? 0.5 : -0.4), t * (rg % 2 ? 0.5 : -0.4) + Math.PI * 1.55);\n        ctx.stroke();\n      }\n    } else if (ch.mode === 'gauge') {\n      var gp = easeOut(clamp(local / 5, 0, 1));\n      ctx.lineWidth = 28; ctx.lineCap = 'round';\n      ctx.strokeStyle = 'rgba(255,255,255,0.10)';\n      ctx.beginPath(); ctx.arc(cx, cy + 30, 200, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();\n      ctx.strokeStyle = ch.accent;\n      ctx.beginPath(); ctx.arc(cx, cy + 30, 200, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * gp)); ctx.stroke();\n      ctx.fillStyle = '#fff'; ctx.textAlign = 'center';\n      ctx.font = '800 84px \"DejaVu Sans\", sans-serif';\n      ctx.fillText(Math.round(gp * 100) + '%', cx, cy + 50);\n      ctx.font = '700 24px \"DejaVu Sans\", sans-serif';\n      ctx.fillStyle = 'rgba(203,213,225,0.8)';\n      ctx.fillText('FLOW STATE ENGAGED', cx, cy + 106);\n      ctx.textAlign = 'left';\n    } else if (ch.mode === 'curve') {\n      var cp = easeOut(clamp(local / 5, 0, 1));\n      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 3;\n      ctx.beginPath(); ctx.moveTo(rx + 90, ry + 560); ctx.lineTo(rx + 770, ry + 560); ctx.stroke();\n      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5;\n      ctx.beginPath(); ctx.moveTo(rx + 90, ry + 520); ctx.lineTo(rx + 770, ry + 480); ctx.stroke();\n      ctx.strokeStyle = ch.accent; ctx.lineWidth = 9;\n      ctx.beginPath();\n      for (var cxi = 0; cxi <= 680 * cp; cxi += 10) {\n        var u = cxi / 680;\n        var cyi = ry + 520 - Math.pow(u, 2.7) * 410;\n        if (cxi === 0) ctx.moveTo(rx + 90 + cxi, cyi); else ctx.lineTo(rx + 90 + cxi, cyi);\n      }\n      ctx.stroke();\n    } else if (ch.mode === 'radar') {\n      var axes = ['CLARITY', 'DEPTH', 'REST', 'CRAFT'];\n      var valsR = [0.88, 0.94, 0.82, 0.91];\n      for (var ring = 1; ring <= 4; ring++) {\n        ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2;\n        ctx.beginPath();\n        for (var a = 0; a < 4; a++) {\n          var angR = -Math.PI / 2 + a * Math.PI / 2;\n          var rxR = cx + Math.cos(angR) * (ring * 56), ryR = cy + Math.sin(angR) * (ring * 56);\n          if (a === 0) ctx.moveTo(rxR, ryR); else ctx.lineTo(rxR, ryR);\n        }\n        ctx.closePath(); ctx.stroke();\n      }\n      var rp = easeOut(clamp(local / 4, 0, 1));\n      ctx.fillStyle = hexRgba(ch.accent, 0.30);\n      ctx.strokeStyle = ch.accent; ctx.lineWidth = 5;\n      ctx.beginPath();\n      for (var a2 = 0; a2 < 4; a2++) {\n        var angR2 = -Math.PI / 2 + a2 * Math.PI / 2;\n        var radR2 = valsR[a2] * 224 * rp;\n        var vx = cx + Math.cos(angR2) * radR2, vy = cy + Math.sin(angR2) * radR2;\n        if (a2 === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);\n      }\n      ctx.closePath(); ctx.fill(); ctx.stroke();\n      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 22px \"DejaVu Sans\", sans-serif'; ctx.textAlign = 'center';\n      for (var a3 = 0; a3 < 4; a3++) {\n        var angR3 = -Math.PI / 2 + a3 * Math.PI / 2;\n        ctx.fillText(axes[a3], cx + Math.cos(angR3) * 265, cy + Math.sin(angR3) * 265 + 8);\n      }\n      ctx.textAlign = 'left';\n    } else {\n      // finale: concentric glow + bold 25:00 timer\n      for (var f = 1; f <= 4; f++) {\n        ctx.strokeStyle = hexRgba(ch.accent, 0.22 + 0.1 * Math.sin(t * 2 + f));\n        ctx.lineWidth = 4;\n        ctx.beginPath(); ctx.arc(cx, cy, 120 + f * 48, 0, Math.PI * 2); ctx.stroke();\n      }\n      ctx.fillStyle = '#fff'; ctx.textAlign = 'center';\n      ctx.font = '800 96px \"DejaVu Sans\", sans-serif';\n      ctx.fillText('25:00', cx, cy + 28);\n      ctx.font = '700 24px \"DejaVu Sans\", sans-serif';\n      ctx.fillStyle = ch.accent;\n      ctx.fillText('BEGIN YOUR SPRINT', cx, cy + 82);\n      ctx.textAlign = 'left';\n    }\n    ctx.restore();\n  }\n\n  function getTime() {\n    return (window.renderkit && typeof window.renderkit.time === \"function\")\n      ? window.renderkit.time()\n      : ((performance.now() / 1000) % DUR);\n  }\n  function draw() { drawScene(getTime()); }\n  window.renderkitReady = function () { return Promise.resolve(draw()); };\n  function loop() { draw(); requestAnimationFrame(loop); }\n  draw(); requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "audio": {
+    "vo": [
+      {
+        "src": "tts:Welcome to your five-minute deep work reset. Every time you glance at a message, your brain pays a hidden switching tax that lingers long after you look back.",
+        "start": 1.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Researchers call this attention residue. Even a thirty-second glance leaves part of your working memory stuck behind, delaying full focus for up to twenty-three minutes.",
+        "start": 31.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Your brain is not built for flat eight-hour marathons. It runs on ninety-minute ultradian cycles: surge into deep effort, then step away for fifteen minutes to consolidate.",
+        "start": 61.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Before the timer starts, close every extra tab and name one concrete deliverable. Ambiguity invites distraction; a crystal-clear target locks your mind onto the rails.",
+        "start": 91.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Willpower is unreliable at three in the afternoon. Put your phone in another room, silence notifications, and keep only the exact tools for the current sprint in front of you.",
+        "start": 121.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:The first ten to fifteen minutes always feel restless. Expect that friction and stay seated anyway. Once you cross the fifteen-minute gate, momentum takes over automatically.",
+        "start": 151.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Ninety minutes of uninterrupted focus each morning outproduces eight hours of fragmented busywork. Over a single year, daily deep work compounds into thirty-seven times the output.",
+        "start": 181.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:High output requires a clean boundary. Write down tomorrow's first step, close the notebook, and step away completely. Rest is not the opposite of productivity; it fuels it.",
+        "start": 211.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:Each Friday, count your real uninterrupted blocks instead of your busy calendar slots. What gets measured gets protected, and four strong blocks a week changes everything.",
+        "start": 241.5,
+        "volume": 1,
+        "fx": "podcast"
+      },
+      {
+        "src": "tts:You don't need another productivity system. Pick one meaningful task right now, clear your screen, and give it twenty-five unbroken minutes. Your best work starts today.",
+        "start": 271.5,
+        "volume": 1,
+        "fx": "podcast"
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:lofi",
+        "start": 0,
+        "volume": 0.28,
+        "loop": true,
+        "fadeIn": 1,
+        "fadeOut": 2.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:riser",
+        "at": 0.1,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:impact",
+        "at": 0.9,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 30,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 30.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 60,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 60.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 90,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 90.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 120,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 120.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 150,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 150.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 180,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 180.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 210,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 210.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 240,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 240.5,
+        "volume": 0.38
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 270,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:ding",
+        "at": 270.5,
+        "volume": 0.38
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "captions": [
+    {
+      "start": 1.5,
+      "end": 6.5,
+      "text": "Every glance at a message carries a hidden switching tax."
+    },
+    {
+      "start": 6.6,
+      "end": 12.2,
+      "text": "Attention lingers on the interruption long after you return."
+    },
+    {
+      "start": 31.5,
+      "end": 36.5,
+      "text": "Attention residue leaves working memory stuck on the last task."
+    },
+    {
+      "start": 36.6,
+      "end": 42.2,
+      "text": "One brief check can cost up to twenty-three minutes of depth."
+    },
+    {
+      "start": 61.5,
+      "end": 66.5,
+      "text": "Your brain runs on natural ninety-minute ultradian cycles."
+    },
+    {
+      "start": 66.6,
+      "end": 72.2,
+      "text": "Pair intense focus blocks with deliberate fifteen-minute recovery."
+    },
+    {
+      "start": 91.5,
+      "end": 96.5,
+      "text": "Close extra tabs and define one unmistakable deliverable."
+    },
+    {
+      "start": 96.6,
+      "end": 102.2,
+      "text": "Clarity removes friction before the clock even begins."
+    },
+    {
+      "start": 121.5,
+      "end": 126.5,
+      "text": "Don't rely on willpower—engineer your environment first."
+    },
+    {
+      "start": 126.6,
+      "end": 132.2,
+      "text": "Keep distractions physically out of reach during deep sprints."
+    },
+    {
+      "start": 151.5,
+      "end": 156.5,
+      "text": "The first fifteen minutes always feel the most restless."
+    },
+    {
+      "start": 156.6,
+      "end": 162.2,
+      "text": "Stay with the discomfort—flow begins right on the other side."
+    },
+    {
+      "start": 181.5,
+      "end": 186.5,
+      "text": "Ninety focused minutes outperform eight fragmented hours."
+    },
+    {
+      "start": 186.6,
+      "end": 192.2,
+      "text": "Consistent daily depth compounds exponentially over a year."
+    },
+    {
+      "start": 211.5,
+      "end": 216.5,
+      "text": "Write down tomorrow's first step and close your workspace."
+    },
+    {
+      "start": 216.6,
+      "end": 222.2,
+      "text": "Clean mental shutdown reloads tomorrow's sharpest thinking."
+    },
+    {
+      "start": 241.5,
+      "end": 246.5,
+      "text": "Measure real uninterrupted blocks, not busy calendar hours."
+    },
+    {
+      "start": 246.6,
+      "end": 252.2,
+      "text": "Protect your highest-leverage craft blocks every single week."
+    },
+    {
+      "start": 271.5,
+      "end": 276.5,
+      "text": "Pick one meaningful task and clear your screen right now."
+    },
+    {
+      "start": 276.6,
+      "end": 282.2,
+      "text": "Give it twenty-five unbroken minutes. Start today."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.042,
+    "color": "#ffffff",
+    "background": "rgba(7,9,15,0.78)"
+  }
+}
