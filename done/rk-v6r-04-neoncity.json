@@ -79,10 +79,10 @@
   },
   "__file": "/__w/renderkit/renderkit/queue/rk-v6r-04-neoncity.json",
   "htmlOmitted": true,
-  "htmlBytes": 4699,
+  "htmlBytes": 5240,
   "status": "rendered",
-  "renderedAt": "2026-12-10T13:10:18.446Z",
-  "runId": 48553001627,
+  "renderedAt": "2026-12-10T13:14:52.947Z",
+  "runId": 48553872821,
   "release": {
     "tag": "rk-rk-v6r-04-neoncity",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v6r-04-neoncity",
@@ -108,16 +108,16 @@
     "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v6r-04-neoncity/rk-v6r-04-neoncity.vtt"
   ],
   "qa": {
-    "ok": false,
+    "ok": true,
     "checks": {
       "durationSeconds": 10,
       "expectedSeconds": 10,
       "durationDrift": 0,
-      "sizeBytes": 3139142,
+      "sizeBytes": 4365039,
       "codec": "h264",
       "width": 1080,
       "height": 1920,
-      "frozenPct": 75.4,
+      "frozenPct": 72.7,
       "blackPct": 0,
       "contactSheet": "contact-sheet.jpg"
     }
