@@ -1,6 +1,6 @@
 {
   "id": "rk-v3-04-tempo-promo",
-  "title": "Tempo — SaaS promo reel (vertical)",
+  "title": "Tempo \u2014 SaaS promo reel (vertical)",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -9,7 +9,7 @@
     "thumbnails": {
       "count": 4,
       "style": "clean",
-      "title": "Tempo — SaaS promo reel (vertical)"
+      "title": "Tempo \u2014 SaaS promo reel (vertical)"
     }
   },
   "duration": "24s",
@@ -461,7 +461,7 @@
     "position": "bottom",
     "size": 0.042
   },
-  "notes": "Tempo — SaaS promo reel (vertical)",
+  "notes": "Tempo \u2014 SaaS promo reel (vertical)",
   "status": "rendered",
   "renderedAt": "2026-12-10T05:35:44.800Z",
   "runId": 48480312390,
@@ -474,6 +474,13 @@
   "release": {
     "tag": "rk-rk-v3-04-tempo-promo",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-04-tempo-promo",
-    "downloads": []
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/rk-v3-04-tempo-promo.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/clean-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v3-04-tempo-promo/rk-v3-04-tempo-promo-poster.jpg"
+    ]
   }
 }
