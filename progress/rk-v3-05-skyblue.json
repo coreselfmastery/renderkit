@@ -2,7 +2,9 @@
   "id": "rk-v3-05-skyblue",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-10T05:35:00.745Z",
+  "updatedAt": "2026-12-10T05:35:52.979Z",
   "note": "rendered OK",
-  "seconds": 64.2
+  "seconds": 64.2,
+  "downloads": [],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v3-05-skyblue"
 }
