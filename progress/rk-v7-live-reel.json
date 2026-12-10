@@ -1,7 +1,7 @@
 {
   "id": "rk-v7-live-reel",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-10T16:36:01.150Z",
-  "note": "generating thumbnail candidates"
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-10T16:36:04.266Z",
+  "note": "publishing public release"
 }
