@@ -256,8 +256,9 @@ async function main() {
       });
 
       // ---- stage (v5): automated QA gate + contact sheet -----------------
+      const jobOut = job.output || {};
       let qa = null;
-      if (out.qa !== false) {
+      if (jobOut.qa !== false) {
         await prog.report('qa', { percent: 90, note: 'v5 quality gate (frozen/black/duration/audio + contact sheet)' });
         qa = runQa({ video: outPath, dur: cap.duration, fps: cap.fps, outDir, log });
         log('qa gate: ' + (qa.ok ? 'PASS' : 'FAIL') + ' — ' + JSON.stringify(qa.checks).slice(0, 240));
