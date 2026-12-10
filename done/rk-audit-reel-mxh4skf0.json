@@ -1,0 +1,167 @@
+{
+  "id": "rk-audit-reel-mxh4skf0",
+  "createdAt": "2026-12-10T05:43:23.484Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "crf": 18,
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "RENDERKIT V3 · 8.6/10"
+    }
+  },
+  "duration": 30,
+  "background": "#07080C",
+  "settleMs": 500,
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>RenderKit v3 — 30s Live Reel</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #07080C; }\n  canvas { width: 100vw; height: 100vh; display: block; object-fit: contain; }\n</style>\n</head>\n<body>\n<canvas id=\"stage\" width=\"1080\" height=\"1920\"></canvas>\n<script>\nvar RKReelBundle = (() => {\n  var __defProp = Object.defineProperty;\n  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;\n  var __getOwnPropNames = Object.getOwnPropertyNames;\n  var __hasOwnProp = Object.prototype.hasOwnProperty;\n  var __export = (target, all) => {\n    for (var name in all)\n      __defProp(target, name, { get: all[name], enumerable: true });\n  };\n  var __copyProps = (to, from, except, desc) => {\n    if (from && typeof from === \"object\" || typeof from === \"function\") {\n      for (let key of __getOwnPropNames(from))\n        if (!__hasOwnProp.call(to, key) && key !== except)\n          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n    }\n    return to;\n  };\n  var __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\n\n  // src/reel/renderReelFrame.ts\n  var renderReelFrame_exports = {};\n  __export(renderReelFrame_exports, {\n    renderReelFrame: () => renderReelFrame\n  });\n\n  // src/reel/reelData.ts\n  var REEL_DURATION = 30;\n  var REEL_CHAPTERS = [\n    {\n      id: \"hook\",\n      index: \"01\",\n      title: \"Zero-Cost Render Hook\",\n      start: 0,\n      end: 3.5,\n      caption: \"RenderKit v3 runs a full video farm on GitHub Actions.\",\n      primitives: ['kinetic: \"popWords\"', \"counter: 499 \\u2192 0\", \"sfx:impact\", \"sfx:cash\"],\n      summary: \"Opens on the 3-second hook law from skills.html: contrasts paid cloud render APIs against $0 keyless GitHub Actions.\"\n    },\n    {\n      id: \"engine\",\n      index: \"02\",\n      title: \"Virtual Clock Parity\",\n      start: 3.5,\n      end: 9,\n      caption: \"Same deterministic virtual clock in preview and CI workers.\",\n      primitives: ['transition: \"ink\"', \"window.__RK__.setTime(t)\", \"camera.keyframes\", \"parallax: 1.4\"],\n      summary: \"Highlights preview-runtime.js mirroring engine/src/runtime.js so scrubbing in-browser matches CI frames identically.\"\n    },\n    {\n      id: \"farm\",\n      index: \"03\",\n      title: \"Keyless GitHub Farm\",\n      start: 9,\n      end: 15,\n      caption: \"Drop JSON in queue/. Get a permanent public MP4 URL back.\",\n      primitives: ['transition: \"wipe\"', \"counter: 0 \\u2192 20 runners\", \"sfx:tick\", \"releases/download/\"],\n      summary: \"Demonstrates the queue/*.json \\u2192 20 parallel Ubuntu 24.04 Playwright runners \\u2192 auto-published GitHub Release workflow.\"\n    },\n    {\n      id: \"audio\",\n      index: \"04\",\n      title: \"34 Built-In Synth Sounds\",\n      start: 15,\n      end: 20.5,\n      caption: \"31 SFX + 3 BGM beds synthesized directly in WebAudio & FFmpeg.\",\n      primitives: ['transition: \"glitch\"', \"sfx:glitch\", \"autoSFX: word\", \"ducking: auto\"],\n      summary: \"Showcases zero-download audio synthesis (sfx.js) and proportional word-timing math with automatic BGM ducking.\"\n    },\n    {\n      id: \"audit\",\n      index: \"05\",\n      title: \"Honest Engineering Rating\",\n      start: 20.5,\n      end: 25.5,\n      caption: \"Genius for AI agents. Dense UI and 1\\u20134m CI cold starts for humans.\",\n      primitives: ['transition: \"flash\"', \"sfx:impact\", \"sfx:ding\", \"score: 8.6/10\"],\n      summary: \"Breaks down RenderKit v3 across architecture, keyless DX, agent documentation, media toolkit, and human UX.\"\n    },\n    {\n      id: \"verdict\",\n      index: \"06\",\n      title: \"Verdict & Loop Payoff\",\n      start: 25.5,\n      end: 30,\n      caption: \"Best-in-class agent video pipeline. Verdict: 8.6 / 10.\",\n      primitives: ['transition: \"burn\"', \"sfx:boom\", \"sfx:sparkle\", \"fx.vignette\"],\n      summary: \"Final lockup pointing to coreselfmastery.github.io/renderkit with a clean 30.0s loop-back.\"\n    }\n  ];\n\n  // src/reel/renderReelFrame.ts\n  function clamp(v, lo, hi) {\n    return Math.min(hi, Math.max(lo, v));\n  }\n  function easeOutExpo(x) {\n    return x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1));\n  }\n  function easeInOutCubic(x) {\n    const t = clamp(x, 0, 1);\n    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;\n  }\n  function easeOutBack(x) {\n    const c1 = 1.70158;\n    const c3 = c1 + 1;\n    const t = clamp(x, 0, 1);\n    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);\n  }\n  function roundRect(ctx, x, y, w, h, r) {\n    const rad = Math.min(r, w / 2, h / 2);\n    ctx.beginPath();\n    ctx.moveTo(x + rad, y);\n    ctx.arcTo(x + w, y, x + w, y + h, rad);\n    ctx.arcTo(x + w, y + h, x, y + h, rad);\n    ctx.arcTo(x, y + h, x, y, rad);\n    ctx.arcTo(x, y, x + w, y, rad);\n    ctx.closePath();\n  }\n  function drawKineticWords(ctx, words, tLocal, stagger, cx, startY, lineHeight, fontSize, maxLineWords = 3) {\n    ctx.save();\n    ctx.textAlign = \"center\";\n    ctx.textBaseline = \"middle\";\n    ctx.font = `800 ${fontSize}px \"Bricolage Grotesque\", system-ui, sans-serif`;\n    const lines = [];\n    let idx = 0;\n    for (let i = 0; i < words.length; i += maxLineWords) {\n      const chunk = words.slice(i, i + maxLineWords).map((w) => ({ ...w, idx: idx++ }));\n      lines.push(chunk);\n    }\n    lines.forEach((line, lineIdx) => {\n      const widths = line.map((w) => ctx.measureText(w.text).width);\n      const gap = fontSize * 0.3;\n      const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, line.length - 1);\n      let cursorX = cx - totalW / 2;\n      const y = startY + (lineIdx - (lines.length - 1) / 2) * lineHeight;\n      line.forEach((w, j) => {\n        const wordW = widths[j];\n        const wt = clamp((tLocal - w.idx * stagger) / 0.24, 0, 1);\n        if (wt > 0) {\n          const sc = 0.72 + 0.28 * easeOutBack(wt);\n          const alpha = clamp(wt * 1.4, 0, 1);\n          const dy = (1 - easeOutExpo(wt)) * 28;\n          ctx.save();\n          ctx.translate(cursorX + wordW / 2, y + dy);\n          ctx.scale(sc, sc);\n          ctx.globalAlpha = alpha;\n          ctx.fillStyle = w.accent ? \"#22D3A7\" : \"#F4F4F5\";\n          ctx.shadowColor = w.accent ? \"rgba(34,211,167,0.35)\" : \"rgba(0,0,0,0.6)\";\n          ctx.shadowBlur = w.accent ? 26 : 14;\n          ctx.fillText(w.text, 0, 0);\n          ctx.restore();\n        }\n        cursorX += wordW + gap;\n      });\n    });\n    ctx.restore();\n  }\n  function drawSceneGrid(ctx, w, h, t, accentAlpha = 0.08) {\n    ctx.save();\n    const spacing = 90;\n    const offsetY = t * 28 % spacing;\n    ctx.strokeStyle = `rgba(255,255,255,${accentAlpha * 0.6})`;\n    ctx.lineWidth = 1;\n    for (let x = 0; x <= w; x += spacing) {\n      ctx.beginPath();\n      ctx.moveTo(x, 0);\n      ctx.lineTo(x, h);\n      ctx.stroke();\n    }\n    for (let y = -spacing + offsetY; y <= h; y += spacing) {\n      ctx.beginPath();\n      ctx.moveTo(0, y);\n      ctx.lineTo(w, y);\n      ctx.stroke();\n    }\n    ctx.restore();\n  }\n  function drawTopReelHud(ctx, w, t, chapterIndex, chapterTitle) {\n    ctx.save();\n    const padX = 56;\n    const barW = w - padX * 2;\n    ctx.fillStyle = \"rgba(255,255,255,0.12)\";\n    roundRect(ctx, padX, 46, barW, 6, 3);\n    ctx.fill();\n    const prog = clamp(t / REEL_DURATION, 0, 1);\n    ctx.fillStyle = \"#22D3A7\";\n    roundRect(ctx, padX, 46, Math.max(8, barW * prog), 6, 3);\n    ctx.fill();\n    ctx.font = '600 24px \"JetBrains Mono\", monospace';\n    ctx.textBaseline = \"middle\";\n    ctx.textAlign = \"left\";\n    ctx.fillStyle = \"#22D3A7\";\n    ctx.fillText(`${chapterIndex} \\xB7 ${chapterTitle.toUpperCase()}`, padX, 92);\n    ctx.textAlign = \"right\";\n    ctx.fillStyle = \"rgba(244,244,245,0.72)\";\n    ctx.fillText(`${t.toFixed(1).padStart(4, \"0\")}s / 30.0s`, w - padX, 92);\n    ctx.restore();\n  }\n  function drawCaptionBar(ctx, w, h, t) {\n    const ch = REEL_CHAPTERS.find((c) => t >= c.start && t < c.end) ?? REEL_CHAPTERS[REEL_CHAPTERS.length - 1];\n    if (!ch) return;\n    const localT = t - ch.start;\n    const fade = clamp(localT / 0.18, 0, 1) * clamp((ch.end - t) / 0.18, 0, 1);\n    ctx.save();\n    ctx.globalAlpha = fade;\n    ctx.font = '600 32px \"Plus Jakarta Sans\", system-ui, sans-serif';\n    const maxW = w - 136;\n    const words = ch.caption.split(\" \");\n    const lines = [];\n    let cur = \"\";\n    for (const wd of words) {\n      const test = cur ? `${cur} ${wd}` : wd;\n      if (ctx.measureText(test).width > maxW - 56) {\n        if (cur) lines.push(cur);\n        cur = wd;\n      } else {\n        cur = test;\n      }\n    }\n    if (cur) lines.push(cur);\n    const lh = 44;\n    const boxH = lines.length * lh + 34;\n    const boxW = Math.min(maxW, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 68);\n    const bx = (w - boxW) / 2;\n    const by = h - 185 - boxH / 2;\n    ctx.fillStyle = \"rgba(7, 8, 12, 0.82)\";\n    roundRect(ctx, bx, by, boxW, boxH, 18);\n    ctx.fill();\n    ctx.strokeStyle = \"rgba(255,255,255,0.14)\";\n    ctx.lineWidth = 2;\n    ctx.stroke();\n    ctx.fillStyle = \"#FFFFFF\";\n    ctx.textAlign = \"center\";\n    ctx.textBaseline = \"middle\";\n    lines.forEach((line, i) => {\n      ctx.fillText(line, w / 2, by + 17 + (i + 0.5) * lh);\n    });\n    ctx.restore();\n  }\n  function drawTransitions(ctx, w, h, t) {\n    if (t >= 3.25 && t < 3.8) {\n      const p = (t - 3.25) / 0.55;\n      const sweep = p < 0.5 ? easeInOutCubic(p * 2) : 1 - easeInOutCubic((p - 0.5) * 2);\n      ctx.save();\n      ctx.fillStyle = \"#07080C\";\n      ctx.beginPath();\n      ctx.arc(w / 2, h / 2, sweep * Math.hypot(w, h) * 0.6, 0, Math.PI * 2);\n      ctx.fill();\n      ctx.restore();\n    }\n    if (t >= 8.78 && t < 9.22) {\n      const p = (t - 8.78) / 0.44;\n      const x = p < 0.5 ? -w + easeInOutCubic(p * 2) * w : easeInOutCubic((p - 0.5) * 2) * w;\n      ctx.save();\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillRect(x, 0, w, h);\n      ctx.restore();\n    }\n    if (t >= 14.8 && t < 15.2) {\n      const p = 1 - Math.abs((t - 15) / 0.2);\n      ctx.save();\n      for (let i = 0; i < 14; i++) {\n        const seed = Math.sin((i + 1) * 91.7 + Math.floor(t * 30) * 13.3);\n        const y = (seed * 0.5 + 0.5) * h % h;\n        const bh = 18 + Math.abs(seed) * 56;\n        ctx.fillStyle = i % 2 === 0 ? `rgba(124,92,255,${0.55 * p})` : `rgba(34,211,167,${0.55 * p})`;\n        ctx.fillRect(seed * 60, y, w, bh);\n      }\n      ctx.restore();\n    }\n    if (t >= 20.38 && t < 20.72) {\n      const alpha = 1 - Math.abs(t - 20.5) / 0.17;\n      ctx.save();\n      ctx.fillStyle = `rgba(255,255,255,${clamp(alpha * 0.85, 0, 0.85)})`;\n      ctx.fillRect(0, 0, w, h);\n      ctx.restore();\n    }\n    if (t >= 25.25 && t < 25.85) {\n      const alpha = 1 - Math.abs(t - 25.55) / 0.3;\n      ctx.save();\n      const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w);\n      grad.addColorStop(0, `rgba(255,140,66,${alpha * 0.75})`);\n      grad.addColorStop(1, `rgba(7,8,12,${alpha * 0.95})`);\n      ctx.fillStyle = grad;\n      ctx.fillRect(0, 0, w, h);\n      ctx.restore();\n    }\n  }\n  function renderReelFrame(ctx, w, h, tInput) {\n    const t = clamp(tInput, 0, REEL_DURATION);\n    ctx.fillStyle = \"#07080C\";\n    ctx.fillRect(0, 0, w, h);\n    const bgGlow = ctx.createRadialGradient(\n      w * (0.5 + 0.08 * Math.sin(t * 0.45)),\n      h * (0.35 + 0.05 * Math.cos(t * 0.35)),\n      30,\n      w * 0.5,\n      h * 0.45,\n      w * 0.95\n    );\n    bgGlow.addColorStop(0, t >= 15 && t < 20.5 ? \"rgba(124, 92, 255, 0.20)\" : \"rgba(34, 211, 167, 0.14)\");\n    bgGlow.addColorStop(1, \"rgba(7, 8, 12, 0)\");\n    ctx.fillStyle = bgGlow;\n    ctx.fillRect(0, 0, w, h);\n    drawSceneGrid(ctx, w, h, t, 0.07);\n    const camZoom = 1 + 0.025 * Math.sin(t * 0.5);\n    ctx.save();\n    ctx.translate(w / 2, h / 2);\n    ctx.scale(camZoom, camZoom);\n    ctx.translate(-w / 2, -h / 2);\n    if (t < 3.5) {\n      const tl = t;\n      ctx.save();\n      ctx.textAlign = \"center\";\n      ctx.font = '600 28px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(\"CORESELFMASTERY / RENDERKIT V3\", w / 2, 340);\n      ctx.restore();\n      drawKineticWords(\n        ctx,\n        [\n          { text: \"STOP\", accent: true },\n          { text: \"PAYING\" },\n          { text: \"FOR\" },\n          { text: \"VIDEO\" },\n          { text: \"RENDER\", accent: true },\n          { text: \"APIs\" }\n        ],\n        tl,\n        0.09,\n        w / 2,\n        560,\n        118,\n        96,\n        2\n      );\n      const counterP = easeOutExpo(clamp((tl - 1.1) / 1.15, 0, 1));\n      const val = Math.round(499 * (1 - counterP));\n      const cardW = 780;\n      const cardH = 310;\n      const cx = (w - cardW) / 2;\n      const cy = 980;\n      ctx.save();\n      ctx.fillStyle = \"#10121A\";\n      roundRect(ctx, cx, cy, cardW, cardH, 28);\n      ctx.fill();\n      ctx.strokeStyle = val === 0 ? \"rgba(34,211,167,0.55)\" : \"rgba(255,255,255,0.12)\";\n      ctx.lineWidth = 3;\n      ctx.stroke();\n      ctx.textAlign = \"center\";\n      ctx.font = '600 26px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#A1A1AA\";\n      ctx.fillText(\"MONTHLY RENDER API BILL\", w / 2, cy + 72);\n      ctx.font = '800 132px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = val === 0 ? \"#22D3A7\" : \"#F4F4F5\";\n      ctx.fillText(`$${val}.00`, w / 2, cy + 195);\n      if (tl > 2.15) {\n        const badgeAlpha = clamp((tl - 2.15) / 0.25, 0, 1);\n        ctx.globalAlpha = badgeAlpha;\n        ctx.font = '600 28px \"Plus Jakarta Sans\", sans-serif';\n        ctx.fillStyle = \"#D4D4D8\";\n        ctx.fillText(\"Keyless \\xB7 GitHub Actions \\xB7 MIT Open Source\", w / 2, cy + 268);\n      }\n      ctx.restore();\n    } else if (t < 9) {\n      const tl = t - 3.5;\n      drawKineticWords(\n        ctx,\n        [\n          { text: \"HTML\" },\n          { text: \"+\" },\n          { text: \"JSON\", accent: true },\n          { text: \"IN.\" },\n          { text: \"MP4\", accent: true },\n          { text: \"OUT.\" }\n        ],\n        tl,\n        0.08,\n        w / 2,\n        370,\n        106,\n        86,\n        3\n      );\n      const card1Slide = easeOutExpo(clamp(tl / 0.55, 0, 1));\n      ctx.save();\n      ctx.translate((1 - card1Slide) * -120, 0);\n      ctx.globalAlpha = card1Slide;\n      ctx.fillStyle = \"#10121A\";\n      roundRect(ctx, 110, 590, 860, 360, 24);\n      ctx.fill();\n      ctx.strokeStyle = \"rgba(255,255,255,0.12)\";\n      ctx.lineWidth = 2;\n      ctx.stroke();\n      ctx.font = '600 24px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(\"preview-runtime.js  \\u2261  engine/src/runtime.js\", 155, 650);\n      const codeLines = [\n        \"window.__RK__.setTime(t);\",\n        \"  \\u21B3 requestAnimationFrame(t * 1000)\",\n        \"  \\u21B3 document.getAnimations() sync\",\n        \"  \\u21B3 setTimeout / performance.now lock\",\n        `  \\u21B3 activeFrame = ${Math.floor(t * 30)} @ 30fps`\n      ];\n      ctx.font = '500 28px \"JetBrains Mono\", monospace';\n      codeLines.forEach((ln, idx) => {\n        const reveal = clamp((tl - 0.35 - idx * 0.2) / 0.25, 0, 1);\n        ctx.globalAlpha = reveal * card1Slide;\n        ctx.fillStyle = idx === 4 ? \"#22D3A7\" : idx === 0 ? \"#FFFFFF\" : \"#A1A1AA\";\n        ctx.fillText(ln, 155, 720 + idx * 52);\n      });\n      ctx.restore();\n      const card2Slide = easeOutExpo(clamp((tl - 1.3) / 0.55, 0, 1));\n      ctx.save();\n      ctx.globalAlpha = card2Slide;\n      const y2 = 1020 + (1 - card2Slide) * 60;\n      const boxW = 405;\n      ctx.fillStyle = \"#121521\";\n      roundRect(ctx, 110, y2, boxW, 270, 22);\n      ctx.fill();\n      ctx.strokeStyle = \"rgba(124,92,255,0.45)\";\n      ctx.lineWidth = 2;\n      ctx.stroke();\n      ctx.fillStyle = \"#A78BFA\";\n      ctx.font = '700 28px \"Bricolage Grotesque\", sans-serif';\n      ctx.fillText(\"BROWSER STAGE\", 148, y2 + 64);\n      ctx.font = '500 25px \"Plus Jakarta Sans\", sans-serif';\n      ctx.fillStyle = \"#D4D4D8\";\n      ctx.fillText(\"Live scrub + pause\", 148, y2 + 122);\n      ctx.fillText(\"Zero server needed\", 148, y2 + 162);\n      ctx.font = '600 26px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(`t = ${t.toFixed(2)}s`, 148, y2 + 224);\n      ctx.fillStyle = \"#121521\";\n      roundRect(ctx, 565, y2, boxW, 270, 22);\n      ctx.fill();\n      ctx.strokeStyle = \"rgba(34,211,167,0.45)\";\n      ctx.lineWidth = 2;\n      ctx.stroke();\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.font = '700 28px \"Bricolage Grotesque\", sans-serif';\n      ctx.fillText(\"CI CHROMIUM\", 603, y2 + 64);\n      ctx.font = '500 25px \"Plus Jakarta Sans\", sans-serif';\n      ctx.fillStyle = \"#D4D4D8\";\n      ctx.fillText(\"Multi-worker split\", 603, y2 + 122);\n      ctx.fillText(\"FFmpeg H.264 mux\", 603, y2 + 162);\n      ctx.font = '600 26px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(`t = ${t.toFixed(2)}s`, 603, y2 + 224);\n      ctx.textAlign = \"center\";\n      ctx.font = '800 48px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#FFFFFF\";\n      ctx.fillText(\"\\u2261\", w / 2, y2 + 145);\n      ctx.restore();\n    } else if (t < 15) {\n      const tl = t - 9;\n      drawKineticWords(\n        ctx,\n        [\n          { text: \"KEYLESS\" },\n          { text: \"GITHUB\", accent: true },\n          { text: \"RENDER\" },\n          { text: \"FARM\", accent: true }\n        ],\n        tl,\n        0.08,\n        w / 2,\n        340,\n        104,\n        86,\n        2\n      );\n      const activeRunners = Math.min(20, Math.floor(easeOutExpo(clamp(tl / 2.6, 0, 1)) * 20));\n      ctx.save();\n      ctx.textAlign = \"center\";\n      ctx.font = '800 138px \"Bricolage Grotesque\", sans-serif';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(`${activeRunners}`, w / 2, 620);\n      ctx.font = '600 30px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#D4D4D8\";\n      ctx.fillText(\"PARALLEL UBUNTU RUNNERS \\xB7 MAX 100 JOBS/SWEEP\", w / 2, 706);\n      ctx.restore();\n      const cols = 5;\n      const rows = 4;\n      const cellW = 148;\n      const cellH = 82;\n      const gap = 22;\n      const startX = (w - (cols * cellW + (cols - 1) * gap)) / 2;\n      const startY = 775;\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const idx = r * cols + c;\n          const lit = idx < activeRunners;\n          const x = startX + c * (cellW + gap);\n          const y = startY + r * (cellH + gap);\n          ctx.save();\n          ctx.fillStyle = lit ? \"rgba(34,211,167,0.16)\" : \"#10121A\";\n          roundRect(ctx, x, y, cellW, cellH, 14);\n          ctx.fill();\n          ctx.strokeStyle = lit ? \"#22D3A7\" : \"rgba(255,255,255,0.1)\";\n          ctx.lineWidth = 2;\n          ctx.stroke();\n          ctx.textAlign = \"center\";\n          ctx.textBaseline = \"middle\";\n          ctx.font = '600 24px \"JetBrains Mono\", monospace';\n          ctx.fillStyle = lit ? \"#22D3A7\" : \"#52525B\";\n          ctx.fillText(`W-${String(idx + 1).padStart(2, \"0\")}`, x + cellW / 2, y + cellH / 2);\n          ctx.restore();\n        }\n      }\n      const steps = [\"queue/*.json\", \"Actions Matrix\", \"Public Release .mp4\"];\n      const pY = 1265;\n      ctx.save();\n      steps.forEach((st, idx) => {\n        const sx = 120 + idx * 295;\n        const on = tl > 1.8 + idx * 0.7;\n        ctx.fillStyle = on ? \"#141824\" : \"#0D0F16\";\n        roundRect(ctx, sx, pY, 250, 108, 16);\n        ctx.fill();\n        ctx.strokeStyle = on ? \"#22D3A7\" : \"rgba(255,255,255,0.1)\";\n        ctx.lineWidth = 2;\n        ctx.stroke();\n        ctx.textAlign = \"center\";\n        ctx.textBaseline = \"middle\";\n        ctx.font = '600 22px \"JetBrains Mono\", monospace';\n        ctx.fillStyle = on ? \"#FFFFFF\" : \"#71717A\";\n        ctx.fillText(st, sx + 125, pY + 54);\n      });\n      ctx.restore();\n    } else if (t < 20.5) {\n      const tl = t - 15;\n      drawKineticWords(\n        ctx,\n        [\n          { text: \"34\", accent: true },\n          { text: \"SYNTH\" },\n          { text: \"SOUNDS.\" },\n          { text: \"ZERO\" },\n          { text: \"AUDIO\", accent: true },\n          { text: \"FILES.\" }\n        ],\n        tl,\n        0.08,\n        w / 2,\n        365,\n        106,\n        86,\n        3\n      );\n      const bars = 26;\n      const barW = 24;\n      const gap = 12;\n      const totalW = bars * barW + (bars - 1) * gap;\n      const bx0 = (w - totalW) / 2;\n      const baseY = 920;\n      ctx.save();\n      for (let i = 0; i < bars; i++) {\n        const freq = 0.7 + i % 7 * 0.35;\n        const amp = 65 + Math.abs(Math.sin(t * 7.5 * freq + i * 0.6)) * 220 + (i > 8 && i < 18 ? 70 : 0);\n        const x = bx0 + i * (barW + gap);\n        const grad = ctx.createLinearGradient(0, baseY - amp, 0, baseY + amp * 0.25);\n        grad.addColorStop(0, \"#22D3A7\");\n        grad.addColorStop(1, \"#7C5CFF\");\n        ctx.fillStyle = grad;\n        roundRect(ctx, x, baseY - amp, barW, amp, 10);\n        ctx.fill();\n      }\n      ctx.restore();\n      const tokens = [\n        { label: \"sfx:whoosh\", at: 0.6 },\n        { label: \"sfx:impact\", at: 1.5 },\n        { label: \"sfx:cash\", at: 2.3 },\n        { label: \"bgm:dark\", at: 3.1 }\n      ];\n      tokens.forEach((tk, idx) => {\n        const col = idx % 2;\n        const row = Math.floor(idx / 2);\n        const tx = 130 + col * 425;\n        const ty = 1040 + row * 145;\n        const active = tl >= tk.at;\n        ctx.save();\n        ctx.fillStyle = active ? \"rgba(124,92,255,0.2)\" : \"#10121A\";\n        roundRect(ctx, tx, ty, 395, 115, 18);\n        ctx.fill();\n        ctx.strokeStyle = active ? \"#7C5CFF\" : \"rgba(255,255,255,0.12)\";\n        ctx.lineWidth = 2.5;\n        ctx.stroke();\n        ctx.textAlign = \"center\";\n        ctx.textBaseline = \"middle\";\n        ctx.font = '600 32px \"JetBrains Mono\", monospace';\n        ctx.fillStyle = active ? \"#FFFFFF\" : \"#71717A\";\n        ctx.fillText(tk.label, tx + 197.5, ty + 57.5);\n        ctx.restore();\n      });\n    } else if (t < 25.5) {\n      const tl = t - 20.5;\n      ctx.save();\n      ctx.textAlign = \"center\";\n      ctx.font = '600 28px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#A1A1AA\";\n      ctx.fillText(\"SENIOR ENGINEERING VERDICT\", w / 2, 310);\n      const scorePop = easeOutBack(clamp(tl / 0.55, 0, 1));\n      ctx.save();\n      ctx.translate(w / 2, 465);\n      ctx.scale(0.8 + 0.2 * scorePop, 0.8 + 0.2 * scorePop);\n      ctx.font = '800 182px \"Bricolage Grotesque\", sans-serif';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(\"8.6\", -62, 0);\n      ctx.font = '700 66px \"Bricolage Grotesque\", sans-serif';\n      ctx.fillStyle = \"#71717A\";\n      ctx.fillText(\"/ 10\", 138, 22);\n      ctx.restore();\n      ctx.restore();\n      const rows = [\n        { name: \"Virtual Clock Parity\", score: 9.5, color: \"#22D3A7\" },\n        { name: \"Keyless Zero-Cost Infra\", score: 9.5, color: \"#22D3A7\" },\n        { name: \"AI-Agent Ergonomics\", score: 9, color: \"#22D3A7\" },\n        { name: \"Timeline & Media Ops\", score: 8.2, color: \"#7C5CFF\" },\n        { name: \"Human UI & Turnaround\", score: 6.5, color: \"#F59E0B\" }\n      ];\n      rows.forEach((row, idx) => {\n        const start = 0.55 + idx * 0.22;\n        const p = easeOutExpo(clamp((tl - start) / 0.55, 0, 1));\n        const y = 665 + idx * 145;\n        const bx = 110;\n        const bw = 860;\n        ctx.save();\n        ctx.fillStyle = \"#10121A\";\n        roundRect(ctx, bx, y, bw, 114, 18);\n        ctx.fill();\n        ctx.strokeStyle = \"rgba(255,255,255,0.1)\";\n        ctx.lineWidth = 2;\n        ctx.stroke();\n        ctx.font = '600 30px \"Plus Jakarta Sans\", sans-serif';\n        ctx.fillStyle = \"#F4F4F5\";\n        ctx.textAlign = \"left\";\n        ctx.fillText(row.name, bx + 32, y + 48);\n        ctx.font = '700 32px \"JetBrains Mono\", monospace';\n        ctx.fillStyle = row.color;\n        ctx.textAlign = \"right\";\n        ctx.fillText((row.score * p).toFixed(1), bx + bw - 32, y + 48);\n        ctx.fillStyle = \"rgba(255,255,255,0.08)\";\n        roundRect(ctx, bx + 32, y + 76, bw - 64, 14, 7);\n        ctx.fill();\n        ctx.fillStyle = row.color;\n        roundRect(ctx, bx + 32, y + 76, Math.max(8, (bw - 64) * (row.score / 10) * p), 14, 7);\n        ctx.fill();\n        ctx.restore();\n      });\n    } else {\n      const tl = t - 25.5;\n      drawKineticWords(\n        ctx,\n        [\n          { text: \"RENDERKIT\", accent: true },\n          { text: \"V3\" },\n          { text: \"FORK\" },\n          { text: \"&\" },\n          { text: \"SHIP\", accent: true }\n        ],\n        tl,\n        0.09,\n        w / 2,\n        540,\n        125,\n        104,\n        2\n      );\n      const cardP = easeOutExpo(clamp((tl - 0.8) / 0.6, 0, 1));\n      ctx.save();\n      ctx.globalAlpha = cardP;\n      ctx.fillStyle = \"#10121A\";\n      roundRect(ctx, 110, 880, 860, 340, 28);\n      ctx.fill();\n      ctx.strokeStyle = \"rgba(34,211,167,0.45)\";\n      ctx.lineWidth = 3;\n      ctx.stroke();\n      ctx.textAlign = \"center\";\n      ctx.font = '600 28px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#22D3A7\";\n      ctx.fillText(\"coreselfmastery.github.io/renderkit/\", w / 2, 975);\n      ctx.font = '500 32px \"Plus Jakarta Sans\", sans-serif';\n      ctx.fillStyle = \"#E4E4E7\";\n      ctx.fillText(\"Agent-native \\xB7 Keyless \\xB7 MIT Licensed\", w / 2, 1058);\n      ctx.font = '600 28px \"JetBrains Mono\", monospace';\n      ctx.fillStyle = \"#A1A1AA\";\n      ctx.fillText(\"AUDITED RATING: 8.6 / 10\", w / 2, 1142);\n      ctx.restore();\n    }\n    ctx.restore();\n    const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, h * 0.68);\n    vig.addColorStop(0, \"rgba(0,0,0,0)\");\n    vig.addColorStop(1, \"rgba(0,0,0,0.45)\");\n    ctx.fillStyle = vig;\n    ctx.fillRect(0, 0, w, h);\n    drawTransitions(ctx, w, h, t);\n    const activeCh = REEL_CHAPTERS.find((c) => t >= c.start && t < c.end) ?? REEL_CHAPTERS[REEL_CHAPTERS.length - 1];\n    drawTopReelHud(ctx, w, t, activeCh.index, activeCh.title);\n    drawCaptionBar(ctx, w, h, t);\n  }\n  return __toCommonJS(renderReelFrame_exports);\n})();\n\n(function () {\n  var canvas = document.getElementById(\"stage\");\n  var ctx = canvas.getContext(\"2d\");\n  function getTime() {\n    if (window.renderkit && typeof window.renderkit.time === \"function\") return window.renderkit.time();\n    if (window.__RK__) return window.__RK__.time || 0;\n    return 0;\n  }\n  function draw() {\n    RKReelBundle.renderReelFrame(ctx, 1080, 1920, getTime());\n  }\n  window.renderkitReady = function () {\n    return (document.fonts && document.fonts.ready) ? document.fonts.ready.then(draw) : Promise.resolve(draw());\n  };\n  function loop() {\n    draw();\n    requestAnimationFrame(loop);\n  }\n  draw();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.28,
+        "loop": true
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.08,
+        "volume": 0.9
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 1.25,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:cash",
+        "at": 2.15,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 3.5,
+        "volume": 0.8
+      },
+      {
+        "src": "sfx:tick",
+        "at": 4.4,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:pop",
+        "at": 6.2,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:riser",
+        "at": 8.2,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:impact",
+        "at": 9,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:tick",
+        "at": 10.2,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:tick",
+        "at": 10.7,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:tick",
+        "at": 11.2,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:tick",
+        "at": 11.7,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:ding",
+        "at": 13,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:glitch",
+        "at": 15,
+        "volume": 0.8
+      },
+      {
+        "src": "sfx:tick",
+        "at": 16.2,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:zap",
+        "at": 17,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:tick",
+        "at": 17.8,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 18.6,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:impact",
+        "at": 20.5,
+        "volume": 0.9
+      },
+      {
+        "src": "sfx:ding",
+        "at": 21.4,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:tick",
+        "at": 22.4,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:tick",
+        "at": 23.2,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:boom",
+        "at": 25.5,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 27.2,
+        "volume": 0.7
+      }
+    ]
+  },
+  "notes": "Live 30s Reel & Engineering Audit of RenderKit v3 (8.6/10)",
+  "status": "rendered",
+  "renderedAt": "2026-12-10T05:45:37.890Z",
+  "runId": 48481704900,
+  "artifact": {
+    "id": 16370927013,
+    "name": "renderkit-rk-audit-reel-mxh4skf0",
+    "sizeBytes": 10427756,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16370927013/zip"
+  },
+  "release": {
+    "tag": "rk-rk-audit-reel-mxh4skf0",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-audit-reel-mxh4skf0",
+    "downloads": []
+  }
+}
