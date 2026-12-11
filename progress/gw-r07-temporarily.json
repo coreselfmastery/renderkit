@@ -1,9 +1,47 @@
 {
   "id": "gw-r07-temporarily",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:04:47.325Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:04:57.487Z",
   "note": "publishing public release",
   "etaSec": 6,
-  "seconds": 209
+  "seconds": 209,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/gw-r07-temporarily.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/gw-r07-temporarily.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/gw-r07-temporarily-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r07-temporarily/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r07-temporarily",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 34,
+      "expectedSeconds": 34,
+      "durationDrift": 0,
+      "sizeBytes": 2510453,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1020,
+      "expectedFrames": 1020,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 34,
+      "audioDuration": 34,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 75.7,
+      "frozenPct": 9.7,
+      "maxStaticRunSec": 0.4,
+      "blackPct": 0,
+      "sampledFrames": 1020,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
