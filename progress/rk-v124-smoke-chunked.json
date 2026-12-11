@@ -1,10 +1,11 @@
 {
   "id": "rk-v124-smoke-chunked",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T17:58:46.550Z",
-  "note": "v12 slice-aware speech (window 0–60s of 240s)",
-  "etaSec": 243,
-  "seconds": 10,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T17:58:59.616Z",
+  "framesTotal": 7200,
+  "note": "chunked capture (1/4)",
+  "etaSec": 131,
+  "seconds": 23,
   "runId": "48841874546"
 }
