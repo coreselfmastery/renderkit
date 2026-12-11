@@ -1,7 +1,12 @@
 {
   "id": "gw-story-01",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48768054520",
-  "updatedAt": "2026-12-11T10:54:16.934Z"
+  "updatedAt": "2026-12-11T10:55:27.628Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-story-01/gw-story-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-story-01/gw-story-01.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-story-01"
 }
