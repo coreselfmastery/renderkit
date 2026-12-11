@@ -1,0 +1,868 @@
+{
+  "id": "rk-v9r-05-moondrift",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 5/10 — MOON DRIFT · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "MOON DRIFT"
+    }
+  },
+  "duration": 16,
+  "seed": 905,
+  "background": "#070a12",
+  "script": "Every year, the Moon slips three point eight centimeters farther from Earth. About the speed your fingernails grow. Dinosaurs saw a bigger moon. One day, total eclipses will be gone forever.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "giant full moon glowing over a dark night horizon with thin clouds, cinematic vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 150
+      },
+      {
+        "id": "broll2",
+        "prompt": "the moon slowly receding away from planet earth in space, growing distance, photoreal render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 151
+      },
+      {
+        "id": "broll3",
+        "prompt": "total solar eclipse diamond ring effect, corona blazing, dark sky, breathtaking",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 152
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE MOON IS LEAVING US",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "LEAVING"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#e2e8f0",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "3.8 CENTIMETERS · EVERY SINGLE YEAR",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#e2e8f0",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ENJOY ECLIPSES WHILE THEY LAST",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/kokoro-kokoro-af-sky-every-year-the-moon-slips-three-po-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_sky",
+        "__script": "Every year, the Moon slips three point eight centimeters farther from Earth. About the speed your fingernails grow. Dinosaurs saw a bigger moon. One day, total eclipses will be gone forever.",
+        "__speechLang": "en",
+        "__duration": 10.219
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-bgm-lofi.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "lofi"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-05-moondrift/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#e2e8f0"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-05-moondrift.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/giant%20full%20moon%20glowing%20over%20a%20dark%20night%20horizon%20with%20thin%20clouds%2C%20cinematic%20vertical%20composition?width=1080&height=1920&seed=150&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/the%20moon%20slowly%20receding%20away%20from%20planet%20earth%20in%20space%2C%20growing%20distance%2C%20photoreal%20render?width=1080&height=1920&seed=151&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/total%20solar%20eclipse%20diamond%20ring%20effect%2C%20corona%20blazing%2C%20dark%20sky%2C%20breathtaking?width=1080&height=1920&seed=152&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:lofi"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.5,
+      "end": 0.801,
+      "score": 0.645,
+      "emphasis": false
+    },
+    {
+      "word": "year,",
+      "start": 0.841,
+      "end": 1.022,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.082,
+      "end": 1.203,
+      "score": 0.625,
+      "emphasis": false
+    },
+    {
+      "word": "Moon",
+      "start": 1.243,
+      "end": 1.424,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "slips",
+      "start": 1.484,
+      "end": 1.745,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 1.765,
+      "end": 2.046,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "point",
+      "start": 2.126,
+      "end": 2.347,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "eight",
+      "start": 2.427,
+      "end": 2.588,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "centimeters",
+      "start": 2.628,
+      "end": 3.07,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "farther",
+      "start": 3.13,
+      "end": 3.411,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 3.451,
+      "end": 3.572,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "Earth.",
+      "start": 3.612,
+      "end": 3.873,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "About",
+      "start": 4.415,
+      "end": 4.576,
+      "score": 0.705,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.616,
+      "end": 4.696,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "speed",
+      "start": 4.756,
+      "end": 5.017,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 5.057,
+      "end": 5.198,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "fingernails",
+      "start": 5.238,
+      "end": 5.76,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "grow.",
+      "start": 5.82,
+      "end": 6.081,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "Dinosaurs",
+      "start": 6.101,
+      "end": 7.226,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "saw",
+      "start": 7.266,
+      "end": 7.406,
+      "score": 0.957,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 7.447,
+      "end": 7.487,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "bigger",
+      "start": 7.507,
+      "end": 7.708,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "moon.",
+      "start": 7.748,
+      "end": 7.969,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "One",
+      "start": 8.571,
+      "end": 8.651,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "day,",
+      "start": 8.691,
+      "end": 8.832,
+      "score": 0.932,
+      "emphasis": false
+    },
+    {
+      "word": "total",
+      "start": 8.852,
+      "end": 9.213,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "eclipses",
+      "start": 9.273,
+      "end": 9.675,
+      "score": 0.739,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 9.715,
+      "end": 9.856,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "be",
+      "start": 9.876,
+      "end": 9.936,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "gone",
+      "start": 9.956,
+      "end": 10.157,
+      "score": 0.642,
+      "emphasis": false
+    },
+    {
+      "word": "forever.",
+      "start": 10.237,
+      "end": 10.739,
+      "score": 0.816,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.424,
+      "text": "Every year, the Moon",
+      "words": [
+        {
+          "word": "Every",
+          "start": 0.5,
+          "end": 0.801,
+          "score": 0.645,
+          "emphasis": false
+        },
+        {
+          "word": "year,",
+          "start": 0.841,
+          "end": 1.022,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.082,
+          "end": 1.203,
+          "score": 0.625,
+          "emphasis": false
+        },
+        {
+          "word": "Moon",
+          "start": 1.243,
+          "end": 1.424,
+          "score": 0.838,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.484,
+      "end": 2.588,
+      "text": "slips three point eight",
+      "words": [
+        {
+          "word": "slips",
+          "start": 1.484,
+          "end": 1.745,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 1.765,
+          "end": 2.046,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "point",
+          "start": 2.126,
+          "end": 2.347,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "eight",
+          "start": 2.427,
+          "end": 2.588,
+          "score": 0.667,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.628,
+      "end": 3.873,
+      "text": "centimeters farther from Earth.",
+      "words": [
+        {
+          "word": "centimeters",
+          "start": 2.628,
+          "end": 3.07,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "farther",
+          "start": 3.13,
+          "end": 3.411,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 3.451,
+          "end": 3.572,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "Earth.",
+          "start": 3.612,
+          "end": 3.873,
+          "score": 0.738,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.415,
+      "end": 5.198,
+      "text": "About the speed your",
+      "words": [
+        {
+          "word": "About",
+          "start": 4.415,
+          "end": 4.576,
+          "score": 0.705,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.616,
+          "end": 4.696,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "speed",
+          "start": 4.756,
+          "end": 5.017,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 5.057,
+          "end": 5.198,
+          "score": 0.906,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.238,
+      "end": 7.406,
+      "text": "fingernails grow. Dinosaurs saw",
+      "words": [
+        {
+          "word": "fingernails",
+          "start": 5.238,
+          "end": 5.76,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "grow.",
+          "start": 5.82,
+          "end": 6.081,
+          "score": 0.962,
+          "emphasis": false
+        },
+        {
+          "word": "Dinosaurs",
+          "start": 6.101,
+          "end": 7.226,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "saw",
+          "start": 7.266,
+          "end": 7.406,
+          "score": 0.957,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.447,
+      "end": 8.651,
+      "text": "a bigger moon. One",
+      "words": [
+        {
+          "word": "a",
+          "start": 7.447,
+          "end": 7.487,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "bigger",
+          "start": 7.507,
+          "end": 7.708,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "moon.",
+          "start": 7.748,
+          "end": 7.969,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "One",
+          "start": 8.571,
+          "end": 8.651,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.691,
+      "end": 9.856,
+      "text": "day, total eclipses will",
+      "words": [
+        {
+          "word": "day,",
+          "start": 8.691,
+          "end": 8.832,
+          "score": 0.932,
+          "emphasis": false
+        },
+        {
+          "word": "total",
+          "start": 8.852,
+          "end": 9.213,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "eclipses",
+          "start": 9.273,
+          "end": 9.675,
+          "score": 0.739,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 9.715,
+          "end": 9.856,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.876,
+      "end": 10.739,
+      "text": "be gone forever.",
+      "words": [
+        {
+          "word": "be",
+          "start": 9.876,
+          "end": 9.936,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "gone",
+          "start": 9.956,
+          "end": 10.157,
+          "score": 0.642,
+          "emphasis": false
+        },
+        {
+          "word": "forever.",
+          "start": 10.237,
+          "end": 10.739,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 31,
+    "captionCount": 8,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 207480,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:48:11.098Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-05-moondrift",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-05-moondrift",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5924206,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.3,
+      "frozenPct": 0.9,
+      "maxStaticRunSec": 0.13,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
