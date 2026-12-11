@@ -1,7 +1,9 @@
 {
   "id": "gw-story-01-02",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:53.045Z"
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T13:16:31.690Z",
+  "note": "publishing graphic release",
+  "etaSec": 0,
+  "seconds": 5
 }
