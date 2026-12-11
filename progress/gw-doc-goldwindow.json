@@ -1,7 +1,11 @@
 {
   "id": "gw-doc-goldwindow",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48785666065",
-  "updatedAt": "2026-12-11T12:47:30.164Z"
+  "updatedAt": "2026-12-11T12:48:27.983Z",
+  "note": "html job",
+  "durationSeconds": 582,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
