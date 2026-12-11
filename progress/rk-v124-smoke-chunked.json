@@ -1,13 +1,13 @@
 {
   "id": "rk-v124-smoke-chunked",
   "stage": "capture",
-  "percent": 26,
-  "updatedAt": "2026-12-11T17:59:24.640Z",
-  "framesDone": 286,
+  "percent": 39,
+  "updatedAt": "2026-12-11T17:59:49.706Z",
+  "framesDone": 621,
   "framesTotal": 1800,
   "note": "chunk 1/4",
-  "progressFraction": 0.159,
-  "etaSec": 137,
-  "seconds": 48,
+  "progressFraction": 0.345,
+  "etaSec": 115,
+  "seconds": 73,
   "runId": "48841874546"
 }
