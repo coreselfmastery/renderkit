@@ -26,5 +26,7 @@
     "color": "#ffffff",
     "background": "rgba(0,0,0,0.55)",
     "style": "hormozi-pop"
-  }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-11T10:55:46.645Z"
 }
