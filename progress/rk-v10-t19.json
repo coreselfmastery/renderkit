@@ -1,11 +1,9 @@
 {
   "id": "rk-v10-t19",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T08:12:09.087Z",
-  "note": "html job",
-  "durationSeconds": 60,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T08:12:26.566Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 419,
+  "seconds": 17
 }
