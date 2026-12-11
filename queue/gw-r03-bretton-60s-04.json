@@ -1,6 +1,6 @@
 {
   "id": "gw-r03-bretton-60s-04",
-  "createdAt": "2026-12-11T11:49:21.633Z",
+  "createdAt": "2026-12-11T12:46:51.588Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -96,14 +96,16 @@
     "align": true,
     "vad": true,
     "autoCaptions": true,
-    "captionStyle": "hormozi-pop"
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
   },
   "captionsStyle": {
     "position": "bottom",
     "size": 0.036,
-    "color": "#F2EEE3",
     "background": "rgba(7,13,24,0.72)",
-    "style": "hormozi-pop"
+    "color": "#F2EEE3",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
   },
   "watermark": {
     "position": "top-right",
