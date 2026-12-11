@@ -1,8 +1,9 @@
 {
   "id": "gw-doc-goldwindow",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T14:22:27.724Z",
-  "note": "stitching 2 chunks + audio mastering",
-  "seconds": 0
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T14:25:58.951Z",
+  "note": "publishing stitched release",
+  "etaSec": 7,
+  "seconds": 211
 }
