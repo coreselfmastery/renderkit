@@ -1,13 +1,10 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "capture",
-  "percent": 63,
-  "updatedAt": "2026-12-11T15:29:50.662Z",
-  "framesDone": 398,
-  "framesTotal": 576,
-  "minutesRendered": 13.3,
-  "progressFraction": 0.691,
-  "etaSec": 156,
-  "seconds": 266,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T15:30:10.402Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 39,
+  "seconds": 286,
   "runId": "48813030241"
 }
