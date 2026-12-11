@@ -1,9 +1,51 @@
 {
   "id": "gw-r04-camp-david-04",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T13:21:01.693Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T13:21:16.171Z",
   "note": "publishing public release",
   "etaSec": 9,
-  "seconds": 295
+  "seconds": 295,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/gw-r04-camp-david-04.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/gw-r04-camp-david-04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/gw-r04-camp-david-04-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r04-camp-david-04/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r04-camp-david-04",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 44,
+      "expectedSeconds": 44,
+      "durationDrift": 0,
+      "sizeBytes": 2484855,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1320,
+      "expectedFrames": 1320,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 44,
+      "audioDuration": 44,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 81.3,
+      "frozenPct": 10.2,
+      "maxStaticRunSec": 1.2,
+      "sceneStaticPct": 81.4,
+      "maxSceneStaticRunSec": 2.67,
+      "blackPct": 0,
+      "sampledFrames": 1320,
+      "audioPeakDb": -1.398568,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
