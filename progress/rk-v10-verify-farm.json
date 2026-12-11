@@ -1,10 +1,9 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T12:09:23.228Z",
-  "framesTotal": 507,
-  "note": "Chromium frame capture",
-  "etaSec": 4036,
-  "seconds": 712
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T12:09:25.473Z",
+  "note": "preflight: page errors — TypeError: rk.ease.outCubic is not a function",
+  "etaSec": 0,
+  "seconds": 714
 }
