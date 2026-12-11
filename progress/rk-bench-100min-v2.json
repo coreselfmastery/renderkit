@@ -1,11 +1,13 @@
 {
   "id": "rk-bench-100min-v2",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T20:36:29.512Z",
-  "framesTotal": 180000,
-  "note": "chunked capture (1/20)",
-  "etaSec": 620,
-  "seconds": 109,
+  "percent": 16,
+  "updatedAt": "2026-12-11T20:36:54.539Z",
+  "framesDone": 125,
+  "framesTotal": 9000,
+  "note": "chunk 1/20",
+  "progressFraction": 0.014,
+  "etaSec": 706,
+  "seconds": 135,
   "runId": "48869749768"
 }
