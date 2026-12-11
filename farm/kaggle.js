@@ -100,6 +100,128 @@ function farmAvailable() {
   return kaggleConfig() !== null;
 }
 
+/* ================= v10 REST client (NO pip / NO CLI needed) =================
+ * The Actions runner container rejects every pip strategy (PEP 668
+ * externally-managed-environment), which made the whole farm CLI-dependent
+ * and dead on runners. These calls replicate the kaggle CLI's own transport
+ * (verified against kagglesdk source + live api.kaggle.com):
+ *   POST https://api.kaggle.com/v1/<service>/<method>  (JSON body)
+ *   auth: Bearer <KGAT token>  |  Basic username:key
+ *   kernels.KernelsApiService/SaveKernel            <- push + auto-run
+ *   kernels.KernelsApiService/GetKernelSessionStatus <- poll
+ *   kernels.KernelsApiService/ListKernelSessionOutput <- outputs (signed URLs)
+ *   security.OAuthService/IntrospectToken            <- token -> username
+ */
+const KAGGLE_API_BASE = 'https://api.kaggle.com/v1';
+const UA = 'renderkit-v10-farm';
+
+function restAuthHeaders(creds) {
+  if (creds && creds.token) return { 'Authorization': 'Bearer ' + creds.token };
+  if (creds && creds.username && creds.key) {
+    return { 'Authorization': 'Basic ' + Buffer.from(creds.username + ':' + creds.key, 'utf8').toString('base64') };
+  }
+  return {};
+}
+
+async function restCall(service, method, body, creds, timeoutMs) {
+  const res = await fetch(KAGGLE_API_BASE + '/' + service + '/' + method, {
+    method: 'POST',
+    headers: Object.assign(
+      { 'Content-Type': 'application/json', 'User-Agent': UA, 'Accept': 'application/json' },
+      restAuthHeaders(creds)
+    ),
+    body: JSON.stringify(body || {}),
+    signal: AbortSignal.timeout(timeoutMs || 90000)
+  }).catch(() => null);
+  if (!res) return { ok: false, status: 0, json: {} };
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, json: json || {} };
+}
+
+function splitRef(ref) {
+  const parts = String(ref || '').split('/');
+  return { userName: parts[0] || '', kernelSlug: parts[1] || '' };
+}
+
+/* ---- REST kernel operations ---- */
+async function restKernelStatus(creds, ref) {
+  const r = await restCall('kernels.KernelsApiService', 'GetKernelSessionStatus', splitRef(ref), creds, 60000);
+  if (!r.ok) {
+    // v10: a missing/inaccessible kernel answers 400/403/404 — same as the
+    // CLI's "Cannot access kernel" -> treat as notfound (poll under real ref)
+    const notfound = [400, 403, 404].includes(r.status) || /not found|unknown|cannot access/i.test(String(r.json.message || r.json.error || ''));
+    return { status: notfound ? 'notfound' : 'error', raw: JSON.stringify(r.json).slice(0, 200) };
+  }
+  const st = String((r.json.status || '')).toUpperCase();
+  const s2 = st.indexOf('.') >= 0 ? st.split('.').pop() : st; // 'KernelWorkerStatus.COMPLETE' -> 'COMPLETE'
+  if (/CANCEL/.test(s2)) return { status: 'cancel' };
+  if (/ERROR|FAIL/.test(s2)) return { status: 'error', raw: String(r.json.failureMessage || '').slice(0, 200) };
+  if (/COMPLETE/.test(s2)) return { status: 'complete' };
+  return { status: 'running' }; // QUEUED / RUNNING / etc
+}
+
+async function restPushKernel(creds, dir, ref) {
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'kernel-metadata.json'), 'utf8'));
+  const notebookText = fs.readFileSync(path.join(dir, meta.code_file || 'renderkit-farm.ipynb'), 'utf8');
+  const body = {
+    slug: meta.id || ref,
+    newTitle: meta.title,
+    text: notebookText,
+    language: meta.language || 'python',
+    kernelType: meta.kernel_type || 'notebook',
+    isPrivate: meta.is_private !== 'false',
+    enableGpu: meta.enable_gpu !== 'false',
+    enableTpu: meta.enable_tpu === 'true',
+    enableInternet: meta.enable_internet !== 'false',
+    datasetDataSources: meta.dataset_sources || [],
+    competitionDataSources: meta.competition_sources || [],
+    kernelDataSources: meta.kernel_sources || [],
+    modelDataSources: meta.model_sources || [],
+    categoryIds: meta.keywords || [],
+    machineShape: meta.machine_shape || 'NvidiaTeslaT4',
+    sessionTimeoutSeconds: 43200
+  };
+  const r = await restCall('kernels.KernelsApiService', 'SaveKernel', body, creds, 180000);
+  if (!r.ok) {
+    throw new Error('kaggle REST push failed: HTTP ' + r.status + ' ' + String(r.json.error || r.json.message || '').slice(0, 300));
+  }
+  if (r.json.error) throw new Error('kaggle push error: ' + String(r.json.error).slice(0, 300));
+  const rawRef = String(r.json.ref || ref).replace(/^\/code\//, ''); // API returns "/code/<owner>/<slug>"
+  return {
+    ref: rawRef,
+    actualRef: rawRef,
+    version: r.json.versionNumber || null,
+    url: r.json.url || kernelUrl(rawRef),
+    raw: JSON.stringify({ ref: rawRef, versionNumber: r.json.versionNumber })
+  };
+}
+
+async function restPullOutput(creds, ref, destDir) {
+  fs.mkdirSync(destDir, { recursive: true });
+  const r = await restCall('kernels.KernelsApiService', 'ListKernelSessionOutput', Object.assign({ pageSize: 200 }, splitRef(ref)), creds, 90000);
+  if (!r.ok) {
+    throw new Error('kaggle REST output list failed: HTTP ' + r.status + ' ' + String(r.json.message || '').slice(0, 200));
+  }
+  const files = (r.json.files || []);
+  const saved = [];
+  for (const f of files) {
+    if (!f.url || !f.fileName) continue;
+    const dest = path.join(destDir, path.basename(String(f.fileName)));
+    const res = await fetch(f.url, { signal: AbortSignal.timeout(600000), headers: { 'User-Agent': UA } }).catch(() => null);
+    if (!res || !res.ok) continue;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 0) { fs.writeFileSync(dest, buf); saved.push(dest); }
+  }
+  if (r.json.log) { try { fs.writeFileSync(path.join(destDir, 'farm-session-log.txt'), String(r.json.log)); } catch (e) {} }
+  return saved;
+}
+
+async function restIntrospect(creds) {
+  const r = await restCall('security.OAuthService', 'IntrospectToken', { token: creds.token }, creds, 30000);
+  if (r.ok && r.json.active && r.json.username) return String(r.json.username);
+  return null;
+}
+
 /* ------------------------------- CLI spawn -------------------------------- */
 
 /* v10: pip installs the kaggle entry-point into $HOME/.local/bin which is
@@ -156,6 +278,12 @@ function kaggle(args, opts = {}) {
  */
 async function ensureKaggle(log) {
   const l = log || (() => {});
+  // v10: with REST credentials (token or username+key) NO CLI is needed at all
+  const c = kaggleConfig();
+  if (c && (c.token || (c.username && c.key))) {
+    l('farm: Kaggle REST client armed (no CLI dependency)');
+    return true;
+  }
   const probe = async () => {
     let r = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
     if (r && r.ok) return true;
@@ -209,6 +337,13 @@ let _resolvedUsername = null;
 async function resolveUsername(creds) {
   if (creds && creds.username) return creds.username;
   if (_resolvedUsername) return _resolvedUsername;
+  // v10 REST path first (no CLI): introspect the token -> username
+  if (creds && creds.token) {
+    try {
+      const u = await restIntrospect(creds);
+      if (u) { _resolvedUsername = u; return u; }
+    } catch (e) { /* fall to CLI */ }
+  }
   const opts = creds && creds.token ? { token: creds.token } : {};
   let name = '';
   try {
@@ -249,8 +384,14 @@ function parseStatus(stdout, stderr, code) {
   return code === 0 ? 'running' : 'notfound';
 }
 
-/** Probe a kernel. -> { status: 'complete'|'running'|'error'|'cancel'|'notfound' } */
+/** Probe a kernel. -> { status: 'complete'|'running'|'error'|'cancel'|'notfound' }
+ *  v10: REST-first (works with zero CLI); CLI fallback. */
 async function kernelStatus(ref, opts = {}) {
+  const creds = opts.creds || (kaggleConfig() && Object.assign({}, kaggleConfig()));
+  if (creds && (creds.token || (creds.username && creds.key))) {
+    const rst = await restKernelStatus(creds, ref).catch(() => null);
+    if (rst) return rst;
+  }
   const r = await kaggle(['kernels', 'status', ref], Object.assign({ timeout: 60000 }, opts));
   return { status: parseStatus(r.stdout, r.stderr, r.code), raw: (r.stdout || r.stderr || '').trim().slice(0, 400) };
 }
@@ -280,6 +421,21 @@ function parsePushedRef(out) {
  * title resolves to the metadata id slug, which v10 guarantees).
  */
 async function pushKernel(dir, { ref, accelerator = true, token } = {}) {
+  const creds = kaggleConfig();
+  if (creds && (creds.token || (creds.username && creds.key))) {
+    // v10 REST push — the CLI is not needed at all (runners reject pip installs)
+    try {
+      const rr = await restPushKernel(creds, dir, ref);
+      if (rr.actualRef && rr.actualRef !== ref) { /* keep actualRef; caller reconciles */ }
+      return Object.assign(rr, { ref });
+    } catch (e) {
+      const msg = String(e.message || e);
+      if (!/quota|exceed|limit|session|concurrent/i.test(msg)) {
+        throw e; // real failure — do not hide it behind a CLI attempt
+      }
+      // session-limit storms fall through to the CLI retry path below
+    }
+  }
   const opts = token ? { token } : {};
   let r = await kaggle(['kernels', 'push', '-p', dir].concat(accelerator ? ['--accelerator', 'NvidiaTeslaT4'] : []), Object.assign({ timeout: 180000 }, opts));
   if (!r.ok && /accelerator|unrecognized|unknown argument|usage:|no such option/i.test((r.stderr || '') + (r.stdout || ''))) {
@@ -294,8 +450,16 @@ async function pushKernel(dir, { ref, accelerator = true, token } = {}) {
   return { ref, actualRef: parsePushedRef(out), version: ver ? parseInt(ver[1], 10) : null, raw: out.trim() };
 }
 
-/** Download all output files of a kernel run into destDir. Returns file paths. */
+/** Download all output files of a kernel run into destDir. Returns file paths.
+ *  v10: REST-first (ListKernelSessionOutput gives signed URLs). */
 async function pullOutput(ref, destDir, opts = {}) {
+  const creds = opts.creds || kaggleConfig();
+  if (creds && (creds.token || (creds.username && creds.key))) {
+    try {
+      const saved = await restPullOutput(creds, ref, destDir);
+      if (saved.length) return saved;
+    } catch (e) { /* fall through to CLI */ }
+  }
   fs.mkdirSync(destDir, { recursive: true });
   const r = await kaggle(['kernels', 'output', ref, '-p', destDir, '-o'], Object.assign({ timeout: 600000 }, opts));
   if (!r.ok) {
@@ -312,5 +476,6 @@ function kernelUrl(ref) {
 
 module.exports = {
   kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, kaggleCmd, resolveUsername,
+  restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall,
   buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };
