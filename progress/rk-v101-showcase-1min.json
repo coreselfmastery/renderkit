@@ -1,9 +1,9 @@
 {
   "id": "rk-v101-showcase-1min",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T13:07:30.307Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 132,
-  "seconds": 1185
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T13:07:39.202Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 76,
+  "seconds": 1194
 }
