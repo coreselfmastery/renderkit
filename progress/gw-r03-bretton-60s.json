@@ -1,9 +1,9 @@
 {
   "id": "gw-r03-bretton-60s",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T13:22:26.545Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 22,
-  "seconds": 347
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T13:22:29.983Z",
+  "note": "publishing public release",
+  "etaSec": 11,
+  "seconds": 351
 }
