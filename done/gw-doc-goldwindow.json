@@ -608,7 +608,7 @@
       "word": "quiet",
       "start": 1.381,
       "end": 1.762,
-      "score": 0.889,
+      "score": 0.888,
       "emphasis": false
     },
     {
@@ -622,42 +622,42 @@
       "word": "evening",
       "start": 2.344,
       "end": 2.645,
-      "score": 0.739,
+      "score": 0.744,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 2.725,
       "end": 2.786,
-      "score": 0.827,
+      "score": 0.832,
       "emphasis": false
     },
     {
       "word": "August",
       "start": 3.006,
       "end": 3.327,
-      "score": 0.847,
+      "score": 0.845,
       "emphasis": false
     },
     {
       "word": "1971,",
       "start": 3.347,
       "end": 3.909,
-      "score": 0.845,
+      "score": 0.83,
       "emphasis": true
     },
     {
       "word": "the",
       "start": 4.311,
       "end": 5.755,
-      "score": 0.88,
+      "score": 0.881,
       "emphasis": false
     },
     {
       "word": "President",
       "start": 5.815,
       "end": 6.277,
-      "score": 0.765,
+      "score": 0.767,
       "emphasis": false
     },
     {
@@ -678,21 +678,21 @@
       "word": "United",
       "start": 6.578,
       "end": 6.959,
-      "score": 0.855,
+      "score": 0.853,
       "emphasis": false
     },
     {
       "word": "States",
       "start": 7.019,
       "end": 7.36,
-      "score": 0.723,
+      "score": 0.72,
       "emphasis": false
     },
     {
       "word": "went",
       "start": 7.44,
       "end": 7.581,
-      "score": 0.82,
+      "score": 0.825,
       "emphasis": false
     },
     {
@@ -706,21 +706,21 @@
       "word": "television",
       "start": 7.822,
       "end": 8.484,
-      "score": 0.797,
+      "score": 0.844,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 8.684,
       "end": 8.765,
-      "score": 0.853,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "cut",
       "start": 8.825,
       "end": 9.005,
-      "score": 0.851,
+      "score": 0.849,
       "emphasis": false
     },
     {
@@ -734,14 +734,14 @@
       "word": "thread",
       "start": 9.186,
       "end": 9.547,
-      "score": 0.766,
+      "score": 0.764,
       "emphasis": false
     },
     {
       "word": "that",
       "start": 9.607,
       "end": 9.748,
-      "score": 0.859,
+      "score": 0.858,
       "emphasis": false
     },
     {
@@ -755,7 +755,7 @@
       "word": "held",
       "start": 9.928,
       "end": 10.129,
-      "score": 0.783,
+      "score": 0.781,
       "emphasis": false
     },
     {
@@ -769,42 +769,42 @@
       "word": "world's",
       "start": 10.289,
       "end": 10.631,
-      "score": 0.653,
+      "score": 0.657,
       "emphasis": false
     },
     {
       "word": "money",
       "start": 10.731,
       "end": 10.952,
-      "score": 0.786,
+      "score": 0.795,
       "emphasis": false
     },
     {
       "word": "together",
       "start": 11.012,
       "end": 11.373,
-      "score": 0.93,
+      "score": 0.929,
       "emphasis": false
     },
     {
       "word": "for",
       "start": 11.413,
       "end": 11.533,
-      "score": 0.987,
+      "score": 0.986,
       "emphasis": false
     },
     {
       "word": "twenty-seven",
       "start": 11.594,
       "end": 12.296,
-      "score": 0.835,
+      "score": 0.834,
       "emphasis": false
     },
     {
       "word": "years.",
       "start": 12.376,
       "end": 12.757,
-      "score": 0.78,
+      "score": 0.781,
       "emphasis": false
     },
     {
@@ -818,28 +818,28 @@
       "word": "called",
       "start": 13.5,
       "end": 13.76,
-      "score": 0.919,
+      "score": 0.92,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 13.801,
       "end": 13.841,
-      "score": 0.506,
+      "score": 0.508,
       "emphasis": false
     },
     {
       "word": "temporary.",
       "start": 13.941,
       "end": 14.884,
-      "score": 0.858,
+      "score": 0.86,
       "emphasis": false
     },
     {
       "word": "Fifty-five",
       "start": 14.864,
       "end": 15.886,
-      "score": 0.794,
+      "score": 0.791,
       "emphasis": false
     },
     {
@@ -853,21 +853,21 @@
       "word": "later,",
       "start": 16.227,
       "end": 16.528,
-      "score": 0.943,
+      "score": 0.944,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 16.848,
       "end": 16.908,
-      "score": 0.983,
+      "score": 0.984,
       "emphasis": false
     },
     {
       "word": "has",
       "start": 16.949,
       "end": 17.029,
-      "score": 0.999,
+      "score": 1,
       "emphasis": false
     },
     {
@@ -881,7 +881,7 @@
       "word": "been",
       "start": 17.39,
       "end": 17.55,
-      "score": 0.952,
+      "score": 0.951,
       "emphasis": false
     },
     {
@@ -895,14 +895,14 @@
       "word": "Every",
       "start": 18.592,
       "end": 18.793,
-      "score": 0.727,
+      "score": 0.726,
       "emphasis": false
     },
     {
       "word": "dollar,",
       "start": 18.853,
       "end": 19.254,
-      "score": 0.869,
+      "score": 0.875,
       "emphasis": false
     },
     {
@@ -916,14 +916,14 @@
       "word": "and",
       "start": 20.416,
       "end": 20.496,
-      "score": 0.891,
+      "score": 0.884,
       "emphasis": false
     },
     {
       "word": "yen",
       "start": 20.576,
       "end": 20.817,
-      "score": 0.889,
+      "score": 0.89,
       "emphasis": false
     },
     {
@@ -943,22 +943,22 @@
     {
       "word": "pocket",
       "start": 21.118,
-      "end": 21.518,
-      "score": 0.93,
+      "end": 21.498,
+      "score": 0.918,
       "emphasis": false
     },
     {
       "word": "today",
       "start": 21.559,
       "end": 21.919,
-      "score": 0.769,
+      "score": 0.776,
       "emphasis": false
     },
     {
       "word": "lives",
       "start": 22.02,
       "end": 22.441,
-      "score": 0.748,
+      "score": 0.75,
       "emphasis": false
     },
     {
@@ -979,84 +979,84 @@
       "word": "world",
       "start": 22.761,
       "end": 23.102,
-      "score": 0.791,
+      "score": 0.795,
       "emphasis": false
     },
     {
       "word": "that",
       "start": 23.182,
       "end": 23.322,
-      "score": 0.913,
+      "score": 0.914,
       "emphasis": false
     },
     {
       "word": "decision",
       "start": 23.383,
       "end": 23.844,
-      "score": 0.824,
+      "score": 0.821,
       "emphasis": false
     },
     {
       "word": "created.",
       "start": 23.924,
       "end": 24.425,
-      "score": 0.889,
+      "score": 0.89,
       "emphasis": false
     },
     {
       "word": "This",
       "start": 24.465,
       "end": 25.327,
-      "score": 0.836,
+      "score": 0.837,
       "emphasis": false
     },
     {
       "word": "is",
       "start": 25.467,
       "end": 25.547,
-      "score": 0.899,
+      "score": 0.586,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 25.607,
       "end": 25.708,
-      "score": 0.814,
+      "score": 0.818,
       "emphasis": false
     },
     {
       "word": "story",
       "start": 25.768,
       "end": 26.229,
-      "score": 0.768,
+      "score": 0.77,
       "emphasis": false
     },
     {
       "word": "So",
       "start": 26,
       "end": 26.24,
-      "score": 0.82,
+      "score": 0.824,
       "emphasis": false
     },
     {
       "word": "of",
       "start": 26.309,
       "end": 26.369,
-      "score": 0.936,
+      "score": 0.938,
       "emphasis": false
     },
     {
       "word": "here's",
       "start": 26.341,
       "end": 26.581,
-      "score": 0.722,
+      "score": 0.724,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 26.389,
       "end": 26.489,
-      "score": 0.663,
+      "score": 0.665,
       "emphasis": false
     },
     {
@@ -1077,21 +1077,21 @@
       "word": "question",
       "start": 26.781,
       "end": 27.162,
-      "score": 0.828,
+      "score": 0.823,
       "emphasis": false
     },
     {
       "word": "window",
       "start": 26.95,
       "end": 27.351,
-      "score": 0.95,
+      "score": 0.949,
       "emphasis": false
     },
     {
       "word": "almost",
       "start": 27.202,
       "end": 27.703,
-      "score": 0.853,
+      "score": 0.854,
       "emphasis": false
     },
     {
@@ -1105,7 +1105,7 @@
       "word": "the",
       "start": 27.812,
       "end": 27.912,
-      "score": 0.887,
+      "score": 0.897,
       "emphasis": false
     },
     {
@@ -1119,42 +1119,42 @@
       "word": "day",
       "start": 27.953,
       "end": 28.113,
-      "score": 0.868,
+      "score": 0.873,
       "emphasis": false
     },
     {
       "word": "money",
       "start": 28.193,
       "end": 28.414,
-      "score": 0.93,
+      "score": 0.928,
       "emphasis": false
     },
     {
       "word": "can",
       "start": 28.384,
       "end": 28.524,
-      "score": 0.986,
+      "score": 0.983,
       "emphasis": false
     },
     {
       "word": "became",
       "start": 28.494,
       "end": 28.834,
-      "score": 0.877,
+      "score": 0.875,
       "emphasis": false
     },
     {
       "word": "answer",
       "start": 28.664,
       "end": 28.965,
-      "score": 0.728,
+      "score": 0.724,
       "emphasis": false
     },
     {
       "word": "a",
       "start": 28.875,
       "end": 28.915,
-      "score": 0.764,
+      "score": 0.745,
       "emphasis": false
     },
     {
@@ -1175,35 +1175,35 @@
       "word": "what",
       "start": 29.466,
       "end": 29.606,
-      "score": 0.884,
+      "score": 0.881,
       "emphasis": false
     },
     {
       "word": "actually",
       "start": 29.766,
       "end": 30.127,
-      "score": 0.896,
+      "score": 0.894,
       "emphasis": false
     },
     {
       "word": "backs",
       "start": 30.207,
       "end": 30.487,
-      "score": 0.849,
+      "score": 0.851,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 30.548,
       "end": 30.628,
-      "score": 0.754,
+      "score": 0.752,
       "emphasis": false
     },
     {
       "word": "money",
       "start": 30.708,
       "end": 30.928,
-      "score": 0.684,
+      "score": 0.689,
       "emphasis": false
     },
     {
@@ -1217,35 +1217,35 @@
       "word": "your",
       "start": 31.048,
       "end": 31.169,
-      "score": 0.994,
+      "score": 0.995,
       "emphasis": false
     },
     {
       "word": "pocket?",
       "start": 31.229,
       "end": 31.669,
-      "score": 0.932,
+      "score": 0.929,
       "emphasis": false
     },
     {
       "word": "If",
       "start": 32.27,
       "end": 32.33,
-      "score": 0.997,
+      "score": 0.998,
       "emphasis": false
     },
     {
       "word": "you",
       "start": 32.35,
       "end": 32.491,
-      "score": 0.752,
+      "score": 0.751,
       "emphasis": false
     },
     {
       "word": "said",
       "start": 32.531,
       "end": 32.711,
-      "score": 0.964,
+      "score": 0.955,
       "emphasis": false
     },
     {
@@ -1259,7 +1259,7 @@
       "word": "that",
       "start": 33.573,
       "end": 33.713,
-      "score": 0.868,
+      "score": 0.869,
       "emphasis": false
     },
     {
@@ -1273,14 +1273,14 @@
       "word": "been",
       "start": 34.073,
       "end": 34.234,
-      "score": 0.795,
+      "score": 0.791,
       "emphasis": false
     },
     {
       "word": "true",
       "start": 34.334,
       "end": 34.594,
-      "score": 0.744,
+      "score": 0.745,
       "emphasis": false
     },
     {
@@ -1308,7 +1308,7 @@
       "word": "you",
       "start": 37.359,
       "end": 37.499,
-      "score": 0.752,
+      "score": 0.751,
       "emphasis": false
     },
     {
@@ -1329,42 +1329,42 @@
       "word": "government,",
       "start": 37.92,
       "end": 38.38,
-      "score": 0.865,
+      "score": 0.857,
       "emphasis": false
     },
     {
       "word": "you're",
       "start": 38.461,
       "end": 38.641,
-      "score": 0.897,
+      "score": 0.899,
       "emphasis": false
     },
     {
       "word": "closer,",
       "start": 38.701,
       "end": 39.182,
-      "score": 0.95,
+      "score": 0.946,
       "emphasis": false
     },
     {
       "word": "but",
       "start": 39.462,
       "end": 39.582,
-      "score": 0.935,
+      "score": 0.942,
       "emphasis": false
     },
     {
       "word": "not",
       "start": 39.743,
       "end": 39.983,
-      "score": 0.66,
+      "score": 0.672,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 40.043,
       "end": 40.083,
-      "score": 0.649,
+      "score": 0.655,
       "emphasis": false
     },
     {
@@ -1378,7 +1378,7 @@
       "word": "way",
       "start": 40.284,
       "end": 40.444,
-      "score": 0.543,
+      "score": 0.519,
       "emphasis": false
     },
     {
@@ -1392,7 +1392,7 @@
       "word": "think.",
       "start": 40.724,
       "end": 41.145,
-      "score": 0.757,
+      "score": 0.772,
       "emphasis": false
     },
     {
@@ -1406,105 +1406,105 @@
       "word": "understand",
       "start": 46.241,
       "end": 46.782,
-      "score": 0.786,
+      "score": 0.785,
       "emphasis": false
     },
     {
       "word": "what",
       "start": 46.862,
       "end": 47.002,
-      "score": 0.91,
+      "score": 0.911,
       "emphasis": false
     },
     {
       "word": "broke,",
       "start": 47.083,
       "end": 47.444,
-      "score": 0.861,
+      "score": 0.873,
       "emphasis": false
     },
     {
       "word": "go",
       "start": 47.905,
       "end": 48.065,
-      "score": 0.936,
+      "score": 0.93,
       "emphasis": false
     },
     {
       "word": "back",
-      "start": 48.125,
+      "start": 48.145,
       "end": 48.346,
-      "score": 0.846,
+      "score": 0.898,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 48.406,
       "end": 48.486,
-      "score": 0.817,
+      "score": 0.822,
       "emphasis": false
     },
     {
       "word": "July",
       "start": 48.566,
       "end": 48.887,
-      "score": 0.86,
+      "score": 0.866,
       "emphasis": false
     },
     {
       "word": "1944.",
       "start": 48.907,
       "end": 49.609,
-      "score": 0.847,
+      "score": 0.846,
       "emphasis": true
     },
     {
       "word": "While",
       "start": 50.912,
       "end": 51.073,
-      "score": 0.923,
+      "score": 0.931,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 51.093,
       "end": 51.173,
-      "score": 0.715,
+      "score": 0.743,
       "emphasis": false
     },
     {
       "word": "war",
       "start": 51.213,
       "end": 51.474,
-      "score": 0.855,
+      "score": 0.859,
       "emphasis": false
     },
     {
       "word": "still",
       "start": 51.554,
       "end": 51.794,
-      "score": 0.847,
+      "score": 0.849,
       "emphasis": false
     },
     {
       "word": "raged,",
       "start": 51.875,
       "end": 52.396,
-      "score": 0.852,
+      "score": 0.854,
       "emphasis": false
     },
     {
       "word": "730",
       "start": 52.837,
       "end": 53.118,
-      "score": 0.76,
+      "score": 0.754,
       "emphasis": true
     },
     {
       "word": "delegates",
       "start": 53.86,
       "end": 54.341,
-      "score": 0.926,
+      "score": 0.933,
       "emphasis": false
     },
     {
@@ -1518,28 +1518,28 @@
       "word": "44",
       "start": 54.561,
       "end": 54.902,
-      "score": 0.72,
+      "score": 0.726,
       "emphasis": true
     },
     {
       "word": "nations",
       "start": 55.243,
       "end": 55.704,
-      "score": 0.776,
+      "score": 0.775,
       "emphasis": false
     },
     {
       "word": "met",
       "start": 55.804,
       "end": 55.985,
-      "score": 0.975,
+      "score": 0.972,
       "emphasis": false
     },
     {
       "word": "at",
       "start": 56.065,
       "end": 56.125,
-      "score": 0.973,
+      "score": 0.978,
       "emphasis": false
     },
     {
@@ -1553,42 +1553,42 @@
       "word": "hotel",
       "start": 56.225,
       "end": 56.787,
-      "score": 0.74,
+      "score": 0.799,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 56.867,
       "end": 56.927,
-      "score": 0.993,
+      "score": 0.994,
       "emphasis": false
     },
     {
       "word": "New",
       "start": 56.987,
       "end": 57.108,
-      "score": 0.878,
+      "score": 0.881,
       "emphasis": false
     },
     {
       "word": "Hampshire",
       "start": 57.148,
       "end": 57.589,
-      "score": 0.767,
+      "score": 0.704,
       "emphasis": false
     },
     {
       "word": "called",
       "start": 57.649,
       "end": 57.91,
-      "score": 0.81,
+      "score": 0.805,
       "emphasis": false
     },
     {
       "word": "Bretton",
       "start": 57.99,
       "end": 58.331,
-      "score": 0.773,
+      "score": 0.713,
       "emphasis": false
     },
     {
@@ -1602,14 +1602,14 @@
       "word": "Their",
       "start": 59.393,
       "end": 59.574,
-      "score": 0.948,
+      "score": 0.946,
       "emphasis": false
     },
     {
       "word": "plan",
       "start": 59.634,
       "end": 60.035,
-      "score": 0.87,
+      "score": 0.876,
       "emphasis": false
     },
     {
@@ -1623,7 +1623,7 @@
       "word": "one",
       "start": 60.336,
       "end": 60.436,
-      "score": 0.477,
+      "score": 0.475,
       "emphasis": false
     },
     {
@@ -1651,7 +1651,7 @@
       "word": "center.",
       "start": 60.777,
       "end": 60.917,
-      "score": 0.235,
+      "score": 0.24,
       "emphasis": false
     },
     {
@@ -1665,42 +1665,42 @@
       "word": "major",
       "start": 62.624,
       "end": 62.985,
-      "score": 0.836,
+      "score": 0.829,
       "emphasis": false
     },
     {
       "word": "currency",
       "start": 63.065,
       "end": 63.587,
-      "score": 0.959,
+      "score": 0.896,
       "emphasis": false
     },
     {
       "word": "pegged",
       "start": 63.708,
       "end": 64.029,
-      "score": 0.826,
+      "score": 0.822,
       "emphasis": false
     },
     {
       "word": "to",
-      "start": 64.089,
+      "start": 64.069,
       "end": 64.19,
-      "score": 0.988,
+      "score": 0.866,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 64.23,
       "end": 64.29,
-      "score": 0.678,
+      "score": 0.681,
       "emphasis": false
     },
     {
       "word": "U.S.",
       "start": 64.531,
       "end": 65.395,
-      "score": 0.729,
+      "score": 0.728,
       "emphasis": false
     },
     {
@@ -1714,7 +1714,7 @@
       "word": "and",
       "start": 66.218,
       "end": 66.278,
-      "score": 0.92,
+      "score": 0.915,
       "emphasis": false
     },
     {
@@ -1728,70 +1728,70 @@
       "word": "dollar",
       "start": 66.459,
       "end": 66.82,
-      "score": 0.8,
+      "score": 0.798,
       "emphasis": false
     },
     {
       "word": "itself",
       "start": 66.92,
       "end": 67.262,
-      "score": 0.917,
+      "score": 0.916,
       "emphasis": false
     },
     {
       "word": "pegged",
       "start": 67.362,
       "end": 67.663,
-      "score": 0.94,
+      "score": 0.941,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 67.703,
       "end": 67.804,
-      "score": 0.576,
+      "score": 0.577,
       "emphasis": false
     },
     {
       "word": "gold",
       "start": 67.884,
       "end": 68.266,
-      "score": 0.907,
+      "score": 0.911,
       "emphasis": false
     },
     {
       "word": "at",
       "start": 68.306,
       "end": 68.426,
-      "score": 0.515,
+      "score": 0.514,
       "emphasis": false
     },
     {
       "word": "thirty-five",
       "start": 68.527,
       "end": 69.229,
-      "score": 0.807,
+      "score": 0.813,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 69.31,
       "end": 69.731,
-      "score": 0.855,
+      "score": 0.857,
       "emphasis": false
     },
     {
       "word": "an",
       "start": 69.812,
       "end": 69.892,
-      "score": 0.893,
+      "score": 0.892,
       "emphasis": false
     },
     {
       "word": "ounce.",
       "start": 70.093,
       "end": 70.334,
-      "score": 0.938,
+      "score": 0.942,
       "emphasis": false
     },
     {
@@ -1803,9 +1803,9 @@
     },
     {
       "word": "governments",
-      "start": 71.318,
+      "start": 71.297,
       "end": 71.82,
-      "score": 0.908,
+      "score": 0.893,
       "emphasis": false
     },
     {
@@ -1826,7 +1826,7 @@
       "word": "it.",
       "start": 72.161,
       "end": 72.221,
-      "score": 0.353,
+      "score": 0.354,
       "emphasis": false
     },
     {
@@ -1840,28 +1840,28 @@
       "word": "after",
       "start": 73.163,
       "end": 73.564,
-      "score": 0.755,
+      "score": 0.77,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 73.604,
       "end": 73.705,
-      "score": 0.659,
+      "score": 0.654,
       "emphasis": false
     },
     {
       "word": "war,",
       "start": 73.765,
       "end": 74.086,
-      "score": 0.973,
+      "score": 0.976,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 74.346,
       "end": 74.426,
-      "score": 0.973,
+      "score": 0.978,
       "emphasis": false
     },
     {
@@ -1875,14 +1875,14 @@
       "word": "States",
       "start": 74.948,
       "end": 75.288,
-      "score": 0.562,
+      "score": 0.557,
       "emphasis": false
     },
     {
       "word": "held",
-      "start": 75.349,
+      "start": 75.329,
       "end": 75.589,
-      "score": 0.873,
+      "score": 0.819,
       "emphasis": false
     },
     {
@@ -1896,7 +1896,7 @@
       "word": "three-quarters",
       "start": 75.99,
       "end": 76.692,
-      "score": 0.806,
+      "score": 0.809,
       "emphasis": false
     },
     {
@@ -1910,42 +1910,42 @@
       "word": "the",
       "start": 76.852,
       "end": 76.932,
-      "score": 0.805,
+      "score": 0.807,
       "emphasis": false
     },
     {
       "word": "world's",
       "start": 76.993,
       "end": 77.354,
-      "score": 0.651,
+      "score": 0.663,
       "emphasis": false
     },
     {
       "word": "official",
       "start": 77.434,
       "end": 77.875,
-      "score": 0.922,
+      "score": 0.92,
       "emphasis": false
     },
     {
       "word": "gold.",
       "start": 77.935,
       "end": 78.336,
-      "score": 0.888,
+      "score": 0.902,
       "emphasis": false
     },
     {
       "word": "It",
       "start": 78.977,
-      "end": 79.018,
-      "score": 0.802,
+      "end": 79.038,
+      "score": 0.877,
       "emphasis": false
     },
     {
       "word": "was,",
       "start": 79.098,
       "end": 79.439,
-      "score": 0.895,
+      "score": 0.893,
       "emphasis": false
     },
     {
@@ -1959,21 +1959,21 @@
       "word": "effect,",
       "start": 79.86,
       "end": 80.301,
-      "score": 0.957,
+      "score": 0.956,
       "emphasis": false
     },
     {
       "word": "a",
       "start": 80.621,
       "end": 80.661,
-      "score": 0.905,
+      "score": 0.915,
       "emphasis": false
     },
     {
       "word": "gold",
       "start": 80.742,
       "end": 81.123,
-      "score": 0.831,
+      "score": 0.83,
       "emphasis": false
     },
     {
@@ -1987,63 +1987,63 @@
       "word": "And",
       "start": 82.205,
       "end": 82.285,
-      "score": 0.83,
+      "score": 0.832,
       "emphasis": false
     },
     {
       "word": "America",
       "start": 82.346,
       "end": 82.867,
-      "score": 0.899,
+      "score": 0.9,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 82.907,
       "end": 83.067,
-      "score": 0.634,
+      "score": 0.636,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 83.107,
       "end": 83.208,
-      "score": 0.679,
+      "score": 0.671,
       "emphasis": false
     },
     {
       "word": "teller.",
       "start": 83.288,
       "end": 83.749,
-      "score": 0.859,
+      "score": 0.905,
       "emphasis": false
     },
     {
       "word": "For",
       "start": 86,
       "end": 86.201,
-      "score": 0.649,
+      "score": 0.651,
       "emphasis": false
     },
     {
       "word": "years",
       "start": 86.241,
       "end": 86.522,
-      "score": 0.743,
+      "score": 0.751,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 86.602,
       "end": 86.662,
-      "score": 0.982,
+      "score": 0.983,
       "emphasis": false
     },
     {
       "word": "worked.",
       "start": 86.743,
       "end": 87.084,
-      "score": 0.837,
+      "score": 0.836,
       "emphasis": false
     },
     {
@@ -2057,21 +2057,21 @@
       "word": "came",
       "start": 87.927,
       "end": 88.127,
-      "score": 0.86,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "Vietnam,",
       "start": 88.248,
       "end": 89.05,
-      "score": 0.839,
+      "score": 0.755,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 89.151,
       "end": 89.231,
-      "score": 0.7,
+      "score": 0.743,
       "emphasis": false
     },
     {
@@ -2085,105 +2085,105 @@
       "word": "Society,",
       "start": 89.612,
       "end": 90.295,
-      "score": 0.909,
+      "score": 0.914,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 90.516,
       "end": 90.596,
-      "score": 0.981,
+      "score": 0.978,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 90.656,
       "end": 91.057,
-      "score": 0.857,
+      "score": 0.771,
       "emphasis": false
     },
     {
       "word": "spent",
       "start": 91.098,
       "end": 91.338,
-      "score": 0.907,
+      "score": 0.908,
       "emphasis": false
     },
     {
       "word": "abroad",
       "start": 91.378,
       "end": 91.86,
-      "score": 0.863,
+      "score": 0.858,
       "emphasis": false
     },
     {
       "word": "—",
       "start": 91.88,
-      "end": 92.181,
-      "score": 0.927,
+      "end": 92.161,
+      "score": 0.924,
       "emphasis": false
     },
     {
       "word": "foreign",
-      "start": 92.201,
+      "start": 92.181,
       "end": 92.603,
-      "score": 0.788,
+      "score": 0.765,
       "emphasis": false
     },
     {
       "word": "aid,",
       "start": 92.803,
       "end": 93.044,
-      "score": 0.94,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "military",
       "start": 93.426,
       "end": 93.907,
-      "score": 0.905,
+      "score": 0.906,
       "emphasis": false
     },
     {
       "word": "bases,",
       "start": 93.967,
       "end": 94.389,
-      "score": 0.944,
+      "score": 0.94,
       "emphasis": false
     },
     {
       "word": "investment.",
       "start": 94.83,
       "end": 96.115,
-      "score": 0.938,
+      "score": 0.934,
       "emphasis": false
     },
     {
       "word": "Foreign",
       "start": 96.135,
       "end": 96.516,
-      "score": 0.676,
+      "score": 0.668,
       "emphasis": false
     },
     {
       "word": "dollar",
       "start": 96.576,
       "end": 96.897,
-      "score": 0.897,
+      "score": 0.896,
       "emphasis": false
     },
     {
       "word": "claims",
       "start": 96.958,
       "end": 97.259,
-      "score": 0.948,
+      "score": 0.945,
       "emphasis": false
     },
     {
       "word": "piled",
       "start": 97.359,
       "end": 97.74,
-      "score": 0.806,
+      "score": 0.802,
       "emphasis": false
     },
     {
@@ -2197,35 +2197,35 @@
       "word": "By",
       "start": 98.503,
       "end": 98.643,
-      "score": 0.448,
+      "score": 0.447,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 98.683,
       "end": 98.743,
-      "score": 0.663,
+      "score": 0.66,
       "emphasis": false
     },
     {
       "word": "1960s",
       "start": 98.763,
       "end": 99.224,
-      "score": 0.787,
+      "score": 0.777,
       "emphasis": true
     },
     {
       "word": "there",
       "start": 100.447,
       "end": 100.587,
-      "score": 0.795,
+      "score": 0.81,
       "emphasis": false
     },
     {
       "word": "were",
       "start": 100.627,
       "end": 100.747,
-      "score": 0.818,
+      "score": 0.799,
       "emphasis": false
     },
     {
@@ -2239,14 +2239,14 @@
       "word": "dollars",
       "start": 101.028,
       "end": 101.489,
-      "score": 0.835,
+      "score": 0.773,
       "emphasis": false
     },
     {
       "word": "outside",
       "start": 101.509,
       "end": 102.11,
-      "score": 0.848,
+      "score": 0.852,
       "emphasis": false
     },
     {
@@ -2260,28 +2260,28 @@
       "word": "United",
       "start": 102.31,
       "end": 102.671,
-      "score": 0.883,
+      "score": 0.879,
       "emphasis": false
     },
     {
       "word": "States",
       "start": 102.731,
       "end": 103.072,
-      "score": 0.696,
+      "score": 0.694,
       "emphasis": false
     },
     {
       "word": "than",
       "start": 103.132,
       "end": 103.252,
-      "score": 0.875,
+      "score": 0.876,
       "emphasis": false
     },
     {
       "word": "America",
       "start": 103.332,
       "end": 103.813,
-      "score": 0.876,
+      "score": 0.871,
       "emphasis": false
     },
     {
@@ -2295,7 +2295,7 @@
       "word": "gold",
       "start": 104.134,
       "end": 104.414,
-      "score": 0.776,
+      "score": 0.834,
       "emphasis": false
     },
     {
@@ -2309,42 +2309,42 @@
       "word": "cover",
       "start": 104.614,
       "end": 104.895,
-      "score": 0.756,
+      "score": 0.763,
       "emphasis": false
     },
     {
       "word": "at",
       "start": 104.975,
       "end": 105.035,
-      "score": 0.74,
+      "score": 0.742,
       "emphasis": false
     },
     {
       "word": "thirty-five.",
       "start": 105.135,
       "end": 105.897,
-      "score": 0.795,
+      "score": 0.805,
       "emphasis": false
     },
     {
       "word": "France,",
       "start": 106.318,
       "end": 106.718,
-      "score": 0.906,
+      "score": 0.909,
       "emphasis": false
     },
     {
       "word": "under",
       "start": 106.819,
       "end": 106.979,
-      "score": 0.898,
+      "score": 0.899,
       "emphasis": false
     },
     {
       "word": "Charles",
       "start": 107.079,
       "end": 107.48,
-      "score": 0.816,
+      "score": 0.815,
       "emphasis": false
     },
     {
@@ -2358,35 +2358,35 @@
       "word": "Gaulle,",
       "start": 107.66,
       "end": 108.061,
-      "score": 0.905,
+      "score": 0.907,
       "emphasis": false
     },
     {
       "word": "started",
       "start": 108.181,
       "end": 108.502,
-      "score": 0.771,
+      "score": 0.767,
       "emphasis": false
     },
     {
       "word": "quietly",
       "start": 108.622,
       "end": 109.103,
-      "score": 0.723,
+      "score": 0.729,
       "emphasis": false
     },
     {
       "word": "turning",
       "start": 109.163,
       "end": 109.464,
-      "score": 0.849,
+      "score": 0.846,
       "emphasis": false
     },
     {
       "word": "its",
       "start": 109.524,
       "end": 109.644,
-      "score": 0.737,
+      "score": 0.738,
       "emphasis": false
     },
     {
@@ -2400,7 +2400,7 @@
       "word": "in",
       "start": 110.185,
       "end": 110.405,
-      "score": 0.649,
+      "score": 0.651,
       "emphasis": false
     },
     {
@@ -2414,7 +2414,7 @@
       "word": "gold",
       "start": 110.686,
       "end": 111.067,
-      "score": 0.74,
+      "score": 0.73,
       "emphasis": false
     },
     {
@@ -2428,21 +2428,21 @@
       "word": "1965.",
       "start": 111.247,
       "end": 111.608,
-      "score": 0.813,
+      "score": 0.797,
       "emphasis": true
     },
     {
       "word": "Others",
       "start": 113.411,
       "end": 113.651,
-      "score": 0.857,
+      "score": 0.86,
       "emphasis": false
     },
     {
       "word": "followed.",
       "start": 113.752,
       "end": 115.615,
-      "score": 0.773,
+      "score": 0.777,
       "emphasis": false
     },
     {
@@ -2456,21 +2456,21 @@
       "word": "1971,",
       "start": 116.18,
       "end": 116.502,
-      "score": 0.921,
+      "score": 0.896,
       "emphasis": true
     },
     {
       "word": "traders",
       "start": 116.885,
       "end": 117.288,
-      "score": 0.907,
+      "score": 0.904,
       "emphasis": false
     },
     {
       "word": "could",
       "start": 117.369,
       "end": 117.53,
-      "score": 0.868,
+      "score": 0.866,
       "emphasis": false
     },
     {
@@ -2491,7 +2491,7 @@
       "word": "math.",
       "start": 117.953,
       "end": 118.276,
-      "score": 0.945,
+      "score": 0.943,
       "emphasis": false
     },
     {
@@ -2505,28 +2505,28 @@
       "word": "run",
       "start": 118.941,
       "end": 119.163,
-      "score": 0.801,
+      "score": 0.806,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 119.243,
       "end": 119.384,
-      "score": 0.646,
+      "score": 0.638,
       "emphasis": false
     },
     {
       "word": "coming.",
       "start": 119.465,
       "end": 119.888,
-      "score": 0.836,
+      "score": 0.759,
       "emphasis": false
     },
     {
       "word": "On",
       "start": 126,
       "end": 126.221,
-      "score": 0.905,
+      "score": 0.901,
       "emphasis": false
     },
     {
@@ -2547,28 +2547,28 @@
       "word": "13,",
       "start": 127.303,
       "end": 127.444,
-      "score": 0.76,
+      "score": 0.761,
       "emphasis": true
     },
     {
       "word": "1971,",
       "start": 127.464,
       "end": 128.506,
-      "score": 0.858,
+      "score": 0.859,
       "emphasis": true
     },
     {
       "word": "fifteen",
       "start": 129.73,
       "end": 130.131,
-      "score": 0.865,
+      "score": 0.863,
       "emphasis": false
     },
     {
       "word": "men",
       "start": 130.191,
       "end": 130.391,
-      "score": 0.861,
+      "score": 0.85,
       "emphasis": false
     },
     {
@@ -2582,21 +2582,21 @@
       "word": "in",
       "start": 130.672,
       "end": 130.732,
-      "score": 0.871,
+      "score": 0.9,
       "emphasis": false
     },
     {
       "word": "secret",
       "start": 130.852,
       "end": 131.213,
-      "score": 0.798,
+      "score": 0.807,
       "emphasis": true
     },
     {
       "word": "at",
       "start": 131.253,
       "end": 131.374,
-      "score": 0.504,
+      "score": 0.506,
       "emphasis": false
     },
     {
@@ -2609,22 +2609,22 @@
     {
       "word": "David.",
       "start": 131.795,
-      "end": 132.196,
-      "score": 0.924,
+      "end": 132.176,
+      "score": 0.896,
       "emphasis": false
     },
     {
       "word": "Treasury",
       "start": 132.777,
       "end": 133.178,
-      "score": 0.752,
+      "score": 0.75,
       "emphasis": false
     },
     {
       "word": "Secretary",
       "start": 133.259,
       "end": 133.8,
-      "score": 0.828,
+      "score": 0.83,
       "emphasis": false
     },
     {
@@ -2638,35 +2638,35 @@
       "word": "Connally.",
       "start": 134.281,
       "end": 134.823,
-      "score": 0.888,
+      "score": 0.878,
       "emphasis": false
     },
     {
       "word": "Fed",
       "start": 135.424,
       "end": 135.685,
-      "score": 0.99,
+      "score": 0.989,
       "emphasis": false
     },
     {
       "word": "Chair",
       "start": 135.785,
       "end": 136.106,
-      "score": 0.886,
+      "score": 0.887,
       "emphasis": false
     },
     {
       "word": "Arthur",
       "start": 136.266,
       "end": 136.567,
-      "score": 0.743,
+      "score": 0.73,
       "emphasis": false
     },
     {
       "word": "Burns.",
       "start": 136.647,
       "end": 137.149,
-      "score": 0.871,
+      "score": 0.866,
       "emphasis": false
     },
     {
@@ -2680,7 +2680,7 @@
       "word": "young",
       "start": 137.77,
       "end": 138.051,
-      "score": 0.706,
+      "score": 0.699,
       "emphasis": false
     },
     {
@@ -2694,14 +2694,14 @@
       "word": "Shultz.",
       "start": 138.632,
       "end": 139.053,
-      "score": 0.764,
+      "score": 0.768,
       "emphasis": false
     },
     {
       "word": "Conspicuously",
       "start": 139.555,
       "end": 140.337,
-      "score": 0.815,
+      "score": 0.818,
       "emphasis": false
     },
     {
@@ -2736,14 +2736,14 @@
       "word": "Department.",
       "start": 141.399,
       "end": 141.62,
-      "score": 0.05,
+      "score": 0.055,
       "emphasis": false
     },
     {
       "word": "Over",
       "start": 141.6,
       "end": 142.382,
-      "score": 0.432,
+      "score": 0.418,
       "emphasis": false
     },
     {
@@ -2757,63 +2757,63 @@
       "word": "days",
       "start": 143.485,
       "end": 143.806,
-      "score": 0.654,
+      "score": 0.661,
       "emphasis": false
     },
     {
       "word": "they",
       "start": 143.846,
       "end": 144.006,
-      "score": 0.737,
+      "score": 0.743,
       "emphasis": false
     },
     {
       "word": "decided",
       "start": 144.067,
       "end": 144.568,
-      "score": 0.927,
+      "score": 0.937,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 144.588,
       "end": 144.708,
-      "score": 0.595,
+      "score": 0.593,
       "emphasis": false
     },
     {
       "word": "United",
       "start": 144.789,
       "end": 145.17,
-      "score": 0.667,
+      "score": 0.673,
       "emphasis": false
     },
     {
       "word": "States",
       "start": 145.25,
       "end": 145.551,
-      "score": 0.534,
+      "score": 0.528,
       "emphasis": false
     },
     {
       "word": "would",
       "start": 145.631,
       "end": 145.771,
-      "score": 0.81,
+      "score": 0.83,
       "emphasis": false
     },
     {
       "word": "simply",
       "start": 145.831,
       "end": 146.132,
-      "score": 0.91,
+      "score": 0.906,
       "emphasis": false
     },
     {
       "word": "stop.",
       "start": 146.232,
       "end": 146.634,
-      "score": 0.894,
+      "score": 0.89,
       "emphasis": true
     },
     {
@@ -2827,42 +2827,42 @@
       "word": "Sunday",
       "start": 147.235,
       "end": 147.596,
-      "score": 0.843,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "night,",
       "start": 147.676,
       "end": 147.897,
-      "score": 0.822,
+      "score": 0.821,
       "emphasis": false
     },
     {
       "word": "August",
       "start": 148.077,
       "end": 148.338,
-      "score": 0.724,
+      "score": 0.578,
       "emphasis": false
     },
     {
       "word": "15,",
       "start": 148.358,
       "end": 148.92,
-      "score": 0.84,
+      "score": 0.838,
       "emphasis": true
     },
     {
       "word": "Nixon",
       "start": 149.361,
       "end": 149.722,
-      "score": 0.877,
+      "score": 0.875,
       "emphasis": false
     },
     {
       "word": "went",
       "start": 149.762,
       "end": 149.902,
-      "score": 0.905,
+      "score": 0.878,
       "emphasis": false
     },
     {
@@ -2876,7 +2876,7 @@
       "word": "television.",
       "start": 150.143,
       "end": 150.885,
-      "score": 0.79,
+      "score": 0.791,
       "emphasis": false
     },
     {
@@ -2890,14 +2890,14 @@
       "word": "have",
       "start": 166.281,
       "end": 166.401,
-      "score": 0.77,
+      "score": 0.773,
       "emphasis": false
     },
     {
       "word": "directed",
       "start": 166.461,
       "end": 166.902,
-      "score": 0.861,
+      "score": 0.867,
       "emphasis": false
     },
     {
@@ -2911,14 +2911,14 @@
       "word": "Connally",
       "start": 167.583,
       "end": 168.105,
-      "score": 0.865,
+      "score": 0.866,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 168.425,
       "end": 168.525,
-      "score": 0.704,
+      "score": 0.705,
       "emphasis": false
     },
     {
@@ -2932,28 +2932,28 @@
       "word": "temporarily",
       "start": 169.127,
       "end": 169.888,
-      "score": 0.85,
+      "score": 0.851,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 169.909,
       "end": 170.049,
-      "score": 0.742,
+      "score": 0.74,
       "emphasis": false
     },
     {
       "word": "convertibility",
       "start": 170.089,
       "end": 170.891,
-      "score": 0.886,
+      "score": 0.862,
       "emphasis": false
     },
     {
       "word": "of",
       "start": 170.951,
       "end": 171.011,
-      "score": 0.988,
+      "score": 0.989,
       "emphasis": false
     },
     {
@@ -2967,42 +2967,42 @@
       "word": "dollar",
       "start": 171.191,
       "end": 171.592,
-      "score": 0.838,
+      "score": 0.84,
       "emphasis": false
     },
     {
       "word": "into",
       "start": 171.672,
       "end": 171.873,
-      "score": 0.756,
+      "score": 0.759,
       "emphasis": false
     },
     {
       "word": "gold",
       "start": 171.973,
       "end": 172.374,
-      "score": 0.87,
+      "score": 0.876,
       "emphasis": false
     },
     {
       "word": "or",
       "start": 172.534,
       "end": 172.594,
-      "score": 0.676,
+      "score": 0.659,
       "emphasis": false
     },
     {
       "word": "other",
       "start": 172.634,
       "end": 173.156,
-      "score": 0.85,
+      "score": 0.845,
       "emphasis": false
     },
     {
       "word": "reserve",
       "start": 173.216,
       "end": 173.637,
-      "score": 0.876,
+      "score": 0.886,
       "emphasis": false
     },
     {
@@ -3016,42 +3016,42 @@
       "word": "except",
       "start": 174.799,
       "end": 175.16,
-      "score": 0.844,
+      "score": 0.843,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 175.3,
       "end": 175.36,
-      "score": 0.994,
+      "score": 0.995,
       "emphasis": false
     },
     {
       "word": "amounts",
       "start": 175.42,
       "end": 175.922,
-      "score": 0.833,
+      "score": 0.837,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 176.082,
       "end": 176.162,
-      "score": 0.887,
+      "score": 0.882,
       "emphasis": false
     },
     {
       "word": "conditions",
       "start": 176.222,
       "end": 176.824,
-      "score": 0.801,
+      "score": 0.8,
       "emphasis": false
     },
     {
       "word": "determined",
       "start": 176.864,
       "end": 177.445,
-      "score": 0.871,
+      "score": 0.87,
       "emphasis": false
     },
     {
@@ -3065,21 +3065,21 @@
       "word": "be",
       "start": 177.605,
       "end": 177.766,
-      "score": 0.988,
+      "score": 0.997,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 177.806,
       "end": 177.926,
-      "score": 0.86,
+      "score": 0.862,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 177.966,
       "end": 178.046,
-      "score": 0.709,
+      "score": 0.71,
       "emphasis": false
     },
     {
@@ -3100,112 +3100,112 @@
       "word": "the",
       "start": 178.768,
       "end": 178.868,
-      "score": 0.665,
+      "score": 0.664,
       "emphasis": false
     },
     {
       "word": "United",
       "start": 178.948,
       "end": 179.329,
-      "score": 0.784,
+      "score": 0.776,
       "emphasis": false
     },
     {
       "word": "States.",
       "start": 179.389,
       "end": 180.732,
-      "score": 0.742,
+      "score": 0.744,
       "emphasis": false
     },
     {
       "word": "Temporarily.",
       "start": 180.712,
       "end": 181.274,
-      "score": 0.562,
+      "score": 0.564,
       "emphasis": false
     },
     {
       "word": "He",
       "start": 181.594,
       "end": 181.675,
-      "score": 0.579,
+      "score": 0.598,
       "emphasis": false
     },
     {
       "word": "also",
       "start": 181.775,
       "end": 182.036,
-      "score": 0.819,
+      "score": 0.92,
       "emphasis": false
     },
     {
       "word": "froze",
       "start": 182.056,
       "end": 182.517,
-      "score": 0.898,
+      "score": 0.897,
       "emphasis": false
     },
     {
       "word": "wages",
       "start": 182.597,
       "end": 183.078,
-      "score": 0.914,
+      "score": 0.916,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 183.159,
       "end": 183.239,
-      "score": 0.867,
+      "score": 0.87,
       "emphasis": false
     },
     {
       "word": "prices",
       "start": 183.299,
       "end": 183.74,
-      "score": 0.941,
+      "score": 0.939,
       "emphasis": false
     },
     {
       "word": "for",
       "start": 183.76,
       "end": 183.921,
-      "score": 0.787,
+      "score": 0.78,
       "emphasis": false
     },
     {
       "word": "ninety",
       "start": 183.981,
       "end": 184.241,
-      "score": 0.684,
+      "score": 0.694,
       "emphasis": false
     },
     {
       "word": "days,",
       "start": 184.302,
       "end": 184.683,
-      "score": 0.839,
+      "score": 0.841,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 185.144,
       "end": 185.224,
-      "score": 0.966,
+      "score": 0.967,
       "emphasis": false
     },
     {
       "word": "slapped",
       "start": 185.304,
       "end": 185.625,
-      "score": 0.986,
+      "score": 0.985,
       "emphasis": false
     },
     {
       "word": "a",
       "start": 185.705,
       "end": 185.745,
-      "score": 0.959,
+      "score": 0.96,
       "emphasis": false
     },
     {
@@ -3219,14 +3219,14 @@
       "word": "percent",
       "start": 186.066,
       "end": 186.407,
-      "score": 0.724,
+      "score": 0.721,
       "emphasis": false
     },
     {
       "word": "surcharge",
       "start": 186.487,
-      "end": 187.129,
-      "score": 0.724,
+      "end": 187.109,
+      "score": 0.707,
       "emphasis": false
     },
     {
@@ -3240,7 +3240,7 @@
       "word": "imports",
       "start": 187.35,
       "end": 187.931,
-      "score": 0.972,
+      "score": 0.973,
       "emphasis": false
     },
     {
@@ -3261,49 +3261,49 @@
       "word": "the",
       "start": 188.413,
       "end": 188.513,
-      "score": 0.539,
+      "score": 0.58,
       "emphasis": false
     },
     {
       "word": "same",
       "start": 188.553,
       "end": 188.794,
-      "score": 0.801,
+      "score": 0.793,
       "emphasis": false
     },
     {
       "word": "speech.",
       "start": 188.894,
       "end": 189.275,
-      "score": 0.889,
+      "score": 0.893,
       "emphasis": false
     },
     {
       "word": "The",
       "start": 189.937,
       "end": 190.017,
-      "score": 0.901,
+      "score": 0.916,
       "emphasis": false
     },
     {
       "word": "market",
       "start": 190.077,
       "end": 190.478,
-      "score": 0.976,
+      "score": 0.988,
       "emphasis": false
     },
     {
       "word": "heard",
       "start": 190.558,
       "end": 190.799,
-      "score": 0.726,
+      "score": 0.727,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 190.839,
       "end": 190.939,
-      "score": 0.774,
+      "score": 0.786,
       "emphasis": false
     },
     {
@@ -3317,7 +3317,7 @@
       "word": "message",
       "start": 191.401,
       "end": 191.802,
-      "score": 0.907,
+      "score": 0.958,
       "emphasis": false
     },
     {
@@ -3331,42 +3331,42 @@
       "word": "the",
       "start": 192.263,
       "end": 192.363,
-      "score": 0.812,
+      "score": 0.814,
       "emphasis": false
     },
     {
       "word": "guarantee",
-      "start": 192.403,
+      "start": 192.423,
       "end": 193.025,
-      "score": 0.88,
+      "score": 0.902,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 193.085,
       "end": 193.205,
-      "score": 0.828,
+      "score": 0.821,
       "emphasis": false
     },
     {
       "word": "gone.",
       "start": 193.286,
       "end": 193.787,
-      "score": 0.801,
+      "score": 0.788,
       "emphasis": false
     },
     {
       "word": "Markets",
       "start": 206,
       "end": 206.481,
-      "score": 0.821,
+      "score": 0.824,
       "emphasis": false
     },
     {
       "word": "opened",
       "start": 206.642,
       "end": 206.902,
-      "score": 0.908,
+      "score": 0.901,
       "emphasis": false
     },
     {
@@ -3394,21 +3394,21 @@
       "word": "was",
       "start": 208.366,
       "end": 208.466,
-      "score": 0.723,
+      "score": 0.714,
       "emphasis": false
     },
     {
       "word": "now",
       "start": 208.546,
       "end": 208.707,
-      "score": 0.994,
+      "score": 0.992,
       "emphasis": true
     },
     {
       "word": "backed",
       "start": 208.807,
       "end": 209.088,
-      "score": 0.989,
+      "score": 0.992,
       "emphasis": false
     },
     {
@@ -3422,7 +3422,7 @@
       "word": "itself.",
       "start": 209.408,
       "end": 209.85,
-      "score": 0.919,
+      "score": 0.918,
       "emphasis": false
     },
     {
@@ -3436,7 +3436,7 @@
       "word": "December,",
       "start": 210.531,
       "end": 211.073,
-      "score": 0.85,
+      "score": 0.851,
       "emphasis": false
     },
     {
@@ -3457,28 +3457,28 @@
       "word": "Smithsonian,",
       "start": 211.433,
       "end": 212.235,
-      "score": 0.917,
+      "score": 0.915,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 212.356,
       "end": 212.436,
-      "score": 0.955,
+      "score": 0.944,
       "emphasis": false
     },
     {
       "word": "U.S.",
       "start": 212.616,
       "end": 213.098,
-      "score": 0.961,
+      "score": 0.969,
       "emphasis": false
     },
     {
       "word": "agreed",
       "start": 213.298,
       "end": 213.619,
-      "score": 0.829,
+      "score": 0.828,
       "emphasis": false
     },
     {
@@ -3492,7 +3492,7 @@
       "word": "devalue",
       "start": 213.779,
       "end": 214.341,
-      "score": 0.871,
+      "score": 0.868,
       "emphasis": false
     },
     {
@@ -3506,35 +3506,35 @@
       "word": "thirty-five",
       "start": 214.481,
       "end": 215.243,
-      "score": 0.888,
+      "score": 0.882,
       "emphasis": false
     },
     {
       "word": "became",
       "start": 215.323,
       "end": 215.664,
-      "score": 0.868,
+      "score": 0.891,
       "emphasis": false
     },
     {
       "word": "thirty-eight",
       "start": 215.704,
       "end": 216.406,
-      "score": 0.608,
+      "score": 0.626,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 216.486,
       "end": 216.907,
-      "score": 0.841,
+      "score": 0.843,
       "emphasis": false
     },
     {
       "word": "an",
       "start": 216.967,
       "end": 217.047,
-      "score": 0.891,
+      "score": 0.887,
       "emphasis": false
     },
     {
@@ -3569,28 +3569,28 @@
       "word": "in",
       "start": 220.095,
       "end": 220.155,
-      "score": 0.997,
+      "score": 0.996,
       "emphasis": false
     },
     {
       "word": "March",
       "start": 220.235,
       "end": 220.536,
-      "score": 0.942,
+      "score": 0.945,
       "emphasis": false
     },
     {
       "word": "1973,",
       "start": 220.556,
       "end": 220.937,
-      "score": 0.825,
+      "score": 0.836,
       "emphasis": true
     },
     {
       "word": "the",
       "start": 221.559,
       "end": 222.02,
-      "score": 0.489,
+      "score": 0.492,
       "emphasis": false
     },
     {
@@ -3611,14 +3611,14 @@
       "word": "simply",
       "start": 223.544,
       "end": 223.845,
-      "score": 0.969,
+      "score": 0.893,
       "emphasis": false
     },
     {
       "word": "floated.",
       "start": 223.945,
       "end": 224.326,
-      "score": 0.867,
+      "score": 0.864,
       "emphasis": false
     },
     {
@@ -3632,14 +3632,14 @@
       "word": "Woods",
       "start": 225.288,
       "end": 225.649,
-      "score": 0.779,
+      "score": 0.776,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 225.73,
       "end": 225.87,
-      "score": 0.788,
+      "score": 0.786,
       "emphasis": false
     },
     {
@@ -3653,14 +3653,14 @@
       "word": "The",
       "start": 226.552,
       "end": 226.652,
-      "score": 0.897,
+      "score": 0.895,
       "emphasis": false
     },
     {
       "word": "temporary",
       "start": 226.692,
       "end": 227.173,
-      "score": 0.874,
+      "score": 0.882,
       "emphasis": false
     },
     {
@@ -3674,7 +3674,7 @@
       "word": "is",
       "start": 227.855,
       "end": 227.996,
-      "score": 0.692,
+      "score": 0.684,
       "emphasis": false
     },
     {
@@ -3695,14 +3695,14 @@
       "word": "years",
       "start": 229.038,
       "end": 229.239,
-      "score": 0.599,
+      "score": 0.592,
       "emphasis": false
     },
     {
       "word": "old",
       "start": 229.399,
       "end": 229.56,
-      "score": 0.295,
+      "score": 0.289,
       "emphasis": false
     },
     {
@@ -3716,42 +3716,42 @@
       "word": "and",
       "start": 230.061,
       "end": 230.141,
-      "score": 0.989,
+      "score": 0.99,
       "emphasis": false
     },
     {
       "word": "counting.",
       "start": 230.221,
       "end": 230.843,
-      "score": 0.913,
+      "score": 0.911,
       "emphasis": false
     },
     {
       "word": "What",
       "start": 246,
       "end": 246.221,
-      "score": 0.791,
+      "score": 0.793,
       "emphasis": false
     },
     {
       "word": "came",
       "start": 246.261,
       "end": 246.461,
-      "score": 0.958,
+      "score": 0.966,
       "emphasis": false
     },
     {
       "word": "next",
       "start": 246.501,
       "end": 246.842,
-      "score": 0.758,
+      "score": 0.754,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 246.922,
       "end": 247.023,
-      "score": 0.821,
+      "score": 0.83,
       "emphasis": false
     },
     {
@@ -3765,21 +3765,21 @@
       "word": "most",
       "start": 247.183,
       "end": 247.363,
-      "score": 0.635,
+      "score": 0.646,
       "emphasis": false
     },
     {
       "word": "instructive",
       "start": 247.464,
       "end": 248.045,
-      "score": 0.828,
+      "score": 0.825,
       "emphasis": false
     },
     {
       "word": "decade",
       "start": 248.125,
       "end": 248.627,
-      "score": 0.702,
+      "score": 0.706,
       "emphasis": false
     },
     {
@@ -3793,21 +3793,21 @@
       "word": "modern",
       "start": 248.907,
       "end": 249.288,
-      "score": 0.795,
+      "score": 0.798,
       "emphasis": false
     },
     {
       "word": "monetary",
       "start": 249.348,
       "end": 249.87,
-      "score": 0.859,
+      "score": 0.858,
       "emphasis": false
     },
     {
       "word": "history.",
       "start": 249.95,
       "end": 250.411,
-      "score": 0.928,
+      "score": 0.932,
       "emphasis": false
     },
     {
@@ -3821,63 +3821,63 @@
       "word": "the",
       "start": 251.093,
       "end": 251.173,
-      "score": 0.829,
+      "score": 0.828,
       "emphasis": false
     },
     {
       "word": "anchor",
       "start": 251.253,
       "end": 251.494,
-      "score": 0.821,
+      "score": 0.829,
       "emphasis": false
     },
     {
       "word": "gone,",
       "start": 251.514,
-      "end": 251.895,
-      "score": 0.822,
+      "end": 251.875,
+      "score": 0.772,
       "emphasis": false
     },
     {
       "word": "prices",
       "start": 252.075,
       "end": 252.496,
-      "score": 0.857,
+      "score": 0.859,
       "emphasis": false
     },
     {
       "word": "let",
       "start": 252.576,
       "end": 252.737,
-      "score": 0.946,
+      "score": 0.957,
       "emphasis": false
     },
     {
       "word": "go.",
       "start": 252.817,
       "end": 253.098,
-      "score": 0.961,
+      "score": 0.968,
       "emphasis": false
     },
     {
       "word": "Oil",
       "start": 253.118,
       "end": 254.08,
-      "score": 0.903,
+      "score": 0.904,
       "emphasis": false
     },
     {
       "word": "shocks",
       "start": 254.14,
       "end": 254.501,
-      "score": 0.875,
+      "score": 0.88,
       "emphasis": false
     },
     {
       "word": "hit.",
       "start": 254.541,
       "end": 254.782,
-      "score": 0.93,
+      "score": 0.929,
       "emphasis": false
     },
     {
@@ -3898,49 +3898,49 @@
       "word": "1980,",
       "start": 255.825,
       "end": 256.286,
-      "score": 0.839,
+      "score": 0.838,
       "emphasis": true
     },
     {
       "word": "U.S.",
       "start": 256.386,
       "end": 256.627,
-      "score": 0.76,
+      "score": 0.758,
       "emphasis": false
     },
     {
       "word": "inflation",
-      "start": 258.792,
+      "start": 258.772,
       "end": 259.393,
-      "score": 0.909,
+      "score": 0.911,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 259.454,
       "end": 259.574,
-      "score": 0.756,
+      "score": 0.755,
       "emphasis": false
     },
     {
       "word": "running",
       "start": 259.614,
       "end": 259.975,
-      "score": 0.837,
+      "score": 0.831,
       "emphasis": false
     },
     {
       "word": "at",
       "start": 260.055,
       "end": 260.115,
-      "score": 0.738,
+      "score": 0.737,
       "emphasis": false
     },
     {
       "word": "14.8",
       "start": 260.135,
       "end": 260.436,
-      "score": 0.772,
+      "score": 0.764,
       "emphasis": true
     },
     {
@@ -3954,21 +3954,21 @@
       "word": "a",
       "start": 260.697,
       "end": 260.737,
-      "score": 0.062,
+      "score": 0.075,
       "emphasis": false
     },
     {
       "word": "year.",
       "start": 260.737,
       "end": 260.837,
-      "score": 0.386,
+      "score": 0.389,
       "emphasis": false
     },
     {
       "word": "And",
       "start": 260.817,
       "end": 261.038,
-      "score": 0.583,
+      "score": 0.581,
       "emphasis": false
     },
     {
@@ -3989,21 +3989,21 @@
       "word": "the",
       "start": 263.466,
       "end": 263.566,
-      "score": 0.614,
+      "score": 0.617,
       "emphasis": false
     },
     {
       "word": "asset",
       "start": 263.747,
       "end": 264.028,
-      "score": 0.917,
+      "score": 0.919,
       "emphasis": false
     },
     {
       "word": "everyone",
       "start": 264.128,
       "end": 264.55,
-      "score": 0.761,
+      "score": 0.767,
       "emphasis": false
     },
     {
@@ -4015,93 +4015,93 @@
     },
     {
       "word": "was",
-      "start": 264.911,
+      "start": 264.951,
       "end": 265.091,
-      "score": 0.719,
+      "score": 0.75,
       "emphasis": false
     },
     {
       "word": "worthless",
       "start": 265.192,
       "end": 265.754,
-      "score": 0.647,
+      "score": 0.649,
       "emphasis": false
     },
     {
       "word": "without",
       "start": 265.834,
       "end": 266.135,
-      "score": 0.886,
+      "score": 0.885,
       "emphasis": false
     },
     {
       "word": "official",
       "start": 266.175,
       "end": 266.556,
-      "score": 0.885,
+      "score": 0.886,
       "emphasis": false
     },
     {
       "word": "backing",
       "start": 266.637,
       "end": 267.038,
-      "score": 0.929,
+      "score": 0.93,
       "emphasis": false
     },
     {
       "word": "—",
       "start": 267.058,
       "end": 267.098,
-      "score": 0.896,
+      "score": 0.86,
       "emphasis": false
     },
     {
       "word": "ran",
       "start": 267.68,
       "end": 267.921,
-      "score": 0.808,
+      "score": 0.806,
       "emphasis": false
     },
     {
       "word": "from",
       "start": 268.001,
       "end": 268.122,
-      "score": 0.878,
+      "score": 0.876,
       "emphasis": false
     },
     {
       "word": "thirty-five",
       "start": 268.162,
       "end": 269.025,
-      "score": 0.801,
+      "score": 0.805,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 269.085,
       "end": 269.506,
-      "score": 0.77,
+      "score": 0.774,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 269.566,
       "end": 269.647,
-      "score": 0.829,
+      "score": 0.828,
       "emphasis": false
     },
     {
       "word": "eight",
       "start": 269.747,
       "end": 269.928,
-      "score": 0.527,
+      "score": 0.526,
       "emphasis": false
     },
     {
       "word": "hundred",
       "start": 269.988,
       "end": 270.289,
-      "score": 0.809,
+      "score": 0.806,
       "emphasis": true
     },
     {
@@ -4115,7 +4115,7 @@
       "word": "fifty.",
       "start": 270.51,
       "end": 270.971,
-      "score": 0.865,
+      "score": 0.854,
       "emphasis": false
     },
     {
@@ -4129,14 +4129,14 @@
       "word": "trust",
       "start": 286.762,
       "end": 287.103,
-      "score": 0.908,
+      "score": 0.907,
       "emphasis": false
     },
     {
       "word": "required",
       "start": 287.203,
       "end": 287.744,
-      "score": 0.77,
+      "score": 0.768,
       "emphasis": false
     },
     {
@@ -4150,7 +4150,7 @@
       "word": "brutal",
       "start": 287.924,
       "end": 288.245,
-      "score": 0.909,
+      "score": 0.908,
       "emphasis": false
     },
     {
@@ -4164,35 +4164,35 @@
       "word": "Fed",
       "start": 289.688,
       "end": 289.929,
-      "score": 0.789,
+      "score": 0.793,
       "emphasis": false
     },
     {
       "word": "Chairman",
       "start": 289.989,
       "end": 290.39,
-      "score": 0.765,
+      "score": 0.761,
       "emphasis": false
     },
     {
       "word": "Paul",
       "start": 290.43,
       "end": 290.731,
-      "score": 0.886,
+      "score": 0.884,
       "emphasis": false
     },
     {
       "word": "Volcker",
       "start": 290.791,
       "end": 291.252,
-      "score": 0.649,
+      "score": 0.648,
       "emphasis": false
     },
     {
       "word": "squeezed",
       "start": 291.332,
       "end": 291.773,
-      "score": 0.843,
+      "score": 0.845,
       "emphasis": false
     },
     {
@@ -4206,14 +4206,14 @@
       "word": "money",
       "start": 291.954,
       "end": 292.174,
-      "score": 0.814,
+      "score": 0.809,
       "emphasis": false
     },
     {
       "word": "supply",
       "start": 292.234,
       "end": 292.715,
-      "score": 0.9,
+      "score": 0.898,
       "emphasis": false
     },
     {
@@ -4227,56 +4227,56 @@
       "word": "interest",
       "start": 293.156,
       "end": 293.497,
-      "score": 0.868,
+      "score": 0.864,
       "emphasis": false
     },
     {
       "word": "rates",
       "start": 293.557,
       "end": 293.818,
-      "score": 0.88,
+      "score": 0.878,
       "emphasis": false
     },
     {
       "word": "hit",
       "start": 293.878,
       "end": 294.078,
-      "score": 0.962,
+      "score": 0.963,
       "emphasis": false
     },
     {
       "word": "twenty",
       "start": 294.139,
       "end": 294.419,
-      "score": 0.908,
+      "score": 0.906,
       "emphasis": false
     },
     {
       "word": "percent.",
       "start": 294.459,
       "end": 294.92,
-      "score": 0.833,
+      "score": 0.847,
       "emphasis": false
     },
     {
       "word": "Unemployment",
       "start": 295.562,
       "end": 296.323,
-      "score": 0.778,
+      "score": 0.78,
       "emphasis": false
     },
     {
       "word": "climbed",
       "start": 296.404,
       "end": 296.764,
-      "score": 0.875,
+      "score": 0.88,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 296.805,
       "end": 296.885,
-      "score": 0.826,
+      "score": 0.824,
       "emphasis": false
     },
     {
@@ -4290,14 +4290,14 @@
       "word": "percent.",
       "start": 297.366,
       "end": 298.388,
-      "score": 0.76,
+      "score": 0.761,
       "emphasis": false
     },
     {
       "word": "Farmers",
       "start": 298.99,
       "end": 299.471,
-      "score": 0.748,
+      "score": 0.745,
       "emphasis": false
     },
     {
@@ -4311,49 +4311,49 @@
       "word": "the",
       "start": 300.152,
       "end": 300.272,
-      "score": 0.606,
+      "score": 0.608,
       "emphasis": false
     },
     {
       "word": "Fed",
       "start": 300.353,
       "end": 300.613,
-      "score": 0.885,
+      "score": 0.886,
       "emphasis": false
     },
     {
       "word": "with",
       "start": 300.653,
       "end": 300.794,
-      "score": 0.895,
+      "score": 0.87,
       "emphasis": false
     },
     {
       "word": "tractors.",
       "start": 300.854,
       "end": 301.856,
-      "score": 0.791,
+      "score": 0.785,
       "emphasis": false
     },
     {
       "word": "Congress",
       "start": 301.836,
       "end": 302.418,
-      "score": 0.766,
+      "score": 0.762,
       "emphasis": false
     },
     {
       "word": "demanded",
       "start": 302.478,
       "end": 302.96,
-      "score": 0.992,
+      "score": 0.993,
       "emphasis": false
     },
     {
       "word": "his",
       "start": 303.02,
       "end": 303.121,
-      "score": 0.83,
+      "score": 0.832,
       "emphasis": false
     },
     {
@@ -4365,16 +4365,16 @@
     },
     {
       "word": "He",
-      "start": 303.482,
+      "start": 303.502,
       "end": 303.883,
-      "score": 0.682,
+      "score": 0.711,
       "emphasis": false
     },
     {
       "word": "held",
       "start": 303.944,
       "end": 304.144,
-      "score": 0.672,
+      "score": 0.673,
       "emphasis": false
     },
     {
@@ -4388,161 +4388,161 @@
       "word": "line",
       "start": 304.365,
       "end": 304.747,
-      "score": 0.759,
+      "score": 0.765,
       "emphasis": false
     },
     {
       "word": "—",
       "start": 304.767,
       "end": 304.807,
-      "score": 0.981,
+      "score": 0.982,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 304.988,
       "end": 305.048,
-      "score": 0.668,
+      "score": 0.669,
       "emphasis": false
     },
     {
       "word": "by",
       "start": 305.108,
       "end": 305.208,
-      "score": 0.932,
+      "score": 0.929,
       "emphasis": false
     },
     {
       "word": "1983,",
       "start": 305.228,
       "end": 305.65,
-      "score": 0.855,
+      "score": 0.854,
       "emphasis": true
     },
     {
       "word": "inflation",
       "start": 305.971,
       "end": 307.798,
-      "score": 0.732,
+      "score": 0.74,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 307.858,
       "end": 307.978,
-      "score": 0.744,
+      "score": 0.733,
       "emphasis": false
     },
     {
       "word": "below",
       "start": 308.059,
       "end": 308.32,
-      "score": 0.938,
+      "score": 0.936,
       "emphasis": false
     },
     {
       "word": "three",
       "start": 308.46,
       "end": 308.681,
-      "score": 0.909,
+      "score": 0.914,
       "emphasis": false
     },
     {
       "word": "percent.",
       "start": 308.761,
       "end": 309.243,
-      "score": 0.874,
+      "score": 0.877,
       "emphasis": false
     },
     {
       "word": "That's",
       "start": 309.825,
       "end": 310.006,
-      "score": 0.978,
+      "score": 0.977,
       "emphasis": false
     },
     {
       "word": "what",
       "start": 310.066,
       "end": 310.187,
-      "score": 0.932,
+      "score": 0.933,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 310.227,
       "end": 310.267,
-      "score": 0.964,
+      "score": 0.957,
       "emphasis": false
     },
     {
       "word": "cost",
       "start": 310.327,
       "end": 310.628,
-      "score": 0.892,
+      "score": 0.887,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 310.668,
       "end": 310.749,
-      "score": 0.822,
+      "score": 0.821,
       "emphasis": false
     },
     {
       "word": "re-anchor",
       "start": 310.829,
       "end": 311.25,
-      "score": 0.827,
+      "score": 0.871,
       "emphasis": false
     },
     {
       "word": "a",
       "start": 311.311,
       "end": 311.351,
-      "score": 0.993,
+      "score": 0.994,
       "emphasis": false
     },
     {
       "word": "promise.",
       "start": 311.391,
       "end": 311.973,
-      "score": 0.869,
+      "score": 0.867,
       "emphasis": false
     },
     {
       "word": "So",
       "start": 326,
       "end": 326.2,
-      "score": 0.812,
+      "score": 0.814,
       "emphasis": false
     },
     {
       "word": "what",
       "start": 326.261,
       "end": 326.401,
-      "score": 0.758,
+      "score": 0.799,
       "emphasis": false
     },
     {
       "word": "replaced",
       "start": 326.441,
       "end": 326.842,
-      "score": 0.877,
+      "score": 0.878,
       "emphasis": false
     },
     {
       "word": "gold?",
       "start": 326.922,
       "end": 327.323,
-      "score": 0.881,
+      "score": 0.891,
       "emphasis": false
     },
     {
       "word": "In",
       "start": 327.784,
       "end": 327.844,
-      "score": 0.904,
+      "score": 0.916,
       "emphasis": false
     },
     {
@@ -4570,21 +4570,21 @@
       "word": "trust.",
       "start": 328.525,
       "end": 328.926,
-      "score": 0.899,
+      "score": 0.9,
       "emphasis": false
     },
     {
       "word": "Two",
       "start": 329.347,
       "end": 329.508,
-      "score": 0.975,
+      "score": 0.977,
       "emphasis": false
     },
     {
       "word": "words",
       "start": 329.588,
       "end": 329.989,
-      "score": 0.773,
+      "score": 0.779,
       "emphasis": false
     },
     {
@@ -4598,35 +4598,35 @@
       "word": "full",
       "start": 330.089,
       "end": 330.349,
-      "score": 0.835,
+      "score": 0.824,
       "emphasis": false
     },
     {
       "word": "faith.",
       "start": 330.45,
       "end": 330.77,
-      "score": 0.901,
+      "score": 0.894,
       "emphasis": false
     },
     {
       "word": "Every",
       "start": 331.372,
       "end": 331.552,
-      "score": 0.888,
+      "score": 0.889,
       "emphasis": false
     },
     {
       "word": "modern",
       "start": 331.612,
       "end": 331.993,
-      "score": 0.839,
+      "score": 0.843,
       "emphasis": false
     },
     {
       "word": "dollar",
       "start": 332.053,
       "end": 332.414,
-      "score": 0.87,
+      "score": 0.869,
       "emphasis": false
     },
     {
@@ -4661,21 +4661,21 @@
       "word": "the",
       "start": 333.296,
       "end": 333.376,
-      "score": 0.833,
+      "score": 0.82,
       "emphasis": false
     },
     {
       "word": "future",
       "start": 333.456,
       "end": 333.817,
-      "score": 0.792,
+      "score": 0.796,
       "emphasis": false
     },
     {
       "word": "output",
       "start": 333.977,
       "end": 334.298,
-      "score": 0.836,
+      "score": 0.843,
       "emphasis": false
     },
     {
@@ -4689,14 +4689,14 @@
       "word": "the",
       "start": 334.458,
       "end": 334.558,
-      "score": 0.651,
+      "score": 0.644,
       "emphasis": false
     },
     {
       "word": "economy",
       "start": 334.639,
       "end": 335.14,
-      "score": 0.948,
+      "score": 0.947,
       "emphasis": false
     },
     {
@@ -4710,28 +4710,28 @@
       "word": "issues",
       "start": 335.46,
       "end": 335.781,
-      "score": 0.76,
+      "score": 0.759,
       "emphasis": false
     },
     {
       "word": "it.",
       "start": 335.881,
       "end": 338.086,
-      "score": 0.872,
+      "score": 0.873,
       "emphasis": false
     },
     {
       "word": "That",
       "start": 338.066,
       "end": 338.246,
-      "score": 0.388,
+      "score": 0.39,
       "emphasis": false
     },
     {
       "word": "flexibility",
       "start": 338.347,
       "end": 338.627,
-      "score": 0.112,
+      "score": 0.113,
       "emphasis": false
     },
     {
@@ -4773,56 +4773,56 @@
       "word": "response,",
       "start": 339.289,
       "end": 339.83,
-      "score": 0.929,
+      "score": 0.932,
       "emphasis": false
     },
     {
       "word": "credit,",
       "start": 339.991,
       "end": 340.332,
-      "score": 0.761,
+      "score": 0.776,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 340.392,
       "end": 340.472,
-      "score": 0.671,
+      "score": 0.673,
       "emphasis": false
     },
     {
       "word": "growth.",
       "start": 340.552,
       "end": 340.933,
-      "score": 0.796,
+      "score": 0.803,
       "emphasis": false
     },
     {
       "word": "It",
       "start": 341.555,
       "end": 341.615,
-      "score": 0.992,
+      "score": 0.994,
       "emphasis": false
     },
     {
       "word": "also",
       "start": 341.695,
       "end": 341.996,
-      "score": 0.836,
+      "score": 0.87,
       "emphasis": false
     },
     {
       "word": "powered",
-      "start": 342.096,
+      "start": 342.116,
       "end": 342.497,
-      "score": 0.876,
+      "score": 0.894,
       "emphasis": false
     },
     {
       "word": "something",
       "start": 342.557,
       "end": 342.838,
-      "score": 0.964,
+      "score": 0.879,
       "emphasis": false
     },
     {
@@ -4836,7 +4836,7 @@
       "word": "In",
       "start": 343.881,
       "end": 343.941,
-      "score": 0.993,
+      "score": 0.994,
       "emphasis": false
     },
     {
@@ -4850,7 +4850,7 @@
       "word": "U.S.",
       "start": 344.161,
       "end": 344.562,
-      "score": 0.706,
+      "score": 0.705,
       "emphasis": false
     },
     {
@@ -4864,49 +4864,49 @@
       "word": "federal",
       "start": 347.329,
       "end": 347.67,
-      "score": 0.841,
+      "score": 0.849,
       "emphasis": false
     },
     {
       "word": "debt",
       "start": 347.73,
       "end": 347.971,
-      "score": 0.948,
+      "score": 0.953,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 348.031,
       "end": 348.152,
-      "score": 0.734,
+      "score": 0.736,
       "emphasis": false
     },
     {
       "word": "about",
-      "start": 348.212,
+      "start": 348.232,
       "end": 348.472,
-      "score": 0.84,
+      "score": 0.907,
       "emphasis": false
     },
     {
       "word": "390",
       "start": 348.492,
       "end": 348.853,
-      "score": 0.781,
+      "score": 0.777,
       "emphasis": true
     },
     {
       "word": "billion",
       "start": 349.274,
       "end": 350.137,
-      "score": 0.8,
+      "score": 0.799,
       "emphasis": true
     },
     {
       "word": "dollars.",
       "start": 350.217,
       "end": 351.921,
-      "score": 0.794,
+      "score": 0.81,
       "emphasis": false
     },
     {
@@ -4920,28 +4920,28 @@
       "word": "December",
       "start": 352.342,
       "end": 352.663,
-      "score": 0.825,
+      "score": 0.826,
       "emphasis": false
     },
     {
       "word": "2026,",
       "start": 352.683,
       "end": 352.903,
-      "score": 0.95,
+      "score": 0.948,
       "emphasis": true
     },
     {
       "word": "it",
       "start": 353.444,
       "end": 353.705,
-      "score": 0.72,
+      "score": 0.719,
       "emphasis": false
     },
     {
       "word": "stands",
       "start": 353.785,
       "end": 355.008,
-      "score": 0.8,
+      "score": 0.799,
       "emphasis": false
     },
     {
@@ -4962,14 +4962,14 @@
       "word": "trillion.",
       "start": 355.93,
       "end": 356.431,
-      "score": 0.899,
+      "score": 0.898,
       "emphasis": false
     },
     {
       "word": "That",
       "start": 357.053,
       "end": 357.193,
-      "score": 0.996,
+      "score": 0.997,
       "emphasis": false
     },
     {
@@ -4983,7 +4983,7 @@
       "word": "over",
       "start": 357.413,
       "end": 357.614,
-      "score": 0.71,
+      "score": 0.703,
       "emphasis": false
     },
     {
@@ -4997,7 +4997,7 @@
       "word": "hundred",
       "start": 357.955,
       "end": 358.255,
-      "score": 0.715,
+      "score": 0.712,
       "emphasis": true
     },
     {
@@ -5011,70 +5011,70 @@
       "word": "larger,",
       "start": 358.756,
       "end": 359.197,
-      "score": 0.859,
+      "score": 0.922,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 359.237,
       "end": 359.739,
-      "score": 0.89,
+      "score": 0.669,
       "emphasis": false
     },
     {
       "word": "about",
       "start": 359.799,
       "end": 360.019,
-      "score": 0.853,
+      "score": 0.874,
       "emphasis": false
     },
     {
       "word": "121",
       "start": 360.039,
       "end": 360.36,
-      "score": 0.7,
+      "score": 0.686,
       "emphasis": true
     },
     {
       "word": "percent",
       "start": 361.342,
       "end": 361.783,
-      "score": 0.847,
+      "score": 0.852,
       "emphasis": false
     },
     {
       "word": "of",
       "start": 361.823,
       "end": 361.903,
-      "score": 0.713,
+      "score": 0.712,
       "emphasis": false
     },
     {
       "word": "everything",
       "start": 361.944,
       "end": 362.485,
-      "score": 0.803,
+      "score": 0.806,
       "emphasis": false
     },
     {
       "word": "America",
       "start": 362.505,
-      "end": 363.046,
-      "score": 0.776,
+      "end": 363.026,
+      "score": 0.739,
       "emphasis": false
     },
     {
       "word": "produces",
       "start": 363.126,
       "end": 363.647,
-      "score": 0.798,
+      "score": 0.788,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 363.687,
       "end": 363.828,
-      "score": 0.646,
+      "score": 0.647,
       "emphasis": false
     },
     {
@@ -5088,14 +5088,14 @@
       "word": "year.",
       "start": 363.988,
       "end": 364.389,
-      "score": 0.656,
+      "score": 0.748,
       "emphasis": false
     },
     {
       "word": "And",
       "start": 366,
       "end": 366.181,
-      "score": 0.882,
+      "score": 0.879,
       "emphasis": false
     },
     {
@@ -5109,35 +5109,35 @@
       "word": "market's",
       "start": 366.321,
       "end": 366.702,
-      "score": 0.679,
+      "score": 0.678,
       "emphasis": false
     },
     {
       "word": "own",
       "start": 366.883,
       "end": 367.023,
-      "score": 0.802,
+      "score": 0.801,
       "emphasis": false
     },
     {
       "word": "verdict",
       "start": 367.123,
       "end": 367.484,
-      "score": 0.765,
+      "score": 0.763,
       "emphasis": false
     },
     {
       "word": "on",
       "start": 367.564,
       "end": 367.625,
-      "score": 0.998,
+      "score": 0.999,
       "emphasis": false
     },
     {
       "word": "half",
       "start": 367.685,
       "end": 367.865,
-      "score": 0.821,
+      "score": 0.824,
       "emphasis": false
     },
     {
@@ -5151,49 +5151,49 @@
       "word": "century?",
       "start": 368.026,
       "end": 369.129,
-      "score": 0.945,
+      "score": 0.946,
       "emphasis": false
     },
     {
       "word": "Gold",
       "start": 369.149,
       "end": 369.49,
-      "score": 0.85,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "has",
       "start": 369.53,
       "end": 369.65,
-      "score": 0.975,
+      "score": 0.981,
       "emphasis": false
     },
     {
       "word": "gone",
       "start": 369.731,
       "end": 370.031,
-      "score": 0.741,
+      "score": 0.739,
       "emphasis": false
     },
     {
       "word": "from",
       "start": 370.112,
       "end": 370.232,
-      "score": 0.924,
+      "score": 0.922,
       "emphasis": false
     },
     {
       "word": "thirty-five",
       "start": 370.272,
       "end": 371.215,
-      "score": 0.801,
+      "score": 0.8,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 371.295,
       "end": 371.736,
-      "score": 0.816,
+      "score": 0.817,
       "emphasis": false
     },
     {
@@ -5207,7 +5207,7 @@
       "word": "ounce",
       "start": 372.117,
       "end": 372.338,
-      "score": 0.912,
+      "score": 0.913,
       "emphasis": false
     },
     {
@@ -5228,7 +5228,7 @@
       "word": "three",
       "start": 373.301,
       "end": 373.642,
-      "score": 0.765,
+      "score": 0.764,
       "emphasis": false
     },
     {
@@ -5249,7 +5249,7 @@
       "word": "hundred",
       "start": 374.524,
       "end": 374.825,
-      "score": 0.821,
+      "score": 0.822,
       "emphasis": true
     },
     {
@@ -5284,14 +5284,14 @@
       "word": "five",
       "start": 376.61,
       "end": 376.991,
-      "score": 0.797,
+      "score": 0.802,
       "emphasis": false
     },
     {
       "word": "thousand",
       "start": 377.051,
       "end": 377.392,
-      "score": 0.816,
+      "score": 0.815,
       "emphasis": false
     },
     {
@@ -5312,7 +5312,7 @@
       "word": "in",
       "start": 378.155,
       "end": 378.275,
-      "score": 0.603,
+      "score": 0.606,
       "emphasis": false
     },
     {
@@ -5333,21 +5333,21 @@
       "word": "Meanwhile,",
       "start": 380.742,
       "end": 381.263,
-      "score": 0.946,
+      "score": 0.954,
       "emphasis": false
     },
     {
       "word": "one",
       "start": 381.624,
       "end": 381.725,
-      "score": 0.675,
+      "score": 0.673,
       "emphasis": false
     },
     {
       "word": "1971",
       "start": 381.745,
       "end": 382.106,
-      "score": 0.753,
+      "score": 0.735,
       "emphasis": true
     },
     {
@@ -5368,49 +5368,49 @@
       "word": "needs",
       "start": 383.991,
       "end": 384.232,
-      "score": 0.816,
+      "score": 0.805,
       "emphasis": false
     },
     {
       "word": "about",
       "start": 384.292,
       "end": 384.512,
-      "score": 0.923,
+      "score": 0.925,
       "emphasis": false
     },
     {
       "word": "eight",
       "start": 384.713,
       "end": 384.873,
-      "score": 0.692,
+      "score": 0.686,
       "emphasis": false
     },
     {
       "word": "dollars",
       "start": 384.933,
       "end": 385.294,
-      "score": 0.7,
+      "score": 0.707,
       "emphasis": false
     },
     {
       "word": "thirty",
       "start": 385.335,
       "end": 385.675,
-      "score": 0.771,
+      "score": 0.773,
       "emphasis": false
     },
     {
       "word": "cents",
       "start": 385.736,
       "end": 386.016,
-      "score": 0.839,
+      "score": 0.849,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 386.097,
       "end": 386.217,
-      "score": 0.784,
+      "score": 0.77,
       "emphasis": false
     },
     {
@@ -5424,7 +5424,7 @@
       "word": "what",
       "start": 386.899,
       "end": 387.019,
-      "score": 0.659,
+      "score": 0.859,
       "emphasis": false
     },
     {
@@ -5445,21 +5445,21 @@
       "word": "did.",
       "start": 387.4,
       "end": 387.701,
-      "score": 0.919,
+      "score": 0.914,
       "emphasis": false
     },
     {
       "word": "And",
       "start": 388.463,
       "end": 388.543,
-      "score": 0.858,
+      "score": 0.843,
       "emphasis": false
     },
     {
       "word": "still",
       "start": 388.623,
       "end": 388.924,
-      "score": 0.916,
+      "score": 0.923,
       "emphasis": false
     },
     {
@@ -5473,14 +5473,14 @@
       "word": "fifty-seven",
       "start": 389.566,
       "end": 390.228,
-      "score": 0.692,
+      "score": 0.688,
       "emphasis": false
     },
     {
       "word": "percent",
       "start": 390.288,
       "end": 390.689,
-      "score": 0.634,
+      "score": 0.637,
       "emphasis": false
     },
     {
@@ -5501,56 +5501,56 @@
       "word": "world's",
       "start": 390.97,
       "end": 391.311,
-      "score": 0.676,
+      "score": 0.678,
       "emphasis": false
     },
     {
       "word": "official",
       "start": 391.371,
       "end": 391.772,
-      "score": 0.837,
+      "score": 0.848,
       "emphasis": false
     },
     {
       "word": "reserves",
       "start": 391.832,
       "end": 392.354,
-      "score": 0.81,
+      "score": 0.813,
       "emphasis": false
     },
     {
       "word": "sit",
       "start": 392.454,
       "end": 392.675,
-      "score": 0.993,
+      "score": 0.992,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 392.755,
       "end": 392.835,
-      "score": 0.978,
+      "score": 0.98,
       "emphasis": false
     },
     {
       "word": "dollars.",
       "start": 392.895,
       "end": 393.597,
-      "score": 0.822,
+      "score": 0.824,
       "emphasis": false
     },
     {
       "word": "The",
       "start": 393.577,
       "end": 394.04,
-      "score": 0.91,
+      "score": 0.918,
       "emphasis": false
     },
     {
       "word": "system",
       "start": 394.101,
       "end": 394.443,
-      "score": 0.835,
+      "score": 0.845,
       "emphasis": false
     },
     {
@@ -5564,7 +5564,7 @@
       "word": "says",
       "start": 395.088,
       "end": 395.41,
-      "score": 0.802,
+      "score": 0.805,
       "emphasis": false
     },
     {
@@ -5578,7 +5578,7 @@
       "word": "fragile",
       "start": 395.914,
       "end": 396.418,
-      "score": 0.784,
+      "score": 0.79,
       "emphasis": false
     },
     {
@@ -5599,14 +5599,14 @@
       "word": "There",
       "start": 406,
       "end": 406.18,
-      "score": 0.731,
+      "score": 0.733,
       "emphasis": false
     },
     {
       "word": "are",
       "start": 406.221,
       "end": 406.301,
-      "score": 0.923,
+      "score": 0.92,
       "emphasis": false
     },
     {
@@ -5620,21 +5620,21 @@
       "word": "honest",
       "start": 406.682,
       "end": 407.063,
-      "score": 0.927,
+      "score": 0.926,
       "emphasis": false
     },
     {
       "word": "readings.",
       "start": 407.163,
       "end": 407.644,
-      "score": 0.771,
+      "score": 0.78,
       "emphasis": false
     },
     {
       "word": "One",
       "start": 408.346,
       "end": 408.487,
-      "score": 0.788,
+      "score": 0.791,
       "emphasis": false
     },
     {
@@ -5648,7 +5648,7 @@
       "word": "fiat",
       "start": 408.667,
       "end": 409.008,
-      "score": 0.672,
+      "score": 0.669,
       "emphasis": false
     },
     {
@@ -5662,7 +5662,7 @@
       "word": "is",
       "start": 409.389,
       "end": 409.449,
-      "score": 0.678,
+      "score": 0.668,
       "emphasis": false
     },
     {
@@ -5683,14 +5683,14 @@
       "word": "technology,",
       "start": 410.091,
       "end": 410.853,
-      "score": 0.909,
+      "score": 0.908,
       "emphasis": false
     },
     {
       "word": "flexible",
       "start": 411.274,
       "end": 411.796,
-      "score": 0.827,
+      "score": 0.825,
       "emphasis": false
     },
     {
@@ -5704,14 +5704,14 @@
       "word": "crisis,",
       "start": 412.036,
       "end": 412.578,
-      "score": 0.95,
+      "score": 0.948,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 413.059,
       "end": 413.139,
-      "score": 0.665,
+      "score": 0.671,
       "emphasis": false
     },
     {
@@ -5725,91 +5725,91 @@
       "word": "gold-standard",
       "start": 413.5,
       "end": 414.302,
-      "score": 0.834,
+      "score": 0.831,
       "emphasis": false
     },
     {
       "word": "era",
       "start": 414.523,
       "end": 414.744,
-      "score": 0.851,
+      "score": 0.846,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 414.824,
       "end": 414.944,
-      "score": 0.876,
+      "score": 0.871,
       "emphasis": false
     },
     {
       "word": "ever",
       "start": 414.964,
       "end": 415.245,
-      "score": 0.816,
+      "score": 0.812,
       "emphasis": false
     },
     {
       "word": "free",
       "start": 415.325,
       "end": 415.546,
-      "score": 0.909,
+      "score": 0.916,
       "emphasis": true
     },
     {
       "word": "of",
       "start": 415.566,
       "end": 415.606,
-      "score": 0.856,
+      "score": 0.545,
       "emphasis": false
     },
     {
       "word": "depressions.",
       "start": 415.666,
       "end": 416.769,
-      "score": 0.873,
+      "score": 0.872,
       "emphasis": false
     },
     {
       "word": "Two",
       "start": 416.749,
       "end": 416.849,
-      "score": 0.373,
+      "score": 0.37,
       "emphasis": false
     },
     {
       "word": "—",
       "start": 416.869,
-      "end": 416.909,
-      "score": 0.504,
+      "end": 417.11,
+      "score": 0.877,
       "emphasis": false
     },
     {
       "word": "an",
       "start": 417.13,
       "end": 417.211,
-      "score": 0.978,
+      "score": 0.977,
       "emphasis": false
     },
     {
       "word": "unredeemable",
       "start": 417.371,
       "end": 418.013,
-      "score": 0.811,
+      "score": 0.816,
       "emphasis": false
     },
     {
       "word": "dollar",
       "start": 418.073,
       "end": 418.455,
-      "score": 0.845,
+      "score": 0.834,
       "emphasis": false
     },
     {
       "word": "is",
       "start": 418.535,
       "end": 418.595,
-      "score": 0.725,
+      "score": 0.72,
       "emphasis": false
     },
     {
@@ -5844,49 +5844,49 @@
       "word": "debase,",
       "start": 420.12,
       "end": 420.602,
-      "score": 0.898,
+      "score": 0.909,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 421.123,
       "end": 421.204,
-      "score": 0.932,
+      "score": 0.953,
       "emphasis": false
     },
     {
       "word": "gold's",
       "start": 421.284,
       "end": 421.645,
-      "score": 0.716,
+      "score": 0.732,
       "emphasis": false
     },
     {
       "word": "five-thousand-dollar",
       "start": 421.765,
       "end": 423.05,
-      "score": 0.701,
+      "score": 0.702,
       "emphasis": false
     },
     {
       "word": "spike",
       "start": 423.11,
-      "end": 423.491,
-      "score": 0.833,
+      "end": 423.511,
+      "score": 0.853,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 423.571,
       "end": 423.652,
-      "score": 0.996,
+      "score": 0.994,
       "emphasis": false
     },
     {
       "word": "2026",
       "start": 423.672,
       "end": 423.912,
-      "score": 0.937,
+      "score": 0.936,
       "emphasis": true
     },
     {
@@ -5900,7 +5900,7 @@
       "word": "plenty",
       "start": 425.819,
       "end": 426.12,
-      "score": 0.892,
+      "score": 0.895,
       "emphasis": false
     },
     {
@@ -5914,35 +5914,35 @@
       "word": "people",
       "start": 426.28,
       "end": 426.581,
-      "score": 0.78,
+      "score": 0.778,
       "emphasis": false
     },
     {
       "word": "are",
       "start": 426.661,
       "end": 426.742,
-      "score": 0.67,
+      "score": 0.668,
       "emphasis": false
     },
     {
       "word": "hedging.",
       "start": 426.802,
       "end": 427.444,
-      "score": 0.908,
+      "score": 0.845,
       "emphasis": false
     },
     {
       "word": "Even",
       "start": 427.424,
       "end": 428.166,
-      "score": 0.878,
+      "score": 0.88,
       "emphasis": false
     },
     {
       "word": "Bitcoin's",
       "start": 428.247,
       "end": 428.889,
-      "score": 0.759,
+      "score": 0.75,
       "emphasis": false
     },
     {
@@ -5956,77 +5956,77 @@
       "word": "first",
       "start": 429.31,
       "end": 429.571,
-      "score": 0.744,
+      "score": 0.74,
       "emphasis": false
     },
     {
       "word": "block,",
       "start": 429.631,
       "end": 430.013,
-      "score": 0.963,
+      "score": 0.968,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 430.113,
       "end": 430.193,
-      "score": 0.92,
+      "score": 0.93,
       "emphasis": false
     },
     {
       "word": "2009,",
       "start": 430.213,
       "end": 430.876,
-      "score": 0.809,
+      "score": 0.794,
       "emphasis": true
     },
     {
       "word": "stamped",
       "start": 431.779,
       "end": 432.14,
-      "score": 0.802,
+      "score": 0.808,
       "emphasis": false
     },
     {
       "word": "a",
       "start": 432.22,
       "end": 432.26,
-      "score": 0.499,
+      "score": 0.767,
       "emphasis": false
     },
     {
       "word": "newspaper",
       "start": 432.32,
       "end": 432.882,
-      "score": 0.853,
+      "score": 0.852,
       "emphasis": false
     },
     {
       "word": "headline",
       "start": 432.943,
       "end": 433.404,
-      "score": 0.914,
+      "score": 0.928,
       "emphasis": false
     },
     {
       "word": "about",
       "start": 433.484,
       "end": 433.725,
-      "score": 0.843,
+      "score": 0.809,
       "emphasis": false
     },
     {
       "word": "bank",
       "start": 433.846,
       "end": 434.086,
-      "score": 0.918,
+      "score": 0.925,
       "emphasis": false
     },
     {
       "word": "bailouts",
       "start": 434.167,
       "end": 434.668,
-      "score": 0.849,
+      "score": 0.852,
       "emphasis": false
     },
     {
@@ -6040,14 +6040,14 @@
       "word": "its",
       "start": 435.03,
       "end": 435.11,
-      "score": 0.818,
+      "score": 0.83,
       "emphasis": false
     },
     {
       "word": "stone.",
       "start": 435.19,
       "end": 435.611,
-      "score": 0.911,
+      "score": 0.918,
       "emphasis": false
     },
     {
@@ -6067,43 +6067,43 @@
     {
       "word": "question",
       "start": 436.434,
-      "end": 436.836,
-      "score": 0.779,
+      "end": 436.816,
+      "score": 0.764,
       "emphasis": false
     },
     {
       "word": "never",
       "start": 436.856,
       "end": 437.157,
-      "score": 0.841,
+      "score": 0.842,
       "emphasis": true
     },
     {
       "word": "left.",
       "start": 437.237,
       "end": 437.538,
-      "score": 0.849,
+      "score": 0.853,
       "emphasis": false
     },
     {
       "word": "It",
       "start": 438.04,
       "end": 438.1,
-      "score": 0.998,
+      "score": 0.999,
       "emphasis": false
     },
     {
       "word": "just",
       "start": 438.14,
       "end": 438.3,
-      "score": 0.844,
+      "score": 0.849,
       "emphasis": false
     },
     {
       "word": "changed",
       "start": 438.361,
       "end": 438.702,
-      "score": 0.69,
+      "score": 0.681,
       "emphasis": false
     },
     {
@@ -6117,7 +6117,7 @@
       "word": "clothes.",
       "start": 438.983,
       "end": 439.665,
-      "score": 0.842,
+      "score": 0.831,
       "emphasis": false
     },
     {
@@ -6131,49 +6131,49 @@
       "word": "should",
       "start": 446.201,
       "end": 446.342,
-      "score": 0.996,
+      "score": 0.997,
       "emphasis": false
     },
     {
       "word": "you",
-      "start": 446.382,
+      "start": 446.362,
       "end": 446.462,
-      "score": 0.835,
+      "score": 0.668,
       "emphasis": false
     },
     {
       "word": "actually",
       "start": 446.603,
       "end": 446.944,
-      "score": 0.888,
+      "score": 0.886,
       "emphasis": false
     },
     {
       "word": "take",
       "start": 447.005,
       "end": 447.226,
-      "score": 0.87,
+      "score": 0.866,
       "emphasis": false
     },
     {
       "word": "from",
       "start": 447.286,
-      "end": 447.407,
-      "score": 0.83,
+      "end": 447.427,
+      "score": 0.901,
       "emphasis": false
     },
     {
       "word": "this?",
       "start": 447.467,
       "end": 447.648,
-      "score": 0.976,
+      "score": 0.975,
       "emphasis": false
     },
     {
       "word": "Four",
       "start": 448.23,
       "end": 448.492,
-      "score": 0.854,
+      "score": 0.852,
       "emphasis": false
     },
     {
@@ -6187,7 +6187,7 @@
       "word": "One",
       "start": 449.737,
       "end": 449.858,
-      "score": 0.71,
+      "score": 0.712,
       "emphasis": false
     },
     {
@@ -6208,7 +6208,7 @@
       "word": "is",
       "start": 450.34,
       "end": 450.42,
-      "score": 0.988,
+      "score": 0.986,
       "emphasis": false
     },
     {
@@ -6222,7 +6222,7 @@
       "word": "promise,",
       "start": 450.561,
       "end": 451.063,
-      "score": 0.943,
+      "score": 0.939,
       "emphasis": false
     },
     {
@@ -6236,7 +6236,7 @@
       "word": "promises",
       "start": 451.345,
       "end": 451.867,
-      "score": 0.776,
+      "score": 0.785,
       "emphasis": false
     },
     {
@@ -6250,14 +6250,14 @@
       "word": "managed",
       "start": 452.128,
       "end": 452.55,
-      "score": 0.613,
+      "score": 0.61,
       "emphasis": false
     },
     {
       "word": "by",
       "start": 452.631,
       "end": 452.771,
-      "score": 0.973,
+      "score": 0.972,
       "emphasis": false
     },
     {
@@ -6278,7 +6278,7 @@
       "word": "watch",
       "start": 453.957,
       "end": 454.298,
-      "score": 0.898,
+      "score": 0.927,
       "emphasis": false
     },
     {
@@ -6291,85 +6291,85 @@
     {
       "word": "Two",
       "start": 455.504,
-      "end": 455.785,
-      "score": 0.259,
+      "end": 455.765,
+      "score": 0.268,
       "emphasis": false
     },
     {
       "word": "—",
-      "start": 455.805,
-      "end": 455.845,
-      "score": 0,
+      "start": 455.785,
+      "end": 455.825,
+      "score": 0.305,
       "emphasis": false
     },
     {
       "word": "cash",
       "start": 455.845,
       "end": 455.985,
-      "score": 0.725,
+      "score": 0.73,
       "emphasis": false
     },
     {
       "word": "is",
       "start": 456.045,
       "end": 456.125,
-      "score": 0.766,
+      "score": 0.764,
       "emphasis": false
     },
     {
       "word": "for",
       "start": 456.186,
-      "end": 456.306,
-      "score": 0.553,
+      "end": 456.326,
+      "score": 0.641,
       "emphasis": false
     },
     {
       "word": "spending",
       "start": 456.366,
       "end": 456.827,
-      "score": 0.836,
+      "score": 0.833,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 456.907,
       "end": 456.967,
-      "score": 0.941,
+      "score": 0.931,
       "emphasis": false
     },
     {
       "word": "saving,",
       "start": 457.068,
       "end": 457.509,
-      "score": 0.881,
+      "score": 0.877,
       "emphasis": false
     },
     {
       "word": "not",
       "start": 457.809,
       "end": 457.99,
-      "score": 0.749,
+      "score": 0.75,
       "emphasis": false
     },
     {
       "word": "for",
       "start": 458.05,
       "end": 458.17,
-      "score": 0.986,
+      "score": 0.988,
       "emphasis": false
     },
     {
       "word": "decades,",
-      "start": 458.23,
+      "start": 458.25,
       "end": 458.832,
-      "score": 0.867,
+      "score": 0.89,
       "emphasis": false
     },
     {
       "word": "because",
       "start": 459.273,
       "end": 459.533,
-      "score": 0.82,
+      "score": 0.823,
       "emphasis": false
     },
     {
@@ -6389,43 +6389,43 @@
     {
       "word": "average",
       "start": 461.478,
-      "end": 461.778,
-      "score": 0.758,
+      "end": 461.758,
+      "score": 0.732,
       "emphasis": false
     },
     {
       "word": "inflation",
       "start": 461.818,
       "end": 462.4,
-      "score": 0.924,
+      "score": 0.923,
       "emphasis": false
     },
     {
       "word": "compounds",
       "start": 462.5,
       "end": 463.121,
-      "score": 0.738,
+      "score": 0.851,
       "emphasis": false
     },
     {
       "word": "against",
       "start": 463.182,
       "end": 463.502,
-      "score": 0.777,
+      "score": 0.767,
       "emphasis": false
     },
     {
       "word": "you.",
       "start": 463.542,
       "end": 463.723,
-      "score": 0.746,
+      "score": 0.745,
       "emphasis": false
     },
     {
       "word": "Three",
       "start": 464.084,
       "end": 464.364,
-      "score": 0.799,
+      "score": 0.8,
       "emphasis": false
     },
     {
@@ -6439,35 +6439,35 @@
       "word": "hard",
       "start": 464.605,
       "end": 464.886,
-      "score": 0.925,
+      "score": 0.79,
       "emphasis": false
     },
     {
       "word": "assets",
       "start": 465.086,
       "end": 465.427,
-      "score": 0.805,
+      "score": 0.809,
       "emphasis": false
     },
     {
       "word": "exist",
       "start": 465.567,
       "end": 465.908,
-      "score": 0.883,
+      "score": 0.879,
       "emphasis": false
     },
     {
       "word": "precisely",
       "start": 465.968,
       "end": 466.589,
-      "score": 0.793,
+      "score": 0.79,
       "emphasis": false
     },
     {
       "word": "because",
       "start": 466.609,
       "end": 466.97,
-      "score": 0.801,
+      "score": 0.803,
       "emphasis": false
     },
     {
@@ -6488,14 +6488,14 @@
       "word": "exists.",
       "start": 467.772,
       "end": 468.173,
-      "score": 0.619,
+      "score": 0.62,
       "emphasis": false
     },
     {
       "word": "Four",
       "start": 468.153,
       "end": 469.218,
-      "score": 0.608,
+      "score": 0.61,
       "emphasis": false
     },
     {
@@ -6516,42 +6516,42 @@
       "word": "every",
       "start": 469.84,
       "end": 470.041,
-      "score": 0.928,
+      "score": 0.932,
       "emphasis": false
     },
     {
       "word": "monetary",
       "start": 470.142,
       "end": 470.724,
-      "score": 0.776,
+      "score": 0.782,
       "emphasis": false
     },
     {
       "word": "era,",
       "start": 470.764,
       "end": 471.206,
-      "score": 0.874,
+      "score": 0.87,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 471.608,
       "end": 471.688,
-      "score": 0.87,
+      "score": 0.866,
       "emphasis": false
     },
     {
       "word": "winners",
       "start": 471.749,
       "end": 472.09,
-      "score": 0.928,
+      "score": 0.933,
       "emphasis": false
     },
     {
       "word": "were",
       "start": 472.13,
       "end": 472.251,
-      "score": 0.854,
+      "score": 0.862,
       "emphasis": false
     },
     {
@@ -6572,42 +6572,42 @@
       "word": "who",
       "start": 472.813,
       "end": 472.914,
-      "score": 0.938,
+      "score": 0.933,
       "emphasis": false
     },
     {
       "word": "understood",
       "start": 473.054,
       "end": 473.496,
-      "score": 0.754,
+      "score": 0.699,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 473.536,
-      "end": 473.617,
-      "score": 0.624,
+      "end": 473.637,
+      "score": 0.723,
       "emphasis": false
     },
     {
       "word": "system",
       "start": 473.697,
       "end": 474.079,
-      "score": 0.941,
+      "score": 0.94,
       "emphasis": false
     },
     {
       "word": "before",
       "start": 474.139,
       "end": 474.501,
-      "score": 0.805,
+      "score": 0.808,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 474.561,
       "end": 474.621,
-      "score": 0.759,
+      "score": 0.762,
       "emphasis": false
     },
     {
@@ -6628,14 +6628,14 @@
       "word": "now",
       "start": 476.087,
       "end": 476.268,
-      "score": 0.99,
+      "score": 0.993,
       "emphasis": true
     },
     {
       "word": "understand",
       "start": 476.389,
       "end": 476.931,
-      "score": 0.866,
+      "score": 0.863,
       "emphasis": false
     },
     {
@@ -6663,26 +6663,26 @@
       "word": "most.",
       "start": 477.614,
       "end": 478.096,
-      "score": 0.845,
+      "score": 0.794,
       "emphasis": false
     },
     {
       "word": "August",
       "start": 481,
       "end": 481.441,
-      "score": 0.874,
+      "score": 0.873,
       "emphasis": false
     },
     {
       "word": "15,",
       "start": 481.461,
-      "end": 482.003,
-      "score": 0.86,
+      "end": 481.722,
+      "score": 0.867,
       "emphasis": true
     },
     {
       "word": "1971",
-      "start": 482.023,
+      "start": 481.742,
       "end": 483.246,
       "score": 0.829,
       "emphasis": true
@@ -6705,7 +6705,7 @@
       "word": "Sunday.",
       "start": 483.968,
       "end": 484.409,
-      "score": 0.863,
+      "score": 0.847,
       "emphasis": false
     },
     {
@@ -6717,37 +6717,37 @@
     },
     {
       "word": "markets",
-      "start": 485.151,
+      "start": 485.171,
       "end": 485.612,
-      "score": 0.81,
+      "score": 0.838,
       "emphasis": false
     },
     {
       "word": "opened",
       "start": 485.793,
       "end": 486.054,
-      "score": 0.817,
+      "score": 0.821,
       "emphasis": false
     },
     {
       "word": "Monday",
       "start": 486.154,
       "end": 486.495,
-      "score": 0.789,
+      "score": 0.791,
       "emphasis": false
     },
     {
       "word": "morning",
       "start": 486.575,
       "end": 486.956,
-      "score": 0.896,
+      "score": 0.893,
       "emphasis": false
     },
     {
       "word": "to",
       "start": 487.016,
       "end": 487.137,
-      "score": 0.99,
+      "score": 0.988,
       "emphasis": false
     },
     {
@@ -6768,14 +6768,14 @@
       "word": "where",
       "start": 487.658,
       "end": 487.818,
-      "score": 0.868,
+      "score": 0.867,
       "emphasis": false
     },
     {
       "word": "money",
       "start": 487.878,
       "end": 488.119,
-      "score": 0.755,
+      "score": 0.754,
       "emphasis": false
     },
     {
@@ -6789,28 +6789,28 @@
       "word": "made",
       "start": 488.38,
       "end": 488.58,
-      "score": 0.833,
+      "score": 0.836,
       "emphasis": false
     },
     {
       "word": "of",
       "start": 488.62,
       "end": 488.661,
-      "score": 0.962,
+      "score": 0.968,
       "emphasis": false
     },
     {
       "word": "trust,",
       "start": 488.761,
       "end": 489.162,
-      "score": 0.836,
+      "score": 0.835,
       "emphasis": false
     },
     {
       "word": "and",
       "start": 489.282,
       "end": 489.362,
-      "score": 0.745,
+      "score": 0.746,
       "emphasis": false
     },
     {
@@ -6824,7 +6824,7 @@
       "word": "alone.",
       "start": 489.784,
       "end": 490.145,
-      "score": 0.929,
+      "score": 0.917,
       "emphasis": false
     },
     {
@@ -6838,7 +6838,7 @@
       "word": "live",
       "start": 490.927,
       "end": 491.147,
-      "score": 0.902,
+      "score": 0.905,
       "emphasis": false
     },
     {
@@ -6852,7 +6852,7 @@
       "word": "that",
       "start": 491.308,
       "end": 491.468,
-      "score": 0.856,
+      "score": 0.854,
       "emphasis": false
     },
     {
@@ -6880,28 +6880,28 @@
       "word": "to",
       "start": 492.832,
       "end": 492.892,
-      "score": 0.814,
+      "score": 0.828,
       "emphasis": false
     },
     {
       "word": "know",
       "start": 492.952,
       "end": 493.093,
-      "score": 0.806,
+      "score": 0.781,
       "emphasis": false
     },
     {
       "word": "how",
       "start": 493.173,
       "end": 493.333,
-      "score": 0.994,
+      "score": 0.993,
       "emphasis": false
     },
     {
       "word": "it",
       "start": 493.433,
       "end": 493.494,
-      "score": 0.975,
+      "score": 0.974,
       "emphasis": false
     },
     {
@@ -6915,42 +6915,42 @@
       "word": "This",
       "start": 494.015,
       "end": 494.677,
-      "score": 0.956,
+      "score": 0.955,
       "emphasis": false
     },
     {
       "word": "was",
       "start": 494.757,
       "end": 494.897,
-      "score": 0.995,
+      "score": 0.996,
       "emphasis": false
     },
     {
       "word": "Ledger",
       "start": 494.977,
       "end": 495.318,
-      "score": 0.755,
+      "score": 0.766,
       "emphasis": false
     },
     {
       "word": "Files",
       "start": 495.418,
       "end": 495.879,
-      "score": 0.86,
+      "score": 0.855,
       "emphasis": false
     },
     {
       "word": "Number",
       "start": 495.939,
       "end": 496.18,
-      "score": 0.961,
+      "score": 0.858,
       "emphasis": false
     },
     {
       "word": "One",
       "start": 496.38,
       "end": 496.501,
-      "score": 0.726,
+      "score": 0.711,
       "emphasis": false
     },
     {
@@ -6964,21 +6964,21 @@
       "word": "The",
       "start": 496.681,
       "end": 496.781,
-      "score": 0.826,
+      "score": 0.822,
       "emphasis": false
     },
     {
       "word": "Gold",
       "start": 496.842,
       "end": 497.122,
-      "score": 0.835,
+      "score": 0.836,
       "emphasis": false
     },
     {
       "word": "Window.",
       "start": 497.202,
       "end": 497.603,
-      "score": 0.957,
+      "score": 0.959,
       "emphasis": false
     },
     {
@@ -6992,35 +6992,35 @@
       "word": "you",
       "start": 498.205,
       "end": 498.305,
-      "score": 0.999,
+      "score": 0.998,
       "emphasis": false
     },
     {
       "word": "want",
       "start": 498.345,
       "end": 498.545,
-      "score": 0.754,
+      "score": 0.753,
       "emphasis": false
     },
     {
       "word": "the",
       "start": 498.586,
       "end": 498.666,
-      "score": 0.993,
+      "score": 0.994,
       "emphasis": false
     },
     {
       "word": "full",
       "start": 498.726,
       "end": 498.926,
-      "score": 0.829,
+      "score": 0.828,
       "emphasis": false
     },
     {
       "word": "series,",
       "start": 499.007,
       "end": 499.468,
-      "score": 0.861,
+      "score": 0.865,
       "emphasis": false
     },
     {
@@ -7034,14 +7034,14 @@
       "word": "Next",
       "start": 500.69,
       "end": 500.891,
-      "score": 0.844,
+      "score": 0.845,
       "emphasis": false
     },
     {
       "word": "time",
       "start": 500.991,
       "end": 501.292,
-      "score": 0.748,
+      "score": 0.745,
       "emphasis": false
     },
     {
@@ -7055,28 +7055,28 @@
       "word": "the",
       "start": 501.372,
       "end": 501.452,
-      "score": 0.875,
+      "score": 0.882,
       "emphasis": false
     },
     {
       "word": "machine",
       "start": 501.512,
       "end": 501.993,
-      "score": 0.896,
+      "score": 0.822,
       "emphasis": false
     },
     {
       "word": "that",
       "start": 502.054,
       "end": 502.174,
-      "score": 0.946,
+      "score": 0.956,
       "emphasis": false
     },
     {
       "word": "makes",
       "start": 502.234,
       "end": 502.455,
-      "score": 0.94,
+      "score": 0.939,
       "emphasis": false
     },
     {
@@ -7090,7 +7090,7 @@
       "word": "out",
       "start": 502.875,
       "end": 502.976,
-      "score": 0.935,
+      "score": 0.916,
       "emphasis": false
     },
     {
@@ -7104,14 +7104,14 @@
       "word": "nothing.",
       "start": 503.076,
       "end": 503.457,
-      "score": 0.777,
+      "score": 0.774,
       "emphasis": false
     },
     {
       "word": "Your",
       "start": 503.898,
       "end": 504.098,
-      "score": 0.82,
+      "score": 0.823,
       "emphasis": false
     },
     {
@@ -7137,65 +7137,65 @@
     },
     {
       "word": "window",
-      "start": 505.461,
+      "start": 505.482,
       "end": 505.782,
-      "score": 0.86,
+      "score": 0.902,
       "emphasis": false
     },
     {
       "word": "closed",
       "start": 505.902,
       "end": 506.344,
-      "score": 0.905,
+      "score": 0.869,
       "emphasis": false
     },
     {
       "word": "in",
       "start": 506.424,
       "end": 506.504,
-      "score": 0.959,
+      "score": 0.958,
       "emphasis": false
     },
     {
       "word": "1971.",
       "start": 506.524,
       "end": 508.308,
-      "score": 0.785,
+      "score": 0.793,
       "emphasis": true
     },
     {
       "word": "The",
       "start": 508.288,
       "end": 508.733,
-      "score": 0.911,
+      "score": 0.906,
       "emphasis": false
     },
     {
       "word": "trust",
       "start": 508.794,
       "end": 509.098,
-      "score": 0.875,
+      "score": 0.862,
       "emphasis": false
     },
     {
       "word": "window",
       "start": 509.138,
       "end": 509.482,
-      "score": 0.918,
+      "score": 0.92,
       "emphasis": false
     },
     {
       "word": "is",
       "start": 509.503,
       "end": 509.665,
-      "score": 0.761,
+      "score": 0.768,
       "emphasis": false
     },
     {
       "word": "still",
       "start": 509.705,
       "end": 509.948,
-      "score": 0.782,
+      "score": 0.786,
       "emphasis": false
     },
     {
@@ -7209,21 +7209,21 @@
       "word": "Look",
       "start": 510.839,
       "end": 511.041,
-      "score": 0.968,
+      "score": 0.958,
       "emphasis": false
     },
     {
       "word": "after",
       "start": 511.203,
       "end": 511.466,
-      "score": 0.929,
+      "score": 0.816,
       "emphasis": false
     },
     {
       "word": "it.",
       "start": 511.547,
       "end": 511.709,
-      "score": 0.834,
+      "score": 0.859,
       "emphasis": false
     }
   ],
@@ -7240,8 +7240,8 @@
   "htmlOmitted": true,
   "htmlBytes": 44665,
   "status": "rendered",
-  "renderedAt": "2026-12-11T13:59:29.551Z",
-  "runId": 48785666065,
+  "renderedAt": "2026-12-11T14:26:07.013Z",
+  "runId": 48790025290,
   "release": {
     "tag": "rk-gw-doc-goldwindow",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-doc-goldwindow",
@@ -7263,7 +7263,7 @@
       "durationSeconds": 582,
       "expectedSeconds": 582,
       "durationDrift": 0,
-      "sizeBytes": 32804631,
+      "sizeBytes": 32800819,
       "codec": "h264",
       "width": 1920,
       "height": 1080,
@@ -7277,13 +7277,13 @@
       "audioDuration": 582,
       "avSyncDrift": 0,
       "identicalFramesPct": 83.7,
-      "frozenPct": 33.7,
+      "frozenPct": 33.8,
       "maxStaticRunSec": 69.77,
       "sceneStaticPct": 90.7,
       "maxSceneStaticRunSec": 100.93,
       "blackPct": 1.9,
       "sampledFrames": 17460,
-      "audioPeakDb": -0.83652,
+      "audioPeakDb": 5.203381,
       "audioClipped": 0,
       "contactSheet": "contact-sheet.jpg"
     }
