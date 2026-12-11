@@ -1,11 +1,9 @@
 {
   "id": "gw-r07-temporarily-04",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T11:50:43.732Z",
-  "note": "html job",
-  "durationSeconds": 34,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T11:50:56.956Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 317,
+  "seconds": 13
 }
