@@ -1,10 +1,10 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T15:30:18.335Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 33,
-  "seconds": 294,
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T15:30:22.311Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 19,
+  "seconds": 298,
   "runId": "48813030241"
 }
