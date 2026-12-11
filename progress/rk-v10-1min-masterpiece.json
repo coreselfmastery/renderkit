@@ -1,10 +1,10 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T15:30:10.402Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 39,
-  "seconds": 286,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T15:30:18.335Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 33,
+  "seconds": 294,
   "runId": "48813030241"
 }
