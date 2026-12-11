@@ -1,7 +1,43 @@
 {
   "id": "rk-v9r-10-paleblue",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48700077641",
-  "updatedAt": "2026-12-11T02:41:42.197Z"
+  "updatedAt": "2026-12-11T02:47:31.770Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/rk-v9r-10-paleblue.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/rk-v9r-10-paleblue.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/rk-v9r-10-paleblue-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-10-paleblue/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-10-paleblue",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5101197,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 28.4,
+      "frozenPct": 13.1,
+      "maxStaticRunSec": 1.63,
+      "blackPct": 9.2,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
