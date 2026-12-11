@@ -1,7 +1,9 @@
 {
   "id": "gw-r06-cash-erodes-04",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:48.362Z"
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:16:57.599Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 390,
+  "seconds": 16
 }
