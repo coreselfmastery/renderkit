@@ -1,9 +1,9 @@
 {
   "id": "gw-r04-camp-david",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T13:21:10.216Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 34,
-  "seconds": 303
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T13:21:15.650Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 20,
+  "seconds": 308
 }
