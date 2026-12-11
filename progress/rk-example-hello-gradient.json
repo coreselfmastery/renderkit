@@ -1,8 +1,8 @@
 {
   "id": "rk-example-hello-gradient",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T13:17:07.066Z",
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T14:26:42.250Z",
   "framesDone": 1,
   "framesTotal": 180,
   "minutesRendered": 0.01,
