@@ -75,7 +75,7 @@ The farm is the quality engine for AI media: **best-per-license models researche
 
 | Modality | Model | License | Why it wins on T4 x2 |
 |---|---|---|---|
-| Image | **Z-Image-Turbo** (Tongyi-MAI, 6B S3-DiT) | Apache-2.0 | Top-ranked open image model, 8-step distilled turbo, EN/CN text-in-image, fits 16 GB — loaded with `device_map="balanced"` across both T4s; bf16 retry + **SDXL** auto-fallback |
+| Image | **SDXL Base 1.0** (Stability AI) — v10 default | Open RAIL++-M | **T4-verified end-to-end**: exact 1920×1080 frames in ~78 s on Kaggle T4 x2 with vae tiling, zero failures · **Z-Image-Turbo** (Apache-2.0, 6B DiT) is opt-in `model:"zimage-turbo"` — its full-size inference needs 16–20 GB, so on a 14.6 GB T4 it runs bf16+cpu-offload at a capped canvas, upscaled to your exact W×H |
 | SFX | **MMAudio large_44k_v2** (CVPR 2025) | MIT | Best open text-to-audio: 44.1 kHz, ~2 GB weights, seconds per effect, one process per GPU |
 | BGM | **ACE-Step v1.5 turbo** (2B DiT + 0.6B LM) | MIT + open weights | Strongest open music model: minutes-long instrumental beds or full songs at 8 steps, <4 GB, isolated uv env |
 | Voice | **ZONOS3-Mini** (0.9B MoE) | Apache-2.0 | Best permissive zero-shot voice cloning from a 5-10 s reference clip; **Kokoro-82M** remains the default 54-voice TTS on the CPU runner |

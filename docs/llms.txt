@@ -86,10 +86,12 @@ failure every task degrades to keyless paths (pollinations images / synth SFX
 / synth BGM beds / Kokoro voice) and the job ALWAYS renders — the farm only
 ever upgrades quality.
 
-- IMAGE — Z-Image-Turbo (Tongyi-MAI, Apache-2.0, 6B S3-DiT, 8-step turbo,
-  best-ranked open image model, EN/CN text-in-image) loaded fp16 with
-  device_map=balanced across BOTH T4s; per-image bf16 retry on fp16
-  instability; auto-drop to SDXL Base (Open RAIL) if Z-Image cannot load.
+- IMAGE — SDXL Base 1.0 (Stability AI, Open RAIL++, ~7 GB fp16) is the v10
+  farm DEFAULT: verified end-to-end on Kaggle T4 x2 at exact 1920x1080 in ~78s
+  per frame with vae tiling. Z-Image-Turbo (Tongyi-MAI, Apache-2.0, 6B DiT,
+  8-step turbo) is available as an explicit opt-in (model: "zimage-turbo"):
+  its 6B DiT needs 16-20 GB for full-size inference, so on a 14.6 GB T4 it
+  runs bf16 + cpu-offload at a capped canvas and upscales to your exact WxH.
   * assets[].url: "ai:<prompt>"                       -> Z-Image-Turbo asset
   * layers[].src: "ai:<prompt>"                       -> Z-Image-Turbo layer
   * timeline image track gen: { prompt, w, h, seed, engine: "kaggle" }

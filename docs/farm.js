@@ -10,12 +10,12 @@
 /* eslint-disable no-unused-vars */
 const RK_FARM_MODELS = {
   image: [
-    { id: 'zimage-turbo', name: 'Z-Image-Turbo', vendor: 'Alibaba Tongyi-MAI', license: 'Apache-2.0',
-      vram: '6B DiT · fits 16 GB T4 · 8-step turbo', flag: 'DEFAULT',
-      why: 'Top-ranked open image model of 2026 — photoreal, EN/CN text-in-image, 8 NFEs (fast even on T4). Loaded with device_map=balanced across BOTH T4s; per-image bf16 retry + SDXL fallback built in.' },
     { id: 'sdxl', name: 'SDXL Base 1.0', vendor: 'Stability AI', license: 'Open RAIL++-M',
-      vram: '3.5B · ~7 GB fp16 · T4 proven', flag: 'AUTO-FALLBACK',
-      why: 'The most reliable T4 image model ever shipped — the farm drops here automatically if Z-Image cannot load.' }
+      vram: '3.5B · ~7 GB fp16 · 16 GB T4 proven', flag: 'DEFAULT (v10)',
+      why: 'The most reliable T4 image model ever shipped — v10 verified END-TO-END on Kaggle T4 x2: real 1920x1080 frames in ~78s with vae tiling, zero failures. Farm default since the 6B Z-Image DiT proved to need 16-20 GB for full-size inference (a T4 offers 14.6).' },
+    { id: 'zimage-turbo', name: 'Z-Image-Turbo', vendor: 'Alibaba Tongyi-MAI', license: 'Apache-2.0',
+      vram: '6B DiT · 16-20 GB full-size · OPT-IN', flag: 'OPT-IN (capped)',
+      why: 'Top-ranked open image model of 2026 — photoreal, EN/CN text-in-image, 8 NFEs. On a 14.6 GB T4 it runs as an explicit opt-in (model: "zimage-turbo") with bf16 + cpu-offload at a capped canvas, then upscales to your exact WxH. Shines on bigger GPUs.' }
   ],
   sfx: [
     { id: 'mmaudio', name: 'MMAudio large_44k_v2', vendor: 'HK Chengrex · CVPR 2025', license: 'MIT (code + weights)',
