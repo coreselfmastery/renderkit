@@ -1,9 +1,14 @@
 {
   "id": "gw-logo-01",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T13:16:20.181Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T13:16:25.653Z",
   "note": "publishing graphic release",
   "etaSec": 0,
-  "seconds": 5
+  "seconds": 5,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01/gw-logo-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01/gw-logo-01.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-logo-01"
 }
