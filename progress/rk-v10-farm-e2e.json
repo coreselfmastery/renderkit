@@ -1,8 +1,9 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-11T08:42:18.072Z",
-  "note": "Kaggle farm armed: API token KGAT_88ab6…",
-  "seconds": 2
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T08:42:32.959Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 394,
+  "seconds": 16
 }
