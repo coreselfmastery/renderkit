@@ -1,11 +1,11 @@
 {
   "id": "gw-r04-camp-david-02",
   "stage": "capture",
-  "percent": 27,
-  "updatedAt": "2026-12-11T11:33:01.456Z",
-  "framesDone": 235,
+  "percent": 34,
+  "updatedAt": "2026-12-11T11:33:26.717Z",
+  "framesDone": 365,
   "framesTotal": 1320,
-  "minutesRendered": 0.18,
-  "etaSec": 207,
-  "seconds": 77
+  "minutesRendered": 0.28,
+  "etaSec": 198,
+  "seconds": 102
 }
