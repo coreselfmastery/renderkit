@@ -1,11 +1,10 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T15:07:13.399Z",
-  "framesTotal": 576,
-  "note": "Chromium frame capture",
-  "etaSec": 1308,
-  "seconds": 231,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:07:23.078Z",
+  "note": "preflight: page errors — Failed to load resource: the server responded with a status of 402 ()",
+  "etaSec": 0,
+  "seconds": 241,
   "runId": "48808853496"
 }
