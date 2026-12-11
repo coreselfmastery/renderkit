@@ -1,0 +1,1134 @@
+{
+  "id": "rk-v9r-30-exception",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 20/20 — THE EXCEPTION · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "THE EXCEPTION"
+    }
+  },
+  "duration": 16,
+  "seed": 930,
+  "background": "#04060a",
+  "script": "Mars. Venus. Jupiter. Every planet we can see is named after a god. Except one. Ours is simply called Earth — the ground beneath us. As far as we know, it is also the only planet with life on it. We are the exception. Take care of it.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "mars venus and jupiter glowing in dark space, planetary lineup, cinematic vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 400
+      },
+      {
+        "id": "broll2",
+        "prompt": "the blue earth rising above the grey lunar horizon, earthrise, nasa photography style",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 401
+      },
+      {
+        "id": "broll3",
+        "prompt": "lone person standing on a cliff edge at sunrise looking at a glowing horizon, backlit, emotional cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 402
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "EVERY PLANET IS NAMED AFTER A GOD",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "GOD"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#93c5fd",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "EARTH · SIMPLY, THE GROUND",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#93c5fd",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE EXCEPTION · PROTECT IT",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/kokoro-kokoro-am-michael-mars-venus-jupiter-every-plane-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_michael",
+        "__script": "Mars. Venus. Jupiter. Every planet we can see is named after a god. Except one. Ours is simply called Earth — the ground beneath us. As far as we know, it is also the only planet with life on it. We are the exception. Take care of it.",
+        "__speechLang": "en",
+        "__duration": 16.405
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-30-exception/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#93c5fd"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-30-exception.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/mars%20venus%20and%20jupiter%20glowing%20in%20dark%20space%2C%20planetary%20lineup%2C%20cinematic%20vertical%20composition?width=1080&height=1920&seed=400&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/the%20blue%20earth%20rising%20above%20the%20grey%20lunar%20horizon%2C%20earthrise%2C%20nasa%20photography%20style?width=1080&height=1920&seed=401&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/lone%20person%20standing%20on%20a%20cliff%20edge%20at%20sunrise%20looking%20at%20a%20glowing%20horizon%2C%20backlit%2C%20emotional%20cinematic?width=1080&height=1920&seed=402&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Mars.",
+      "start": 0.5,
+      "end": 1.081,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "Venus.",
+      "start": 1.242,
+      "end": 1.643,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "Jupiter.",
+      "start": 1.924,
+      "end": 2.405,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 2.966,
+      "end": 3.147,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 3.227,
+      "end": 3.568,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "we",
+      "start": 3.608,
+      "end": 3.708,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 3.768,
+      "end": 3.909,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "see",
+      "start": 3.989,
+      "end": 4.209,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 4.31,
+      "end": 4.37,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "named",
+      "start": 4.45,
+      "end": 4.711,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "after",
+      "start": 4.791,
+      "end": 5.012,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 5.032,
+      "end": 5.072,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "god.",
+      "start": 5.152,
+      "end": 5.553,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "Except",
+      "start": 5.753,
+      "end": 6.074,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "one.",
+      "start": 6.315,
+      "end": 6.455,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "Ours",
+      "start": 7.177,
+      "end": 7.418,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 7.438,
+      "end": 7.578,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "simply",
+      "start": 7.618,
+      "end": 7.899,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "called",
+      "start": 7.979,
+      "end": 8.26,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 8.3,
+      "end": 8.681,
+      "score": 0.515,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 8.701,
+      "end": 8.741,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.781,
+      "end": 8.881,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "ground",
+      "start": 8.921,
+      "end": 9.282,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "beneath",
+      "start": 9.363,
+      "end": 9.683,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "us.",
+      "start": 9.844,
+      "end": 9.944,
+      "score": 0.687,
+      "emphasis": false
+    },
+    {
+      "word": "As",
+      "start": 10.526,
+      "end": 10.586,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "far",
+      "start": 10.646,
+      "end": 10.887,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "as",
+      "start": 10.947,
+      "end": 11.007,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "we",
+      "start": 11.067,
+      "end": 11.147,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "know,",
+      "start": 11.187,
+      "end": 11.408,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 11.468,
+      "end": 11.608,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 11.669,
+      "end": 11.729,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "also",
+      "start": 11.889,
+      "end": 12.15,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.19,
+      "end": 12.33,
+      "score": 0.562,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 12.471,
+      "end": 12.671,
+      "score": 0.936,
+      "emphasis": true
+    },
+    {
+      "word": "planet",
+      "start": 12.751,
+      "end": 13.152,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 13.212,
+      "end": 13.333,
+      "score": 0.843,
+      "emphasis": false
+    },
+    {
+      "word": "life",
+      "start": 13.373,
+      "end": 13.694,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 13.834,
+      "end": 13.914,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 13.974,
+      "end": 14.035,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "We",
+      "start": 14.496,
+      "end": 14.636,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 14.736,
+      "end": 14.817,
+      "score": 0.719,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.877,
+      "end": 14.957,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "exception.",
+      "start": 15.057,
+      "end": 15.799,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "Take",
+      "start": 15.779,
+      "end": 16.229,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "care",
+      "start": 16.311,
+      "end": 16.577,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 16.659,
+      "end": 16.7,
+      "score": 0.968,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 16.782,
+      "end": 16.925,
+      "score": 0.758,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 3.147,
+      "text": "Mars. Venus. Jupiter. Every",
+      "words": [
+        {
+          "word": "Mars.",
+          "start": 0.5,
+          "end": 1.081,
+          "score": 0.793,
+          "emphasis": false
+        },
+        {
+          "word": "Venus.",
+          "start": 1.242,
+          "end": 1.643,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "Jupiter.",
+          "start": 1.924,
+          "end": 2.405,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 2.966,
+          "end": 3.147,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.227,
+      "end": 4.209,
+      "text": "planet we can see",
+      "words": [
+        {
+          "word": "planet",
+          "start": 3.227,
+          "end": 3.568,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "we",
+          "start": 3.608,
+          "end": 3.708,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 3.768,
+          "end": 3.909,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "see",
+          "start": 3.989,
+          "end": 4.209,
+          "score": 0.903,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.31,
+      "end": 5.072,
+      "text": "is named after a",
+      "words": [
+        {
+          "word": "is",
+          "start": 4.31,
+          "end": 4.37,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "named",
+          "start": 4.45,
+          "end": 4.711,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "after",
+          "start": 4.791,
+          "end": 5.012,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 5.032,
+          "end": 5.072,
+          "score": 0.992,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.152,
+      "end": 7.418,
+      "text": "god. Except one. Ours",
+      "words": [
+        {
+          "word": "god.",
+          "start": 5.152,
+          "end": 5.553,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "Except",
+          "start": 5.753,
+          "end": 6.074,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "one.",
+          "start": 6.315,
+          "end": 6.455,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "Ours",
+          "start": 7.177,
+          "end": 7.418,
+          "score": 0.898,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.438,
+      "end": 8.681,
+      "text": "is simply called Earth",
+      "words": [
+        {
+          "word": "is",
+          "start": 7.438,
+          "end": 7.578,
+          "score": 0.782,
+          "emphasis": false
+        },
+        {
+          "word": "simply",
+          "start": 7.618,
+          "end": 7.899,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "called",
+          "start": 7.979,
+          "end": 8.26,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 8.3,
+          "end": 8.681,
+          "score": 0.515,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.701,
+      "end": 9.683,
+      "text": "— the ground beneath",
+      "words": [
+        {
+          "word": "—",
+          "start": 8.701,
+          "end": 8.741,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.781,
+          "end": 8.881,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "ground",
+          "start": 8.921,
+          "end": 9.282,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "beneath",
+          "start": 9.363,
+          "end": 9.683,
+          "score": 0.899,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.844,
+      "end": 11.007,
+      "text": "us. As far as",
+      "words": [
+        {
+          "word": "us.",
+          "start": 9.844,
+          "end": 9.944,
+          "score": 0.687,
+          "emphasis": false
+        },
+        {
+          "word": "As",
+          "start": 10.526,
+          "end": 10.586,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "far",
+          "start": 10.646,
+          "end": 10.887,
+          "score": 0.837,
+          "emphasis": false
+        },
+        {
+          "word": "as",
+          "start": 10.947,
+          "end": 11.007,
+          "score": 0.994,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.067,
+      "end": 11.729,
+      "text": "we know, it is",
+      "words": [
+        {
+          "word": "we",
+          "start": 11.067,
+          "end": 11.147,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "know,",
+          "start": 11.187,
+          "end": 11.408,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 11.468,
+          "end": 11.608,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 11.669,
+          "end": 11.729,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.889,
+      "end": 13.152,
+      "text": "also the only planet",
+      "words": [
+        {
+          "word": "also",
+          "start": 11.889,
+          "end": 12.15,
+          "score": 0.885,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.19,
+          "end": 12.33,
+          "score": 0.562,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 12.471,
+          "end": 12.671,
+          "score": 0.936,
+          "emphasis": true
+        },
+        {
+          "word": "planet",
+          "start": 12.751,
+          "end": 13.152,
+          "score": 0.814,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.212,
+      "end": 14.035,
+      "text": "with life on it.",
+      "words": [
+        {
+          "word": "with",
+          "start": 13.212,
+          "end": 13.333,
+          "score": 0.843,
+          "emphasis": false
+        },
+        {
+          "word": "life",
+          "start": 13.373,
+          "end": 13.694,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 13.834,
+          "end": 13.914,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 13.974,
+          "end": 14.035,
+          "score": 0.95,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.496,
+      "end": 15.799,
+      "text": "We are the exception.",
+      "words": [
+        {
+          "word": "We",
+          "start": 14.496,
+          "end": 14.636,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 14.736,
+          "end": 14.817,
+          "score": 0.719,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.877,
+          "end": 14.957,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "exception.",
+          "start": 15.057,
+          "end": 15.799,
+          "score": 0.897,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.779,
+      "end": 16.925,
+      "text": "Take care of it.",
+      "words": [
+        {
+          "word": "Take",
+          "start": 15.779,
+          "end": 16.229,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "care",
+          "start": 16.311,
+          "end": 16.577,
+          "score": 0.774,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 16.659,
+          "end": 16.7,
+          "score": 0.968,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 16.782,
+          "end": 16.925,
+          "score": 0.758,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 48,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 238415,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:45:24.146Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-30-exception",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-30-exception",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 6687710,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.7,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.6,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
