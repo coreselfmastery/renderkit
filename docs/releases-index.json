@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T15:32:34.189Z",
-  "count": 163,
+  "generatedAt": "2026-12-11T16:39:24.225Z",
+  "count": 164,
   "releases": [
     {
       "tag_name": "rk-rk-v9r-30-exception",
@@ -1079,6 +1079,32 @@
           "name": "viral-2.jpg",
           "size": 307560,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-v12-finance-reel-30s",
+      "name": "renderkit · The $10/Day Millionaire — v12 quality-gate 30s finance reel (9:16, rendered thro",
+      "published_at": "2026-12-11T16:38:32Z",
+      "created_at": "2026-12-11T16:38:30Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v12-finance-reel-30s",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 258657,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v12-finance-reel-30s/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-v12-finance-reel-30s-poster.jpg",
+          "size": 18227,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v12-finance-reel-30s/rk-v12-finance-reel-30s-poster.jpg"
+        },
+        {
+          "name": "rk-v12-finance-reel-30s.mp4",
+          "size": 9493661,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v12-finance-reel-30s/rk-v12-finance-reel-30s.mp4"
         }
       ]
     },
