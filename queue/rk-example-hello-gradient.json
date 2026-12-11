@@ -1,0 +1,45 @@
+{
+  "id": "rk-example-hello-gradient",
+  "createdAt": "2026-12-11T10:28:15.724Z",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "duration": 6,
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  html,body{margin:0;height:100%;overflow:hidden;background:#05060a;font-family:Arial,Helvetica,sans-serif}\n  .bg{position:absolute;inset:-12%;background:\n      radial-gradient(60% 60% at 20% 30%, #ff5c8a 0%, transparent 60%),\n      radial-gradient(50% 50% at 80% 20%, #7c5cff 0%, transparent 60%),\n      radial-gradient(60% 60% at 60% 85%, #22d3a7 0%, transparent 60%);\n      filter:blur(24px);\n      animation:drift 6s ease-in-out infinite alternate}\n  @keyframes drift{from{transform:translateX(-4%) rotate(-2deg) scale(1)}to{transform:translateX(4%) rotate(2deg) scale(1.08)}}\n  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff}\n  h1{font-size:96px;margin:0 0 12px;letter-spacing:-2px;text-shadow:0 10px 40px rgba(0,0,0,.5)}\n  p{font-size:28px;opacity:.85;margin:0}\n  .bar{width:420px;height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin:28px auto 0;overflow:hidden}\n  .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px}\n</style>\n</head>\n<body>\n  <div class=\"bg\"></div>\n  <div class=\"card\">\n    <h1>RenderKit</h1>\n    <p id=\"t\">template-free rendering</p>\n    <div class=\"bar\"><i id=\"fill\"></i></div>\n  </div>\n<script>\n  var dur = (window.renderkit && window.renderkit.duration) || 6;\n  var fill = document.getElementById('fill');\n  var t = document.getElementById('t');\n  function loop() {\n    var p = Math.min(1, (window.renderkit ? window.renderkit.time() : performance.now() / 1000) / dur);\n    fill.style.width = (p * 100).toFixed(2) + '%';\n    t.textContent = (p * dur).toFixed(1) + 's / ' + dur + 's';\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n</script>\n</body>\n</html>",
+  "background": "#05060a",
+  "script": "RenderKit renders any HTML you give it. Six seconds. No templates. Just code.",
+  "notes": "Example 1 — pure HTML/CSS/JS animation (no external assets), with burned-in captions",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.2,
+      "text": "RenderKit renders any HTML you give it."
+    },
+    {
+      "start": 2.4,
+      "end": 4.2,
+      "text": "CSS animations, canvas, WebGL, timers — all virtualized."
+    },
+    {
+      "start": 4.4,
+      "end": 5.9,
+      "text": "Six seconds. No templates. Just code."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  }
+}
