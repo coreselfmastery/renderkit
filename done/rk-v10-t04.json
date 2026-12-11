@@ -1,0 +1,2253 @@
+{
+  "id": "rk-v10-t04",
+  "notes": "v10 batch · DEEP OCEAN secrets (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 10,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "DEEP OCEAN secrets"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 130,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 131,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 132,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 133,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 134,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the deep ocean, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 135,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "DEEP OCEAN secrets",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/kokoro-kokoro-af-heart-we-have-mapped-more-of-mars-than-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "We have mapped more of Mars than of our own ocean floor, and the deep sea is stranger than any alien world we imagine. Below two hundred meters, sunlight is gone forever. Eighty percent of the ocean has never seen light, never met a human, never been photographed. Pressure down there would fold a submarine like paper. Yet life thrives: glowing hunters, immortal jellyfish, vents boiling with chemistry older than eyes. Every dive finds species that are entirely new to science. The lesson is simple. The unknown is not far away in space. It is right here, under the waves, waiting. Explore the planet you live on first.",
+        "__speechLang": "en",
+        "__duration": 39.021
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/kokoro-kokoro-af-heart-we-have-mapped-more-of-mars-than-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "We have mapped more of Mars than of our own ocean floor, and the deep sea is stranger than any alien world we imagine. Below two hundred meters, sunlight is gone forever. Eighty percent of the ocean has never seen light, never met a human, never been photographed. Pressure down there would fold a submarine like paper. Yet life thrives: glowing hunters, immortal jellyfish, vents boiling with chemistry older than eyes. Every dive finds species that are entirely new to science. The lesson is simple. The unknown is not far away in space. It is right here, under the waves, waiting. Explore the planet you live on first.",
+        "__speechLang": "en",
+        "__duration": 39.021
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t04/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t04.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "We",
+      "start": 0.2,
+      "end": 0.3,
+      "score": 0.462,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 0.34,
+      "end": 0.441,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "mapped",
+      "start": 0.501,
+      "end": 0.762,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 0.842,
+      "end": 1.063,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.123,
+      "end": 1.163,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Mars",
+      "start": 1.183,
+      "end": 1.584,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 1.625,
+      "end": 1.785,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.825,
+      "end": 1.865,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "our",
+      "start": 1.925,
+      "end": 2.026,
+      "score": 0.66,
+      "emphasis": false
+    },
+    {
+      "word": "own",
+      "start": 2.146,
+      "end": 2.267,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 2.427,
+      "end": 2.688,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "floor,",
+      "start": 2.748,
+      "end": 3.009,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.49,
+      "end": 3.551,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.591,
+      "end": 3.651,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "deep",
+      "start": 3.711,
+      "end": 3.912,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "sea",
+      "start": 3.972,
+      "end": 4.213,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 4.313,
+      "end": 4.373,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "stranger",
+      "start": 4.453,
+      "end": 4.935,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 4.955,
+      "end": 5.116,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "any",
+      "start": 5.236,
+      "end": 5.376,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "alien",
+      "start": 5.537,
+      "end": 5.898,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "world",
+      "start": 5.938,
+      "end": 6.219,
+      "score": 0.674,
+      "emphasis": false
+    },
+    {
+      "word": "we",
+      "start": 6.279,
+      "end": 6.4,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "imagine.",
+      "start": 6.48,
+      "end": 6.941,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "Below",
+      "start": 7.583,
+      "end": 7.804,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "two",
+      "start": 7.884,
+      "end": 8.025,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 8.105,
+      "end": 8.346,
+      "score": 0.869,
+      "emphasis": true
+    },
+    {
+      "word": "meters,",
+      "start": 8.406,
+      "end": 8.787,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "sunlight",
+      "start": 9.168,
+      "end": 9.61,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 9.71,
+      "end": 9.77,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "gone",
+      "start": 9.831,
+      "end": 10.071,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "forever.",
+      "start": 10.131,
+      "end": 10.954,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "Eighty",
+      "start": 10.934,
+      "end": 11.375,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 11.435,
+      "end": 11.776,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.816,
+      "end": 11.856,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.897,
+      "end": 11.977,
+      "score": 0.274,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 12.117,
+      "end": 12.378,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 12.418,
+      "end": 12.578,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 12.598,
+      "end": 12.839,
+      "score": 0.603,
+      "emphasis": true
+    },
+    {
+      "word": "seen",
+      "start": 12.919,
+      "end": 13.12,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "light,",
+      "start": 13.2,
+      "end": 13.461,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 13.842,
+      "end": 14.042,
+      "score": 0.666,
+      "emphasis": true
+    },
+    {
+      "word": "met",
+      "start": 14.123,
+      "end": 14.243,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 14.283,
+      "end": 14.323,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "human,",
+      "start": 14.343,
+      "end": 14.664,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 14.704,
+      "end": 15.246,
+      "score": 0.765,
+      "emphasis": true
+    },
+    {
+      "word": "been",
+      "start": 15.306,
+      "end": 15.446,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "photographed.",
+      "start": 15.486,
+      "end": 16.148,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "Pressure",
+      "start": 16.429,
+      "end": 16.75,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "down",
+      "start": 16.79,
+      "end": 17.01,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "there",
+      "start": 17.03,
+      "end": 17.191,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "would",
+      "start": 17.231,
+      "end": 17.351,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "fold",
+      "start": 17.391,
+      "end": 17.612,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 17.672,
+      "end": 17.712,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "submarine",
+      "start": 17.752,
+      "end": 18.274,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 18.354,
+      "end": 18.494,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "paper.",
+      "start": 18.574,
+      "end": 20.299,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "Yet",
+      "start": 20.279,
+      "end": 20.439,
+      "score": 0.552,
+      "emphasis": false
+    },
+    {
+      "word": "life",
+      "start": 20.64,
+      "end": 20.72,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "thrives:",
+      "start": 20.74,
+      "end": 20.9,
+      "score": 0.125,
+      "emphasis": false
+    },
+    {
+      "word": "glowing",
+      "start": 20.92,
+      "end": 21.241,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "hunters,",
+      "start": 21.321,
+      "end": 21.742,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "immortal",
+      "start": 22.043,
+      "end": 22.463,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "jellyfish,",
+      "start": 22.544,
+      "end": 23.065,
+      "score": 0.922,
+      "emphasis": false
+    },
+    {
+      "word": "vents",
+      "start": 23.365,
+      "end": 23.626,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "boiling",
+      "start": 23.766,
+      "end": 24.187,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 24.227,
+      "end": 24.327,
+      "score": 0.662,
+      "emphasis": false
+    },
+    {
+      "word": "chemistry",
+      "start": 24.387,
+      "end": 24.928,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "older",
+      "start": 25.129,
+      "end": 25.349,
+      "score": 0.739,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 25.389,
+      "end": 25.51,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "eyes.",
+      "start": 25.53,
+      "end": 25.93,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 26.612,
+      "end": 26.812,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "dive",
+      "start": 26.852,
+      "end": 27.153,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "finds",
+      "start": 27.213,
+      "end": 27.494,
+      "score": 0.607,
+      "emphasis": false
+    },
+    {
+      "word": "species",
+      "start": 27.554,
+      "end": 28.015,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 28.055,
+      "end": 28.215,
+      "score": 0.588,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 28.255,
+      "end": 28.335,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "entirely",
+      "start": 28.395,
+      "end": 29.017,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "new",
+      "start": 29.097,
+      "end": 29.237,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 29.277,
+      "end": 29.357,
+      "score": 0.597,
+      "emphasis": false
+    },
+    {
+      "word": "science.",
+      "start": 29.397,
+      "end": 29.818,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 30.44,
+      "end": 30.52,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "lesson",
+      "start": 30.56,
+      "end": 30.921,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 31.081,
+      "end": 31.141,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "simple.",
+      "start": 31.201,
+      "end": 31.522,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 32.003,
+      "end": 32.103,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "unknown",
+      "start": 32.223,
+      "end": 32.624,
+      "score": 0.76,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 32.744,
+      "end": 32.804,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 32.864,
+      "end": 33.025,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "far",
+      "start": 33.105,
+      "end": 33.285,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "away",
+      "start": 33.365,
+      "end": 33.606,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 33.706,
+      "end": 33.766,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "space.",
+      "start": 33.846,
+      "end": 34.127,
+      "score": 0.367,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 34.107,
+      "end": 34.59,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 34.651,
+      "end": 34.711,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "right",
+      "start": 34.792,
+      "end": 34.993,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "here,",
+      "start": 35.053,
+      "end": 35.234,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "under",
+      "start": 35.496,
+      "end": 35.637,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 35.677,
+      "end": 35.738,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "waves,",
+      "start": 35.818,
+      "end": 36.261,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "waiting.",
+      "start": 36.443,
+      "end": 36.785,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "Explore",
+      "start": 37.349,
+      "end": 37.731,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 37.751,
+      "end": 37.832,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 37.872,
+      "end": 38.174,
+      "score": 0.789,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 38.214,
+      "end": 38.315,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "live",
+      "start": 38.355,
+      "end": 38.496,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 38.577,
+      "end": 38.657,
+      "score": 0.668,
+      "emphasis": false
+    },
+    {
+      "word": "first.",
+      "start": 38.758,
+      "end": 39.241,
+      "score": 0.852,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.063,
+      "text": "We have mapped more",
+      "words": [
+        {
+          "word": "We",
+          "start": 0.2,
+          "end": 0.3,
+          "score": 0.462,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 0.34,
+          "end": 0.441,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "mapped",
+          "start": 0.501,
+          "end": 0.762,
+          "score": 0.938,
+          "emphasis": false
+        },
+        {
+          "word": "more",
+          "start": 0.842,
+          "end": 1.063,
+          "score": 0.839,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.123,
+      "end": 1.865,
+      "text": "of Mars than of",
+      "words": [
+        {
+          "word": "of",
+          "start": 1.123,
+          "end": 1.163,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "Mars",
+          "start": 1.183,
+          "end": 1.584,
+          "score": 0.727,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 1.625,
+          "end": 1.785,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 1.825,
+          "end": 1.865,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.925,
+      "end": 3.009,
+      "text": "our own ocean floor,",
+      "words": [
+        {
+          "word": "our",
+          "start": 1.925,
+          "end": 2.026,
+          "score": 0.66,
+          "emphasis": false
+        },
+        {
+          "word": "own",
+          "start": 2.146,
+          "end": 2.267,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "ocean",
+          "start": 2.427,
+          "end": 2.688,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "floor,",
+          "start": 2.748,
+          "end": 3.009,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.49,
+      "end": 4.213,
+      "text": "and the deep sea",
+      "words": [
+        {
+          "word": "and",
+          "start": 3.49,
+          "end": 3.551,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.591,
+          "end": 3.651,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "deep",
+          "start": 3.711,
+          "end": 3.912,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "sea",
+          "start": 3.972,
+          "end": 4.213,
+          "score": 0.818,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.313,
+      "end": 5.376,
+      "text": "is stranger than any",
+      "words": [
+        {
+          "word": "is",
+          "start": 4.313,
+          "end": 4.373,
+          "score": 0.78,
+          "emphasis": false
+        },
+        {
+          "word": "stranger",
+          "start": 4.453,
+          "end": 4.935,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 4.955,
+          "end": 5.116,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "any",
+          "start": 5.236,
+          "end": 5.376,
+          "score": 0.805,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.537,
+      "end": 6.941,
+      "text": "alien world we imagine.",
+      "words": [
+        {
+          "word": "alien",
+          "start": 5.537,
+          "end": 5.898,
+          "score": 0.962,
+          "emphasis": false
+        },
+        {
+          "word": "world",
+          "start": 5.938,
+          "end": 6.219,
+          "score": 0.674,
+          "emphasis": false
+        },
+        {
+          "word": "we",
+          "start": 6.279,
+          "end": 6.4,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "imagine.",
+          "start": 6.48,
+          "end": 6.941,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.583,
+      "end": 8.787,
+      "text": "Below two hundred meters,",
+      "words": [
+        {
+          "word": "Below",
+          "start": 7.583,
+          "end": 7.804,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "two",
+          "start": 7.884,
+          "end": 8.025,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 8.105,
+          "end": 8.346,
+          "score": 0.869,
+          "emphasis": true
+        },
+        {
+          "word": "meters,",
+          "start": 8.406,
+          "end": 8.787,
+          "score": 0.729,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.168,
+      "end": 10.954,
+      "text": "sunlight is gone forever.",
+      "words": [
+        {
+          "word": "sunlight",
+          "start": 9.168,
+          "end": 9.61,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 9.71,
+          "end": 9.77,
+          "score": 0.74,
+          "emphasis": false
+        },
+        {
+          "word": "gone",
+          "start": 9.831,
+          "end": 10.071,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "forever.",
+          "start": 10.131,
+          "end": 10.954,
+          "score": 0.778,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.934,
+      "end": 11.977,
+      "text": "Eighty percent of the",
+      "words": [
+        {
+          "word": "Eighty",
+          "start": 10.934,
+          "end": 11.375,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 11.435,
+          "end": 11.776,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 11.816,
+          "end": 11.856,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 11.897,
+          "end": 11.977,
+          "score": 0.274,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.117,
+      "end": 13.12,
+      "text": "ocean has never seen",
+      "words": [
+        {
+          "word": "ocean",
+          "start": 12.117,
+          "end": 12.378,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "has",
+          "start": 12.418,
+          "end": 12.578,
+          "score": 0.773,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 12.598,
+          "end": 12.839,
+          "score": 0.603,
+          "emphasis": true
+        },
+        {
+          "word": "seen",
+          "start": 12.919,
+          "end": 13.12,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.2,
+      "end": 14.323,
+      "text": "light, never met a",
+      "words": [
+        {
+          "word": "light,",
+          "start": 13.2,
+          "end": 13.461,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 13.842,
+          "end": 14.042,
+          "score": 0.666,
+          "emphasis": true
+        },
+        {
+          "word": "met",
+          "start": 14.123,
+          "end": 14.243,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 14.283,
+          "end": 14.323,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.343,
+      "end": 16.148,
+      "text": "human, never been photographed.",
+      "words": [
+        {
+          "word": "human,",
+          "start": 14.343,
+          "end": 14.664,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 14.704,
+          "end": 15.246,
+          "score": 0.765,
+          "emphasis": true
+        },
+        {
+          "word": "been",
+          "start": 15.306,
+          "end": 15.446,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "photographed.",
+          "start": 15.486,
+          "end": 16.148,
+          "score": 0.788,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.429,
+      "end": 17.351,
+      "text": "Pressure down there would",
+      "words": [
+        {
+          "word": "Pressure",
+          "start": 16.429,
+          "end": 16.75,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "down",
+          "start": 16.79,
+          "end": 17.01,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "there",
+          "start": 17.03,
+          "end": 17.191,
+          "score": 0.586,
+          "emphasis": false
+        },
+        {
+          "word": "would",
+          "start": 17.231,
+          "end": 17.351,
+          "score": 0.98,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.391,
+      "end": 18.494,
+      "text": "fold a submarine like",
+      "words": [
+        {
+          "word": "fold",
+          "start": 17.391,
+          "end": 17.612,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 17.672,
+          "end": 17.712,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "submarine",
+          "start": 17.752,
+          "end": 18.274,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "like",
+          "start": 18.354,
+          "end": 18.494,
+          "score": 0.8,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.574,
+      "end": 20.9,
+      "text": "paper. Yet life thrives:",
+      "words": [
+        {
+          "word": "paper.",
+          "start": 18.574,
+          "end": 20.299,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "Yet",
+          "start": 20.279,
+          "end": 20.439,
+          "score": 0.552,
+          "emphasis": false
+        },
+        {
+          "word": "life",
+          "start": 20.64,
+          "end": 20.72,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "thrives:",
+          "start": 20.74,
+          "end": 20.9,
+          "score": 0.125,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.92,
+      "end": 23.065,
+      "text": "glowing hunters, immortal jellyfish,",
+      "words": [
+        {
+          "word": "glowing",
+          "start": 20.92,
+          "end": 21.241,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "hunters,",
+          "start": 21.321,
+          "end": 21.742,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "immortal",
+          "start": 22.043,
+          "end": 22.463,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "jellyfish,",
+          "start": 22.544,
+          "end": 23.065,
+          "score": 0.922,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.365,
+      "end": 24.928,
+      "text": "vents boiling with chemistry",
+      "words": [
+        {
+          "word": "vents",
+          "start": 23.365,
+          "end": 23.626,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "boiling",
+          "start": 23.766,
+          "end": 24.187,
+          "score": 0.815,
+          "emphasis": false
+        },
+        {
+          "word": "with",
+          "start": 24.227,
+          "end": 24.327,
+          "score": 0.662,
+          "emphasis": false
+        },
+        {
+          "word": "chemistry",
+          "start": 24.387,
+          "end": 24.928,
+          "score": 0.862,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.129,
+      "end": 26.812,
+      "text": "older than eyes. Every",
+      "words": [
+        {
+          "word": "older",
+          "start": 25.129,
+          "end": 25.349,
+          "score": 0.739,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 25.389,
+          "end": 25.51,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "eyes.",
+          "start": 25.53,
+          "end": 25.93,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 26.612,
+          "end": 26.812,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.852,
+      "end": 28.215,
+      "text": "dive finds species that",
+      "words": [
+        {
+          "word": "dive",
+          "start": 26.852,
+          "end": 27.153,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "finds",
+          "start": 27.213,
+          "end": 27.494,
+          "score": 0.607,
+          "emphasis": false
+        },
+        {
+          "word": "species",
+          "start": 27.554,
+          "end": 28.015,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 28.055,
+          "end": 28.215,
+          "score": 0.588,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.255,
+      "end": 29.357,
+      "text": "are entirely new to",
+      "words": [
+        {
+          "word": "are",
+          "start": 28.255,
+          "end": 28.335,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "entirely",
+          "start": 28.395,
+          "end": 29.017,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "new",
+          "start": 29.097,
+          "end": 29.237,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 29.277,
+          "end": 29.357,
+          "score": 0.597,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.397,
+      "end": 31.141,
+      "text": "science. The lesson is",
+      "words": [
+        {
+          "word": "science.",
+          "start": 29.397,
+          "end": 29.818,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 30.44,
+          "end": 30.52,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "lesson",
+          "start": 30.56,
+          "end": 30.921,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 31.081,
+          "end": 31.141,
+          "score": 0.953,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.201,
+      "end": 32.804,
+      "text": "simple. The unknown is",
+      "words": [
+        {
+          "word": "simple.",
+          "start": 31.201,
+          "end": 31.522,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 32.003,
+          "end": 32.103,
+          "score": 0.864,
+          "emphasis": false
+        },
+        {
+          "word": "unknown",
+          "start": 32.223,
+          "end": 32.624,
+          "score": 0.76,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 32.744,
+          "end": 32.804,
+          "score": 0.751,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.864,
+      "end": 33.766,
+      "text": "not far away in",
+      "words": [
+        {
+          "word": "not",
+          "start": 32.864,
+          "end": 33.025,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "far",
+          "start": 33.105,
+          "end": 33.285,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "away",
+          "start": 33.365,
+          "end": 33.606,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 33.706,
+          "end": 33.766,
+          "score": 0.976,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.846,
+      "end": 34.993,
+      "text": "space. It is right",
+      "words": [
+        {
+          "word": "space.",
+          "start": 33.846,
+          "end": 34.127,
+          "score": 0.367,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 34.107,
+          "end": 34.59,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 34.651,
+          "end": 34.711,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "right",
+          "start": 34.792,
+          "end": 34.993,
+          "score": 0.752,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.053,
+      "end": 36.261,
+      "text": "here, under the waves,",
+      "words": [
+        {
+          "word": "here,",
+          "start": 35.053,
+          "end": 35.234,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "under",
+          "start": 35.496,
+          "end": 35.637,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 35.677,
+          "end": 35.738,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "waves,",
+          "start": 35.818,
+          "end": 36.261,
+          "score": 0.897,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.443,
+      "end": 38.174,
+      "text": "waiting. Explore the planet",
+      "words": [
+        {
+          "word": "waiting.",
+          "start": 36.443,
+          "end": 36.785,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "Explore",
+          "start": 37.349,
+          "end": 37.731,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 37.751,
+          "end": 37.832,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "planet",
+          "start": 37.872,
+          "end": 38.174,
+          "score": 0.789,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.214,
+      "end": 39.241,
+      "text": "you live on first.",
+      "words": [
+        {
+          "word": "you",
+          "start": 38.214,
+          "end": 38.315,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "live",
+          "start": 38.355,
+          "end": 38.496,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 38.577,
+          "end": 38.657,
+          "score": 0.668,
+          "emphasis": false
+        },
+        {
+          "word": "first.",
+          "start": 38.758,
+          "end": 39.241,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 108,
+    "captionCount": 27,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 537003,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T06:13:01.001Z",
+  "runId": 48723956124,
+  "release": {
+    "tag": "rk-rk-v10-t04",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t04",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/rk-v10-t04.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/rk-v10-t04-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/rk-v10-t04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t04/rk-v10-t04-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 25014530,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.8,
+      "frozenPct": 1.5,
+      "maxStaticRunSec": 0.67,
+      "blackPct": 0.3,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
