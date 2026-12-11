@@ -1,0 +1,13 @@
+{
+  "id": "x-probe-farm-gate-do-not-render",
+  "duration": 5,
+  "html": "<p>x</p>",
+  "farm": {
+    "images": [
+      {
+        "id": "a",
+        "prompt": "x"
+      }
+    ]
+  }
+}
