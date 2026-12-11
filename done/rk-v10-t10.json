@@ -1,0 +1,2239 @@
+{
+  "id": "rk-v10-t10",
+  "notes": "v10 batch · The 80/20 of everything (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 16,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "The 80/20 of everything"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 190,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 191,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 192,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 193,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 194,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "the Pareto principle, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 195,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "The 80/20 of everything",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "The"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/kokoro-kokoro-af-heart-roughly-eighty-percent-of-your-r-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Roughly eighty percent of your results come from twenty percent of your efforts, and the trick is that the ratio hides everywhere. Twenty percent of customers pay most of the bills. Twenty percent of bugs cause most of the crashes. Twenty percent of your clothes get most of the wear. The move is brutal subtraction: list the outcomes you actually want, trace each one back to the few inputs that create it, then starve the rest. Most people fail 80/20 not because it is hard, but because it feels lazy. It feels like you are doing less. You are. You are doing less of what never mattered.",
+        "__speechLang": "en",
+        "__duration": 34.861
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/kokoro-kokoro-af-heart-roughly-eighty-percent-of-your-r-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Roughly eighty percent of your results come from twenty percent of your efforts, and the trick is that the ratio hides everywhere. Twenty percent of customers pay most of the bills. Twenty percent of bugs cause most of the crashes. Twenty percent of your clothes get most of the wear. The move is brutal subtraction: list the outcomes you actually want, trace each one back to the few inputs that create it, then starve the rest. Most people fail 80/20 not because it is hard, but because it feels lazy. It feels like you are doing less. You are. You are doing less of what never mattered.",
+        "__speechLang": "en",
+        "__duration": 34.861
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t10/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t10.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Roughly",
+      "start": 0.2,
+      "end": 0.641,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "eighty",
+      "start": 0.661,
+      "end": 1.062,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 1.122,
+      "end": 1.443,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.483,
+      "end": 1.523,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 1.543,
+      "end": 1.664,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "results",
+      "start": 1.704,
+      "end": 2.125,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "come",
+      "start": 2.285,
+      "end": 2.466,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 2.526,
+      "end": 2.646,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "twenty",
+      "start": 2.686,
+      "end": 3.027,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 3.088,
+      "end": 3.408,
+      "score": 0.73,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 3.428,
+      "end": 3.468,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 3.489,
+      "end": 3.609,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "efforts,",
+      "start": 3.669,
+      "end": 4.01,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 4.491,
+      "end": 4.571,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.611,
+      "end": 4.672,
+      "score": 0.671,
+      "emphasis": false
+    },
+    {
+      "word": "trick",
+      "start": 4.752,
+      "end": 4.992,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 5.033,
+      "end": 5.273,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 5.313,
+      "end": 5.474,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.494,
+      "end": 5.594,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "ratio",
+      "start": 5.674,
+      "end": 6.115,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "hides",
+      "start": 6.196,
+      "end": 6.536,
+      "score": 0.696,
+      "emphasis": false
+    },
+    {
+      "word": "everywhere.",
+      "start": 6.557,
+      "end": 7.098,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "Twenty",
+      "start": 7.76,
+      "end": 8.02,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 8.06,
+      "end": 8.361,
+      "score": 0.733,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 8.401,
+      "end": 8.441,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "customers",
+      "start": 8.502,
+      "end": 9.003,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "pay",
+      "start": 9.123,
+      "end": 9.324,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 9.424,
+      "end": 9.625,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 9.665,
+      "end": 9.705,
+      "score": 0.544,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.745,
+      "end": 9.825,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "bills.",
+      "start": 9.865,
+      "end": 10.988,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "Twenty",
+      "start": 10.968,
+      "end": 11.149,
+      "score": 0.25,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 11.169,
+      "end": 11.31,
+      "score": 0.286,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.33,
+      "end": 11.37,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "bugs",
+      "start": 11.43,
+      "end": 11.732,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "cause",
+      "start": 11.872,
+      "end": 12.174,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 12.274,
+      "end": 12.495,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 12.535,
+      "end": 12.575,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.596,
+      "end": 12.676,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "crashes.",
+      "start": 12.716,
+      "end": 13.138,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "Twenty",
+      "start": 13.52,
+      "end": 13.761,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 13.841,
+      "end": 14.143,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 14.183,
+      "end": 14.223,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 14.243,
+      "end": 14.364,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "clothes",
+      "start": 14.384,
+      "end": 14.766,
+      "score": 0.644,
+      "emphasis": false
+    },
+    {
+      "word": "get",
+      "start": 14.846,
+      "end": 14.966,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 15.007,
+      "end": 15.268,
+      "score": 0.648,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 15.308,
+      "end": 15.348,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 15.368,
+      "end": 15.449,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "wear.",
+      "start": 15.489,
+      "end": 17.056,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 17.036,
+      "end": 17.176,
+      "score": 0.136,
+      "emphasis": false
+    },
+    {
+      "word": "move",
+      "start": 17.196,
+      "end": 17.277,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.297,
+      "end": 17.337,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "brutal",
+      "start": 17.357,
+      "end": 17.477,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "subtraction:",
+      "start": 17.497,
+      "end": 18.078,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "list",
+      "start": 18.64,
+      "end": 18.84,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 18.88,
+      "end": 18.96,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "outcomes",
+      "start": 19.081,
+      "end": 19.481,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 19.522,
+      "end": 19.642,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "actually",
+      "start": 19.802,
+      "end": 20.143,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "want,",
+      "start": 20.203,
+      "end": 20.484,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "trace",
+      "start": 20.865,
+      "end": 21.125,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "each",
+      "start": 21.185,
+      "end": 21.326,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 21.426,
+      "end": 21.506,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "back",
+      "start": 21.566,
+      "end": 21.787,
+      "score": 0.743,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 21.827,
+      "end": 21.907,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 21.927,
+      "end": 22.007,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "few",
+      "start": 22.047,
+      "end": 22.208,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "inputs",
+      "start": 22.268,
+      "end": 22.629,
+      "score": 0.743,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 22.689,
+      "end": 22.809,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "create",
+      "start": 22.869,
+      "end": 23.23,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "it,",
+      "start": 23.29,
+      "end": 23.35,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "then",
+      "start": 23.731,
+      "end": 23.911,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "starve",
+      "start": 23.992,
+      "end": 24.332,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.372,
+      "end": 24.453,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "rest.",
+      "start": 24.493,
+      "end": 24.813,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "Most",
+      "start": 25.575,
+      "end": 25.776,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 25.836,
+      "end": 26.096,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "fail",
+      "start": 26.156,
+      "end": 26.377,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "80/20",
+      "start": 26.397,
+      "end": 27.219,
+      "score": 0.809,
+      "emphasis": true
+    },
+    {
+      "word": "not",
+      "start": 27.459,
+      "end": 27.86,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "because",
+      "start": 27.9,
+      "end": 28.121,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 28.161,
+      "end": 28.201,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 28.281,
+      "end": 28.341,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "hard,",
+      "start": 28.401,
+      "end": 28.682,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "but",
+      "start": 29.043,
+      "end": 29.143,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "because",
+      "start": 29.183,
+      "end": 29.464,
+      "score": 0.693,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 29.524,
+      "end": 29.564,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "feels",
+      "start": 29.624,
+      "end": 29.865,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "lazy.",
+      "start": 29.905,
+      "end": 30.025,
+      "score": 0.01,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 30.005,
+      "end": 30.307,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "feels",
+      "start": 30.77,
+      "end": 31.012,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 31.073,
+      "end": 31.193,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 31.234,
+      "end": 31.334,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 31.375,
+      "end": 31.455,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "doing",
+      "start": 31.496,
+      "end": 31.697,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "less.",
+      "start": 31.757,
+      "end": 32.019,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 32.563,
+      "end": 32.704,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "are.",
+      "start": 32.845,
+      "end": 32.946,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 32.986,
+      "end": 33.429,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 33.47,
+      "end": 33.55,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "doing",
+      "start": 33.591,
+      "end": 33.792,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "less",
+      "start": 33.852,
+      "end": 34.034,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 34.074,
+      "end": 34.114,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 34.155,
+      "end": 34.275,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 34.316,
+      "end": 34.578,
+      "score": 0.805,
+      "emphasis": true
+    },
+    {
+      "word": "mattered.",
+      "start": 34.638,
+      "end": 35.081,
+      "score": 0.796,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.523,
+      "text": "Roughly eighty percent of",
+      "words": [
+        {
+          "word": "Roughly",
+          "start": 0.2,
+          "end": 0.641,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "eighty",
+          "start": 0.661,
+          "end": 1.062,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 1.122,
+          "end": 1.443,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 1.483,
+          "end": 1.523,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.543,
+      "end": 2.646,
+      "text": "your results come from",
+      "words": [
+        {
+          "word": "your",
+          "start": 1.543,
+          "end": 1.664,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "results",
+          "start": 1.704,
+          "end": 2.125,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "come",
+          "start": 2.285,
+          "end": 2.466,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 2.526,
+          "end": 2.646,
+          "score": 0.776,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.686,
+      "end": 3.609,
+      "text": "twenty percent of your",
+      "words": [
+        {
+          "word": "twenty",
+          "start": 2.686,
+          "end": 3.027,
+          "score": 0.716,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 3.088,
+          "end": 3.408,
+          "score": 0.73,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 3.428,
+          "end": 3.468,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 3.489,
+          "end": 3.609,
+          "score": 0.872,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.669,
+      "end": 4.992,
+      "text": "efforts, and the trick",
+      "words": [
+        {
+          "word": "efforts,",
+          "start": 3.669,
+          "end": 4.01,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 4.491,
+          "end": 4.571,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.611,
+          "end": 4.672,
+          "score": 0.671,
+          "emphasis": false
+        },
+        {
+          "word": "trick",
+          "start": 4.752,
+          "end": 4.992,
+          "score": 0.776,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.033,
+      "end": 6.115,
+      "text": "is that the ratio",
+      "words": [
+        {
+          "word": "is",
+          "start": 5.033,
+          "end": 5.273,
+          "score": 0.913,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 5.313,
+          "end": 5.474,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 5.494,
+          "end": 5.594,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "ratio",
+          "start": 5.674,
+          "end": 6.115,
+          "score": 0.961,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.196,
+      "end": 8.361,
+      "text": "hides everywhere. Twenty percent",
+      "words": [
+        {
+          "word": "hides",
+          "start": 6.196,
+          "end": 6.536,
+          "score": 0.696,
+          "emphasis": false
+        },
+        {
+          "word": "everywhere.",
+          "start": 6.557,
+          "end": 7.098,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "Twenty",
+          "start": 7.76,
+          "end": 8.02,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 8.06,
+          "end": 8.361,
+          "score": 0.733,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.401,
+      "end": 9.625,
+      "text": "of customers pay most",
+      "words": [
+        {
+          "word": "of",
+          "start": 8.401,
+          "end": 8.441,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "customers",
+          "start": 8.502,
+          "end": 9.003,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "pay",
+          "start": 9.123,
+          "end": 9.324,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "most",
+          "start": 9.424,
+          "end": 9.625,
+          "score": 0.844,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.665,
+      "end": 11.149,
+      "text": "of the bills. Twenty",
+      "words": [
+        {
+          "word": "of",
+          "start": 9.665,
+          "end": 9.705,
+          "score": 0.544,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.745,
+          "end": 9.825,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "bills.",
+          "start": 9.865,
+          "end": 10.988,
+          "score": 0.902,
+          "emphasis": false
+        },
+        {
+          "word": "Twenty",
+          "start": 10.968,
+          "end": 11.149,
+          "score": 0.25,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.169,
+      "end": 12.174,
+      "text": "percent of bugs cause",
+      "words": [
+        {
+          "word": "percent",
+          "start": 11.169,
+          "end": 11.31,
+          "score": 0.286,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 11.33,
+          "end": 11.37,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "bugs",
+          "start": 11.43,
+          "end": 11.732,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "cause",
+          "start": 11.872,
+          "end": 12.174,
+          "score": 0.981,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.274,
+      "end": 13.138,
+      "text": "most of the crashes.",
+      "words": [
+        {
+          "word": "most",
+          "start": 12.274,
+          "end": 12.495,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 12.535,
+          "end": 12.575,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.596,
+          "end": 12.676,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "crashes.",
+          "start": 12.716,
+          "end": 13.138,
+          "score": 0.978,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.52,
+      "end": 14.364,
+      "text": "Twenty percent of your",
+      "words": [
+        {
+          "word": "Twenty",
+          "start": 13.52,
+          "end": 13.761,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 13.841,
+          "end": 14.143,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 14.183,
+          "end": 14.223,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 14.243,
+          "end": 14.364,
+          "score": 0.872,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.384,
+      "end": 15.348,
+      "text": "clothes get most of",
+      "words": [
+        {
+          "word": "clothes",
+          "start": 14.384,
+          "end": 14.766,
+          "score": 0.644,
+          "emphasis": false
+        },
+        {
+          "word": "get",
+          "start": 14.846,
+          "end": 14.966,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "most",
+          "start": 15.007,
+          "end": 15.268,
+          "score": 0.648,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 15.308,
+          "end": 15.348,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.368,
+      "end": 17.277,
+      "text": "the wear. The move",
+      "words": [
+        {
+          "word": "the",
+          "start": 15.368,
+          "end": 15.449,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "wear.",
+          "start": 15.489,
+          "end": 17.056,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 17.036,
+          "end": 17.176,
+          "score": 0.136,
+          "emphasis": false
+        },
+        {
+          "word": "move",
+          "start": 17.196,
+          "end": 17.277,
+          "score": 0,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.297,
+      "end": 18.84,
+      "text": "is brutal subtraction: list",
+      "words": [
+        {
+          "word": "is",
+          "start": 17.297,
+          "end": 17.337,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "brutal",
+          "start": 17.357,
+          "end": 17.477,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "subtraction:",
+          "start": 17.497,
+          "end": 18.078,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "list",
+          "start": 18.64,
+          "end": 18.84,
+          "score": 0.94,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.88,
+      "end": 20.143,
+      "text": "the outcomes you actually",
+      "words": [
+        {
+          "word": "the",
+          "start": 18.88,
+          "end": 18.96,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "outcomes",
+          "start": 19.081,
+          "end": 19.481,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 19.522,
+          "end": 19.642,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "actually",
+          "start": 19.802,
+          "end": 20.143,
+          "score": 0.949,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.203,
+      "end": 21.506,
+      "text": "want, trace each one",
+      "words": [
+        {
+          "word": "want,",
+          "start": 20.203,
+          "end": 20.484,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "trace",
+          "start": 20.865,
+          "end": 21.125,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "each",
+          "start": 21.185,
+          "end": 21.326,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 21.426,
+          "end": 21.506,
+          "score": 0.882,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.566,
+      "end": 22.208,
+      "text": "back to the few",
+      "words": [
+        {
+          "word": "back",
+          "start": 21.566,
+          "end": 21.787,
+          "score": 0.743,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 21.827,
+          "end": 21.907,
+          "score": 0.734,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 21.927,
+          "end": 22.007,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "few",
+          "start": 22.047,
+          "end": 22.208,
+          "score": 0.74,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.268,
+      "end": 23.35,
+      "text": "inputs that create it,",
+      "words": [
+        {
+          "word": "inputs",
+          "start": 22.268,
+          "end": 22.629,
+          "score": 0.743,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 22.689,
+          "end": 22.809,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "create",
+          "start": 22.869,
+          "end": 23.23,
+          "score": 0.729,
+          "emphasis": false
+        },
+        {
+          "word": "it,",
+          "start": 23.29,
+          "end": 23.35,
+          "score": 0.862,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.731,
+      "end": 24.813,
+      "text": "then starve the rest.",
+      "words": [
+        {
+          "word": "then",
+          "start": 23.731,
+          "end": 23.911,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "starve",
+          "start": 23.992,
+          "end": 24.332,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 24.372,
+          "end": 24.453,
+          "score": 0.923,
+          "emphasis": false
+        },
+        {
+          "word": "rest.",
+          "start": 24.493,
+          "end": 24.813,
+          "score": 0.849,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.575,
+      "end": 27.219,
+      "text": "Most people fail 80/20",
+      "words": [
+        {
+          "word": "Most",
+          "start": 25.575,
+          "end": 25.776,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 25.836,
+          "end": 26.096,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "fail",
+          "start": 26.156,
+          "end": 26.377,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "80/20",
+          "start": 26.397,
+          "end": 27.219,
+          "score": 0.809,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 27.459,
+      "end": 28.341,
+      "text": "not because it is",
+      "words": [
+        {
+          "word": "not",
+          "start": 27.459,
+          "end": 27.86,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "because",
+          "start": 27.9,
+          "end": 28.121,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 28.161,
+          "end": 28.201,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 28.281,
+          "end": 28.341,
+          "score": 0.786,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.401,
+      "end": 29.564,
+      "text": "hard, but because it",
+      "words": [
+        {
+          "word": "hard,",
+          "start": 28.401,
+          "end": 28.682,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "but",
+          "start": 29.043,
+          "end": 29.143,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "because",
+          "start": 29.183,
+          "end": 29.464,
+          "score": 0.693,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 29.524,
+          "end": 29.564,
+          "score": 0.868,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.624,
+      "end": 31.012,
+      "text": "feels lazy. It feels",
+      "words": [
+        {
+          "word": "feels",
+          "start": 29.624,
+          "end": 29.865,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "lazy.",
+          "start": 29.905,
+          "end": 30.025,
+          "score": 0.01,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 30.005,
+          "end": 30.307,
+          "score": 0.817,
+          "emphasis": false
+        },
+        {
+          "word": "feels",
+          "start": 30.77,
+          "end": 31.012,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.073,
+      "end": 31.697,
+      "text": "like you are doing",
+      "words": [
+        {
+          "word": "like",
+          "start": 31.073,
+          "end": 31.193,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 31.234,
+          "end": 31.334,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 31.375,
+          "end": 31.455,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "doing",
+          "start": 31.496,
+          "end": 31.697,
+          "score": 0.889,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.757,
+      "end": 33.429,
+      "text": "less. You are. You",
+      "words": [
+        {
+          "word": "less.",
+          "start": 31.757,
+          "end": 32.019,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 32.563,
+          "end": 32.704,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "are.",
+          "start": 32.845,
+          "end": 32.946,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 32.986,
+          "end": 33.429,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.47,
+      "end": 34.114,
+      "text": "are doing less of",
+      "words": [
+        {
+          "word": "are",
+          "start": 33.47,
+          "end": 33.55,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "doing",
+          "start": 33.591,
+          "end": 33.792,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "less",
+          "start": 33.852,
+          "end": 34.034,
+          "score": 0.727,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 34.074,
+          "end": 34.114,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.155,
+      "end": 35.081,
+      "text": "what never mattered.",
+      "words": [
+        {
+          "word": "what",
+          "start": 34.155,
+          "end": 34.275,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 34.316,
+          "end": 34.578,
+          "score": 0.805,
+          "emphasis": true
+        },
+        {
+          "word": "mattered.",
+          "start": 34.638,
+          "end": 35.081,
+          "score": 0.796,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 107,
+    "captionCount": 27,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 436343,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:28:07.336Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t10",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t10",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/rk-v10-t10.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/rk-v10-t10-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/rk-v10-t10.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t10/rk-v10-t10-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 23378063,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.8,
+      "frozenPct": 1.7,
+      "maxStaticRunSec": 1.03,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
