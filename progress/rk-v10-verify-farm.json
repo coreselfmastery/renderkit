@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T13:39:06.102Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 87,
-  "seconds": 1365
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T13:39:08.178Z",
+  "note": "publishing public release",
+  "etaSec": 42,
+  "seconds": 1367
 }
