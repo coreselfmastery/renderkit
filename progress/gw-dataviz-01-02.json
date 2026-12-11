@@ -1,8 +1,14 @@
 {
   "id": "gw-dataviz-01-02",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T11:07:08.757Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:07:20.534Z",
   "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3
+  "seconds": 3,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-02.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-dataviz-01-02"
 }
