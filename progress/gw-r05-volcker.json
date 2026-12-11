@@ -1,9 +1,9 @@
 {
   "id": "gw-r05-volcker",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:06:33.199Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 20,
-  "seconds": 319
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:06:36.302Z",
+  "note": "publishing public release",
+  "etaSec": 10,
+  "seconds": 322
 }
