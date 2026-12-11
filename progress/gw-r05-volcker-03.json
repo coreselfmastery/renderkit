@@ -1,11 +1,9 @@
 {
   "id": "gw-r05-volcker-03",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:17:49.718Z",
-  "note": "html job",
-  "durationSeconds": 45,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:18:07.737Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 432,
+  "seconds": 18
 }
