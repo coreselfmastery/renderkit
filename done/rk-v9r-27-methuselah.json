@@ -1,0 +1,1134 @@
+{
+  "id": "rk-v9r-27-methuselah",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 17/20 — OLDEST LIVING · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "OLDEST LIVING"
+    }
+  },
+  "duration": 16,
+  "seed": 927,
+  "background": "#0c0703",
+  "script": "High in California's White Mountains lives a bristlecone pine called Methuselah. It was a sapling before the pyramids of Egypt were raised — almost five thousand years old, and still growing. Its exact location is kept a secret. Some things survive longer when nobody knows where they are.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "ancient twisted bristlecone pine on a rocky mountain ridge at golden hour, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 370
+      },
+      {
+        "id": "broll2",
+        "prompt": "macro of ancient tree rings showing thousands of years of growth lines, scientific photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 371
+      },
+      {
+        "id": "broll3",
+        "prompt": "the great pyramids of giza under construction in ancient egypt, painterly concept art, warm light",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 372
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "OLDER THAN THE PYRAMIDS",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "OLDER"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#b45309",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "METHUSELAH · ALMOST 5,000 YEARS OLD",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#b45309",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "LOCATION · CLASSIFIED FOR SAFETY",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/kokoro-kokoro-af-aoede-high-in-california-s-white-mount-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_aoede",
+        "__script": "High in California's White Mountains lives a bristlecone pine called Methuselah. It was a sapling before the pyramids of Egypt were raised — almost five thousand years old, and still growing. Its exact location is kept a secret. Some things survive longer when nobody knows where they are.",
+        "__speechLang": "en",
+        "__duration": 17.804
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-27-methuselah/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#b45309"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-27-methuselah.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/ancient%20twisted%20bristlecone%20pine%20on%20a%20rocky%20mountain%20ridge%20at%20golden%20hour%2C%20vertical%20composition?width=1080&height=1920&seed=370&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/macro%20of%20ancient%20tree%20rings%20showing%20thousands%20of%20years%20of%20growth%20lines%2C%20scientific%20photography?width=1080&height=1920&seed=371&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/the%20great%20pyramids%20of%20giza%20under%20construction%20in%20ancient%20egypt%2C%20painterly%20concept%20art%2C%20warm%20light?width=1080&height=1920&seed=372&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "High",
+      "start": 0.5,
+      "end": 0.881,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.001,
+      "end": 1.081,
+      "score": 0.988,
+      "emphasis": false
+    },
+    {
+      "word": "California's",
+      "start": 1.162,
+      "end": 1.923,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "White",
+      "start": 2.024,
+      "end": 2.224,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "Mountains",
+      "start": 2.324,
+      "end": 2.785,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "lives",
+      "start": 2.866,
+      "end": 3.126,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 3.186,
+      "end": 3.226,
+      "score": 0.517,
+      "emphasis": false
+    },
+    {
+      "word": "bristlecone",
+      "start": 3.307,
+      "end": 3.948,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "pine",
+      "start": 4.008,
+      "end": 4.389,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "called",
+      "start": 4.51,
+      "end": 4.77,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "Methuselah.",
+      "start": 4.85,
+      "end": 5.592,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 6.133,
+      "end": 6.173,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 6.214,
+      "end": 6.314,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 6.334,
+      "end": 6.394,
+      "score": 0.332,
+      "emphasis": false
+    },
+    {
+      "word": "sapling",
+      "start": 6.454,
+      "end": 6.895,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "before",
+      "start": 6.955,
+      "end": 7.176,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 7.216,
+      "end": 7.276,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "pyramids",
+      "start": 7.336,
+      "end": 7.837,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 7.898,
+      "end": 7.938,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Egypt",
+      "start": 7.978,
+      "end": 8.419,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "were",
+      "start": 8.479,
+      "end": 8.619,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "raised",
+      "start": 8.659,
+      "end": 9.1,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 9.12,
+      "end": 9.421,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "almost",
+      "start": 9.441,
+      "end": 9.762,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 9.882,
+      "end": 10.183,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 10.263,
+      "end": 10.624,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 10.664,
+      "end": 10.905,
+      "score": 0.609,
+      "emphasis": false
+    },
+    {
+      "word": "old,",
+      "start": 11.085,
+      "end": 11.245,
+      "score": 0.702,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 11.386,
+      "end": 11.466,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 11.526,
+      "end": 11.747,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "growing.",
+      "start": 11.787,
+      "end": 12.328,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "Its",
+      "start": 12.308,
+      "end": 12.871,
+      "score": 0.71,
+      "emphasis": false
+    },
+    {
+      "word": "exact",
+      "start": 12.952,
+      "end": 13.354,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "location",
+      "start": 13.435,
+      "end": 13.998,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.018,
+      "end": 14.179,
+      "score": 0.694,
+      "emphasis": false
+    },
+    {
+      "word": "kept",
+      "start": 14.24,
+      "end": 14.461,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 14.521,
+      "end": 14.561,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "secret.",
+      "start": 14.602,
+      "end": 15.044,
+      "score": 0.91,
+      "emphasis": true
+    },
+    {
+      "word": "Some",
+      "start": 15.366,
+      "end": 15.547,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "things",
+      "start": 15.588,
+      "end": 15.809,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "survive",
+      "start": 15.849,
+      "end": 16.252,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "longer",
+      "start": 16.292,
+      "end": 16.654,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "when",
+      "start": 16.694,
+      "end": 16.916,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "nobody",
+      "start": 16.996,
+      "end": 17.338,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "knows",
+      "start": 17.378,
+      "end": 17.62,
+      "score": 0.598,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 17.68,
+      "end": 17.841,
+      "score": 0.641,
+      "emphasis": false
+    },
+    {
+      "word": "they",
+      "start": 17.881,
+      "end": 18.002,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "are.",
+      "start": 18.143,
+      "end": 18.324,
+      "score": 0.652,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 2.224,
+      "text": "High in California's White",
+      "words": [
+        {
+          "word": "High",
+          "start": 0.5,
+          "end": 0.881,
+          "score": 0.761,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 1.001,
+          "end": 1.081,
+          "score": 0.988,
+          "emphasis": false
+        },
+        {
+          "word": "California's",
+          "start": 1.162,
+          "end": 1.923,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "White",
+          "start": 2.024,
+          "end": 2.224,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.324,
+      "end": 3.948,
+      "text": "Mountains lives a bristlecone",
+      "words": [
+        {
+          "word": "Mountains",
+          "start": 2.324,
+          "end": 2.785,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "lives",
+          "start": 2.866,
+          "end": 3.126,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 3.186,
+          "end": 3.226,
+          "score": 0.517,
+          "emphasis": false
+        },
+        {
+          "word": "bristlecone",
+          "start": 3.307,
+          "end": 3.948,
+          "score": 0.835,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.008,
+      "end": 6.173,
+      "text": "pine called Methuselah. It",
+      "words": [
+        {
+          "word": "pine",
+          "start": 4.008,
+          "end": 4.389,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "called",
+          "start": 4.51,
+          "end": 4.77,
+          "score": 0.805,
+          "emphasis": false
+        },
+        {
+          "word": "Methuselah.",
+          "start": 4.85,
+          "end": 5.592,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 6.133,
+          "end": 6.173,
+          "score": 0.94,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.214,
+      "end": 7.176,
+      "text": "was a sapling before",
+      "words": [
+        {
+          "word": "was",
+          "start": 6.214,
+          "end": 6.314,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 6.334,
+          "end": 6.394,
+          "score": 0.332,
+          "emphasis": false
+        },
+        {
+          "word": "sapling",
+          "start": 6.454,
+          "end": 6.895,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "before",
+          "start": 6.955,
+          "end": 7.176,
+          "score": 0.787,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.216,
+      "end": 8.419,
+      "text": "the pyramids of Egypt",
+      "words": [
+        {
+          "word": "the",
+          "start": 7.216,
+          "end": 7.276,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "pyramids",
+          "start": 7.336,
+          "end": 7.837,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 7.898,
+          "end": 7.938,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "Egypt",
+          "start": 7.978,
+          "end": 8.419,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.479,
+      "end": 9.762,
+      "text": "were raised — almost",
+      "words": [
+        {
+          "word": "were",
+          "start": 8.479,
+          "end": 8.619,
+          "score": 0.782,
+          "emphasis": false
+        },
+        {
+          "word": "raised",
+          "start": 8.659,
+          "end": 9.1,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 9.12,
+          "end": 9.421,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "almost",
+          "start": 9.441,
+          "end": 9.762,
+          "score": 0.761,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.882,
+      "end": 11.245,
+      "text": "five thousand years old,",
+      "words": [
+        {
+          "word": "five",
+          "start": 9.882,
+          "end": 10.183,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 10.263,
+          "end": 10.624,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 10.664,
+          "end": 10.905,
+          "score": 0.609,
+          "emphasis": false
+        },
+        {
+          "word": "old,",
+          "start": 11.085,
+          "end": 11.245,
+          "score": 0.702,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.386,
+      "end": 12.871,
+      "text": "and still growing. Its",
+      "words": [
+        {
+          "word": "and",
+          "start": 11.386,
+          "end": 11.466,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 11.526,
+          "end": 11.747,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "growing.",
+          "start": 11.787,
+          "end": 12.328,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "Its",
+          "start": 12.308,
+          "end": 12.871,
+          "score": 0.71,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.952,
+      "end": 14.461,
+      "text": "exact location is kept",
+      "words": [
+        {
+          "word": "exact",
+          "start": 12.952,
+          "end": 13.354,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "location",
+          "start": 13.435,
+          "end": 13.998,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.018,
+          "end": 14.179,
+          "score": 0.694,
+          "emphasis": false
+        },
+        {
+          "word": "kept",
+          "start": 14.24,
+          "end": 14.461,
+          "score": 0.736,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.521,
+      "end": 15.809,
+      "text": "a secret. Some things",
+      "words": [
+        {
+          "word": "a",
+          "start": 14.521,
+          "end": 14.561,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "secret.",
+          "start": 14.602,
+          "end": 15.044,
+          "score": 0.91,
+          "emphasis": true
+        },
+        {
+          "word": "Some",
+          "start": 15.366,
+          "end": 15.547,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "things",
+          "start": 15.588,
+          "end": 15.809,
+          "score": 0.854,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.849,
+      "end": 17.338,
+      "text": "survive longer when nobody",
+      "words": [
+        {
+          "word": "survive",
+          "start": 15.849,
+          "end": 16.252,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "longer",
+          "start": 16.292,
+          "end": 16.654,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "when",
+          "start": 16.694,
+          "end": 16.916,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "nobody",
+          "start": 16.996,
+          "end": 17.338,
+          "score": 0.899,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.378,
+      "end": 18.324,
+      "text": "knows where they are.",
+      "words": [
+        {
+          "word": "knows",
+          "start": 17.378,
+          "end": 17.62,
+          "score": 0.598,
+          "emphasis": false
+        },
+        {
+          "word": "where",
+          "start": 17.68,
+          "end": 17.841,
+          "score": 0.641,
+          "emphasis": false
+        },
+        {
+          "word": "they",
+          "start": 17.881,
+          "end": 18.002,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "are.",
+          "start": 18.143,
+          "end": 18.324,
+          "score": 0.652,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 48,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 367816,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:47:33.278Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-27-methuselah",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-27-methuselah",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8494943,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.2,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
