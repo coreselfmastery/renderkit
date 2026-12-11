@@ -1,11 +1,9 @@
 {
   "id": "rk-v10-farm-final",
-  "stage": "capture",
-  "percent": 85,
-  "updatedAt": "2026-12-11T10:43:15.667Z",
-  "framesDone": 900,
-  "framesTotal": 900,
-  "minutesRendered": 1,
-  "etaSec": 257,
-  "seconds": 1458
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T10:43:16.856Z",
+  "note": "asset not found (tried 1 locations): /__w/renderkit/renderkit/out/rk-v10-farm-e2e/.media/kokoro-kokoro-af-heart-this-entire-video-was-produced-b-0.wav",
+  "etaSec": 0,
+  "seconds": 1460
 }
