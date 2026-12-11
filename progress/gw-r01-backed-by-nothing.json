@@ -1,7 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48765021919",
-  "updatedAt": "2026-12-11T10:35:08.577Z"
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T10:36:23.203Z",
+  "note": "not a synthable name: sfx:ui-confirm — available sfx: tick, click, pop, snap, blip, typewriter, hat, whoosh, whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit, punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser, heartbeat, airhorn, bass / bgm: dark, tens",
+  "etaSec": 0,
+  "seconds": 13
 }
