@@ -1,12 +1,10 @@
 {
   "id": "rk-v11-finance-reel-30s",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T15:03:37.757Z",
-  "note": "html job",
-  "durationSeconds": 30,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T15:03:40.031Z",
+  "framesTotal": 900,
+  "note": "Chromium frame capture",
+  "seconds": 2,
   "runId": "48808853496"
 }
