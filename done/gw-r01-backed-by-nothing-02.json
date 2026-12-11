@@ -1,0 +1,2004 @@
+{
+  "id": "gw-r01-backed-by-nothing-02",
+  "createdAt": "2026-12-11T11:16:02.641Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "BACKED BY NOTHING"
+    }
+  },
+  "duration": 42,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "Quick question — what backs the money in your pocket? Gold? No — that ended in 1971. The government's vault? There isn't one — not for you. Here's the real answer — the dollar is backed by the full faith and credit of the United States. Translation — it's backed by a promise, kept well enough, for long enough, that we all keep believing it. That's not a conspiracy. It's just how fiat money works. Every modern currency runs on the same engine — trust, plus central banks managing the supply. The scary part isn't that money is a promise. It's that most people never found out. Follow The Ledger for what the textbooks skipped.",
+  "notes": "Ledger R1 — Backed by Nothing · THE LEDGER (v2 — lifted layout + valid sfx)",
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/kokoro-kokoro-am-adam-quick-question-what-backs-the-mon-0.wav",
+        "start": 0.8,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "am_adam",
+        "__script": "Quick question — what backs the money in your pocket? Gold? No — that ended in 1971. The government's vault? There isn't one — not for you. Here's the real answer — the dollar is backed by the full faith and credit of the United States. Translation — it's backed by a promise, kept well enough, for long enough, that we all keep believing it. That's not a conspiracy. It's just how fiat money works. Every modern currency runs on the same engine — trust, plus central banks managing the supply. The scary part isn't that money is a promise. It's that most people never found out. Follow The Ledger for what the textbooks skipped.",
+        "__speechLang": "en",
+        "__duration": 35.352
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-pop.wav",
+        "at": 6,
+        "volume": 0.6,
+        "__synth": "pop"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-whoosh.wav",
+        "at": 10,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-ding.wav",
+        "at": 14,
+        "volume": 0.55,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-coin.wav",
+        "at": 18,
+        "volume": 0.5,
+        "__synth": "coin"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-sparkle.wav",
+        "at": 26,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-ding.wav",
+        "at": 36,
+        "volume": 0.6,
+        "__synth": "ding"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/gw-r01-backed-by-nothing-02/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-r01-backed-by-nothing-02.json",
+  "words": [
+    {
+      "word": "Quick",
+      "start": 0.8,
+      "end": 1.021,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "question",
+      "start": 1.081,
+      "end": 1.483,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 1.503,
+      "end": 1.543,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 1.563,
+      "end": 1.724,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "backs",
+      "start": 1.764,
+      "end": 2.025,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.065,
+      "end": 2.145,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "money",
+      "start": 2.205,
+      "end": 2.406,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 2.446,
+      "end": 2.486,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 2.527,
+      "end": 2.627,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "pocket?",
+      "start": 2.687,
+      "end": 3.049,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "Gold?",
+      "start": 3.35,
+      "end": 3.671,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "No",
+      "start": 4.153,
+      "end": 4.354,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 4.374,
+      "end": 4.414,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 4.474,
+      "end": 4.635,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "ended",
+      "start": 4.735,
+      "end": 4.936,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 4.976,
+      "end": 5.016,
+      "score": 0.578,
+      "emphasis": false
+    },
+    {
+      "word": "1971.",
+      "start": 5.036,
+      "end": 5.377,
+      "score": 0.801,
+      "emphasis": true
+    },
+    {
+      "word": "The",
+      "start": 6.221,
+      "end": 6.602,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "government's",
+      "start": 6.642,
+      "end": 7.104,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "vault?",
+      "start": 7.164,
+      "end": 7.465,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "There",
+      "start": 7.867,
+      "end": 8.008,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "isn't",
+      "start": 8.068,
+      "end": 8.228,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 8.309,
+      "end": 8.369,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 8.389,
+      "end": 8.429,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 8.429,
+      "end": 8.489,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 8.509,
+      "end": 8.57,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "you.",
+      "start": 8.59,
+      "end": 8.67,
+      "score": 0.251,
+      "emphasis": false
+    },
+    {
+      "word": "Here's",
+      "start": 8.65,
+      "end": 9.733,
+      "score": 0.722,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.773,
+      "end": 9.853,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 9.913,
+      "end": 10.134,
+      "score": 0.914,
+      "emphasis": true
+    },
+    {
+      "word": "answer",
+      "start": 10.274,
+      "end": 10.595,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 10.615,
+      "end": 10.655,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.715,
+      "end": 10.815,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "dollar",
+      "start": 10.855,
+      "end": 11.196,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 11.256,
+      "end": 11.316,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "backed",
+      "start": 11.397,
+      "end": 11.677,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 11.737,
+      "end": 11.858,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.898,
+      "end": 11.958,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "full",
+      "start": 12.038,
+      "end": 12.259,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "faith",
+      "start": 12.379,
+      "end": 12.619,
+      "score": 0.552,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 12.7,
+      "end": 12.76,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "credit",
+      "start": 12.84,
+      "end": 13.101,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 13.141,
+      "end": 13.181,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 13.221,
+      "end": 13.281,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "United",
+      "start": 13.361,
+      "end": 13.662,
+      "score": 0.713,
+      "emphasis": false
+    },
+    {
+      "word": "States.",
+      "start": 13.722,
+      "end": 14.063,
+      "score": 0.688,
+      "emphasis": false
+    },
+    {
+      "word": "Translation",
+      "start": 14.444,
+      "end": 15.125,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 15.145,
+      "end": 15.185,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "it's",
+      "start": 15.246,
+      "end": 15.346,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "backed",
+      "start": 15.426,
+      "end": 15.687,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 15.747,
+      "end": 15.867,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 15.927,
+      "end": 15.967,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "promise,",
+      "start": 15.987,
+      "end": 16.388,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "kept",
+      "start": 16.489,
+      "end": 16.709,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "well",
+      "start": 16.769,
+      "end": 16.93,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "enough,",
+      "start": 16.99,
+      "end": 17.21,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 17.27,
+      "end": 17.371,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "long",
+      "start": 17.431,
+      "end": 17.611,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "enough,",
+      "start": 17.651,
+      "end": 17.892,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 18.072,
+      "end": 18.173,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "we",
+      "start": 18.213,
+      "end": 18.293,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 18.353,
+      "end": 18.493,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 18.553,
+      "end": 18.734,
+      "score": 0.928,
+      "emphasis": false
+    },
+    {
+      "word": "believing",
+      "start": 18.794,
+      "end": 19.215,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 19.295,
+      "end": 20.077,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "That's",
+      "start": 20.057,
+      "end": 20.197,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 20.217,
+      "end": 20.298,
+      "score": 0.658,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 20.338,
+      "end": 20.378,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "conspiracy.",
+      "start": 20.398,
+      "end": 21.059,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "It's",
+      "start": 21.54,
+      "end": 21.641,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 21.681,
+      "end": 21.841,
+      "score": 0.643,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 21.901,
+      "end": 22.041,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "fiat",
+      "start": 22.162,
+      "end": 22.462,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "money",
+      "start": 22.523,
+      "end": 22.723,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "works.",
+      "start": 22.783,
+      "end": 23.064,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 23.725,
+      "end": 23.906,
+      "score": 0.763,
+      "emphasis": false
+    },
+    {
+      "word": "modern",
+      "start": 23.966,
+      "end": 24.287,
+      "score": 0.739,
+      "emphasis": false
+    },
+    {
+      "word": "currency",
+      "start": 24.347,
+      "end": 24.808,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "runs",
+      "start": 24.888,
+      "end": 25.108,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 25.189,
+      "end": 25.249,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 25.269,
+      "end": 25.369,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 25.409,
+      "end": 25.65,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "engine",
+      "start": 25.79,
+      "end": 26.071,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 26.091,
+      "end": 26.131,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "trust,",
+      "start": 26.151,
+      "end": 26.532,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "plus",
+      "start": 26.712,
+      "end": 26.932,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "central",
+      "start": 26.973,
+      "end": 27.313,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "banks",
+      "start": 27.393,
+      "end": 27.694,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "managing",
+      "start": 27.814,
+      "end": 28.235,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 28.275,
+      "end": 28.356,
+      "score": 0.637,
+      "emphasis": false
+    },
+    {
+      "word": "supply.",
+      "start": 28.396,
+      "end": 28.857,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 29.157,
+      "end": 29.238,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "scary",
+      "start": 29.278,
+      "end": 29.598,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "part",
+      "start": 29.639,
+      "end": 29.879,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "isn't",
+      "start": 29.939,
+      "end": 30.12,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 30.14,
+      "end": 30.3,
+      "score": 0.766,
+      "emphasis": false
+    },
+    {
+      "word": "money",
+      "start": 30.4,
+      "end": 30.621,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 30.701,
+      "end": 30.761,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 30.821,
+      "end": 30.861,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "promise.",
+      "start": 30.881,
+      "end": 31.202,
+      "score": 0.516,
+      "emphasis": false
+    },
+    {
+      "word": "It's",
+      "start": 31.182,
+      "end": 31.806,
+      "score": 0.77,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 31.846,
+      "end": 32.007,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 32.047,
+      "end": 32.248,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 32.309,
+      "end": 32.611,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 32.691,
+      "end": 32.892,
+      "score": 0.969,
+      "emphasis": true
+    },
+    {
+      "word": "found",
+      "start": 32.973,
+      "end": 33.234,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "out.",
+      "start": 33.355,
+      "end": 33.476,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "Follow",
+      "start": 33.919,
+      "end": 34.2,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 34.24,
+      "end": 34.321,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "Ledger",
+      "start": 34.361,
+      "end": 34.683,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 34.723,
+      "end": 34.844,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 34.884,
+      "end": 35.005,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 35.025,
+      "end": 35.106,
+      "score": 0.602,
+      "emphasis": false
+    },
+    {
+      "word": "textbooks",
+      "start": 35.166,
+      "end": 35.689,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "skipped.",
+      "start": 35.75,
+      "end": 36.172,
+      "score": 0.906,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 1.724,
+      "text": "Quick question — what",
+      "words": [
+        {
+          "word": "Quick",
+          "start": 0.8,
+          "end": 1.021,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "question",
+          "start": 1.081,
+          "end": 1.483,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 1.503,
+          "end": 1.543,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "what",
+          "start": 1.563,
+          "end": 1.724,
+          "score": 0.869,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.764,
+      "end": 2.486,
+      "text": "backs the money in",
+      "words": [
+        {
+          "word": "backs",
+          "start": 1.764,
+          "end": 2.025,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 2.065,
+          "end": 2.145,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "money",
+          "start": 2.205,
+          "end": 2.406,
+          "score": 0.793,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 2.446,
+          "end": 2.486,
+          "score": 0.986,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.527,
+      "end": 4.354,
+      "text": "your pocket? Gold? No",
+      "words": [
+        {
+          "word": "your",
+          "start": 2.527,
+          "end": 2.627,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "pocket?",
+          "start": 2.687,
+          "end": 3.049,
+          "score": 0.938,
+          "emphasis": false
+        },
+        {
+          "word": "Gold?",
+          "start": 3.35,
+          "end": 3.671,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "No",
+          "start": 4.153,
+          "end": 4.354,
+          "score": 0.772,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.374,
+      "end": 5.016,
+      "text": "— that ended in",
+      "words": [
+        {
+          "word": "—",
+          "start": 4.374,
+          "end": 4.414,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 4.474,
+          "end": 4.635,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "ended",
+          "start": 4.735,
+          "end": 4.936,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 4.976,
+          "end": 5.016,
+          "score": 0.578,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.036,
+      "end": 7.465,
+      "text": "1971. The government's vault?",
+      "words": [
+        {
+          "word": "1971.",
+          "start": 5.036,
+          "end": 5.377,
+          "score": 0.801,
+          "emphasis": true
+        },
+        {
+          "word": "The",
+          "start": 6.221,
+          "end": 6.602,
+          "score": 0.955,
+          "emphasis": false
+        },
+        {
+          "word": "government's",
+          "start": 6.642,
+          "end": 7.104,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "vault?",
+          "start": 7.164,
+          "end": 7.465,
+          "score": 0.931,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.867,
+      "end": 8.429,
+      "text": "There isn't one —",
+      "words": [
+        {
+          "word": "There",
+          "start": 7.867,
+          "end": 8.008,
+          "score": 0.729,
+          "emphasis": false
+        },
+        {
+          "word": "isn't",
+          "start": 8.068,
+          "end": 8.228,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 8.309,
+          "end": 8.369,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 8.389,
+          "end": 8.429,
+          "score": 0,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.429,
+      "end": 9.733,
+      "text": "not for you. Here's",
+      "words": [
+        {
+          "word": "not",
+          "start": 8.429,
+          "end": 8.489,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 8.509,
+          "end": 8.57,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "you.",
+          "start": 8.59,
+          "end": 8.67,
+          "score": 0.251,
+          "emphasis": false
+        },
+        {
+          "word": "Here's",
+          "start": 8.65,
+          "end": 9.733,
+          "score": 0.722,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.773,
+      "end": 10.655,
+      "text": "the real answer —",
+      "words": [
+        {
+          "word": "the",
+          "start": 9.773,
+          "end": 9.853,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "real",
+          "start": 9.913,
+          "end": 10.134,
+          "score": 0.914,
+          "emphasis": true
+        },
+        {
+          "word": "answer",
+          "start": 10.274,
+          "end": 10.595,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 10.615,
+          "end": 10.655,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.715,
+      "end": 11.677,
+      "text": "the dollar is backed",
+      "words": [
+        {
+          "word": "the",
+          "start": 10.715,
+          "end": 10.815,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "dollar",
+          "start": 10.855,
+          "end": 11.196,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 11.256,
+          "end": 11.316,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "backed",
+          "start": 11.397,
+          "end": 11.677,
+          "score": 0.967,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.737,
+      "end": 12.619,
+      "text": "by the full faith",
+      "words": [
+        {
+          "word": "by",
+          "start": 11.737,
+          "end": 11.858,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 11.898,
+          "end": 11.958,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "full",
+          "start": 12.038,
+          "end": 12.259,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "faith",
+          "start": 12.379,
+          "end": 12.619,
+          "score": 0.552,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.7,
+      "end": 13.281,
+      "text": "and credit of the",
+      "words": [
+        {
+          "word": "and",
+          "start": 12.7,
+          "end": 12.76,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "credit",
+          "start": 12.84,
+          "end": 13.101,
+          "score": 0.81,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 13.141,
+          "end": 13.181,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 13.221,
+          "end": 13.281,
+          "score": 0.807,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.361,
+      "end": 15.185,
+      "text": "United States. Translation —",
+      "words": [
+        {
+          "word": "United",
+          "start": 13.361,
+          "end": 13.662,
+          "score": 0.713,
+          "emphasis": false
+        },
+        {
+          "word": "States.",
+          "start": 13.722,
+          "end": 14.063,
+          "score": 0.688,
+          "emphasis": false
+        },
+        {
+          "word": "Translation",
+          "start": 14.444,
+          "end": 15.125,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 15.145,
+          "end": 15.185,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.246,
+      "end": 15.967,
+      "text": "it's backed by a",
+      "words": [
+        {
+          "word": "it's",
+          "start": 15.246,
+          "end": 15.346,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "backed",
+          "start": 15.426,
+          "end": 15.687,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 15.747,
+          "end": 15.867,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 15.927,
+          "end": 15.967,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.987,
+      "end": 17.21,
+      "text": "promise, kept well enough,",
+      "words": [
+        {
+          "word": "promise,",
+          "start": 15.987,
+          "end": 16.388,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "kept",
+          "start": 16.489,
+          "end": 16.709,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "well",
+          "start": 16.769,
+          "end": 16.93,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "enough,",
+          "start": 16.99,
+          "end": 17.21,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.27,
+      "end": 18.173,
+      "text": "for long enough, that",
+      "words": [
+        {
+          "word": "for",
+          "start": 17.27,
+          "end": 17.371,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "long",
+          "start": 17.431,
+          "end": 17.611,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "enough,",
+          "start": 17.651,
+          "end": 17.892,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 18.072,
+          "end": 18.173,
+          "score": 0.882,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.213,
+      "end": 19.215,
+      "text": "we all keep believing",
+      "words": [
+        {
+          "word": "we",
+          "start": 18.213,
+          "end": 18.293,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "all",
+          "start": 18.353,
+          "end": 18.493,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "keep",
+          "start": 18.553,
+          "end": 18.734,
+          "score": 0.928,
+          "emphasis": false
+        },
+        {
+          "word": "believing",
+          "start": 18.794,
+          "end": 19.215,
+          "score": 0.786,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.295,
+      "end": 20.378,
+      "text": "it. That's not a",
+      "words": [
+        {
+          "word": "it.",
+          "start": 19.295,
+          "end": 20.077,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "That's",
+          "start": 20.057,
+          "end": 20.197,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 20.217,
+          "end": 20.298,
+          "score": 0.658,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 20.338,
+          "end": 20.378,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.398,
+      "end": 22.041,
+      "text": "conspiracy. It's just how",
+      "words": [
+        {
+          "word": "conspiracy.",
+          "start": 20.398,
+          "end": 21.059,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "It's",
+          "start": 21.54,
+          "end": 21.641,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 21.681,
+          "end": 21.841,
+          "score": 0.643,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 21.901,
+          "end": 22.041,
+          "score": 0.979,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.162,
+      "end": 23.906,
+      "text": "fiat money works. Every",
+      "words": [
+        {
+          "word": "fiat",
+          "start": 22.162,
+          "end": 22.462,
+          "score": 0.755,
+          "emphasis": false
+        },
+        {
+          "word": "money",
+          "start": 22.523,
+          "end": 22.723,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "works.",
+          "start": 22.783,
+          "end": 23.064,
+          "score": 0.94,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 23.725,
+          "end": 23.906,
+          "score": 0.763,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.966,
+      "end": 25.249,
+      "text": "modern currency runs on",
+      "words": [
+        {
+          "word": "modern",
+          "start": 23.966,
+          "end": 24.287,
+          "score": 0.739,
+          "emphasis": false
+        },
+        {
+          "word": "currency",
+          "start": 24.347,
+          "end": 24.808,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "runs",
+          "start": 24.888,
+          "end": 25.108,
+          "score": 0.765,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 25.189,
+          "end": 25.249,
+          "score": 0.961,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.269,
+      "end": 26.131,
+      "text": "the same engine —",
+      "words": [
+        {
+          "word": "the",
+          "start": 25.269,
+          "end": 25.369,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 25.409,
+          "end": 25.65,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "engine",
+          "start": 25.79,
+          "end": 26.071,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 26.091,
+          "end": 26.131,
+          "score": 0.5,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.151,
+      "end": 27.694,
+      "text": "trust, plus central banks",
+      "words": [
+        {
+          "word": "trust,",
+          "start": 26.151,
+          "end": 26.532,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "plus",
+          "start": 26.712,
+          "end": 26.932,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "central",
+          "start": 26.973,
+          "end": 27.313,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "banks",
+          "start": 27.393,
+          "end": 27.694,
+          "score": 0.861,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.814,
+      "end": 29.238,
+      "text": "managing the supply. The",
+      "words": [
+        {
+          "word": "managing",
+          "start": 27.814,
+          "end": 28.235,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 28.275,
+          "end": 28.356,
+          "score": 0.637,
+          "emphasis": false
+        },
+        {
+          "word": "supply.",
+          "start": 28.396,
+          "end": 28.857,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 29.157,
+          "end": 29.238,
+          "score": 0.849,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.278,
+      "end": 30.3,
+      "text": "scary part isn't that",
+      "words": [
+        {
+          "word": "scary",
+          "start": 29.278,
+          "end": 29.598,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "part",
+          "start": 29.639,
+          "end": 29.879,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "isn't",
+          "start": 29.939,
+          "end": 30.12,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 30.14,
+          "end": 30.3,
+          "score": 0.766,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.4,
+      "end": 31.202,
+      "text": "money is a promise.",
+      "words": [
+        {
+          "word": "money",
+          "start": 30.4,
+          "end": 30.621,
+          "score": 0.805,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 30.701,
+          "end": 30.761,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 30.821,
+          "end": 30.861,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "promise.",
+          "start": 30.881,
+          "end": 31.202,
+          "score": 0.516,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.182,
+      "end": 32.611,
+      "text": "It's that most people",
+      "words": [
+        {
+          "word": "It's",
+          "start": 31.182,
+          "end": 31.806,
+          "score": 0.77,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 31.846,
+          "end": 32.007,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "most",
+          "start": 32.047,
+          "end": 32.248,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 32.309,
+          "end": 32.611,
+          "score": 0.851,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.691,
+      "end": 34.2,
+      "text": "never found out. Follow",
+      "words": [
+        {
+          "word": "never",
+          "start": 32.691,
+          "end": 32.892,
+          "score": 0.969,
+          "emphasis": true
+        },
+        {
+          "word": "found",
+          "start": 32.973,
+          "end": 33.234,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "out.",
+          "start": 33.355,
+          "end": 33.476,
+          "score": 0.97,
+          "emphasis": false
+        },
+        {
+          "word": "Follow",
+          "start": 33.919,
+          "end": 34.2,
+          "score": 0.913,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.24,
+      "end": 35.005,
+      "text": "The Ledger for what",
+      "words": [
+        {
+          "word": "The",
+          "start": 34.24,
+          "end": 34.321,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "Ledger",
+          "start": 34.361,
+          "end": 34.683,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 34.723,
+          "end": 34.844,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "what",
+          "start": 34.884,
+          "end": 35.005,
+          "score": 0.974,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.025,
+      "end": 36.172,
+      "text": "the textbooks skipped.",
+      "words": [
+        {
+          "word": "the",
+          "start": 35.025,
+          "end": 35.106,
+          "score": 0.602,
+          "emphasis": false
+        },
+        {
+          "word": "textbooks",
+          "start": 35.166,
+          "end": 35.689,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "skipped.",
+          "start": 35.75,
+          "end": 36.172,
+          "score": 0.906,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 115,
+    "captionCount": 29,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 8924,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:22:29.659Z",
+  "runId": 48771471663,
+  "release": {
+    "tag": "rk-gw-r01-backed-by-nothing-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r01-backed-by-nothing-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 42,
+      "expectedSeconds": 42,
+      "durationDrift": 0,
+      "sizeBytes": 3050018,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1260,
+      "expectedFrames": 1260,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 42,
+      "audioDuration": 42,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 77.7,
+      "frozenPct": 17.3,
+      "maxStaticRunSec": 5.3,
+      "blackPct": 0,
+      "sampledFrames": 1260,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
