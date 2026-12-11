@@ -1,9 +1,9 @@
 {
   "id": "gw-r06-cash-erodes-02",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T11:20:37.802Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 22,
-  "seconds": 165
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T11:20:54.099Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 12,
+  "seconds": 181
 }
