@@ -1,10 +1,11 @@
 {
   "id": "gw-r08-what-backs-it-02",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T11:18:25.695Z",
+  "percent": 20,
+  "updatedAt": "2026-12-11T11:18:51.008Z",
+  "framesDone": 88,
   "framesTotal": 1200,
-  "note": "Chromium frame capture",
-  "etaSec": 211,
-  "seconds": 37
+  "minutesRendered": 0.07,
+  "etaSec": 250,
+  "seconds": 62
 }
