@@ -1,8 +1,13 @@
 {
   "id": "gw-community-01-02",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T12:48:50.994Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T12:49:03.972Z",
   "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "seconds": 2
+  "seconds": 2,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01-02/gw-community-01-02.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01-02/gw-community-01-02.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-community-01-02"
 }
