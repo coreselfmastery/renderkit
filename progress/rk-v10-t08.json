@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-t08",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T08:26:41.787Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 120,
-  "seconds": 879
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T08:27:23.581Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 59,
+  "seconds": 920
 }
