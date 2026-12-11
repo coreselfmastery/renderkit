@@ -2,7 +2,8 @@
   "id": "rk-v10-farm-final",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-11T10:52:47.780Z",
-  "note": "Kaggle farm armed: API token KGAT_88ab6…",
-  "seconds": 2
+  "updatedAt": "2026-12-11T11:12:10.917Z",
+  "note": "Kaggle kernels: 1/4 done",
+  "etaSec": 22129,
+  "seconds": 1165
 }
