@@ -1,10 +1,53 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T15:30:25.171Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:30:35.999Z",
   "note": "publishing public release",
   "etaSec": 9,
   "seconds": 301,
-  "runId": "48813030241"
+  "runId": "48813030241",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-1min-masterpiece",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 19.2,
+      "expectedSeconds": 19.2,
+      "durationDrift": 0,
+      "sizeBytes": 2681869,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 576,
+      "expectedFrames": 576,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 19.2,
+      "audioDuration": 19.2,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 576,
+      "audioPeakDb": -1.522408,
+      "audioClipped": 0,
+      "audioLufsI": -15.2,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
