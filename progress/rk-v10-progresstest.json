@@ -1,1 +1,8 @@
-{"id":"rk-v10-progresstest","stage":"claimed","percent":2,"updatedAt":"2026-12-11T06:06:51.370Z"}
+{
+  "id": "rk-v10-progresstest",
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-11T06:06:53.590Z",
+  "note": "test prepare",
+  "seconds": 0
+}
