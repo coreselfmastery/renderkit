@@ -1,9 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-02",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T11:21:53.719Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 37,
-  "seconds": 272
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T11:22:10.879Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 32,
+  "seconds": 289
 }
