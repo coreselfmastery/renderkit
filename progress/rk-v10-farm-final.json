@@ -1,9 +1,44 @@
 {
   "id": "rk-v10-farm-final",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:23:39.660Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:23:48.816Z",
   "note": "publishing public release",
   "etaSec": 57,
-  "seconds": 1853
+  "seconds": 1853,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-farm-final/rk-v10-farm-final.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-farm-final/rk-v10-farm-final.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-farm-final/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-farm-final/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-farm-final/rk-v10-farm-final-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-farm-final",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 30,
+      "expectedSeconds": 30,
+      "durationDrift": 0,
+      "sizeBytes": 12338836,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 900,
+      "expectedFrames": 900,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 30,
+      "audioDuration": 30,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5,
+      "frozenPct": 0.2,
+      "maxStaticRunSec": 0.07,
+      "blackPct": 0,
+      "sampledFrames": 900,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
