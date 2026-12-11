@@ -42,6 +42,24 @@ function createProgress({ jobId, outDir, upload, log }) {
   async function putRemote(state) {
     if (!upload || !upload.repo || !upload.token) return;
     const body = { message: 'renderkit: progress ' + jobId + ' — ' + state.stage + ' ' + Math.round(state.percent) + '%', content: Buffer.from(JSON.stringify(state, null, 2)).toString('base64') };
+    // v10 FIX: plan.js pre-creates progress/<id>.json ("claimed") BEFORE the
+    // engine first PUT — the Contents API then rejects a sha-less PUT with a
+    // silent 422 and live progress NEVER lands (v9 only ever published the
+    // final state via finalize.js). Resolve the current blob sha up front.
+    if (!sha) {
+      try {
+        const g = await fetch(API + '/repos/' + upload.repo + '/contents/progress/' + jobId + '.json', {
+          headers: {
+            'Authorization': 'Bearer ' + upload.token,
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'renderkit-progress'
+          },
+          signal: AbortSignal.timeout(15000)
+        });
+        if (g.ok) { const jg = await g.json(); sha = jg.sha; }
+      } catch (e) { /* network — try the sha-less PUT (file may not exist yet) */ }
+    }
     if (sha) body.sha = sha;
     try {
       const res = await fetch(API + '/repos/' + upload.repo + '/contents/progress/' + jobId + '.json', {
@@ -59,7 +77,7 @@ function createProgress({ jobId, outDir, upload, log }) {
       if (res.ok) {
         const j = await res.json();
         sha = j.content && j.content.sha;
-      } else if (res.status === 404 || res.status === 409) {
+      } else if (res.status === 404 || res.status === 409 || res.status === 422) {
         // remote file vanished (finalize cleaned up) or sha stale: retry fresh once
         sha = null;
       }
