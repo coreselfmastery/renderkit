@@ -1,0 +1,1120 @@
+{
+  "id": "rk-v9r-19-krakatoa",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 9/20 — LOUDEST SOUND · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "LOUDEST SOUND"
+    }
+  },
+  "duration": 16,
+  "seed": 919,
+  "background": "#0c0403",
+  "script": "When Krakatoa erupted in eighteen eighty three, the explosion was heard almost five thousand kilometers away — the loudest sound in recorded history. Its pressure wave raced around the entire planet, not once, but again and again. For days afterward, the sky itself rang like a bell.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "colossal volcanic eruption column exploding into the dusk sky with volcanic lightning in the ash cloud, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 290
+      },
+      {
+        "id": "broll2",
+        "prompt": "gigantic ash shockwave racing across a dark ocean surface, apocalyptic scale, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 291
+      },
+      {
+        "id": "broll3",
+        "prompt": "nineteenth century sailing ship silhouette on rough night seas beneath a distant massive eruption on the horizon, dramatic painting",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 292
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "HEARD 4,800 KM AWAY",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "4,800 KM"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#ef4444",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "1883 · THE SHOCKWAVE THAT CIRCLED EARTH",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#ef4444",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE SKY RANG LIKE A BELL",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/kokoro-kokoro-af-bella-when-krakatoa-erupted-in-eightee-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_bella",
+        "__script": "When Krakatoa erupted in eighteen eighty three, the explosion was heard almost five thousand kilometers away — the loudest sound in recorded history. Its pressure wave raced around the entire planet, not once, but again and again. For days afterward, the sky itself rang like a bell.",
+        "__speechLang": "en",
+        "__duration": 18.337
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-19-krakatoa/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#ef4444"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-19-krakatoa.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/colossal%20volcanic%20eruption%20column%20exploding%20into%20the%20dusk%20sky%20with%20volcanic%20lightning%20in%20the%20ash%20cloud%2C%20vertical%20composition?width=1080&height=1920&seed=290&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/gigantic%20ash%20shockwave%20racing%20across%20a%20dark%20ocean%20surface%2C%20apocalyptic%20scale%2C%20cinematic?width=1080&height=1920&seed=291&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/nineteenth%20century%20sailing%20ship%20silhouette%20on%20rough%20night%20seas%20beneath%20a%20distant%20massive%20eruption%20on%20the%20horizon%2C%20dramatic%20painting?width=1080&height=1920&seed=292&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "When",
+      "start": 0.5,
+      "end": 0.64,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "Krakatoa",
+      "start": 0.681,
+      "end": 1.322,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "erupted",
+      "start": 1.423,
+      "end": 1.844,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.924,
+      "end": 1.984,
+      "score": 0.654,
+      "emphasis": false
+    },
+    {
+      "word": "eighteen",
+      "start": 2.025,
+      "end": 2.386,
+      "score": 0.607,
+      "emphasis": false
+    },
+    {
+      "word": "eighty",
+      "start": 2.406,
+      "end": 2.566,
+      "score": 0.64,
+      "emphasis": false
+    },
+    {
+      "word": "three,",
+      "start": 2.646,
+      "end": 2.907,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.947,
+      "end": 3.469,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "explosion",
+      "start": 3.529,
+      "end": 4.111,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 4.171,
+      "end": 4.291,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "heard",
+      "start": 4.352,
+      "end": 4.552,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "almost",
+      "start": 4.592,
+      "end": 4.973,
+      "score": 0.676,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 5.114,
+      "end": 5.415,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 5.515,
+      "end": 5.876,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 5.916,
+      "end": 6.458,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "away",
+      "start": 6.478,
+      "end": 6.839,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 6.859,
+      "end": 6.899,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.899,
+      "end": 7.581,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "loudest",
+      "start": 7.641,
+      "end": 8.063,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "sound",
+      "start": 8.143,
+      "end": 8.564,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 8.624,
+      "end": 8.705,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "recorded",
+      "start": 8.765,
+      "end": 9.186,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "history.",
+      "start": 9.266,
+      "end": 10.209,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "Its",
+      "start": 10.189,
+      "end": 10.47,
+      "score": 0.615,
+      "emphasis": false
+    },
+    {
+      "word": "pressure",
+      "start": 10.57,
+      "end": 10.891,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "wave",
+      "start": 10.972,
+      "end": 11.313,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "raced",
+      "start": 11.393,
+      "end": 11.714,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "around",
+      "start": 11.814,
+      "end": 12.015,
+      "score": 0.905,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.035,
+      "end": 12.115,
+      "score": 0.699,
+      "emphasis": false
+    },
+    {
+      "word": "entire",
+      "start": 12.195,
+      "end": 12.597,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "planet,",
+      "start": 12.657,
+      "end": 13.018,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 13.339,
+      "end": 13.5,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "once,",
+      "start": 13.52,
+      "end": 13.861,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "but",
+      "start": 14.262,
+      "end": 14.383,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "again",
+      "start": 14.423,
+      "end": 14.704,
+      "score": 0.634,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 14.724,
+      "end": 14.784,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "again.",
+      "start": 14.964,
+      "end": 15.326,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "For",
+      "start": 15.366,
+      "end": 15.807,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "days",
+      "start": 15.847,
+      "end": 16.088,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "afterward,",
+      "start": 16.128,
+      "end": 16.65,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 17.031,
+      "end": 17.111,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "sky",
+      "start": 17.152,
+      "end": 17.412,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "itself",
+      "start": 17.493,
+      "end": 17.834,
+      "score": 0.763,
+      "emphasis": false
+    },
+    {
+      "word": "rang",
+      "start": 17.854,
+      "end": 18.195,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 18.255,
+      "end": 18.376,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 18.416,
+      "end": 18.456,
+      "score": 0.563,
+      "emphasis": false
+    },
+    {
+      "word": "bell.",
+      "start": 18.476,
+      "end": 18.857,
+      "score": 0.831,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.984,
+      "text": "When Krakatoa erupted in",
+      "words": [
+        {
+          "word": "When",
+          "start": 0.5,
+          "end": 0.64,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "Krakatoa",
+          "start": 0.681,
+          "end": 1.322,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "erupted",
+          "start": 1.423,
+          "end": 1.844,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 1.924,
+          "end": 1.984,
+          "score": 0.654,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.025,
+      "end": 3.469,
+      "text": "eighteen eighty three, the",
+      "words": [
+        {
+          "word": "eighteen",
+          "start": 2.025,
+          "end": 2.386,
+          "score": 0.607,
+          "emphasis": false
+        },
+        {
+          "word": "eighty",
+          "start": 2.406,
+          "end": 2.566,
+          "score": 0.64,
+          "emphasis": false
+        },
+        {
+          "word": "three,",
+          "start": 2.646,
+          "end": 2.907,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 2.947,
+          "end": 3.469,
+          "score": 0.909,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.529,
+      "end": 4.973,
+      "text": "explosion was heard almost",
+      "words": [
+        {
+          "word": "explosion",
+          "start": 3.529,
+          "end": 4.111,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 4.171,
+          "end": 4.291,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "heard",
+          "start": 4.352,
+          "end": 4.552,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "almost",
+          "start": 4.592,
+          "end": 4.973,
+          "score": 0.676,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.114,
+      "end": 6.839,
+      "text": "five thousand kilometers away",
+      "words": [
+        {
+          "word": "five",
+          "start": 5.114,
+          "end": 5.415,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 5.515,
+          "end": 5.876,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 5.916,
+          "end": 6.458,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "away",
+          "start": 6.478,
+          "end": 6.839,
+          "score": 0.828,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.859,
+      "end": 8.564,
+      "text": "— the loudest sound",
+      "words": [
+        {
+          "word": "—",
+          "start": 6.859,
+          "end": 6.899,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.899,
+          "end": 7.581,
+          "score": 0.792,
+          "emphasis": false
+        },
+        {
+          "word": "loudest",
+          "start": 7.641,
+          "end": 8.063,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "sound",
+          "start": 8.143,
+          "end": 8.564,
+          "score": 0.813,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.624,
+      "end": 10.47,
+      "text": "in recorded history. Its",
+      "words": [
+        {
+          "word": "in",
+          "start": 8.624,
+          "end": 8.705,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "recorded",
+          "start": 8.765,
+          "end": 9.186,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "history.",
+          "start": 9.266,
+          "end": 10.209,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "Its",
+          "start": 10.189,
+          "end": 10.47,
+          "score": 0.615,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.57,
+      "end": 12.015,
+      "text": "pressure wave raced around",
+      "words": [
+        {
+          "word": "pressure",
+          "start": 10.57,
+          "end": 10.891,
+          "score": 0.921,
+          "emphasis": false
+        },
+        {
+          "word": "wave",
+          "start": 10.972,
+          "end": 11.313,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "raced",
+          "start": 11.393,
+          "end": 11.714,
+          "score": 0.98,
+          "emphasis": false
+        },
+        {
+          "word": "around",
+          "start": 11.814,
+          "end": 12.015,
+          "score": 0.905,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.035,
+      "end": 13.5,
+      "text": "the entire planet, not",
+      "words": [
+        {
+          "word": "the",
+          "start": 12.035,
+          "end": 12.115,
+          "score": 0.699,
+          "emphasis": false
+        },
+        {
+          "word": "entire",
+          "start": 12.195,
+          "end": 12.597,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "planet,",
+          "start": 12.657,
+          "end": 13.018,
+          "score": 0.907,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 13.339,
+          "end": 13.5,
+          "score": 0.92,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.52,
+      "end": 14.784,
+      "text": "once, but again and",
+      "words": [
+        {
+          "word": "once,",
+          "start": 13.52,
+          "end": 13.861,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "but",
+          "start": 14.262,
+          "end": 14.383,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "again",
+          "start": 14.423,
+          "end": 14.704,
+          "score": 0.634,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 14.724,
+          "end": 14.784,
+          "score": 0.333,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.964,
+      "end": 16.65,
+      "text": "again. For days afterward,",
+      "words": [
+        {
+          "word": "again.",
+          "start": 14.964,
+          "end": 15.326,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "For",
+          "start": 15.366,
+          "end": 15.807,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "days",
+          "start": 15.847,
+          "end": 16.088,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "afterward,",
+          "start": 16.128,
+          "end": 16.65,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.031,
+      "end": 18.195,
+      "text": "the sky itself rang",
+      "words": [
+        {
+          "word": "the",
+          "start": 17.031,
+          "end": 17.111,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "sky",
+          "start": 17.152,
+          "end": 17.412,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "itself",
+          "start": 17.493,
+          "end": 17.834,
+          "score": 0.763,
+          "emphasis": false
+        },
+        {
+          "word": "rang",
+          "start": 17.854,
+          "end": 18.195,
+          "score": 0.794,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.255,
+      "end": 18.857,
+      "text": "like a bell.",
+      "words": [
+        {
+          "word": "like",
+          "start": 18.255,
+          "end": 18.376,
+          "score": 0.875,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 18.416,
+          "end": 18.456,
+          "score": 0.563,
+          "emphasis": false
+        },
+        {
+          "word": "bell.",
+          "start": 18.476,
+          "end": 18.857,
+          "score": 0.831,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 47,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 267601,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:46:17.681Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-19-krakatoa",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-19-krakatoa",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7037628,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
