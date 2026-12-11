@@ -336,7 +336,10 @@
 
         <div class="pv-stage-wrap" id="pvStageWrap">
           <div class="pv-stage" id="pvStage">
-            <iframe id="pvFrame" title="scene preview" style="border:0;transform-origin:0 0;background:#000"></iframe>
+            <!-- v12.4: sandbox="allow-scripts" — opaque origin; untrusted scene HTML can never
+             read this site's localStorage (the GitHub PAT lives there). All parent↔iframe
+             control goes through the nonce-validated postMessage bridge (rk-bridge.js). -->
+            <iframe id="pvFrame" title="scene preview" sandbox="allow-scripts" style="border:0;transform-origin:0 0;background:#000"></iframe>
             <video id="pvVideo" playsinline controlslist="nodownload" style="display:none;background:#000"></video>
             <div id="pvCaption" class="pv-caption" style="display:none"></div>
             <div id="pvPlaceholder" class="pv-placeholder"><span>Paste your HTML scene → hit <b>↻ reload</b> below.<br>Or build a <b>timeline</b> in the Studio tab — it previews here too.<br>Or switch to <b>Video</b> and paste / drop any video.</span></div>
@@ -446,7 +449,7 @@
       <div class="card preview-card">
         <h2>Studio preview</h2>
         <div class="pv-stage-wrap" id="pvStageWrap2"><div class="pv-stage" id="pvStage2">
-          <iframe id="pvFrame2" title="studio preview" style="border:0;transform-origin:0 0;background:#000"></iframe>
+          <iframe id="pvFrame2" title="studio preview" sandbox="allow-scripts" style="border:0;transform-origin:0 0;background:#000"></iframe>
         </div></div>
         <div class="pv-bar">
           <button class="btn small primary pv-playbtn" id="tlPlay">▶</button>
@@ -484,7 +487,7 @@
       <span class="hint" id="dzSizeInfo">1280 × 720</span>
       <span class="hint" id="dzBrandNote"></span>
     </div>
-    <div class="dz-stage-wrap"><div class="dz-stage" id="dzStage"><iframe id="dzFrame" title="design preview" style="border:0;background:#000"></iframe></div></div>
+    <div class="dz-stage-wrap"><div class="dz-stage" id="dzStage"><iframe id="dzFrame" title="design preview" sandbox="allow-scripts" style="border:0;background:#000"></iframe></div></div>
     <div class="hint" id="dzStatus">AI designs and code templates both render pixel-perfect through the same engine — what you see is what downloads.</div>
     <div class="row">
       <button class="btn small" id="dzSend">→ Send to Render tab</button>
@@ -802,6 +805,7 @@
 <script src="voiceover.js"></script>
 <script src="timeline.js"></script>
 <script src="sfx.js"></script>
+<script src="rk-bridge.js"></script>
 <script src="preview-runtime.js"></script>
 <script src="preview.js"></script>
 <script src="timeline-editor.js"></script>

@@ -34,7 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { VIRTUAL_RUNTIME, RK_HELPERS, bootstrapScript } = require('./runtime');
-  const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl, MAX_DURATION } = require('./util');
+  const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl, MAX_DURATION, safeFetch } = require('./util');
 
 const VIEWPORTS = {
   '16:9': { w: 1920, h: 1080 },
@@ -140,7 +140,9 @@ async function fetchHtml(job) {
     return html;
   }
   if (job.htmlUrl) {
-    const res = await fetch(job.htmlUrl, { signal: AbortSignal.timeout(60000) });
+    // v12.4: SSRF-guarded — job.htmlUrl is user data; without the guard a
+    // crafted job could point the runner at 169.254.169.254 / internal hosts.
+    const res = await safeFetch(job.htmlUrl, { timeoutMs: 60000, maxBytes: 8 * 1024 * 1024 });
     if (!res.ok) throw new Error('htmlUrl fetch failed: HTTP ' + res.status);
     return await res.text();
   }

@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync, spawn } = require('child_process');
 const { probe, downloadAsset } = require('./assets');
-const { clamp, autoSfxTriggers, fmtDuration } = require('./util');
+const { clamp, autoSfxTriggers, fmtDuration, safeFetch } = require('./util');
 const { buildWatermarkLayer } = require('./media');
 
 /* named film looks (curated filter chains — honest approximations, applied
@@ -165,7 +165,10 @@ async function fetchLut(lut, tmpDir, log) {
     return LUT_LOOKS[name.toLowerCase()];
   }
   if (/^https?:\/\//i.test(name)) {
-    const res = await fetch(name, { signal: AbortSignal.timeout(60000) });
+    // v12.4: output.lut URLs are user data — SSRF-guarded like every other
+    // job-sourced fetch (public hostnames only, size-capped, redirects
+    // re-validated per hop)
+    const res = await safeFetch(name, { timeoutMs: 60000, maxBytes: 16 * 1024 * 1024 });
     if (!res.ok) throw new Error('lut download failed: HTTP ' + res.status);
     const cube = path.join(tmpDir, 'lut.cube');
     fs.writeFileSync(cube, Buffer.from(await res.arrayBuffer()));

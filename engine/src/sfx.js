@@ -19,6 +19,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { probe } = require('./assets');
+const { safeFetch } = require('./util');
+const { planSpeechWindow } = require('./chunk-speech');
 const { isKokoroSrc, parseKokoroSrc, kokoroTo } = require('./speech');
 
 const SR = 44100;
@@ -215,7 +217,11 @@ async function ttsTo(destFile, src, log) {
     const url = 'https://translate.google.com/translate_tts?ie=UTF-8&q=' + encodeURIComponent(c) +
       '&tl=' + encodeURIComponent(lang) + '&client=tw-ob&total=' + chunks.length + '&idx=' + i +
       '&textlen=' + c.length;
-    const res = await fetch(url, { signal: AbortSignal.timeout(45000), headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36' } })
+    const res = await safeFetch(url, {
+      timeoutMs: 45000,
+      maxBytes: 8 * 1024 * 1024,
+      headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36' }
+    })
       .catch((e) => { throw new Error('tts fetch failed (chunk ' + (i + 1) + '/' + chunks.length + '): ' + e.message); });
     if (!res.ok) throw new Error('tts HTTP ' + res.status + ' (chunk ' + (i + 1) + '/' + chunks.length + ')');
     const buf = Buffer.from(await res.arrayBuffer());
@@ -244,9 +250,19 @@ async function ttsTo(destFile, src, log) {
  * Walk a job and replace every synth name in known audio src fields with a
  * synthesized file. Fields: audio.vo/bgm/sfx srcs, audio.autoSfx.src,
  * timeline audio track srcs. v6: also expands keyless "tts:" voiceovers.
+ *
+ * v12.4 slice-aware (opts.window = {t0, t1}): when a chunk worker renders
+ * only [t0,t1) of the job, Kokoro/tts VO entries are synthesized with ONLY
+ * the sentences whose estimated start falls inside that window (see
+ * engine/src/chunk-speech.js). Out-of-window entries are skipped entirely —
+ * across the 20-runner fleet the script is synthesized exactly once, not
+ * 20×. The entry's `start` is shifted to the chunk's local start so DSP,
+ * word alignment and the final stitch all place the audio at the same
+ * absolute time.
  */
-async function expandJobSynth(job, tmpDir, log) {
+async function expandJobSynth(job, tmpDir, log, opts) {
   const out = { synth: [] };
+  const win = opts && opts.window ? opts.window : null;
   const a = job.audio || {};
   const fields = [];
   (a.vo || []).forEach((t, i) => fields.push(['audio.vo.' + i, t, 'src']));
@@ -264,6 +280,7 @@ async function expandJobSynth(job, tmpDir, log) {
   const cache = new Map();
   const ttsCache = new Map();
   const kokoroCache = new Map();
+  let skippedOutOfWindow = 0;
   for (const entry of fields) {
     const obj = entry[1]; const key = entry[2];
     const src = obj && obj[key];
@@ -279,39 +296,87 @@ async function expandJobSynth(job, tmpDir, log) {
       obj[key] = cache.get(src).file;
       obj.__synth = cache.get(src).name;
     } else if (isKokoroSrc(src)) {
-      if (!kokoroCache.has(src)) {
-        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) + '-' + kokoroCache.size;
-        const file = path.join(tmpDir, 'kokoro-' + h + '.wav');
-        const made = await kokoroTo(file, src, log, ttsTo);
-        kokoroCache.set(src, made);
-        log('kokoro: voiceover synthesized (' + made.voice + ', ' + made.lang + ', speed ' + made.speed + 'x, ' + (made.duration || 0) + 's via ' + made.engine + ')');
+      let synthSrc = src;
+      let windowed = null;
+      if (win) {
+        const parsed = parseKokoroSrc(src);
+        if (parsed) {
+          const plan = planSpeechWindow({ text: parsed.text, start: Number(obj.start) || 0, speed: parsed.speed, t0: win.t0, t1: win.t1 });
+          if (!plan) {
+            obj.__chunkSkip = 'outside slice window';
+            skippedOutOfWindow++;
+            continue; // this runner never speaks these sentences — another chunk does
+          }
+          synthSrc = parsed.voice === 'multi'
+            ? 'kokoro:multi' + (parsed.speed !== 1 ? ('@' + parsed.speed) : '') + ':' + plan.text
+            : 'kokoro:' + parsed.voice + '@' + parsed.speed + ':' + plan.text;
+          windowed = plan;
+        }
       }
-      const k = kokoroCache.get(src);
+      if (!kokoroCache.has(synthSrc)) {
+        const h = String(synthSrc).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) + '-' + kokoroCache.size;
+        const file = path.join(tmpDir, 'kokoro-' + h + '.wav');
+        const made = await kokoroTo(file, synthSrc, log, ttsTo);
+        kokoroCache.set(synthSrc, made);
+        log('kokoro: voiceover synthesized (' + made.voice + ', ' + made.lang + ', speed ' + made.speed + 'x, ' + (made.duration || 0) + 's via ' + made.engine + ')' +
+          (windowed ? ' [slice: ' + windowed.count + ' sentence(s) from +' + windowed.localStart.toFixed(2) + 's into the track]' : ''));
+      }
+      const k = kokoroCache.get(synthSrc);
       obj[key] = k.file;
       obj.__kokoro = true;
       obj.__voice = k.voice;
       obj.__script = k.text;
       obj.__speechLang = k.lang;
       obj.__duration = k.duration;
+      if (windowed) {
+        // absolute placement: chunk wav starts `localStart` into the original track
+        obj.__origStart = Number(obj.start) || 0;
+        obj.__chunkLocalStart = windowed.localStart;
+        obj.start = (Number(obj.start) || 0) + windowed.localStart;
+      }
     } else if (isTtsSrc(src)) {
-      if (!ttsCache.has(src)) {
-        const h = String(src).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '-' + ttsCache.size;
+      let synthSrc = src;
+      let windowed = null;
+      if (win) {
+        const mTts = TTS_RE.exec(String(src).trim());
+        if (mTts) {
+          const plan = planSpeechWindow({ text: mTts[2], start: Number(obj.start) || 0, speed: 1.0, t0: win.t0, t1: win.t1 });
+          if (!plan) {
+            obj.__chunkSkip = 'outside slice window';
+            skippedOutOfWindow++;
+            continue;
+          }
+          synthSrc = 'tts' + (mTts[1] ? '-' + mTts[1] : '') + ':' + plan.text;
+          windowed = plan;
+        }
+      }
+      if (!ttsCache.has(synthSrc)) {
+        const h = String(synthSrc).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '-' + ttsCache.size;
         const file = path.join(tmpDir, 'tts-' + h + '.wav');
-        const made = await ttsTo(file, src, log);
-        const mTxt = TTS_RE.exec(String(src).trim());
+        const made = await ttsTo(file, synthSrc, log);
+        const mTxt = TTS_RE.exec(String(synthSrc).trim());
         const info = probe(file);
         made.text = (mTxt && mTxt[2]) || '';
         made.duration = info.duration || 0;
-        ttsCache.set(src, made);
-        log('tts: voiceover synthesized (' + made.lang + ', ' + made.chars + ' chars, ' + made.chunks + ' chunk' + (made.chunks > 1 ? 's' : '') + ')');
+        ttsCache.set(synthSrc, made);
+        log('tts: voiceover synthesized (' + made.lang + ', ' + made.chars + ' chars, ' + made.chunks + ' chunk' + (made.chunks > 1 ? 's' : '') + ')' +
+          (windowed ? ' [slice: ' + windowed.count + ' sentence(s)]' : ''));
       }
-      const tm = ttsCache.get(src);
+      const tm = ttsCache.get(synthSrc);
       obj[key] = tm.file;
       obj.__tts = true;
       obj.__script = tm.text;
       obj.__speechLang = tm.lang;
       obj.__duration = tm.duration;
+      if (windowed) {
+        obj.__origStart = Number(obj.start) || 0;
+        obj.__chunkLocalStart = windowed.localStart;
+        obj.start = (Number(obj.start) || 0) + windowed.localStart;
+      }
     }
+  }
+  if (win && skippedOutOfWindow) {
+    log('slice-aware speech: skipped ' + skippedOutOfWindow + ' out-of-window VO source(s) — other chunk workers synthesize those');
   }
   return out;
 }

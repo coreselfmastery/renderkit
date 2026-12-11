@@ -77,6 +77,21 @@ jobs:
           '
       - name: Run RenderKit v11 farm unit tests (token auth, notebooks, kaggle client, orchestrator)
         run: node farm/test-farm.js
+      - name: v12.4 unit tests — safeFetch SSRF guard + slice-aware speech partition
+        run: |
+          node engine/test-chunk-speech.js
+          node -e '
+            const { isBlockedIp, assertSafeUrl } = require("./engine/src/util");
+            const blocked = ["169.254.169.254", "127.0.0.1", "10.1.2.3", "192.168.0.1", "172.16.5.5", "0.0.0.0", "::1", "::ffff:127.0.0.1", "fe80::1", "fd12::1", "[::1]"];
+            const allowed = ["8.8.8.8", "1.1.1.1", "2606:4700::1111"];
+            for (const ip of blocked) if (!isBlockedIp(ip)) throw new Error("should block " + ip);
+            for (const ip of allowed) if (isBlockedIp(ip)) throw new Error("should allow " + ip);
+            const bad = ["file:///etc/passwd", "http://169.254.169.254/x", "http://localhost/x", "http://10.0.0.5/x", "ftp://example.com/x", "http://[::1]/"];
+            (async () => {
+              for (const u of bad) { try { await assertSafeUrl(u); throw new Error("should reject " + u); } catch (e) { if (!/SSRF/.test(e.message)) throw e; } }
+              console.log("safeFetch guard: 17 IP cases + 6 URL probes blocked");
+            })();
+          '
       - name: Run RenderKit v11 export stability & QA test suite
         working-directory: engine
         run: npm test

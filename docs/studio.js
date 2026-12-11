@@ -238,6 +238,7 @@ window.RKStudio = (function () {
 
   /* ---------------- preview (mini virtual-clock player) ---------------- */
   let pvJob = null, pvState = { t: 0, playing: false, dur: 6, lastRAF: 0 };
+  let pvBridge2 = null; // v12.4: sandbox bridge for pvFrame2 (nonce per load)
 
   function buildDoc(job) {
     // resolve search/gen to browser-friendly URLs for preview only
@@ -258,7 +259,8 @@ window.RKStudio = (function () {
     });
     const html = window.RKTimeline.compileTimeline(j, { media: {} });
     const runtime = window.__RK_RUNTIME_SRC__ || '';
-    const boot = '<script>' + runtime + '</scr' + 'ipt>';
+    const boot = '<script>' + runtime + '</scr' + 'ipt>' +
+      (pvBridge2 ? pvBridge2.hostSnippet() : ''); // v12.4: sandbox control channel
     let doc = html;
     if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot);
     else doc = boot + doc;
@@ -276,10 +278,18 @@ window.RKStudio = (function () {
     const keepT = pvState.preserveTime ? Math.max(0, Math.min(pvState.dur, pvState.t || 0)) : 0;
     pvState.preserveTime = false;
     pvState.t = keepT; pvState.playing = false;
+    // v12.4: fresh bridge per load (new nonce; old host dies with the document)
+    if (pvBridge2) { try { pvBridge2.destroy(); } catch (e) {} }
+    pvBridge2 = window.RKBridge ? window.RKBridge.mount(frame, { settleMs: 180 }) : null;
     frame.srcdoc = html;
-    frame.onload = () => {
+    if (pvBridge2) {
+      let armed = false;
+      const go = () => { if (armed) return; armed = true; seek(keepT); layout(); };
+      pvBridge2.ready(go);
+      setTimeout(go, 1600); // bridge silent — fall back to the old timing hack
+    } else {
       setTimeout(() => { seek(keepT); layout(); }, 180);
-    };
+    }
     return null;
   }
 
@@ -307,27 +317,23 @@ window.RKStudio = (function () {
   }
 
   function applyT(t) {
-    const win = document.getElementById('pvFrame2').contentWindow;
-    if (win && win.__RK__) {
+    // v12.4: the frame is sandboxed (allow-scripts) — setTime goes through the
+    // nonce-validated postMessage bridge. Same coalescing guard as v8, with the
+    // ack arriving as a bridge reply.
+    if (pvBridge2) {
       if (pvState.applying) {
         pvState.pendingT = t;
       } else {
         pvState.applying = true;
-        let p = null;
-        try { p = win.__RK__.setTime(t); } catch (e) { pvState.applying = false; }
-        if (p && typeof p.then === 'function') {
-          const guard = setTimeout(() => {
-            pvState.applying = false;
-            if (pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
-          }, 600);
-          p.then(() => {}, () => {}).finally(() => {
-            clearTimeout(guard);
-            pvState.applying = false;
-            if (pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
-          });
-        } else {
+        let guard = setTimeout(() => {
           pvState.applying = false;
-        }
+          if (pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
+        }, 600);
+        pvBridge2.setTime(t, (ack) => {
+          clearTimeout(guard);
+          pvState.applying = false;
+          if (ack && ack.ok && pvState.pendingT != null) { const nx = pvState.pendingT; pvState.pendingT = null; applyT(nx); }
+        });
       }
     }
     if (window.RK_STUDIO_TIME_CHANGE) { try { window.RK_STUDIO_TIME_CHANGE(t, pvState.dur); } catch (e) {} }
@@ -512,5 +518,5 @@ window.RKStudio = (function () {
     pvState.preserveTime = !!preserveTime;
     return loadPreview({ timeline: obj, output: { aspect, fps: 30 }, duration: dur });
   }
-  return { init, PRESETS, TRACK_TEMPLATES, validateTimeline, loadPreview, previewCurrent, seek, getTime: () => pvState.t, getDuration: () => pvState.dur, layout, setAspect: (asp) => { if (!pvJob) pvJob = { output: { aspect: asp } }; else pvJob.output.aspect = asp; previewCurrent(true); } };
+  return { init, PRESETS, TRACK_TEMPLATES, validateTimeline, loadPreview, previewCurrent, seek, getTime: () => pvState.t, getDuration: () => pvState.dur, layout, setAspect: (asp) => { if (!pvJob) pvJob = { output: { aspect: asp } }; else pvJob.output.aspect = asp; previewCurrent(true); }, bridge: () => pvBridge2 };
 })();

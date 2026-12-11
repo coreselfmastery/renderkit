@@ -20,6 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { safeFetch } = require('./util');
 
 const API = 'https://api.github.com';
 const UPLOADS = 'https://uploads.github.com';
@@ -299,11 +300,13 @@ async function postWebhook(url, payload, log, secret) {
     if (secret) {
       headers['X-RK-Signature'] = 'sha256=' + crypto.createHmac('sha256', secret).update(body).digest('hex');
     }
-    const res = await fetch(url, {
+    const res = await safeFetch(url, {
       method: 'POST',
       headers,
       body,
-      signal: AbortSignal.timeout(10000)
+      timeoutMs: 10000,
+      maxBytes: 1024 * 1024,
+      maxRedirects: 2
     });
     log('webhook: POST -> ' + res.status + (secret ? ' (HMAC signed)' : ''));
     return res.ok;

@@ -20,7 +20,7 @@ const { compose } = require('./src/compose');
 const { outputSpec } = require('./src/render');
 const { parseDuration, fmtDuration, isAutoDuration } = require('./src/util');
 const { expandJobSynth } = require('./src/sfx');
-const { runSpeechPipeline } = require('./src/speech');
+const { runSpeechPipeline, groupWordsToCaptions } = require('./src/speech');
 const { extractTimelineAudioTracks, resolveTimelineAnchors } = require('./src/timeline-prep');
 const { createProgress } = require('./src/progress');
 const { runQa } = require('./src/qa');
@@ -41,34 +41,137 @@ function parseArgs(argv) {
   return out;
 }
 
+/**
+ * v12.4: hydrate + MERGE chunk audio. With slice-aware speech every chunk
+ * worker only synthesized the VO for its own window, so each chunk dir holds
+ * its own chunk-audio.json: vo entries carry ABSOLUTE start times, words are
+ * that window's aligned words, and bgm/sfx sets (deterministic CPU synths,
+ * identical on every worker) come from chunk 0. This merge:
+ *   - concatenates vo entries from ALL chunks (deduped by src@start)
+ *   - merges words across chunks (deduped by start+word, sorted)
+ *   - regenerates captions ONCE from the merged words (single grouping
+ *     pass — captions can never disagree with the merged word timeline)
+ *   - merges __speech (voEnd = max, speechSegments/silences concatenated)
+ *   - takes bgm/sfx/other audio from chunk 0 (or the first chunk that has it)
+ * Legacy single-chunk-audio layouts (v11: only chunk 0 writes the file, full
+ * script in every worker) hydrate exactly as before.
+ */
 function hydrateChunkAudio(job, chunks, tmpDir, log) {
-  const c0 = chunks[0];
-  if (c0 && c0.dir) {
-    const caPath = path.join(c0.dir, 'chunk-audio.json');
-    if (fs.existsSync(caPath)) {
-      const ca = JSON.parse(fs.readFileSync(caPath, 'utf8'));
-      if (ca.duration && Number.isFinite(Number(ca.duration))) job.duration = Number(ca.duration);
-      if (ca.words) job.words = ca.words;
-      if (ca.captions) job.captions = ca.captions;
-      if (ca.captionsStyle) job.captionsStyle = ca.captionsStyle;
-      if (ca.__speech) job.__speech = ca.__speech;
-      if (ca.__farm) job.__farm = ca.__farm;
-      if (ca.audio) {
-        job.audio = ca.audio;
-        ['vo', 'bgm', 'sfx'].forEach((kind) => {
-          (job.audio[kind] || []).forEach((tr) => {
-            if (tr && typeof tr.src === 'string' && !path.isAbsolute(tr.src) && !/^https?:\/\//i.test(tr.src) && !/^[a-z]+:/i.test(tr.src)) {
-              const cand = path.resolve(c0.dir, tr.src);
-              if (fs.existsSync(cand)) tr.src = cand;
-            }
-          });
-        });
-      }
-      log('chunk-audio.json hydrated from ' + path.basename(c0.dir));
-      return true;
+  const cas = [];
+  for (const c of chunks) {
+    if (!c || !c.dir) continue;
+    const caPath = path.join(c.dir, 'chunk-audio.json');
+    if (!fs.existsSync(caPath)) continue;
+    try { cas.push({ chunk: c, ca: JSON.parse(fs.readFileSync(caPath, 'utf8')) }); }
+    catch (e) { log('chunk-audio.json unreadable in ' + path.basename(c.dir) + ': ' + e.message); }
+  }
+  if (!cas.length) return false;
+  cas.sort((a, b) => (Number(a.ca.chunk) || 0) - (Number(b.ca.chunk) || 0));
+  const base = cas[0];
+  const ca0 = base.ca;
+  if (ca0.duration && Number.isFinite(Number(ca0.duration))) job.duration = Number(ca0.duration);
+
+  const resolveRel = (tr) => {
+    if (tr && typeof tr.src === 'string' && !path.isAbsolute(tr.src) && !/^https?:\/\//i.test(tr.src) && !/^[a-z]+:/i.test(tr.src)) {
+      const cand = path.resolve(base.chunk.dir, tr.src);
+      if (fs.existsSync(cand)) tr.src = cand;
+    }
+    return tr;
+  };
+
+  const sliceAware = cas.some((x) => x.ca.window && Array.isArray(x.ca.audio && x.ca.audio.vo));
+  if (!sliceAware) {
+    // v11 layout: chunk 0's chunk-audio.json IS the full audio state
+    if (ca0.words) job.words = ca0.words;
+    if (ca0.captions) job.captions = ca0.captions;
+    if (ca0.captionsStyle) job.captionsStyle = ca0.captionsStyle;
+    if (ca0.__speech) job.__speech = ca0.__speech;
+    if (ca0.__farm) job.__farm = ca0.__farm;
+    if (ca0.audio) {
+      job.audio = ca0.audio;
+      ['vo', 'bgm', 'sfx'].forEach((kind) => {
+        (job.audio[kind] || []).forEach(resolveRel);
+      });
+    }
+    log('chunk-audio.json hydrated from ' + path.basename(base.chunk.dir));
+    return true;
+  }
+
+  // ---- v12.4 slice-aware merge ------------------------------------------
+  const vo = [];
+  const seenVo = new Set();
+  for (const { ca } of cas) {
+    for (const tr of (ca.audio && ca.audio.vo) || []) {
+      if (!tr || !tr.src) continue;
+      const key = String(tr.src) + '@' + (Number(tr.start) || 0);
+      if (seenVo.has(key)) continue;
+      seenVo.add(key);
+      vo.push(resolveRel(Object.assign({}, tr)));
     }
   }
-  return false;
+  vo.sort((a, b) => (Number(a.start) || 0) - (Number(b.start) || 0));
+
+  const words = [];
+  const seenW = new Set();
+  for (const { ca } of cas) {
+    for (const w of ca.words || []) {
+      if (!w || typeof w.word !== 'string') continue;
+      const key = w.word + '@' + Number(w.start).toFixed(2);
+      if (seenW.has(key)) continue;
+      seenW.add(key);
+      words.push(w);
+    }
+  }
+  words.sort((a, b) => Number(a.start) - Number(b.start));
+
+  const speech = {
+    engine: (ca0.__speech && ca0.__speech.engine) || 'slice-merge',
+    language: (ca0.__speech && ca0.__speech.language) || 'en',
+    wordCount: words.length,
+    speechSegments: [],
+    silences: []
+  };
+  for (const { ca } of cas) {
+    const s = ca.__speech || {};
+    (s.speechSegments || []).forEach((x) => speech.speechSegments.push(x));
+    (s.silences || []).forEach((x) => speech.silences.push(x));
+  }
+  speech.speechSegments.sort((a, b) => a.start - b.start);
+  speech.silences.sort((a, b) => a.start - b.start);
+  let voEnd = 0;
+  for (const tr of vo) {
+    const st = Number(tr.start) || 0;
+    const d = Number(tr.__duration) || 0; // compose re-probes real durations at mix time
+    if (st + d > voEnd) voEnd = st + d;
+  }
+  if (words.length) voEnd = Math.max(voEnd, Number(words[words.length - 1].end) || 0);
+  speech.voEnd = Number(voEnd.toFixed(3));
+
+  job.audio = Object.assign({}, ca0.audio || {}, { vo });
+  ['bgm', 'sfx'].forEach((kind) => {
+    ((job.audio || {})[kind] || []).forEach(resolveRel);
+  });
+  if (words.length) job.words = words;
+  if (ca0.captionsStyle) job.captionsStyle = ca0.captionsStyle;
+  const outSpecAspect = String((job.output && job.output.aspect) || '');
+  const isPortrait = ['9:16', '4:5', '3:4'].includes(outSpecAspect) ||
+    (Number(job.output && job.output.height) > 0 && Number(job.output && job.output.width) > 0 && Number(job.output.height) > Number(job.output.width));
+  // Regenerate captions once from the merged words. If the AUTHOR supplied
+  // captions (not speech-generated), keep them — chunk 0 carries them.
+  const authorCaptions = (ca0.captions || []).length && !(ca0.__speech && ca0.__speech.wordCount);
+  if (words.length && !authorCaptions) {
+    job.captions = groupWordsToCaptions(words, Number((job.speech && job.speech.wordsPerCaption)) || (isPortrait ? 3 : 4));
+    speech.captionCount = job.captions.length;
+  } else if (ca0.captions) {
+    job.captions = ca0.captions;
+    speech.captionCount = job.captions.length;
+  }
+  if (ca0.__farm) job.__farm = ca0.__farm;
+  job.__speech = speech;
+
+  log('slice-aware chunk-audio merge: ' + cas.length + ' chunk(s) -> ' + vo.length + ' VO segment(s), ' +
+    words.length + ' word(s), ' + (job.captions || []).length + ' caption(s), voEnd ' + voEnd.toFixed(1) + 's');
+  return true;
 }
 
 async function resolveFallbackAudio(job, jobDir, mediaDir, log) {

@@ -79,34 +79,47 @@
     return ov;
   }
 
-  function frameElementForTrack(idx) {
+  /* v12.4: the studio frame is sandboxed (allow-scripts, opaque origin) —
+   * contentDocument/contentWindow access is gone. All element geometry now
+   * flows through RKStudio's nonce-validated postMessage bridge: rects are
+   * fetched (and cached ~150ms), hit-testing runs INSIDE the frame, and live
+   * drag nudges apply style mutations via applyStyle commands. */
+  function studioBridge() {
+    return (window.RKStudio && window.RKStudio.bridge && window.RKStudio.bridge()) || null;
+  }
+  function frameScale() {
     const f = $('#pvFrame2');
-    if (!f || !f.contentDocument) return null;
-    return f.contentDocument.querySelector('[data-rk-i="' + idx + '"]');
+    if (!f) return { sx: 1, sy: 1 };
+    const fRect = f.getBoundingClientRect();
+    const cssW = parseFloat(f.style.width) || fRect.width || 1;
+    const cssH = parseFloat(f.style.height) || fRect.height || 1;
+    return { sx: fRect.width / cssW, sy: fRect.height / cssH };
+  }
+
+  function bridgeRectForTrack(idx) {
+    const b = studioBridge();
+    if (!b) return Promise.resolve(null);
+    const cached = b.rectsCached(150);
+    if (cached) {
+      const r = (cached.rects || []).find((x) => Number(x.i) === Number(idx) && !x.hidden);
+      return Promise.resolve(r || null);
+    }
+    return b.rects().then((res) => {
+      if (!res || !res.ok || !res.data) return null;
+      return (res.data.rects || []).find((x) => Number(x.i) === Number(idx) && !x.hidden) || null;
+    }).catch(() => null);
   }
 
   function hitTestTrack(clientX, clientY) {
+    const b = studioBridge();
     const f = $('#pvFrame2');
-    if (!f || !f.contentDocument) return -1;
+    if (!b || !f) return Promise.resolve(-1);
     const fRect = f.getBoundingClientRect();
-    if (!fRect.width || !fRect.height) return -1;
-    const doc = f.contentDocument;
-    const win = f.contentWindow;
-    const scaleX = (win && win.innerWidth) ? (fRect.width / win.innerWidth) : 1;
-    const scaleY = (win && win.innerHeight) ? (fRect.height / win.innerHeight) : 1;
-    const ix = (clientX - fRect.left) / scaleX;
-    const iy = (clientY - fRect.top) / scaleY;
-    const nodes = Array.from(doc.querySelectorAll('[data-rk-i]'));
-    // Check top-most z-index first
-    nodes.sort((a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0));
-    for (const el of nodes) {
-      if (el.style.display === 'none' || getComputedStyle(el).display === 'none') continue;
-      const r = el.getBoundingClientRect();
-      if (ix >= r.left - 8 && ix <= r.right + 8 && iy >= r.top - 8 && iy <= r.bottom + 8) {
-        return Number(el.getAttribute('data-rk-i'));
-      }
-    }
-    return -1;
+    if (!fRect.width || !fRect.height) return Promise.resolve(-1);
+    const { sx, sy } = frameScale();
+    const ix = (clientX - fRect.left) / (sx || 1);
+    const iy = (clientY - fRect.top) / (sy || 1);
+    return b.hitTest(ix, iy).catch(() => -1);
   }
 
   function trackCoords(tr) {
@@ -153,26 +166,26 @@
       g.hidden = true;
       return;
     }
-    const el = frameElementForTrack(selIndex);
-    positionGizmo(g, ov, el, tr, selIndex);
+    // v12.4: rect comes from the bridge (async, cached 150ms)
+    bridgeRectForTrack(selIndex).then((rect) => {
+      if (gizmoDrag) return;
+      positionGizmo(g, ov, rect, tr, selIndex);
+    });
   }
 
-  function positionGizmo(g, ov, el, tr, idx, rotOverride) {
+  function positionGizmo(g, ov, rect, tr, idx, rotOverride) {
     const f = $('#pvFrame2');
     const ovRect = ov.getBoundingClientRect();
-    if (!el || !f || !f.contentWindow || !ovRect.width || el.style.display === 'none') {
+    if (!rect || rect.hidden || !f || !ovRect.width) {
       g.hidden = true;
       return;
     }
     const fRect = f.getBoundingClientRect();
-    const win = f.contentWindow;
-    const sx = fRect.width / (win.innerWidth || 1);
-    const sy = fRect.height / (win.innerHeight || 1);
-    const r = el.getBoundingClientRect();
-    const left = (fRect.left - ovRect.left) + r.left * sx;
-    const top = (fRect.top - ovRect.top) + r.top * sy;
-    const width = Math.max(24, r.width * sx);
-    const height = Math.max(20, r.height * sy);
+    const { sx, sy } = frameScale();
+    const left = (fRect.left - ovRect.left) + rect.x * sx;
+    const top = (fRect.top - ovRect.top) + rect.y * sy;
+    const width = Math.max(24, rect.w * sx);
+    const height = Math.max(20, rect.h * sy);
     g.hidden = false;
     g.style.left = left + 'px';
     g.style.top = top + 'px';
@@ -197,12 +210,16 @@
         startDrag(ev, 'move', m);
         return;
       }
-      const hit = hitTestTrack(ev.clientX, ev.clientY);
-      selIndex = hit;
-      if (window.RKTimelineEditor && RKTimelineEditor.select) RKTimelineEditor.select(hit);
-      renderInspector();
-      syncGizmo();
-      if (hit >= 0) startDrag(ev, 'move', m);
+      // v12.4: hit-testing runs inside the sandboxed frame — one bridge
+      // round-trip (~2-5ms), then everything continues as before
+      hitTestTrack(ev.clientX, ev.clientY).then((hit) => {
+        if (!getModel()) return; // model switched mid-flight
+        selIndex = hit;
+        if (window.RKTimelineEditor && RKTimelineEditor.select) RKTimelineEditor.select(hit);
+        renderInspector();
+        syncGizmo();
+        if (hit >= 0) startDrag(ev, 'move', m);
+      });
     });
 
     ov.addEventListener('dblclick', () => {
@@ -250,37 +267,37 @@
     inp.select();
   }
 
-  function applyLiveElPreview(tr, el, next) {
-    if (!el) return;
-    if (tr.type === 'text') {
-      el.style.left = ((next.x - (next.w || 0.86) / 2) * 100) + '%';
-      el.style.top = (next.y * 100) + '%';
-      el.style.width = ((next.w || 0.86) * 100) + '%';
-      el.style.fontSize = next.size + 'rem';
-    } else if (tr.type === 'shape') {
-      const h = Number(tr.style && tr.style.h != null ? tr.style.h : 0.08);
-      el.style.left = ((next.x - (next.w || 0.4) / 2) * 100) + '%';
-      el.style.top = ((next.y - h / 2) * 100) + '%';
-      el.style.width = ((next.w || 0.4) * 100) + '%';
-    } else if (tr.type === 'image' || tr.type === 'video') {
-      const h = Number(tr.h != null ? tr.h : 1);
-      el.style.left = ((next.x - (next.w || 1) / 2) * 100) + '%';
-      el.style.top = ((next.y - h / 2) * 100) + '%';
-      el.style.width = ((next.w || 1) * 100) + '%';
-    } else if (tr.type === 'counter' || tr.type === 'sticker' || tr.type === 'graphic') {
-      el.style.left = (next.x * 100) + '%';
-      el.style.top = (next.y * 100) + '%';
-      if (tr.type === 'counter') el.style.fontSize = next.size + 'rem';
-      else el.style.width = (next.w * 100) + '%';
-    }
-    const curT = String(el.style.transform || '');
-    const rotVal = Math.round(next.rotate || 0);
-    const rotPart = rotVal ? (' rotate(' + rotVal + 'deg)') : '';
-    if (/\s*rotate\([^)]*\)/.test(curT)) {
-      el.style.transform = curT.replace(/\s*rotate\([^)]*\)/, rotPart);
-    } else if (rotPart) {
-      el.style.transform = curT ? (curT + rotPart) : rotPart.trim();
-    }
+  /* v12.4: live drag nudge now ships to the sandboxed frame as a bridge
+   * applyStyle command (the host applies the exact same style mutations the
+   * old same-origin code did). Fire-and-forget — the model commit on pointerup
+   * re-renders the authoritative frame. */
+  function nudgeLive(tr, next) {
+    const b = studioBridge();
+    if (!b || selIndex < 0) return;
+    const isMedia = tr.type === 'image' || tr.type === 'video';
+    b.applyStyle(selIndex, tr.type, {
+      x: Number(next.x) || 0.5,
+      y: Number(next.y) || 0.5,
+      w: Number(next.w != null ? next.w : (isMedia ? 1 : 0.4)) || 0.4,
+      h: Number(tr.h != null ? tr.h : (tr.style && tr.style.h != null ? tr.style.h : 1)),
+      size: Number(next.size != null ? next.size : (tr.type === 'counter' ? 10 : 8)),
+      rotate: Number(next.rotate) || 0
+    });
+  }
+
+  /* v12.4: throttled gizmo refresh during drags — rects are bridge-fetched
+   * now, so we coalesce to ~12Hz instead of hammering postMessage per move */
+  let __gizmoRefreshAt = 0;
+  function scheduleGizmoRefresh(tr, rotOverride) {
+    const now = Date.now();
+    if (now - __gizmoRefreshAt < 80) return;
+    __gizmoRefreshAt = now;
+    const ov = $('#v8StageOverlay');
+    const g = $('#v8Gizmo');
+    if (!ov || !g || selIndex < 0) return;
+    bridgeRectForTrack(selIndex).then((rect) => {
+      if (gizmoDrag && rect) positionGizmo(g, ov, rect, tr, selIndex, rotOverride);
+    });
   }
 
   function startDrag(ev, mode, m) {
@@ -327,12 +344,10 @@
         }
       }
       writeTrackCoords(tr, next);
-      // live preview nudge inside iframe + live gizmo box/rotation sync
-      const el = frameElementForTrack(selIndex);
-      if (el) {
-        applyLiveElPreview(tr, el, next);
-        positionGizmo(g, ov, el, tr, selIndex, next.rotate);
-      }
+      // v12.4: live preview nudge inside the SANDBOXED iframe via the bridge
+      // + throttled gizmo box/rotation sync (rects are async now)
+      nudgeLive(tr, next);
+      scheduleGizmoRefresh(tr, next.rotate);
     };
 
     const onUp = () => {

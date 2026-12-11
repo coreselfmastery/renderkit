@@ -64,6 +64,10 @@ window.RKPreview = (function () {
   }
 
   /* ---------- scene doc builder ---------- */
+  // v12.4: every scene doc carries the sandboxed-iframe bridge host (nonce-
+  // validated postMessage). The frame itself is sandbox="allow-scripts" — opaque
+  // origin — so untrusted scene HTML can never reach the site's localStorage.
+  let pvBridge = null; // mounted per loadScene, destroyed on reload
   function buildSceneDoc(html, job) {
     const runtime = window.__RK_RUNTIME_SRC__ || '';
     const helpers = window.__RK_HELPERS_SRC__ || '';
@@ -98,9 +102,10 @@ window.RKPreview = (function () {
       'window.renderkit.audio = window.renderkit.audio || { previewStub: true, energy:function(){return 0}, bass:function(){return 0}, mid:function(){return 0}, high:function(){return 0}, beat:function(){return 0}, beatPulse:function(){return 0}, spectrum:function(){return 0}, beats:[], silences:[], speechSegments:[], bpm:120 };</scr' + 'ipt>' +
       (helpers ? '<script>' + helpers.replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>' : '');
     let doc = String(html || '');
-    if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot);
-    else if (/<html[^>]*>/i.test(doc)) doc = doc.replace(/<html([^>]*)>/i, '<html$1><head>' + boot + '</head>');
-    else doc = boot + doc;
+    const bridgeBoot = pvBridge ? pvBridge.hostSnippet() : '';
+    if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot + bridgeBoot);
+    else if (/<html[^>]*>/i.test(doc)) doc = doc.replace(/<html([^>]*)>/i, '<html$1><head>' + boot + bridgeBoot + '</head>');
+    else doc = boot + bridgeBoot + doc;
     return doc;
   }
 
@@ -221,38 +226,39 @@ window.RKPreview = (function () {
     return null;
   }
 
-  /* ---------- scene apply (v8: coalesced async seek guard) ---------- */
+  /* ---------- scene apply (v12.4: sandboxed postMessage bridge) ----------
+   * v8 used a direct frame.contentWindow.__RK__.setTime call — same-origin
+   * access that died with the sandbox (opaque origin) and was the very hole
+   * that let scene JS steal the PAT. Identical coalescing logic, but the ack
+   * now arrives as a bridge reply. */
   function applyScene(t) {
-    const win = $id('pvFrame').contentWindow;
-    if (!win || !win.__RK__) return;
+    if (!pvBridge) return;
     if (st.applyingScene) {
       st.pendingSceneT = t;
       return;
     }
     st.applyingScene = true;
-    let p = null;
-    try { p = win.__RK__.setTime(t); } catch (e) { st.applyingScene = false; return; }
-    if (p && typeof p.then === 'function') {
-      const guard = setTimeout(() => {
-        st.applyingScene = false;
-        if (st.pendingSceneT != null) {
-          const next = st.pendingSceneT;
-          st.pendingSceneT = null;
-          applyScene(next);
-        }
-      }, 600);
-      p.then(() => {}, () => {}).finally(() => {
-        clearTimeout(guard);
-        st.applyingScene = false;
-        if (st.pendingSceneT != null) {
-          const next = st.pendingSceneT;
-          st.pendingSceneT = null;
-          applyScene(next);
-        }
-      });
-    } else {
+    let guard = setTimeout(() => {
       st.applyingScene = false;
-    }
+      if (st.pendingSceneT != null) {
+        const next = st.pendingSceneT;
+        st.pendingSceneT = null;
+        applyScene(next);
+      }
+    }, 600);
+    pvBridge.setTime(t, (ack) => {
+      clearTimeout(guard);
+      guard = null;
+      if (!ack || !ack.ok) { st.applyingScene = false; return; }
+      st.applyingScene = false;
+      if (st.pendingSceneT != null) {
+        const next = st.pendingSceneT;
+        st.pendingSceneT = null;
+        applyScene(next);
+      }
+    });
+    // safety: if the ack never lands (bridge timeout is 3s) the guard above
+    // releases the coalescer so scrubbing never wedges
   }
 
   /* ---------- audio preview ---------- */
@@ -452,20 +458,33 @@ window.RKPreview = (function () {
     const frame = $id('pvFrame');
     $id('pvPlaceholder').style.display = html.trim() ? 'none' : 'flex';
     if (!html.trim()) { st.ready = true; paintUI(); updateMeta(); return; }
+    // v12.4: fresh nonce per load — the old bridge dies with the old document
+    if (pvBridge) { try { pvBridge.destroy(); } catch (e) {} }
+    pvBridge = window.RKBridge ? window.RKBridge.mount(frame, { settleMs: Math.min(Number(job.settleMs ?? 300), 5000) }) : null;
     frame.srcdoc = buildSceneDoc(html, job);
-    const settle = Math.min(Number(job.settleMs ?? 300), 5000);
-    frame.onload = () => {
-      const win = frame.contentWindow;
-      const realSettle = win && win.__RK__ ? win.__RK__.realTimeout : window.setTimeout;
-      (realSettle || window.setTimeout)((arg) => {
+    if (pvBridge) {
+      let armed = false;
+      pvBridge.ready((info) => {
+        if (armed) return;
+        armed = true;
         st.ready = true;
         seek(st.t);
         paintUI();
-        const errs = (win && win.__RK__ && win.__RK__.errors) || [];
+        const errs = (info && info.errors) || [];
         if (errs.length) toastLocal('Scene JS errors (first): ' + errs.slice(0, 2).join(' | ').slice(0, 160));
         updateMeta();
-      }, settle, 0);
-    };
+      });
+      // bridge fell silent (runtime stripped? catastrophic scene?) — don't wedge the UI
+      window.setTimeout(() => {
+        if (!armed) {
+          armed = true;
+          st.ready = true;
+          seek(st.t);
+          paintUI();
+          updateMeta();
+        }
+      }, Math.min(Number(job.settleMs ?? 300), 5000) + 3500);
+    }
     paintUI();
   }
 

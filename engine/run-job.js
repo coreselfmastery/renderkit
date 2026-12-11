@@ -25,7 +25,7 @@ const path = require('path');
 const { captureFrames, captureStills, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
-const { parseDuration, fmtDuration, engineInfo, isAutoDuration, MIN_DURATION, MAX_DURATION } = require('./src/util');
+const { parseDuration, fmtDuration, engineInfo, isAutoDuration, MIN_DURATION, MAX_DURATION, safeFetch, splitFrames } = require('./src/util');
 const { probe } = require('./src/assets');
 const { expandJobSynth } = require('./src/sfx');
 const { runSpeechPipeline } = require('./src/speech');
@@ -56,7 +56,8 @@ function parseArgs(argv) {
 
 async function loadJob(src) {
   if (/^https?:\/\//i.test(src)) {
-    const res = await fetch(src, { signal: AbortSignal.timeout(60000) });
+    // v12.4: SSRF guard on --job <url> (user input; same rules as htmlUrl)
+    const res = await safeFetch(src, { timeoutMs: 60000, maxBytes: 4 * 1024 * 1024 });
     if (!res.ok) throw new Error('job URL fetch failed: HTTP ' + res.status);
     return { job: await res.json(), file: null };
   }
@@ -291,6 +292,30 @@ async function main() {
     let origDur = requestedAutoDur ? null : parseDuration(job.duration);
     let dur = origDur;
     const spec = outputSpec(job);
+
+    // ---- v12.4: slice-aware speech window (BEFORE any TTS runs) ------------
+    // The runner rendering RK_SLICE/RK_SLICES owns [t0,t1) of the timeline.
+    // expandJobSynth + runSpeechPipeline use this window to synthesize/align
+    // ONLY the sentences that start inside it — across the 20-runner fleet the
+    // script is spoken exactly once instead of 20× (the v11 deep long-form
+    // waste: gw-doc-goldwindow burned full-script Kokoro+WhisperX in every
+    // chunk worker). Windows use the SAME splitFrames math render.js uses at
+    // capture, and are only frozen for jobs whose duration is final up front
+    // (explicit, no fitDuration): auto-duration jobs keep the v11 full-script
+    // path because their true length is only known AFTER speech.
+    const RK_SLICES_N = Number(process.env.RK_SLICES || 0);
+    let speechWindow = null;
+    if (RK_SLICES_N > 1 && Number.isFinite(dur) && !requestedAutoDur && !fitDurToSpeech) {
+      const sliceIdx = Math.min(Math.max(0, Number(process.env.RK_SLICE || 0)), RK_SLICES_N - 1);
+      const totalFrames = Math.max(1, Math.round(dur * spec.fps));
+      const chunkSegs = splitFrames(totalFrames, RK_SLICES_N);
+      const seg = chunkSegs[sliceIdx];
+      if (seg) {
+        speechWindow = { i: sliceIdx, n: RK_SLICES_N, t0: seg.start / spec.fps, t1: seg.end / spec.fps };
+        job.__speechWindow = speechWindow;
+      }
+    }
+
     log('RenderKit v11 — job ' + id + ' (' + (spec.format) + ', ' + (requestedAutoDur ? 'auto' : fmtDuration(dur)) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.timeline ? 'timeline job' : 'html job', durationSeconds: dur || 0, fps: spec.fps, workers: null });
@@ -302,7 +327,7 @@ async function main() {
     const jobDir = path.dirname(job.__file || '.');
     const mediaDir = path.join(outDir, '.media');
     const farm = await runFarm({
-      job, tmpDir: mediaDir, jobDir, log,
+      job, tmpDir: mediaDir, jobDir, log, window: speechWindow,
       onProgress: (note) => prog.report('farm', { percent: 5, note: String(note).slice(0, 120) })
     });
     if (farm && (farm.ran || (farm.fallbacks && farm.fallbacks.length))) job.__farm = farm;
@@ -315,11 +340,11 @@ async function main() {
 
     // ---- stage 0 (v3): synth SFX expansion + audio-first duration + timeline preparation ----
     if (job.audio || job.timeline) {
-      await expandJobSynth(job, mediaDir, log);
+      await expandJobSynth(job, mediaDir, log, { window: speechWindow });
     }
     if (job.speech || (job.audio && (job.audio.vo || []).length) || (job.timeline && (job.timeline.tracks || []).some((t) => t.type === 'vo'))) {
-      await prog.report('speech', { percent: 4, note: 'v9 Speech AI (WhisperX + faster-whisper + Silero VAD)' });
-      await runSpeechPipeline({ job, tmpDir: mediaDir, jobDir, log });
+      await prog.report('speech', { percent: 4, note: speechWindow ? ('v12 slice-aware speech (window ' + speechWindow.t0.toFixed(0) + '–' + speechWindow.t1.toFixed(0) + 's of ' + Math.round(dur) + 's)') : 'v9 Speech AI (WhisperX + faster-whisper + Silero VAD)' });
+      await runSpeechPipeline({ job, tmpDir: mediaDir, jobDir, log, window: speechWindow });
     }
 
     // Audio-first duration resolution: measure true synthesized/aligned VO length before compiling timeline/scene
@@ -353,10 +378,17 @@ async function main() {
       job.duration = dur;
       log('duration (auto): resolved to ' + dur.toFixed(2) + 's (VO end ' + measuredVoEnd.toFixed(2) + 's + ' + tailPad + 's tail)');
     } else if (fitDurToSpeech && measuredVoEnd > 0 && measuredVoEnd + tailPad > dur) {
-      const prevDur = dur;
-      dur = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.ceil((measuredVoEnd + tailPad) * 10) / 10));
-      job.duration = dur;
-      log('duration (fitDuration): extended ' + prevDur.toFixed(2) + 's -> ' + dur.toFixed(2) + 's to prevent VO cutoff');
+      if (speechWindow) {
+        // v12.4: chunked capture windows are frozen from THIS dur — extending
+        // it here would shift every chunk boundary AFTER speech was windowed,
+        // opening gaps at the seams. Freeze and warn instead.
+        log('duration (fitDuration): kept ' + dur.toFixed(2) + 's (chunked capture windows are frozen pre-speech in v12.4; VO tail may trim — set an explicit duration)');
+      } else {
+        const prevDur = dur;
+        dur = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.ceil((measuredVoEnd + tailPad) * 10) / 10));
+        job.duration = dur;
+        log('duration (fitDuration): extended ' + prevDur.toFixed(2) + 's -> ' + dur.toFixed(2) + 's to prevent VO cutoff');
+      }
     } else if (measuredVoEnd > dur + 0.15) {
       log('WARNING: voiceover ends at ' + measuredVoEnd.toFixed(2) + 's > job.duration (' + dur.toFixed(2) + 's) — trailing narration will be cut off; use "duration": "auto" or "speech.fitDuration": true');
     }
@@ -460,7 +492,12 @@ async function main() {
       if (job.__pageAudio && fs.existsSync(job.__pageAudio)) {
         fs.copyFileSync(job.__pageAudio, path.join(outDir, 'page-audio.wav'));
       }
-      if (job.__slice.i === 0) {
+      // v12.4: EVERY chunk writes its own chunk-audio.json — with slice-aware
+      // speech each worker only holds the VO it synthesized for its own window,
+      // so the stitcher MERGES vo entries + words + captions across chunks
+      // (chunk 0 additionally carries the full bgm/sfx sets, which are cheap
+      // deterministic CPU synths identical on every worker).
+      {
         const chunkAudioDir = path.join(outDir, 'audio');
         fs.mkdirSync(chunkAudioDir, { recursive: true });
         const copyTrackSrc = (srcVal, tag) => {
@@ -472,15 +509,33 @@ async function main() {
           fs.copyFileSync(abs, path.join(chunkAudioDir, dstName));
           return 'audio/' + dstName;
         };
+        const stripSliceMarkers = (tr) => {
+          if (!tr || typeof tr !== 'object') return tr;
+          delete tr.__chunkSkip;
+          delete tr.__chunkWindow;
+          delete tr.__origStart;
+          if (tr.__chunkLocalStart != null) delete tr.__chunkLocalStart; // start is already absolute
+          return tr;
+        };
         const clonedAudio = job.audio ? JSON.parse(JSON.stringify(job.audio)) : null;
         if (clonedAudio) {
           ['vo', 'bgm', 'sfx'].forEach((kind) => {
             if (Array.isArray(clonedAudio[kind])) {
-              clonedAudio[kind].forEach((tr, ti) => { if (tr && tr.src) tr.src = copyTrackSrc(tr.src, kind + '-' + ti); });
+              clonedAudio[kind] = clonedAudio[kind]
+                .filter((tr) => !(tr && tr.__chunkSkip)) // this worker never spoke these — another chunk owns them
+                .map((tr, ti) => {
+                  if (tr && tr.src) tr.src = copyTrackSrc(tr.src, kind + '-' + ti + '-' + (tr.__origStart != null ? tr.__origStart : tr.start || 0));
+                  return stripSliceMarkers(tr);
+                });
             }
           });
         }
+        const nWords = Array.isArray(job.words) ? job.words.length : 0;
         fs.writeFileSync(path.join(outDir, 'chunk-audio.json'), JSON.stringify({
+          id,
+          chunk: job.__slice.i,
+          chunks: job.__slice.n,
+          window: job.__speechWindow || undefined,
           duration: dur,
           audio: clonedAudio,
           words: job.words || undefined,
@@ -489,6 +544,10 @@ async function main() {
           __speech: job.__speech || undefined,
           __farm: job.__farm || undefined
         }, null, 2));
+        if (speechWindow) {
+          log('slice-aware speech: this worker synthesized ' + ((clonedAudio && clonedAudio.vo) || []).length +
+            ' VO segment(s), ' + nWords + ' aligned word(s) for window [' + speechWindow.t0.toFixed(1) + ', ' + speechWindow.t1.toFixed(1) + ')s — chunk-audio.json written for stitch merge');
+        }
       }
       log('chunk done: ' + path.basename(seg0) + ' (stitch job will finalize)');
       result = { id, status: 'chunk', chunk: job.__slice.i, chunks: job.__slice.n, seg: path.basename(seg0) };
@@ -691,7 +750,7 @@ async function main() {
     try {
       if (job && job.webhook && /^https?:\/\//i.test(String(job.webhook))) {
         const body = JSON.stringify({ id, status: 'error', error: String((e && e.message) || e).slice(0, 500) });
-        await fetch(job.webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(10000) }).catch(() => null);
+        await safeFetch(job.webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body, timeoutMs: 10000, maxBytes: 1024 * 1024, maxRedirects: 2 }).catch(() => null);
         log('webhook: failure POSTed');
       }
     } catch (we) {}

@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { downloadAsset, probe, stripPollinationsWatermark } = require('./assets');
-const { fetchWithRetry, isPollinationsUrl } = require('./util');
+const { fetchWithRetry, isPollinationsUrl, safeFetch } = require('./util');
 const { applyImageEdit } = require('./media');
 const { compileTimeline } = require('./timeline');
 const { transcribeAndAlign, runVad, groupWordsToCaptions } = require('./speech');
@@ -76,7 +76,9 @@ function dataUrlFromFile(file) {
 }
 
 async function fetchJson(url, timeoutMs) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs || 30000) });
+  // v12.4: stock-search URLs are query-built from user search terms — all
+  // hops go through the SSRF guard
+  const res = await safeFetch(url, { timeoutMs: timeoutMs || 30000, maxBytes: 8 * 1024 * 1024 });
   if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + url.slice(0, 120));
   return res.json();
 }

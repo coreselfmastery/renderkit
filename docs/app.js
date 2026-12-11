@@ -1080,7 +1080,7 @@ async function refreshJobs() {
   if (window.__rkJobsBusy) return; // v11 (H11): never overlap Jobs-tab refreshes
   window.__rkJobsBusy = true;
   try {
-    const q = await listDirJson('queue', 40);
+    const q = await listDirJson('queue', 100);
     fill('#queueTable', q.map((x) =>
       '<tr><td class="mono">' + esc(x.name) + '</td><td>' + esc(fmtDate(x.meta.createdAt)) + '</td>' +
       '<td>' + esc((x.meta.output || {}).aspect + ' ' + ((x.meta.output || {}).resolution || '') + ' ' + ((x.meta.output || {}).fps || '') + 'fps ' + ((x.meta.output || {}).format || 'mp4')) + '</td>' +
@@ -1088,7 +1088,7 @@ async function refreshJobs() {
       '<td>' + esc(x.meta.attempts || 0) + '</td></tr>').join(''));
   } catch (e) { fill('#queueTable', '<tr><td colspan="5" class="hint">' + esc(e.message) + '</td></tr>'); }
   try {
-    const d = await listDirJson('done', 40);
+    const d = await listDirJson('done', 250); // v12.4: ALL finished renders (160+ and growing)
     fill('#doneTable', d.map((x) => {
       const dl = (x.meta.release && x.meta.release.downloads) || [];
       const rel = x.meta.release;
@@ -1100,7 +1100,7 @@ async function refreshJobs() {
     }).join(''));
   } catch (e) { fill('#doneTable', ''); }
   try {
-    const f = await listDirJson('failed', 40);
+    const f = await listDirJson('failed', 100);
     fill('#failedTable', f.map((x) =>
       '<tr><td class="mono">' + esc(x.name) + '</td><td>' + esc(x.meta.attempts || '?') + '</td>' +
       '<td><a href="https://github.com/' + settings.owner + '/' + settings.repo + '/actions/runs/' + (x.meta.runId || '') + '" target="_blank" rel="noopener">#' + esc(x.meta.runId || '?') + '</a></td></tr>').join(''));
@@ -1170,7 +1170,7 @@ async function refreshProgressTable() {
     }
   }
     if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
-    for (const f of list.slice(0, 25)) {
+    for (const f of list.slice(0, 60)) { // v12.4: was 25 — the index carries all actives now
       try {
         const p = f.p || {};
         const pct = Math.round(Number(p.percent) || 0);

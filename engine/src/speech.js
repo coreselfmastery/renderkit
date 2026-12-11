@@ -19,6 +19,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const { downloadAsset, probe } = require('./assets');
 const { clamp } = require('./util');
+const { trackIntersectsWindow } = require('./chunk-speech');
 
 const WORKER_PY = path.join(__dirname, '..', 'py', 'speech_worker.py');
 
@@ -593,19 +594,33 @@ function groupWordsToCaptions(words, wordsPerCaption, opts) {
  *   3) Populates job.words[], job.captions[] (if absent / autoCaptions), and
  *      job.__speech { speechSegments, silences, engine, words }.
  */
-async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
+async function runSpeechPipeline({ job, tmpDir, jobDir, log, window }) {
   const sp = (job && job.speech) || {};
   const enabled = sp.enabled !== false;
   if (!enabled) return null;
 
   const voTracks = [];
   if (job.audio && Array.isArray(job.audio.vo)) {
-    job.audio.vo.forEach((t) => { if (t && t.src) voTracks.push(t); });
+    job.audio.vo.forEach((t) => { if (t && t.src && !t.__chunkSkip) voTracks.push(t); });
   }
   if (job.timeline && Array.isArray(job.timeline.tracks)) {
     job.timeline.tracks.forEach((tr) => {
-      if (tr && tr.type === 'vo' && tr.src) voTracks.push(tr);
+      if (tr && tr.type === 'vo' && tr.src && !tr.__chunkSkip) voTracks.push(tr);
     });
+  }
+  // v12.4 slice-aware: in a chunk worker, plain audio-file VO tracks that live
+  // entirely outside this runner's [t0,t1) window are not downloaded, not
+  // VAD'd, not aligned — the chunk owning them does that work (expandJobSynth
+  // already skipped out-of-window synth sources, so TTS is exactly 1× fleet-wide).
+  if (window) {
+    for (let i = voTracks.length - 1; i >= 0; i--) {
+      const tr = voTracks[i];
+      if (!trackIntersectsWindow(tr, window, tr.__duration)) {
+        log('slice-aware speech: VO track at ' + (Number(tr.start) || 0).toFixed(1) + 's outside window [' +
+          Number(window.t0).toFixed(1) + ',' + Number(window.t1).toFixed(1) + ') — skipping alignment');
+        voTracks.splice(i, 1);
+      }
+    }
   }
 
   const wantsTranscribe = !!sp.transcribe || (typeof sp.src === 'string' && !!sp.src.trim());

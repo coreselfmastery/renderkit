@@ -78,7 +78,7 @@ function toKokoroPremade(text, voiceHint) {
  * Walk every job surface and produce the farm task plan.
  * Any legacy clone: voice source is converted directly to premade Kokoro.
  */
-function scanFarmTasks(job) {
+function scanFarmTasks(job, window) {
   const farmCfg = job.farm || {};
   const creds = farmAvailable();
   const jobSeed = Number.isFinite(Number(job.seed)) ? Number(job.seed) : 42;
@@ -86,6 +86,20 @@ function scanFarmTasks(job) {
   const globalStyle = String(farmCfg.style || '').trim();
   const globalNeg = String(farmCfg.negativePrompt || farmCfg.negative_prompt || '').trim();
   const defaultVoice = String(farmCfg.defaultVoice || farmCfg.voice || 'af_heart').trim();
+  // v12.4 slice-aware: a chunk worker rendering [t0,t1) of the job timeline
+  // only needs the images whose track [start,end] intersects its window.
+  // farm.voice/bgm/sfx tasks stay fleet-wide (their outputs feed the audio mix
+  // + DSP in every worker; they are deterministic and identical anyway).
+  const trackInWindow = (tr) => {
+    if (!window) return true;
+    const t0 = Number(window.t0) || 0;
+    const t1 = Number(window.t1) || 0;
+    const s = Number(tr && tr.start) || 0;
+    const e = Number(tr && tr.end);
+    if (Number.isFinite(e) && e > 0) return s < t1 + 1 && e > t0 - 1;
+    if (tr && tr.start == null && tr.end == null) return true; // full-length overlay — needed everywhere
+    return s < t1 + 1; // startless tracks default to 0 → intersects
+  };
 
   const plan = {
     image: [], sfx: [], bgm: [], voice: [],
@@ -230,6 +244,10 @@ function scanFarmTasks(job) {
   ((job.timeline || {}).tracks || []).forEach((tr) => {
     if (!tr) return;
     if (tr.type === 'image' && tr.gen && !tr.src && wantsFarm(tr.gen)) {
+      if (!trackInWindow(tr)) {
+        plan.outOfWindow = (plan.outOfWindow || 0) + 1; // another chunk worker renders this image
+        return;
+      }
       addImage({
         prompt: tr.gen.prompt || tr.gen.text,
         style: tr.gen.style,
@@ -552,11 +570,14 @@ function applyFarmOutputs(job, plan, idToFile, log) {
 /* ------------------------------------------------------------------ */
 
 async function runFarm(opts) {
-  const { job, tmpDir, log, onProgress } = opts;
+  const { job, tmpDir, log, onProgress, window } = opts;
   const report = (note) => { try { onProgress && onProgress(note); } catch (e) {} };
   const t0 = Date.now();
 
-  const plan = scanFarmTasks(job);
+  const plan = scanFarmTasks(job, window);
+  if (plan.outOfWindow) {
+    log('farm: slice-aware — ' + plan.outOfWindow + ' image track(s) outside this runner\u2019s window, skipped (another chunk renders them)');
+  }
   if (plan.voiceConverted.length) {
     log('farm: premade-voice policy converted ' + plan.voiceConverted.length + ' legacy clone: source(s) to Kokoro-82M CPU voices');
   }

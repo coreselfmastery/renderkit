@@ -186,13 +186,25 @@ async function fetchWithRetry(url, opts = {}) {
     if (i === 0 && jitter0) await sleep(Math.random() * jitter0);
     else if (i > 0) await sleep(base * Math.pow(2, i - 1) + Math.random() * base);
     try {
-      res = await fetch(url, { method, redirect: opts.redirect || 'follow', signal: AbortSignal.timeout(timeoutMs) });
+      // v12.4: every retry attempt goes through the SSRF guard — this is the
+      // path ALL downloaded assets take (downloadAsset), so a hostile job src
+      // pointing at 169.254.169.254 / 10.x / localhost dies here, and so does
+      // a public URL that 302s into private space (each hop re-validated).
+      res = await safeFetch(url, {
+        method,
+        headers: opts.headers,
+        maxRedirects: opts.maxRedirects != null ? opts.maxRedirects : 3,
+        timeoutMs,
+        maxBytes: opts.maxBytes != null ? opts.maxBytes : 2 * 1024 * 1024 * 1024,
+        allowPrivate: opts.allowPrivate
+      });
       if (res.ok) return res;
       const sc = res.status;
       if (sc === 429 || sc === 402 || (sc >= 500 && sc <= 504)) { lastErr = new Error('HTTP ' + sc); continue; }
       return res; // 404/403/…: retrying is pointless — hand back for the caller to report
     } catch (e) {
-      lastErr = e; // network error / timeout — retry
+      lastErr = e; // network error / timeout / SSRF block — retry
+      if (/^SSRF:/.test(String(e.message))) throw e; // deterministic guard hit — fail fast, no retry
     }
   }
   if (res) return res;
@@ -203,9 +215,157 @@ const POLLINATIONS_RE = /^https?:\/\/(?:[a-z0-9-]+\.)*pollinations\.ai\//i;
 function isPollinationsUrl(u) { return POLLINATIONS_RE.test(String(u || '')); }
 function isAutoDuration(v) { return typeof v === 'string' && v.trim().toLowerCase() === 'auto'; }
 
+/* ---------------------------------------------------------------------------
+ * safeFetch — v12.4 SSRF guard. EVERY URL that originates from job data
+ * (htmlUrl, --job <url>, asset srcs, lut URLs, webhooks, stock queries) must
+ * be fetched through this. Blocks:
+ *   - non-http(s) schemes (file:, ftp:, about:, …)
+ *   - literal private/loopback/link-local targets: 0.0.0.0/8, 10/8,
+ *     100.64/10 (CGNAT), 127/8, 169.254/16 (incl. the 169.254.169.254 cloud
+ *     metadata IPs), 172.16/12, 192.168/16, multicast/reserved v4, v6 ::1,
+ *     fc00::/7, fe80::/10, 2001:db8::/32, IPv4-mapped v6
+ *   - localhost / *.local / *.internal / *.localhost hostnames
+ *   - hostnames whose DNS resolves into private space (every address checked)
+ *   - redirect chains deeper than maxRedirects — each hop is re-validated,
+ *     because "public URL that 302s to 169.254.169.254" is the classic bypass
+ *   - responses larger than maxBytes (mid-stream abort, not just the header)
+ *
+ * Escape hatch: RK_ALLOW_PRIVATE_FETCH=1 (local docker renders that point
+ * htmlUrl at a dev server). Known limit: DNS rebinding TOCTOU races the
+ * connect-time re-resolution — this is defense-in-depth for a render farm,
+ * not a hardened egress proxy.
+ * ------------------------------------------------------------------------- */
+const dnsPromises = (() => { try { return require('dns').promises; } catch (e) { return null; } })();
+const RK_ALLOW_PRIVATE = () => process.env.RK_ALLOW_PRIVATE_FETCH === '1';
+
+function _v4ToInt(ip) {
+  const p = ip.split('.');
+  return (((+p[0] << 24) | (+p[1] << 16) | (+p[2] << 8) | +p[3]) >>> 0);
+}
+const PRIVATE_V4 = [
+  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8],
+  ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24],
+  ['192.88.99.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24],
+  ['203.0.113.0', 24], ['224.0.0.0', 3]
+];
+function isBlockedIp(ip) {
+  if (typeof ip !== 'string' || !ip) return true;
+  ip = ip.replace(/^\[/, '').replace(/\]$/, ''); // URL hostnames keep [ ] around v6 literals
+  if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(ip)) {
+    const i = _v4ToInt(ip);
+    for (const [base, bits] of PRIVATE_V4) {
+      const mask = bits === 0 ? 0 : ((~0 << (32 - bits)) >>> 0);
+      if ((i & mask) === (_v4ToInt(base) & mask)) return true;
+    }
+    return false;
+  }
+  if (ip.includes(':')) {
+    const v6 = ip.toLowerCase().replace(/%.*$/, '');
+    const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(v6);
+    if (mapped) return isBlockedIp(mapped[1]);
+    if (v6 === '::' || v6 === '::1') return true;
+    const g = v6.split(':');
+    const first = parseInt(g[0] || '0', 16) || 0;
+    const second = parseInt(g[1] || '0', 16) || 0;
+    if ((first & 0xfe00) === 0xfc00) return true;          // fc00::/7 ULA
+    if ((first & 0xffc0) === 0xfe80) return true;          // fe80::/10 link-local
+    if (first === 0x2001 && second === 0x0db8) return true; // 2001:db8::/32 docs
+    return false;
+  }
+  return true; // unparseable target — refuse
+}
+
+async function assertSafeUrl(rawUrl, opts) {
+  let u;
+  try { u = new URL(String(rawUrl)); }
+  catch (e) { throw new Error('SSRF: invalid URL ' + String(rawUrl).slice(0, 80)); }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+    throw new Error('SSRF: blocked scheme "' + u.protocol + '" — only http(s) may be fetched (local docker dev: RK_ALLOW_PRIVATE_FETCH=1)');
+  }
+  if (RK_ALLOW_PRIVATE() || (opts && opts.allowPrivate)) return u;
+  const host = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
+    throw new Error('SSRF: blocked host "' + host + '" (local docker dev: RK_ALLOW_PRIVATE_FETCH=1)');
+  }
+  if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) || host.includes(':')) {
+    if (isBlockedIp(host)) throw new Error('SSRF: blocked address ' + host + ' (private/loopback/metadata range)');
+    return u;
+  }
+  if (dnsPromises) {
+    let addrs = [];
+    try { addrs = await dnsPromises.lookup(host, { all: true }); }
+    catch (e) { throw new Error('SSRF: DNS lookup failed for ' + host); }
+    if (!addrs.length) throw new Error('SSRF: no addresses for ' + host);
+    for (const a of addrs) {
+      if (isBlockedIp(a.address)) throw new Error('SSRF: ' + host + ' resolves to private address ' + a.address);
+    }
+  }
+  return u;
+}
+
+function _guardBody(body, maxBytes, label) {
+  if (!body || typeof body.getReader !== 'function' || maxBytes <= 0) return body;
+  let n = 0;
+  let reader = null;
+  return new ReadableStream({
+    async start(controller) {
+      reader = body.getReader();
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          n += value.byteLength;
+          if (n > maxBytes) {
+            try { await reader.cancel(); } catch (e) {}
+            controller.error(new Error('SSRF: response from ' + label + ' exceeded size cap ' + maxBytes + 'B mid-stream'));
+            return;
+          }
+          controller.enqueue(value);
+        }
+        controller.close();
+      } catch (e) { try { controller.error(e); } catch (e2) {} }
+    },
+    cancel(reason) { try { if (reader) reader.cancel(reason); else body.cancel(reason); } catch (e) {} }
+  });
+}
+
+async function safeFetch(rawUrl, opts = {}) {
+  const maxRedirects = Math.max(0, Math.min(Number(opts.maxRedirects != null ? opts.maxRedirects : 3), 5));
+  const timeoutMs = Number(opts.timeoutMs) || 10000;
+  const maxBytes = opts.maxBytes == null ? 64 * 1024 * 1024 : Number(opts.maxBytes);
+  let href = String(rawUrl);
+  let hop = 0;
+  for (;;) {
+    const u = await assertSafeUrl(href, opts);
+    const res = await fetch(u.href, {
+      method: opts.method || 'GET',
+      headers: opts.headers,
+      body: opts.body,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(timeoutMs)
+    });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      if (hop >= maxRedirects) throw new Error('SSRF: too many redirects (> ' + maxRedirects + ') fetching ' + String(rawUrl).slice(0, 90));
+      hop++;
+      href = new URL(res.headers.get('location'), u.href).href; // relative Location: resolved, then re-validated
+      try { res.body && res.body.cancel(); } catch (e) {}
+      continue;
+    }
+    if (maxBytes > 0) {
+      const len = parseInt(res.headers.get('content-length') || '0', 10);
+      if (len && len > maxBytes) throw new Error('SSRF: response from ' + u.host + ' is ' + len + 'B > cap ' + maxBytes + 'B');
+      try {
+        return new Response(_guardBody(res.body, maxBytes, u.host), { status: res.status, statusText: res.statusText, headers: res.headers });
+      } catch (e) { return res; } // exotic runtimes without streamable Response — size still header-checked
+    }
+    return res;
+  }
+}
+
 module.exports = {
   MIN_DURATION, MAX_DURATION,
   parseDuration, fmtDuration, clamp,
   fetchWithRetry, isPollinationsUrl, isAutoDuration, sleep,
-  engineInfo, planWorkers, splitFrames, autoSfxTriggers
+  engineInfo, planWorkers, splitFrames, autoSfxTriggers,
+  safeFetch, assertSafeUrl, isBlockedIp
 };
