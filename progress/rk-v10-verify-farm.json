@@ -1,9 +1,10 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T12:09:14.878Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 16892,
-  "seconds": 704
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T12:09:23.228Z",
+  "framesTotal": 507,
+  "note": "Chromium frame capture",
+  "etaSec": 4036,
+  "seconds": 712
 }
