@@ -1,0 +1,1449 @@
+{
+  "id": "gw-r05-volcker",
+  "createdAt": "2026-12-11T10:59:31.588Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "20% RATES ON PURPOSE"
+    }
+  },
+  "duration": 45,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "How do you kill 14.8 percent inflation? In 1979, Fed Chairman Paul Volcker did something almost nobody had the stomach for — he pushed interest rates to twenty percent. On purpose. Mortgage payments exploded. Unemployment hit 10.8 percent. Farmers drove tractors around the Fed in protest. He got death threats. And he held. By 1983, inflation was under three percent. That's the price of re-anchoring trust in money. Remember that, every time someone tells you fixing inflation is painless.",
+  "notes": "Ledger R5 — 20% Rates On Purpose · THE LEDGER",
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/kokoro-kokoro-am-adam-how-do-you-kill-14-8-percent-infl-0.wav",
+        "start": 0.8,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "am_adam",
+        "__script": "How do you kill 14.8 percent inflation? In 1979, Fed Chairman Paul Volcker did something almost nobody had the stomach for — he pushed interest rates to twenty percent. On purpose. Mortgage payments exploded. Unemployment hit 10.8 percent. Farmers drove tractors around the Fed in protest. He got death threats. And he held. By 1983, inflation was under three percent. That's the price of re-anchoring trust in money. Remember that, every time someone tells you fixing inflation is painless.",
+        "__speechLang": "en",
+        "__duration": 31.713
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-riser.wav",
+        "at": 5,
+        "volume": 0.45,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-heartbeat.wav",
+        "at": 7,
+        "volume": 0.6,
+        "__synth": "heartbeat"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-heartbeat.wav",
+        "at": 10,
+        "volume": 0.6,
+        "__synth": "heartbeat"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-downer.wav",
+        "at": 14,
+        "volume": 0.45,
+        "__synth": "downer"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-heartbeat.wav",
+        "at": 16.5,
+        "volume": 0.55,
+        "__synth": "heartbeat"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-ding.wav",
+        "at": 22,
+        "volume": 0.6,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-impact.wav",
+        "at": 30,
+        "volume": 0.7,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-ding.wav",
+        "at": 36,
+        "volume": 0.5,
+        "__synth": "ding"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/gw-r05-volcker/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-r05-volcker.json",
+  "words": [
+    {
+      "word": "How",
+      "start": 0.8,
+      "end": 0.94,
+      "score": 0.671,
+      "emphasis": false
+    },
+    {
+      "word": "do",
+      "start": 0.96,
+      "end": 1.041,
+      "score": 0.975,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 1.081,
+      "end": 1.161,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "kill",
+      "start": 1.201,
+      "end": 1.381,
+      "score": 0.968,
+      "emphasis": false
+    },
+    {
+      "word": "14.8",
+      "start": 1.401,
+      "end": 1.902,
+      "score": 0.865,
+      "emphasis": true
+    },
+    {
+      "word": "percent",
+      "start": 1.963,
+      "end": 2.764,
+      "score": 0.719,
+      "emphasis": false
+    },
+    {
+      "word": "inflation?",
+      "start": 2.804,
+      "end": 3.346,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "In",
+      "start": 3.847,
+      "end": 3.907,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "1979,",
+      "start": 3.927,
+      "end": 4.208,
+      "score": 0.824,
+      "emphasis": true
+    },
+    {
+      "word": "Fed",
+      "start": 5.31,
+      "end": 5.531,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "Chairman",
+      "start": 5.551,
+      "end": 5.911,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "Paul",
+      "start": 5.951,
+      "end": 6.192,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "Volcker",
+      "start": 6.232,
+      "end": 6.633,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "did",
+      "start": 6.653,
+      "end": 6.793,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "something",
+      "start": 6.833,
+      "end": 7.094,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "almost",
+      "start": 7.154,
+      "end": 7.415,
+      "score": 0.954,
+      "emphasis": false
+    },
+    {
+      "word": "nobody",
+      "start": 7.455,
+      "end": 7.996,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "had",
+      "start": 8.036,
+      "end": 8.156,
+      "score": 0.698,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.196,
+      "end": 8.297,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "stomach",
+      "start": 8.317,
+      "end": 8.657,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 8.718,
+      "end": 8.878,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 8.898,
+      "end": 8.938,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "he",
+      "start": 9.179,
+      "end": 9.259,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "pushed",
+      "start": 9.299,
+      "end": 9.519,
+      "score": 0.72,
+      "emphasis": false
+    },
+    {
+      "word": "interest",
+      "start": 9.58,
+      "end": 9.88,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "rates",
+      "start": 9.94,
+      "end": 10.181,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 10.241,
+      "end": 10.321,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "twenty",
+      "start": 10.381,
+      "end": 10.622,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "percent.",
+      "start": 10.682,
+      "end": 11.083,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "On",
+      "start": 11.784,
+      "end": 11.845,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "purpose.",
+      "start": 11.945,
+      "end": 12.366,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "Mortgage",
+      "start": 12.867,
+      "end": 13.248,
+      "score": 0.666,
+      "emphasis": false
+    },
+    {
+      "word": "payments",
+      "start": 13.308,
+      "end": 13.669,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "exploded.",
+      "start": 13.729,
+      "end": 14.31,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "Unemployment",
+      "start": 14.29,
+      "end": 15.332,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "hit",
+      "start": 15.392,
+      "end": 15.553,
+      "score": 0.969,
+      "emphasis": false
+    },
+    {
+      "word": "10.8",
+      "start": 15.573,
+      "end": 15.873,
+      "score": 0.901,
+      "emphasis": true
+    },
+    {
+      "word": "percent.",
+      "start": 15.934,
+      "end": 16.856,
+      "score": 0.63,
+      "emphasis": false
+    },
+    {
+      "word": "Farmers",
+      "start": 17.156,
+      "end": 17.557,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "drove",
+      "start": 17.637,
+      "end": 17.898,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "tractors",
+      "start": 17.978,
+      "end": 18.419,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "around",
+      "start": 18.479,
+      "end": 18.679,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 18.72,
+      "end": 18.8,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "Fed",
+      "start": 18.84,
+      "end": 19.04,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 19.08,
+      "end": 19.14,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "protest.",
+      "start": 19.221,
+      "end": 19.742,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "He",
+      "start": 20.223,
+      "end": 20.283,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "got",
+      "start": 20.343,
+      "end": 20.503,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "death",
+      "start": 20.584,
+      "end": 20.804,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "threats.",
+      "start": 20.884,
+      "end": 21.225,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "And",
+      "start": 21.566,
+      "end": 21.626,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "he",
+      "start": 21.666,
+      "end": 21.726,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "held.",
+      "start": 21.786,
+      "end": 22.027,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "By",
+      "start": 22.728,
+      "end": 22.828,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "1983,",
+      "start": 22.848,
+      "end": 23.189,
+      "score": 0.753,
+      "emphasis": true
+    },
+    {
+      "word": "inflation",
+      "start": 24.051,
+      "end": 24.592,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 24.652,
+      "end": 24.752,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "under",
+      "start": 24.793,
+      "end": 24.933,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 24.993,
+      "end": 25.193,
+      "score": 0.693,
+      "emphasis": false
+    },
+    {
+      "word": "percent.",
+      "start": 25.254,
+      "end": 25.674,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "That's",
+      "start": 26.035,
+      "end": 26.216,
+      "score": 0.719,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 26.276,
+      "end": 26.336,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "price",
+      "start": 26.376,
+      "end": 26.637,
+      "score": 0.988,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 26.677,
+      "end": 26.717,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "re-anchoring",
+      "start": 26.737,
+      "end": 27.298,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "trust",
+      "start": 27.398,
+      "end": 27.599,
+      "score": 0.559,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 27.619,
+      "end": 27.659,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "money.",
+      "start": 27.679,
+      "end": 27.799,
+      "score": 0.167,
+      "emphasis": false
+    },
+    {
+      "word": "Remember",
+      "start": 27.779,
+      "end": 28.927,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "that,",
+      "start": 28.968,
+      "end": 29.149,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 29.29,
+      "end": 29.491,
+      "score": 0.742,
+      "emphasis": false
+    },
+    {
+      "word": "time",
+      "start": 29.532,
+      "end": 29.773,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "someone",
+      "start": 29.894,
+      "end": 30.237,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "tells",
+      "start": 30.277,
+      "end": 30.499,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 30.559,
+      "end": 30.66,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "fixing",
+      "start": 30.74,
+      "end": 31.103,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "inflation",
+      "start": 31.143,
+      "end": 31.707,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 31.788,
+      "end": 31.848,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "painless.",
+      "start": 31.929,
+      "end": 32.533,
+      "score": 0.902,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 1.381,
+      "text": "How do you kill",
+      "words": [
+        {
+          "word": "How",
+          "start": 0.8,
+          "end": 0.94,
+          "score": 0.671,
+          "emphasis": false
+        },
+        {
+          "word": "do",
+          "start": 0.96,
+          "end": 1.041,
+          "score": 0.975,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 1.081,
+          "end": 1.161,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "kill",
+          "start": 1.201,
+          "end": 1.381,
+          "score": 0.968,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.401,
+      "end": 3.907,
+      "text": "14.8 percent inflation? In",
+      "words": [
+        {
+          "word": "14.8",
+          "start": 1.401,
+          "end": 1.902,
+          "score": 0.865,
+          "emphasis": true
+        },
+        {
+          "word": "percent",
+          "start": 1.963,
+          "end": 2.764,
+          "score": 0.719,
+          "emphasis": false
+        },
+        {
+          "word": "inflation?",
+          "start": 2.804,
+          "end": 3.346,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "In",
+          "start": 3.847,
+          "end": 3.907,
+          "score": 0.992,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.927,
+      "end": 6.192,
+      "text": "1979, Fed Chairman Paul",
+      "words": [
+        {
+          "word": "1979,",
+          "start": 3.927,
+          "end": 4.208,
+          "score": 0.824,
+          "emphasis": true
+        },
+        {
+          "word": "Fed",
+          "start": 5.31,
+          "end": 5.531,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "Chairman",
+          "start": 5.551,
+          "end": 5.911,
+          "score": 0.817,
+          "emphasis": false
+        },
+        {
+          "word": "Paul",
+          "start": 5.951,
+          "end": 6.192,
+          "score": 0.802,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.232,
+      "end": 7.415,
+      "text": "Volcker did something almost",
+      "words": [
+        {
+          "word": "Volcker",
+          "start": 6.232,
+          "end": 6.633,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "did",
+          "start": 6.653,
+          "end": 6.793,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "something",
+          "start": 6.833,
+          "end": 7.094,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "almost",
+          "start": 7.154,
+          "end": 7.415,
+          "score": 0.954,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.455,
+      "end": 8.657,
+      "text": "nobody had the stomach",
+      "words": [
+        {
+          "word": "nobody",
+          "start": 7.455,
+          "end": 7.996,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "had",
+          "start": 8.036,
+          "end": 8.156,
+          "score": 0.698,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.196,
+          "end": 8.297,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "stomach",
+          "start": 8.317,
+          "end": 8.657,
+          "score": 0.876,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.718,
+      "end": 9.519,
+      "text": "for — he pushed",
+      "words": [
+        {
+          "word": "for",
+          "start": 8.718,
+          "end": 8.878,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 8.898,
+          "end": 8.938,
+          "score": 0.987,
+          "emphasis": false
+        },
+        {
+          "word": "he",
+          "start": 9.179,
+          "end": 9.259,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "pushed",
+          "start": 9.299,
+          "end": 9.519,
+          "score": 0.72,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.58,
+      "end": 10.622,
+      "text": "interest rates to twenty",
+      "words": [
+        {
+          "word": "interest",
+          "start": 9.58,
+          "end": 9.88,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "rates",
+          "start": 9.94,
+          "end": 10.181,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 10.241,
+          "end": 10.321,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "twenty",
+          "start": 10.381,
+          "end": 10.622,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.682,
+      "end": 13.248,
+      "text": "percent. On purpose. Mortgage",
+      "words": [
+        {
+          "word": "percent.",
+          "start": 10.682,
+          "end": 11.083,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "On",
+          "start": 11.784,
+          "end": 11.845,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "purpose.",
+          "start": 11.945,
+          "end": 12.366,
+          "score": 0.902,
+          "emphasis": false
+        },
+        {
+          "word": "Mortgage",
+          "start": 12.867,
+          "end": 13.248,
+          "score": 0.666,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.308,
+      "end": 15.553,
+      "text": "payments exploded. Unemployment hit",
+      "words": [
+        {
+          "word": "payments",
+          "start": 13.308,
+          "end": 13.669,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "exploded.",
+          "start": 13.729,
+          "end": 14.31,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "Unemployment",
+          "start": 14.29,
+          "end": 15.332,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "hit",
+          "start": 15.392,
+          "end": 15.553,
+          "score": 0.969,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.573,
+      "end": 17.898,
+      "text": "10.8 percent. Farmers drove",
+      "words": [
+        {
+          "word": "10.8",
+          "start": 15.573,
+          "end": 15.873,
+          "score": 0.901,
+          "emphasis": true
+        },
+        {
+          "word": "percent.",
+          "start": 15.934,
+          "end": 16.856,
+          "score": 0.63,
+          "emphasis": false
+        },
+        {
+          "word": "Farmers",
+          "start": 17.156,
+          "end": 17.557,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "drove",
+          "start": 17.637,
+          "end": 17.898,
+          "score": 0.915,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.978,
+      "end": 19.04,
+      "text": "tractors around the Fed",
+      "words": [
+        {
+          "word": "tractors",
+          "start": 17.978,
+          "end": 18.419,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "around",
+          "start": 18.479,
+          "end": 18.679,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 18.72,
+          "end": 18.8,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "Fed",
+          "start": 18.84,
+          "end": 19.04,
+          "score": 0.996,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.08,
+      "end": 20.503,
+      "text": "in protest. He got",
+      "words": [
+        {
+          "word": "in",
+          "start": 19.08,
+          "end": 19.14,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "protest.",
+          "start": 19.221,
+          "end": 19.742,
+          "score": 0.913,
+          "emphasis": false
+        },
+        {
+          "word": "He",
+          "start": 20.223,
+          "end": 20.283,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "got",
+          "start": 20.343,
+          "end": 20.503,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.584,
+      "end": 21.726,
+      "text": "death threats. And he",
+      "words": [
+        {
+          "word": "death",
+          "start": 20.584,
+          "end": 20.804,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "threats.",
+          "start": 20.884,
+          "end": 21.225,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "And",
+          "start": 21.566,
+          "end": 21.626,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "he",
+          "start": 21.666,
+          "end": 21.726,
+          "score": 0.765,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.786,
+      "end": 24.592,
+      "text": "held. By 1983, inflation",
+      "words": [
+        {
+          "word": "held.",
+          "start": 21.786,
+          "end": 22.027,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "By",
+          "start": 22.728,
+          "end": 22.828,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "1983,",
+          "start": 22.848,
+          "end": 23.189,
+          "score": 0.753,
+          "emphasis": true
+        },
+        {
+          "word": "inflation",
+          "start": 24.051,
+          "end": 24.592,
+          "score": 0.926,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.652,
+      "end": 25.674,
+      "text": "was under three percent.",
+      "words": [
+        {
+          "word": "was",
+          "start": 24.652,
+          "end": 24.752,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "under",
+          "start": 24.793,
+          "end": 24.933,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 24.993,
+          "end": 25.193,
+          "score": 0.693,
+          "emphasis": false
+        },
+        {
+          "word": "percent.",
+          "start": 25.254,
+          "end": 25.674,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.035,
+      "end": 26.717,
+      "text": "That's the price of",
+      "words": [
+        {
+          "word": "That's",
+          "start": 26.035,
+          "end": 26.216,
+          "score": 0.719,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 26.276,
+          "end": 26.336,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "price",
+          "start": 26.376,
+          "end": 26.637,
+          "score": 0.988,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 26.677,
+          "end": 26.717,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.737,
+      "end": 27.799,
+      "text": "re-anchoring trust in money.",
+      "words": [
+        {
+          "word": "re-anchoring",
+          "start": 26.737,
+          "end": 27.298,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "trust",
+          "start": 27.398,
+          "end": 27.599,
+          "score": 0.559,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 27.619,
+          "end": 27.659,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "money.",
+          "start": 27.679,
+          "end": 27.799,
+          "score": 0.167,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.779,
+      "end": 29.773,
+      "text": "Remember that, every time",
+      "words": [
+        {
+          "word": "Remember",
+          "start": 27.779,
+          "end": 28.927,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "that,",
+          "start": 28.968,
+          "end": 29.149,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 29.29,
+          "end": 29.491,
+          "score": 0.742,
+          "emphasis": false
+        },
+        {
+          "word": "time",
+          "start": 29.532,
+          "end": 29.773,
+          "score": 0.873,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.894,
+      "end": 31.103,
+      "text": "someone tells you fixing",
+      "words": [
+        {
+          "word": "someone",
+          "start": 29.894,
+          "end": 30.237,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "tells",
+          "start": 30.277,
+          "end": 30.499,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 30.559,
+          "end": 30.66,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "fixing",
+          "start": 30.74,
+          "end": 31.103,
+          "score": 0.884,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.143,
+      "end": 32.533,
+      "text": "inflation is painless.",
+      "words": [
+        {
+          "word": "inflation",
+          "start": 31.143,
+          "end": 31.707,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 31.788,
+          "end": 31.848,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "painless.",
+          "start": 31.929,
+          "end": 32.533,
+          "score": 0.902,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 79,
+    "captionCount": 20,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 9856,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:06:45.326Z",
+  "runId": 48768794175,
+  "release": {
+    "tag": "rk-gw-r05-volcker",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r05-volcker",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 45,
+      "expectedSeconds": 45,
+      "durationDrift": 0,
+      "sizeBytes": 5738756,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1350,
+      "expectedFrames": 1350,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 45,
+      "audioDuration": 45,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 66.3,
+      "frozenPct": 16.9,
+      "maxStaticRunSec": 0.43,
+      "blackPct": 0,
+      "sampledFrames": 1350,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
