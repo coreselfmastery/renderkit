@@ -1,0 +1,1120 @@
+{
+  "id": "rk-v9r-29-earthhum",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 19/20 — PLANET'S SONG · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "PLANET'S SONG"
+    }
+  },
+  "duration": 16,
+  "seed": 929,
+  "background": "#08060f",
+  "script": "The Earth hums. A constant, ultra low drone — far too deep for human ears — rings through the ground, driven by ocean waves pounding every shore on the planet. Seismic sensors can hear it on every continent. The Earth has a song, and it never stops.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "vast dark ocean waves crashing on a rocky coast at night, long exposure, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 390
+      },
+      {
+        "id": "broll2",
+        "prompt": "seismic sensor station on a remote windswept landscape under a starry sky, documentary photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 391
+      },
+      {
+        "id": "broll3",
+        "prompt": "abstract visualization of planetary vibrations resonating through glowing earth layers, scientific art",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 392
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE EARTH IS HUMMING",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "HUMMING"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#a78bfa",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "TOO DEEP FOR HUMAN EARS",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#a78bfa",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE PLANET NEVER STOPS SINGING",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/kokoro-kokoro-af-bella-the-earth-hums-a-constant-ultra--0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_bella",
+        "__script": "The Earth hums. A constant, ultra low drone — far too deep for human ears — rings through the ground, driven by ocean waves pounding every shore on the planet. Seismic sensors can hear it on every continent. The Earth has a song, and it never stops.",
+        "__speechLang": "en",
+        "__duration": 16.789
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-29-earthhum/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#a78bfa"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-29-earthhum.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/vast%20dark%20ocean%20waves%20crashing%20on%20a%20rocky%20coast%20at%20night%2C%20long%20exposure%2C%20vertical%20composition?width=1080&height=1920&seed=390&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/seismic%20sensor%20station%20on%20a%20remote%20windswept%20landscape%20under%20a%20starry%20sky%2C%20documentary%20photography?width=1080&height=1920&seed=391&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/abstract%20visualization%20of%20planetary%20vibrations%20resonating%20through%20glowing%20earth%20layers%2C%20scientific%20art?width=1080&height=1920&seed=392&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "The",
+      "start": 0.5,
+      "end": 0.62,
+      "score": 0.743,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 0.7,
+      "end": 0.901,
+      "score": 0.72,
+      "emphasis": false
+    },
+    {
+      "word": "hums.",
+      "start": 0.961,
+      "end": 1.322,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 1.984,
+      "end": 2.024,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "constant,",
+      "start": 2.084,
+      "end": 2.685,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "ultra",
+      "start": 2.946,
+      "end": 3.247,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "low",
+      "start": 3.287,
+      "end": 3.527,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "drone",
+      "start": 3.587,
+      "end": 3.988,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 4.009,
+      "end": 4.049,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "far",
+      "start": 4.149,
+      "end": 4.409,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "too",
+      "start": 4.47,
+      "end": 4.67,
+      "score": 0.726,
+      "emphasis": false
+    },
+    {
+      "word": "deep",
+      "start": 4.75,
+      "end": 4.971,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 5.031,
+      "end": 5.131,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "human",
+      "start": 5.191,
+      "end": 5.492,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "ears",
+      "start": 5.632,
+      "end": 5.873,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 5.893,
+      "end": 5.933,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "rings",
+      "start": 6.294,
+      "end": 6.555,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "through",
+      "start": 6.635,
+      "end": 6.815,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.835,
+      "end": 6.896,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "ground,",
+      "start": 6.916,
+      "end": 7.317,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "driven",
+      "start": 7.758,
+      "end": 8.058,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 8.118,
+      "end": 8.239,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 8.259,
+      "end": 8.7,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "waves",
+      "start": 8.78,
+      "end": 9.161,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "pounding",
+      "start": 9.261,
+      "end": 9.642,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 9.682,
+      "end": 9.983,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "shore",
+      "start": 10.103,
+      "end": 10.404,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 10.504,
+      "end": 10.564,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.584,
+      "end": 10.665,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "planet.",
+      "start": 10.705,
+      "end": 11.066,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "Seismic",
+      "start": 11.767,
+      "end": 12.228,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "sensors",
+      "start": 12.289,
+      "end": 12.71,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 12.79,
+      "end": 12.93,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "hear",
+      "start": 12.97,
+      "end": 13.151,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 13.211,
+      "end": 13.251,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 13.311,
+      "end": 13.371,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 13.492,
+      "end": 13.672,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "continent.",
+      "start": 13.732,
+      "end": 14.534,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 14.514,
+      "end": 14.919,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 15.02,
+      "end": 15.223,
+      "score": 0.733,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 15.304,
+      "end": 15.425,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 15.486,
+      "end": 15.527,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "song,",
+      "start": 15.608,
+      "end": 15.952,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 16.236,
+      "end": 16.317,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 16.357,
+      "end": 16.398,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 16.418,
+      "end": 16.661,
+      "score": 0.692,
+      "emphasis": true
+    },
+    {
+      "word": "stops.",
+      "start": 16.742,
+      "end": 17.309,
+      "score": 0.812,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 2.024,
+      "text": "The Earth hums. A",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.5,
+          "end": 0.62,
+          "score": 0.743,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 0.7,
+          "end": 0.901,
+          "score": 0.72,
+          "emphasis": false
+        },
+        {
+          "word": "hums.",
+          "start": 0.961,
+          "end": 1.322,
+          "score": 0.959,
+          "emphasis": false
+        },
+        {
+          "word": "A",
+          "start": 1.984,
+          "end": 2.024,
+          "score": 0.984,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.084,
+      "end": 3.988,
+      "text": "constant, ultra low drone",
+      "words": [
+        {
+          "word": "constant,",
+          "start": 2.084,
+          "end": 2.685,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "ultra",
+          "start": 2.946,
+          "end": 3.247,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "low",
+          "start": 3.287,
+          "end": 3.527,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "drone",
+          "start": 3.587,
+          "end": 3.988,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.009,
+      "end": 4.971,
+      "text": "— far too deep",
+      "words": [
+        {
+          "word": "—",
+          "start": 4.009,
+          "end": 4.049,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "far",
+          "start": 4.149,
+          "end": 4.409,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "too",
+          "start": 4.47,
+          "end": 4.67,
+          "score": 0.726,
+          "emphasis": false
+        },
+        {
+          "word": "deep",
+          "start": 4.75,
+          "end": 4.971,
+          "score": 0.982,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.031,
+      "end": 5.933,
+      "text": "for human ears —",
+      "words": [
+        {
+          "word": "for",
+          "start": 5.031,
+          "end": 5.131,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "human",
+          "start": 5.191,
+          "end": 5.492,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "ears",
+          "start": 5.632,
+          "end": 5.873,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 5.893,
+          "end": 5.933,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.294,
+      "end": 7.317,
+      "text": "rings through the ground,",
+      "words": [
+        {
+          "word": "rings",
+          "start": 6.294,
+          "end": 6.555,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "through",
+          "start": 6.635,
+          "end": 6.815,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.835,
+          "end": 6.896,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "ground,",
+          "start": 6.916,
+          "end": 7.317,
+          "score": 0.899,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.758,
+      "end": 9.161,
+      "text": "driven by ocean waves",
+      "words": [
+        {
+          "word": "driven",
+          "start": 7.758,
+          "end": 8.058,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 8.118,
+          "end": 8.239,
+          "score": 0.972,
+          "emphasis": false
+        },
+        {
+          "word": "ocean",
+          "start": 8.259,
+          "end": 8.7,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "waves",
+          "start": 8.78,
+          "end": 9.161,
+          "score": 0.913,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.261,
+      "end": 10.564,
+      "text": "pounding every shore on",
+      "words": [
+        {
+          "word": "pounding",
+          "start": 9.261,
+          "end": 9.642,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 9.682,
+          "end": 9.983,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "shore",
+          "start": 10.103,
+          "end": 10.404,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 10.504,
+          "end": 10.564,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.584,
+      "end": 12.71,
+      "text": "the planet. Seismic sensors",
+      "words": [
+        {
+          "word": "the",
+          "start": 10.584,
+          "end": 10.665,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "planet.",
+          "start": 10.705,
+          "end": 11.066,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "Seismic",
+          "start": 11.767,
+          "end": 12.228,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "sensors",
+          "start": 12.289,
+          "end": 12.71,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.79,
+      "end": 13.371,
+      "text": "can hear it on",
+      "words": [
+        {
+          "word": "can",
+          "start": 12.79,
+          "end": 12.93,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "hear",
+          "start": 12.97,
+          "end": 13.151,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 13.211,
+          "end": 13.251,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 13.311,
+          "end": 13.371,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.492,
+      "end": 15.223,
+      "text": "every continent. The Earth",
+      "words": [
+        {
+          "word": "every",
+          "start": 13.492,
+          "end": 13.672,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "continent.",
+          "start": 13.732,
+          "end": 14.534,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 14.514,
+          "end": 14.919,
+          "score": 0.811,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 15.02,
+          "end": 15.223,
+          "score": 0.733,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.304,
+      "end": 16.317,
+      "text": "has a song, and",
+      "words": [
+        {
+          "word": "has",
+          "start": 15.304,
+          "end": 15.425,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 15.486,
+          "end": 15.527,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "song,",
+          "start": 15.608,
+          "end": 15.952,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 16.236,
+          "end": 16.317,
+          "score": 0.875,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.357,
+      "end": 17.309,
+      "text": "it never stops.",
+      "words": [
+        {
+          "word": "it",
+          "start": 16.357,
+          "end": 16.398,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 16.418,
+          "end": 16.661,
+          "score": 0.692,
+          "emphasis": true
+        },
+        {
+          "word": "stops.",
+          "start": 16.742,
+          "end": 17.309,
+          "score": 0.812,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 47,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 363774,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:50:11.995Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-29-earthhum",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-29-earthhum",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8647026,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.9,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.2,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
