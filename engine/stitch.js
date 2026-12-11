@@ -287,6 +287,34 @@ async function main() {
     });
     log('stitched -> ' + outPath + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
 
+    // ---- v12.5: fit the deliverable under the GitHub release cap -----------
+    // CRF-10 capture is near-lossless: 100 min of 1080p lands at ~5 GB, over
+    // the 1.5 GB release limit, so publish skipped the video and the agent got
+    // the poster. Re-encode a delivery copy at a bitrate that fits.
+    const RELEASE_CAP = 1.45 * 1024 * 1024 * 1024;
+    let outBytes = fs.statSync(outPath).size;
+    if (outBytes > RELEASE_CAP && (spec.format || 'mp4') !== 'gif') {
+      const audioKbps = 192;
+      const targetKbps = Math.max(400, Math.floor((RELEASE_CAP * 8 / Math.max(dur, 1)) / 1000 * 0.90) - audioKbps);
+      const preset = dur > 1800 ? 'ultrafast' : 'veryfast';
+      log('size cap: ' + (outBytes / 1073741824).toFixed(2) + ' GB > 1.45 GB — re-encoding delivery copy at ' +
+          targetKbps + ' kbps (' + preset + ')');
+      await prog.report('compose', { percent: 90, note: 're-encoding to fit the 1.5 GB release cap (' + targetKbps + ' kbps)' });
+      const fitPath = path.join(outDir, job.id + '.fit.' + (spec.format || 'mp4'));
+      const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outPath,
+        '-c:v', 'libx264', '-preset', preset,
+        '-b:v', targetKbps + 'k', '-maxrate', Math.floor(targetKbps * 1.25) + 'k', '-bufsize', Math.floor(targetKbps * 2) + 'k',
+        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', audioKbps + 'k', '-movflags', '+faststart', fitPath],
+        { stdio: 'inherit', timeout: 55 * 60 * 1000 });
+      if (r.status === 0 && fs.existsSync(fitPath) && fs.statSync(fitPath).size > 0) {
+        fs.renameSync(fitPath, outPath);
+        outBytes = fs.statSync(outPath).size;
+        log('size cap: delivery copy ' + (outBytes / 1048576).toFixed(1) + ' MB');
+      } else {
+        log('size cap: WARNING re-encode failed — publish will skip the oversized video');
+      }
+    }
+
     // ---- QA gate --------------------------------------------------------
     let qa = null;
     if ((job.output || {}).qa !== false) {
@@ -335,7 +363,14 @@ async function main() {
     }, null, 2));
     log('DONE ' + job.id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + chunks.length + ' chunks stitched, ' +
         ((Date.now() - t0) / 1000).toFixed(1) + 's' + (release ? ', published' : ''));
-    await prog.report('done', { percent: 100, note: 'stitched OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), download: release ? release.downloads[0] : undefined });
+    await prog.report('done', {
+      percent: 100,
+      note: (release && release.tooLarge)
+        ? 'stitched OK — video exceeded the 1.5 GB release cap and was NOT published (configure R2)'
+        : 'stitched OK',
+      seconds: Number(((Date.now() - t0) / 1000).toFixed(1)),
+      download: release ? (release.download || release.downloads[0]) : undefined
+    });
   } catch (e) {
     log('FAILED: ' + ((e && e.message) || e));
     await prog.report('failed', { percent: 100, note: String((e && e.message) || e).slice(0, 300) }).catch(() => {});

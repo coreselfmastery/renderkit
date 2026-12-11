@@ -16,6 +16,11 @@ name: Preview
 on:
   repository_dispatch:
     types: [renderkit-preview]
+  # v12.5: tokenless preview — the relay writes previews/<id>.json with its own
+  # token; this push is the trigger. No PAT on the agent side.
+  push:
+    paths:
+      - 'previews/*.json'
   workflow_dispatch:
     inputs:
       job_id:
@@ -51,13 +56,25 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            let job = null;
+            const { execSync } = require("child_process");
+            let job = null, at = process.env.INPUT_AT;
             if (process.env.EVENT_NAME === "repository_dispatch") {
               const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
               const p = (ev.client_payload || {});
               job = p.job || (p.jobJson ? JSON.parse(p.jobJson) : null);
               if (!job && p.job_id) {
                 try { job = JSON.parse(fs.readFileSync("queue/" + p.job_id + ".json", "utf8")); } catch (e) {}
+              }
+            } else if (process.env.EVENT_NAME === "push") {
+              // v12.5: tokenless preview request written by the relay
+              const changed = execSync("git show --name-only --pretty=format: HEAD").toString().split("\n")
+                .filter((f) => /^previews\/.*\.json$/.test(f.trim())).map((f) => f.trim());
+              if (changed.length) {
+                try {
+                  const req = JSON.parse(fs.readFileSync(changed[0], "utf8"));
+                  job = req.job;
+                  if (Array.isArray(req.at) && req.at.length) at = req.at.join(",");
+                } catch (e) { console.error("preview: unreadable request " + changed[0]); }
               }
             } else if (process.env.INPUT_JOB_ID) {
               job = JSON.parse(fs.readFileSync("queue/" + process.env.INPUT_JOB_ID + ".json", "utf8"));
@@ -71,18 +88,18 @@ jobs:
             }
             fs.writeFileSync("/tmp/preview-job.json", JSON.stringify(job));
             fs.appendFileSync(process.env.GITHUB_ENV, "PREVIEW_ID=" + job.id + "\n");
+            fs.appendFileSync(process.env.GITHUB_ENV, "PREVIEW_AT=" + at + "\n");
           '
 
       - name: Render preview frames (one warm Chromium)
         if: env.PREVIEW_ID != ''
-        env:
-          INPUT_AT: ${{ inputs.at || github.event.client_payload.at || '3,12,27' }}
-        run: node engine/preview-frames.js --job /tmp/preview-job.json --out "docs/previews/${PREVIEW_ID}" --at "$INPUT_AT"
+        run: node engine/preview-frames.js --job /tmp/preview-job.json --out "docs/previews/${PREVIEW_ID}" --at "${PREVIEW_AT}"
 
       - name: Prune previews older than 14 days (keep the repo small)
         if: env.PREVIEW_ID != ''
         run: |
           find docs/previews -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} + 2>/dev/null || true
+          find previews -mindepth 1 -maxdepth 1 -name '*.json' -mtime +14 -delete 2>/dev/null || true
           echo "pruned"
 
       - name: Commit previews + dispatch the Pages deploy
@@ -92,7 +109,7 @@ jobs:
         run: |
           git config user.name "renderkit-preview"
           git config user.email "actions@github.com"
-          git add docs/previews
+          git add docs/previews previews 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "no preview changes to commit"
           else

@@ -62,6 +62,7 @@ export default {
         submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'relay-key OR anonymous tier' : 'anonymous tier only (no RELAY_KEY configured)' },
         anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
         jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
+        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: 90, auth: 'none' },
         meta: { schema: '/v1/schema', openapi: '/v1/openapi.json' }
       }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
     }
@@ -71,6 +72,67 @@ export default {
     }
     if (request.method === 'GET' && (url.pathname === '/v1/openapi.json' || url.pathname === '/openapi.json')) {
       return Response.json(openapi(env), { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
+    }
+
+    /* ---- v12.5: tokenless preview ----------------------------------------
+     * POST /v1/preview {job, at?}  -> writes previews/<id>.json; that push
+     *   triggers preview.yml, which renders 3-12 frames in ONE Chromium and
+     *   commits them to docs/previews/<id>/. No PAT, no browser, ~90s.
+     * GET  /v1/preview/<id>        -> {state:'ready', frames:[{t,url}]} | 202
+     */
+    if (request.method === 'POST' && url.pathname === '/v1/preview') {
+      const ip = (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
+      if (await rateLimited(env, 'pv:' + ip)) {
+        return Response.json({ error: 'rate limited: ' + IP_LIMIT_PER_HOUR + ' previews/hour/IP' }, { status: 429, headers: cors });
+      }
+      let body;
+      try { body = await request.json(); } catch (e) { return Response.json({ error: 'bad json' }, { status: 400, headers: cors }); }
+      const job = body.job || body;
+      const rawAt = Array.isArray(body.at) ? body.at : String(body.at || '3,12,27').split(',');
+      const times = rawAt.map(Number).filter((n) => Number.isFinite(n) && n >= 0).slice(0, 12);
+      const id = String((job && job.id) || '');
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id) || !(job.html || job.htmlUrl || job.timeline)) {
+        return Response.json({ error: 'invalid job: needs id and html|htmlUrl|timeline' }, { status: 422, headers: cors });
+      }
+      const payload = JSON.stringify({ job, at: times.length ? times : [3, 12, 27] });
+      if (payload.length > 500000) {
+        return Response.json({ error: 'preview job too large (>500KB) — use htmlUrl' }, { status: 413, headers: cors });
+      }
+      const path = '/repos/' + env.OWNER + '/' + env.REPO + '/contents/previews/' + encodeURIComponent(id) + '.json';
+      const head = await gh(env, 'GET', path);
+      const put = await gh(env, 'PUT', path, {
+        message: 'renderkit: preview request ' + id + ' (relay)',
+        content: btoa(unescape(encodeURIComponent(payload))),
+        sha: (head && head.sha) || undefined,
+        branch: env.BRANCH || 'main'
+      });
+      if (!put) return Response.json({ error: 'github write failed' }, { status: 502, headers: cors });
+      const base = 'https://' + env.OWNER + '.github.io/' + env.REPO + '/previews/' + id + '/';
+      return Response.json({
+        ok: true, id, state: 'queued', etaSec: 90,
+        index: base + 'index.json', frames: '/v1/preview/' + id,
+        note: 'frames are committed to docs/previews/' + id + '/ and served from Pages'
+      }, { status: 202, headers: cors });
+    }
+
+    if (request.method === 'GET' && url.pathname.startsWith('/v1/preview/')) {
+      const id = url.pathname.slice('/v1/preview/'.length).split('/')[0].replace(/\.json$/, '');
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id)) return Response.json({ error: 'bad id' }, { status: 400, headers: cors });
+      const base = 'https://' + env.OWNER + '.github.io/' + env.REPO + '/previews/' + id + '/';
+      const f = await gh(env, 'GET', '/repos/' + env.OWNER + '/' + env.REPO + '/contents/docs/previews/' + id + '/index.json');
+      if (!f || !f.content) {
+        const req = await gh(env, 'GET', '/repos/' + env.OWNER + '/' + env.REPO + '/contents/previews/' + id + '.json');
+        return Response.json({ state: req ? 'rendering' : 'unknown', id, etaSec: req ? 90 : null, index: base + 'index.json' },
+          { status: req ? 202 : 404, headers: Object.assign({ 'Cache-Control': 'no-store' }, cors) });
+      }
+      let d = null;
+      try { d = JSON.parse(atob(f.content.replace(/\n/g, ''))); } catch (e) {}
+      if (!d) return Response.json({ state: 'unknown', id }, { status: 404, headers: cors });
+      return Response.json({
+        state: 'ready', id, times: d.times,
+        frames: (d.frames || []).map((x) => ({ t: x.t, url: base + x.file, bytes: x.bytes })),
+        index: base + 'index.json', generatedAt: d.generatedAt
+      }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=60' }, cors) });
     }
 
     if (request.method === 'GET' && url.pathname.startsWith('/v1/jobs/')) {
@@ -330,6 +392,25 @@ function openapi(env) {
           summary: 'SSE progress stream (no polling storm)',
           parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
           responses: { '200': { description: 'text/event-stream: open/progress/done|failed/bye events' } }
+        }
+      },
+      '/v1/preview': {
+        post: {
+          summary: 'Tokenless preview — 3-12 frames in ~90s, no PAT, no browser',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { job: { type: 'object' }, at: { type: 'array', items: { type: 'number' }, description: 'timestamps in seconds (max 12)' } }, required: ['job'] } } } },
+          responses: {
+            '202': { description: 'queued — poll /v1/preview/{id} (etaSec 90)' },
+            '413': { description: 'preview job > 500KB — use htmlUrl' },
+            '422': { description: 'invalid job' },
+            '429': { description: 'rate limited: 10 previews/hour/IP' }
+          }
+        }
+      },
+      '/v1/preview/{id}': {
+        get: {
+          summary: 'Preview frames (202 while rendering, 200 with frame URLs when ready)',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: '{state:"ready", frames:[{t,url}]}' }, '202': { description: '{state:"rendering"}' }, '404': { description: 'unknown id' } }
         }
       },
       '/v1/schema': { get: { summary: 'renderkit-job.schema.json (the job contract)', responses: { '200': { description: 'JSON Schema' } } } },

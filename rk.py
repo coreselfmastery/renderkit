@@ -16,6 +16,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 RELAY = os.environ.get("RK_RELAY", "https://renderkit-relay.coreselfmastery.workers.dev")
@@ -137,7 +138,40 @@ def cmd_preview():
         die(2, "INVALID:\n - " + "\n - ".join(errs))
     token = gh_token()
     if not token:
-        die(2, "preview needs a PAT (set RK_GH_TOKEN / GITHUB_TOKEN) — or use `rk submit` for the tokenless relay path")
+        # v12.5: tokenless preview through the relay (no PAT, no browser).
+        relay = os.environ.get("RK_RELAY_URL", "https://renderkit-relay.coreselfmastery.workers.dev").rstrip("/")
+        times = []
+        for x in at.split(","):
+            try:
+                times.append(float(x))
+            except ValueError:
+                pass
+        status, q = http(relay + "/v1/preview", method="POST", payload={"job": job, "at": times})
+        if status == 0:
+            die(5, "relay preview network error")
+        if status not in (200, 201, 202):
+            die(5, "relay preview failed: HTTP %s %s" % (status, (q or {}).get("error", "")))
+        if not JSON_OUT:
+            sys.stdout.write("preview queued via relay (no PAT needed) ")
+            sys.stdout.flush()
+        t0 = time.time()
+        while True:
+            if time.time() - t0 > 300:
+                die(5, "preview timeout (~90s expected) — poll %s/v1/preview/%s" % (relay, job["id"]))
+            time.sleep(4)
+            if not JSON_OUT:
+                sys.stdout.write(".")
+                sys.stdout.flush()
+            st, j = http(relay + "/v1/preview/" + urllib.parse.quote(job["id"]))
+            if st == 200 and isinstance(j, dict) and j.get("state") == "ready":
+                frames = [fr.get("url") for fr in (j.get("frames") or [])]
+                if JSON_OUT:
+                    say({"ok": True, "id": job["id"], "relay": True, "frames": frames, "index": j.get("index")})
+                else:
+                    print("\npreviews ready in %ds:" % int(time.time() - t0))
+                    for u in frames:
+                        print("  " + u)
+                return
     status, _ = http("https://api.github.com/repos/%s/dispatches" % REPO, method="POST",
                      payload={"event_type": "renderkit-preview", "client_payload": {"job": job, "at": at}},
                      token=token)

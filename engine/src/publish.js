@@ -223,7 +223,19 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
     log('publish: WARNING file(s) exceed the ' + (RELEASE_MAX_BYTES / 1024 / 1024 / 1024) + ' GB release limit and were NOT published: ' +
       skippedTooLarge.join(', ') + ' — configure R2/S3 (publish.r2) for a permanent public URL');
   }
-  return { releaseUrl: rel.html_url, downloads: uploaded, tag, tooLarge: skippedTooLarge.length || undefined };
+  // v12.5: `download` must be the VIDEO, never the poster. When the video is
+  // skipped for size, downloads[0] used to be the poster — agents asking the
+  // relay for their result got a JPEG. Prefer a video asset explicitly.
+  const videoRe = /\.(mp4|webm|mov|gif)$/i;
+  const download = uploaded.find((u) => videoRe.test(u)) || null;
+  return {
+    releaseUrl: rel.html_url,
+    download,
+    downloads: uploaded,
+    tag,
+    tooLarge: skippedTooLarge.length || undefined,
+    tooLargeNames: skippedTooLarge.length ? skippedTooLarge : undefined
+  };
 }
 
 /* ---------------------------------------------------------------------------
