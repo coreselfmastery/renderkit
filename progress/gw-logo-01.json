@@ -1,8 +1,8 @@
 {
   "id": "gw-logo-01",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T10:55:08.022Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "seconds": 1
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T10:55:11.240Z",
+  "note": "publishing graphic release",
+  "seconds": 5
 }
