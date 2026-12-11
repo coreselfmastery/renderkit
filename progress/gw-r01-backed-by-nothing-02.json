@@ -1,9 +1,47 @@
 {
   "id": "gw-r01-backed-by-nothing-02",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:22:19.598Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:22:39.501Z",
   "note": "publishing public release",
   "etaSec": 9,
-  "seconds": 298
+  "seconds": 298,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r01-backed-by-nothing-02",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 42,
+      "expectedSeconds": 42,
+      "durationDrift": 0,
+      "sizeBytes": 3050018,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1260,
+      "expectedFrames": 1260,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 42,
+      "audioDuration": 42,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 77.7,
+      "frozenPct": 17.3,
+      "maxStaticRunSec": 5.3,
+      "blackPct": 0,
+      "sampledFrames": 1260,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
