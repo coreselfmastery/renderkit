@@ -1,9 +1,7 @@
 {
   "id": "gw-r08-what-backs-it-02",
-  "stage": "failed",
-  "percent": 100,
-  "updatedAt": "2026-12-11T11:15:05.066Z",
-  "note": "not a synthable name: sfx:ui-confirm — available sfx: tick, click, pop, snap, blip, typewriter, hat, whoosh, whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit, punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser, heartbeat, airhorn, bass / bgm: dark, tens",
-  "etaSec": 0,
-  "seconds": 18
+  "stage": "claimed",
+  "percent": 2,
+  "runId": "48771518729",
+  "updatedAt": "2026-12-11T11:16:31.620Z"
 }
