@@ -1,0 +1,917 @@
+{
+  "id": "rk-v9r-06-redspot",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 6/10 — RED SPOT · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RED SPOT"
+    }
+  },
+  "duration": 16,
+  "seed": 906,
+  "background": "#100708",
+  "script": "Jupiter's Great Red Spot is a storm wider than Earth itself. It has raged for centuries, with winds over six hundred kilometers per hour. On Jupiter, the weather never ends — and never repeats.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "dramatic close-up of jupiter with the great red spot storm, swirling bands, vertical cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 160
+      },
+      {
+        "id": "broll2",
+        "prompt": "tiny planet earth overlaid inside a giant red storm vortex for scale comparison, dramatic space render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 161
+      },
+      {
+        "id": "broll3",
+        "prompt": "colossal lightning bolts inside massive orange storm clouds seen from orbit, epic scale",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 162
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THIS STORM SWALLOWS EARTH",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "SWALLOWS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#ff5a3c",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "WINDS OVER 600 KM PER HOUR",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#ff5a3c",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "RAGING FOR CENTURIES · NEVER REPEATING",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/kokoro-kokoro-am-onyx-jupiter-s-great-red-spot-is-a-sto-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_onyx",
+        "__script": "Jupiter's Great Red Spot is a storm wider than Earth itself. It has raged for centuries, with winds over six hundred kilometers per hour. On Jupiter, the weather never ends — and never repeats.",
+        "__speechLang": "en",
+        "__duration": 11.285
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-06-redspot/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#ff5a3c"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-06-redspot.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/dramatic%20close-up%20of%20jupiter%20with%20the%20great%20red%20spot%20storm%2C%20swirling%20bands%2C%20vertical%20cinematic?width=1080&height=1920&seed=160&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/tiny%20planet%20earth%20overlaid%20inside%20a%20giant%20red%20storm%20vortex%20for%20scale%20comparison%2C%20dramatic%20space%20render?width=1080&height=1920&seed=161&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/colossal%20lightning%20bolts%20inside%20massive%20orange%20storm%20clouds%20seen%20from%20orbit%2C%20epic%20scale?width=1080&height=1920&seed=162&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Jupiter's",
+      "start": 0.5,
+      "end": 1.041,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "Great",
+      "start": 1.101,
+      "end": 1.322,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "Red",
+      "start": 1.402,
+      "end": 1.562,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "Spot",
+      "start": 1.622,
+      "end": 1.943,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.043,
+      "end": 2.104,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 2.144,
+      "end": 2.184,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "storm",
+      "start": 2.224,
+      "end": 2.504,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "wider",
+      "start": 2.585,
+      "end": 2.885,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 2.945,
+      "end": 3.046,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 3.086,
+      "end": 3.266,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "itself.",
+      "start": 3.346,
+      "end": 3.747,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 4.188,
+      "end": 4.248,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 4.288,
+      "end": 4.369,
+      "score": 0.477,
+      "emphasis": false
+    },
+    {
+      "word": "raged",
+      "start": 4.449,
+      "end": 4.749,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 4.81,
+      "end": 4.91,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "centuries,",
+      "start": 4.99,
+      "end": 5.511,
+      "score": 0.763,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 5.631,
+      "end": 5.752,
+      "score": 0.684,
+      "emphasis": false
+    },
+    {
+      "word": "winds",
+      "start": 5.832,
+      "end": 6.072,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "over",
+      "start": 6.153,
+      "end": 6.313,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "six",
+      "start": 6.373,
+      "end": 6.553,
+      "score": 0.766,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 6.593,
+      "end": 6.834,
+      "score": 0.737,
+      "emphasis": true
+    },
+    {
+      "word": "kilometers",
+      "start": 6.894,
+      "end": 7.415,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "per",
+      "start": 7.475,
+      "end": 7.616,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "hour.",
+      "start": 7.656,
+      "end": 7.896,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "On",
+      "start": 8.377,
+      "end": 8.438,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "Jupiter,",
+      "start": 8.498,
+      "end": 8.939,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.099,
+      "end": 9.199,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "weather",
+      "start": 9.219,
+      "end": 9.44,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 9.5,
+      "end": 9.72,
+      "score": 0.735,
+      "emphasis": true
+    },
+    {
+      "word": "ends",
+      "start": 9.881,
+      "end": 10.101,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 10.121,
+      "end": 10.161,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 10.302,
+      "end": 10.362,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 10.422,
+      "end": 10.642,
+      "score": 0.759,
+      "emphasis": true
+    },
+    {
+      "word": "repeats.",
+      "start": 10.703,
+      "end": 11.805,
+      "score": 0.87,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.943,
+      "text": "Jupiter's Great Red Spot",
+      "words": [
+        {
+          "word": "Jupiter's",
+          "start": 0.5,
+          "end": 1.041,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "Great",
+          "start": 1.101,
+          "end": 1.322,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "Red",
+          "start": 1.402,
+          "end": 1.562,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "Spot",
+          "start": 1.622,
+          "end": 1.943,
+          "score": 0.924,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.043,
+      "end": 2.885,
+      "text": "is a storm wider",
+      "words": [
+        {
+          "word": "is",
+          "start": 2.043,
+          "end": 2.104,
+          "score": 0.82,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 2.144,
+          "end": 2.184,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "storm",
+          "start": 2.224,
+          "end": 2.504,
+          "score": 0.794,
+          "emphasis": false
+        },
+        {
+          "word": "wider",
+          "start": 2.585,
+          "end": 2.885,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.945,
+      "end": 4.248,
+      "text": "than Earth itself. It",
+      "words": [
+        {
+          "word": "than",
+          "start": 2.945,
+          "end": 3.046,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 3.086,
+          "end": 3.266,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "itself.",
+          "start": 3.346,
+          "end": 3.747,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 4.188,
+          "end": 4.248,
+          "score": 0.993,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.288,
+      "end": 5.511,
+      "text": "has raged for centuries,",
+      "words": [
+        {
+          "word": "has",
+          "start": 4.288,
+          "end": 4.369,
+          "score": 0.477,
+          "emphasis": false
+        },
+        {
+          "word": "raged",
+          "start": 4.449,
+          "end": 4.749,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 4.81,
+          "end": 4.91,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "centuries,",
+          "start": 4.99,
+          "end": 5.511,
+          "score": 0.763,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.631,
+      "end": 6.553,
+      "text": "with winds over six",
+      "words": [
+        {
+          "word": "with",
+          "start": 5.631,
+          "end": 5.752,
+          "score": 0.684,
+          "emphasis": false
+        },
+        {
+          "word": "winds",
+          "start": 5.832,
+          "end": 6.072,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "over",
+          "start": 6.153,
+          "end": 6.313,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "six",
+          "start": 6.373,
+          "end": 6.553,
+          "score": 0.766,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.593,
+      "end": 7.896,
+      "text": "hundred kilometers per hour.",
+      "words": [
+        {
+          "word": "hundred",
+          "start": 6.593,
+          "end": 6.834,
+          "score": 0.737,
+          "emphasis": true
+        },
+        {
+          "word": "kilometers",
+          "start": 6.894,
+          "end": 7.415,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "per",
+          "start": 7.475,
+          "end": 7.616,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "hour.",
+          "start": 7.656,
+          "end": 7.896,
+          "score": 0.934,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.377,
+      "end": 9.44,
+      "text": "On Jupiter, the weather",
+      "words": [
+        {
+          "word": "On",
+          "start": 8.377,
+          "end": 8.438,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "Jupiter,",
+          "start": 8.498,
+          "end": 8.939,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.099,
+          "end": 9.199,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "weather",
+          "start": 9.219,
+          "end": 9.44,
+          "score": 0.761,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.5,
+      "end": 10.362,
+      "text": "never ends — and",
+      "words": [
+        {
+          "word": "never",
+          "start": 9.5,
+          "end": 9.72,
+          "score": 0.735,
+          "emphasis": true
+        },
+        {
+          "word": "ends",
+          "start": 9.881,
+          "end": 10.101,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 10.121,
+          "end": 10.161,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 10.302,
+          "end": 10.362,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.422,
+      "end": 11.805,
+      "text": "never repeats.",
+      "words": [
+        {
+          "word": "never",
+          "start": 10.422,
+          "end": 10.642,
+          "score": 0.759,
+          "emphasis": true
+        },
+        {
+          "word": "repeats.",
+          "start": 10.703,
+          "end": 11.805,
+          "score": 0.87,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 34,
+    "captionCount": 9,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 170372,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:49:19.267Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-06-redspot",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-06-redspot",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/rk-v9r-06-redspot.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/rk-v9r-06-redspot-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/rk-v9r-06-redspot.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/rk-v9r-06-redspot-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-06-redspot/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5011080,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 28.6,
+      "frozenPct": 18.7,
+      "maxStaticRunSec": 2.8,
+      "blackPct": 7.3,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
