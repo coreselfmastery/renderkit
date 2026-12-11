@@ -1,7 +1,11 @@
 {
   "id": "gw-car-01-02",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48769785918",
-  "updatedAt": "2026-12-11T11:05:39.387Z"
+  "updatedAt": "2026-12-11T11:06:45.493Z",
+  "note": "html job",
+  "durationSeconds": 5,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
