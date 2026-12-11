@@ -1,13 +1,9 @@
 {
   "id": "rk-v124-smoke-chunked",
-  "stage": "capture",
-  "percent": 78,
-  "updatedAt": "2026-12-11T18:01:04.913Z",
-  "framesDone": 1630,
-  "framesTotal": 1800,
-  "note": "chunk 1/4",
-  "progressFraction": 0.906,
-  "etaSec": 42,
-  "seconds": 148,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T18:03:51.850Z",
+  "note": "stitching 4 chunks + audio mastering",
+  "seconds": 0,
   "runId": "48841874546"
 }
