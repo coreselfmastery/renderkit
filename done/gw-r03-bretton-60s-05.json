@@ -1755,30 +1755,14 @@
   "htmlOmitted": true,
   "htmlBytes": 9031,
   "status": "rendered",
-  "renderedAt": "2026-12-11T13:22:20.966Z",
-  "runId": 48790025290,
+  "renderedAt": "2026-12-11T13:22:22.381Z",
+  "runId": 48790033793,
   "release": {
     "tag": "rk-gw-r03-bretton-60s-05",
     "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-05",
-    "downloads": [
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05.mp4",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/contact-sheet.jpg",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05-poster.jpg",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-1.jpg",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-2.jpg",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-3.jpg",
-      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-4.jpg"
-    ]
+    "downloads": []
   },
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05.mp4",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/contact-sheet.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05-poster.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-1.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-2.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-3.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-4.jpg"
-  ],
+  "downloads": [],
   "qa": {
     "ok": true,
     "reasons": [],
