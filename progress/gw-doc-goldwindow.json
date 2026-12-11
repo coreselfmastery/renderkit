@@ -1,47 +1,12 @@
 {
   "id": "gw-doc-goldwindow",
-  "stage": "done",
-  "percent": 100,
-  "updatedAt": "2026-12-11T13:59:32.676Z",
-  "note": "publishing stitched release",
-  "etaSec": 8,
-  "seconds": 266,
-  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow.mp4",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow.mp4",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/contact-sheet.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow-poster.jpg"
-  ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-doc-goldwindow",
-  "qa": {
-    "ok": true,
-    "checks": {
-      "durationSeconds": 582,
-      "expectedSeconds": 582,
-      "durationDrift": 0,
-      "sizeBytes": 32804631,
-      "codec": "h264",
-      "width": 1920,
-      "height": 1080,
-      "decodeErrors": 0,
-      "videoFrames": 17460,
-      "expectedFrames": 17460,
-      "ptsGaps": 0,
-      "ptsDiscontinuities": 0,
-      "maxPtsGapMs": 33.3,
-      "videoDuration": 582,
-      "audioDuration": 582,
-      "avSyncDrift": 0,
-      "identicalFramesPct": 83.7,
-      "frozenPct": 33.7,
-      "maxStaticRunSec": 69.77,
-      "sceneStaticPct": 90.7,
-      "maxSceneStaticRunSec": 100.93,
-      "blackPct": 1.9,
-      "sampledFrames": 17460,
-      "audioPeakDb": -0.83652,
-      "audioClipped": 0,
-      "contactSheet": "contact-sheet.jpg"
-    }
-  }
+  "stage": "capture",
+  "percent": 70,
+  "updatedAt": "2026-12-11T14:04:32.706Z",
+  "framesDone": 6797,
+  "framesTotal": 8730,
+  "note": "chunk 1/2",
+  "minutesRendered": 0.78,
+  "etaSec": 1238,
+  "seconds": 2888
 }
