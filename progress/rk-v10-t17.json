@@ -2,44 +2,9 @@
   "id": "rk-v10-t17",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T08:29:17.650Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 66,
-  "seconds": 1029,
+  "updatedAt": "2026-12-11T08:29:18.912Z",
+  "note": "rendered OK",
+  "seconds": 1043,
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17.mp4",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17.mp4",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-1.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-2.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/contact-sheet.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17-poster.jpg"
-  ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t17",
-  "qa": {
-    "ok": true,
-    "checks": {
-      "durationSeconds": 60,
-      "expectedSeconds": 60,
-      "durationDrift": 0,
-      "sizeBytes": 22845186,
-      "codec": "h264",
-      "width": 1920,
-      "height": 1080,
-      "decodeErrors": 0,
-      "videoFrames": 1800,
-      "expectedFrames": 1800,
-      "ptsGaps": 0,
-      "ptsDiscontinuities": 0,
-      "maxPtsGapMs": 33.3,
-      "videoDuration": 60,
-      "audioDuration": 60,
-      "avSyncDrift": 0,
-      "identicalFramesPct": 3.6,
-      "frozenPct": 3.4,
-      "maxStaticRunSec": 1.47,
-      "blackPct": 0.2,
-      "sampledFrames": 1800,
-      "contactSheet": "contact-sheet.jpg"
-    }
-  }
+  "etaSec": 0
 }
