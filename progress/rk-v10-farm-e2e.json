@@ -1,7 +1,11 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48746935922",
-  "updatedAt": "2026-12-11T08:40:34.263Z"
+  "updatedAt": "2026-12-11T08:42:16.547Z",
+  "note": "html job",
+  "durationSeconds": 30,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
