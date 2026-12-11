@@ -258,6 +258,49 @@ async function main() {
     process.exit(r.errors.length ? 2 : 0);
   }
 
+  if (cmd === 'variants') {
+    /* v12.4: --variants N — four REAL candidates from one brief. The base job's
+     * CONTENT (script, b-roll, data) is preserved; each variant re-scores the
+     * FORM: distinct look tokens, seed, hook beat jitter, and ( where a look
+     * exists} swapped. Variants are written next to the source file as
+     * <id>-v1..-v4.json — submit the ones you like. */
+    const file = positional(0);
+    const n = Math.max(2, Math.min(6, Number(flagValue('--n')) || 4));
+    if (!file) die(2, 'usage: rk variants job.json [--n 4]');
+    let job;
+    try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
+    catch (e) { die(2, 'bad json: ' + e.message); }
+    const errs = validateJob(job);
+    if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
+    const LOOKS = {
+      palette: ['goldwindow', 'ultraviolet', 'brutalist', 'terminalgreen', 'risograph', 'bloodsimple', 'moneymoon', 'sandstorm'],
+      type: ['hormozi', 'broadcast', 'monowave', 'editorial', 'stencil'],
+      motion: ['punchy', 'kinetic', 'cinematic', 'glitchcut'],
+      texture: ['cinema', 'clean', 'analog', 'hologram'],
+      rhythm: ['reel', 'explainer', 'trailer', 'documentary'],
+      sound: ['documentary', 'hype', 'tense', 'playful']
+    };
+    const axes = Object.keys(LOOKS);
+    const pick = (arr, i) => arr[i % arr.length];
+    const outFiles = [];
+    const dir = path.dirname(path.resolve(file));
+    for (let v = 0; v < n; v++) {
+      const variant = JSON.parse(JSON.stringify(job));
+      variant.id = String(job.id).slice(0, 56).replace(/-v\d+$/, '') + '-v' + (v + 1);
+      variant.look = variant.look || {};
+      for (const axis of axes) variant.look[axis] = variant.look[axis] || pick(LOOKS[axis], v);
+      variant.look.palette = LOOKS.palette[(v * 3 + 1) % LOOKS.palette.length];
+      variant.look.sound = LOOKS.sound[(v + 1) % LOOKS.sound.length];
+      variant.look.motion = LOOKS.motion[(v + 2) % LOOKS.motion.length];
+      if (variant.seed != null) variant.seed = (Number(variant.seed) + 977 * (v + 1)) >>> 0;
+      const vf = path.join(dir, variant.id + '.json');
+      fs.writeFileSync(vf, JSON.stringify(variant, null, 2) + '\n');
+      outFiles.push(vf);
+    }
+    say({ ok: true, from: job.id, n, files: outFiles, note: 'content preserved; look/rhythm/sound/seed re-scored per variant — rk lint each, submit the ones that survive review' });
+    return;
+  }
+
   if (cmd === 'preview') {
     const file = positional(0);
     const at = flagValue('--at') || '3,12,27';

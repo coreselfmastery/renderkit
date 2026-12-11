@@ -96,6 +96,8 @@ jobs:
               console.log("safeFetch guard: 17 IP cases + 6 URL probes blocked");
             })();
           '
+      - name: v12.4 diversity gate — outputs must not converge (mean similarity < 0.55)
+        run: node .github/scripts/diversity-check.js
       - name: Run RenderKit v11 export stability & QA test suite
         working-directory: engine
         run: npm test

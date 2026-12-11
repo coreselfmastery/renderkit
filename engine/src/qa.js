@@ -295,6 +295,27 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
       checks.blackPct = Number((black / frames.length * 100).toFixed(1));
       checks.sampledFrames = frames.length;
 
+      // v12.4: DISTINCTIVENESS axis — the fraction of 0.5s beats whose coarse
+      // visual signature is UNIQUE across the whole video (structure variety).
+      // It is a FLOOR-not-ceiling advisory axis: reported in the QA checks and
+      // the manifest, never a publish blocker, never an auto-picker. Jobs that
+      // repeat the same visual for long stretches score low on purpose.
+      const beatKeys = new Set();
+      let beatCount = 0;
+      for (let i = 0; i < frames.length; i += beatStride) {
+        const px = frames[i].pixels;
+        let key = '';
+        for (let c = 0; c < px.length; c += Math.max(1, Math.floor(px.length / 48))) {
+          key += String.fromCharCode(33 + Math.min(90, Math.round(px[c] * 3)));
+        }
+        beatKeys.add(key);
+        beatCount++;
+      }
+      checks.distinctiveness = Number((beatKeys.size / Math.max(1, beatCount)).toFixed(3));
+      if (checks.distinctiveness < 0.31 && log) {
+        log('qa: distinctiveness ' + checks.distinctiveness.toFixed(2) + ' below the 0.31 advisory floor — the video repeats visuals; more variety per beat would help (advisory only, not a blocker)');
+      }
+
       if (checks.identicalFramesPct > hard.identicalPct) {
         fail('identical consecutive frames ' + checks.identicalFramesPct + '% > ' + hard.identicalPct + '%');
       }
