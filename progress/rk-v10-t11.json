@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-t11",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T08:28:23.070Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 63,
-  "seconds": 993
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T08:28:25.463Z",
+  "note": "publishing public release",
+  "etaSec": 31,
+  "seconds": 995
 }
