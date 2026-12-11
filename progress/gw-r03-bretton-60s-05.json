@@ -2,8 +2,8 @@
   "id": "gw-r03-bretton-60s-05",
   "stage": "compose",
   "percent": 88,
-  "updatedAt": "2026-12-11T13:21:46.544Z",
+  "updatedAt": "2026-12-11T13:21:52.336Z",
   "note": "FFmpeg mix + encode",
-  "etaSec": 42,
-  "seconds": 308
+  "etaSec": 29,
+  "seconds": 212
 }
