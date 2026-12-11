@@ -1,6 +1,6 @@
 {
   "id": "gw-quotes-01-02",
-  "createdAt": "2026-12-11T11:05:41.199Z",
+  "createdAt": "2026-12-11T12:47:03.870Z",
   "output": {
     "kind": "graphic",
     "width": 1080,
@@ -17,14 +17,16 @@
     "align": true,
     "vad": true,
     "autoCaptions": true,
-    "captionStyle": "hormozi-pop"
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
   },
   "captionsStyle": {
     "position": "bottom",
     "size": 0.05,
-    "color": "#ffffff",
     "background": "rgba(0,0,0,0.55)",
-    "style": "hormozi-pop"
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
   },
   "graphic": {
     "slides": 3
