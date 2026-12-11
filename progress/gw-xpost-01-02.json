@@ -1,8 +1,8 @@
 {
   "id": "gw-xpost-01-02",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T12:48:45.023Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "seconds": 2
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T12:48:46.269Z",
+  "note": "graphic still capture (PNG/JPG)",
+  "seconds": 3
 }
