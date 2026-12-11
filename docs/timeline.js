@@ -460,13 +460,21 @@ function buildRuntime() {
     return { op: q, dx: 0, dy: 0, sc: 1 };
   }
 
-  /* -------- kenburns -------- */
+  /* -------- kenburns --------
+   * v9.0.1: tolerate legacy scalar forms {from: 1, to: 1.14} (treated as zoom)
+   * alongside the documented object form {from: {zoom,x,y}, to: {zoom,x,y}} —
+   * scalars previously produced NaN transforms (silently static b-roll). */
+  function kbPt(v, def) {
+    if (typeof v === 'number' && isFinite(v)) return { zoom: v, x: 0, y: 0 };
+    if (v && typeof v === 'object') return { zoom: isFinite(+v.zoom) ? +v.zoom : def.zoom, x: isFinite(+v.x) ? +v.x : 0, y: isFinite(+v.y) ? +v.y : 0 };
+    return { zoom: def.zoom, x: def.x, y: def.y };
+  }
   function kb(tr, t, dur) {
     var k = tr.kenburns;
     if (!k) return { zoom: 1, x: 0, y: 0 };
     var from, to;
     if (k === true) { from = { zoom: 1.0, x: 0, y: 0 }; to = { zoom: 1.12, x: 0.03, y: -0.02 }; }
-    else { from = k.from || { zoom: 1, x: 0, y: 0 }; to = k.to || { zoom: 1.12, x: 0.03, y: -0.02 }; }
+    else { from = kbPt(k.from, { zoom: 1, x: 0, y: 0 }); to = kbPt(k.to, { zoom: 1.12, x: 0.03, y: -0.02 }); }
     var p = clamp01(t / Math.max(0.001, dur));
     var e = easeOut(p);
     return { zoom: lerp(from.zoom, to.zoom, e), x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e) };
