@@ -1,7 +1,8 @@
 {
   "id": "rk-example-hello-gradient",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:56.355Z"
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:16:29.377Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 1
 }
