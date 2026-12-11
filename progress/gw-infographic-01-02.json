@@ -1,7 +1,11 @@
 {
   "id": "gw-infographic-01-02",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48785616162",
-  "updatedAt": "2026-12-11T12:47:15.339Z"
+  "updatedAt": "2026-12-11T12:48:35.896Z",
+  "note": "html job",
+  "durationSeconds": 0.5,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
