@@ -1,9 +1,47 @@
 {
   "id": "gw-r02-100x-chart",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T10:40:49.018Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T10:40:59.584Z",
   "note": "publishing public release",
   "etaSec": 8,
-  "seconds": 256
+  "seconds": 256,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 38,
+      "expectedSeconds": 38,
+      "durationDrift": 0,
+      "sizeBytes": 2833851,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1140,
+      "expectedFrames": 1140,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 38,
+      "audioDuration": 38,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 79.3,
+      "frozenPct": 15,
+      "maxStaticRunSec": 1.17,
+      "blackPct": 0,
+      "sampledFrames": 1140,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
