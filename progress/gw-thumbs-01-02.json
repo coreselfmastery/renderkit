@@ -1,8 +1,9 @@
 {
   "id": "gw-thumbs-01-02",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T11:06:58.500Z",
-  "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:07:01.266Z",
+  "note": "publishing graphic release",
+  "etaSec": 0,
+  "seconds": 6
 }
