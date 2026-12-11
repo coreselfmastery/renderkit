@@ -1,0 +1,13 @@
+{
+  "id": "x-test-farm",
+  "duration": 5,
+  "html": "<p>x</p>",
+  "farm": {
+    "images": [
+      {
+        "id": "a",
+        "prompt": "x"
+      }
+    ]
+  }
+}
