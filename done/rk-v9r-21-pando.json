@@ -1,0 +1,1169 @@
+{
+  "id": "rk-v9r-21-pando",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 11/20 — ONE GIANT · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "ONE GIANT"
+    }
+  },
+  "duration": 16,
+  "seed": 921,
+  "background": "#0d0a04",
+  "script": "In Utah, a forest of forty seven thousand aspen trees turns gold every autumn. But underground, every trunk is connected to a single root system. This is Pando — one tree, cloned for thousands of years, and one of the heaviest living things on Earth. A forest that is one.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "golden aspen grove with thousands of white trunks in autumn light, vertical composition, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 310
+      },
+      {
+        "id": "broll2",
+        "prompt": "glowing underground root network connecting an entire forest beneath the soil, scientific concept art",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 311
+      },
+      {
+        "id": "broll3",
+        "prompt": "a single trembling aspen tree with golden leaves against a dark moody background, cinematic portrait",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 312
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "47,000 TREES · ONE LIVING THING",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "ONE"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#facc15",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "PANDO · ONE ROOT · ONE NAME",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#facc15",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "A FOREST THAT IS ONE",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/kokoro-kokoro-af-heart-in-utah-a-forest-of-forty-seven--0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "In Utah, a forest of forty seven thousand aspen trees turns gold every autumn. But underground, every trunk is connected to a single root system. This is Pando — one tree, cloned for thousands of years, and one of the heaviest living things on Earth. A forest that is one.",
+        "__speechLang": "en",
+        "__duration": 17.557
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-21-pando/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#facc15"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-21-pando.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/golden%20aspen%20grove%20with%20thousands%20of%20white%20trunks%20in%20autumn%20light%2C%20vertical%20composition%2C%20cinematic?width=1080&height=1920&seed=310&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/glowing%20underground%20root%20network%20connecting%20an%20entire%20forest%20beneath%20the%20soil%2C%20scientific%20concept%20art?width=1080&height=1920&seed=311&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/a%20single%20trembling%20aspen%20tree%20with%20golden%20leaves%20against%20a%20dark%20moody%20background%2C%20cinematic%20portrait?width=1080&height=1920&seed=312&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "In",
+      "start": 0.5,
+      "end": 0.62,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "Utah,",
+      "start": 0.741,
+      "end": 1.082,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 1.263,
+      "end": 1.303,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "forest",
+      "start": 1.363,
+      "end": 1.765,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.825,
+      "end": 1.885,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "forty",
+      "start": 1.905,
+      "end": 2.266,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "seven",
+      "start": 2.307,
+      "end": 2.567,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 2.628,
+      "end": 3.009,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "aspen",
+      "start": 3.15,
+      "end": 3.471,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "trees",
+      "start": 3.531,
+      "end": 3.872,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "turns",
+      "start": 3.892,
+      "end": 4.294,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 4.374,
+      "end": 4.655,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 4.695,
+      "end": 5.016,
+      "score": 0.686,
+      "emphasis": false
+    },
+    {
+      "word": "autumn.",
+      "start": 5.117,
+      "end": 5.358,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "But",
+      "start": 5.96,
+      "end": 6.06,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "underground,",
+      "start": 6.14,
+      "end": 6.723,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 7.084,
+      "end": 7.285,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "trunk",
+      "start": 7.345,
+      "end": 7.586,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 7.666,
+      "end": 7.726,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "connected",
+      "start": 7.786,
+      "end": 8.208,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 8.268,
+      "end": 8.368,
+      "score": 0.695,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 8.409,
+      "end": 8.469,
+      "score": 0.33,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 8.609,
+      "end": 8.951,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "root",
+      "start": 8.991,
+      "end": 9.212,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "system.",
+      "start": 9.252,
+      "end": 9.914,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "This",
+      "start": 9.894,
+      "end": 10.417,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 10.497,
+      "end": 10.578,
+      "score": 0.964,
+      "emphasis": false
+    },
+    {
+      "word": "Pando",
+      "start": 10.638,
+      "end": 11.12,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 11.141,
+      "end": 11.462,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 11.482,
+      "end": 11.583,
+      "score": 0.655,
+      "emphasis": false
+    },
+    {
+      "word": "tree,",
+      "start": 11.663,
+      "end": 11.884,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "cloned",
+      "start": 12.307,
+      "end": 12.628,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 12.669,
+      "end": 12.769,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "thousands",
+      "start": 12.809,
+      "end": 13.312,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 13.352,
+      "end": 13.392,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "years,",
+      "start": 13.453,
+      "end": 13.714,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 14.156,
+      "end": 14.217,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 14.297,
+      "end": 14.378,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 14.418,
+      "end": 14.458,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.478,
+      "end": 14.559,
+      "score": 0.522,
+      "emphasis": false
+    },
+    {
+      "word": "heaviest",
+      "start": 14.599,
+      "end": 15.081,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "living",
+      "start": 15.162,
+      "end": 15.423,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "things",
+      "start": 15.504,
+      "end": 15.765,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 15.785,
+      "end": 15.946,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "Earth.",
+      "start": 15.966,
+      "end": 16.227,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 16.871,
+      "end": 16.911,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "forest",
+      "start": 16.971,
+      "end": 17.373,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 17.434,
+      "end": 17.554,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.615,
+      "end": 17.675,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "one.",
+      "start": 17.836,
+      "end": 18.077,
+      "score": 0.886,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.765,
+      "text": "In Utah, a forest",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.5,
+          "end": 0.62,
+          "score": 0.716,
+          "emphasis": false
+        },
+        {
+          "word": "Utah,",
+          "start": 0.741,
+          "end": 1.082,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 1.263,
+          "end": 1.303,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "forest",
+          "start": 1.363,
+          "end": 1.765,
+          "score": 0.821,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.825,
+      "end": 3.009,
+      "text": "of forty seven thousand",
+      "words": [
+        {
+          "word": "of",
+          "start": 1.825,
+          "end": 1.885,
+          "score": 0.727,
+          "emphasis": false
+        },
+        {
+          "word": "forty",
+          "start": 1.905,
+          "end": 2.266,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "seven",
+          "start": 2.307,
+          "end": 2.567,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 2.628,
+          "end": 3.009,
+          "score": 0.876,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.15,
+      "end": 4.655,
+      "text": "aspen trees turns gold",
+      "words": [
+        {
+          "word": "aspen",
+          "start": 3.15,
+          "end": 3.471,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "trees",
+          "start": 3.531,
+          "end": 3.872,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "turns",
+          "start": 3.892,
+          "end": 4.294,
+          "score": 0.808,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 4.374,
+          "end": 4.655,
+          "score": 0.772,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.695,
+      "end": 6.723,
+      "text": "every autumn. But underground,",
+      "words": [
+        {
+          "word": "every",
+          "start": 4.695,
+          "end": 5.016,
+          "score": 0.686,
+          "emphasis": false
+        },
+        {
+          "word": "autumn.",
+          "start": 5.117,
+          "end": 5.358,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "But",
+          "start": 5.96,
+          "end": 6.06,
+          "score": 0.962,
+          "emphasis": false
+        },
+        {
+          "word": "underground,",
+          "start": 6.14,
+          "end": 6.723,
+          "score": 0.862,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.084,
+      "end": 8.208,
+      "text": "every trunk is connected",
+      "words": [
+        {
+          "word": "every",
+          "start": 7.084,
+          "end": 7.285,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "trunk",
+          "start": 7.345,
+          "end": 7.586,
+          "score": 0.875,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 7.666,
+          "end": 7.726,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "connected",
+          "start": 7.786,
+          "end": 8.208,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.268,
+      "end": 9.212,
+      "text": "to a single root",
+      "words": [
+        {
+          "word": "to",
+          "start": 8.268,
+          "end": 8.368,
+          "score": 0.695,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 8.409,
+          "end": 8.469,
+          "score": 0.33,
+          "emphasis": false
+        },
+        {
+          "word": "single",
+          "start": 8.609,
+          "end": 8.951,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "root",
+          "start": 8.991,
+          "end": 9.212,
+          "score": 0.744,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.252,
+      "end": 11.12,
+      "text": "system. This is Pando",
+      "words": [
+        {
+          "word": "system.",
+          "start": 9.252,
+          "end": 9.914,
+          "score": 0.837,
+          "emphasis": false
+        },
+        {
+          "word": "This",
+          "start": 9.894,
+          "end": 10.417,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 10.497,
+          "end": 10.578,
+          "score": 0.964,
+          "emphasis": false
+        },
+        {
+          "word": "Pando",
+          "start": 10.638,
+          "end": 11.12,
+          "score": 0.937,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.141,
+      "end": 12.628,
+      "text": "— one tree, cloned",
+      "words": [
+        {
+          "word": "—",
+          "start": 11.141,
+          "end": 11.462,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 11.482,
+          "end": 11.583,
+          "score": 0.655,
+          "emphasis": false
+        },
+        {
+          "word": "tree,",
+          "start": 11.663,
+          "end": 11.884,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "cloned",
+          "start": 12.307,
+          "end": 12.628,
+          "score": 0.878,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.669,
+      "end": 13.714,
+      "text": "for thousands of years,",
+      "words": [
+        {
+          "word": "for",
+          "start": 12.669,
+          "end": 12.769,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "thousands",
+          "start": 12.809,
+          "end": 13.312,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 13.352,
+          "end": 13.392,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "years,",
+          "start": 13.453,
+          "end": 13.714,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.156,
+      "end": 14.559,
+      "text": "and one of the",
+      "words": [
+        {
+          "word": "and",
+          "start": 14.156,
+          "end": 14.217,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 14.297,
+          "end": 14.378,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 14.418,
+          "end": 14.458,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.478,
+          "end": 14.559,
+          "score": 0.522,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.599,
+      "end": 15.946,
+      "text": "heaviest living things on",
+      "words": [
+        {
+          "word": "heaviest",
+          "start": 14.599,
+          "end": 15.081,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "living",
+          "start": 15.162,
+          "end": 15.423,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "things",
+          "start": 15.504,
+          "end": 15.765,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 15.785,
+          "end": 15.946,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.966,
+      "end": 17.554,
+      "text": "Earth. A forest that",
+      "words": [
+        {
+          "word": "Earth.",
+          "start": 15.966,
+          "end": 16.227,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "A",
+          "start": 16.871,
+          "end": 16.911,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "forest",
+          "start": 16.971,
+          "end": 17.373,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 17.434,
+          "end": 17.554,
+          "score": 0.982,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.615,
+      "end": 18.077,
+      "text": "is one.",
+      "words": [
+        {
+          "word": "is",
+          "start": 17.615,
+          "end": 17.675,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "one.",
+          "start": 17.836,
+          "end": 18.077,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 50,
+    "captionCount": 13,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 402143,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:47:36.706Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-21-pando",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-21-pando",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8683582,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
