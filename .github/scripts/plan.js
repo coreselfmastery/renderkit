@@ -17,7 +17,7 @@ const path = require('path');
 
 const queueDir = path.join(process.cwd(), 'queue');
 const jobIdFilter = (process.env.JOB_ID || '').trim();
-let limit = parseInt(process.env.LIMIT || '100', 10);
+let limit = parseInt(process.env.LIMIT || '50', 10);
 if (!isFinite(limit) || limit < 1) limit = 100;
 limit = Math.min(limit, 100);
 
@@ -153,11 +153,7 @@ async function claimJob(id) {
     process.exit(0);
   }
 
-  const pushFiles = await getCommitQueueFiles();
-  if (pushFiles && pushFiles.length) {
-    const set = new Set(pushFiles);
-    files = files.filter((f) => set.has(f));
-  }
+  // v10.1: sweep ALL pending queue/*.json files on any trigger (push/dispatch/schedule) for maximum parallel batch throughput up to limit
 
   const out = [];
   for (const f of files) {
