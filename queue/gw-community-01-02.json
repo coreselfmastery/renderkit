@@ -1,6 +1,6 @@
 {
   "id": "gw-community-01-02",
-  "createdAt": "2026-12-11T11:05:53.487Z",
+  "createdAt": "2026-12-11T12:47:10.021Z",
   "output": {
     "kind": "graphic",
     "width": 1080,
@@ -22,8 +22,9 @@
   "captionsStyle": {
     "position": "bottom",
     "size": 0.05,
-    "color": "#ffffff",
     "background": "rgba(0,0,0,0.55)",
-    "style": "hormozi-pop"
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
   }
 }
