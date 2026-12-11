@@ -374,18 +374,30 @@ async function runKernel(k, log) {
   }
   let pushed = false;
   let retried = false;
+  let cancels = 0;
   const deadline = Date.now() + k.timeoutMs;
   while (Date.now() < deadline) {
     if (st.status === 'complete') {
       const files = await pullOutput(ref, k.outDir, kOpts);
       return { ok: true, files, seconds: Math.round((Date.now() - t0) / 1000), pushed, ref };
     }
-    if (st.status === 'error' || st.status === 'cancel') {
-      if (retried) return { ok: false, error: 'kernel ' + st.status + ' (after retry)', ref };
+    if (st.status === 'error') {
+      if (retried) return { ok: false, error: 'kernel error (after retry)', ref };
       retried = true;
-      log('farm: kernel ' + ref + ' ' + st.status + ' — re-pushing once (fresh version)');
+      log('farm: kernel ' + ref + ' error — re-pushing once (fresh version)');
       const push2 = await pushWithSessionRetry(k.dir, ref, deadline - Date.now(), log, k.token);
       if (push2 && push2.actualRef && push2.actualRef !== ref) { ref = push2.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
+      pushed = true;
+    } else if (st.status === 'cancel') {
+      // v10: Kaggle PREEMPTS kernels when the account's 2 GPU session slots
+      // are contended (a new push cancels a queued/running kernel). A cancel
+      // is NOT terminal — wait out the session storm and re-push (max 4 tries).
+      cancels = (cancels || 0) + 1;
+      if (cancels > 4 || Date.now() > deadline) return { ok: false, error: 'kernel canceled repeatedly (GPU session contention)', ref };
+      log('farm: kernel ' + ref + ' canceled (GPU session contention) — waiting 90s, then re-push (' + cancels + '/4)');
+      await sleep(90000);
+      const push3 = await pushWithSessionRetry(k.dir, ref, Math.max(deadline - Date.now(), 20 * 60000), log, k.token);
+      if (push3 && push3.actualRef && push3.actualRef !== ref) { ref = push3.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
     } else if (st.status === 'notfound') {
       if (pushed) return { ok: false, error: 'kernel vanished after push', ref };
@@ -515,9 +527,12 @@ async function runFarm(opts) {
   }
 
   // ---- build kernels (v10: one per modality -> up to 4 separate ----------
-  // notebooks per job, image/sfx/bgm/voice, pushed in parallel) ------------
+  // notebooks per job, image/sfx/bgm/voice) -------------------------------
+  // Kaggle free tier allows MAX 2 CONCURRENT GPU SESSIONS per account — the
+  // default pool is 2 (all 4 notebooks still exist; 2 push at a time, the
+  // rest queue behind the pool + pushWithSessionRetry waits out limits).
   const farmCfg = job.farm || {};
-  const parallel = Math.max(1, Math.min(16, Number(farmCfg.parallel) || 4));
+  const parallel = Math.max(1, Math.min(16, Number(farmCfg.parallel) || 2));
   const timeoutOverride = Number(farmCfg.timeoutMinutes);
   const farmRoot = path.join(tmpDir, 'farm');
   fs.mkdirSync(farmRoot, { recursive: true });

@@ -102,54 +102,82 @@ function farmAvailable() {
 
 /* ------------------------------- CLI spawn -------------------------------- */
 
+/* v10: pip installs the kaggle entry-point into $HOME/.local/bin which is
+ * often NOT on PATH inside the Actions runner container (observed: /github/home
+ * — the v9 farm logged "kaggle CLI install failed" and silently fell back to
+ * keyless for every job). The `python3 -m kaggle` module mode is PATH-proof. */
+let _kaggleCmd = null; // null = unknown; ['kaggle'] | ['python3', '-m', 'kaggle']
+function kaggleCmd() {
+  if (_kaggleCmd) return _kaggleCmd;
+  return process.env.RK_KAGGLE_MODULE === '1' ? ['python3', '-m', 'kaggle'] : ['kaggle'];
+}
+
 /** Spawn `kaggle <args>` (CLI auto-installed) with credentials in env. */
 function kaggle(args, opts = {}) {
   return new Promise((resolve) => {
     const env = Object.assign({}, process.env, {
       KAGGLE_USERNAME: process.env.KAGGLE_USERNAME || process.env.RK_KAGGLE_USERNAME || '',
       KAGGLE_KEY: process.env.KAGGLE_KEY || process.env.RK_KAGGLE_KEY || '',
-      KAGGLE_API_TOKEN: process.env.KAGGLE_API_TOKEN || process.env.RK_KAGGLE_API_TOKEN || ''
+      KAGGLE_API_TOKEN: process.env.KAGGLE_API_TOKEN || process.env.RK_KAGGLE_API_TOKEN || '',
+      PIP_CACHE_DIR: '/tmp/rk-pip-cache'
     });
     if (opts.token) env.KAGGLE_API_TOKEN = opts.token;
     if (opts.username && !env.KAGGLE_USERNAME) env.KAGGLE_USERNAME = opts.username;
     if (opts.key && !env.KAGGLE_KEY) env.KAGGLE_KEY = opts.key;
-    execFile('kaggle', args, {
+    const cmd = kaggleCmd();
+    execFile(cmd[0], cmd.slice(1).concat(args), {
       cwd: opts.cwd || process.cwd(),
       env,
       timeout: opts.timeout || 300000,
       maxBuffer: 16 * 1024 * 1024,
       windowsHide: true
     }, (error, stdout, stderr) => {
+      // PATH entry-point missing mid-flight? degrade to module mode once
+      if (error && /ENOENT|not found|spawn/i.test(String(error.message || error)) && cmd[0] === 'kaggle') {
+        _kaggleCmd = ['python3', '-m', 'kaggle'];
+        resolve(kaggle(args, opts));
+        return;
+      }
       resolve({ code: error && error.code ? (typeof error.code === 'number' ? error.code : 1) : 0, ok: !error, stdout: String(stdout || ''), stderr: String(stderr || ''), error: error ? String(error.message || error) : null });
     });
   });
 }
 
-/** Install the kaggle CLI if it is not already on PATH. Idempotent. */
+/** Install the kaggle CLI if it is not already usable. Idempotent.
+ *  v10: probes the `kaggle` entry-point AND the PATH-proof `python3 -m kaggle`
+ *  module mode; pip warnings about HOME cache dirs no longer abort the install
+ *  (exit code is what matters, and --no-cache-dir avoids the warning entirely). */
 async function ensureKaggle(log) {
-  const probe = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
-  if (probe && probe.ok) return true;
+  const probe = async () => {
+    let r = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
+    if (r && r.ok) return true;
+    _kaggleCmd = ['python3', '-m', 'kaggle'];
+    r = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
+    if (r && r.ok) { return true; }
+    _kaggleCmd = ['kaggle'];
+    return false;
+  };
+  if (await probe()) return true;
   const l = log || (() => {});
-  l('farm: installing kaggle CLI (pip3 install kaggle)');
+  l('farm: installing kaggle CLI (pip install kaggle --no-cache-dir)');
+  const pipEnv = Object.assign({}, process.env, { PIP_CACHE_DIR: '/tmp/rk-pip-cache', PIP_DISABLE_PIP_VERSION_CHECK: '1' });
   const inst = await new Promise((resolve) => {
-    execFile('pip3', ['install', '--quiet', '--no-input', 'kaggle'], { timeout: 180000, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
+    execFile('python3', ['-m', 'pip', 'install', '--quiet', '--no-input', '--no-cache-dir', 'kaggle'], { timeout: 240000, maxBuffer: 16 * 1024 * 1024, env: pipEnv }, (error, stdout, stderr) => {
       resolve({ ok: !error, stderr: String(stderr || ''), error: error ? String(error.message || error) : null });
     });
   });
   if (!inst.ok) {
-    // some images map pip differently — try `python3 -m pip`
     const inst2 = await new Promise((resolve) => {
-      execFile('python3', ['-m', 'pip', 'install', '--quiet', '--no-input', 'kaggle'], { timeout: 180000, maxBuffer: 16 * 1024 * 1024 }, (error) => {
-        resolve({ ok: !error, error: error ? String(error.message || error) : null });
+      execFile('pip3', ['install', '--quiet', '--no-input', '--no-cache-dir', 'kaggle'], { timeout: 240000, maxBuffer: 16 * 1024 * 1024, env: pipEnv }, (error, stdout, stderr) => {
+        resolve({ ok: !error, stderr: String(stderr || ''), error: error ? String(error.message || error) : null });
       });
     });
     if (!inst2.ok) {
-      l('farm: kaggle CLI install failed — ' + ((inst.stderr || inst.error || inst2.error || '').slice(0, 200)));
+      l('farm: kaggle CLI install failed — ' + ((inst.stderr || inst.error || inst2.stderr || inst2.error || '').slice(0, 300)));
       return false;
     }
   }
-  const again = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
-  return !!(again && again.ok);
+  return await probe();
 }
 
 /* --------------------------- username resolution --------------------------- */
@@ -267,6 +295,6 @@ function kernelUrl(ref) {
 }
 
 module.exports = {
-  kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, resolveUsername,
+  kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, kaggleCmd, resolveUsername,
   buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };
