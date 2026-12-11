@@ -1,10 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-03",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T15:00:47.832Z",
-  "framesTotal": 1260,
-  "note": "Chromium frame capture",
-  "etaSec": 131,
-  "seconds": 23
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:00:50.402Z",
+  "note": "preflight: page errors — ctx.lineWidth is not a function",
+  "etaSec": 0,
+  "seconds": 26
 }
