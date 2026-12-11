@@ -1,286 +1,77 @@
-# RenderKit v11 — AI-Agent Zero-Install Cloud Video & Graphics Studio (one-fetch)
+# RenderKit v12 — Agent Guide (fast path first)
 
-> AI AGENTS — STOP! DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.
-> Use https://coreselfmastery.github.io/renderkit/ live (forms, Agent console,
-> Brand Kit, Voice Studio, Design tab, or direct queue/<id>.json commits).
-> RenderKit's cloud engine runs Kokoro TTS (54 neural voices), WhisperX,
-> faster-whisper, Silero VAD, Chromium/Playwright, WebGL/Three.js, rembg, and
-> SDXL (Karras 24-step) / Z-Image-Turbo images, MMAudio SFX & ACE-Step v1.5 music
-> on auto-pushed free T4 x2 kernels, plus CPU Kokoro-82M premade voices (54+ voices) (both GPUs, fp16, generated
-> notebooks — never preset). Zero local tools, zero templates, unlimited
-> creative freedom, any duration up to 4 hours, any aspect or custom WxH.
+RenderKit renders creative videos (MP4/WebM/PNG) in GitHub Actions.
+No install, no account, no browser needed. Everything below is callable
+from `curl` + `node` alone.
 
-Base URL: https://coreselfmastery.github.io/renderkit/
-Repo: https://github.com/coreselfmastery/renderkit
-Submit a render: commit queue/<id>.json to the repo (Studio UI preset key or
-relay does it in-browser), or press Render on the live page.
-FINANCE REELS PACK (v11): load finance-reel-30s from the Studio example
-picker (first option), or copy the raw job JSON directly:
-https://raw.githubusercontent.com/coreselfmastery/renderkit/main/examples/finance-reel-30s.json
-(flagship 30s reel, rendered + QA-verified) or
-https://raw.githubusercontent.com/coreselfmastery/renderkit/main/examples/finance-reel-60s-formula.json
-(60s timeline template). Watch it rendered:
-https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v11-finance-reel-30s
-The formula: 0-4s HOOK number ($10/day) · 4-12s SETUP sacrifice -> invest ·
-12-24s ENGINE animated math ($300/mo @ 8%) · 24-40s PAYOFF real FV curve with
-milestone pills (fv = 300*((1+0.08/12)^(12y)-1)/(0.08/12); yr40 ~ $1.05M) ·
-40-52s TWIST ('most quit at year 3') · 52-60s CTA end card + FOLLOW. Rules:
-one idea, every number animated, honest math only (fake numbers get flagged),
-captions <= 6 words/line, sfx on every beat, opaque end card.
+## Live URLs
+- Studio UI:      https://coreselfmastery.github.io/renderkit/
+- Gallery:        https://coreselfmastery.github.io/renderkit/gallery.html
+- Skill cookbook:  https://coreselfmastery.github.io/renderkit/skills.html
+- Job schema:     https://coreselfmastery.github.io/renderkit/schema/renderkit-job.schema.json
+- Job examples:   https://github.com/coreselfmastery/renderkit/tree/main/examples
+- Submit relay:   https://renderkit-relay.coreselfmastery.workers.dev  (no token needed)
+- Live job status: https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/<id>
+- Static indexes:  https://coreselfmastery.github.io/renderkit/done-index.json
+                  https://coreselfmastery.github.io/renderkit/progress-index.json
 
-Result: done/<id>.json + progress/<id>.json (poll) + a public GitHub Release
-with permanent tokenless download URLs.
+## Fast path (no token, ~1 request)
+1. Write a job JSON (see examples/finance-reel-30s.json for a complete reel).
+2. POST it:
+   curl -X POST https://renderkit-relay.coreselfmastery.workers.dev/submit \
+     -H 'Content-Type: application/json' \
+     -d '{"job":{ "id":"my-reel-01", "duration":30, "timeline":{...} }}'
+3. Watch it:  curl https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/my-reel-01
+4. When state=done, the response carries the release download URL.
+Rules: id = [A-Za-z0-9._-]{1,64} · body <= 1.5 MB · html <= 600 KB ·
+10 jobs/hour/IP · anonymous tier may NOT use farm:/gen: assets (GPU quota).
+Same id + same content = same job (idempotent, never re-renders).
 
-# V9 NEURAL SPEECH AI & UNLIMITED CREATIVITY
+## CLI (optional convenience — plain node, zero dependencies)
+node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
+node rk.mjs submit job.json       # POST /submit via the relay
+node rk.mjs watch <id>            # poll /v1/jobs/<id> live: stage, %, ETA
+node rk.mjs get <id>              # print download URL when done
+node rk.mjs doctor                # network + limits check
+Every command accepts --json for machine-readable output.
 
-- KOKORO TTS (54+ neural voices, 9 languages, voice blending, speed control):
-  Put "kokoro:<voiceSpec>:<text>" in audio.vo[].src or timeline vo tracks!
-  * Single voice:     "kokoro:af_heart:Wait until you see this chart."
-  * Blended voice:    "kokoro:af_heart:0.65+am_michael:0.35:Two voices blended."
-  * Speed modifier:   "kokoro:am_adam@1.15:Fast punchy hook."
-  * Multi-speaker:    "kokoro:multi:[af_heart]Line one. [am_michael]Line two."
-  * Studio UI: Voiceover card -> Voice Studio (54 voices across en-us, en-gb, ja,
-    cmn, es, fr, hi, it, pt-br, dual-voice blend slider, audition swatches,
-    console commands /kokoro <voice> <text> and /speech).
-- WHISPERX + FASTER-WHISPER (word-level timestamps & CPU int8 transcription):
-  * Kokoro/TTS scripts auto-align with WhisperX wav2vec2 phoneme alignment ->
-    populates millisecond-exact job.words[] + captions[] + autoSfx word ticks!
-  * Any uploaded VO or video track (track.transcribe: true or job.speech.transcribe:
-    true) is transcribed with faster-whisper CPU int8 + aligned with WhisperX.
-- SILERO VAD (neural speech/silence detection + auto-jumpcut):
-  * Detects exact speechSegments[] and silences[] across VO/audio tracks.
-  * speech.vadCut: true (or { minSilenceMs, padMs }) automatically jump-cuts
-    dead air in VO and remaps word/caption timestamps cleanly.
-  * Inside custom HTML scenes, read:
-      rk.isSpeaking(t)       -> boolean (true during active speech)
-      rk.speechSegmentAt(t)  -> { start, end } | null
-      rk.words()             -> [{ word, start, end, emphasis }]
-      rk.wordsAt(start, end) -> words inside window
-      window.renderkit.audio.speechSegments / .silences
-- UNLOCKED DIMENSIONS, DURATION & ADAPTIVE FILMSTRIPS:
-  * Aspects: 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1 | custom (width x height
-    16..7680 px). No creative walls, no templates required — write raw HTML/CSS/
-    Canvas/WebGL/Three.js/GSAP/D3/SVG OR CapCut-style timeline JSON.
-  * Duration: 0.5s up to 14400s (4 hours). Auto-chunked multi-runner long-form.
-  * speech config block:
-    "speech": {
-      "transcribe": false,      // true = faster-whisper on uploaded VO/video
-      "align": true,            // WhisperX forced word-level timestamps
-      "vad": true,              // Silero VAD speech/silence map
-      "vadCut": false,          // true | { minSilenceMs: 320, padMs: 80 }
-      "model": "base",          // tiny | base | small | medium | large-v3
-      "language": "en",         // auto | en | es | fr | ja | zh | hi | ...
-      "autoCaptions": true,
-      "captionStyle": "hormozi-pop", // hormozi-pop|karaoke-fill|highlight-pill|typewriter|blur-reveal
-      "fitDuration": true,
-      "tailPad": 0.45,
-      "wordsPerCaption": 3
-    }
+## Classic path (your own GitHub PAT, works without the relay)
+Commit queue/<id>.json to main — the Render workflow starts INSTANTLY
+(on.push queue/**, max-parallel 20, auto-chunked long-form fanned out to
+up to 20 runners). Progress is committed to progress/<id>.json at every
+milestone; results publish as GitHub Releases (rk-<id> tags).
 
-# V10.1 KAGGLE GPU FARM (T4 x2 · Premade Voices Only · ai:/gen: · ARMED)
-
-ALREADY ARMED: the committed farm/kaggle.json carries the API token, so ai:/gen:
-sources render on real T4 x2 kernels with ZERO setup — any agent that can commit
-queue/<id>.json gets real GPU renders. Credential ladder: env KAGGLE_API_TOKEN >
-KAGGLE_USERNAME + KAGGLE_KEY > committed farm/kaggle.json > ~/.kaggle/kaggle.json.
-Bypass with env RK_KAGGLE_JSON=0.
-
-Write ai:/gen: sources in a job and RenderKit generates a fresh Kaggle notebook
-from the task (never preset), pre-downloads shared HF weights once in the parent
-process before spawning 2 GPU workers (prevents dual-T4 host RAM OOM), pushes
-via Kaggle API (T4 x2 pinned, private, internet on), polls, and maps outputs
-back automatically. ONE SEPARATE NOTEBOOK PER GPU MODALITY (image / sfx / bgm),
-default parallel=2 (matches Kaggle's 2-GPU session limit — no kernel cancel churn).
-On failure or keyless envs, tasks degrade to keyless fallbacks and ALWAYS render.
-
-- IMAGE — SDXL Base 1.0 (Stability AI, Open RAIL++, ~7 GB fp16) with
-  dpmpp_2m_karras @ 24 steps (~45s/frame, anti-watermark negative prompt + aspect
-  inherited automatically from job.output e.g. 9:16 -> 1080x1920).
-  Z-Image-Turbo is opt-in (model: "zimage-turbo", bf16 + cpu-offload).
-  * assets[].url: "ai:<prompt>"                       -> GPU-rendered image
-  * layers[].src: "ai:<prompt>"                       -> GPU-rendered layer
-  * timeline image track gen: { prompt, w?, h?, negative_prompt?, steps?, guidance?, seed?, engine: "kaggle"|"auto"|"pollinations" }
-  * farm: { parallel?: 2, style?: "editorial film grain,...", negativePrompt?: "...", images: [{ id, prompt, negative_prompt?, w?, h?, steps?, guidance?, seed?, model?: "sdxl"|"zimage-turbo" }] }
-- SFX — MMAudio large_44k_v2 (MIT, CVPR-2025, 44.1 kHz, 18 steps), one process per T4.
-  * audio.sfx[].src: "gen:<prompt>" (+ .seconds 1..20, .steps, .seed, .negative_prompt)
-- BGM — ACE-Step v1.5 turbo (MIT, isolated uv env): instrumental beds or vocal tracks.
-  * audio.bgm[].src: "gen:<prompt>" (+ .seconds 10..600, .bpm, .lyrics, .instrumental default true, .lang)
-- VOICE (PREMADE ONLY — NO CLONING): Kokoro-82M (54+ premade neural voices across
-  9 languages + voice blending + @speed + multi-speaker) runs fast on CPU with
-  WhisperX word alignment — zero GPU session burn.
-
-# V8 CAPABILITIES (CapCut-style visual graphics + zero-queue parallel farm + all-rounder agent)
-- STICKER & GRAPHIC TRACKS (type: "sticker" | "graphic"): 17 crisp built-in
-  SVG/HTML overlay presets that render bit-exact in Studio AND headless Chromium:
-  subscribe | like-bell | badge-live | arrow-up | arrow-right | arrow-curve |
-  lower-third | callout | progress-bar | check-badge | star-burst | sparkle-frame |
-  pill-tag | glass-card | flame | crown | emoji.
-  Fields: { type:"sticker", preset, text, sub, html?, svg?, start, end, z,
-  style:{ x, y, w, h, rotate, accent, color, bg, opacity }, enter, exit, keyframes }.
-- PER-TRACK KEYFRAMES: any visual track accepts keyframes:
-  [{ t (local s), x, y, scale, rotate, opacity, ease:"linear|easeIn|easeOut|easeInOut|spring" }].
-- VIRAL KINETICS, ENTERS, SHAPES & TRANSITIONS:
-  * text.kinetic: hormozi | karaoke | bounce | glitchText | popWords | charSlide | typewriter | wobble | focus | shake | fade
-  * enter.type: + bounceUp | spinIn
-  * shape.shape: + pill | ring (with style.glow, style.border)
-  * transitions[].type: + whip | rgbSplit | blur | circleOpen
-  * vo.fx: "podcast" | "studio" (broadcast EQ/compression in ffmpeg)
-- STUDIO INTERACTIVE STAGE GIZMO: click/drag/resize/rotate elements directly on
-  the Studio preview canvas with 50% X/Y magnetic snap guides, double-click text
-  edit, 16:9 / 9:16 / 1:1 / 4:5 / 3:4 / 2:1 / custom WxH switcher, Viral Drawers & Keyframe pills.
-- ZERO-QUEUE PARALLEL EXECUTION + LIVE ACTIONS HUD:
-  * Committing queue/<id>.json triggers push auto-run immediately with per-run
-    concurrency groups (rk-render-<run_id>, cancel-in-progress: false) — jobs
-    NEVER queue behind or cancel each other.
-  * Push events scope strictly to queue/*.json in that commit + claim atomically
-    via progress/<id>.json; engine.chunked activates from >= 120s.
-- ALL-ROUNDER AGENT PATCH API (rkaction blocks in Agent console):
-  Supports single or multi-block ```rkaction``` arrays:
-  add_track | update_track | delete_track | add_keyframe | add_transition |
-  set_fx | viral_polish | fill | submit | search | video | voice | gen | timeline |
-  thumbs | design | storage | status.
-- ENGINE STABILITY & QA GATE (v8+): fixed runtime setMediaTime multi-video closure
-  race + preview async seek coalescing, weighted motionBlur, --disable-dev-shm-usage,
-  full-duration 4x3 contact sheets, full FFmpeg decode + PTS continuity + A/V sync
-  audit, and publish-blocking QA gate (set output.qaAllowFail: true only to waive).
-
-# V7 CAPABILITIES
-- GRAPHIC JOBS (output.kind: "graphic"): still-image renders — AI thumbnails
-  (1280x720), banners (1920x640), logos (1024x1024 transparent PNG), posts
-  (1080x1080), portrait carousels (1080x1350, graphic.slides 1..10), stories
-  (1080x1920), X headers (1500x500), or custom dimensions.
-- BRAND KIT (GUI + agent): palette, fonts, logo baked into prompts & templates.
-- GALLERY + MOBILE-FIRST UI: aspect-fit players, designed thumbnails, autoplay loops.
-
-# V6 CAPABILITIES (all keyless unless noted)
-- VOICEOVER: "kokoro:..." (v9 neural) AND "tts:<text>" / "tts-<lang>:<text>" (fallback).
-- STOCK FOOTAGE / IMAGES / AUDIO: Wikimedia Commons, Openverse, Picsum, Pollinations
-  AI images, plus keyed Pexels/Pixabay/Unsplash if configured.
-- AI DIRECTOR (built-in): Agent tab talks to keyless Pollinations or custom endpoint.
-- STORAGE: uploads/ in the repo with permanent raw.githubusercontent.com URLs.
-
-# JOB SCHEMA (v9 — full JSON)
-
+## Job format (30-second finance reel skeleton)
 {
-  "id": "my-reel-01",            // ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$
-  "notes": "human title",         // Release name + manifest title
-  "seed": 42,                     // re-render => bit-identical output
-  "duration": 30,                 // seconds | "1:30" | "1m30s" | "2m 30s" (0.5..14400)
-  "background": "#000000",
-  "html": "<!doctype html>...",   // full HTML scene — or use htmlUrl or timeline
-  "htmlUrl": "https://...",
-  "vars": { },                    // exposed as window.renderkit.vars
-
-  "speech": {
-    "transcribe": false,
-    "align": true,
-    "vad": true,
-    "vadCut": false,
-    "model": "base",
-    "language": "en",
-    "autoCaptions": true,
-    "captionStyle": "hormozi-pop",
-    "wordsPerCaption": 3
+  "id": "fin-reel-compound",            // unique
+  "duration": 30,                        // seconds; "auto" fits narration
+  "aspect": "9:16",                      // 9:16 1:1 16:9 4:5
+  "fps": 30,
+  "timeline": {
+    "tracks": [
+      { "type": "bg", "src": "linear-gradient(135deg,#0b0e14,#111a2c)" },
+      { "type": "text", "text": "$1,000 at 8% = $10,062 in 30y", "start": 0, "end": 6,
+        "style": {"fontSize": 64, "bold": true, "color": "#22d3a7"} },
+      { "type": "vo", "src": "kokoro:en-us_001", "script": "Compound interest..." }
+    ]
   },
-
-  "output": {
-    "aspect": "9:16",             // 16:9 | 9:16 | 1:1 | 4:5 | 3:4 | 21:9 | 2:1 | custom
-    "width": 1080, "height": 1920,// custom canvas 16..7680 (overrides aspect)
-    "resolution": "1080p",        // 1080p | 4k
-    "fps": 30,                    // 24 | 30 | 60
-    "format": "mp4",              // mp4 | webm | gif | mov
-    "codec": "hevc",              // hevc (10-bit) | prores | default h264
-    "transparent": false,         // webm => VP9 yuva420p | mov => ProRes 4444
-    "supersample": 2,
-    "subframes": 2,               // 2|3 — shutter-blur motion blur
-    "motionBlur": 4,              // tmix frames (2..16)
-    "draft": false,               // 540p @ 15fps fast preview
-    "lut": "kodak-2383",          // named look or .cube URL
-    "grain": 6,                   // 0..32
-    "chroma": 2,                  // 0..12
-    "loudnorm": true,             // -14 LUFS / -1.5 dBTP
-    "stems": true,                // export .srt + .vtt + audio-mix.wav
-    "thumbnails": { "count": 4, "style": "viral", "title": "TITLE" },
-    "qa": true
-  },
-
-  "audio": {
-    "vo": [
-      { "src": "kokoro:af_heart:0.65+am_michael:0.35@1.05:Hello world.", "start": 0.2, "fx": "podcast" }
-    ],
-    "bgm": [{ "src": "bgm:dark", "start": 0, "volume": 0.28, "fadeIn": 0.3, "fadeOut": 1.2 }],
-    "sfx": [{ "src": "sfx://whoosh-whip", "at": 2.4, "pan": -0.7, "pitch": 1.15 }],
-    "autoSfx": { "src": "sfx:tick", "per": "caption", "volume": 0.16 }, // per:"caption" for >15s; subtle per:"word" (0.14) only on punchy <15s reels
-    "duck": { "enabled": true, "ratio": 8, "threshold": 0.02 }
-  },
-
-  "words": [{ "word": "Hello", "start": 0.2, "end": 0.55, "emphasis": true }],
-  "captions": [{ "start": 0.2, "end": 2.0, "text": "Hello world." }],
-  "captionsStyle": { "style": "hormozi-pop", "position": "bottom", "size": 0.06 },
-
-  "layers": [
-    { "type": "video", "src": "https://stock.mp4", "start": 0, "end": 6,
-      "speed": 1, "blendMode": "screen", "chromaKey": { "color": "green" },
-      "kenBurns": { "preset": "push-in", "scale": 1.2 }, "muted": true }
-  ],
-  "webhook": "https://your-automation/endpoint",
-  "engine": { "workers": 4, "pipe": true, "chunked": 4 }
+  "audio": { "bgm": [{"src": "bgm:dark", "volume": 0.28, "loop": true}],
+             "sfx": [{"src": "sfx:riser", "at": 5.5}] },
+  "captionsStyle": { "position": "bottom", "karaoke": true },
+  "seed": 7
 }
+Read skills.html before styling decisions — it encodes what actually looks
+good (cuts, sfx recipes, caption density, color systems).
 
-# THE PAGE RUNTIME (inside your HTML)
+## What renders well (v12 engine)
+- Text/kinetic captions, karaoke word-highlights, counters, charts
+- Images: stock search (keyless: openverse/picsum/pollinations) or URLs
+- Voiceover: kokoro:<voice> (54+ voices, CPU, keyless) or any audio URL
+- BGM/SFX synthesized keyless: bgm:dark/tense/lofi, sfx:whoosh/riser/impact...
+- Long-form: >=120s auto-chunks to up to 20 parallel runners (~60s/chunk)
+- Graphic stills: output.kind=graphic -> PNG/JPG release
 
-Virtual clock: requestAnimationFrame / setTimeout / Date.now / performance.now
-run deterministically. setTime(t) steps frame-exactly; CSS animations, WAAPI,
-SVG SMIL, <video> elements, Math.random (seeded), and Lottie players scrub
-deterministically.
-
-window.renderkit = {
-  version: "11", job, assets, fps, duration, vars, viewport, time(), setTime(t),
-  speech: { engine, language, wordCount, speechSegments, silences },
-  audio: {
-    energy(t), bass(t), mid(t), high(t), beat(t), beatPulse(t), spectrum(t, band?),
-    beats, downbeats, bpm, silences, speechSegments
-  },
-  sfx: { list: [...], url(name) }
-}
-
-  rk.version ("10.1"), rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
-window.rk (v11 director toolkit):
-  rk.version, rk.time, rk.frame (number) / rk.frameAt() (callable twin), rk.fps, rk.duration
-  rk.clamp(v, lo, hi), rk.lerp(a, b, k), rk.remap(v, a, b, c, d, ease?)
-  rk.seg(t, s, e, ease?), rk.fade(t, s, e, in?, out?), rk.roundRect(ctx, x, y, w, h, r)
-  rk.drawText(ctx, text, x, y, maxW, opts), rk.sentences(), rk.sentenceAt(t)
-  rk.scene([{ id, at|pct|atSentence|atWord, end|dur|endSentence|endWord }], t)
-  rk.sceneBeat(t, count, dur?), rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...)
-  rk.seq(t, s, e), rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
-  rk.preloadAssets(ids?), rk.getAssetImage(idOrUrl)
-  rk.drawMediaCover(ctx, idOrImg, rect, { kenBurns, driftX, driftY, progress, scrim, radius })
-  rk.layoutStage(W, H, { safe, top, padX }) -> { portrait, safe, header, stage, split(r), cards(n) }
-  rk.drawCard(ctx, rect, { bg, border, accent, accentSide, radius, alpha })
-  rk.drawChart(ctx, rect, data, { type: "bars"|"line"|"ring", progress, accent, suffix })
-  rk.drawProgressTrack(ctx, rect, progress, { bg, accent }), rk.drawPill(ctx, x, y, text, opts)
-  rk.transitionOverlay(ctx, W, H, p, "flash"|"wipe"|"fade", opts)
-  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.beatPulse(t), rk.spectrum(t, band?)
-  rk.beatNear(t, w?), rk.silenceAt(t), rk.bpm, rk.isSpeaking(t), rk.speechSegmentAt(t)
-  rk.words(), rk.wordsAt(start, end), rk.activeWord(t), rk.activeCaption(t)
-  rk.bpm (number), rk.beats(), rk.downbeats()   <- v11: top-level music metadata
-rk.ease.* (v11 — STANDARD names first; unknown names warn once and degrade to
-  rk.camera.{handheld,shake,zoomPunch,panTo,letterbox}, rk.shader(fragGLSL)
-  rk.rig.{blink,mouth,mouthStage,headBob,squash}, rk.safeZone('captions'|'tiktok'|'ig'|'yt'), rk.fitText(el)
-
-Baked offline libs (/opt/rk-libs): Three.js r128 + module 0.160, GSAP 3.12.5,
-D3 7.9, Pixi.js 7.4, p5 1.9, Matter.js 0.19, lottie-web, Rough.js, ECharts 5.5,
-OpenType.js, KaTeX, Prism, Mermaid, Preact+HTM, Flubber, Tone.js, tsParticles,
-TopoJSON, Tailwind Play runtime.
-Baked offline assets: /opt/rk-geo, /opt/rk-hdri, /opt/rk-emoji, Noto CJK/Arabic/
-Indic/Thai/Hebrew/Korean/Japanese fonts, 90+ baked studio SFX WAVs, /opt/rk-models
-(Kokoro ONNX + voices bin, Silero VAD, faster-whisper base, WhisperX en align).
-
-# OFFLINE PREFLIGHT (run before committing!)
-  node engine/preflight-job.js queue/<id>.json [--strict] [--browser]
-  Validates schema (incl. duration:"auto"), <script> JS syntax via vm.Script,
-  Canvas2D typos (ctx.lineWidth(...)), sfx:/bgm:/kokoro:/gen: catalogs, and VO cutoff.
-
-# ERROR MODES
-- preflight fails in <3s with page errors / blank frames / dead asset URLs.
-- failed/<id>.json + render.log artifact carry the exact reason.
+## Before you submit
+- node rk.mjs validate job.json   (catches 90% of failures in <1s)
+- durations: every track end <= duration; VO should fit (use "auto")
+- ids: lowercase-with-dashes, never reuse a finished id with new content
