@@ -1,0 +1,1183 @@
+{
+  "id": "rk-v9r-25-seafloor",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 15/20 — UNFINISHED MAP · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "UNFINISHED MAP"
+    }
+  },
+  "duration": 16,
+  "seed": 925,
+  "background": "#05080c",
+  "script": "Humanity has better maps of Mars than of its own ocean floor. Only about a quarter of the sea bed has been mapped in high resolution — and more than eighty percent of the deep ocean has never been explored by humans. The last great map is the one beneath us.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "detailed glowing mars surface map projected in a dark control room, scientific visualization, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 350
+      },
+      {
+        "id": "broll2",
+        "prompt": "oceanographic research vessel trailing sonar waves over a dark deep sea at dusk, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 351
+      },
+      {
+        "id": "broll3",
+        "prompt": "mysterious unexplored deep ocean terrain in near darkness with faint submersible lights, documentary style",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 352
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "WE HAVE MAPPED MARS BETTER",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "MARS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#94a3b8",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ONLY 25% OF THE SEAFLOOR MAPPED",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#94a3b8",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE LAST GREAT MAP IS OUR OWN",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/kokoro-kokoro-af-sky-humanity-has-better-maps-of-mars-t-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_sky",
+        "__script": "Humanity has better maps of Mars than of its own ocean floor. Only about a quarter of the sea bed has been mapped in high resolution — and more than eighty percent of the deep ocean has never been explored by humans. The last great map is the one beneath us.",
+        "__speechLang": "en",
+        "__duration": 15.168
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-25-seafloor/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#94a3b8"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-25-seafloor.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/detailed%20glowing%20mars%20surface%20map%20projected%20in%20a%20dark%20control%20room%2C%20scientific%20visualization%2C%20vertical%20composition?width=1080&height=1920&seed=350&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/oceanographic%20research%20vessel%20trailing%20sonar%20waves%20over%20a%20dark%20deep%20sea%20at%20dusk%2C%20cinematic?width=1080&height=1920&seed=351&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/mysterious%20unexplored%20deep%20ocean%20terrain%20in%20near%20darkness%20with%20faint%20submersible%20lights%2C%20documentary%20style?width=1080&height=1920&seed=352&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Humanity",
+      "start": 0.5,
+      "end": 1.101,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 1.121,
+      "end": 1.302,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "better",
+      "start": 1.362,
+      "end": 1.582,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "maps",
+      "start": 1.643,
+      "end": 1.883,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.943,
+      "end": 1.983,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Mars",
+      "start": 2.063,
+      "end": 2.384,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 2.424,
+      "end": 2.765,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.785,
+      "end": 2.825,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 2.865,
+      "end": 2.965,
+      "score": 0.646,
+      "emphasis": false
+    },
+    {
+      "word": "own",
+      "start": 3.066,
+      "end": 3.186,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 3.346,
+      "end": 3.607,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "floor.",
+      "start": 3.667,
+      "end": 3.948,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "Only",
+      "start": 4.629,
+      "end": 4.85,
+      "score": 0.6,
+      "emphasis": true
+    },
+    {
+      "word": "about",
+      "start": 4.87,
+      "end": 5.11,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 5.13,
+      "end": 5.17,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "quarter",
+      "start": 5.21,
+      "end": 5.451,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 5.491,
+      "end": 5.531,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.551,
+      "end": 5.651,
+      "score": 0.662,
+      "emphasis": false
+    },
+    {
+      "word": "sea",
+      "start": 5.711,
+      "end": 5.892,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "bed",
+      "start": 5.952,
+      "end": 6.172,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 6.313,
+      "end": 6.453,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "been",
+      "start": 6.513,
+      "end": 6.674,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "mapped",
+      "start": 6.734,
+      "end": 7.014,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 7.094,
+      "end": 7.175,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "high",
+      "start": 7.255,
+      "end": 7.475,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "resolution",
+      "start": 7.555,
+      "end": 8.097,
+      "score": 0.922,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 8.117,
+      "end": 8.157,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 8.678,
+      "end": 8.758,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 8.818,
+      "end": 8.939,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 8.979,
+      "end": 9.099,
+      "score": 0.611,
+      "emphasis": false
+    },
+    {
+      "word": "eighty",
+      "start": 9.219,
+      "end": 9.44,
+      "score": 0.766,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 9.5,
+      "end": 9.841,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 9.881,
+      "end": 9.921,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.961,
+      "end": 10.041,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "deep",
+      "start": 10.101,
+      "end": 10.322,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 10.462,
+      "end": 10.722,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 10.943,
+      "end": 11.083,
+      "score": 0.722,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 11.163,
+      "end": 11.384,
+      "score": 0.846,
+      "emphasis": true
+    },
+    {
+      "word": "been",
+      "start": 11.424,
+      "end": 11.564,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "explored",
+      "start": 11.624,
+      "end": 12.065,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 12.126,
+      "end": 12.246,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "humans.",
+      "start": 12.266,
+      "end": 13.268,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 13.248,
+      "end": 13.472,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "last",
+      "start": 13.512,
+      "end": 13.777,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "great",
+      "start": 13.817,
+      "end": 14.041,
+      "score": 0.553,
+      "emphasis": false
+    },
+    {
+      "word": "map",
+      "start": 14.102,
+      "end": 14.326,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.489,
+      "end": 14.57,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.611,
+      "end": 14.692,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 14.773,
+      "end": 14.895,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "beneath",
+      "start": 14.956,
+      "end": 15.261,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "us.",
+      "start": 15.404,
+      "end": 15.688,
+      "score": 0.884,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.883,
+      "text": "Humanity has better maps",
+      "words": [
+        {
+          "word": "Humanity",
+          "start": 0.5,
+          "end": 1.101,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "has",
+          "start": 1.121,
+          "end": 1.302,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "better",
+          "start": 1.362,
+          "end": 1.582,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "maps",
+          "start": 1.643,
+          "end": 1.883,
+          "score": 0.876,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.943,
+      "end": 2.825,
+      "text": "of Mars than of",
+      "words": [
+        {
+          "word": "of",
+          "start": 1.943,
+          "end": 1.983,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "Mars",
+          "start": 2.063,
+          "end": 2.384,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 2.424,
+          "end": 2.765,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.785,
+          "end": 2.825,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.865,
+      "end": 3.948,
+      "text": "its own ocean floor.",
+      "words": [
+        {
+          "word": "its",
+          "start": 2.865,
+          "end": 2.965,
+          "score": 0.646,
+          "emphasis": false
+        },
+        {
+          "word": "own",
+          "start": 3.066,
+          "end": 3.186,
+          "score": 0.875,
+          "emphasis": false
+        },
+        {
+          "word": "ocean",
+          "start": 3.346,
+          "end": 3.607,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "floor.",
+          "start": 3.667,
+          "end": 3.948,
+          "score": 0.906,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.629,
+      "end": 5.451,
+      "text": "Only about a quarter",
+      "words": [
+        {
+          "word": "Only",
+          "start": 4.629,
+          "end": 4.85,
+          "score": 0.6,
+          "emphasis": true
+        },
+        {
+          "word": "about",
+          "start": 4.87,
+          "end": 5.11,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 5.13,
+          "end": 5.17,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "quarter",
+          "start": 5.21,
+          "end": 5.451,
+          "score": 0.756,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.491,
+      "end": 6.172,
+      "text": "of the sea bed",
+      "words": [
+        {
+          "word": "of",
+          "start": 5.491,
+          "end": 5.531,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 5.551,
+          "end": 5.651,
+          "score": 0.662,
+          "emphasis": false
+        },
+        {
+          "word": "sea",
+          "start": 5.711,
+          "end": 5.892,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "bed",
+          "start": 5.952,
+          "end": 6.172,
+          "score": 0.985,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.313,
+      "end": 7.175,
+      "text": "has been mapped in",
+      "words": [
+        {
+          "word": "has",
+          "start": 6.313,
+          "end": 6.453,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "been",
+          "start": 6.513,
+          "end": 6.674,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "mapped",
+          "start": 6.734,
+          "end": 7.014,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 7.094,
+          "end": 7.175,
+          "score": 0.956,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.255,
+      "end": 8.758,
+      "text": "high resolution — and",
+      "words": [
+        {
+          "word": "high",
+          "start": 7.255,
+          "end": 7.475,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "resolution",
+          "start": 7.555,
+          "end": 8.097,
+          "score": 0.922,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 8.117,
+          "end": 8.157,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 8.678,
+          "end": 8.758,
+          "score": 0.991,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.818,
+      "end": 9.841,
+      "text": "more than eighty percent",
+      "words": [
+        {
+          "word": "more",
+          "start": 8.818,
+          "end": 8.939,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 8.979,
+          "end": 9.099,
+          "score": 0.611,
+          "emphasis": false
+        },
+        {
+          "word": "eighty",
+          "start": 9.219,
+          "end": 9.44,
+          "score": 0.766,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 9.5,
+          "end": 9.841,
+          "score": 0.856,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.881,
+      "end": 10.722,
+      "text": "of the deep ocean",
+      "words": [
+        {
+          "word": "of",
+          "start": 9.881,
+          "end": 9.921,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.961,
+          "end": 10.041,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "deep",
+          "start": 10.101,
+          "end": 10.322,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "ocean",
+          "start": 10.462,
+          "end": 10.722,
+          "score": 0.814,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.943,
+      "end": 12.065,
+      "text": "has never been explored",
+      "words": [
+        {
+          "word": "has",
+          "start": 10.943,
+          "end": 11.083,
+          "score": 0.722,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 11.163,
+          "end": 11.384,
+          "score": 0.846,
+          "emphasis": true
+        },
+        {
+          "word": "been",
+          "start": 11.424,
+          "end": 11.564,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "explored",
+          "start": 11.624,
+          "end": 12.065,
+          "score": 0.746,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.126,
+      "end": 13.777,
+      "text": "by humans. The last",
+      "words": [
+        {
+          "word": "by",
+          "start": 12.126,
+          "end": 12.246,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "humans.",
+          "start": 12.266,
+          "end": 13.268,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 13.248,
+          "end": 13.472,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "last",
+          "start": 13.512,
+          "end": 13.777,
+          "score": 0.863,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.817,
+      "end": 14.692,
+      "text": "great map is the",
+      "words": [
+        {
+          "word": "great",
+          "start": 13.817,
+          "end": 14.041,
+          "score": 0.553,
+          "emphasis": false
+        },
+        {
+          "word": "map",
+          "start": 14.102,
+          "end": 14.326,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.489,
+          "end": 14.57,
+          "score": 0.913,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.611,
+          "end": 14.692,
+          "score": 0.845,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.773,
+      "end": 15.688,
+      "text": "one beneath us.",
+      "words": [
+        {
+          "word": "one",
+          "start": 14.773,
+          "end": 14.895,
+          "score": 0.967,
+          "emphasis": false
+        },
+        {
+          "word": "beneath",
+          "start": 14.956,
+          "end": 15.261,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "us.",
+          "start": 15.404,
+          "end": 15.688,
+          "score": 0.884,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 51,
+    "captionCount": 13,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 269379,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:47:31.458Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-25-seafloor",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-25-seafloor",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 6965365,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.8,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
