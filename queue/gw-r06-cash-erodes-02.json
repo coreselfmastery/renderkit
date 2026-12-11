@@ -1,6 +1,6 @@
 {
   "id": "gw-r06-cash-erodes-02",
-  "createdAt": "2026-12-11T11:13:13.893Z",
+  "createdAt": "2026-12-11T11:16:14.910Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -20,7 +20,7 @@
   },
   "settleMs": 500,
   "script": "If you'd put one hundred dollars in a drawer in 1971, what's it worth now? Nominal answer — one hundred dollars. Real answer — about twelve dollars of 1971 buying power. To feel the same as one hundred dollars in 1971, you'd need eight hundred thirty-three dollars today. That's 733 percent of cumulative inflation — the quiet tax of holding cash for decades. Cash is a tool for spending and short-term saving — not a time machine. Inflation compounds. So should your knowledge. Follow The Ledger.",
-  "notes": "Ledger R6 — The $100 That Became $833 · THE LEDGER (v2 — lifted layout clear of captions)",
+  "notes": "Ledger R6 — The $100 That Became $833 · THE LEDGER (v2 — lifted layout + valid sfx)",
   "audio": {
     "vo": [
       {
@@ -71,7 +71,7 @@
         "volume": 0.45
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 32,
         "volume": 0.55
       }
@@ -106,7 +106,5 @@
     "opacity": 0.4,
     "margin": 0.03,
     "text": "THE LEDGER"
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-11T11:14:56.171Z"
+  }
 }
