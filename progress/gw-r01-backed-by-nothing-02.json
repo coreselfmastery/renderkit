@@ -1,7 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-02",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48771471663",
-  "updatedAt": "2026-12-11T11:16:11.876Z"
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T11:17:35.099Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 322,
+  "seconds": 13
 }
