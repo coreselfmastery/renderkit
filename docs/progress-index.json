@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:50:14.118Z",
+  "generatedAt": "2026-12-11T21:27:16.148Z",
   "count": 500,
   "files": [
     {
@@ -2092,6 +2092,26 @@
       }
     },
     {
+      "name": "rk-bench-100min-v2",
+      "sha": "e445a6c11aebd10df2a4300812f99eec7ad2dc18",
+      "meta": {
+        "id": "rk-bench-100min-v2",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T21:25:45.872Z",
+        "note": "re-encoding to fit the 1.5 GB release cap (1676 kbps)",
+        "etaSec": 62,
+        "seconds": 555,
+        "runId": "48869749768",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v2"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -5852,17 +5872,6 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
-      }
-    },
-    {
-      "name": "x-probe-farm-gate-do-not-render",
-      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
-      "meta": {
-        "id": "x-probe-farm-gate-do-not-render",
-        "stage": "claimed",
-        "percent": 2,
-        "runId": "48846222898",
-        "updatedAt": "2026-12-11T18:26:43.843Z"
       }
     },
     {
@@ -7955,6 +7964,26 @@
       }
     },
     {
+      "name": "rk-bench-100min-v2",
+      "sha": "e445a6c11aebd10df2a4300812f99eec7ad2dc18",
+      "meta": {
+        "id": "rk-bench-100min-v2",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T21:25:45.872Z",
+        "note": "re-encoding to fit the 1.5 GB release cap (1676 kbps)",
+        "etaSec": 62,
+        "seconds": 555,
+        "runId": "48869749768",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v2"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -11715,17 +11744,6 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
-      }
-    },
-    {
-      "name": "x-probe-farm-gate-do-not-render",
-      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
-      "meta": {
-        "id": "x-probe-farm-gate-do-not-render",
-        "stage": "claimed",
-        "percent": 2,
-        "runId": "48846222898",
-        "updatedAt": "2026-12-11T18:26:43.843Z"
       }
     },
     {
@@ -13818,6 +13836,26 @@
       }
     },
     {
+      "name": "rk-bench-100min-v2",
+      "sha": "e445a6c11aebd10df2a4300812f99eec7ad2dc18",
+      "meta": {
+        "id": "rk-bench-100min-v2",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T21:25:45.872Z",
+        "note": "re-encoding to fit the 1.5 GB release cap (1676 kbps)",
+        "etaSec": 62,
+        "seconds": 555,
+        "runId": "48869749768",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v2/rk-bench-100min-v2-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v2"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -17578,17 +17616,6 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
-      }
-    },
-    {
-      "name": "x-probe-farm-gate-do-not-render",
-      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
-      "meta": {
-        "id": "x-probe-farm-gate-do-not-render",
-        "stage": "claimed",
-        "percent": 2,
-        "runId": "48846222898",
-        "updatedAt": "2026-12-11T18:26:43.843Z"
       }
     },
     {
