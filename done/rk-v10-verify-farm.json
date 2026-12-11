@@ -1,0 +1,675 @@
+{
+  "id": "rk-v10-verify-farm",
+  "notes": "v10 end-to-end verification: fixed dual-GPU SDXL + MMAudio + ACE-Step + Kokoro/WhisperX + rk.scene()",
+  "duration": 16.9,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "loudnorm": true,
+    "qa": true,
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RENDERKIT V10 VERIFIED"
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "fitDuration": true,
+    "tailPad": 0.6,
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.058
+  },
+  "assets": [
+    {
+      "id": "scene1",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/farm/out-rk-rk-v10-verify-farm-i0-353f86/scene1.png"
+    },
+    {
+      "id": "scene2",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/farm/out-rk-rk-v10-verify-farm-i0-353f86/scene2.png"
+    }
+  ],
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/kokoro-kokoro-bm-george-0-55-am-michael-0-45-1-02-rende-0.wav",
+        "start": 0.35,
+        "fx": "podcast",
+        "__kokoro": true,
+        "__voice": "bm_george:0.55+am_michael:0.45",
+        "__script": "RenderKit separates every GPU modality into parallel cloud notebooks. Scenes automatically lock to spoken WhisperX sentences and exact audio duration. Clean creative code, mastered and verified automatically.",
+        "__speechLang": "en",
+        "__duration": 15.915
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/farm/out-rk-rk-v10-verify-farm-b0-078cd4/bgmf2.flac",
+        "start": 0,
+        "volume": 0.28,
+        "fadeIn": 0.4,
+        "fadeOut": 1
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/farm/out-rk-rk-v10-verify-farm-s0-31590c/sfxf1.flac",
+        "at": 0.2,
+        "volume": 0.72
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 1,
+        "volume": 0.42,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/sfx-sfx-impact.wav",
+        "atSentence": 2,
+        "volume": 0.48,
+        "__synth": "impact"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-verify-farm/.media/sfx-sfx-tick.wav",
+      "per": "caption",
+      "volume": 0.14,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-11T12:09:40.728Z",
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-verify-farm.json",
+  "__farm": {
+    "ran": true,
+    "usedKaggle": true,
+    "kernels": [
+      {
+        "modality": "image",
+        "ref": "corethrive/rk-rk-v10-verify-farm-i0-353f86",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v10-verify-farm-i0-353f86",
+        "ok": true,
+        "outputs": 6,
+        "seconds": 214
+      },
+      {
+        "modality": "sfx",
+        "ref": "corethrive/rk-rk-v10-verify-farm-s0-31590c",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v10-verify-farm-s0-31590c",
+        "ok": true,
+        "outputs": 3,
+        "seconds": 588
+      },
+      {
+        "modality": "bgm",
+        "ref": "corethrive/rk-rk-v10-verify-farm-b0-078cd4",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v10-verify-farm-b0-078cd4",
+        "ok": true,
+        "outputs": 4,
+        "seconds": 1036
+      }
+    ],
+    "outputs": [
+      {
+        "id": "scene1",
+        "file": "scene1.png"
+      },
+      {
+        "id": "scene2",
+        "file": "scene2.png"
+      },
+      {
+        "id": "sfxf1",
+        "file": "sfxf1.flac"
+      },
+      {
+        "id": "bgmf2",
+        "file": "bgmf2.flac"
+      }
+    ],
+    "fallbacks": [],
+    "parallel": 2,
+    "seconds": 1250
+  },
+  "words": [
+    {
+      "word": "RenderKit",
+      "start": 0.35,
+      "end": 1.011,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "separates",
+      "start": 1.212,
+      "end": 1.673,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 1.873,
+      "end": 2.074,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "GPU",
+      "start": 2.154,
+      "end": 2.755,
+      "score": 0.821,
+      "emphasis": true
+    },
+    {
+      "word": "modality",
+      "start": 2.795,
+      "end": 3.437,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 3.818,
+      "end": 3.978,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "parallel",
+      "start": 4.078,
+      "end": 4.559,
+      "score": 0.698,
+      "emphasis": false
+    },
+    {
+      "word": "cloud",
+      "start": 4.639,
+      "end": 4.98,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "notebooks.",
+      "start": 5.04,
+      "end": 5.521,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "Scenes",
+      "start": 6.183,
+      "end": 6.524,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "automatically",
+      "start": 6.724,
+      "end": 7.325,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "lock",
+      "start": 7.385,
+      "end": 7.586,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 7.626,
+      "end": 7.706,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "spoken",
+      "start": 7.766,
+      "end": 8.187,
+      "score": 0.801,
+      "emphasis": false
+    },
+    {
+      "word": "WhisperX",
+      "start": 8.267,
+      "end": 8.849,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "sentences",
+      "start": 8.889,
+      "end": 9.45,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 9.49,
+      "end": 10.011,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "exact",
+      "start": 10.071,
+      "end": 10.472,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "audio",
+      "start": 10.633,
+      "end": 10.993,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "duration.",
+      "start": 11.054,
+      "end": 11.675,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "Clean",
+      "start": 12.316,
+      "end": 12.597,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "creative",
+      "start": 12.677,
+      "end": 13.118,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "code,",
+      "start": 13.198,
+      "end": 13.579,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "mastered",
+      "start": 14,
+      "end": 14.461,
+      "score": 0.623,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 14.601,
+      "end": 14.702,
+      "score": 0.67,
+      "emphasis": false
+    },
+    {
+      "word": "verified",
+      "start": 14.742,
+      "end": 15.323,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "automatically.",
+      "start": 15.363,
+      "end": 16.285,
+      "score": 0.798,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.074,
+      "text": "RenderKit separates every",
+      "words": [
+        {
+          "word": "RenderKit",
+          "start": 0.35,
+          "end": 1.011,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "separates",
+          "start": 1.212,
+          "end": 1.673,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 1.873,
+          "end": 2.074,
+          "score": 0.889,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.154,
+      "end": 3.437,
+      "text": "GPU modality",
+      "words": [
+        {
+          "word": "GPU",
+          "start": 2.154,
+          "end": 2.755,
+          "score": 0.821,
+          "emphasis": true
+        },
+        {
+          "word": "modality",
+          "start": 2.795,
+          "end": 3.437,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.818,
+      "end": 4.98,
+      "text": "into parallel cloud",
+      "words": [
+        {
+          "word": "into",
+          "start": 3.818,
+          "end": 3.978,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "parallel",
+          "start": 4.078,
+          "end": 4.559,
+          "score": 0.698,
+          "emphasis": false
+        },
+        {
+          "word": "cloud",
+          "start": 4.639,
+          "end": 4.98,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.04,
+      "end": 5.521,
+      "text": "notebooks.",
+      "words": [
+        {
+          "word": "notebooks.",
+          "start": 5.04,
+          "end": 5.521,
+          "score": 0.814,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.183,
+      "end": 7.586,
+      "text": "Scenes automatically lock",
+      "words": [
+        {
+          "word": "Scenes",
+          "start": 6.183,
+          "end": 6.524,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "automatically",
+          "start": 6.724,
+          "end": 7.325,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "lock",
+          "start": 7.385,
+          "end": 7.586,
+          "score": 0.787,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.626,
+      "end": 8.849,
+      "text": "to spoken WhisperX",
+      "words": [
+        {
+          "word": "to",
+          "start": 7.626,
+          "end": 7.706,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "spoken",
+          "start": 7.766,
+          "end": 8.187,
+          "score": 0.801,
+          "emphasis": false
+        },
+        {
+          "word": "WhisperX",
+          "start": 8.267,
+          "end": 8.849,
+          "score": 0.85,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.889,
+      "end": 10.472,
+      "text": "sentences and exact",
+      "words": [
+        {
+          "word": "sentences",
+          "start": 8.889,
+          "end": 9.45,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 9.49,
+          "end": 10.011,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "exact",
+          "start": 10.071,
+          "end": 10.472,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.633,
+      "end": 11.675,
+      "text": "audio duration.",
+      "words": [
+        {
+          "word": "audio",
+          "start": 10.633,
+          "end": 10.993,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "duration.",
+          "start": 11.054,
+          "end": 11.675,
+          "score": 0.86,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.316,
+      "end": 13.579,
+      "text": "Clean creative code,",
+      "words": [
+        {
+          "word": "Clean",
+          "start": 12.316,
+          "end": 12.597,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "creative",
+          "start": 12.677,
+          "end": 13.118,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "code,",
+          "start": 13.198,
+          "end": 13.579,
+          "score": 0.935,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14,
+      "end": 15.323,
+      "text": "mastered and verified",
+      "words": [
+        {
+          "word": "mastered",
+          "start": 14,
+          "end": 14.461,
+          "score": 0.623,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 14.601,
+          "end": 14.702,
+          "score": 0.67,
+          "emphasis": false
+        },
+        {
+          "word": "verified",
+          "start": 14.742,
+          "end": 15.323,
+          "score": 0.839,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.363,
+      "end": 16.285,
+      "text": "automatically.",
+      "words": [
+        {
+          "word": "automatically.",
+          "start": 15.363,
+          "end": 16.285,
+          "score": 0.798,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 27,
+    "captionCount": 11,
+    "voEnd": 16.285,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 6612,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:39:13.911Z",
+  "runId": 48790025290,
+  "release": {
+    "tag": "rk-rk-v10-verify-farm",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-verify-farm",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16.9,
+      "expectedSeconds": 16.9,
+      "durationDrift": 0,
+      "sizeBytes": 2525521,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 507,
+      "expectedFrames": 507,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16.9,
+      "audioDuration": 16.9,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5.1,
+      "frozenPct": 0.4,
+      "maxStaticRunSec": 0.07,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 507,
+      "audioPeakDb": -1.550591,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}

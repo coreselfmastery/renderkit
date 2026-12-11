@@ -141,6 +141,54 @@ function compileTimeline(job, ctx) {
     if (capPos === 'top' && rawY >= 0.05 && rawY <= 0.22) return 0.25;
     return rawY;
   }
+  const resolvedYMap = new Map();
+  (function resolveConcurrentOverlaps() {
+    const placed = [];
+    const capBottomLimit = (hasCaptions && capPos === 'bottom') ? 0.70 : 0.90;
+    const capTopLimit = (hasCaptions && capPos === 'top') ? 0.22 : 0.10;
+    (tl.tracks || []).forEach((tr, i) => {
+      if (!tr || typeof tr !== 'object') return;
+      const type = tr.type;
+      if (type !== 'text' && type !== 'counter' && type !== 'sticker' && type !== 'graphic') return;
+      const s = tr.style || {};
+      if (tr.allowOverlap || tr.allowCaptionOverlap || (Array.isArray(tr.keyframes) && tr.keyframes.length)) return;
+      if ((type === 'sticker' || type === 'graphic') && (tr.preset === 'progress-bar' || tr.preset === 'sparkle-frame')) return;
+      const start = num(tr.start, 0);
+      const end = num(tr.end, start + 3);
+      const x = num(s.x, 0.5);
+      let y = safePosY(num(s.y, 0.5), tr);
+      if (y <= 0.08 && (type === 'sticker' || type === 'graphic')) return;
+      let halfH = 0.06;
+      if (type === 'text') {
+        const size = num(s.size, 8);
+        const w = Math.max(0.2, num(s.w, 0.86));
+        const len = String(tr.text || '').length;
+        const estLines = Math.max(1, Math.min(4, Math.ceil((len * size * 0.0058) / w)));
+        halfH = Math.min(0.20, Math.max(0.05, estLines * size * 0.0075));
+      } else if (type === 'counter') {
+        halfH = Math.min(0.14, Math.max(0.05, num(s.size, 10) * 0.008));
+      } else {
+        halfH = (s.h != null ? num(s.h, 0.12) : 0.11) * 0.5;
+      }
+      if (hasCaptions && capPos === 'bottom' && num(s.y, 0.5) < 0.65 && y + halfH > capBottomLimit) {
+        y = Math.max(capTopLimit + halfH, capBottomLimit - halfH);
+      }
+      for (const prev of placed) {
+        const ov = Math.min(end, prev.end) - Math.max(start, prev.start);
+        if (ov <= 0.15) continue;
+        if (Math.abs(x - prev.x) >= 0.35) continue;
+        const minGap = halfH + prev.halfH + 0.025;
+        if (Math.abs(y - prev.y) < minGap) {
+          const below = prev.y + minGap;
+          const above = prev.y - minGap;
+          if (below + halfH <= capBottomLimit) y = below;
+          else if (above - halfH >= capTopLimit) y = above;
+        }
+      }
+      resolvedYMap.set(i, y);
+      placed.push({ start, end, x, y, halfH });
+    });
+  })();
 
   const cssParts = [];
   const bodyParts = [];
@@ -220,7 +268,7 @@ function compileTimeline(job, ctx) {
       const color = css(s.color, '#ffffff');
       const align = css(s.align, 'center');
       const valign = css(s.valign, 'middle');
-      const x = num(s.x, 0.5), y = safePosY(num(s.y, 0.5), tr);
+      const x = num(s.x, 0.5), y = resolvedYMap.has(i) ? resolvedYMap.get(i) : safePosY(num(s.y, 0.5), tr);
       const w = num(s.w, 0.86);
       const lh = num(s.lineHeight, 1.08);
       const caps = s.caps !== false;
@@ -230,7 +278,7 @@ function compileTimeline(job, ctx) {
       const stroke = s.stroke ? ('-webkit-text-stroke:' + (num(s.strokeWidth, 0.35)) + 'rem ' + css(s.stroke, '#000') + ';paint-order:stroke fill;') : '';
       const rotT = num(s.rotate, 0);
       const glowT = s.glow ? ('filter:drop-shadow(0 0 ' + num(s.glowSize, 1.8) + 'rem ' + css(s.glow, color) + ');') : '';
-      const shadow = s.shadow !== false ? ('text-shadow:' + (typeof s.shadow === 'string' ? s.shadow : '0 0.35rem 1.4rem rgba(0,0,0,0.88),0 0.1rem 0.25rem rgba(0,0,0,0.95)') + ';') : '';
+      const shadow = s.shadow !== false ? ('text-shadow:' + (typeof s.shadow === 'string' ? s.shadow : '0 0.3rem 1.4rem rgba(0,0,0,0.92),0 0.08rem 0.35rem rgba(0,0,0,0.98)') + ';') : '';
       const bgst = s.bg ? ('background:' + s.bg + ';padding:0.3em 0.55em;border-radius:0.18em;') : '';
       cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';word-break:normal;overflow-wrap:break-word;text-wrap:balance;' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}' +
         // v11 (C2 fix): segments flow INLINE inside a .rk-line wrapper — the old column-flex
@@ -269,7 +317,7 @@ function compileTimeline(job, ctx) {
       const fam = css(s.family, 'Archivo Black, Arial Black, Arial, sans-serif');
       const size = num(s.size, 10);
       const color = css(s.color, '#ffd54a');
-      const x = num(s.x, 0.5), y = safePosY(num(s.y, 0.5), tr);
+      const x = num(s.x, 0.5), y = resolvedYMap.has(i) ? resolvedYMap.get(i) : safePosY(num(s.y, 0.5), tr);
       const rot = num(s.rotate, 0);
       const z = num(tr.z, 0);
       const cls = 'rkc rkc-' + key;
@@ -278,7 +326,7 @@ function compileTimeline(job, ctx) {
       runners.push({ key, type: 'counter', tr, start, end, z });
     } else if (type === 'sticker' || type === 'graphic') {
       const s = tr.style || {};
-      const x = num(s.x, 0.5), y = num(s.y, 0.5);
+      const x = num(s.x, 0.5), y = resolvedYMap.has(i) ? resolvedYMap.get(i) : num(s.y, 0.5);
       const w = num(s.w, 0.28);
       const h = s.h != null ? num(s.h, 0.14) : null;
       const rot = num(s.rotate, 0);
@@ -955,7 +1003,7 @@ function buildRuntime() {
           var hold = Number(tr.hold != null ? tr.hold : 0.22);
           var cur = (wt && wt.length === nodes.length) ? speechIdx : Math.floor(Math.max(0, tIn) / Math.max(0.05, stag + hold));
           var isCur = cur >= 0 && (i === Math.min(cur, nodes.length - 1));
-          segOp = cur < 0 ? 0 : (isCur ? 1 : 0.26);
+          segOp = cur < 0 ? 0 : (isCur ? 1 : 0.62);
           sc = isCur ? 1.02 : 0.99;
           if (cur >= 0 && i > cur) segOp = 0; // words ahead not shown yet
           break;

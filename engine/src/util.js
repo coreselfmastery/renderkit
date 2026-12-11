@@ -199,7 +199,7 @@ async function fetchWithRetry(url, opts = {}) {
   throw lastErr || new Error('fetch failed: ' + String(url).slice(0, 140));
 }
 
-const POLLINATIONS_RE = /^https?:\/\/(?:image|gen)\.pollinations\.ai\//i;
+const POLLINATIONS_RE = /^https?:\/\/(?:[a-z0-9-]+\.)*pollinations\.ai\//i;
 function isPollinationsUrl(u) { return POLLINATIONS_RE.test(String(u || '')); }
 function isAutoDuration(v) { return typeof v === 'string' && v.trim().toLowerCase() === 'auto'; }
 

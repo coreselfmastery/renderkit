@@ -1,0 +1,51 @@
+{
+  "id": "gw-r03-bretton-60s-04",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T12:52:26.192Z",
+  "note": "publishing public release",
+  "etaSec": 7,
+  "seconds": 231,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-04",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 45,
+      "expectedSeconds": 45,
+      "durationDrift": 0,
+      "sizeBytes": 2043186,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1350,
+      "expectedFrames": 1350,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 45,
+      "audioDuration": 45,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 80.9,
+      "frozenPct": 21.1,
+      "maxStaticRunSec": 5.43,
+      "sceneStaticPct": 76.1,
+      "maxSceneStaticRunSec": 2.47,
+      "blackPct": 0,
+      "sampledFrames": 1350,
+      "audioPeakDb": -1.407784,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}

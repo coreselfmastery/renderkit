@@ -2,8 +2,10 @@
   "id": "rk-example-hello-gradient",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T10:35:18.650Z",
-  "note": "screenshot failed at frame 2: page.screenshot: Timeout 90000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
-  "etaSec": 0,
-  "seconds": 303
+  "updatedAt": "2026-12-11T14:26:42.250Z",
+  "framesDone": 1,
+  "framesTotal": 180,
+  "minutesRendered": 0.01,
+  "etaSec": 222,
+  "seconds": 39
 }

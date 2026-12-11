@@ -1,0 +1,45 @@
+{
+  "id": "gw-xpost-01-02",
+  "createdAt": "2026-12-11T12:47:13.084Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1500,
+    "height": 500,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger X header post (v2 — fixed positioning/labels)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "background": "rgba(0,0,0,0.55)",
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-xpost-01-02.json",
+  "htmlOmitted": true,
+  "htmlBytes": 3814,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T12:48:52.049Z",
+  "runId": 48785648378,
+  "release": {
+    "tag": "rk-gw-xpost-01-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-xpost-01-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-xpost-01-02/gw-xpost-01-02.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-xpost-01-02/gw-xpost-01-02.png"
+  ]
+}

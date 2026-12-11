@@ -1,0 +1,142 @@
+{
+  "id": "rk-v101-showcase-1min",
+  "createdAt": "2026-12-11T12:30:00.000Z",
+  "notes": "v10.1 1-minute Code-to-Motion vertical showcase: exponential compounding curves, premade Kokoro blend VO, WhisperX captions, and aspect-locked SDXL scenes",
+  "duration": "auto",
+  "seed": 101,
+  "background": "#060911",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "loudnorm": true,
+    "stems": true,
+    "qa": true,
+    "thumbnails": {
+      "count": 4,
+      "style": "viral",
+      "title": "1.01^365 = 37.78x"
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "fitDuration": true,
+    "tailPad": 0.75,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.044,
+    "background": "rgba(6,8,14,0.78)"
+  },
+  "farm": {
+    "engine": "kaggle",
+    "parallel": 2,
+    "style": "35mm editorial film photography, high contrast directional light, deep obsidian shadows, fine film grain",
+    "negativePrompt": "watermark, text, logo, signature, blurry, cartoon, low resolution"
+  },
+  "assets": [
+    {
+      "id": "desk_late",
+      "kind": "image",
+      "url": "ai:overhead shot of mechanical brass stopwatch beside black coffee mug and open grid notebook on dark slate desk, warm directional desk lamp light"
+    },
+    {
+      "id": "precision_gears",
+      "kind": "image",
+      "url": "ai:macro photograph of interlocking matte steel and brass clockwork watch gears, shallow depth of field, moody obsidian studio shadows"
+    },
+    {
+      "id": "sprint_track",
+      "kind": "image",
+      "url": "ai:aerial straight-down photograph of dark charcoal running track lane lines in early morning mist, crisp white chalk markings, amber sunlight"
+    },
+    {
+      "id": "morning_desk",
+      "kind": "image",
+      "url": "ai:minimalist walnut architectural desk bathed in crisp morning window light beams, single fountain pen and journal, calm editorial mood"
+    }
+  ],
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:0.55+bm_george:0.45@1.07:Most people chase giant overnight breakthroughs, yet quietly burn out within fourteen exhausting days. Look closely at what actually compounds inside a creative system across a full three hundred sixty-five day year. Drop just one percent every morning and your cumulative output collapses nearly to zero. Improve just one percent every single morning and that identical curve multiplies thirty-seven times higher. The real trap sits right inside the silent middle. For the first ninety days, disciplined effort looks completely flat on paper, right before stored momentum finally breaks above resistance. Lasting leverage comes from four tight daily feedback loops: clear inputs, minimal friction, rapid evening reviews, and consistent recovery. Across three full months, sixty focused twenty-minute sessions always beat one frantic twelve-hour marathon sprint. Each small repetition reinforces identity while intensity leaves zero margin when energy dips. Stop waiting for rare peak inspiration days. Design the smallest repeatable loop you can finish effortlessly every single morning.",
+        "start": 0.35,
+        "fx": "podcast"
+      }
+    ],
+    "bgm": [
+      {
+        "src": "gen:minimalist modern documentary electronic pulse with warm felt piano, soft sub bass and subtle ticking clock percussion, instrumental, 108 bpm",
+        "start": 0,
+        "volume": 0.27,
+        "fadeIn": 0.5,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.3,
+        "volume": 0.78
+      },
+      {
+        "src": "sfx:whoosh",
+        "atSentence": 2,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:riser",
+        "atWord": "multiplies",
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:whoosh",
+        "atSentence": 4,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:impact",
+        "atWord": "breaks",
+        "volume": 0.72
+      },
+      {
+        "src": "sfx:whoosh",
+        "atSentence": 6,
+        "volume": 0.58
+      },
+      {
+        "src": "sfx:ding",
+        "atSentence": 7,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:whoosh",
+        "atSentence": 9,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:boom",
+        "atSentence": 10,
+        "volume": 0.75
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "caption",
+      "volume": 0.14
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: #060911; font-family: 'Inter', Arial, sans-serif; }\n  canvas { display: block; width: 100vw; height: 100vh; }\n</style>\n</head>\n<body>\n<canvas id=\"stage\"></canvas>\n<script>\n(function () {\n  var canvas = document.getElementById('stage');\n  var ctx = canvas.getContext('2d');\n  var W = 1080, H = 1920;\n\n  if (typeof rk !== 'undefined' && rk.preloadAssets) {\n    rk.preloadAssets(['desk_late', 'precision_gears', 'sprint_track', 'morning_desk']);\n  }\n\n  var SCENE_DEFS = [\n    { id: 'hook', atSentence: 0, endSentence: 1, fade: 0.45 },\n    { id: 'math', atSentence: 2, endSentence: 3, fade: 0.45 },\n    { id: 'plateau', atSentence: 4, endSentence: 5, fade: 0.45 },\n    { id: 'pillars', atSentence: 6, endSentence: 6, fade: 0.45 },\n    { id: 'proof', atSentence: 7, endSentence: 8, fade: 0.45 },\n    { id: 'close', atSentence: 9, endSentence: 10, fade: 0.45 }\n  ];\n\n  function drawHeader(L, tag, title, accent, tScene) {\n    var slide = rk.ease.outCubic(rk.clamp(tScene / 0.55, 0, 1));\n    ctx.save();\n    ctx.globalAlpha = slide;\n    rk.drawPill(ctx, L.header.x, L.header.y, tag, {\n      size: 22, weight: 800, bg: 'rgba(15, 23, 42, 0.88)', border: accent, color: accent\n    });\n    rk.drawText(ctx, title, L.header.x, L.header.y + 68, L.header.w, {\n      size: 58, weight: 900, family: 'Archivo Black, Arial Black, sans-serif',\n      color: '#f8fafc', align: 'left', lineHeight: 1.06, maxLines: 2\n    });\n    ctx.restore();\n  }\n\n  function renderFrame() {\n    var vp = (window.renderkit && window.renderkit.viewport) || { w: window.innerWidth || 1080, h: window.innerHeight || 1920 };\n    if (canvas.width !== vp.w || canvas.height !== vp.h) {\n      canvas.width = vp.w;\n      canvas.height = vp.h;\n    }\n    W = canvas.width;\n    H = canvas.height;\n\n    var t = typeof rk !== 'undefined' ? rk.time : 0;\n    var dur = (window.renderkit && Number(window.renderkit.duration)) || 60;\n    var energy = typeof rk !== 'undefined' ? rk.energy(t) : 0.25;\n    var speak = typeof rk !== 'undefined' ? rk.isSpeaking(t) : true;\n\n    ctx.fillStyle = '#060911';\n    ctx.fillRect(0, 0, W, H);\n\n    ctx.save();\n    ctx.strokeStyle = 'rgba(56, 189, 248, 0.055)';\n    ctx.lineWidth = 1;\n    var step = Math.round(W / 12);\n    var drift = (t * 14) % step;\n    for (var gx = -step + drift; gx < W + step; gx += step) {\n      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();\n    }\n    ctx.restore();\n\n    var L = rk.layoutStage(W, H, { safe: 'captions', top: 0.075 });\n    var hasSents = rk.sentences().length >= 6;\n    var sc = hasSents\n      ? rk.scene(SCENE_DEFS, t)\n      : rk.scene([\n          { id: 'hook', pct: [0, 0.16] },\n          { id: 'math', pct: [0.16, 0.35] },\n          { id: 'plateau', pct: [0.35, 0.53] },\n          { id: 'pillars', pct: [0.53, 0.73] },\n          { id: 'proof', pct: [0.73, 0.87] },\n          { id: 'close', pct: [0.87, 1.0] }\n        ], t);\n\n    var p = sc.progress;\n    var lt = sc.localT;\n    var stageBox = { x: L.stage.x, y: L.header.y + 195, w: L.stage.w, h: Math.max(240, L.safe.contentBottom * H - (L.header.y + 195)) };\n\n    ctx.save();\n    ctx.globalAlpha = sc.alpha;\n\n    if (sc.id === 'hook') {\n      rk.drawMediaCover(ctx, 'desk_late', { x: 0, y: 0, w: W, h: H }, {\n        kenBurns: 0.10, driftX: 18, progress: p, scrim: 'bottom', fallbackBg: '#0b1222'\n      });\n      drawHeader(L, '01 · THE BURNOUT TRAP', '14 DAYS OR 365?', '#38bdf8', lt);\n\n      var sp = {\n        top: { x: stageBox.x, y: stageBox.y, w: stageBox.w, h: Math.round(stageBox.h * 0.53) },\n        bot: { x: stageBox.x, y: stageBox.y + Math.round(stageBox.h * 0.57), w: stageBox.w, h: Math.round(stageBox.h * 0.43) }\n      };\n      rk.drawCard(ctx, sp.top, { bg: 'rgba(8, 13, 25, 0.86)', accent: '#f43f5e', radius: 26 });\n      var ringRect = { x: sp.top.x + 20, y: sp.top.y + 20, w: sp.top.w - 40, h: sp.top.h - 40 };\n      var dropDays = Math.round(rk.lerp(1, 14, rk.ease.outCubic(rk.clamp(p * 1.35, 0, 1))));\n      rk.drawChart(ctx, ringRect, [{ label: 'QUIT', value: dropDays }], {\n        type: 'ring', max: 30, progress: rk.clamp(p * 1.35, 0.08, 1), accent: '#f43f5e', suffix: 'D'\n      });\n\n      rk.drawCard(ctx, sp.bot, { bg: 'rgba(8, 13, 25, 0.86)', accent: '#22d3a7', radius: 26 });\n      rk.drawText(ctx, 'TYPICAL BREAKTHROUGH ATTEMPT', sp.bot.x + 44, sp.bot.y + 34, sp.bot.w - 88, {\n        size: 22, weight: 800, color: '#94a3b8'\n      });\n      rk.drawText(ctx, '92% abandon intense sprints by Day 14.', sp.bot.x + 44, sp.bot.y + 78, sp.bot.w - 88, {\n        size: 40, weight: 800, color: '#f8fafc', lineHeight: 1.18\n      });\n      rk.drawText(ctx, 'CONSISTENCY BEATS AMPLITUDE', sp.bot.x + 44, sp.bot.y + sp.bot.h - 102, sp.bot.w - 88, {\n        size: 21, weight: 700, color: '#22d3a7'\n      });\n      rk.drawProgressTrack(ctx, { x: sp.bot.x + 44, y: sp.bot.y + sp.bot.h - 54, w: sp.bot.w - 88, h: 14 },\n        rk.clamp(p * 1.25, 0.08, 1), { accent: '#f43f5e' });\n\n    } else if (sc.id === 'math') {\n      rk.drawMediaCover(ctx, 'precision_gears', { x: 0, y: 0, w: W, h: H }, {\n        kenBurns: 0.08, driftX: -20, progress: p, scrim: 0.72, fallbackBg: '#090e1a'\n      });\n      drawHeader(L, '02 · EXPONENTIAL MATH', '1.01 vs 0.99 DAILY', '#22d3a7', lt);\n\n      var cardTop = { x: stageBox.x, y: stageBox.y, w: stageBox.w, h: Math.round(stageBox.h * 0.64) };\n      var cardBot = { x: stageBox.x, y: stageBox.y + Math.round(stageBox.h * 0.68), w: stageBox.w, h: Math.round(stageBox.h * 0.32) };\n      rk.drawCard(ctx, cardTop, { bg: 'rgba(8, 12, 24, 0.88)', border: 'rgba(255,255,255,0.16)', radius: 26 });\n\n      var pad = 42;\n      var gx = cardTop.x + pad, gy = cardTop.y + 74, gw = cardTop.w - pad * 2, gh = cardTop.h - 126;\n      ctx.strokeStyle = 'rgba(148,163,184,0.18)';\n      ctx.lineWidth = 2;\n      ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();\n\n      var drawProg = rk.ease.outCubic(rk.clamp(p * 1.18, 0.06, 1));\n      var steps = Math.max(4, Math.floor(60 * drawProg));\n      ctx.strokeStyle = '#22d3a7'; ctx.lineWidth = 7; ctx.lineCap = 'round';\n      ctx.beginPath();\n      for (var i = 0; i <= steps; i++) {\n        var frac = i / 60;\n        var v = (Math.pow(1.01, frac * 365) - 1) / 36.78;\n        var px = gx + frac * gw, py = gy + gh - v * gh;\n        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n      }\n      ctx.stroke();\n\n      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 5;\n      ctx.beginPath();\n      for (var j = 0; j <= steps; j++) {\n        var f2 = j / 60;\n        var v2 = Math.pow(0.99, f2 * 365) * 0.28;\n        var px2 = gx + f2 * gw, py2 = gy + gh - v2 * gh;\n        if (j === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);\n      }\n      ctx.stroke();\n\n      var curMult = (1 + (37.78 - 1) * Math.pow(drawProg, 2.2)).toFixed(2);\n      rk.drawText(ctx, '+1% DAILY = ' + curMult + 'x', gx, cardTop.y + 26, gw, {\n        size: 32, weight: 800, color: '#22d3a7'\n      });\n\n      var halfW = Math.round((cardBot.w - 22) * 0.5);\n      var splitCards = [\n        { x: cardBot.x, y: cardBot.y, w: halfW, h: cardBot.h },\n        { x: cardBot.x + halfW + 22, y: cardBot.y, w: halfW, h: cardBot.h }\n      ];\n      rk.drawCard(ctx, splitCards[0], { bg: 'rgba(15, 23, 42, 0.88)', accent: '#f43f5e', radius: 22 });\n      rk.drawText(ctx, '0.99 ^ 365', splitCards[0].x + 38, splitCards[0].y + 28, halfW - 56, { size: 22, weight: 800, color: '#fda4af' });\n      rk.drawText(ctx, '0.03x', splitCards[0].x + 38, splitCards[0].y + 72, halfW - 56, { size: 64, weight: 900, color: '#f43f5e' });\n      rk.drawText(ctx, 'Quiet daily erosion', splitCards[0].x + 38, splitCards[0].y + splitCards[0].h - 52, halfW - 56, { size: 21, weight: 600, color: '#94a3b8' });\n\n      rk.drawCard(ctx, splitCards[1], { bg: 'rgba(15, 23, 42, 0.88)', accent: '#22d3a7', radius: 22 });\n      rk.drawText(ctx, '1.01 ^ 365', splitCards[1].x + 38, splitCards[1].y + 28, halfW - 56, { size: 22, weight: 800, color: '#6ee7b7' });\n      rk.drawText(ctx, '37.78x', splitCards[1].x + 38, splitCards[1].y + 72, halfW - 56, { size: 64, weight: 900, color: '#22d3a7' });\n      rk.drawText(ctx, 'Compounded momentum', splitCards[1].x + 38, splitCards[1].y + splitCards[1].h - 52, halfW - 56, { size: 21, weight: 600, color: '#94a3b8' });\n\n    } else if (sc.id === 'plateau') {\n      drawHeader(L, '03 · THE SILENT MIDDLE', 'CROSSING DAY 90', '#f59e0b', lt);\n      var chartCard = { x: stageBox.x, y: stageBox.y, w: stageBox.w, h: Math.round(stageBox.h * 0.65) };\n      var statusCard = { x: stageBox.x, y: stageBox.y + Math.round(stageBox.h * 0.69), w: stageBox.w, h: Math.round(stageBox.h * 0.31) };\n      rk.drawCard(ctx, chartCard, { bg: 'rgba(10, 15, 28, 0.90)', border: 'rgba(245, 158, 11, 0.35)', radius: 26 });\n      var pts = [4, 5, 6, 8, 9, 12, 16, 24, 38, 62, 95];\n      rk.drawChart(ctx, { x: chartCard.x + 24, y: chartCard.y + 84, w: chartCard.w - 48, h: chartCard.h - 114 }, pts, {\n        type: 'line', max: 100, progress: rk.clamp(p * 1.15, 0.08, 1), accent: p > 0.55 ? '#22d3a7' : '#f59e0b', lineWidth: 8\n      });\n      var phaseLabel = p < 0.55 ? 'DAYS 1–90: STORING ENERGY' : 'DAY 91+: COMPOUND BREAKOUT';\n      rk.drawPill(ctx, chartCard.x + 36, chartCard.y + 26, phaseLabel, {\n        size: 20, border: p < 0.55 ? '#f59e0b' : '#22d3a7',\n        bg: p < 0.55 ? 'rgba(245, 158, 11, 0.16)' : 'rgba(34, 211, 167, 0.2)',\n        color: p < 0.55 ? '#fcd34d' : '#6ee7b7'\n      });\n\n      rk.drawCard(ctx, statusCard, { bg: 'rgba(12, 18, 34, 0.88)', accent: '#f59e0b', radius: 22 });\n      rk.drawText(ctx, 'ENERGY THRESHOLD', statusCard.x + 44, statusCard.y + 26, statusCard.w - 88, { size: 22, weight: 800, color: '#94a3b8' });\n      rk.drawText(ctx, 'Results lag effort until the threshold snaps.', statusCard.x + 44, statusCard.y + 68, statusCard.w - 88, { size: 36, weight: 800, color: '#f8fafc' });\n      rk.drawProgressTrack(ctx, { x: statusCard.x + 44, y: statusCard.y + statusCard.h - 46, w: statusCard.w - 88, h: 14 },\n        rk.clamp(0.2 + energy * 0.5 + p * 0.65, 0, 1), { accent: p > 0.55 ? '#22d3a7' : '#f59e0b' });\n\n    } else if (sc.id === 'pillars') {\n      drawHeader(L, '04 · SYSTEM ARCHITECTURE', 'FOUR DAILY LOOPS', '#38bdf8', lt);\n      var rows = [\n        { k: '01 · CLEAR INPUTS', sub: 'Define one 20-minute non-negotiable unit', tag: '92%', c: '#38bdf8', v: 0.92 },\n        { k: '02 · TRIM FRICTION', sub: 'Stage tools cleanly the night before', tag: '84%', c: '#22d3a7', v: 0.84 },\n        { k: '03 · RAPID REVIEW', sub: 'Track streak continuity, never mood', tag: '88%', c: '#f59e0b', v: 0.88 },\n        { k: '04 · STEADY RECOVERY', sub: 'Protect sleep so execution stays automatic', tag: '95%', c: '#a78bfa', v: 0.95 }\n      ];\n      var gap = 22;\n      var rowH = Math.round((stageBox.h - gap * 3) / 4);\n      for (var r = 0; r < rows.length; r++) {\n        var rp = rk.ease.outCubic(rk.clamp((lt - r * 0.85) / 0.65, 0, 1));\n        var ry = stageBox.y + r * (rowH + gap) + (1 - rp) * 28;\n        var rect = { x: stageBox.x, y: ry, w: stageBox.w, h: rowH };\n        rk.drawCard(ctx, rect, { bg: 'rgba(11, 16, 30, 0.90)', accent: rows[r].c, radius: 22, alpha: Math.max(0.28, rp) });\n        ctx.save();\n        ctx.globalAlpha = Math.max(0.28, rp);\n        rk.drawText(ctx, rows[r].k, rect.x + 44, rect.y + 24, rect.w - 190, { size: 30, weight: 900, color: rows[r].c });\n        rk.drawText(ctx, rows[r].tag, rect.x + rect.w - 44, rect.y + 22, 140, { size: 34, weight: 900, color: '#f8fafc', align: 'right' });\n        rk.drawText(ctx, rows[r].sub, rect.x + 44, rect.y + 72, rect.w - 88, { size: 25, weight: 600, color: '#e2e8f0' });\n        rk.drawProgressTrack(ctx, { x: rect.x + 44, y: rect.y + rect.h - 34, w: rect.w - 88, h: 12 },\n          rows[r].v * rk.clamp(rp * 1.15, 0.12, 1), { accent: rows[r].c });\n        ctx.restore();\n      }\n\n    } else if (sc.id === 'proof') {\n      rk.drawMediaCover(ctx, 'sprint_track', { x: 0, y: 0, w: W, h: H }, {\n        kenBurns: 0.09, driftX: 16, progress: p, scrim: 0.72, fallbackBg: '#090d16'\n      });\n      drawHeader(L, '05 · 90-DAY PROOF', 'PACE BEATS MARATHON', '#22d3a7', lt);\n      var barCard = { x: stageBox.x, y: stageBox.y, w: stageBox.w, h: Math.round(stageBox.h * 0.66) };\n      var statFoot = { x: stageBox.x, y: stageBox.y + Math.round(stageBox.h * 0.70), w: stageBox.w, h: Math.round(stageBox.h * 0.30) };\n      rk.drawCard(ctx, barCard, { bg: 'rgba(8, 12, 22, 0.88)', radius: 26 });\n      rk.drawChart(ctx, { x: barCard.x + 28, y: barCard.y + 34, w: barCard.w - 56, h: barCard.h - 68 }, [\n        { label: '12H SPRINT', value: 18 },\n        { label: 'WEEKEND', value: 34 },\n        { label: '2X WEEKLY', value: 61 },\n        { label: 'DAILY LOOP', value: 96 }\n      ], { type: 'bars', max: 100, progress: rk.clamp(p * 1.3, 0.10, 1), accent: '#22d3a7' });\n\n      rk.drawCard(ctx, statFoot, { bg: 'rgba(8, 12, 22, 0.88)', accent: '#22d3a7', radius: 22 });\n      rk.drawText(ctx, 'RETENTION AT DAY 90', statFoot.x + 44, statFoot.y + 26, statFoot.w - 88, { size: 22, weight: 800, color: '#94a3b8' });\n      rk.drawText(ctx, '96% completion on 20-min daily units.', statFoot.x + 44, statFoot.y + 68, statFoot.w - 88, { size: 36, weight: 800, color: '#f8fafc' });\n\n    } else {\n      rk.drawMediaCover(ctx, 'morning_desk', { x: 0, y: 0, w: W, h: H }, {\n        kenBurns: 0.08, driftY: -14, progress: p, scrim: 0.68, fallbackBg: '#070b14'\n      });\n      drawHeader(L, '06 · START TOMORROW', 'REPEAT EVERY MORNING', '#38bdf8', lt);\n      var closeCard = { x: stageBox.x, y: stageBox.y, w: stageBox.w, h: Math.round(stageBox.h * 0.58) };\n      var ctaCard = { x: stageBox.x, y: stageBox.y + Math.round(stageBox.h * 0.62), w: stageBox.w, h: Math.round(stageBox.h * 0.38) };\n      rk.drawCard(ctx, closeCard, { bg: 'rgba(8, 13, 25, 0.84)', accent: '#22d3a7', radius: 28 });\n      rk.drawChart(ctx, { x: closeCard.x + 28, y: closeCard.y + 26, w: closeCard.w - 56, h: closeCard.h - 52 }, [\n        { label: 'DAILY', value: 100 }\n      ], { type: 'ring', max: 100, progress: rk.clamp(p * 1.35, 0.12, 1), accent: '#22d3a7', suffix: '%' });\n\n      rk.drawCard(ctx, ctaCard, { bg: 'rgba(15, 23, 42, 0.92)', border: '#38bdf8', radius: 24 });\n      var cxMid = ctaCard.x + ctaCard.w * 0.5;\n      rk.drawText(ctx, '1.01 ^ 365 = 37.78x', cxMid, ctaCard.y + 44, ctaCard.w - 80, {\n        size: 50, weight: 900, family: 'Archivo Black, Arial Black, sans-serif', color: '#22d3a7', align: 'center'\n      });\n      rk.drawText(ctx, 'Shrink the habit until skipping feels harder than starting.', cxMid, ctaCard.y + 122, ctaCard.w - 96, {\n        size: 32, weight: 600, color: '#e2e8f0', align: 'center', lineHeight: 1.28\n      });\n    }\n\n    ctx.restore();\n\n    rk.drawProgressTrack(ctx, { x: L.header.x, y: Math.round(H * 0.042), w: L.header.w, h: 8 },\n      rk.clamp(t / dur, 0, 1), { bg: 'rgba(255,255,255,0.14)', accent: speak ? '#22d3a7' : '#38bdf8' });\n\n    ctx.save();\n    ctx.fillStyle = speak ? '#22d3a7' : '#475569';\n    ctx.beginPath();\n    ctx.arc(L.header.x + L.header.w - 10, Math.round(H * 0.068), 6 + energy * 6, 0, Math.PI * 2);\n    ctx.fill();\n    ctx.restore();\n\n    requestAnimationFrame(renderFrame);\n  }\n  requestAnimationFrame(renderFrame);\n})();\n</script>\n</body>\n</html>"
+}

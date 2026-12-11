@@ -1,0 +1,31 @@
+{
+  "id": "gw-infographic-01-03",
+  "createdAt": "2026-12-11T13:14:18.619Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "html": "<!doctype html><html><head><meta charset=\"utf-8\"><title>Infographic</title><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap\" rel=\"stylesheet\"><style>\n*{margin:0;padding:0;box-sizing:border-box}\nhtml,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',Arial,sans-serif;background:#0A1420}\n.stage{position:relative;width:100vw;height:100vh;display:flex;flex-direction:column}\n.rk-slide{display:none;width:100vw;height:100vh;position:absolute;inset:0;flex-direction:column;padding:6% 7%;background:#0A1420;background-image:radial-gradient(60% 45% at 82% 8%,rgba(217,164,65,.09),transparent 55%),radial-gradient(45% 40% at 10% 95%,rgba(47,163,124,.05),transparent 60%)}\n.slide-1{display:flex}\n.chip{display:inline-flex;align-items:center;font:700 28px 'JetBrains Mono',monospace;color:#E7BE6A;background:rgba(217,164,65,.13);border:1.5px solid rgba(217,164,65,.55);padding:10px 22px;border-radius:999px;letter-spacing:.10em;width:max-content}\n.h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:#F2EEE3;line-height:1.02;letter-spacing:-.01em}\n.h1 .g{color:#E7BE6A}\n.sub{color:#93A1B5;font-weight:500}\n.mono{font-family:'JetBrains Mono',monospace}\n.dots{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);display:flex;gap:10px}\n.dots span{width:12px;height:12px;border-radius:99px;background:#93A1B5;opacity:.4}\n.dots span.on{opacity:1;background:#D9A441;transform:scale(1.25)}\n.pagenum{position:absolute;top:4.5%;right:7%;color:#93A1B5;font:500 25px 'JetBrains Mono',monospace}\n.brandrow{display:flex;align-items:center;gap:14px;margin-bottom:auto}\n.brandrow .lg{width:56px;height:56px;border-radius:99px;border:2.5px solid #D9A441;display:flex;align-items:center;justify-content:center;font:900 38px 'Playfair Display',serif;color:#E7BE6A}\n.brandrow .nm{font:900 34px 'Playfair Display',serif;color:#F2EEE3;letter-spacing:.02em}\n.brandrow .bar{width:26px;height:3px;background:#D9A441}\n.brandrow .tg{font:500 25px 'JetBrains Mono',monospace;color:#5E6B80;letter-spacing:.08em}\n.src{position:absolute;bottom:4.5%;left:7%;color:#5E6B80;font:500 23px 'JetBrains Mono',monospace}\n.gbar{background:linear-gradient(135deg,#D9A441,#B8860B);border-radius:6px;box-shadow:0 6px 18px rgba(217,164,65,.35)}\n.kpi{display:flex;gap:8%;margin-top:auto}\n.kpi .c{flex:1;background:rgba(15,27,46,.85);border:1.5px solid rgba(242,238,227,.10);border-radius:14px;padding:4% 4.5%}\n.kpi .v{font:700 52px 'JetBrains Mono',monospace;color:#E7BE6A}\n.kpi .k{font:500 25px 'JetBrains Mono',monospace;color:#93A1B5;margin-top:6px}\n.tl{position:relative;margin-top:4%;padding-left:34px}.tl:before{content:\"\";position:absolute;left:10px;top:6px;bottom:6px;width:3px;background:linear-gradient(180deg,#D9A441,rgba(217,164,65,.15))}.ev{position:relative;margin-bottom:2.6%}.ev:before{content:\"\";position:absolute;left:-31px;top:8px;width:15px;height:15px;border-radius:99px;background:#D9A441;box-shadow:0 0 0 5px rgba(217,164,65,.18)}.ev .y{font:700 20px \"JetBrains Mono\",monospace;color:#E7BE6A}.ev .e{font:600 23px Inter,sans-serif;color:#F2EEE3;margin-top:4px}.ev .s{font:400 17px Inter,sans-serif;color:#93A1B5;margin-top:3px}</style></head><body><div class=\"stage\"><div class=\"rk-slide slide-1\" style=\"display:flex\"><div class=\"brandrow\"><div class=\"lg\">L</div><div class=\"nm\">THE LEDGER</div><div class=\"bar\"></div><div class=\"tg\">INFOGRAPHIC</div></div><div class=\"chip\">1971 · THE GOLD WINDOW — A TIMELINE</div><div class=\"h1\" style=\"font-size:64px;margin-top:4%\">How money stopped being <span class=\"g\">gold</span></div><div class=\"tl\"><div class=\"ev\"><div class=\"y\">1944</div><div class=\"e\">Bretton Woods — 44 nations fix currencies to the dollar, dollar to gold at $35/oz</div></div><div class=\"ev\"><div class=\"y\">1965</div><div class=\"e\">France begins converting its dollars into gold</div></div><div class=\"ev\"><div class=\"y\">1968</div><div class=\"e\">London Gold Pool collapses — runs on the system</div></div><div class=\"ev\"><div class=\"y\">AUG 15 · 1971</div><div class=\"e\">Nixon suspends dollar–gold convertibility — \"temporarily\" — plus a 90-day price freeze and 10% import surcharge</div></div><div class=\"ev\"><div class=\"y\">1973</div><div class=\"e\">Currencies float — the monetary system becomes pure trust</div></div><div class=\"ev\"><div class=\"y\">1980</div><div class=\"e\">CPI inflation peaks at 14.8% — gold hits $850</div></div><div class=\"ev\"><div class=\"y\">1983</div><div class=\"e\">Volcker's 20% rates squeeze inflation back under 3%</div></div><div class=\"ev\"><div class=\"y\">2009</div><div class=\"e\">Bitcoin's genesis block quotes a bank-bailout headline</div></div><div class=\"ev\"><div class=\"y\">2026</div><div class=\"e\">Gold ≈$3,700 (record $5,602 in January) — debt past $40T</div></div></div><div class=\"kpi\" style=\"margin-top:auto\"><div class=\"c\"><div class=\"v\">×105</div><div class=\"k\">U.S. debt 1971 → 2026</div></div><div class=\"c\"><div class=\"v\" style=\"color:#2FA37C\">56.7%</div><div class=\"k\">world reserves still in USD</div></div><div class=\"c\"><div class=\"v\" style=\"color:#E0908A\">×8.3</div><div class=\"k\">$100 of 1971 needs $833 today</div></div></div><div class=\"src\">SOURCES · state.gov · FR history · BLS · IMF COFER · FRED · TradingEconomics · as of Dec 2026</div></div></div></body></html>",
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger infographic — v3 (compressed timeline)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "background": "rgba(0,0,0,0.55)",
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  }
+}

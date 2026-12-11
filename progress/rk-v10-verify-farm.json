@@ -1,9 +1,49 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "failed",
+  "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T12:09:42.337Z",
-  "note": "preflight: page errors — TypeError: rk.ease.outCubic is not a function",
-  "etaSec": 0,
-  "seconds": 714
+  "updatedAt": "2026-12-11T13:39:16.751Z",
+  "note": "publishing public release",
+  "etaSec": 42,
+  "seconds": 1367,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/rk-v10-verify-farm-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-verify-farm/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-verify-farm",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16.9,
+      "expectedSeconds": 16.9,
+      "durationDrift": 0,
+      "sizeBytes": 2525521,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 507,
+      "expectedFrames": 507,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16.9,
+      "audioDuration": 16.9,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5.1,
+      "frozenPct": 0.4,
+      "maxStaticRunSec": 0.07,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 507,
+      "audioPeakDb": -1.550591,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }

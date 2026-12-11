@@ -361,13 +361,13 @@ async function injectCaptions(page, job, spec) {
         : st.position === 'center' ? 'top:50%;transform:translateY(-50%)'
         : 'bottom:' + (inset * 100) + '%';
       // Aspect-aware sizing: scale off min-side weighted width on portrait so 9:16 never explodes into 1-word vertical stacks
-      var baseDim = vw < vh ? Math.round(vw * 1.12) : vh;
-      var pxSize = Math.max(18, Math.round((Number(st.size) || 0.046) * baseDim));
-      var bg = st.background || 'rgba(6,8,14,0.72)';
+      var baseDim = vw < vh ? Math.round(vw * 0.94) : vh;
+      var pxSize = Math.max(18, Math.round((Number(st.size) || 0.044) * baseDim));
+      var bg = st.background || 'rgba(6,8,14,0.78)';
       // Full-span centering via left/right + fit-content avoids CSS left:50% 50%-width shrink-to-fit wrap bug
       el.setAttribute('style',
         'position:fixed;left:6%;right:6%;width:fit-content;max-width:88%;margin:0 auto;' + pos + ';' +
-        'box-sizing:border-box;padding:0.28em 0.65em;background:' + bg + ';color:' + (st.color || '#ffffff') + ';' +
+        'box-sizing:border-box;padding:0.24em 0.56em;background:' + bg + ';color:' + (st.color || '#ffffff') + ';' +
         'font-family:' + (st.family || 'Arial, Helvetica, sans-serif') + ';font-weight:' + (st.weight || 800) + ';' +
         'font-size:' + pxSize + 'px;text-align:center;border-radius:0.32em;' +
         'line-height:1.24;white-space:normal;word-break:normal;overflow-wrap:break-word;text-wrap:balance;' +
@@ -782,23 +782,21 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     (((job.timeline || {}).tracks) || []).forEach((tr) => {
       if (tr && typeof tr.src === 'string') pushUrl(tr.src);
     });
-    const uniq = remote.filter((u, i) => remote.indexOf(u) === i).slice(0, 30);
-    for (const u of uniq) {
-      // v9.0.2: retry throttled CDNs; a pollinations 429/402 after retries is
-      // NON-fatal — the media stage has already downloaded (with retries), so a
-      // throttled HEAD must not kill an otherwise-renderable job.
+    const uniq = remote.filter((u, i) => remote.indexOf(u) === i && (!job.__timelineCompiled || html.includes(u))).slice(0, 30);
+    // v10.1 kept the probe parallel; v11 keeps the 30-URL budget + timeline probing
+    await Promise.all(uniq.map(async (u) => {
       const isPoll = isPollinationsUrl(u);
       try {
         const res = await fetchWithRetry(u, {
-          method: 'HEAD', timeoutMs: 8000,
-          attempts: isPoll ? 3 : 1, baseDelayMs: 3000,
+          method: 'HEAD', timeoutMs: 7000,
+          attempts: isPoll ? 2 : 1, baseDelayMs: 2000,
         });
         if (!res.ok) {
-          if (isPoll && (res.status === 429 || res.status === 402)) continue; // download layer owns this URL
+          if (isPoll && (res.status === 429 || res.status === 402)) return;
           diag.push('asset HTTP ' + res.status + ': ' + u.slice(0, 90));
         }
       } catch (e) { /* HEAD not allowed on some CDNs — ignore */ }
-    }
+    }));
     if (diag.some((d) => /^asset HTTP/.test(d))) {
       throw new Error('preflight: ' + diag.slice(0, 3).join(' | '));
     }

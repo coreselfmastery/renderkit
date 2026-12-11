@@ -1,0 +1,46 @@
+{
+  "id": "gw-infographic-01-02",
+  "createdAt": "2026-12-11T12:47:00.798Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger infographic — 1971 timeline (v2 — fixed positioning/labels)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "background": "rgba(0,0,0,0.55)",
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-infographic-01-02.json",
+  "htmlOmitted": true,
+  "htmlBytes": 5536,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T12:48:44.840Z",
+  "runId": 48785616162,
+  "release": {
+    "tag": "rk-gw-infographic-01-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-infographic-01-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-02/gw-infographic-01-02.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-02/gw-infographic-01-02.png"
+  ]
+}

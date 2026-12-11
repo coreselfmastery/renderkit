@@ -132,7 +132,8 @@ async function downloadAsset(src, tmpDir, jobDir, job) {
     await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(file));
     const st = fs.statSync(file);
     if (st.size > MAX_ASSET_BYTES) throw new Error('asset too large (>2GB): ' + url.slice(0, 200));
-    if (isPoll && !(job && job.__cropWatermark === false)) stripPollinationsWatermark(file);
+    const finalPoll = isPoll || isPollinationsUrl(res.url);
+    if (finalPoll && !(job && job.__cropWatermark === false)) stripPollinationsWatermark(file);
     return file;
   }
   // local path: repo-relative or job-relative — walk up from the job file

@@ -514,13 +514,13 @@ window.RKPreview = (function () {
   /* ---------- public API ---------- */
   function applyCaptionStyle(cs) {
     const el = $id('pvCaption');
-    const s = Object.assign({ position: 'bottom', size: 0.046, color: '#ffffff', background: 'rgba(6,8,14,0.72)', family: 'Arial, Helvetica, sans-serif', weight: 800, inset: 0.075 }, cs || {});
+    const s = Object.assign({ position: 'bottom', size: 0.046, color: '#ffffff', background: 'rgba(6,8,14,0.78)', family: 'Arial, Helvetica, sans-serif', weight: 800, inset: 0.075 }, cs || {});
     const pos = s.position === 'top' ? ('top:' + (s.inset * 100) + '%;bottom:auto')
       : s.position === 'center' ? ('top:50%;transform:translateY(-50%);bottom:auto')
       : ('bottom:' + (s.inset * 100) + '%');
     el.setAttribute('style',
       'position:absolute;left:6%;right:6%;width:fit-content;max-width:88%;margin:0 auto;' + pos + ';' +
-      'box-sizing:border-box;padding:0.28em 0.65em;background:' + s.background + ';color:' + s.color + ';' +
+      'box-sizing:border-box;padding:0.24em 0.56em;background:' + s.background + ';color:' + s.color + ';' +
       'font-family:' + s.family + ';font-weight:' + s.weight + ';' +
       'font-size:clamp(14px,' + ((s.size || 0.046) * 85) + 'cqw,32px);text-align:center;border-radius:0.32em;' +
       'line-height:1.24;z-index:2147483647;pointer-events:none;white-space:normal;word-break:normal;overflow-wrap:break-word;text-wrap:balance;' +

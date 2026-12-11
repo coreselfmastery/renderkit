@@ -770,9 +770,15 @@ async function loadAll(refresh) {
       };
     });
     status.textContent = 'loading metadata…';
+    let doneSet = null;
+    try {
+      const idx = await api('/repos/' + REPO + '/contents/done?ref=' + encodeURIComponent(CFG.branch));
+      if (Array.isArray(idx)) doneSet = new Set(idx.map((e) => e && e.name).filter(Boolean));
+    } catch (e) {}
     const batch = 8;
     for (let i = 0; i < VIDEOS.length; i += batch) {
       await Promise.all(VIDEOS.slice(i, i + batch).map(async (v) => {
+        if (doneSet && !doneSet.has(v.id + '.json')) return;
         const meta = await enrichFromDone(v.rel);
         if (!meta) return;
         const o = meta.output || {};

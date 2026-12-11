@@ -2,9 +2,8 @@
   "id": "gw-r05-volcker-03",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T11:44:27.272Z",
-  "framesTotal": 1350,
-  "note": "Chromium frame capture",
-  "etaSec": 166,
-  "seconds": 29
+  "updatedAt": "2026-12-11T13:23:44.667Z",
+  "note": "preflight: page errors — SyntaxError: Unexpected token ')'",
+  "etaSec": 0,
+  "seconds": 36
 }

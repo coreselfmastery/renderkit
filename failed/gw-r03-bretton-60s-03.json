@@ -1,0 +1,122 @@
+{
+  "id": "gw-r03-bretton-60s-03",
+  "createdAt": "2026-12-11T11:41:50.029Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "BRETTON WOODS IN 45S"
+    }
+  },
+  "duration": 45,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "Here's the entire post-war money system in under a minute. 1944 — 44 nations meet at Bretton Woods. The rules — every major currency is pegged to the dollar. The dollar is pegged to gold. Thirty-five dollars an ounce. And only foreign governments can swap dollars for gold — a gold window at the Treasury. Why did everyone agree? America held about three-quarters of the world's official gold. The dollar was as good as gold — because it literally was exchangeable for it. Keep that phrase. In the next reel, you'll see exactly how it died.",
+  "notes": "Ledger R3 — Bretton Woods in 45s · THE LEDGER (v3 — top-zone layout)",
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:Here's the entire post-war money system in under a minute. 1944 — 44 nations meet at Bretton Woods. The rules — every major currency is pegged to the dollar. The dollar is pegged to gold. Thirty-five dollars an ounce. And only foreign governments can swap dollars for gold — a gold window at the Treasury. Why did everyone agree? America held about three-quarters of the world's official gold. The dollar was as good as gold — because it literally was exchangeable for it. Keep that phrase. In the next reel, you'll see exactly how it died.",
+        "start": 0.8,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:tense",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.15,
+        "volume": 0.8
+      },
+      {
+        "src": "sfx:coin",
+        "at": 6.5,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:ding",
+        "at": 9,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 14,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:riser",
+        "at": 16.5,
+        "volume": 0.4
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 20.5,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ding",
+        "at": 26,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 33,
+        "volume": 0.5
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.036,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)",
+    "style": "hormozi-pop"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-11T14:26:27.077Z",
+  "htmlBytes": 9036,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-11T14:26:27.083Z",
+  "runId": 48790025290,
+  "failure": "render produced no media (see run logs)"
+}

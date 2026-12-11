@@ -1,0 +1,127 @@
+{
+  "id": "gw-r05-volcker-03",
+  "createdAt": "2026-12-11T11:41:56.157Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "20% RATES ON PURPOSE"
+    }
+  },
+  "duration": 45,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "How do you kill 14.8 percent inflation? In 1979, Fed Chairman Paul Volcker did something almost nobody had the stomach for — he pushed interest rates to twenty percent. On purpose. Mortgage payments exploded. Unemployment hit 10.8 percent. Farmers drove tractors around the Fed in protest. He got death threats. And he held. By 1983, inflation was under three percent. That's the price of re-anchoring trust in money. Remember that, every time someone tells you fixing inflation is painless.",
+  "notes": "Ledger R5 — 20% Rates On Purpose · THE LEDGER (v3 — top-zone layout)",
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_adam:How do you kill 14.8 percent inflation? In 1979, Fed Chairman Paul Volcker did something almost nobody had the stomach for — he pushed interest rates to twenty percent. On purpose. Mortgage payments exploded. Unemployment hit 10.8 percent. Farmers drove tractors around the Fed in protest. He got death threats. And he held. By 1983, inflation was under three percent. That's the price of re-anchoring trust in money. Remember that, every time someone tells you fixing inflation is painless.",
+        "start": 0.8,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:tense",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:impact",
+        "at": 0.15,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:riser",
+        "at": 5,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:heartbeat",
+        "at": 7,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:heartbeat",
+        "at": 10,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:downer",
+        "at": 14,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:heartbeat",
+        "at": 16.5,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:ding",
+        "at": 22,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:impact",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:ding",
+        "at": 36,
+        "volume": 0.5
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.036,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)",
+    "style": "hormozi-pop"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-11T13:23:42.277Z",
+  "htmlBytes": 9303,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-11T13:23:42.282Z",
+  "runId": 48790033793,
+  "failure": "render produced no media (see run logs)"
+}

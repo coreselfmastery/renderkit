@@ -554,7 +554,7 @@
       "properties": {
         "vo": {
           "type": "array",
-          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts. v9 farm: 'clone:<text>@<reference-url>' = zero-shot ZONOS3-Mini voice clone on Kaggle (or set src 'clone:<text>' + vo.ref); Kokoro remains the default for 'kokoro:' voices.",
+          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts. Premade voices ONLY via Kokoro-82M ('kokoro:<voice>[@speed]:<text>', dual blends 'af_heart:0.6+am_michael:0.4', or 'tts:<text>'). Voice cloning is deprecated and auto-converts to Kokoro.",
           "items": {
             "type": "object",
             "required": [
@@ -1179,7 +1179,7 @@
         },
         "voice": {
           "type": "array",
-          "description": "ZONOS3-Mini (Apache-2.0) zero-shot voice clones from a 5-10s reference clip",
+          "description": "Deprecated legacy voice clone array (auto-routed to premade Kokoro-82M voices on CPU)",
           "items": {
             "type": "object",
             "required": [
@@ -1296,7 +1296,7 @@
         },
         "src": {
           "type": "string",
-          "description": "image/video/audio source: URL / repo path / asset id. v9 farm: 'gen:<prompt>' (SFX/music via timeline audio/bgm) and 'clone:<text>@<ref-url>' (voice clone) run on the Kaggle T4 x2 farm when armed — keyless fallbacks otherwise."
+          "description": "image/video/audio source: URL / repo path / asset id. v10.1 farm: 'gen:<prompt>' (SFX/music via timeline audio/bgm) runs on Kaggle T4 x2 when armed; VO uses premade Kokoro-82M voices on CPU."
         },
         "search": {
           "type": "object",

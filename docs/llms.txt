@@ -5,9 +5,8 @@
 > Brand Kit, Voice Studio, Design tab, or direct queue/<id>.json commits).
 > RenderKit's cloud engine runs Kokoro TTS (54 neural voices), WhisperX,
 > faster-whisper, Silero VAD, Chromium/Playwright, WebGL/Three.js, rembg, and
-> FFmpeg on parallel GitHub Actions runners — plus the KAGGLE GPU FARM (armed via the KAGGLE_API_TOKEN repo secret):
-> Z-Image-Turbo images, MMAudio SFX, ACE-Step v1.5 music and ZONOS3 voice
-> clones on auto-pushed free T4 x2 kernels (both GPUs, fp16, generated
+> SDXL (Karras 24-step) / Z-Image-Turbo images, MMAudio SFX & ACE-Step v1.5 music
+> on auto-pushed free T4 x2 kernels, plus CPU Kokoro-82M premade voices (54+ voices) (both GPUs, fp16, generated
 > notebooks — never preset). Zero local tools, zero templates, unlimited
 > creative freedom, any duration up to 4 hours, any aspect or custom WxH.
 
@@ -73,65 +72,37 @@ with permanent tokenless download URLs.
       "wordsPerCaption": 3
     }
 
-# V10 KAGGLE GPU FARM (T4 x2 · auto-notebooks · ai:/gen:/clone: sources · ARMED)
+# V10.1 KAGGLE GPU FARM (T4 x2 · Premade Voices Only · ai:/gen: · ARMED)
 
-ALREADY ARMED: the committed farm/kaggle.json carries the API token, so ai:/
-gen:/clone: sources render on real T4 x2 kernels with ZERO setup — any agent
-that can commit queue/<id>.json gets real GPU renders. Credential ladder (any
-one arms it): env/secret KAGGLE_API_TOKEN (new-style KGAT_... token) >
-KAGGLE_USERNAME + KAGGLE_KEY > committed farm/kaggle.json > ~/.kaggle/
-kaggle.json. Token-only creds auto-resolve the account username via the CLI.
-Bypass the in-repo file for keyless CI with env RK_KAGGLE_JSON=0. Create your
-own token: kaggle.com -> Settings -> API Tokens -> Create Token.
+ALREADY ARMED: the committed farm/kaggle.json carries the API token, so ai:/gen:
+sources render on real T4 x2 kernels with ZERO setup — any agent that can commit
+queue/<id>.json gets real GPU renders. Credential ladder: env KAGGLE_API_TOKEN >
+KAGGLE_USERNAME + KAGGLE_KEY > committed farm/kaggle.json > ~/.kaggle/kaggle.json.
+Bypass with env RK_KAGGLE_JSON=0.
 
-Write ANY of these sources in a job and RenderKit generates a fresh Kaggle
-notebook from the task (never preset), pushes it via the Kaggle API (auto-run,
-T4 x2 pinned, private, internet on), polls, downloads the outputs and maps
-them straight back into the job before rendering. V10: ONE SEPARATE NOTEBOOK
-PER MODALITY — image / sfx / bgm / voice — up to 4 separate notebooks per job
-pushed, run and polled in parallel (default 2 concurrent — Kaggle allows ~2 GPU sessions; configure 1..16 via
-farm.parallel; shards image<=6 sfx<=8 bgm=1 voice<=3 tasks per notebook), one
-automatic retry per kernel, and chunked long-form jobs dedupe kernels by task
-hash (slice N reuses slice 0's outputs). WITHOUT credentials or on kernel
-failure every task degrades to keyless paths (pollinations images / synth SFX
-/ synth BGM beds / Kokoro voice) and the job ALWAYS renders — the farm only
-ever upgrades quality.
+Write ai:/gen: sources in a job and RenderKit generates a fresh Kaggle notebook
+from the task (never preset), pre-downloads shared HF weights once in the parent
+process before spawning 2 GPU workers (prevents dual-T4 host RAM OOM), pushes
+via Kaggle API (T4 x2 pinned, private, internet on), polls, and maps outputs
+back automatically. ONE SEPARATE NOTEBOOK PER GPU MODALITY (image / sfx / bgm),
+default parallel=2 (matches Kaggle's 2-GPU session limit — no kernel cancel churn).
+On failure or keyless envs, tasks degrade to keyless fallbacks and ALWAYS render.
 
-- IMAGE — SDXL Base 1.0 (Stability AI, Open RAIL++, ~7 GB fp16) is the v10
-  farm DEFAULT: verified end-to-end on Kaggle T4 x2 at exact 1920x1080 in ~78s
-  per frame with vae tiling. Z-Image-Turbo (Tongyi-MAI, Apache-2.0, 6B DiT,
-  8-step turbo) is available as an explicit opt-in (model: "zimage-turbo"):
-  its 6B DiT needs 16-20 GB for full-size inference, so on a 14.6 GB T4 it
-  runs bf16 + cpu-offload at a capped canvas and upscales to your exact WxH.
-  * assets[].url: "ai:<prompt>"                       -> Z-Image-Turbo asset
-  * layers[].src: "ai:<prompt>"                       -> Z-Image-Turbo layer
-  * timeline image track gen: { prompt, w, h, seed, engine: "kaggle" }
-    (engine: "auto" = farm when armed else keyless; "pollinations" = keyless)
-  * farm.images[]: { id, prompt, negative_prompt?, w?, h?, count?, steps?, seed?, model?: "zimage-turbo"|"sdxl" }
-    -> output registers as an asset; reference by id or "farm:<id>" anywhere
-- SFX — MMAudio large_44k_v2 (MIT, CVPR-2025, ~6 GB fp16, 44.1 kHz), one
-  process per T4, fp32 relaunch guard on fp16 hiccups.
-  * audio.sfx[].src: "gen:<prompt>" (+ .seconds 1..20, .steps, .seed,
-    .negative_prompt)   example: "gen:deep cinematic boom with sub rumble"
-- BGM — ACE-Step v1.5 turbo (MIT, 2B turbo DiT 8-step + 0.6B 5Hz LM, <4 GB,
-  minutes-long): instrumental beds or full vocal songs, isolated uv env.
-  * audio.bgm[].src: "gen:<prompt>" (+ .seconds 10..600, .bpm, .lyrics,
-    .instrumental default true, .lang)   example: "gen:dark synthwave retrowave, instrumental"
-- VOICE — ZONOS3-Mini (Zyphra, Apache-2.0, 0.9B MoE) zero-shot cloning from a
-  5-10s public reference clip. Long scripts auto-chunk at sentence
-  boundaries; WhisperX re-aligns the clone so words[]/captions stay perfect.
-  Kokoro (54 voices) stays the default for non-clone VO — zero farm needed.
-  * audio.vo[].src: "clone:<text>@<reference-url>"    (or "clone:<text>" + vo.ref)
-- farm block knobs: { enabled, engine, parallel, timeoutMinutes, images[], sfx[], bgm[], voice[] }
-- Why these models (researched 2026-12, license + T4 fit verified):
-  Z-Image-Turbo > FLUX.1-dev (NC license) / Qwen-Image (research license);
-  MMAudio > Stable Audio Open (Community License, 47s cap) / AudioLDM2;
-  ACE-Step v1.5 > MusicGen (CC-BY-NC, 30s, 16 GB fp32) / YuE (>16 GB);
-  ZONOS3-Mini > F5-TTS / XTTS (non-commercial weights). See the Farm tab.
-- Kernel contracts: /kaggle/working/farm-manifest.json + farm-log.txt are
-  pulled back with the outputs; every kernel is private + auto-dispatched,
-  safe to delete; unlimited notebooks; Kaggle session limits are waited out
-  automatically (120s backoff + retry).
+- IMAGE — SDXL Base 1.0 (Stability AI, Open RAIL++, ~7 GB fp16) with
+  dpmpp_2m_karras @ 24 steps (~45s/frame, anti-watermark negative prompt + aspect
+  inherited automatically from job.output e.g. 9:16 -> 1080x1920).
+  Z-Image-Turbo is opt-in (model: "zimage-turbo", bf16 + cpu-offload).
+  * assets[].url: "ai:<prompt>"                       -> GPU-rendered image
+  * layers[].src: "ai:<prompt>"                       -> GPU-rendered layer
+  * timeline image track gen: { prompt, w?, h?, negative_prompt?, steps?, guidance?, seed?, engine: "kaggle"|"auto"|"pollinations" }
+  * farm: { parallel?: 2, style?: "editorial film grain,...", negativePrompt?: "...", images: [{ id, prompt, negative_prompt?, w?, h?, steps?, guidance?, seed?, model?: "sdxl"|"zimage-turbo" }] }
+- SFX — MMAudio large_44k_v2 (MIT, CVPR-2025, 44.1 kHz, 18 steps), one process per T4.
+  * audio.sfx[].src: "gen:<prompt>" (+ .seconds 1..20, .steps, .seed, .negative_prompt)
+- BGM — ACE-Step v1.5 turbo (MIT, isolated uv env): instrumental beds or vocal tracks.
+  * audio.bgm[].src: "gen:<prompt>" (+ .seconds 10..600, .bpm, .lyrics, .instrumental default true, .lang)
+- VOICE (PREMADE ONLY — NO CLONING): Kokoro-82M (54+ premade neural voices across
+  9 languages + voice blending + @speed + multi-speaker) runs fast on CPU with
+  WhisperX word alignment — zero GPU session burn.
 
 # V8 CAPABILITIES (CapCut-style visual graphics + zero-queue parallel farm + all-rounder agent)
 - STICKER & GRAPHIC TRACKS (type: "sticker" | "graphic"): 17 crisp built-in
@@ -268,30 +239,29 @@ window.renderkit = {
   sfx: { list: [...], url(name) }
 }
 
+  rk.version ("10.1"), rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
 window.rk (v11 director toolkit):
   rk.version, rk.time, rk.frame (number) / rk.frameAt() (callable twin), rk.fps, rk.duration
-  rk.useCurrentFrame(), rk.interpolate(frame, inRange, outRange, {easing: name|fn})
   rk.clamp(v, lo, hi), rk.lerp(a, b, k), rk.remap(v, a, b, c, d, ease?)
   rk.seg(t, s, e, ease?), rk.fade(t, s, e, in?, out?), rk.roundRect(ctx, x, y, w, h, r)
   rk.drawText(ctx, text, x, y, maxW, opts), rk.sentences(), rk.sentenceAt(t)
   rk.scene([{ id, at|pct|atSentence|atWord, end|dur|endSentence|endWord }], t)
-  rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...), rk.seq(t, s, e)
-  rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
-  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.sceneBeat(t), rk.beatPulse(t)
-  rk.spectrum(t, band?), rk.beatNear(t, w?), rk.silenceAt(t), rk.silences()
+  rk.sceneBeat(t, count, dur?), rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...)
+  rk.seq(t, s, e), rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
+  rk.preloadAssets(ids?), rk.getAssetImage(idOrUrl)
+  rk.drawMediaCover(ctx, idOrImg, rect, { kenBurns, driftX, driftY, progress, scrim, radius })
+  rk.layoutStage(W, H, { safe, top, padX }) -> { portrait, safe, header, stage, split(r), cards(n) }
+  rk.drawCard(ctx, rect, { bg, border, accent, accentSide, radius, alpha })
+  rk.drawChart(ctx, rect, data, { type: "bars"|"line"|"ring", progress, accent, suffix })
+  rk.drawProgressTrack(ctx, rect, progress, { bg, accent }), rk.drawPill(ctx, x, y, text, opts)
+  rk.transitionOverlay(ctx, W, H, p, "flash"|"wipe"|"fade", opts)
+  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.beatPulse(t), rk.spectrum(t, band?)
+  rk.beatNear(t, w?), rk.silenceAt(t), rk.bpm, rk.isSpeaking(t), rk.speechSegmentAt(t)
+  rk.words(), rk.wordsAt(start, end), rk.activeWord(t), rk.activeCaption(t)
   rk.bpm (number), rk.beats(), rk.downbeats()   <- v11: top-level music metadata
-  rk.isSpeaking(t), rk.speechSegmentAt(t), rk.words(), rk.wordsAt(start, end)
-  rk.activeWord(t), rk.activeCaption(t)
-
 rk.ease.* (v11 — STANDARD names first; unknown names warn once and degrade to
-linear): linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic,
-inQuart, outQuart, inOutQuart, inQuint, outQuint, inOutQuint, inExpo, outExpo,
-outBack, inOutBack, inSine, outSine, inOutSine, easeIn, easeOut, inout,
-outBounce, outElastic — plus v10 legacy aliases in2, out2, inOut3, out5,
-expoOut, backOut, elasticOut, bounceOut (all kept for old scenes).
   rk.camera.{handheld,shake,zoomPunch,panTo,letterbox}, rk.shader(fragGLSL)
-  rk.rig.{blink,mouth,mouthStage,headBob,squash}
-  rk.safeZone('tiktok'|'ig'|'yt'), rk.fitText(el), rk.palette(url)
+  rk.rig.{blink,mouth,mouthStage,headBob,squash}, rk.safeZone('captions'|'tiktok'|'ig'|'yt'), rk.fitText(el)
 
 Baked offline libs (/opt/rk-libs): Three.js r128 + module 0.160, GSAP 3.12.5,
 D3 7.9, Pixi.js 7.4, p5 1.9, Matter.js 0.19, lottie-web, Rough.js, ECharts 5.5,
