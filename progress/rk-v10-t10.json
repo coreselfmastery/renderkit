@@ -1,8 +1,9 @@
 {
   "id": "rk-v10-t10",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-11T08:11:52.047Z",
-  "note": "Kaggle farm armed: API token KGAT_88ab6…",
-  "seconds": 1
+  "stage": "media",
+  "percent": 6,
+  "updatedAt": "2026-12-11T08:12:11.182Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "etaSec": 323,
+  "seconds": 21
 }
