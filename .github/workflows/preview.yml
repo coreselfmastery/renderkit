@@ -51,6 +51,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Trust the workspace (container uid differs from the checkout owner)
+        run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
+
       - name: Materialize the preview job + times
         env:
           EVENT_PATH: ${{ github.event_path }}
@@ -60,7 +63,6 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const { execSync } = require("child_process");
             let job = null, at = process.env.INPUT_AT;
             if (process.env.EVENT_NAME === "repository_dispatch") {
               const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
@@ -70,15 +72,21 @@ jobs:
                 try { job = JSON.parse(fs.readFileSync("queue/" + p.job_id + ".json", "utf8")); } catch (e) {}
               }
             } else if (process.env.EVENT_NAME === "push") {
-              // v12.5: tokenless preview request written by the relay
-              const changed = execSync("git show --name-only --pretty=format: HEAD").toString().split("\n")
-                .filter((f) => /^previews\/.*\.json$/.test(f.trim())).map((f) => f.trim());
-              if (changed.length) {
+              // v12.5: tokenless preview request written by the relay.
+              // Read the push payload — `git show` fails in the container with
+              // "dubious ownership" and this needs no git at all.
+              const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
+              const files = [];
+              for (const c of (ev.commits || [])) {
+                for (const f of [].concat(c.added || [], c.modified || [])) files.push(f);
+              }
+              const target = files.filter((f) => /^previews\/.*\.json$/.test(f))[0];
+              if (target) {
                 try {
-                  const req = JSON.parse(fs.readFileSync(changed[0], "utf8"));
+                  const req = JSON.parse(fs.readFileSync(target, "utf8"));
                   job = req.job;
                   if (Array.isArray(req.at) && req.at.length) at = req.at.join(",");
-                } catch (e) { console.error("preview: unreadable request " + changed[0]); }
+                } catch (e) { console.error("preview: unreadable request " + target); }
               }
             } else if (process.env.INPUT_JOB_ID) {
               job = JSON.parse(fs.readFileSync("queue/" + process.env.INPUT_JOB_ID + ".json", "utf8"));
