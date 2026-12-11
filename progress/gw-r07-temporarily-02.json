@@ -1,7 +1,11 @@
 {
   "id": "gw-r07-temporarily-02",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48771511275",
-  "updatedAt": "2026-12-11T11:16:34.702Z"
+  "updatedAt": "2026-12-11T11:18:13.403Z",
+  "note": "html job",
+  "durationSeconds": 34,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
