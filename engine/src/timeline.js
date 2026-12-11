@@ -53,6 +53,15 @@ function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
 function trackKey(tr, i) { return tr.id || ('t' + i); }
 
+/* v11: hex colors -> hex+alpha without breaking named colors ('red' + '66' was invalid) */
+function hexA(c, a) {
+  c = String(c == null ? '' : c).trim();
+  var m = /^#([0-9a-f]{6})$/i.exec(c); if (m) return '#' + m[1] + a;
+  m = /^#([0-9a-f]{3})$/i.exec(c); if (m) return '#' + m[1][0] + m[1][0] + m[1][1] + m[1][1] + m[1][2] + m[1][2] + a;
+  return c;
+}
+
+
 function renderStickerHtml(tr, key) {
   if (tr.html) return String(tr.html);
   if (tr.svg) return String(tr.svg);
@@ -79,7 +88,7 @@ function renderStickerHtml(tr, key) {
     case 'lower-third':
       return '<div style="display:flex;align-items:stretch;background:' + bg + ';backdrop-filter:blur(12px);border-radius:1.2rem;overflow:hidden;border:0.15rem solid rgba(255,255,255,0.16);box-shadow:0 1.2rem 3.4rem rgba(0,0,0,0.5);width:100%"><div style="width:0.9rem;background:' + accent + '"></div><div style="padding:1.2rem 2rem;text-align:left"><div style="font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.8rem;color:' + color + ';line-height:1.1">' + text + '</div>' + (sub ? '<div style="font-family:Inter,Arial,sans-serif;font-weight:600;font-size:1.85rem;color:' + accent + ';margin-top:0.35rem">' + sub + '</div>' : '') + '</div></div>';
     case 'callout':
-      return '<div style="background:' + bg + ';backdrop-filter:blur(12px);border:0.2rem solid ' + accent + ';border-radius:1.4rem;padding:1.4rem 2.2rem;text-align:left;box-shadow:0 1rem 3rem rgba(0,0,0,0.5),0 0 2.5rem ' + accent + '33;width:100%"><div style="font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.6rem;color:' + color + ';line-height:1.15">' + text + '</div>' + (sub ? '<div style="font-family:Inter,Arial,sans-serif;font-weight:500;font-size:1.8rem;color:rgba(255,255,255,0.78);margin-top:0.45rem">' + sub + '</div>' : '') + '</div>';
+      return '<div style="background:' + bg + ';backdrop-filter:blur(12px);border:0.2rem solid ' + accent + ';border-radius:1.4rem;padding:1.4rem 2.2rem;text-align:left;box-shadow:0 1rem 3rem rgba(0,0,0,0.5),0 0 2.5rem ' + hexA(accent, '33') + ';width:100%"><div style="font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.6rem;color:' + color + ';line-height:1.15">' + text + '</div>' + (sub ? '<div style="font-family:Inter,Arial,sans-serif;font-weight:500;font-size:1.8rem;color:rgba(255,255,255,0.78);margin-top:0.45rem">' + sub + '</div>' : '') + '</div>';
     case 'progress-bar':
       return '<div style="width:100%;height:100%;min-height:1.1rem;background:rgba(255,255,255,0.16);border-radius:99rem;overflow:hidden;border:0.1rem solid rgba(255,255,255,0.15)"><div class="rk-pfill" style="width:0%;height:100%;background:linear-gradient(90deg,' + accent + ',' + color + ');border-radius:99rem"></div></div>';
     case 'check-badge':
@@ -87,9 +96,9 @@ function renderStickerHtml(tr, key) {
     case 'star-burst':
       return '<div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1"><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="60,4 73,32 104,20 92,50 118,64 90,78 100,108 68,94 56,118 44,92 14,102 26,72 2,56 30,44 20,14 50,28" fill="' + esc(accent) + '"/></svg><span style="position:relative;font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.3rem;color:#05060a;text-align:center;padding:0 12%">' + text + '</span></div>';
     case 'sparkle-frame':
-      return '<div style="width:100%;height:100%;min-height:10rem;border:0.35rem solid ' + accent + ';border-radius:1.8rem;box-shadow:0 0 3rem ' + accent + '66, inset 0 0 2.4rem ' + accent + '33"></div>';
+      return '<div style="width:100%;height:100%;min-height:10rem;border:0.35rem solid ' + accent + ';border-radius:1.8rem;box-shadow:0 0 3rem ' + hexA(accent, '66') + ', inset 0 0 2.4rem ' + hexA(accent, '33') + '"></div>';
     case 'pill-tag':
-      return '<div style="display:inline-flex;align-items:center;justify-content:center;background:' + accent + ';color:#05060a;padding:0.75rem 1.8rem;border-radius:99rem;font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.2rem;letter-spacing:0.06em;box-shadow:0 0.8rem 2.2rem ' + accent + '55">' + text + '</div>';
+      return '<div style="display:inline-flex;align-items:center;justify-content:center;background:' + accent + ';color:#05060a;padding:0.75rem 1.8rem;border-radius:99rem;font-family:Archivo Black,Arial,sans-serif;font-weight:900;font-size:2.2rem;letter-spacing:0.06em;box-shadow:0 0.8rem 2.2rem ' + hexA(accent, '55') + '">' + text + '</div>';
     case 'glass-card':
       return '<div style="width:100%;height:100%;min-height:8rem;background:' + bg + ';backdrop-filter:blur(16px);border:0.15rem solid rgba(255,255,255,0.22);border-radius:1.6rem;box-shadow:0 1.4rem 4rem rgba(0,0,0,0.45);padding:1.6rem;color:' + color + ';font-family:Inter,Arial,sans-serif">' + (tr.text ? '<div style="font-weight:800;font-size:2.4rem">' + text + '</div>' : '') + (sub ? '<div style="opacity:0.8;font-size:1.7rem;margin-top:0.4rem">' + sub + '</div>' : '') + '</div>';
     case 'flame':
@@ -148,6 +157,8 @@ function compileTimeline(job, ctx) {
   }).filter(Boolean).join('\n');
   const fontLinks = fonts.map((f) => {
     if (f.css) return '<link rel="stylesheet" href="' + esc(f.css) + '">';
+    // v11: {family, url:'…/font.css'} stylesheet URLs now emit a <link> (v10 silently dropped them)
+    if (f.url && /\.css(\?|$)/i.test(f.url)) return '<link rel="stylesheet" href="' + esc(f.url) + '">';
     if (f.gfont || f.google || !f.url) {
       const name = encodeURIComponent(String(f.family || '').replace(/ /g, '+'));
       return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + name + ':wght@400;700;900&display=swap">';
@@ -177,6 +188,7 @@ function compileTimeline(job, ctx) {
       cssParts.push('.rki-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + ((y - (h == null ? 1 : h) / 2) * 100) + '%;width:' + (w * 100) + '%;' +
         (h != null ? 'height:' + (h * 100) + '%;' : 'aspect-ratio:auto;') +
         'object-fit:' + fit + ';object-position:center;opacity:' + op + ';overflow:hidden;border-radius:' + (rounded * 100) + 'rem;' +
+        'z-index:' + (100 + Math.round(z)) + ';' +
         (blur > 0 ? 'filter:blur(' + (blur * 0.6).toFixed(2) + 'rem);' : '') +
         'will-change:transform,opacity;}');
       bodyParts.push('<img id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" src="' + esc(src) + '" alt="" draggable="false">');
@@ -191,7 +203,8 @@ function compileTimeline(job, ctx) {
       const rounded = num(tr.rounded, 0);
       const cls = 'rkv rkv-' + key;
       cssParts.push('.rkv-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + ((y - (h == null ? 1 : h) / 2) * 100) + '%;width:' + (w * 100) + '%;' +
-        (h != null ? 'height:' + (h * 100) + '%;' : '') +
+        (h != null ? 'height:' + (h * 100) + '%;' : ('aspect-ratio:' + (film && film.fw && film.fh ? (film.fw + '/' + film.fh) : '16/9') + ';')) +
+        'z-index:' + (100 + Math.round(z)) + ';' +
         'opacity:' + op + ';border-radius:' + (rounded * 100) + 'rem;overflow:hidden;will-change:transform;}.' + cls + ' canvas{width:100%;height:100%;display:block;object-fit:' + (tr.fit === 'contain' ? 'contain' : 'cover') + ';}');
       const poster = film && film.poster ? film.poster : (images[key] || '');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" data-film="' + key + '">' +
@@ -219,7 +232,11 @@ function compileTimeline(job, ctx) {
       const glowT = s.glow ? ('filter:drop-shadow(0 0 ' + num(s.glowSize, 1.8) + 'rem ' + css(s.glow, color) + ');') : '';
       const shadow = s.shadow !== false ? ('text-shadow:' + (typeof s.shadow === 'string' ? s.shadow : '0 0.35rem 1.4rem rgba(0,0,0,0.88),0 0.1rem 0.25rem rgba(0,0,0,0.95)') + ';') : '';
       const bgst = s.bg ? ('background:' + s.bg + ';padding:0.3em 0.55em;border-radius:0.18em;') : '';
-      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';word-break:normal;overflow-wrap:break-word;text-wrap:balance;' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}');
+      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';word-break:normal;overflow-wrap:break-word;text-wrap:balance;' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}' +
+        // v11 (C2 fix): segments flow INLINE inside a .rk-line wrapper — the old column-flex
+        // layout blockified every word/char span into its own line ("vertical word tower").
+        '.rkt-' + key + ' .rk-line{display:block;width:100%;text-align:' + align + ';}' +
+        '.rkt-' + key + ' .rk-seg{display:inline-block;white-space:pre;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" style="z-index:' + (100 + Math.round(z)) + '"></div>');
       runners.push({ key, type: 'text', tr, start, end, z });
     } else if (type === 'shape') {
@@ -244,7 +261,7 @@ function compileTimeline(job, ctx) {
       const glow = s.glow ? ('box-shadow:0 0 ' + num(s.glowSize, 2.5) + 'rem ' + css(s.glow, color) + ';') : '';
       const blend = s.blend ? ('mix-blend-mode:' + css(s.blend, 'normal') + ';') : '';
       const border = (!isRing && s.border) ? ('border:' + css(s.border, '0.2rem solid rgba(255,255,255,0.25)') + ';') : '';
-      cssParts.push('.rks-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + ((y - (shape === 'underline' ? ulH : h) / 2) * 100) + '%;width:' + (w * 100) + '%;' + extra + 'opacity:' + op + ';' + (radius ? 'border-radius:' + (radius === 99 ? '99rem' : radius * 100 + 'rem') + ';' : '') + glow + blend + border + 'transform:rotate(' + rot + 'deg);will-change:transform,opacity;}');
+      cssParts.push('.rks-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + ((y - (shape === 'underline' ? ulH : h) / 2) * 100) + '%;width:' + (w * 100) + '%;' + extra + 'z-index:' + (100 + Math.round(z)) + ';opacity:' + op + ';' + (radius ? 'border-radius:' + (radius === 99 ? '99rem' : radius * 100 + 'rem') + ';' : '') + glow + blend + border + 'transform:rotate(' + rot + 'deg);will-change:transform,opacity;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '"></div>');
       runners.push({ key, type: 'shape', tr, start, end, z });
     } else if (type === 'counter') {
@@ -256,7 +273,7 @@ function compileTimeline(job, ctx) {
       const rot = num(s.rotate, 0);
       const z = num(tr.z, 0);
       const cls = 'rkc rkc-' + key;
-      cssParts.push('.rkc-' + key + '{position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;transform:translateX(-50%) translateY(-50%)' + (rot ? ' rotate(' + rot + 'deg)' : '') + ';font-family:' + fam + ';font-weight:' + css(s.weight, 900) + ';font-size:' + size + 'rem;color:' + color + ';text-shadow:0 0.6rem 2.6rem rgba(0,0,0,0.6);white-space:nowrap;will-change:transform,opacity;font-variant-numeric:tabular-nums;}');
+      cssParts.push('.rkc-' + key + '{position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;z-index:' + (100 + Math.round(z)) + ';transform:translateX(-50%) translateY(-50%)' + (rot ? ' rotate(' + rot + 'deg)' : '') + ';font-family:' + fam + ';font-weight:' + css(s.weight, 900) + ';font-size:' + size + 'rem;color:' + color + ';text-shadow:0 0.6rem 2.6rem rgba(0,0,0,0.6);white-space:nowrap;will-change:transform,opacity;font-variant-numeric:tabular-nums;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '"></div>');
       runners.push({ key, type: 'counter', tr, start, end, z });
     } else if (type === 'sticker' || type === 'graphic') {
@@ -269,7 +286,7 @@ function compileTimeline(job, ctx) {
       const z = num(tr.z, 20);
       const cls = 'rkg rkg-' + key;
       const blend = s.blend ? ('mix-blend-mode:' + css(s.blend, 'normal') + ';') : '';
-      cssParts.push('.rkg-' + key + '{position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;width:' + (w * 100) + '%;' + (h != null ? 'height:' + (h * 100) + '%;' : '') + 'transform:translate(-50%,-50%) rotate(' + rot + 'deg);display:flex;align-items:center;justify-content:center;opacity:' + op + ';' + blend + 'will-change:transform,opacity;}');
+      cssParts.push('.rkg-' + key + '{position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;z-index:' + (100 + Math.round(z)) + ';width:' + (w * 100) + '%;' + (h != null ? 'height:' + (h * 100) + '%;' : '') + 'transform:translate(-50%,-50%) rotate(' + rot + 'deg);display:flex;align-items:center;justify-content:center;opacity:' + op + ';' + blend + 'will-change:transform,opacity;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '">' + renderStickerHtml(tr, key) + '</div>');
       runners.push({ key, type: 'sticker', tr, start, end, z });
     }
@@ -283,7 +300,7 @@ function compileTimeline(job, ctx) {
   transitions.forEach((t) => {
     bodyParts.push('<div id="rktr-' + t.i + '" class="rk-tr" style="background:' + t.color + '"></div>');
   });
-  cssParts.push('.rk-tr{position:absolute;inset:0;pointer-events:none;opacity:0;}');
+  cssParts.push('.rk-tr{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:900;}');
 
   /* ---- fx layers ---- */
   const fx = tl.fx || {};
@@ -293,19 +310,19 @@ function compileTimeline(job, ctx) {
   const scan = fx.scanlines ? num(fx.scanOpacity, 0.18) : 0;
   if (vignette > 0) {
     bodyParts.push('<div class="rk-vig"></div>');
-    cssParts.push('.rk-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,' + clamp(vignette, 0, 1) + ') 100%);}');
+    cssParts.push('.rk-vig{position:absolute;inset:0;pointer-events:none;z-index:960;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,' + clamp(vignette, 0, 1) + ') 100%);}');
   }
   if (grain > 0) {
     bodyParts.push('<svg class="rk-grain" xmlns="http://www.w3.org/2000/svg"><filter id="rkgrain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#rkgrain)"/></svg>');
-    cssParts.push('.rk-grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:' + clamp(grain, 0, 1) + ';mix-blend-mode:overlay;}');
+    cssParts.push('.rk-grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:961;opacity:' + clamp(grain, 0, 1) + ';mix-blend-mode:overlay;}');
   }
   if (scan > 0) {
     bodyParts.push('<div class="rk-scan"></div>');
-    cssParts.push('.rk-scan{position:absolute;inset:0;pointer-events:none;opacity:' + scan + ';background:repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 1px, transparent 1px, transparent 3px);}');
+    cssParts.push('.rk-scan{position:absolute;inset:0;pointer-events:none;z-index:962;opacity:' + scan + ';background:repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 1px, transparent 1px, transparent 3px);}');
   }
   if (letterbox > 0) {
     bodyParts.push('<div class="rk-lb rk-lbt"></div><div class="rk-lb rk-lbb"></div>');
-    cssParts.push('.rk-lb{position:absolute;left:0;right:0;height:' + (letterbox * 50) + '%;background:#000;pointer-events:none;} .rk-lbt{top:0;} .rk-lbb{bottom:0;}');
+    cssParts.push('.rk-lb{position:absolute;left:0;right:0;z-index:970;height:' + (letterbox * 50) + '%;background:#000;pointer-events:none;} .rk-lbt{top:0;} .rk-lbb{bottom:0;}');
   }
 
   /* ---- runtime payload ---- */
@@ -451,7 +468,9 @@ function buildRuntime() {
   function enterState(tr, t) {
     var ed = Math.max(0.001, Number(tr.enter && tr.enter.dur != null ? tr.enter.dur : 0.45));
     var type = (tr.enter && tr.enter.type) || 'fade';
-    if (t <= 0) return ENTERS.none(0);
+    // v11 (M5): t=0 must evaluate the ENTER fn at p=0, not ENTERS.none(0)
+    // — the old full-opacity return caused a 1-frame flash before fade-in.
+    if (t <= 0) { var fn0 = ENTERS[type] || ENTERS.fade; return fn0(0); }
     var p = Math.min(1, t / ed);
     var fn = ENTERS[type] || ENTERS.fade;
     return fn(p);
@@ -462,14 +481,16 @@ function buildRuntime() {
     if (tLeft < 0) return { op: 0, dx: 0, dy: 0, sc: 1 };
     var p = Math.min(1, tLeft / ed);
     if (p >= 1) return { op: 1, dx: 0, dy: 0, sc: 1 };
+    // v11 (C3): p is the REMAINING fraction (1 -> 0 across the exit window).
+    // opacity must FALL 1->0 (was q, inverted: hard-cut to invisible, fade back IN, hard cut).
     var q = 1 - p;
-    if (type === 'slideL') return { op: q, dx: -1.06 * p, dy: 0, sc: 1 };
-    if (type === 'slideR') return { op: q, dx: 1.06 * p, dy: 0, sc: 1 };
-    if (type === 'slideUp') return { op: q, dx: 0, dy: -0.9 * p, sc: 1 };
-    if (type === 'slideDown') return { op: q, dx: 0, dy: 0.9 * p, sc: 1 };
-    if (type === 'zoomIn') return { op: q, dx: 0, dy: 0, sc: 1 + 0.5 * p };
-    if (type === 'zoomOut') return { op: q, dx: 0, dy: 0, sc: 1 - 0.4 * p };
-    return { op: q, dx: 0, dy: 0, sc: 1 };
+    if (type === 'slideL') return { op: p, dx: -1.06 * q, dy: 0, sc: 1 };
+    if (type === 'slideR') return { op: p, dx: 1.06 * q, dy: 0, sc: 1 };
+    if (type === 'slideUp') return { op: p, dx: 0, dy: -0.9 * q, sc: 1 };
+    if (type === 'slideDown') return { op: p, dx: 0, dy: 0.9 * q, sc: 1 };
+    if (type === 'zoomIn') return { op: p, dx: 0, dy: 0, sc: 1 + 0.5 * q };
+    if (type === 'zoomOut') return { op: p, dx: 0, dy: 0, sc: 1 - 0.4 * q };
+    return { op: p, dx: 0, dy: 0, sc: 1 };
   }
 
   /* -------- kenburns --------
@@ -510,15 +531,22 @@ function buildRuntime() {
       words.forEach(function (w) { segs.push({ kind: 'word', v: w }); });
     }
     var frag = document.createDocumentFragment();
+    // v11 (C2 fix): all segments live in ONE inline .rk-line wrapper so words flow
+    // horizontally and wrap naturally (v10 column-flex blockified every word span
+    // onto its own line — the "vertical word tower" that broke every multi-word title).
+    var line = document.createElement('div');
+    line.className = 'rk-line';
     var nodes = [];
     segs.forEach(function (sg) {
+      if (sg.v === ' ') { line.appendChild(document.createTextNode(' ')); return; } // keep real wrap opportunities
       var sp = document.createElement('span');
       sp.className = 'rk-seg';
       sp.textContent = sg.v;
-      if (sg.kind === 'word') sp.textContent += ' ';
-      frag.appendChild(sp);
+      line.appendChild(sp);
+      if (sg.kind === 'word') line.appendChild(document.createTextNode(' '));
       nodes.push(sp);
     });
+    frag.appendChild(line);
     el.appendChild(frag);
     runner.segNodes = nodes;
     var stag = Math.max(0, Number(tr.stagger != null ? tr.stagger : 0.05));
@@ -570,10 +598,16 @@ function buildRuntime() {
     var out;
     if (f === 'smart') out = fmtSmart(v, tr);
     else if (/#/.test(f)) {
-      out = Math.round(v).toLocaleString('en-US').replace(/,/g, ',');
-      out = f.replace(/#+/, out).replace('$#', '$' + out);
-      if (f.indexOf('$') === 0 && out.charAt(0) !== '$') out = '$' + out;
-    } else out = f.replace('%d', String(Math.round(v))).replace('%f', String(v));
+      // v11 (M2): replace the ENTIRE #-group incl. embedded separators — v10 replaced
+      // only the first # run and left ',###,###' template tails in the output.
+      var grp = Math.round(v).toLocaleString('en-US');
+      out = f.replace(/#(?:[\s,.#]*#)*/g, grp);
+    } else {
+      // printf-style %1.2f / %.2fB (v10 passed these through literally)
+      var mf = /^([^%]*)%([0-9]*)\.([0-9]+)f(.*)$/.exec(f);
+      if (mf) out = mf[1] + (Number(v).toFixed(Number(mf[3]))) + mf[4];
+      else out = f.replace('%d', String(Math.round(v))).replace('%f', String(v));
+    }
     return (tr.prefix || '') + out + (tr.suffix || '');
   }
 
@@ -704,7 +738,9 @@ function buildRuntime() {
         break;
       }
       case 'burn': {
-        var b = p < 0.5 ? 1 - p * 2 : (p - 0.5) * 2;
+        // v11 (M6): coverage peaks at mid and retracts — v10 started fully covering
+        // the screen at window open (hard cover, open, re-cover — time-reversed).
+        var b = 1 - Math.abs(p - 0.5) * 2;
         var pctb = Math.round(b * 150);
         el.style.opacity = '1';
         el.style.background = 'radial-gradient(circle, transparent 0%, ' + tn.accent + ' 60%, #000 100%)';

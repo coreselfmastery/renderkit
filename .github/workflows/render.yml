@@ -57,7 +57,9 @@ jobs:
       - name: List pending jobs
         id: plan
         env:
-          JOB_ID: ${{ github.event.client_payload.jobId || inputs.job_id || '' }}
+          # v11: accept BOTH jobId and job_id payload keys (finalize.js dispatches
+          # job_id; the v10 workflow only read jobId — dispatched retries were a no-op)
+          JOB_ID: ${{ github.event.client_payload.jobId || github.event.client_payload.job_id || inputs.job_id || '' }}
           LIMIT: ${{ inputs.limit || '100' }}
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -87,12 +89,10 @@ jobs:
     container:
       image: ghcr.io/coreselfmastery/renderkit-v5:main
     runs-on: ubuntu-24.04
-    # v10: 110 min — the Kaggle GPU farm stage (auto-pushed T4x2 notebooks:
-    # Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3, one per modality = up to 4
-    # separate notebooks per job) runs in parallel with slack for kernel queueing
-    # + model downloads + Kaggle session-limit backoff. Jobs WITHOUT farm tasks
-    # never touch the farm (zero-cost fast path) and render as before.
-    timeout-minutes: 110
+    # v11 (M17): 350 min — the 4-hour duration contract (schema/llms.txt) could
+    # never fit in v10's 110-minute budget: 2h+ jobs were killed mid-capture and
+    # finalize saw 'no media in artifact' instead of a timeout. Farm waits included.
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -121,12 +121,11 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          # v10 KAGGLE GPU FARM — armed OUT OF THE BOX: the committed
-          # farm/kaggle.json carries an API token, so every job's ai:/gen:/clone:
-          # sources render on real T4 x2 notebooks with ZERO setup. Optional
-          # overrides: KAGGLE_API_TOKEN secret (KGAT_... token beats the file),
-          # or classic KAGGLE_USERNAME + KAGGLE_KEY. Without any of them the
-          # farm transparently falls back to keyless paths — jobs always render.
+          # v11 KAGGLE GPU FARM — armed via the KAGGLE_API_TOKEN repo secret
+          # (the token was REMOVED from the repo for security: a live credential in
+          # a public repo is a full account takeover). Classic KAGGLE_USERNAME +
+          # KAGGLE_KEY also supported. Without any of them the farm transparently
+          # falls back to keyless paths — jobs always render.
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -156,9 +155,19 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if [ -z "$DRIVE_CREDENTIALS" ]; then echo "GDRIVE_CREDENTIALS secret not set — skipping Drive push"; exit 0; fi
-          MEDIA=$(ls "out/${{ matrix.job.id }}"/*.mp4 "out/${{ matrix.job.id }}"/*.webm "out/${{ matrix.job.id }}"/*.mov "out/${{ matrix.job.id }}"/*.gif 2>/dev/null | head -1 || true)
-          if [ -z "$MEDIA" ]; then echo "no rendered media produced — skip"; exit 0; fi
-          node .github/scripts/gdrive.js --file "$MEDIA" --job "queue/${{ matrix.job.id }}.json"
+          # v11 (L11): push EVERY media file (all aspects, graphics incl. png/jpg),
+          # not just the first .mp4 — graphic jobs never reached Drive in v10.
+          COUNT=0
+          for MEDIA in "out/${{ matrix.job.id }}"/*.mp4 \
+                       "out/${{ matrix.job.id }}"/*.webm \
+                       "out/${{ matrix.job.id }}"/*.mov \
+                       "out/${{ matrix.job.id }}"/*.gif \
+                       "out/${{ matrix.job.id }}"/*.png \
+                       "out/${{ matrix.job.id }}"/*.jpg; do
+            [ -f "$MEDIA" ] || continue
+            node .github/scripts/gdrive.js --file "$MEDIA" --job "queue/${{ matrix.job.id }}.json" && COUNT=$((COUNT+1))
+          done
+          echo "Drive push: $COUNT file(s)"
 
       - name: Upload artifact (per job / per chunk)
         if: always()
@@ -240,4 +249,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           MATRIX: ${{ needs.plan.outputs.matrix }}
+          # v11 (M26): PAT for instant repository_dispatch retries — a
+          # GITHUB_TOKEN retry-commit can never re-trigger this workflow.
+          RK_DISPATCH_TOKEN: ${{ secrets.RK_DISPATCH_TOKEN }}
         run: node .github/scripts/finalize.js

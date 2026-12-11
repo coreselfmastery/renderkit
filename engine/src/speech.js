@@ -147,6 +147,24 @@ function isKokoroSrc(src) {
   return typeof src === 'string' && /^kokoro(?::[a-z0-9_+.:-]+(?:@\d+(?:\.\d+)?)?)?:/i.test(src.trim());
 }
 
+/* v11 (C11): parse the multi-speaker script format
+ *   "[af_heart]Line one. [am_michael]Line two."
+ * into per-voice segments. Text before the first marker is an error (the
+ * whole point is speaker-tagged lines). */
+function parseMultiSegments(text) {
+  const out = [];
+  const re = /\[([a-z]{2}_[a-z0-9_+]+)\]/gi;
+  const marks = [];
+  let m;
+  while ((m = re.exec(String(text || ''))) !== null) marks.push({ voice: m[1].toLowerCase(), idx: m.index, end: re.lastIndex });
+  if (!marks.length) return out;
+  for (let i = 0; i < marks.length; i++) {
+    const segText = String(text || '').slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].idx : String(text || '').length).trim();
+    if (segText) out.push({ voice: marks[i].voice, text: segText });
+  }
+  return out;
+}
+
 function parseKokoroSrc(src) {
   const s = String(src || '').trim();
   if (!isKokoroSrc(s)) return null;
@@ -193,6 +211,82 @@ async function kokoroTo(destFile, src, log, ttsFallbackFn) {
   const txtFile = destFile.replace(/\.wav$/i, '') + '.kokoro.txt';
   fs.mkdirSync(path.dirname(destFile), { recursive: true });
   fs.writeFileSync(txtFile, parsed.text, 'utf8');
+
+  // v11 (C11): kokoro:multi: is implemented as per-voice segment synthesis +
+  // concat. v10 passed voice='multi' straight into Kokoro (which threw), the
+  // worker died without JSON, and the Google-TTS fallback read the [voice]
+  // markers out loud — every multi-speaker job sounded broken.
+  if (parsed.voice === 'multi') {
+    const segments = parseMultiSegments(parsed.text);
+    if (!segments.length) {
+      throw new Error('kokoro:multi: requires [voice] markers — e.g. "[af_heart]Line one. [am_michael]Line two."');
+    }
+    for (const seg of segments) {
+      if (!KOKORO_VOICES.some((v) => v.id === seg.voice)) {
+        throw new Error('kokoro:multi: unknown voice "' + seg.voice + '" — see the voice table in docs/llms.txt');
+      }
+    }
+    const partFiles = [];
+    try {
+      for (let si = 0; si < segments.length; si++) {
+        const seg = segments[si];
+        const partRaw = destFile.replace(/\.wav$/i, '') + '.part' + si + '.raw.wav';
+        const partTxt = partRaw.replace(/\.raw\.wav$/i, '.txt');
+        fs.writeFileSync(partTxt, seg.text, 'utf8');
+        const res = callSpeechWorker('kokoro', [
+          '--text-file', partTxt,
+          '--voice', seg.voice,
+          '--speed', String(parsed.speed),
+          '--out', partRaw
+        ], 180000);
+        if (!res || !res.ok || !fs.existsSync(partRaw)) {
+          throw new Error('kokoro:multi segment ' + (si + 1) + ' (voice ' + seg.voice + ') failed: ' + (res && res.error ? res.error : 'no output'));
+        }
+        const part = partRaw.replace(/\.raw\.wav$/i, '.wav');
+        convertWavStereo44k(partRaw, part);
+        try { fs.rmSync(partRaw, { force: true }); fs.rmSync(partTxt, { force: true }); } catch (e) {}
+        partFiles.push(part);
+      }
+      // concat segments (all pcm_s16le 44.1k stereo -> sample-accurate join)
+      const listFile = destFile.replace(/\.wav$/i, '') + '.parts.txt';
+      fs.writeFileSync(listFile, partFiles.map((f) => "file '" + f.replace(/'/g, "'\\''") + "'").join('\n') + '\n', 'utf8');
+      const rc = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
+        '-f', 'concat', '-safe', '0', '-i', listFile, '-c:a', 'pcm_s16le', destFile],
+        { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 60000 });
+      if (rc.error || rc.status !== 0 || !fs.existsSync(destFile)) {
+        throw new Error('kokoro:multi concat failed: ' + String(rc.stderr || rc.error || '').slice(0, 200));
+      }
+      try { fs.rmSync(listFile, { force: true }); partFiles.forEach((f) => { try { fs.rmSync(f, { force: true }); } catch (e) {} }); } catch (e) {}
+      const info = probe(destFile);
+      return {
+        file: destFile,
+        engine: 'kokoro-multi',
+        voice: 'multi',
+        speakers: segments.map((s) => s.voice),
+        speed: parsed.speed,
+        lang: parsed.lang,
+        duration: info.duration || 0,
+        text: parsed.text
+      };
+    } catch (eMulti) {
+      // never let the fallback TTS speak bracket markers aloud (v10 did)
+      try { partFiles.forEach((f) => { try { fs.rmSync(f, { force: true }); } catch (e2) {} }); } catch (e2) {}
+      if (typeof ttsFallbackFn === 'function') {
+        if (log) log('kokoro:multi failed (' + eMulti.message.slice(0, 160) + ') — falling back to single-voice tts (markers stripped)');
+        const plainText = parsed.text.replace(/\[[a-z]{2}_[a-z0-9_+]+\]\s*/gi, '').trim() || parsed.text;
+        const fb = await ttsFallbackFn(destFile, 'tts-' + parsed.lang + ':' + plainText, log);
+        const info = probe(destFile);
+        return Object.assign({}, fb, {
+          engine: 'tts-fallback',
+          voice: 'multi-fallback',
+          speed: parsed.speed,
+          duration: info.duration || 0,
+          text: plainText
+        });
+      }
+      throw eMulti;
+    }
+  }
 
   const res = callSpeechWorker('kokoro', [
     '--text-file', txtFile,
@@ -529,6 +623,10 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
   let detectedLang = sp.language && sp.language !== 'auto' ? sp.language : null;
 
   // Case A: Explicit transcribe source in job.speech.src or audio-only VO tracks without script
+  // v11 (H16): remember which file Case A already word-collected — Case B must not
+  // collect the SAME audio's words again (the double-push produced 'the the market
+  // market' captions on the common transcribe+kokoro combo).
+  let caseAWordFile = null;
   if (wantsTranscribe) {
     let targetSrc = sp.src;
     if (!targetSrc && voTracks.length) targetSrc = voTracks[0].src;
@@ -570,6 +668,7 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
             emphasis: sp.emphasisAuto !== false ? tagWordEmphasis(w.word) : false
           });
         }
+        caseAWordFile = path.resolve(audioFile);
         (res.speechSegments || []).forEach((s) => allSpeechSegs.push(s));
         (res.silences || []).forEach((s) => allSilences.push(s));
         log('speech AI (' + primaryEngine + '): ' + allWords.length + ' aligned words, ' +
@@ -635,7 +734,7 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
       }
     }
 
-    if (!wantsTranscribe || tr.__script) {
+    if ((!wantsTranscribe || tr.__script) && !(caseAWordFile && path.resolve(filePath) === caseAWordFile)) {
       for (const w of trackRes.words || []) {
         const ws = cutInfo ? cutInfo.remapTime(w.start) : w.start;
         const we = cutInfo ? Math.max(ws + 0.05, cutInfo.remapTime(w.end)) : w.end;

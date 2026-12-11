@@ -29,22 +29,16 @@ const RUN_ID = process.env.RUN_ID || '';
 
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
+// v11 (H10): ONE duration parser — the engine's. v10's local regex disagreed
+// ('2m 30s' = 120s here vs 150s in the engine; '1h 30m' = 3600 vs 5400), so the
+// chunk gate evaluated a different duration than the renderer.
+const { parseDuration } = require('../../engine/src/util');
 function parseDur(v) {
-  if (v == null) return 0;
-  if (typeof v === 'number' && isFinite(v)) return v;
-  const s = String(v).trim();
-  if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
-  const clock = /^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/.exec(s);
-  if (clock) {
-    const a = +clock[1], b = +clock[2], c = clock[3] != null ? +clock[3] : null;
-    return c != null ? a * 3600 + b * 60 + c : a * 60 + b;
-  }
-  const m = /(\d+(?:\.\d+)?)\s*(m|min|s|sec|h|hr)/i.exec(s);
-  if (m) {
-    const n = +m[1], u = m[2].toLowerCase();
-    return n * (u[0] === 'h' ? 3600 : u[0] === 'm' ? 60 : 1);
-  }
-  return 0;
+  try {
+    if (v == null || v === '') return 0;
+    if (typeof v === 'string' && v.trim().toLowerCase() === 'auto') return 0;
+    return parseDuration(v);
+  } catch (e) { return 0; }
 }
 
 async function gh(apiPath, init = {}) {
@@ -55,7 +49,7 @@ async function gh(apiPath, init = {}) {
       'Authorization': 'Bearer ' + TOKEN,
       'Accept': 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'renderkit-plan-v8',
+      'User-Agent': 'renderkit-plan-v11',
       ...(init.headers || {})
     }
   });
@@ -65,8 +59,64 @@ async function gh(apiPath, init = {}) {
   return res.json();
 }
 
+/* v11 (C4): an unparseable queue file is a dead letter the agent can never see.
+ * Write failed/<name>.json + open an issue so the submission surfaces loudly. */
+async function reportBadJob(file, err) {
+  const id = file.replace(/\.json$/, '');
+  console.error('[plan] unparseable job file: ' + file + ' (' + err.message + ')');
+  try {
+    const body = {
+      message: 'renderkit: failed ' + id + ' (unparseable queue file)',
+      content: Buffer.from(JSON.stringify({
+        id,
+        stage: 'failed',
+        error: 'queue file is not valid JSON: ' + err.message,
+        file: 'queue/' + file,
+        updatedAt: new Date().toISOString()
+      }, null, 2)).toString('base64')
+    };
+    const prev = await gh('/repos/' + REPO + '/contents/failed/' + encodeURIComponent(id) + '.json');
+    if (prev) body.sha = prev.sha;
+    await gh('/repos/' + REPO + '/contents/failed/' + encodeURIComponent(id) + '.json', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    await gh('/repos/' + REPO + '/issues', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: 'RenderKit job ' + id + ' failed preflight: corrupt JSON',
+        body: 'queue/' + file + ' is not valid JSON and can never render.\n\nParse error: ' + err.message + '\n\n(reported automatically by plan.js v11)',
+        labels: ['renderkit', 'auto']
+      })
+    });
+  } catch (e) {
+    console.error('[plan] bad-job report partially failed: ' + e.message);
+  }
+}
+
 async function getCommitQueueFiles() {
   if (EVENT !== 'push' || !SHA || !TOKEN || !REPO) return null;
+  // v11 (C5): read the push event payload — a multi-commit push only exposed its
+  // HEAD commit's files in v10, so queue files in earlier commits of the push were
+  // invisible and never planned. Compare before..after to see ALL changed files.
+  let before = null;
+  try {
+    if (process.env.GITHUB_EVENT_PATH) {
+      const ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+      before = ev && ev.before && /^[0-9a-f]{40}$/i.test(ev.before) ? ev.before : null;
+    }
+  } catch (e) { /* fall through to head-commit mode */ }
+  if (before) {
+    try {
+      const cmp = await gh('/repos/' + REPO + '/compare/' + before + '...' + SHA);
+      if (cmp && Array.isArray(cmp.files)) {
+        const names = cmp.files
+          .filter((f) => f.status !== 'removed' && /^queue\/[^/]+\.json$/.test(f.filename))
+          .map((f) => path.basename(f.filename));
+        if (names.length) return names;
+      }
+    } catch (e) { /* fall through */ }
+  }
   try {
     const c = await gh('/repos/' + REPO + '/commits/' + SHA);
     if (!c || !Array.isArray(c.files)) return null;
@@ -123,24 +173,42 @@ async function claimJob(id) {
     runId: RUN_ID || null,
     updatedAt: new Date().toISOString()
   };
-  try {
+  // v11 (H7): the claim is only real when the PUT returns 200/201 — v10 never
+  // checked the result, so two runs racing the same job BOTH believed they owned
+  // it and rendered duplicates.
+  const putClaim = async (withSha) => {
     const body = {
       message: 'renderkit: claim ' + id + (RUN_ID ? ' (run #' + RUN_ID + ')' : ''),
       content: Buffer.from(JSON.stringify(payload, null, 2)).toString('base64')
     };
-    if (sha) body.sha = sha;
-    await gh(progPath, {
+    if (withSha) body.sha = withSha;
+    const res = await fetch('https://api.github.com' + progPath, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Authorization': 'Bearer ' + TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'renderkit-plan-v11'
+      },
       body: JSON.stringify(body)
     });
-    return true;
-  } catch (e) {
-    if (e.conflict) {
+    return res.status;
+  };
+  try {
+    let status = await putClaim(sha);
+    if (status === 422 && sha) status = await putClaim(undefined); // stale sha -> fresh create
+    if (status === 200 || status === 201) return true;
+    if (status === 409) {
       console.error('[plan] 409 claim race lost for ' + id + ' — another run grabbed it');
       return false;
     }
-    return true; // best effort
+    console.error('[plan] claim PUT failed for ' + id + ' (HTTP ' + status + ') — NOT claiming');
+    return false;
+  } catch (e) {
+    // network error: the claim state is UNKNOWN — refuse rather than double-render
+    console.error('[plan] claim network error for ' + id + ' (' + e.message + ') — NOT claiming');
+    return false;
   }
 }
 
@@ -167,7 +235,7 @@ async function claimJob(id) {
       job = JSON.parse(fs.readFileSync(path.join(queueDir, f), 'utf8'));
       id = typeof job.id === 'string' ? job.id : null;
     } catch (e) {
-      console.error('[plan] unparseable job file skipped: ' + f + ' (' + e.message + ')');
+      await reportBadJob(f, e); // v11 (C4): corrupt queue files become visible failures
       continue;
     }
     if (!id) id = f.replace(/\.json$/, '');
@@ -181,11 +249,19 @@ async function claimJob(id) {
     const claimed = await claimJob(id);
     if (!claimed) continue;
 
-    // Chunked long-form fan-out: videos >= 120s with engine.chunked >= 2
+    // Chunked long-form fan-out (v11 M20): opt-in via engine.chunked >= 2,
+    // auto for >= 240s (4 min) jobs, engine.chunked: 1 forces single-runner.
+    // v10 coerced EVERY >=120s job into 2 chunks (Math.max(2, …)) no matter what
+    // the job asked for — and chunking was the buggiest path in the pipeline.
     const eng = (job && job.engine) || {};
-    const chunks = Math.max(2, Math.min(10, Number(eng.chunked) || 0));
+    const wantChunks = Number(eng.chunked) || 0;
     const dur = parseDur(job && job.duration);
-    if (chunks >= 2 && dur >= 120) {
+    const autoChunk = dur >= 240 && wantChunks !== 1;
+    const chunks = wantChunks >= 2
+      ? Math.min(10, wantChunks)
+      : (autoChunk ? Math.min(6, Math.max(2, Math.floor(dur / 240))) : 0);
+    if (chunks >= 2) {
+      console.error('[plan] chunked fan-out: ' + id + ' -> ' + chunks + ' runner(s) (' + dur + 's)');
       for (let c = 0; c < chunks; c++) {
         out.push({ id, chunk: c, chunks });
         if (out.length >= limit) break;

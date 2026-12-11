@@ -313,10 +313,23 @@ window.RKDesign = (function () {
     };
   }
 
+  let dzT = 0; // v11 (M22): virtual clock for carousel previews
   function preview(html) {
     const frame = $('#dzFrame');
     if (!frame) return;
-    frame.srcdoc = html || '';
+    // v11 (M22): the carousel switcher reads window.renderkit.time() — the raw
+    // srcdoc had NO runtime, so t stayed 0 and only slide 1 was ever visible.
+    // Inject a tiny virtual clock + scrub control (the Studio preview parity shim).
+    const clock = '<script>(function(){window.renderkit=window.renderkit||{};' +
+      'window.renderkit.time=function(){return window.__dzT||0};' +
+      'window.renderkit.setTime=function(t){window.__dzT=t};})();</scr' + 'ipt>' +
+      '<input type="range" min="0" max="30" step="0.05" value="0" ' +
+      'style="position:fixed;left:12px;bottom:12px;width:calc(100% - 24px);z-index:99999" ' +
+      'oninput="window.__dzT=parseFloat(this.value*1);document.dispatchEvent(new Event(\'dzscrub\'))">';
+    let doc = String(html || '');
+    if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + clock);
+    else doc = clock + doc;
+    frame.srcdoc = doc;
     const ta = $('#dzHtml');
     if (ta) ta.value = html || '';
     dzLayout();

@@ -37,11 +37,11 @@ function createProgress({ jobId, outDir, upload, log }) {
   let lastMilestone = -1;
   let lastRemoteAt = 0;
   let sha = null;
+  let claimedRunId = null; // v11 (H8): plan.js's claim runId must survive every PUT
   const filePath = path.join(outDir, 'progress.json');
 
   async function putRemote(state) {
     if (!upload || !upload.repo || !upload.token) return;
-    const body = { message: 'renderkit: progress ' + jobId + ' — ' + state.stage + ' ' + Math.round(state.percent) + '%', content: Buffer.from(JSON.stringify(state, null, 2)).toString('base64') };
     // v10 FIX: plan.js pre-creates progress/<id>.json ("claimed") BEFORE the
     // engine first PUT — the Contents API then rejects a sha-less PUT with a
     // silent 422 and live progress NEVER lands (v9 only ever published the
@@ -57,9 +57,24 @@ function createProgress({ jobId, outDir, upload, log }) {
           },
           signal: AbortSignal.timeout(15000)
         });
-        if (g.ok) { const jg = await g.json(); sha = jg.sha; }
+        if (g.ok) {
+          const jg = await g.json();
+          sha = jg.sha;
+          // v11 (H8): v10 rewrote progress/<id>.json wholesale WITHOUT the runId
+          // plan.js claimed with — the sweep's 45-min active-run guard could never
+          // see a claim it respected, so any render >30 min got re-claimed and
+          // re-rendered by the cron sweep. The claim now survives every PUT.
+          try {
+            const prev = JSON.parse(Buffer.from(jg.content || '', 'base64').toString('utf8'));
+            if (prev && prev.runId) claimedRunId = prev.runId;
+          } catch (e) {}
+        }
       } catch (e) { /* network — try the sha-less PUT (file may not exist yet) */ }
     }
+    // preserve the plan.js claim (or the env-provided run id) on every write
+    const payload = Object.assign({}, state);
+    if (!payload.runId) payload.runId = claimedRunId || (upload && upload.runId) || undefined;
+    const body = { message: 'renderkit: progress ' + jobId + ' — ' + state.stage + ' ' + Math.round(state.percent) + '%', content: Buffer.from(JSON.stringify(payload, null, 2)).toString('base64') };
     if (sha) body.sha = sha;
     try {
       const res = await fetch(API + '/repos/' + upload.repo + '/contents/progress/' + jobId + '.json', {
@@ -93,8 +108,10 @@ function createProgress({ jobId, outDir, upload, log }) {
       updatedAt: new Date().toISOString()
     }, extra || {});
     // v10: live ETA on capture progress
+    // v11 (M36): run-job passes the REAL minutesRendered — this block used to
+    // clobber it with a 0..1 ratio, so done files carried 'minutesRendered: 0.87'.
     if (state.framesDone && state.framesTotal) {
-      state.minutesRendered = Math.round((state.framesDone / (state.framesTotal || 1)) * 100) / 100;
+      state.progressFraction = Math.round((state.framesDone / (state.framesTotal || 1)) * 1000) / 1000;
     }
     const elapsed = (Date.now() - started) / 1000;
     if (state.percent > 3 && elapsed > 5) {

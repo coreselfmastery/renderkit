@@ -79,8 +79,11 @@ async function api(path) {
 }
 
 async function loadReleases() {
+  // v11 (M23): v10 capped at 3 pages (300 releases) — the oldest renders silently
+  // vanished from "every video ever made". Now loads up to 10 pages (1000) and
+  // stops as soon as a page runs dry.
   const all = [];
-  for (let page = 1; page <= 3; page++) {
+  for (let page = 1; page <= 10; page++) {
     const d = await api('/repos/' + REPO + '/releases?per_page=100&page=' + page);
     if (!Array.isArray(d) || !d.length) break;
     all.push(...d);

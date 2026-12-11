@@ -7,6 +7,9 @@ on:
       - "farm/**"
       - "docs/preview*.js"
       - "docs/timeline.js"
+      - "schema/**"
+      - "queue/**"
+      - "examples/**"
       - ".github/workflows/ci-test.yml"
   workflow_dispatch:
 
@@ -42,8 +45,38 @@ jobs:
             if (a !== b) throw new Error("engine/src/timeline.js !== docs/timeline.js");
             console.log("Syntax OK:", files.length, "files; timeline synced");
           '
-      - name: Run RenderKit v10 farm unit tests (token auth, notebooks, kaggle client, orchestrator)
+      - name: Validate queue/ and examples/ JSON against the schema (v11 — L12)
+        run: |
+          npm install --no-save ajv@8 ajv-formats@3 --silent 2>/dev/null || npm install --no-save ajv ajv-formats --silent
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const Ajv = require("ajv").default || require("ajv");
+            const addFormats = require("ajv-formats").default || require("ajv-formats");
+            const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
+            addFormats(ajv);
+            const schema = JSON.parse(fs.readFileSync("schema/renderkit-job.schema.json", "utf8"));
+            const validate = ajv.compile(schema);
+            let n = 0, bad = 0;
+            for (const dir of ["queue", "examples"]) {
+              if (!fs.existsSync(dir)) continue;
+              for (const f of fs.readdirSync(dir)) {
+                if (!f.endsWith(".json")) continue;
+                const p = path.join(dir, f);
+                let job;
+                try { job = JSON.parse(fs.readFileSync(p, "utf8")); }
+                catch (e) { console.error("PARSE FAIL", p, "-", e.message); bad++; continue; }
+                n++;
+                if (!validate(job)) {
+                  console.error("SCHEMA FAIL", p, "-", JSON.stringify(validate.errors).slice(0, 300));
+                  bad++;
+                }
+              }
+            }
+            console.log("schema-validated " + n + " job file(s)");
+            if (bad > 0) { console.error(bad + " invalid job file(s) — refusing to pass (this is how the corrupt flagship job shipped)"); process.exit(1); }
+          '
+      - name: Run RenderKit v11 farm unit tests (token auth, notebooks, kaggle client, orchestrator)
         run: node farm/test-farm.js
-      - name: Run RenderKit v10 export stability & QA test suite
+      - name: Run RenderKit v11 export stability & QA test suite
         working-directory: engine
         run: npm test

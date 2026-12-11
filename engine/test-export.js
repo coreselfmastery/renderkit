@@ -286,7 +286,10 @@ function testTimelineAndEngineFixes() {
   curT = 1.2;
   onFrameCb(1.2);
   assert.strictEqual(stageEl.style.zoom, '', 'Zoom should clear cleanly after zoom transition ends');
-  const wordSpans = textEl.children.filter((c) => c && c.style);
+  // v11 (C2): word spans now live inside the inline .rk-line wrapper (the old
+  // column-flex direct-children layout was the 'vertical word tower' bug)
+  const lineEl = (textEl.children || []).find((c) => c && typeof c.className === 'string' && c.className.indexOf('rk-line') >= 0); // mock DOM: className, no classList
+  const wordSpans = (lineEl ? lineEl.children : textEl.children).filter((c) => c && c.style);
   assert(wordSpans.length >= 4, 'Expected 4 word spans');
   assert.strictEqual(Number(wordSpans[3].style.opacity), 1, 'Focus kinetic should advance past index 1 to index 3');
 
@@ -432,7 +435,7 @@ async function testV9SpeechAndBugfixes() {
   };
   rSb.window = rSb;
   vm.runInNewContext(RK_HELPERS, rSb);
-  assert.strictEqual(rSb.rk.version, '9', 'Expected rk.version === 9');
+  assert.strictEqual(rSb.rk.version, '11', 'Expected rk.version === 11 (v11)');
   assert.strictEqual(rSb.rk.isSpeaking(0.7), true, 'Expected rk.isSpeaking(0.7) === true');
   assert.strictEqual(rSb.rk.isSpeaking(1.8), false, 'Expected rk.isSpeaking(1.8) === false');
   assert.deepStrictEqual(JSON.parse(JSON.stringify(rSb.rk.speechSegmentAt(0.7))), { start: 0.2, end: 1.1, index: 0 });
@@ -587,7 +590,9 @@ async function testV10PolishAndAudioFirst() {
   sbTl.window = sbTl;
   vm.runInNewContext(tlScripts[0] + '\n' + tlScripts[1], sbTl);
   onF(1.6);
-  const hSpans = tEl.children.filter((c) => c && c.style);
+  // v11 (C2): spans live inside the .rk-line wrapper now
+  const hLine = (tEl.children || []).find((c) => c && typeof c.className === 'string' && c.className.indexOf('rk-line') >= 0);
+  const hSpans = (hLine ? hLine.children : tEl.children).filter((c) => c && c.style);
   assert.strictEqual(hSpans.length, 3);
   assert.strictEqual(Number(hSpans[1].style.opacity), 1, 'FOR span should be visible at t=1.6s');
   assert.strictEqual(Number(hSpans[2].style.opacity), 0, 'IT span should remain hidden until spoken at t=2.2s');

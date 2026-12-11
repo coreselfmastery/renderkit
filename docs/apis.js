@@ -214,7 +214,7 @@ async function status() {
     ['whisperx + faster-whisper', 'CPU transcription + word-level timestamps', true, ''],
     ['silero-vad', 'neural speech & silence detection + auto-jumpcut', true, ''],
     ['tts:', 'keyless voiceover synthesis fallback', true, ''],
-    ['ffmpeg SFX synth', '34 sounds + 3 bgm beds — local', true, ''],
+    ['ffmpeg SFX synth', '31 sounds + 3 bgm beds — local, plus 94-file baked studio pack via sfx://<name>', true, ''],
     ['pexels', 'stock images + video', !!KEYS.pexels, KEYS.pexels ? 'live' : 'Settings → API keys'],
     ['pixabay', 'stock images + video', !!KEYS.pixabay, KEYS.pixabay ? 'live' : 'Settings → API keys'],
     ['unsplash', 'stock images', !!KEYS.unsplash, KEYS.unsplash ? 'live' : 'Settings → API keys'],

@@ -50,6 +50,13 @@ RUN python3 -m venv /opt/rk-ai && \
       --extra-index-url https://download.pytorch.org/whl/cpu \
       -c /tmp/cpu-constraints.txt \
       kokoro-onnx soundfile numpy silero-vad faster-whisper whisperx && \
+    # v11 (M35): rembg is BAKED — v10 installed it at render time (~5-10 min on
+    # the first removeBg job of every fresh runner, contradicting the '5s startup'
+    # promise of the pre-baked image).
+    /opt/rk-ai/bin/pip install --no-cache-dir \
+      --extra-index-url https://download.pytorch.org/whl/cpu \
+      -c /tmp/cpu-constraints.txt rembg && \
+    ln -sf /opt/rk-ai/bin/rembg /usr/local/bin/rembg 2>/dev/null || true; \
     rm -f /tmp/cpu-constraints.txt && \
     rm -rf /root/.cache/pip
 
@@ -166,10 +173,13 @@ RUN cd /opt/rk-emoji && \
       tar -xzf tw.tar.gz && mv twemoji-14.0.2/assets/svg ./svg; \
     fi; \
     mkdir -p /opt/rk-libs/twemoji && \
-    if [ -d svg ]; then cp svg/1f5*.svg svg/26*.svg /opt/rk-libs/twemoji/ 2>/dev/null || true; \
+    if [ -d svg ]; then \
+      # v11 (M35): serve the FULL pack — v10 copied only 1f5*/26* subsets into
+      # /opt/rk-libs/twemoji while the complete set rotted unserved in /opt/rk-emoji.
+      cp -r svg/. /opt/rk-libs/twemoji/ 2>/dev/null || true; \
       cp -r svg /opt/rk-emoji/svg 2>/dev/null || true; \
     fi; \
-    rm -f tw.tar.gz; ls svg 2>/dev/null | wc -l
+    rm -f tw.tar.gz; ls /opt/rk-libs/twemoji 2>/dev/null | wc -l
 
 # ---- studio SFX pack ------------------------------------------------------
 COPY sfx-pack/ /opt/rk-sfx/

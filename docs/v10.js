@@ -111,7 +111,7 @@ function buildQuickEdit() {
           '<span class="qe-kind text">text</span>' +
           '<input data-qf="text" value="' + esc(e.text) + '" placeholder="headline text">' +
           '<input data-qf="start" type="number" min="0" step="0.1" value="' + esc(Number(e.start) || 0) + '">' +
-          '<input data-qf="end" type="number" min="0" step="0.1" value="' + esc(Number(e.end) || 0) + '">' +
+          '<input data-qf="end" type="number" min="0" step="0.1" value="' + esc((e.end === 'end' || e.end === 'auto') ? 60 : (Number(e.end) || 0)) + '">' + // v11 (H12): resolve anchors
           '<span class="hint" style="text-align:center">s→s</span></div>';
       }
       if (e.kind === 'vo') {

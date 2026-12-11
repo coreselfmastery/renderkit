@@ -56,11 +56,9 @@
         },
         "fps": {
           "type": "integer",
-          "enum": [
-            24,
-            30,
-            60
-          ]
+          "minimum": 1,
+          "maximum": 240,
+          "description": "v11: 1..240 (engine lifted the 24/30/60 restriction — cinematic 24, broadcast 50/60, gaming 120+)"
         },
         "format": {
           "type": "string",
@@ -178,7 +176,7 @@
         },
         {
           "type": "string",
-          "pattern": "^(auto|[0-9:.hms ]+)$"
+          "pattern": "^(auto|[0-9]+(\\.[0-9]+)?(:[0-5]?[0-9](:[0-5]?[0-9])?)?([ \t]*(ms|s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours))?[ \t0-9:.hms]*)$"
         }
       ]
     },
@@ -698,7 +696,7 @@
         },
         "duck": {
           "type": "object",
-          "description": "BGM ducking under voiceover (sidechaincompress). Default: automatic when both VO and BGM exist.",
+          "description": "BGM ducking under voiceover (sidechaincompress in dB, or Node-side lookahead envelope in linear units). Default: automatic when both VO and BGM exist.",
           "properties": {
             "enabled": {
               "type": "boolean",
@@ -706,9 +704,10 @@
             },
             "threshold": {
               "type": "number",
-              "minimum": 0.001,
+              "minimum": -60,
               "maximum": 1,
-              "default": 0.02
+              "default": 0.02,
+              "description": "Sidechain: dB (e.g. -28). Node lookahead envelope: linear 0.001..1 (default 0.02). Both accepted."
             },
             "ratio": {
               "type": "number",
@@ -718,11 +717,11 @@
             },
             "attack": {
               "type": "number",
-              "description": "ms, default 8"
+              "description": "Sidechain: ms (default 8). Lookahead envelope: seconds (default 0.03)."
             },
             "release": {
               "type": "number",
-              "description": "ms, default 350"
+              "description": "Sidechain: ms (default 350). Lookahead envelope: seconds (default 0.6)."
             }
           }
         }

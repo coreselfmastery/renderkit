@@ -67,22 +67,35 @@ window.RKPreview = (function () {
   function buildSceneDoc(html, job) {
     const runtime = window.__RK_RUNTIME_SRC__ || '';
     const helpers = window.__RK_HELPERS_SRC__ || '';
+    // v11 (H13): the preview bootstrap now carries the SAME parity fields the
+    // engine injects — seed, vars, words, sfx manifest. v10 injected only fps +
+    // duration, so scenes reading renderkit.vars crashed in preview only and
+    // seeded randomness differed from the render.
+    const __words = Array.isArray(job && job.words) && job.words.length
+      ? job.words
+      : ((job && job.captions) || []).flatMap((c) => (c && Array.isArray(c.words)) ? c.words : []);
     const payload = {
       job: job || {},
       assets: Object.fromEntries((job && job.assets || []).map((a) => [a.id, a.url])),
       fps: st.fps,
-      duration: st.dur
+      duration: st.dur,
+      vars: (job && job.vars) || {},
+      words: __words
     };
     // percent-encode the payload so "</script>" inside user HTML can't break out
     const payloadEnc = encodeURIComponent(JSON.stringify(payload));
     const boot =
       '<script>' + runtime + '</scr' + 'ipt>' +
       '<script>window.renderkit = JSON.parse(decodeURIComponent("' + payloadEnc + '"));' +
-      'window.renderkit.version = "9";' +
+      'window.renderkit.version = "11";' +
       'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
       'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };' +
-      'if(window.__RK__){window.__RK__.fps=' + Number(st.fps || 30) + ';window.__RK__.duration=' + Number(st.dur || 0) + ';}' +
-      'window.renderkit.audio = window.renderkit.audio || { energy:function(){return 0}, bass:function(){return 0}, mid:function(){return 0}, high:function(){return 0}, beat:function(){return 0}, beatPulse:function(){return 0}, spectrum:function(){return 0}, beats:[], silences:[], speechSegments:[], bpm:120 };</scr' + 'ipt>' +
+      'if(window.__RK__){window.__RK__.fps=' + Number(st.fps || 30) + ';window.__RK__.duration=' + Number(st.dur || 0) + ';' +
+      'window.__RK__.seedBase=' + (Number(job && job.seed) >>> 0 || 0) + ';' +
+      'window.__RK__.words=' + JSON.stringify(__words) + ';}' +
+      'window.renderkit.vars = window.renderkit.vars || {};' +
+      'window.renderkit.sfx = window.renderkit.sfx || (window.RKSfx && RKSfx.names ? { list: RKSfx.names().filter(function(n){return ["dark","tense","lofi"].indexOf(n) < 0}), url: function(n){ return "sfx://" + n; } } : { list: [], url: function() { return null; } });' +
+      'window.renderkit.audio = window.renderkit.audio || { previewStub: true, energy:function(){return 0}, bass:function(){return 0}, mid:function(){return 0}, high:function(){return 0}, beat:function(){return 0}, beatPulse:function(){return 0}, spectrum:function(){return 0}, beats:[], silences:[], speechSegments:[], bpm:120 };</scr' + 'ipt>' +
       (helpers ? '<script>' + helpers.replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>' : '');
     let doc = String(html || '');
     if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1>' + boot);
@@ -291,6 +304,14 @@ window.RKPreview = (function () {
     (a.vo || []).forEach((t) => mk(t, 'vo'));
     (a.bgm || []).forEach((t) => mk(t, 'bgm'));
     (a.sfx || []).forEach((t) => mk(t, 'sfx'));
+    // v11 (H13): timeline audio tracks (bgm/vo/audio) were never primed — the
+    // preview stayed silent while the render contained audio.
+    ((st.job && st.job.timeline && st.job.timeline.tracks) || []).forEach((tr) => {
+      if (!tr || !tr.src) return;
+      if (tr.type === 'bgm') mk({ src: tr.src, start: tr.start || 0, volume: tr.volume == null ? 0.3 : tr.volume, loop: tr.loop !== false }, 'bgm');
+      else if (tr.type === 'vo') mk({ src: tr.src, start: tr.start || 0, volume: tr.volume }, 'vo');
+      else if (tr.type === 'audio') mk({ src: tr.src, at: tr.at || tr.start || 0, volume: tr.volume }, 'sfx');
+    });
   }
 
   function trackGain(item, t) {
@@ -306,16 +327,27 @@ window.RKPreview = (function () {
       const el = item.el;
       try {
         if (item.kind === 'bgm') {
+          // v11 (H14): synth beds ('bgm:dark') had a no-op stub <audio> element —
+          // el.play() did nothing and the Render-tab preview was silent. Fire the
+          // synth bed through RKSfx when the playhead crosses its start.
+          if (item.sfxSynth && lastT != null && item.start > lastT && item.start <= t && window.RKSfx && st.playing) {
+            const bare = String(item.sfxSynth).replace(/^(sfx|synth|bgm):/i, '');
+            if (typeof RKSfx.fire === 'function') RKSfx.fire(bare, clamp(item.volume, 0, 1));
+          }
           if (t >= item.start) {
-            if (el.paused && st.playing) el.play().catch(() => {});
+            if (el.paused && st.playing && !item.sfxSynth) el.play().catch(() => {});
             el.volume = trackGain(item, t);
             if (item.dur && !el.loop) {
               if (t > item.start + item.dur) { if (!el.paused) el.pause(); continue; }
             }
           } else if (!el.paused) el.pause();
         } else if (item.sfxSynth && lastT != null && item.kind === 'sfx') {
-          if (item.at > lastT && item.at <= t && window.RKSfx && RKSfx.play) {
-            RKSfx.play(item.sfxSynth, clamp(item.volume, 0, 1));
+          // v11 (H14): 'sfx:impact' never matched the bare-name switch in RKSfx.play —
+          // strip the prefix (fire() does this) so preview SFX actually sound.
+          if (item.at > lastT && item.at <= t && window.RKSfx) {
+            const bare = String(item.sfxSynth).replace(/^(sfx|synth|bgm):/i, '');
+            if (typeof RKSfx.fire === 'function') RKSfx.fire(bare, clamp(item.volume, 0, 1));
+            else if (RKSfx.play) RKSfx.play(bare, clamp(item.volume, 0, 1));
           }
         } else if (item.syntheticSpeech) {
           if (lastT != null && item.start > lastT && item.start <= t && window.RK_APIS && RK_APIS.speakPreview) {

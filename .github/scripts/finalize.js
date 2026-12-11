@@ -93,6 +93,36 @@ async function withRetry(fn, label) {
   }
 }
 
+/* v11 (M26): a retry committed with GITHUB_TOKEN can NEVER trigger the render
+ * workflow (GitHub never fires push events for GITHUB_TOKEN pushes) — v10's
+ * auto-retry was an unreachable dead letter. When a PAT is available
+ * (RK_DISPATCH_TOKEN / RK_PAT), re-dispatch the job immediately instead of
+ * waiting for the 30-minute cron sweep. */
+async function dispatchRetry(id) {
+  const pat = process.env.RK_DISPATCH_TOKEN || process.env.RK_PAT || '';
+  if (!pat) {
+    console.log('[finalize] note: no RK_DISPATCH_TOKEN — retry waits for the cron sweep');
+    return;
+  }
+  try {
+    const res = await fetch('https://api.github.com/repos/' + REPO + '/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + pat,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'renderkit-finalize'
+      },
+      body: JSON.stringify({ event_type: 'renderkit-render', client_payload: { job_id: id } })
+    });
+    if (res.status === 204 || res.ok) console.log('[finalize] re-dispatched ' + id + ' via repository_dispatch');
+    else console.error('[finalize] re-dispatch for ' + id + ' failed: HTTP ' + res.status);
+  } catch (e) {
+    console.error('[finalize] re-dispatch for ' + id + ' failed: ' + e.message);
+  }
+}
+
 /** v4: strip heavy inline html (and, if still huge, timeline) from done payloads. */
 function slimDone(job, extra) {
   const slim = JSON.parse(JSON.stringify(job));
@@ -190,6 +220,41 @@ function epochFromId(id) {
   return t;
 }
 
+/* v11 (M37): queue/ orphans — done/failed jobs leaked back into queue/ (stale
+ * dequeues raced SHAs) and gw-* / plain ids never aged out. A queue entry whose
+ * done/ or failed/ counterpart exists (or that exhausted its attempts) is a
+ * dead letter and is removed. */
+async function cleanupQueueOrphans() {
+  let entries;
+  try {
+    entries = await gh('/repos/' + REPO + '/contents/queue?per_page=100');
+    if (!Array.isArray(entries)) return 0;
+  } catch (e) { return 0; }
+  let n = 0;
+  for (const ent of entries) {
+    if (!ent.name.endsWith('.json')) continue;
+    const id = ent.name.replace(/\.json$/, '');
+    let dead = false;
+    try {
+      const d = await getContents('done/' + id + '.json');
+      if (d) dead = true;
+      else {
+        const f = await getContents('failed/' + id + '.json');
+        if (f) dead = true;
+        else if (f === null && d === null) {
+          const q = await getContents('queue/' + id + '.json');
+          if (q && q.json && Number(q.json.attempts || 0) >= MAX_ATTEMPTS + 2) dead = true; // long-stuck
+        }
+      }
+    } catch (e) { /* keep */ }
+    if (dead) {
+      await withRetry(() => deleteContents('queue/' + ent.name, ent.sha, 'renderkit: cleanup queue orphan ' + id), 'queue orphan ' + id);
+      n++;
+    }
+  }
+  return n;
+}
+
 async function cleanupOld(dir) {
   let entries;
   try {
@@ -222,7 +287,40 @@ async function main() {
     const id = j.id;
     // v5: chunk-slice entries (j.chunks set) are owned by the stitch job —
     // never fallback-publish a partial video from a chunk artifact here.
-    if (j.chunks) { console.log('[finalize] ' + id + ': chunk slice (stitch owns it) — skip'); continue; }
+    if (j.chunks) {
+      // v11 (H9): a chunked job whose STITCH failed must not re-render forever.
+      // v10 skipped chunk entries unconditionally, so queue/<id>.json was never
+      // dequeued and the sweep re-ran the whole job every 30 minutes, quadruple-
+      // burning CI minutes on the buggiest path.
+      try {
+        const stProg = await getContents('progress/' + id + '.json');
+        const stage = stProg && stProg.json && stProg.json.stage;
+        if (stage === 'failed') {
+          const q1 = await getContents('queue/' + id + '.json');
+          if (q1) {
+            const attempts = (q1.json.attempts || 0) + 1;
+            q1.json.attempts = attempts;
+            q1.json.lastTriedAt = new Date().toISOString();
+            if (attempts >= MAX_ATTEMPTS) {
+              const failedJob = slimDone(q1.json, { status: 'failed', failedAt: new Date().toISOString(), runId: Number(RUN_ID), failure: 'chunked stitch failed (see progress/' + id + '.json)' });
+              await withRetry(async () => {
+                await putContents('failed/' + id + '.json', failedJob, 'renderkit: failed ' + id + ' (chunked stitch)');
+                await deleteContents('queue/' + id + '.json', q1.sha, 'renderkit: dequeue failed ' + id);
+              }, 'failed-chunked ' + id);
+              console.log('[finalize] ' + id + ': chunked stitch FAILED — moved to failed/');
+              summary.push('| ' + id + ' | FAILED — chunked stitch (attempt ' + attempts + ') | |');
+            } else {
+              await withRetry(() => putContents('queue/' + id + '.json', q1.json, 'renderkit: retry ' + id + ' (chunked stitch failure, attempt ' + attempts + ')', q1.sha), 'retry-chunked ' + id);
+              console.log('[finalize] ' + id + ': chunked stitch failure — retry queued (attempt ' + attempts + ')');
+              summary.push('| ' + id + ' | retry — chunked stitch failure (attempt ' + attempts + ') | |');
+            }
+          }
+        } else {
+          console.log('[finalize] ' + id + ': chunk slice (stitch owns it) — skip');
+        }
+      } catch (e) { console.error('[finalize] chunk check for ' + id + ' failed: ' + e.message); }
+      continue;
+    }
     const art = artByName.get('renderkit-' + id);
     const qpath = 'queue/' + id + '.json';
     const cur = await getContents(qpath);
@@ -269,6 +367,7 @@ async function main() {
           const fs2 = Object.assign({}, (pp && pp.json) || {}, { stage: 'failed', percent: 100, updatedAt: new Date().toISOString() });
           await withRetry(() => putContents('progress/' + id + '.json', fs2, 'renderkit: progress failed ' + id, pp && pp.sha), 'progress failed ' + id);
         } catch (e) {}
+        await dispatchRetry(id); // v11 (M26)
         continue;
       }
 
@@ -292,7 +391,11 @@ async function main() {
       // final progress state with download URLs (agents poll this file)
       try {
         const pp = await getContents('progress/' + id + '.json');
-        const finalState = Object.assign({}, (pp && pp.json) || {}, {
+        const prevState = (pp && pp.json) || {};
+        // v11 (M36): done files used to carry the last CAPTURE snapshot's stale
+        // framesDone (134/480 at 100%). A done job is complete by definition.
+        if (prevState.framesTotal) prevState.framesDone = prevState.framesTotal;
+        const finalState = Object.assign({}, prevState, {
           stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
           download: release ? release.downloads[0] : undefined,
           downloads: release ? release.downloads : [],
@@ -321,12 +424,13 @@ async function main() {
         await withRetry(() => putContents(qpath, cur.json, 'renderkit: retry ' + id + ' (attempt ' + attempts + ')', cur.sha), 'retry ' + id);
         summary.push('| ' + id + ' | retry queued (attempt ' + attempts + ') | |');
         console.log('[finalize] ' + id + ': retry pending');
+        await dispatchRetry(id); // v11 (M26)
       }
     }
   }
 
-  const cleaned = (await cleanupOld('done')) + (await cleanupOld('failed')) + (await cleanupOld('progress'));
-  if (cleaned) summary.push('', '_cleanup: removed ' + cleaned + ' file(s) older than ' + RETENTION_DAYS + ' days_');
+  const cleaned = (await cleanupOld('done')) + (await cleanupOld('failed')) + (await cleanupOld('progress')) + (await cleanupQueueOrphans());
+  if (cleaned) summary.push('', '_cleanup: removed ' + cleaned + ' file(s) older than ' + RETENTION_DAYS + ' days (incl. queue orphans)_');
 
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');

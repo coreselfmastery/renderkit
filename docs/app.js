@@ -463,7 +463,8 @@ function validateJob(job) {
     errs.push('custom width & height must be 16..7680 px each');
   }
   if (!['1080p', '4k'].includes(job.output.resolution)) errs.push('resolution invalid');
-  if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
+  const vfps = Number(job.output.fps);
+  if (!(Number.isInteger(vfps) && vfps >= 1 && vfps <= 240)) errs.push('fps must be an integer 1..240 (v11 lifted the 24/30/60 restriction)');
   if (!['mp4', 'webm', 'gif', 'mov'].includes(job.output.format)) errs.push('format must be mp4/webm/gif/mov');
   const isAutoDur = typeof job.duration === 'string' && job.duration.trim().toLowerCase() === 'auto';
   const hasVoForAuto = !!((job.audio && (job.audio.vo || []).length) || ((job.timeline && job.timeline.tracks || []).some((t) => t && (t.type === 'vo' || t.type === 'video'))) || (job.speech && (job.speech.src || job.speech.transcribe)));
@@ -719,7 +720,9 @@ async function submitViaRelay(job) {
   const cfg = window.RK_CONFIG || {};
   if (!cfg.relayUrl) return null; // no relay configured — direct API path
   try {
-    const key = localStorage.getItem('renderkit.relayKey') || '';
+    // v11 (M39): the relay key is read from config.js (RK_CONFIG.relayKey —
+    // set it when you deploy worker/relay.js) or the browser's localStorage.
+    const key = (cfg.relayKey || '') || localStorage.getItem('renderkit.relayKey') || '';
     const res = await fetch(cfg.relayUrl.replace(/\/$/, '') + '/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -915,7 +918,13 @@ function startPolling(sha, jobIds) {
     try {
       if (!pollState.runId) {
         const runs = await api(repoPath() + '/actions/runs?per_page=15');
-        const run = (runs.workflow_runs || []).find((r) => r.head_sha === pollState.sha && r.name === 'Render');
+        // v11 (M40): exact sha first; fall back to any Render run CREATED since
+        // the submit (a concurrent commit used to hide the run and time out the
+        // matcher at 3 min, making agents resubmit duplicates).
+        const exact = (runs.workflow_runs || []).find((r) => r.head_sha === pollState.sha && r.name === 'Render');
+        const near = (runs.workflow_runs || []).find((r) => r.name === 'Render' && r.event !== 'schedule' &&
+          Math.abs(new Date(r.created_at).getTime() - started) < 240000);
+        const run = exact || near;
         if (run) {
           pollState.runId = run.id;
           setStep('stRun', 'ok', '<a href="' + run.html_url + '" target="_blank" rel="noopener">run #' + run.run_number + '</a> — <span id="runState">' + esc(run.status) + '</span>');
@@ -988,21 +997,59 @@ async function downloadArtifact(id, name) {
 }
 
 /* ---------------- Jobs tab (v3: live progress + public downloads) ---------------- */
+// v11 (H11): one git-trees call replaces 3 directory listings + ~N per-file
+// fetches per refresh (v10 burned ~150 API calls per Jobs-tab refresh, every 6
+// seconds — 25 req/s against the 5,000/hour authenticated limit). Listings are
+// cached 25 s, per-file metadata 60 s: a steady poll now costs ~1 call.
+const __rkTreeCache = new Map();   // dir -> { list, at }
+const __rkMetaCache = new Map();   // 'dir/file' -> { entry, at }
+let __rkTreeAt = 0;
+let __rkTreePromise = null;
+async function __rkTree() {
+  if (Date.now() - __rkTreeAt < 25000 && __rkTreePromise) return __rkTreePromise;
+  __rkTreeAt = Date.now();
+  __rkTreePromise = api(repoPath() + '/git/trees/' + encodeURIComponent(settings.branch || 'main') + '?recursive=1&cachebust=' + __rkTreeAt)
+    .then((tree) => {
+      const byDir = {};
+      for (const e of (tree && tree.tree) || []) {
+        const m = /^([A-Za-z0-9_-]+)\/([A-Za-z0-9._-]+\.json)$/.exec(e.path || '');
+        if (!m) continue;
+        (byDir[m[1]] = byDir[m[1]] || []).push({ name: m[2], sha: e.sha });
+      }
+      for (const [d, list] of Object.entries(byDir)) __rkTreeCache.set(d, { list, at: Date.now() });
+      return true;
+    })
+    .catch(() => true); // tree unavailable -> fall back below
+  return __rkTreePromise;
+}
 async function listDirJson(dir, max) {
-  const list = await api(repoPath() + '/contents/' + dir + '?per_page=100');
-  if (!Array.isArray(list)) return [];
+  await __rkTree();
+  const cached = __rkTreeCache.get(dir);
+  let files;
+  if (cached && Date.now() - cached.at < 25000) {
+    files = cached.list.slice();
+  } else {
+    const list = await api(repoPath() + '/contents/' + dir + '?per_page=100').catch(() => []);
+    files = (Array.isArray(list) ? list : []).map((x) => ({ name: x.name }));
+  }
   const out = [];
-  for (const f of list.filter((x) => x.name.endsWith('.json')).slice(0, max || 30)) {
+  for (const f of files.filter((x) => x.name.endsWith('.json')).slice(0, max || 30)) {
+    const ck = dir + '/' + f.name;
+    const c = __rkMetaCache.get(ck);
+    if (c && Date.now() - c.at < 60000) { out.push(c.entry); continue; }
     try {
       const d = await api(repoPath() + '/contents/' + dir + '/' + f.name);
-      out.push({ name: f.name.replace(/\.json$/, ''), meta: JSON.parse(unb64(d.content)) });
+      const entry = { name: f.name.replace(/\.json$/, ''), meta: JSON.parse(unb64(d.content)) };
+      __rkMetaCache.set(ck, { entry, at: Date.now() });
+      out.push(entry);
     } catch (e) { out.push({ name: f.name.replace(/\.json$/, ''), meta: {} }); }
   }
   return out;
 }
 let jobsPollTimer = null;
 async function refreshJobs() {
-  const fill = (sel, html) => { $(sel + ' tbody').innerHTML = html || '<tr><td colspan="5" class="hint">empty</td></tr>'; };
+  if (window.__rkJobsBusy) return; // v11 (H11): never overlap Jobs-tab refreshes
+  window.__rkJobsBusy = true;
   try {
     const q = await listDirJson('queue', 40);
     fill('#queueTable', q.map((x) =>
@@ -1060,10 +1107,13 @@ async function refreshJobs() {
       loadRunArtifacts(Number(b.dataset.run));
     }));
   } catch (e) { fill('#runsTable', '<tr><td colspan="5" class="hint">' + esc(e.message) + '</td></tr>'); }
+  finally { window.__rkJobsBusy = false; } // v11 (H11): release the in-flight guard
   refreshProgressTable();
   if (!jobsPollTimer) jobsPollTimer = setInterval(() => {
-    if (!$('#tab-jobs').hidden) refreshJobs();
-  }, 6000);
+    // v11 (H11): pause while the tab is hidden or another refresh is in flight
+    if (document.hidden || $('#tab-jobs').hidden || window.__rkJobsBusy) return;
+    refreshJobs();
+  }, 9000);
 }
 async function refreshProgressTable() {
   const tb = $('#progressTable tbody');
@@ -1115,7 +1165,7 @@ window.RK_REFRESH_LIVE_ACTIONS = refreshLiveActionsBadge;
 const lab = $('#liveActionsBadge');
 if (lab) lab.addEventListener('click', () => activateTab('jobs'));
 setTimeout(refreshLiveActionsBadge, 1200);
-setInterval(refreshLiveActionsBadge, 15000);
+setInterval(() => { if (!document.hidden) refreshLiveActionsBadge(); }, 15000); // v11 (H11): pause when hidden
 
 $('#btnRefreshJobs').addEventListener('click', refreshJobs);
 $('#btnLoadArtifacts').addEventListener('click', () => {
@@ -1287,7 +1337,7 @@ const HELP_TEXT =
 '`/design viral thumbnail: WHY BITCOIN WILL HIT $500K` — v7 GRAPHICS: drafts a thumbnail/banner/logo/carousel/post in the Design tab (AI or code template)\n' +
 '`/brand` — show the Brand Kit (colors · typography · logo)\n' +
 '`/timeline finance-doc` — load a full timeline preset into the Studio editor\n' +
-'`/timeline-list` — list the 10 presets\n' +
+'`/timeline-list` — list the 13 presets\n' +
 '`/example v3-finance-doc` — load a full example job into the Render form\n' +
 '`/schema` — the job JSON cheat-sheet\n' +
 '`/build a 12s vertical reel about compound interest with word ticks` — local builder: drafts a complete timeline job (graphics auto-route to /design)\n' +
@@ -1308,8 +1358,13 @@ function chatPush(role, html) {
 }
 function renderMarkdownLite(text) {
   // minimal: `code`, **bold**, line breaks, ```blocks``` handled by caller
-  let s = esc(String(text));
-  s = s.replace(/```(\w*)\n([\s\S]*?)```/g, (m, l, body) => '<pre>' + body.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>') + '</pre>');
+  // v11 (L6): some callers pre-escape with esc() — normalize those entities once
+  // first so output never shows double-escaped &#39;/&amp; artifacts.
+  let s = esc(String(text).replace(/&(amp|lt|gt|quot|#39);/g, (m) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m])));
+  // v11 (M24): v10 UN-ESCAPED fenced bodies before innerHTML — a fenced block
+  // containing raw HTML became live DOM (XSS with access to localStorage tokens).
+  // Fenced code stays escaped inside <pre>.
+  s = s.replace(/```(\w*)\n([\s\S]*?)```/g, (m, l, body) => '<pre>' + body + '</pre>');
   s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
   s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   s = s.replace(/\n/g, '<br>');
@@ -1351,8 +1406,11 @@ async function handleCommand(cmdline) {
     }
     case '/search': {
       const src = rest[0] && /^(openverse|wikimedia|picsum|pollinations|pexels|pixabay|unsplash)$/i.test(rest[0]) ? rest.shift() : 'openverse';
-      const items = await stockSearch(arg, src).catch((e) => { throw new Error('search failed: ' + e.message); });
-      chatPush('assistant', '**' + src + ' results** for "' + esc(arg) + '" — click an image to add it as an asset:');
+      // v11 (M21): `arg` was computed BEFORE the source token was shifted, so
+      // '/search wikimedia golden gate bridge' searched 'wikimedia golden gate bridge'.
+      const q = rest.join(' ').trim();
+      const items = await stockSearch(q, src).catch((e) => { throw new Error('search failed: ' + e.message); });
+      chatPush('assistant', '**' + src + ' results** for "' + esc(q) + '" — click an image to add it as an asset:');
       const grid = document.createElement('div');
       grid.className = 'asset-grid';
       renderAssetGrid(grid, items, (it) => {
@@ -2214,7 +2272,7 @@ chatPush('assistant', HELP_TEXT.split('\n').slice(0, 4).join('\n') + '\n(full li
 const btnAgentCopy = document.getElementById('btnCopyAgentPrompt');
 if (btnAgentCopy) btnAgentCopy.addEventListener('click', () => {
   copy(
-    'RENDERKIT v10 — AI AGENT ZERO-INSTALL BRIEF:\n' +
+    'RENDERKIT v11 — AI AGENT ZERO-INSTALL BRIEF:\n' +
     'DO NOT install or download anything on your local sandbox. Use live RenderKit Pages directly:\n' +
     '- Live Studio: https://' + settings.owner + '.github.io/' + settings.repo + '/\n' +
     '- Agent Spec: https://' + settings.owner + '.github.io/' + settings.repo + '/agent.html\n' +

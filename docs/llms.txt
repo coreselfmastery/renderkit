@@ -1,11 +1,11 @@
-# RenderKit v10 — AI-Agent Zero-Install Cloud Video & Graphics Studio (one-fetch)
+# RenderKit v11 — AI-Agent Zero-Install Cloud Video & Graphics Studio (one-fetch)
 
 > AI AGENTS — STOP! DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.
 > Use https://coreselfmastery.github.io/renderkit/ live (forms, Agent console,
 > Brand Kit, Voice Studio, Design tab, or direct queue/<id>.json commits).
 > RenderKit's cloud engine runs Kokoro TTS (54 neural voices), WhisperX,
 > faster-whisper, Silero VAD, Chromium/Playwright, WebGL/Three.js, rembg, and
-> FFmpeg on parallel GitHub Actions runners — plus the v10 KAGGLE GPU FARM (ARMED by default):
+> FFmpeg on parallel GitHub Actions runners — plus the KAGGLE GPU FARM (armed via the KAGGLE_API_TOKEN repo secret):
 > Z-Image-Turbo images, MMAudio SFX, ACE-Step v1.5 music and ZONOS3 voice
 > clones on auto-pushed free T4 x2 kernels (both GPUs, fp16, generated
 > notebooks — never preset). Zero local tools, zero templates, unlimited
@@ -15,6 +15,15 @@ Base URL: https://coreselfmastery.github.io/renderkit/
 Repo: https://github.com/coreselfmastery/renderkit
 Submit a render: commit queue/<id>.json to the repo (Studio UI preset key or
 relay does it in-browser), or press Render on the live page.
+FINANCE REELS PACK (v11): copy examples/finance-reel-30s.json (flagship, rendered
+and QA-verified) or examples/finance-reel-60s-formula.json (60s timeline template).
+The formula: 0-4s HOOK number ($10/day) · 4-12s SETUP sacrifice -> invest ·
+12-24s ENGINE animated math ($300/mo @ 8%) · 24-40s PAYOFF real FV curve with
+milestone pills (fv = 300*((1+0.08/12)^(12y)-1)/(0.08/12); yr40 ~ $1.05M) ·
+40-52s TWIST ('most quit at year 3') · 52-60s CTA end card + FOLLOW. Rules:
+one idea, every number animated, honest math only (fake numbers get flagged),
+captions <= 6 words/line, sfx on every beat, opaque end card.
+
 Result: done/<id>.json + progress/<id>.json (poll) + a public GitHub Release
 with permanent tokenless download URLs.
 
@@ -80,7 +89,7 @@ notebook from the task (never preset), pushes it via the Kaggle API (auto-run,
 T4 x2 pinned, private, internet on), polls, downloads the outputs and maps
 them straight back into the job before rendering. V10: ONE SEPARATE NOTEBOOK
 PER MODALITY — image / sfx / bgm / voice — up to 4 separate notebooks per job
-pushed, run and polled in parallel (default 4 concurrent, configure 1..16 via
+pushed, run and polled in parallel (default 2 concurrent — Kaggle allows ~2 GPU sessions; configure 1..16 via
 farm.parallel; shards image<=6 sfx<=8 bgm=1 voice<=3 tasks per notebook), one
 automatic retry per kernel, and chunked long-form jobs dedupe kernels by task
 hash (slice N reuses slice 0's outputs). WITHOUT credentials or on kernel
@@ -250,7 +259,7 @@ SVG SMIL, <video> elements, Math.random (seeded), and Lottie players scrub
 deterministically.
 
 window.renderkit = {
-  version: "10", job, assets, fps, duration, vars, viewport, time(), setTime(t),
+  version: "11", job, assets, fps, duration, vars, viewport, time(), setTime(t),
   speech: { engine, language, wordCount, speechSegments, silences },
   audio: {
     energy(t), bass(t), mid(t), high(t), beat(t), beatPulse(t), spectrum(t, band?),
@@ -259,8 +268,9 @@ window.renderkit = {
   sfx: { list: [...], url(name) }
 }
 
-window.rk (v9 director toolkit):
-  rk.version, rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
+window.rk (v11 director toolkit):
+  rk.version, rk.time, rk.frame (number) / rk.frameAt() (callable twin), rk.fps, rk.duration
+  rk.useCurrentFrame(), rk.interpolate(frame, inRange, outRange, {easing: name|fn})
   rk.clamp(v, lo, hi), rk.lerp(a, b, k), rk.remap(v, a, b, c, d, ease?)
   rk.seg(t, s, e, ease?), rk.fade(t, s, e, in?, out?), rk.roundRect(ctx, x, y, w, h, r)
   rk.drawText(ctx, text, x, y, maxW, opts), rk.sentences(), rk.sentenceAt(t)
@@ -268,9 +278,17 @@ window.rk (v9 director toolkit):
   rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...), rk.seq(t, s, e)
   rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
   rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.sceneBeat(t), rk.beatPulse(t)
-  rk.spectrum(t, band?), rk.beatNear(t, w?), rk.silenceAt(t), rk.bpm
+  rk.spectrum(t, band?), rk.beatNear(t, w?), rk.silenceAt(t), rk.silences()
+  rk.bpm (number), rk.beats(), rk.downbeats()   <- v11: top-level music metadata
   rk.isSpeaking(t), rk.speechSegmentAt(t), rk.words(), rk.wordsAt(start, end)
   rk.activeWord(t), rk.activeCaption(t)
+
+rk.ease.* (v11 — STANDARD names first; unknown names warn once and degrade to
+linear): linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic,
+inQuart, outQuart, inOutQuart, inQuint, outQuint, inOutQuint, inExpo, outExpo,
+outBack, inOutBack, inSine, outSine, inOutSine, easeIn, easeOut, inout,
+outBounce, outElastic — plus v10 legacy aliases in2, out2, inOut3, out5,
+expoOut, backOut, elasticOut, bounceOut (all kept for old scenes).
   rk.camera.{handheld,shake,zoomPunch,panTo,letterbox}, rk.shader(fragGLSL)
   rk.rig.{blink,mouth,mouthStage,headBob,squash}
   rk.safeZone('tiktok'|'ig'|'yt'), rk.fitText(el), rk.palette(url)

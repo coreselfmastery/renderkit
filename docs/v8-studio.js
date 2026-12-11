@@ -365,7 +365,10 @@
       { label: '✓ Check Badge', track: () => ({ type: 'sticker', preset: 'check-badge', style: { x: 0.8, y: 0.24, w: 0.12, accent: '#22d3a7' }, enter: { type: 'popIn', dur: 0.3 } }) },
       { label: '🔥 Flame', track: () => ({ type: 'sticker', preset: 'flame', style: { x: 0.82, y: 0.28, w: 0.14 }, enter: { type: 'popIn', dur: 0.3 } }) },
       { label: '👑 Crown', track: () => ({ type: 'sticker', preset: 'crown', style: { x: 0.5, y: 0.18, w: 0.14 }, enter: { type: 'bounceUp', dur: 0.35 } }) },
-      { label: '▢ Glow Frame', track: () => ({ type: 'sticker', preset: 'sparkle-frame', style: { x: 0.5, y: 0.5, w: 0.86, h: 0.82, accent: '#7c5cff' } }) }
+      { label: '▢ Glow Frame', track: () => ({ type: 'sticker', preset: 'sparkle-frame', style: { x: 0.5, y: 0.5, w: 0.86, h: 0.82, accent: '#7c5cff' } }) },
+      { label: '→ Arrow Right', track: () => ({ type: 'sticker', preset: 'arrow-right', style: { x: 0.7, y: 0.55, w: 0.12, accent: '#ffd54a' }, enter: { type: 'popIn', dur: 0.3 } }) }, // v11 (M29): was missing from the drawer
+      { label: '▤ Glass Card', track: () => ({ type: 'sticker', preset: 'glass-card', text: 'GLASS', sub: 'frosted · v11', style: { x: 0.5, y: 0.35, w: 0.5, h: 0.22 } }) },
+      { label: '⚡ Emoji', track: () => ({ type: 'sticker', preset: 'emoji', text: '🔥', style: { x: 0.24, y: 0.26, w: 0.14 } }) }
     ],
     text: [
       { label: '⚡ Hormozi Pop', track: () => ({ type: 'text', text: 'THIS CHANGES EVERYTHING', kinetic: 'hormozi', stagger: 0.05, hold: 0.24, style: { size: 9, color: '#ffffff', emphColor: '#ffd54a', stroke: '#000', strokeWidth: 0.4, family: 'Archivo Black', x: 0.5, y: 0.5 } }) },
@@ -503,7 +506,7 @@
       ((tr.type === 'sticker' || tr.type === 'graphic')
         ? '<label>Subtext <input id="v8InSub" value="' + esc(tr.sub || '') + '"></label>' : '') +
       '<label>Start (s) <input id="v8InStart" type="number" step="0.1" min="0" value="' + (Number(tr.start) || 0) + '"></label>' +
-      '<label>End (s) <input id="v8InEnd" type="number" step="0.1" min="0.2" value="' + (Number(tr.end != null ? tr.end : 3)) + '"></label>' +
+      '<label>End (s) <input id="v8InEnd" type="number" step="0.1" min="0.2" value="' + (tr.end === 'end' || tr.end === 'auto' ? 60 : (Number(tr.end != null ? tr.end : 3) || 3)) + '"></label>' + // v11 (H12): resolve string anchors
       (!['audio', 'bgm', 'vo'].includes(tr.type) ? (
         '<label>X (%) <input id="v8InX" type="number" step="1" min="0" max="100" value="' + Math.round(c.x * 100) + '"></label>' +
         '<label>Y (%) <input id="v8InY" type="number" step="1" min="0" max="100" value="' + Math.round(c.y * 100) + '"></label>' +

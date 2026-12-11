@@ -53,7 +53,11 @@ function auditStream(video, dur, fps, info) {
     '-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
     '-i', video, '-f', 'null', '-'
   ], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 180000 });
-  const decErrs = String(dec.stderr || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  // v11 (M13): whitelist benign stderr chatter — v10 counted EVERY stderr line as a
+  // decode error, so a perfectly playable render with one 'Estimating duration'
+  // mp3-header note was blocked from publishing while genuinely broken videos passed.
+  const BENIGN_RE = /estimating duration from bitrate|guessed channel layout|deprecated pixel format|multiple frames in a packet|last message repeated|sub2video|Invalid NAL unit.*skipping|non-monotonous DTS/i;
+  const decErrs = String(dec.stderr || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean).filter((l) => !BENIGN_RE.test(l));
   res.decodeErrors = dec.status !== 0 ? Math.max(1, decErrs.length) : decErrs.length;
 
   // 3. Frame/packet PTS continuity check across video stream
@@ -133,7 +137,7 @@ function audioStats(video) {
   const r = spawnSync('ffmpeg', [
     '-y', '-hide_banner', '-loglevel', 'info', '-nostdin',
     '-i', video, '-vn', '-ac', '2', '-ar', '44100',
-    '-filter:a', 'astats=metadata=0:reset=0', '-f', 'null', '-'
+    '-filter:a', 'astats=metadata=0:reset=0,ebur128=peak=true', '-f', 'null', '-'
   ], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 120000 });
   const err = String(r.stderr || '');
   const peak = /Peak level dB:\s*(-?inf|-?[\d.]+)/i.exec(err);
@@ -145,9 +149,20 @@ function audioStats(video) {
     const v = Number(m[1]);
     return Number.isFinite(v) ? v : null;
   };
+  // v11 (M13): integrated loudness (EBU R128) — the loudnorm target is -14 LUFS,
+  // so the gate now BLOCKS way-off levels instead of passing 45%-black or
+  // hard-clipped videos that merely lacked decode errors.
+  let lufsI = null;
+  const lms = err.match(/I:\s*(-?[\d.]+|-inf)\s*LUFS/gi) || [];
+  if (lms.length) {
+    const lastVal = lms[lms.length - 1];
+    const lm = /(-?[\d.]+|-inf)/.exec(lastVal);
+    if (lm && lm[1] !== '-inf') lufsI = Number(lm[1]);
+  }
   return {
     peakDb: parseDb(peak),
     rmsDb: parseDb(rms),
+    lufsI,
     clipped: clip ? Number(clip[1]) : null
   };
 }
@@ -178,7 +193,7 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
   hard = Object.assign({
     identicalPct: 85,
     frozenPct: 92,
-    blackPct: 50,
+    blackPct: 35,   // v11 (M13): 50% black could ship; a 35% black video is a broken video
     maxDurDrift: 0.6,
     maxAvDrift: 0.6,
     maxPtsGaps: Math.max(2, Math.round((Number(dur) || 10) * 0.08))
@@ -219,6 +234,15 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
     if (sa.decodeErrors > 0) fail('ffmpeg decode errors: ' + sa.decodeErrors);
     if (sa.ptsDiscontinuities > 0) fail('non-monotonic frame timestamps: ' + sa.ptsDiscontinuities);
     if (sa.ptsGaps > hard.maxPtsGaps) fail('dropped-frame PTS gaps: ' + sa.ptsGaps + ' (max gap ' + sa.maxPtsGapMs + 'ms)');
+    // v11 (L2): expected vs actual frame count — v10 never compared them, so a
+    // dropped tail under 0.6s (duration drift passed via container rounding) shipped.
+    if (sa.expectedFrames > 0 && sa.videoFrames > 0) {
+      const frameDrop = sa.expectedFrames - sa.videoFrames;
+      const dropLimit = Math.max(3, Math.round(sa.expectedFrames * 0.03));
+      if (frameDrop > dropLimit) {
+        fail('frame count short: ' + sa.videoFrames + '/' + sa.expectedFrames + ' (dropped ' + frameDrop + ')');
+      }
+    }
     if (sa.audioDuration != null && sa.avSyncDrift > hard.maxAvDrift) {
       fail('A/V sync drift ' + sa.avSyncDrift + 's (video ' + sa.videoDuration + 's vs audio ' + sa.audioDuration + 's)');
     }
@@ -297,10 +321,20 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
     if (audio.peakDb != null) {
       checks.audioPeakDb = audio.peakDb;
       checks.audioClipped = audio.clipped || 0;
-      if ((audio.peakDb > 0.1 || (audio.clipped || 0) > 0) && log) {
-        log('qa: WARN audio peak ' + audio.peakDb.toFixed(2) + ' dBFS, clipped samples ' + (audio.clipped || 0));
+      // v11 (M13): hard clipping now BLOCKS (was WARN-only — clipped audio shipped).
+      if (audio.peakDb > 0.3 || (audio.clipped || 0) > 200) {
+        fail('audio hard-clipping: peak ' + audio.peakDb.toFixed(2) + ' dBFS, clipped samples ' + (audio.clipped || 0));
+      } else if (audio.peakDb > -0.4 && log) {
+        log('qa: WARN audio peak ' + audio.peakDb.toFixed(2) + ' dBFS (close to 0)');
       } else if (log) {
         log('qa: audio peak ' + audio.peakDb.toFixed(2) + ' dBFS — clean');
+      }
+    }
+    // v11 (M13): LUFS gate — loudnorm targets -14 LUFS; anything beyond -30..-8 is broken.
+    if (audio.lufsI != null && Number.isFinite(audio.lufsI)) {
+      checks.audioLufsI = audio.lufsI;
+      if (audio.lufsI < -30 || audio.lufsI > -8) {
+        fail('audio loudness ' + audio.lufsI.toFixed(1) + ' LUFS outside sane range (-30..-8; target -14)');
       }
     }
 

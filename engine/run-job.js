@@ -83,13 +83,18 @@ function validate(job) {
   if (job && typeof job === 'object') {
     need(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || '')), 'id: required, pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$');
     const o = job.output || {};
-    need(ASPECTS.includes(o.aspect) || (Number(o.width) > 0 && Number(o.height) > 0),
+    // v11 (L7): aspect/resolution are optional — outputSpec fully defaults them
+    // (16:9 / 1080p). v10 rejected minimal jobs the engine itself could render.
+    need(o.aspect == null || ASPECTS.includes(o.aspect) || (Number(o.width) > 0 && Number(o.height) > 0),
       'output.aspect: one of ' + ASPECTS.join(' | ') + ' — or set custom width & height');
+    if (o.aspect === 'custom' && !(Number(o.width) > 0 && Number(o.height) > 0)) {
+      errors.push('output.aspect: "custom" requires output.width & output.height');
+    }
     if (Number(o.width) > 0 && Number(o.height) > 0) {
       need(Number(o.width) >= 16 && Number(o.width) <= 7680 && Number(o.height) >= 16 && Number(o.height) <= 7680,
         'output.width/height: 16..7680 px each');
     }
-    need(['1080p', '4k'].includes(o.resolution) || (Number(o.width) > 0 && Number(o.height) > 0), 'output.resolution: 1080p | 4k (or custom width/height)');
+    need(o.resolution == null || ['1080p', '4k'].includes(o.resolution) || (Number(o.width) > 0 && Number(o.height) > 0), 'output.resolution: 1080p | 4k (or custom width/height)');
     need(Number.isInteger(Number(o.fps)) && Number(o.fps) >= 1 && Number(o.fps) <= 240, 'output.fps: integer 1..240 (cinematic 24, broadcast 50/60, gaming 120)');
     const isGraphic = o.kind === 'graphic';
     need(isGraphic || ['graphic', 'video', undefined].includes(o.kind), 'output.kind: graphic | video (default: video)');
@@ -248,6 +253,18 @@ async function main() {
   }
   validate(job);
 
+  // v11 (C8): normalize string durations ('1:30', '2m 30s', '1.5m') to seconds IMMEDIATELY
+  // after validation — v10 kept the raw string on the job object, so window.__RK__.duration
+  // became NaN, rk.scene()/sceneBeat() fell back to 10s, and jobs rendered blank with zero errors.
+  if (typeof job.duration === 'string' && !isAutoDuration(job.duration)) {
+    const parsedDur = parseDuration(job.duration);
+    if (Number.isFinite(parsedDur)) job.duration = parsedDur;
+  }
+  if (typeof job.duration !== 'number' && job.duration != null && (job.output || {}).kind !== 'graphic') {
+    // last-resort guard: nothing non-numeric reaches the page bootstrap
+    job.duration = 6;
+  }
+
   const id = job.id;
   const outDir = path.resolve(args.out || path.join('out', id));
   fs.mkdirSync(outDir, { recursive: true });
@@ -275,7 +292,7 @@ async function main() {
     let origDur = requestedAutoDur ? null : parseDuration(job.duration);
     let dur = origDur;
     const spec = outputSpec(job);
-    log('RenderKit v10 — job ' + id + ' (' + (spec.format) + ', ' + (requestedAutoDur ? 'auto' : fmtDuration(dur)) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v11 — job ' + id + ' (' + (spec.format) + ', ' + (requestedAutoDur ? 'auto' : fmtDuration(dur)) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.timeline ? 'timeline job' : 'html job', durationSeconds: dur || 0, fps: spec.fps, workers: null });
 
@@ -290,6 +307,12 @@ async function main() {
       onProgress: (note) => prog.report('farm', { percent: 5, note: String(note).slice(0, 120) })
     });
     if (farm && (farm.ran || (farm.fallbacks && farm.fallbacks.length))) job.__farm = farm;
+    // v11 (M30): farm fallbacks are a QUALITY CLIFF — pollinations/synth instead of
+    // SDXL/MMAudio/ACE-Step/ZONOS3. Say it in the manifest AND the log, loudly.
+    if (farm && farm.fallbacks && farm.fallbacks.length) {
+      log('FARM NOTE: ' + farm.fallbacks.length + ' asset(s) rendered on the keyless fallback path (lower quality) — task ids: ' +
+        farm.fallbacks.slice(0, 8).map((f) => f.id).join(', ') + (farm.fallbacks.length > 8 ? '…' : ''));
+    }
 
     // ---- stage 0 (v3): synth SFX expansion + audio-first duration + timeline preparation ----
     if (job.audio || job.timeline) {
@@ -372,7 +395,7 @@ async function main() {
       fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
         id,
         createdAt: new Date().toISOString(),
-        engine: 'RenderKit v10',
+        engine: 'RenderKit v11',
         output: {
           kind: 'graphic',
           files: cap.files.map((f) => path.basename(f)),
@@ -416,7 +439,7 @@ async function main() {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
       const chunkSpec = outputSpec(job);
       extra.viewport = { w: chunkSpec.viewport ? chunkSpec.viewport.w : chunkSpec.width, h: chunkSpec.viewport ? chunkSpec.viewport.h : chunkSpec.height };
-      log('RenderKit v10 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      log('RenderKit v11 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
       if (job.__slice.i === 0) {
         await prog.report('capture', { percent: 15, framesTotal: Math.round(dur * chunkSpec.fps), note: 'chunked capture (1/' + job.__slice.n + ')' });
       }
@@ -473,8 +496,10 @@ async function main() {
       // chunk workers never publish/finish the job itself
     } else {
     // ---- the render pipeline, once per aspect (multi-aspect aware) -----
+    // v11 (M45): validation allows 2..4 aspects — render all four (v10 silently
+    // sliced to 3 with no log line, so the 4th deliverable just never appeared).
     const aspects = (Array.isArray(job.output.aspects) && job.output.aspects.length > 1)
-      ? job.output.aspects.filter((a, i, arr) => arr.indexOf(a) === i).slice(0, 3)
+      ? job.output.aspects.filter((a, i, arr) => arr.indexOf(a) === i).slice(0, 4)
       : [null];
     const outputs = [];
     let posterFile = null;
@@ -490,7 +515,11 @@ async function main() {
         log('multi-aspect: rendering ' + aspectOverride + ' (' + (ai + 1) + '/' + aspects.length + ')');
       }
       const runSpec = outputSpec(job);
-      extra.viewport = { w: runSpec.width, h: runSpec.height };
+      // v11 (M27): pass the CSS viewport (what the page sees) plus dpr/output px
+      extra.viewport = { w: runSpec.viewport.w, h: runSpec.viewport.h };
+      extra.dpr = runSpec.deviceScaleFactor;
+      extra.outputWidth = runSpec.width;
+      extra.outputHeight = runSpec.height;
 
       // ---- stage: parallel frame capture (piped in v4) ----
       log('stage 1/4: capturing frames (' + (runSpec.transparent ? 'alpha PNG' : 'piped JPEG -> segment encoders') + ')');
@@ -580,7 +609,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v10',
+      engine: 'RenderKit v11',
       qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,
@@ -658,6 +687,15 @@ async function main() {
     result = { id, status: 'error', error: String((e && e.message) || e) };
     log('FAILED: ' + result.error);
     await prog.report('failed', { percent: 100, note: String((e && e.message) || e).slice(0, 300) }).catch(() => {});
+    // v11 (M44): fire the job webhook on FAILURE too (single-shot before; pipelines
+    // waiting on job.webhook hung forever and never learned the render died).
+    try {
+      if (job && job.webhook && /^https?:\/\//i.test(String(job.webhook))) {
+        const body = JSON.stringify({ id, status: 'error', error: String((e && e.message) || e).slice(0, 500) });
+        await fetch(job.webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(10000) }).catch(() => null);
+        log('webhook: failure POSTed');
+      }
+    } catch (we) {}
   } finally {
     fs.writeFileSync(path.join(outDir, 'result.json'), JSON.stringify(result, null, 2));
   }

@@ -177,6 +177,13 @@ def cmd_kokoro(args):
     if not text:
         emit({"ok": False, "error": "empty text"}, 1)
 
+    if str(args.voice).strip().lower() == "multi":
+        emit({
+            "ok": False,
+            "error": "voice 'multi' is handled by the engine (per-voice segment synthesis); "
+                     "the worker requires a concrete voice id like af_heart",
+        }, 1)
+
     kokoro = Kokoro(KOKORO_MODEL, KOKORO_VOICES)
     voice_arg = resolve_blended_voice(kokoro, args.voice)
     lang = infer_kokoro_lang(args.voice, args.lang)

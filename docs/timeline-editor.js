@@ -272,7 +272,10 @@ function bindPointer(root) {
     notifySelect();
     const mode = ev.target.classList.contains('l') ? 'trimL' : ev.target.classList.contains('r') ? 'trimR' : 'move';
     const start0 = Number(tr.start) || 0;
-    const end0 = Number(tr.end != null ? tr.end : start0 + 3);
+    // v11 (H12): 'end'/'auto' anchors resolve to the timeline duration —
+    // Number('end') was NaN and the drag corrupted tracks to null.
+    const __dur = E.getDuration ? E.getDuration() : 60;
+    const end0 = Number(tr.end != null ? tr.end : start0 + 3) || (tr.end === 'end' || tr.end === 'auto' || tr.end == null ? Math.max(__dur, start0 + 3) : start0 + 3);
     const x0 = ev.clientX;
     let moved = false;
     clip.setPointerCapture(ev.pointerId);

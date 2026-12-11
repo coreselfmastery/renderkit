@@ -154,12 +154,17 @@ async function main() {
     const fps = meta0.fps || spec.fps;
     const W = meta0.width || spec.width;
     const H = meta0.height || spec.height;
+    // v11 (M25): chunks store their REAL capture spec (supersample: 2 captures at
+    // 2x). v10 forced captureWidth=W, so supersampled chunk jobs exported at 2x
+    // the requested resolution (4x bitrate) and the Lanczos downscale never ran.
+    const capW = (meta0.spec && Number(meta0.spec.captureWidth)) || W;
+    const capH = (meta0.spec && Number(meta0.spec.captureHeight)) || H;
     const hydrated = hydrateChunkAudio(job, chunks, path.join(outDir, '.media'), log);
     let dur = isAutoDuration(job.duration) ? (Number(meta0.duration) || 0) : parseDuration(job.duration);
     if (!dur || !Number.isFinite(dur)) dur = Number(meta0.duration) || chunks.reduce((s, c) => s + (Number(c.meta.duration) || 0), 0) || 10;
     job.duration = dur;
 
-    log('RenderKit v10 STITCH — job ' + job.id + ' (' + fmtDuration(dur) + ', ' + chunks.length + ' chunks)');
+    log('RenderKit v11 STITCH — job ' + job.id + ' (' + fmtDuration(dur) + ', ' + chunks.length + ' chunks)');
     if (!hydrated) {
       await resolveFallbackAudio(job, jobDir, path.join(outDir, '.media'), log);
     }
@@ -175,7 +180,7 @@ async function main() {
       job, framesDir: outDir, outPath,
       W, H, dur, fps, log,
       workers: chunks.length,
-      capture: { segments: chunks.map((c) => c.seg), spec: Object.assign({}, spec, { captureWidth: W, captureHeight: H }) }
+      capture: { segments: chunks.map((c) => c.seg), spec: Object.assign({}, spec, { captureWidth: capW, captureHeight: capH }) }
     });
     log('stitched -> ' + outPath + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
 
@@ -213,7 +218,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, job.id + '.manifest.json'), JSON.stringify({
       id: job.id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v10 (chunked stitch)',
+      engine: 'RenderKit v11 (chunked stitch)',
       chunks: chunks.length,
       qa: qa || undefined,
       output: {

@@ -1,0 +1,243 @@
+{
+  "id": "finance-reel-60s-formula",
+  "notes": "FINANCE REELS FORMULA (60s template) — swap topic, numbers, captions. Same structure powers examples/finance-reel-30s.json",
+  "duration": 60,
+  "seed": 42,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "_readme": [
+    "THE 60s FINANCE REEL SCRIPT FORMULA (v11):",
+    "0-4s    HOOK     the number that stops the scroll + impact SFX + camera shake",
+    "4-12s   SETUP    the everyday sacrifice crossed out -> invested instead",
+    "12-24s  ENGINE   the math made visible: rolling counters, rate badge, growing bars",
+    "24-40s  PAYOFF   the REAL future value on an exponential curve with milestone pills",
+    "40-52s  TWIST    'most people quit at year 3' — flat line vs curve gap, retention spike",
+    "52-60s  CTA      'TIME BEATS MONEY' + subscribe sticker + end card",
+    "RULES: one idea only; every number animated; captions <= 6 words/line; sfx on every beat",
+    "HOOK FORMULAS: loss framing | forbidden knowledge | absurd math | contrarian"
+  ],
+  "timeline": {
+    "background": "#05070f",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "tracks": [
+      {
+        "type": "text",
+        "text": "THE 8TH WONDER",
+        "start": 0,
+        "end": 4,
+        "kinetic": "popWords",
+        "emphasis": [
+          "8TH"
+        ],
+        "style": {
+          "size": 11,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        }
+      },
+      {
+        "type": "text",
+        "text": "IS PAYING YOU INTEREST",
+        "start": 4,
+        "end": 9,
+        "kinetic": "hormozi",
+        "stagger": 0.06,
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.42
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1047278,
+        "start": 9,
+        "end": 22,
+        "format": "smart",
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.35
+        },
+        "pop": true
+      },
+      {
+        "type": "text",
+        "text": "$300/MONTH AT 8% — THE REAL FORMULA",
+        "start": 22,
+        "end": 30,
+        "kinetic": "karaoke",
+        "style": {
+          "size": 5.5,
+          "color": "#ffffff",
+          "emphColor": "#ffd54a",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.5
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "progress-bar",
+        "start": 30,
+        "end": 60,
+        "style": {
+          "x": 0.5,
+          "y": 0.045,
+          "w": 0.9,
+          "h": 0.014,
+          "accent": "#22d3a7"
+        }
+      },
+      {
+        "type": "text",
+        "text": "MOST PEOPLE QUIT AT YEAR 3",
+        "start": 30,
+        "end": 36,
+        "kinetic": "shake",
+        "style": {
+          "size": 6,
+          "color": "#ff4757",
+          "family": "Archivo Black",
+          "y": 0.42
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE CURVE ONLY BENDS FOR THE PATIENT",
+        "start": 36,
+        "end": 44,
+        "kinetic": "focus",
+        "style": {
+          "size": 5.5,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.42
+        }
+      },
+      {
+        "type": "text",
+        "text": "TIME BEATS MONEY",
+        "start": 44,
+        "end": 58,
+        "kinetic": "bounce",
+        "emphasis": [
+          "TIME"
+        ],
+        "style": {
+          "size": 8,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.4
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "start": 52,
+        "end": 60,
+        "enter": {
+          "type": "popIn",
+          "dur": 0.4
+        },
+        "style": {
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.5
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:tense",
+        "volume": 0.32
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 0.2,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 8.2,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:cash",
+        "at": 21.6,
+        "volume": 0.9
+      },
+      {
+        "type": "audio",
+        "src": "sfx:downer",
+        "at": 30.1,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:sparkle",
+        "at": 43.9,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:level-up",
+        "at": 52.2,
+        "volume": 0.8
+      }
+    ],
+    "transitions": [
+      {
+        "at": 8.9,
+        "type": "ink",
+        "dur": 0.5,
+        "color": "#05070f",
+        "accent": "#ffd54a"
+      },
+      {
+        "at": 21.7,
+        "type": "flash",
+        "dur": 0.35
+      },
+      {
+        "at": 29.8,
+        "type": "glitch",
+        "dur": 0.4
+      },
+      {
+        "at": 43.6,
+        "type": "zoom",
+        "dur": 0.45,
+        "color": "#05070f"
+      }
+    ],
+    "fx": {
+      "grain": 0.04,
+      "vignette": 0.5,
+      "letterbox": 0
+    }
+  }
+}

@@ -107,9 +107,12 @@ async function applyImageEdit(file, edit, tmpDir, log) {
     steps.push({ kind: 'im', ops: ops.length });
     return { file: out, steps, alpha: needsAlpha };
   }
-  if (edit.removeBg) {
-    // rename to stable out (already png w/ alpha)
+  if (edit.removeBg || edit.chroma) {
+    // v11 (L8): chroma-ONLY edits also reach this branch — v10 returned `out` without
+    // ever writing it (edit.removeBg gate was false), so the whole render failed
+    // wholesale in run-job / silently dropped in timeline-prep.
     fs.copyFileSync(current, out);
+    steps.push({ kind: 'bg-copy', file: out });
     return { file: out, steps, alpha: true };
   }
   return { file: out, steps, alpha: false };

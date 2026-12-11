@@ -197,10 +197,14 @@ async function decodeMonoPcm(file, seconds) {
   });
 }
 
-async function decodeStereoWavData(file, seconds) {
+async function decodeStereoWavData(file, seconds, loop) {
   return new Promise((resolve, reject) => {
+    // v11 (H17): `loop` pre-loops the source so short BGM beds decode to the FULL
+    // duration (v10 decoded one pass — the ducked wav ended at bed length and the
+    // music disappeared for the rest of the video under default ducking).
+    const pre = loop ? ['-stream_loop', '-1'] : [];
     const p = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
-      '-t', String(seconds), '-i', file, '-ac', '2', '-ar', '44100', '-f', 'f32le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'ignore'] });
+      ...pre, '-t', String(seconds), '-i', file, '-ac', '2', '-ar', '44100', '-f', 'f32le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'ignore'] });
     const chunks = [];
     p.stdout.on('data', (c) => chunks.push(c));
     p.on('error', reject);
@@ -430,14 +434,14 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
         for (let i = 0; i < s.length && off + i < voPcm.length; i++) voPcm[off + i] += s[i] * clamp(t.volume, 0, 10, 1);
       }
       const gain = buildDuckGain(Buffer.from(voPcm.buffer), dur, { lookahead, threshold, amount, attack, release, hop });
-      // 2. apply to each BGM track's PCM
+      // 2. apply to each BGM track's PCM (loop-decoded to full duration first)
       for (const t of audioTracks.filter((x) => x.kind === 'bgm')) {
-        const stereo = await decodeStereoWavData(t.file, dur);
+        const stereo = await decodeStereoWavData(t.file, dur, t.loop !== false);
         const samples = applyGainToStereo(stereo, gain, hop, log);
         const wav = path.join(tmpDir, 'bgm-ducked-' + path.basename(t.file).replace(/\W+/g, '') + '.wav');
         fs.writeFileSync(wav, writeWavF32(samples, 2, 44100));
         t.file = wav;
-        t.inputArgs = []; // decoded wav already spans [0, dur]
+        t.inputArgs = []; // ducked wav already spans [0, dur] with the loop baked in
         t.loop = false;
       }
       nodeDucked = true;
@@ -475,7 +479,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     const speed = clamp(L.speed, 0.25, 4, 1);
     if (L.type === 'image') {
       // kenBurns stills are re-timed per output frame; otherwise loop the still
-      args.push('-loop', '1', '-t', String(dur), '-i', x.file);
+      // v11 (H5): -framerate must match job fps — the 25fps default starved zoompan
+      // (a 10s still at 30fps panned for 8.33s then FROZE for the rest of the window).
+      args.push('-framerate', String(fps), '-loop', '1', '-t', String(dur), '-i', x.file);
     } else {
       const seek = clamp(L.ss, 0, 1e9, 0);
       const span = (L.to != null ? clamp(L.to, seek, 1e9, seek + dur) : clamp(L.te, seek, 1e9, 1e9)) - seek;
@@ -548,7 +554,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
         const kb = typeof L.kenBurns === 'string' ? { preset: L.kenBurns } : (L.kenBurns || {});
         const preset = kb.preset || 'push-in';
         const maxZ = clamp(kb.scale, 1.02, 2.5, 1.18);
-        const frames = Math.max(2, Math.round((li.end - start) * fps));
+        const startF = Math.round(start * fps); // v11 (H5): zoompan's `on` counts from INPUT start,
+        const frames = Math.max(2, Math.round((li.end - start) * fps)); // not from the overlay window —
+        const onExpr = 'max(on-' + startF + '\,0)';   // so late layers no longer open pre-advanced.
         const rate = (maxZ - 1) / frames;
         let zExpr = 'min(1+' + rate.toFixed(6) + '*on,' + maxZ.toFixed(4) + ')';
         let xExpr = '(iw-iw/zoom)/2', yExpr = '(ih-ih/zoom)/2';
@@ -557,8 +565,11 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
         if (preset === 'pan-right') { xExpr = '(iw-iw/zoom)*(on/' + frames + ')'; }
         if (preset === 'pan-up') { yExpr = '(ih-ih/zoom)*(1-on/' + frames + ')'; }
         if (preset === 'pan-down') { yExpr = '(ih-ih/zoom)*(on/' + frames + ')'; }
+        zExpr = zExpr.replace(/\bon\b/g, '(' + onExpr + ')');
+        xExpr = xExpr.replace(/\bon\b/g, '(' + onExpr + ')');
+        yExpr = yExpr.replace(/\bon\b/g, '(' + onExpr + ')');
         srcParts.push("zoompan=z='" + zExpr + "':x='" + xExpr + "':y='" + yExpr + "':d=1:s=" + tw + 'x' + th + ':fps=' + fps);
-        log('layer FX: kenBurns ' + preset + ' (max zoom ' + maxZ.toFixed(2) + ')');
+        log('layer FX: kenBurns ' + preset + ' (max zoom ' + maxZ.toFixed(2) + ', window ' + start.toFixed(2) + '-' + li.end.toFixed(2) + 's)');
       }
       // chromaKey (video layers): strip green/blue screens
       if (L.chromaKey && L.type === 'video') {
@@ -807,7 +818,13 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   const encSecs = ffmpeg(args, log, 15);
   log('encode done in ' + encSecs + 's -> ' + outPath);
 
-  // ---- v4: seamless loop crossfade (tail into head) --------------------
+  // ---- v4: seamless loop crossfade (tail into HEAD — v11 H3) ------------
+  // v10 crossfaded the tail INTO THE TAIL (B-input was trim of the tail): the
+  // output lost its last x seconds, kept the original ending, and on ffmpeg 7.1
+  // the graph hard-failed ('inputs needs to be a constant frame rate') and was
+  // silently skipped. v11: B is the HEAD (trim=0:x) and both legs are forced to
+  // constant frame rate, so the ending literally becomes the beginning — a loop
+  // with no visible seam.
   const loopX = clamp(out.seamlessLoop, 0, Math.min(3, dur / 3), 0);
   if (loopX >= 0.1 && (outFmt === 'mp4' || outFmt === 'webm')) {
     const D = dur;
@@ -816,15 +833,15 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       const la = ['-y', '-hide_banner', '-loglevel', 'error', '-nostdin', '-i', outPath];
       const fg = [
         '[0:v]split=2[v1][v2]',
-        '[v1]trim=0:' + (D - x).toFixed(3) + ',setpts=PTS-STARTPTS[VA]',
-        '[v2]trim=start=' + (D - x).toFixed(3) + ',setpts=PTS-STARTPTS[VB]',
+        '[v1]trim=0:' + (D - x).toFixed(3) + ',setpts=PTS-STARTPTS,fps=' + fps + '[VA]',
+        '[v2]trim=0:' + x.toFixed(3) + ',setpts=PTS-STARTPTS,fps=' + fps + '[VB]',
         '[VA][VB]xfade=transition=fade:duration=' + x.toFixed(3) + ':offset=' + (D - 2 * x).toFixed(3) + '[VL]'
       ];
       const laArgs = ['-map', '[VL]'];
       if (aLabel) {
         fg.push('[0:a]asplit=2[a1][a2]',
-          '[a1]atrim=0:' + (D - x).toFixed(3) + ',asetpts=PTS-STARTPTS[AA]',
-          '[a2]atrim=start=' + (D - x).toFixed(3) + ',asetpts=PTS-STARTPTS[AB]',
+          '[a1]atrim=0:' + (D - x).toFixed(3) + ',asetpts=PTS-STARTPTS,aresample=44100[AA]',
+          '[a2]atrim=0:' + x.toFixed(3) + ',asetpts=PTS-STARTPTS,aresample=44100[AB]',
           '[AA][AB]acrossfade=d=' + x.toFixed(3) + '[AL]');
         laArgs.push('-map', '[AL]');
       }
@@ -840,7 +857,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
       la.push(looped);
       try {
         const secs = ffmpeg(la, log, 10);
-        log('seamless loop: crossfaded tail x' + x.toFixed(2) + 's -> ' + path.basename(looped) + ' (' + secs + 's)');
+        log('seamless loop: tail crossfaded into HEAD x' + x.toFixed(2) + 's -> ' + path.basename(looped) + ' (' + secs + 's)');
       } catch (e) {
         log('WARNING seamless loop failed: ' + e.message.slice(0, 200));
       }

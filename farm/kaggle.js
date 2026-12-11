@@ -24,7 +24,9 @@
  *   2. env RK_KAGGLE_USERNAME + RK_KAGGLE_KEY   (repo secrets -> workflow env)
  *   3. env KAGGLE_USERNAME + KAGGLE_KEY         (kaggle CLI's own names)
  *   4. farm/kaggle.json  { "token": "KGAT_..." } or { "username", "key" }
- *      ("in the code" — committed so any AI agent can push kernels OOTB)
+ *      (v11: NO LONGER COMMITTED — a live token in a public repo is a full
+ *      account takeover; the repo secret KAGGLE_API_TOKEN replaces it and
+ *      the workflow injects it as env. Local devs may still create the file.)
  *   5. ~/.kaggle/kaggle.json                    (kaggle CLI default)
  *
  * v10 hardening (verified against live Kaggle, 2026-12):
@@ -147,6 +149,13 @@ function splitRef(ref) {
 async function restKernelStatus(creds, ref) {
   const r = await restCall('kernels.KernelsApiService', 'GetKernelSessionStatus', splitRef(ref), creds, 60000);
   if (!r.ok) {
+    // v11 (H18): 429 / 5xx / status-0 (network) are TRANSIENT — a single API
+    // blip must not kill a healthy 40-75 min GPU kernel. v10 classified every
+    // failure as 'error', which re-pushed the kernel (restarting the job from
+    // scratch) and, after one retry, degraded to keyless fallbacks.
+    if (r.status === 429 || (r.status >= 500 && r.status <= 599) || r.status === 0) {
+      return { status: 'transient', raw: 'HTTP ' + r.status };
+    }
     // v10: a missing/inaccessible kernel answers 400/403/404 — same as the
     // CLI's "Cannot access kernel" -> treat as notfound (poll under real ref)
     const notfound = [400, 403, 404].includes(r.status) || /not found|unknown|cannot access/i.test(String(r.json.message || r.json.error || ''));
@@ -169,10 +178,10 @@ async function restPushKernel(creds, dir, ref) {
     text: notebookText,
     language: meta.language || 'python',
     kernelType: meta.kernel_type || 'notebook',
-    isPrivate: meta.is_private !== 'false',
-    enableGpu: meta.enable_gpu !== 'false',
-    enableTpu: meta.enable_tpu === 'true',
-    enableInternet: meta.enable_internet !== 'false',
+    isPrivate: String(meta.is_private) !== 'false',
+    enableGpu: String(meta.enable_gpu) !== 'false',
+    enableTpu: String(meta.enable_tpu) === 'true',
+    enableInternet: String(meta.enable_internet) !== 'false',
     datasetDataSources: meta.dataset_sources || [],
     competitionDataSources: meta.competition_sources || [],
     kernelDataSources: meta.kernel_sources || [],
@@ -186,7 +195,13 @@ async function restPushKernel(creds, dir, ref) {
     throw new Error('kaggle REST push failed: HTTP ' + r.status + ' ' + String(r.json.error || r.json.message || '').slice(0, 300));
   }
   if (r.json.error) throw new Error('kaggle push error: ' + String(r.json.error).slice(0, 300));
-  const rawRef = String(r.json.ref || ref).replace(/^\/code\//, ''); // API returns "/code/<owner>/<slug>"
+  // v11 (H19): normalize ANY ref shape the API returns — "/code/o/s",
+  // "https://www.kaggle.com/code/o/s?hello", "o/s" — into "o/s". v10 only
+  // stripped a leading "/code/", so full-URL responses produced garbage refs
+  // that read as notfound forever.
+  let rawRef = String(r.json.ref || ref || '');
+  const mRef = /([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/.exec(rawRef.replace(/^https?:\/\/[^/]+\//, ''));
+  if (mRef && mRef[1] && mRef[2]) rawRef = mRef[1] + '/' + mRef[2];
   return {
     ref: rawRef,
     actualRef: rawRef,

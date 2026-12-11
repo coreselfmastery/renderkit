@@ -60,15 +60,18 @@ function buildMixInputs(job, dur) {
     let end = t.end != null ? clamp(t.end, start + 0.05, dur, dur) : dur;
     let fadeIn = clamp(t.fadeIn, 0, 10, 0.3);
     let fadeOut = clamp(t.fadeOut, 0, 10, 1.5);
-    // v5 crossfade: next BGM starting before this one ends -> complementary fades
+    // v11 (M43): EXACT copy of compose's crossfade semantics (default 0.8s, outgoing
+    // fadeOut only) — the v10 preview mix crossfaded with a full-overlap default AND
+    // adjusted the incoming fadeIn, so beat-reactive visuals drifted from the
+    // audio the viewer actually hears on chained BGM.
     const next = bgm[i + 1];
-    if (next && t.crossfade !== 0) {
+    if (next && (t.crossfade == null ? 0.8 : t.crossfade) > 0) {
       const ns = clamp(next.start, 0, dur, dur);
       if (ns < end - 0.05) {
         const overlap = end - ns;
-        fadeOut = Math.max(fadeOut, Math.min(overlap, clamp(t.crossfade, 0.1, 8, overlap)));
-        fadeIn = Math.max(fadeIn, Math.min(overlap, clamp(next.crossfade, 0.1, 8, overlap)));
-        end = ns + fadeOut; // fade tail overlaps the next track's fade-in
+        const cf = clamp(t.crossfade == null ? 0.8 : t.crossfade, 0.1, 8);
+        fadeOut = Math.max(fadeOut, Math.min(overlap, cf));
+        end = ns + fadeOut;
       }
     }
     tracks.push({ src: t.src, start, end, volume: clamp(t.volume, 0, 10, 0.25), fadeIn, fadeOut, loop: t.loop !== false, kind: 'bgm' });
@@ -132,7 +135,10 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   const tracks = buildMixInputs(job, dur);
   if (!tracks.length) return null;
 
-  const tmpDir = path.join(path.dirname(path.resolve(job.__file || '.')), '.dsp-tmp');
+  // v11 (M12): unique per-process temp dir — the checkout-keyed .dsp-tmp was
+  // shared by every runner in the same checkout, so parallel renders rm -rf'd
+  // each other's in-flight DSP files.
+  const tmpDir = path.join(path.dirname(path.resolve(job.__file || '.')), '.dsp-tmp-' + process.pid + '-' + Math.random().toString(36).slice(2, 8));
   fs.mkdirSync(tmpDir, { recursive: true });
 
   // resolve + probe every track (skip broken ones loudly but keep going)
@@ -184,8 +190,11 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   }
   const specLPs = specCutoffs.map((f) => onePoleLP(f));
   const accSpec = [];
-  const wantSpectrum = totalFrames <= SPECTRUM_MAX_FRAMES;
-  if (wantSpectrum) for (let b = 0; b < 16; b++) accSpec.push(new Array(totalFrames).fill(0));
+  // v11 (M28): long jobs decimate the spectrum instead of dropping it entirely
+  // (v10: >5 min at 30fps -> spectrum = null -> audio-reactive visuals silently died).
+  const specStride = Math.max(1, Math.ceil(totalFrames / SPECTRUM_MAX_FRAMES));
+  const specFrames = Math.ceil(totalFrames / specStride);
+  for (let b = 0; b < 16; b++) accSpec.push(new Array(specFrames).fill(0));
 
   const n = samples.length;
   const acc = new Array(totalFrames).fill(0);
@@ -207,17 +216,17 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
       accMid[f] += midF * midF;
       accHigh[f] += high * high;
       counts[f]++;
-      if (wantSpectrum) {
+      // spectrum rows cover `specStride` video frames each
+      const sf = Math.min(specFrames - 1, Math.floor(f / specStride));
+      if (sf >= 0) {
         // band b energy = (LP_{b+1}(x) - LP_b(x))^2 — a cheap band-pass ladder
         for (let b = 0; b < 16; b++) {
           const v = specLPs[b + 1].run(x) - specLPs[b].prev;
-          accSpec[b][f] += v * v;
+          accSpec[b][sf] += v * v;
         }
-      } else {
-        for (let b = 0; b < 16; b++) specLPs[b + 1].run(x); // keep the ladder warm
       }
-    } else if (!wantSpectrum) {
-      for (let b = 0; b < 16; b++) specLPs[b + 1].run(x);
+    } else {
+      for (let b = 0; b < 16; b++) specLPs[b + 1].run(x); // keep the ladder warm
     }
   }
 
@@ -238,11 +247,11 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
 
   // spectrum (16 bands per frame, normalized 0..1.2, then smoothed)
   let spectrum = null;
-  if (wantSpectrum) {
+  {
     spectrum = [];
     const bandGain = 8.0;
-    for (let f = 0; f < totalFrames; f++) {
-      const c = Math.max(1, counts[f]);
+    for (let f = 0; f < specFrames; f++) {
+      const c = Math.max(1, counts[Math.min(totalFrames - 1, (f + 1) * specStride - 1)]);
       const row = new Array(16);
       for (let b = 0; b < 16; b++) {
         row[b] = cl(Math.sqrt(accSpec[b][f] / c) * bandGain);
@@ -252,12 +261,15 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   }
 
   // ---- beat detection: onset flux vs local mean + refractory --------------
+  // v11 (M42): flux is computed on the BASS band only (kick-drum energy).
+  // v10 used energy+bass, so VO plosives counted as beats and beat-synced
+  // visuals pulsed on WORDS instead of music.
   const beat = new Array(totalFrames).fill(0);
   const flux = new Array(totalFrames).fill(0);
   const win = Math.max(1, Math.round(0.35 * fps));   // ±0.35 s local window
   const refr = Math.max(1, Math.round(0.12 * fps));  // 120 ms refractory
   for (let f = 1; f < totalFrames; f++) {
-    flux[f] = Math.max(0, (energy[f] + bass[f]) - (energy[f - 1] + bass[f - 1]));
+    flux[f] = Math.max(0, bass[f] - bass[f - 1]);
   }
   let lastBeat = -1e9;
   const beats = []; // times in seconds
@@ -267,8 +279,8 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
       if (k >= 0 && k < totalFrames) { sum += flux[k]; cnt++; }
     }
     const mean = cnt ? sum / cnt : 0;
-    const loud = energy[f] > 0.02;
-    const isBeat = loud && flux[f] > Math.max(0.012, 1.5 * mean) && (f - lastBeat) >= refr;
+    const loud = bass[f] > 0.045;
+    const isBeat = loud && flux[f] > Math.max(0.02, 1.6 * mean) && (f - lastBeat) >= refr;
     if (isBeat) { beat[f] = 1; lastBeat = f; beats.push(Number((f / fps).toFixed(3))); }
   }
 
@@ -286,10 +298,13 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     for (let i = 1; i < beats.length; i++) dts.push(beats[i] - beats[i - 1]);
     const sorted = dts.slice().sort((a, b) => a - b);
     let median = sorted[Math.floor(sorted.length / 2)];
-    // fold to a musical 60..180 bpm range (octave ambiguity)
-    while (median > 0 && 60 / median > 1.8) median *= 2;   // too fast -> halve tempo
-    while (median > 0 && 60 / median < 0.55) median /= 2; // too slow -> double
-    bpm = Math.round(600 / median) / 10; // 60/median, 1 decimal
+    // v11 (M11): 60/interval IS the bpm — v10's octave-fold while-loops compared the
+    // BPM value against interval thresholds and doubled the interval until
+    // 'bpm' landed near 1.8 (120 bpm song -> reported ~1.8 bpm, garbage grid).
+    let bpmF = median > 0 ? 60 / median : 0;
+    while (bpmF > 190) bpmF /= 2;   // too fast -> halve tempo
+    while (bpmF < 55 && bpmF > 0) bpmF *= 2; // too slow -> double
+    bpm = Math.round(bpmF * 10) / 10;
     // 4/4 grid: anchor on the beat with the strongest flux, then every 4th
     if (beats.length >= 5) {
       let anchor = 0, best = -1;
@@ -332,6 +347,7 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     fps, frames: totalFrames,
     energy, bass, mid, high, beat, beatPulse,
     spectrum: spectrum || null,
+    spectrumStride: specStride, // v11 (M28): video frames per spectrum row (1 = per-frame)
     beats, downbeats, bpm,
     silences: finalSilences,
     speechSegments,

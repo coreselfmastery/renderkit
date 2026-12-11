@@ -136,6 +136,14 @@ function autoSfxTriggers(captions, opts) {
   } else {
     for (const c of caps) {
       const start = clamp(c.start, 0, 1e9, 0);
+      // v11 (M41): use REAL WhisperX word timestamps when present — the v10
+      // character-length estimate fired word ticks off-beat from the actual voice.
+      if (Array.isArray(c.words) && c.words.length) {
+        for (const w of c.words) {
+          if (w && Number.isFinite(Number(w.start))) times.push(clamp(Number(w.start), 0, 1e9, 0));
+        }
+        continue;
+      }
       const end = clamp(c.end, start + 0.05, 1e9, start + 2);
       const words = String(c.text || '').trim().split(/\s+/).filter(Boolean);
       if (!words.length) continue;

@@ -19,7 +19,31 @@
 (function () {
 'use strict';
 
+// v11 (H15): derive owner/repo from the SITE LOCATION when this GUI runs on a
+// fork's own Pages (<fork-owner>.github.io/renderkit). v10 hardcoded the
+// ORIGINAL repo, so forks kept uploading to the parent repo (or 403'd) —
+// the 'forks run on their own free GITHUB_TOKEN' story was impossible.
+function detectFork() {
+  try {
+    const h = location.hostname || '';
+    const m = /^([a-z0-9-]+)\.github\.io$/i.exec(h);
+    if (m) {
+      const repo = (location.pathname.split('/')[1] || '').replace(/\/$/, '');
+      if (repo) return { owner: m[1], repo, branch: 'main', forked: true };
+    }
+  } catch (e) {}
+  return null;
+}
 const CFG = Object.assign({ owner: 'coreselfmastery', repo: 'renderkit', branch: 'main' }, window.RK_CONFIG || {});
+(function () {
+  const det = detectFork();
+  if (det && det.owner !== CFG.owner) {
+    CFG.owner = det.owner;
+    CFG.repo = det.repo;
+    CFG.branch = det.branch;
+    CFG.forked = true;
+  }
+})();
 const LS_KEY = 'renderkit.settings.v2';
 const DIR = 'uploads'; // repo dir for uploads
 const API = 'https://api.github.com';

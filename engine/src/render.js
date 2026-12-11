@@ -34,7 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { VIRTUAL_RUNTIME, RK_HELPERS, bootstrapScript } = require('./runtime');
-const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl } = require('./util');
+  const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl, MAX_DURATION } = require('./util');
 
 const VIEWPORTS = {
   '16:9': { w: 1920, h: 1080 },
@@ -218,7 +218,33 @@ async function installLocalAssetRoutes(context, log) {
     }
     return route.continue();
   });
-  log('local asset routes: /opt/rk-libs baked libs + fonts (zero CDN latency) · file:// blocked');
+  // v11 (M35): /opt/rk-geo + /opt/rk-hdri were baked into the image but NEVER
+  // served — dead weight. world-atlas / topojson CDN URLs now resolve locally.
+  const RK_GEO_DIR = '/opt/rk-geo';
+  const RK_HDRI_DIR = '/opt/rk-hdri';
+  await context.route(/world-atlas|world-110m|world-50m|countries-110m|land-110m/i, (route) => {
+    if (fs.existsSync(RK_GEO_DIR)) {
+      const u = new URL(route.request().url());
+      const base = path.basename(u.pathname);
+      const local = path.join(RK_GEO_DIR, base);
+      if (fs.existsSync(local)) {
+        return route.fulfill({ path: local, contentType: 'application/json' });
+      }
+    }
+    return route.continue();
+  });
+  await context.route(/(studio-grey|warm-sunset|cool-blue)\.hdr/i, (route) => {
+    const u = new URL(route.request().url());
+    const m = /(studio-grey|warm-sunset|cool-blue)\.hdr/i.exec(u.pathname);
+    if (m && fs.existsSync(RK_HDRI_DIR)) {
+      const local = path.join(RK_HDRI_DIR, m[1] + '.hdr');
+      if (fs.existsSync(local)) {
+        return route.fulfill({ path: local, contentType: 'application/octet-stream' });
+      }
+    }
+    return route.continue();
+  });
+  log('local asset routes: /opt/rk-libs baked libs + fonts + geo + hdri (zero CDN latency) · file:// blocked');
 }
 
 function listSfxNames() {
@@ -398,7 +424,9 @@ async function injectCaptions(page, job, spec) {
           var text = String(cap.text || '');
           if (styleMode === 'typewriter') {
             var p = Math.min(1, Math.max(0, (t - cap.start) / Math.max(0.001, (cap.end - cap.start))));
-            var n = Math.floor(p * text.length);
+            // v11 (M9): floor(p*len) truncated the final character on every caption —
+            // the last letter of the last word was never shown before the cap ended.
+            var n = Math.min(text.length, Math.round(p * text.length));
             text = text.slice(0, n);
           }
           if (el.textContent !== text) el.textContent = text;
@@ -536,18 +564,47 @@ function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
   const ff = spawn('ffmpeg', args);
   ff.stderr.on('data', (d) => log(tag + ' ffmpeg(seg): ' + String(d).trim().slice(0, 200)));
   let failed = false;
-  ff.on('error', (e) => { failed = true; log(tag + ' ffmpeg spawn failed: ' + e.message); });
+  let failErr = null;
+  // v11 (H2): v10 only listened for spawn 'error' — an ffmpeg that DIED mid-encode
+  // left pending write() promises unresolved and the runner hung until the workflow
+  // timeout with zero output ('no media in artifact' with no diagnostics). All pending
+  // writers are now rejected the moment the process or stdin shows any failure.
+  const pendingWriters = new Set();
+  const fail = (msg) => {
+    if (failed) return;
+    failed = true;
+    failErr = msg;
+    log(tag + ' segment encoder failure: ' + msg);
+    for (const rej of pendingWriters) { try { rej(new Error('segment encoder crashed: ' + msg)); } catch (e) {} }
+    pendingWriters.clear();
+    try { ff.kill('SIGKILL'); } catch (e) {}
+  };
+  ff.on('error', (e) => fail(e.message));
+  ff.on('close', (code, signal) => { if (code !== 0) fail('ffmpeg exited ' + code + (signal ? ' (' + signal + ')' : '')); });
+  ff.stdin.on('error', (e) => fail('stdin: ' + e.message));
   const write = (buf) => {
-    if (failed) throw new Error('segment encoder crashed');
-    return new Promise((resolve) => {
-      if (!ff.stdin.write(buf)) ff.stdin.once('drain', () => resolve(true));
-      else resolve(false);
+    if (failed) throw new Error('segment encoder crashed: ' + failErr);
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const onDrain = () => { if (!settled) { settled = true; pendingWriters.delete(onDie); resolve(true); } };
+      const onDie = (e) => { if (!settled) { settled = true; reject(e || new Error('segment encoder crashed: ' + failErr)); } };
+      pendingWriters.add(onDie);
+      try {
+        if (!ff.stdin.write(buf)) ff.stdin.once('drain', onDrain);
+        else { settled = true; pendingWriters.delete(onDie); resolve(false); }
+        if (failed && !settled) onDie();
+      } catch (e) {
+        onDie(new Error('segment encoder write failed: ' + e.message));
+      }
     });
   };
   const finish = () => new Promise((resolve, reject) => {
-    ff.stdin.end();
+    if (failed) return reject(new Error('segment encoder crashed: ' + failErr));
+    try { ff.stdin.end(); } catch (e) { return reject(new Error('segment encoder end failed: ' + e.message)); }
+    const watchdog = setTimeout(() => { fail('segment encoder close timeout'); try { ff.kill('SIGKILL'); } catch (e) {} }, 120000);
     ff.on('close', (code) => {
-      if (code !== 0) return reject(new Error('segment encoder exit ' + code + ' — ' + segFile));
+      clearTimeout(watchdog);
+      if (failed || code !== 0) return reject(new Error('segment encoder exit ' + code + ' — ' + segFile + (failErr ? ' (' + failErr + ')' : '')));
       if (!fs.existsSync(segFile) || fs.statSync(segFile).size < 1000) {
         return reject(new Error('segment encoder produced empty ' + segFile));
       }
@@ -683,7 +740,19 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
   if (job.engine && job.engine.skipPreflight === true) return;
   const { chromium } = require('playwright');
   let browser;
-  const probeTs = [Math.min(0.2, duration / 2), duration / 2, Math.max(0, duration - 0.1)];
+  // v11 (M10): timeline-aware probe times — probe the FIRST 0.4s after each visual
+  // track opens (late-starting scenes no longer false-fail on the fixed 0.2s probe)
+  let probeTs = [Math.min(0.2, duration / 2), duration / 2, Math.max(0, duration - 0.1)];
+  try {
+    const trackStarts = ((job.timeline && job.timeline.tracks) || [])
+      .filter((t) => t && ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic'].includes(t.type))
+      .map((t) => Number(t.start) || 0);
+    const extraTs = trackStarts
+      .filter((s) => s > 0.3 && s < duration - 0.2)
+      .slice(0, 3)
+      .map((s) => s + 0.35);
+    probeTs = [...new Set([...probeTs, ...extraTs])].sort((a, b) => a - b).slice(0, 5);
+  } catch (e) {}
   const diag = [];
   try {
     browser = await chromium.launch({ args: launchArgs(log) });
@@ -708,7 +777,12 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     (a.vo || []).forEach((x) => pushUrl(x.src));
     (a.bgm || []).forEach((x) => pushUrl(x.src));
     (a.sfx || []).forEach((x) => pushUrl(x.src));
-    const uniq = remote.filter((u, i) => remote.indexOf(u) === i).slice(0, 12);
+    // v11 (M10): timeline track sources were never probed — a dead image/video src
+    // surfaced only after a full runner burn instead of a 3s preflight fail.
+    (((job.timeline || {}).tracks) || []).forEach((tr) => {
+      if (tr && typeof tr.src === 'string') pushUrl(tr.src);
+    });
+    const uniq = remote.filter((u, i) => remote.indexOf(u) === i).slice(0, 30);
     for (const u of uniq) {
       // v9.0.2: retry throttled CDNs; a pollinations 429/402 after retries is
       // NON-fatal — the media stage has already downloaded (with retries), so a
@@ -753,10 +827,13 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     if (missing === probeTs.length) {
       throw new Error('preflight: all probe frames failed to capture' + (diag.length ? ' — ' + diag[0] : ''));
     }
-    if (sizes.length && blank === sizes.length) {
+    if (sizes.length >= 3 && blank === sizes.length) {
       throw new Error('preflight: all ' + sizes.length + ' probe frames look blank/black (' +
         sizes.map((s) => s.bytes + 'B@' + s.t.toFixed(1) + 's').join(' ') +
-        ') — check that your scene draws visible content before ' + probeTs[0] + 's');
+        ') — check that your scene draws visible content before ' + probeTs[0].toFixed(1) + 's');
+    }
+    if (sizes.length && blank === sizes.length && sizes.length < 3) {
+      log('preflight: note — the only captured probe(s) look blank; late-starting scenes may be fine');
     }
     log('preflight: OK (' + sizes.map((s) => Math.round(s.bytes / 1024) + 'KB@' + s.t.toFixed(1) + 's').join(' · ') +
         (uniq.length ? ' · ' + uniq.length + ' remote asset(s) reachable' : '') + ')');
@@ -768,7 +845,10 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
 async function captureFrames({ job, framesDir, log, onProgress, outDir, extra }) {
   const spec = outputSpec(job);
   const fps = spec.fps;
-  const duration = clamp(parseDuration(job.duration), 0.5, 3600, 6);
+  // v11 (C9): the 4-hour contract (schema + llms.txt + util.MAX_DURATION=14400)
+  // was silently capped at 3600 here — 2h jobs rendered, passed QA and published
+  // with HALF the video missing. Clamp now honors MAX_DURATION (14400 s).
+  const duration = clamp(parseDuration(job.duration), 0.5, MAX_DURATION, 6);
   const total = Math.max(1, Math.round(duration * fps));
 
   const { workers, info } = planWorkers(job, total);
@@ -830,11 +910,18 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
 
   if (mode === 'disk' || mode === 'png') {
     const ext = mode === 'png' ? '.png' : '.jpg';
-    for (let i = 0; i < total; i++) {
+    // v11 (C10): in slice mode the worker only renders ITS OWN segment — the
+    // completeness check must cover only that slice (v10 checked all frames of the
+    // FULL job, so every chunked transparent/pipe:false job failed with
+    // 'frame missing after capture').
+    const slice = job.__slice;
+    const lo = (slice && Number(slice.n) > 1 && Number(slice.i) >= 0) ? splitFrames(total, Number(slice.n))[Number(slice.i)].start : 0;
+    const hi = (slice && Number(slice.n) > 1 && Number(slice.i) >= 0) ? splitFrames(total, Number(slice.n))[Number(slice.i)].end : total;
+    for (let i = lo; i < hi; i++) {
       const p = path.join(framesDir, 'f' + String(i).padStart(6, '0') + ext);
-      if (!fs.existsSync(p)) throw new Error('frame missing after capture: ' + path.basename(p));
+      if (!fs.existsSync(p)) throw new Error('frame missing after capture: ' + path.basename(p) + ' (slice range ' + lo + '..' + hi + ')');
     }
-    log('capture done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's (' + workers + ' worker(s), ' + total + ' frames on disk)');
+    log('capture done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's (' + workers + ' worker(s), ' + (hi - lo) + ' frames on disk)');
     return { total, fps, duration, spec, workers, segments: [], mode, framesDir };
   }
 

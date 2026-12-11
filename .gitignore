@@ -11,3 +11,5 @@ out/
 -e 
 __pycache__/
 *.pyc
+farm/
+kaggle.json

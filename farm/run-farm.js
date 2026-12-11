@@ -375,6 +375,7 @@ async function runKernel(k, log) {
   let pushed = false;
   let retried = false;
   let cancels = 0;
+  let nfProbes = 0; // v11 (H19): bounded notfound re-probe counter
   const deadline = Date.now() + k.timeoutMs;
   while (Date.now() < deadline) {
     if (st.status === 'complete') {
@@ -408,7 +409,19 @@ async function runKernel(k, log) {
       if (push3 && push3.actualRef && push3.actualRef !== ref) { ref = push3.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
     } else if (st.status === 'notfound') {
-      if (pushed) return { ok: false, error: 'kernel vanished after push', ref };
+      if (pushed) {
+        // v11 (H19): Kaggle's status API can lag a just-created version. v10
+        // declared 'kernel vanished' TERMINALLY on the first notfound after a
+        // push. Now: bounded re-probe window (max 6 x 30s) before giving up.
+        nfProbes = (nfProbes || 0) + 1;
+        if (nfProbes <= 6 && Date.now() < deadline) {
+          log('farm: kernel not found right after push (status API lag) — re-probe ' + nfProbes + '/6 in 30s');
+          await sleep(30000);
+          st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
+          continue;
+        }
+        return { ok: false, error: 'kernel vanished after push (' + nfProbes + ' probes)', ref };
+      }
       const push1 = await pushWithSessionRetry(k.dir, ref, Math.min(deadline - Date.now(), 20 * 60000), log, k.token);
       if (push1 && push1.actualRef && push1.actualRef !== ref) { ref = push1.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
@@ -428,9 +441,27 @@ function applyFarmOutputs(job, plan, idToFile, log) {
   const probe = (f) => { try { return fs.statSync(f).size; } catch (e) { return 0; } };
   for (const t of plan.targets) {
     if (!t.obj || t.bad) continue;
-    const f = idToFile.get(t.id);
+    let f = idToFile.get(t.id);
+    // v11 (H20): count>1 image variants all share one manifest id in v10 —
+    // only the LAST one was ever mapped back. Variants now register under
+    // id, id-1, id-2… and land on the job as tr.__variants for agent picking.
+    if (!f) {
+      const v0 = idToFile.get(t.id + '-1') || idToFile.get(t.id + '-0');
+      if (v0) f = v0;
+    }
     if (f && probe(f) > 0) {
       t.obj[t.key] = f;
+      if (t.modality === 'image') {
+        const variants = [f];
+        for (let v = 1; v <= 8; v++) {
+          const vf = idToFile.get(t.id + '-' + v);
+          if (vf && probe(vf) > 0) variants.push(vf); else break;
+        }
+        if (variants.length > 1) {
+          t.obj.__variants = variants.map((x) => path.resolve(x));
+          log('farm: ' + t.id + ' -> ' + variants.length + ' variant(s) registered on __variants');
+        }
+      }
       if (t.modality === 'voice') {
         t.obj.__script = t.text;
         t.obj.__speechLang = (t.obj && t.obj.lang) || 'en';
@@ -525,7 +556,9 @@ async function runFarm(opts) {
     creds.username = uname;
   }
 
-  const credNote = creds.token ? ('API token ' + String(creds.token).slice(0, 10) + '…') : creds.username;
+  // v11 (M33): the token PREFIX (first 10 chars) used to land in public
+  // progress/<id>.json notes — partial secret disclosure in a public artifact.
+  const credNote = creds.token ? 'API token (hidden)' : creds.username;
   log('farm: Kaggle GPU Farm armed (' + creds.username + ', creds via ' + creds.source + ') — ' +
     plan.image.length + ' image / ' + plan.sfx.length + ' sfx / ' + plan.bgm.length + ' bgm / ' + plan.voice.length + ' voice task(s)');
   report('Kaggle farm armed: ' + credNote);
@@ -647,12 +680,23 @@ async function runFarm(opts) {
   log('farm: DONE — ' + appliedCount + '/' + totalRefs + ' farm refs applied, ' +
     okKernels + '/' + kernels.length + ' kernel(s) ok' + (fallbacks.length ? ', ' + fallbacks.length + ' keyless fallback(s)' : '') + ' in ' + farmSeconds + 's');
 
+  // v11 (M30): the quality cliff is now VISIBLE everywhere — the rendered video
+  // is indistinguishable from a farm success, so agents never knew they got
+  // pollinations/synth output instead of SDXL / MMAudio / ACE-Step / ZONOS3.
+  if (fallbacks.length) {
+    const mods = [...new Set(fallbacks.map((f) => f.modality))].join(', ');
+    log('farm: QUALITY CLIFF — ' + fallbacks.length + ' task(s) degraded to keyless quality (' + mods + '): ' +
+      fallbacks.slice(0, 6).map((f) => f.id + '->' + f.fallback).join(' | ') + (fallbacks.length > 6 ? ' …' : ''));
+    try { report('QUALITY CLIFF: ' + fallbacks.length + ' asset(s) degraded to keyless quality (' + mods + ')'); } catch (e) {}
+  }
+
   return {
     ran: true,
     usedKaggle: okKernels > 0,
     kernels: kernelNotes,
     outputs: Array.from(idToFile.entries()).map(([id, f]) => ({ id, file: path.basename(f) })),
     fallbacks,
+    degraded: fallbacks.length > 0, // v11 (M30): loud marker, checked by run-job + the QA report
     parallel,
     seconds: Math.round((Date.now() - t0) / 1000)
   };

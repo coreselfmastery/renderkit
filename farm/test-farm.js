@@ -169,9 +169,9 @@ t('notebooks: all four factories produce valid .ipynb + metadata', () => {
     const slugOf = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     assert.strictEqual(slugOf(meta.title), k.ref.split('/')[1], 'kernel title must slugify to the metadata id slug: ' + meta.title);
     assert.strictEqual(meta.title, k.ref.split('/')[1], 'v10: title === slug exactly');
-    assert.strictEqual(meta.enable_gpu, 'true');
-    assert.strictEqual(meta.enable_internet, 'true');
-    assert.strictEqual(meta.is_private, 'true');
+    assert.strictEqual(meta.enable_gpu, true); // v11 L10: real booleans
+    assert.strictEqual(meta.enable_internet, true);
+    assert.strictEqual(meta.is_private, true);
     assert.strictEqual(meta.code_file, 'renderkit-farm.ipynb');
     assert.strictEqual(meta.kernel_type, 'notebook');
     const nb = JSON.parse(k.files['renderkit-farm.ipynb']);

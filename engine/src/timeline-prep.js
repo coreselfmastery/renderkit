@@ -267,6 +267,17 @@ function extractTimelineAudioTracks(job) {
 }
 
 /* ---------------- main prepare ---------------- */
+
+/* v11 (L4): deterministic inline-SVG placeholder — used when a stock/gen/src image
+ * download fails so the final video never shows a broken-image glyph (v10 leaked the
+ * raw `tr.src` search string into <img src>). */
+function placeholderImage(tr, key) {
+  const label = String((tr && (tr.search && tr.search.query) || tr.gen && (tr.gen.prompt || tr.gen.text) || tr.src) || key || 'image')
+    .slice(0, 48).replace(/[<>&"]/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a2e"/><stop offset="1" stop-color="#05070f"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="640" cy="330" r="86" fill="none" stroke="#2c3a63" stroke-width="10"/><rect x="600" y="290" width="80" height="80" fill="#2c3a63"/><text x="640" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" fill="#8fa3d6">${label}</text><text x="640" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#4a5a85">image unavailable</text></svg>`;
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+}
+
 async function prepareTimeline({ job, tmpDir, jobDir, log }) {
   const tl = job.timeline;
   fs.mkdirSync(tmpDir, { recursive: true });
@@ -290,8 +301,8 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
           file = await downloadTo(r.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
           log('stock: "' + tr.search.query + '" @' + r.source + ' -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
         } catch (e) {
-          log('WARNING stock search failed for "' + key + '": ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
+          log('WARNING stock search failed for "' + key + '": ' + e.message + ' — placeholder used');
+          images[key] = placeholderImage(tr, key); continue;
         }
       } else if (tr.gen && (tr.gen.prompt || tr.gen.text)) {
         try {
@@ -299,17 +310,17 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
           file = await downloadTo(g.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
           log('gen: "' + String(tr.gen.prompt).slice(0, 60) + '" -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
         } catch (e) {
-          log('WARNING AI gen failed for "' + key + '": ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
+          log('WARNING AI gen failed for "' + key + '": ' + e.message + ' — placeholder used');
+          images[key] = placeholderImage(tr, key); continue;
         }
       } else if (tr.src) {
         try {
           file = await downloadAsset(tr.src, tmpDir, jobDir, job);
         } catch (e) {
-          log('WARNING image "' + key + '" failed: ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
+          log('WARNING image "' + key + '" failed: ' + e.message + ' — placeholder used');
+          images[key] = placeholderImage(tr, key); continue;
         }
-      } else { images[key] = ''; continue; }
+      } else { images[key] = placeholderImage(tr, key); continue; }
 
       // edit pipeline (removeBg / ImageMagick)
       if (tr.edit && (tr.edit.removeBg || tr.edit.chroma || tr.edit.im || tr.edit.imArgs)) {
@@ -340,9 +351,11 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
         film.audioFile = extractAudio({ srcFile, trim0, trim1, speed: Number(tr.speed) || 1, tmpDir, key });
         films[key] = film;
         if (film.audioFile) {
-          job.audio = job.audio || {}; job.audio.sfx = job.audio.sfx || [];
-          job.audio.sfx.push({ src: film.audioFile, at: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
           const wantVidSpeech = tr.transcribe === true || (job.speech && job.speech.transcribe === true && !job.speech.src && !(job.audio.vo || []).length);
+          // v11 (M8): b-roll speech is VO, not an SFX — v10 filed it into audio.sfx
+          // so BGM was never ducked under it and the DSP treated speech as an effect.
+          job.audio = job.audio || {}; job.audio.vo = job.audio.vo || [];
+          job.audio.vo.push({ src: film.audioFile, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
           if (wantVidSpeech) {
             try {
               const spRes = transcribeAndAlign(film.audioFile, {
@@ -453,6 +466,9 @@ function resolveTimelineAnchors(job, dur, log, opts) {
 
   if (job.timeline && Array.isArray(job.timeline.tracks)) {
     const tracks = job.timeline.tracks;
+    // v11 (L3): pre-register EVERY id BEFORE resolving starts — v10 built trackMap
+    // incrementally, so an `after:` anchor referencing a LATER track resolved to 0.
+    tracks.forEach((tr) => { if (tr && tr.id) trackMap[tr.id] = tr; });
     let lastBgIdx = -1;
     let lastBgEnd = -1;
     tracks.forEach((tr, idx) => {

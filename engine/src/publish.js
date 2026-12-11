@@ -95,7 +95,7 @@ async function deleteContents(token, repo, p, sha, message) {
 
 /** done/<id>.json payload: full metadata, heavy inline html stripped. */
 function slimDone(job, extra) {
-  const slim = JSON.parse(JSON.stringify(job));
+  let slim = JSON.parse(JSON.stringify(job));
   let htmlBytes = 0;
   if (typeof slim.html === 'string') {
     htmlBytes = Buffer.byteLength(slim.html);
@@ -103,6 +103,15 @@ function slimDone(job, extra) {
     slim.htmlOmitted = true;
     slim.htmlBytes = htmlBytes;
   }
+  // v11 (M14): strip giant base64 data: URLs (removeBg swaps asset urls for data:
+  // URLs) — v10 done files could exceed GitHub's 1MB content limit and then became
+  // PERMANENTLY un-updatable (every PUT 422'd against a stale sha).
+  const stripDataUrls = (obj) => {
+    let s = JSON.stringify(obj);
+    s = s.replace(/"data:[^"]{200,}"/g, (m) => '"data:omitted-' + m.length + '-bytes"');
+    return JSON.parse(s);
+  };
+  slim = stripDataUrls(slim);
   let out = JSON.stringify(slim);
   if (out.length > 150000) {
     if (slim.timeline) slim.timeline = { omitted: true, tracks: (job.timeline && job.timeline.tracks || []).length };
@@ -182,18 +191,38 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
   for (const f of names) {
     const p = path.join(outDir, f);
     const size = fs.statSync(p).size;
-    if (existing.has(f)) {
-      try { await gh(token, '/repos/' + repo + '/releases/assets/' + existing.get(f), { method: 'DELETE' }); } catch (e) {}
-    }
-    const body = fs.readFileSync(p);
-    const asset = await gh(token, '/repos/' + repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
+    const uploadOne = () => gh(token, '/repos/' + repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
       method: 'POST',
       headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(size) },
-      body
-    }, UPLOADS).catch((e) => { log('publish: asset upload failed (' + f + '): ' + e.message); return null; });
+      body: fs.readFileSync(p)
+    }, UPLOADS);
+    let asset = null;
+    try {
+      asset = await uploadOne();
+    } catch (e) {
+      const nameClash = /already_exists|422/i.test(String(e && e.message));
+      if (nameClash && existing.has(f)) {
+        // v11 (M15): only delete the old asset when the new upload is BLOCKED by the
+        // name clash — v10 deleted BEFORE uploading, so one transient network error
+        // destroyed BOTH the old and the new version while the job reported done.
+        try { await gh(token, '/repos/' + repo + '/releases/assets/' + existing.get(f), { method: 'DELETE' }); } catch (e2) {}
+        try { asset = await uploadOne(); } catch (e2) { log('publish: WARNING re-upload failed after replacing ' + f + ': ' + e2.message); }
+      } else {
+        // transient network failure: KEEP the old asset, never delete-then-fail
+        log('publish: asset upload failed (' + f + '): ' + e.message + (existing.has(f) ? ' — previous version kept' : ''));
+      }
+    }
     if (asset) uploaded.push(asset.browser_download_url);
   }
-  return { releaseUrl: rel.html_url, downloads: uploaded, tag };
+  // v11 (M16): files above the GitHub release limit are silently skipped by the
+  // filter above — surface it loudly instead of reporting 'done' with no URL.
+  const skippedTooLarge = fs.readdirSync(outDir)
+    .filter((f) => MEDIA_RE.test(f) && fs.statSync(path.join(outDir, f)).size > RELEASE_MAX_BYTES);
+  if (skippedTooLarge.length) {
+    log('publish: WARNING file(s) exceed the ' + (RELEASE_MAX_BYTES / 1024 / 1024 / 1024) + ' GB release limit and were NOT published: ' +
+      skippedTooLarge.join(', ') + ' — configure R2/S3 (publish.r2) for a permanent public URL');
+  }
+  return { releaseUrl: rel.html_url, downloads: uploaded, tag, tooLarge: skippedTooLarge.length || undefined };
 }
 
 /* ---------------------------------------------------------------------------

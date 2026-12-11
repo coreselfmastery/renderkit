@@ -114,7 +114,23 @@ const VIRTUAL_RUNTIME = String.raw`
 
   window.performance.now = function () { return RK.time * 1000; };
   var realDateNow = Date.now;
+  var realDate = Date;
   Date.now = function () { return RK.epoch + Math.round(RK.time * 1000); };
+  // v11 (L1): "new Date()" leaked real wall-clock (only Date.now was virtual),
+  // so timestamped scenes differed between re-renders. new Date() now derives
+  // from the virtual clock and stays deterministic.
+  try {
+    var RKDate = function (a, b, c, d, e, f, g) {
+      if (!(this instanceof RKDate)) return new RKDate(a, b, c, d, e, f, g);
+      if (a == null) { var ms = RK.epoch + Math.round(RK.time * 1000); return new realDate(ms); }
+      return new realDate(a, b, c, d, e, f, g);
+    };
+    RKDate.prototype = realDate.prototype;
+    RKDate.now = Date.now;
+    RKDate.parse = realDate.parse;
+    RKDate.UTC = realDate.UTC;
+    window.Date = RKDate;
+  } catch (e) {}
 
   var realPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
@@ -201,7 +217,14 @@ const VIRTUAL_RUNTIME = String.raw`
     try {
       var anims = document.getAnimations();
       for (var i = 0; i < anims.length; i++) {
-        try { anims[i].currentTime = t * 1000; } catch (e) {}
+        try {
+          var a = anims[i];
+          // v11 (H4): CSS/WAAPI animations must be PAUSED when scrubbed — v10 only set
+          // currentTime, so still-running animations kept advancing in wall-clock time
+          // between setTime(t) and the screenshot, adding non-deterministic jitter.
+          if (typeof a.pause === 'function' && a.playState !== 'paused') a.pause();
+          a.currentTime = t * 1000;
+        } catch (e) {}
       }
     } catch (e) {}
   }
@@ -253,7 +276,14 @@ const VIRTUAL_RUNTIME = String.raw`
       var onMeta = function () { doSeek(); };
       el.addEventListener('seeked', onDone);
       el.addEventListener('error', onDone);
-      timer = realSetTimeout(onDone, 500);
+      // v11 (H6): 500 ms hard timeout silently captured stale frames on slow/remote
+      // sources. Default now 3 s (configurable via data-rk-seek-timeout on the element).
+      var seekMs = 3000;
+      try {
+        var tos = el.getAttribute && el.getAttribute('data-rk-seek-timeout');
+        if (tos) seekMs = Math.max(200, Number(tos) || 3000);
+      } catch (e) {}
+      timer = realSetTimeout(onDone, seekMs);
       if ((el.readyState || 0) < 1 && !isFinite(el.duration)) {
         el.addEventListener('loadedmetadata', onMeta);
       } else {
@@ -424,8 +454,32 @@ const RK_HELPERS = String.raw`
   }
 
   /* ---- easing ---- */
+  // v11 (H1): standard easing names FIRST (outCubic, inOutQuad, …). The v10-only
+  // cryptic names (in2/out5…) remain as aliases so existing scenes keep working.
+  // Unknown names degrade to linear but push one console warning (was: silent).
   var ease = {
     linear: function (t) { return t; },
+    // -- standard names --
+    inQuad: function (t) { return t * t; },
+    outQuad: function (t) { return 1 - (1 - t) * (1 - t); },
+    inOutQuad: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; },
+    inCubic: function (t) { return t * t * t; },
+    outCubic: function (t) { return 1 - Math.pow(1 - t, 3); },
+    inOutCubic: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
+    inQuart: function (t) { return Math.pow(t, 4); },
+    outQuart: function (t) { return 1 - Math.pow(1 - t, 4); },
+    inOutQuart: function (t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; },
+    inQuint: function (t) { return Math.pow(t, 5); },
+    outQuint: function (t) { return 1 - Math.pow(1 - t, 5); },
+    inOutQuint: function (t) { return t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2; },
+    inExpo: function (t) { return t === 0 ? 0 : Math.pow(2, 10 * t - 10); },
+    outExpo: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); },
+    outBack: function (t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+    inOutBack: function (t) { var c = 1.70158 * 1.525; return t < 0.5 ? Math.pow(2 * t, 2) * ((c + 1) * 2 * t - c) / 2 : (Math.pow(2 * t - 2, 2) * ((c + 1) * (t * 2 - 2) + c) + 2) / 2; },
+    inSine: function (t) { return 1 - Math.cos(t * Math.PI / 2); },
+    outSine: function (t) { return Math.sin(t * Math.PI / 2); },
+    inOutSine: function (t) { return -(Math.cos(Math.PI * t) - 1) / 2; },
+    // -- legacy v10 names (kept for compatibility) --
     in2: function (t) { return t * t; },
     out2: function (t) { return 1 - (1 - t) * (1 - t); },
     inOut3: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
@@ -445,6 +499,21 @@ const RK_HELPERS = String.raw`
       return n1 * (t -= 2.625 / d1) * t + 0.984375;
     }
   };
+  // common friendly aliases: easeOut -> outQuad, easeIn -> inQuad, inout -> inOutQuad
+  ease.easeIn = ease.inQuad; ease.easeOut = ease.outQuad; ease.inout = ease.inOutQuad;
+  ease.inOut = ease.inOutQuad; ease.outBounce = ease.bounceOut; ease.outElastic = ease.elasticOut;
+  var __easeWarned = {};
+  function easeResolve(name) {
+    var fn = ease[name];
+    if (!fn) {
+      if (name && !__easeWarned[name]) {
+        __easeWarned[name] = true;
+        try { console.warn('[renderkit] unknown easing "' + name + '" — using linear. Valid: ' + Object.keys(ease).slice(0, 24).join(', ') + ' …'); } catch (e) {}
+      }
+      return null;
+    }
+    return fn;
+  }
 
   /* ================= audio bridge shortcuts (v5) =================
    * window.renderkit.audio now stores arrays under .data and functions read
@@ -549,7 +618,7 @@ const RK_HELPERS = String.raw`
     /* smooth pan between two normalized points over [start, end] */
     panTo: function (t, from, to, start, end, e) {
       var p = seq(t, start, end);
-      if (e && ease[e]) p = ease[e](p);
+      var ef1 = easeResolve(e); if (ef1) p = ef1(p); // v11 (H1): warn on unknown easing
       return {
         x: from[0] + (to[0] - from[0]) * p,
         y: from[1] + (to[1] - from[1]) * p
@@ -1065,7 +1134,9 @@ const RK_HELPERS = String.raw`
       if (f >= inputRange[i] && f <= inputRange[i + 1]) {
         var p = (f - inputRange[i]) / Math.max(1e-9, inputRange[i + 1] - inputRange[i]);
         var e = options.easing;
-        if (e && ease[e]) p = ease[e](p);
+        // v11 (M1): accept easing FUNCTIONS (Remotion-style), not just name strings
+        if (typeof e === 'function') p = e(p);
+        else { var ef2 = easeResolve(e); if (ef2) p = ef2(p); }
         var a = outputRange[i], b = outputRange[i + 1];
         return a + (b - a) * p;
       }
@@ -1107,7 +1178,7 @@ const RK_HELPERS = String.raw`
       }
       return out;
     },
-    version: '9',
+    version: '11',
     palette: palette,
     useCurrentFrame: useCurrentFrame,
     interpolate: interpolate,
@@ -1120,8 +1191,20 @@ const RK_HELPERS = String.raw`
     },
     get time() { return RK ? RK.time : 0; },
     get frame() { return Math.round((RK ? RK.time : 0) * ((RK && RK.fps) || 30)); },
+    // v11 (M1): rk.frameAt() is the callable twin of the rk.frame getter
+    frameAt: function () { return Math.round((RK ? RK.time : 0) * ((RK && RK.fps) || 30)); },
+    get fps() { return (RK && RK.fps) || 30; },
+    get duration() { return (RK && RK.duration) || 0; },
     get audio() { return A(); }
   }, audioApi);
+  // v11 (M1): LIVE getters (Object.assign above would freeze a snapshot value) for the
+  // documented top-level audio metadata API: rk.bpm / rk.beats() / rk.downbeats() / rk.silences().
+  try {
+    Object.defineProperty(window.rk, 'bpm', { get: function () { var a = A(); return (a && a.bpm) || 0; } });
+    window.rk.beats = function () { var a = A(); return (a && a.beats) || []; };
+    window.rk.downbeats = function () { var a = A(); return (a && a.downbeats) || []; };
+    window.rk.silences = function () { var a = A(); return (a && a.silences) || []; };
+  } catch (e) {}
 })();
 `;
 
@@ -1135,6 +1218,9 @@ function bootstrapScript(job, extra) {
   const out = job.output || {};
   const vp = extra && extra.viewport ? extra.viewport :
     ((out.width && out.height) ? { w: out.width, h: out.height } : null);
+  // v11 (M27): renderkit.viewport reports CSS pixels (what window.innerWidth sees).
+  // v10 reported OUTPUT pixels, so 4K jobs (deviceScaleFactor 2) produced 2x-overflowing
+  // canvas layouts that worked at 1080p. dpr exposes the scale for pixel-exact work.
   const payload = {
     job: job,
     assets: Object.fromEntries((job.assets || []).map((a) => [a.id, a.url])),
@@ -1143,7 +1229,10 @@ function bootstrapScript(job, extra) {
     vars: job.vars || {},
     viewport: vp ? Object.assign({}, vp, {
       isPortrait: vp.h >= vp.w,
-      aspect: out.aspect || 'custom'
+      aspect: out.aspect || 'custom',
+      dpr: (extra && extra.dpr) || 1,
+      outputWidth: (extra && extra.outputWidth) || vp.w,
+      outputHeight: (extra && extra.outputHeight) || vp.h
     }) : null
   };
   const audio = (extra && extra.audio) || null;
@@ -1170,12 +1259,14 @@ function bootstrapScript(job, extra) {
     ];
     for (const f of present) parts.push(f + ':' + lookup(f));
     if (audio.spectrum && audio.spectrum.length) {
+      const stride = Math.max(1, Number(audio.spectrumStride) || 1);
       const spec = audio.spectrum.map((row) => row.map((v) => Math.round(v * 100) / 100));
-      parts.push('spectrum:function(t,band){var f=Math.max(0,Math.round((t)*this.fps));' +
+      parts.push('spectrum:function(t,band){var f=Math.max(0,Math.round((t)*this.fps/' + stride + '));' +
         'var d=this.__spec;if(!d)return band==null?null:0;' +
         'if(f>=d.length)f=d.length-1;' +
         'if(band!=null){return d[f]&&d[f][Math.max(0,Math.min(15,band|0))]||0;}' +
         'return d[f];}');
+      parts.push('spectrumStride:' + stride);
     }
     if (Array.isArray(audio.beats) && audio.beats.length) {
       parts.push('beats:' + JSON.stringify(audio.beats));
@@ -1206,7 +1297,7 @@ function bootstrapScript(job, extra) {
     : '';
 
   if (job.__speech) payload.speech = job.__speech;
-  return 'window.renderkit = ' + JSON.stringify(payload) + ';window.renderkit.version="9";' +
+  return 'window.renderkit = ' + JSON.stringify(payload) + ';window.renderkit.version="11";' +
     'window.renderkit.time = function () { return window.__RK__ ? window.__RK__.time : 0; };' +
     'window.renderkit.setTime = function (t) { return window.__RK__ ? window.__RK__.setTime(t) : Promise.resolve(); };' +
     'window.renderkit.vars = window.renderkit.vars || {};' +

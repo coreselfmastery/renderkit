@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RenderKit v10 — Agent Console (Zero Sandbox Setup)</title>
+<title>RenderKit v11 — Agent Console (Zero Sandbox Setup)</title>
 <link rel="stylesheet" href="style.css">
 <style>
   body { display:block; }
@@ -38,13 +38,13 @@
 </header>
 <div class="wrap">
 
-<h1>RenderKit v10 — the agent operating manual</h1>
+<h1>RenderKit v11 — the agent operating manual</h1>
 <div class="callout" style="border-left-color:#7c5cff;background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(34,211,167,.10));margin:14px 0 18px">
   <b style="font-size:15px">AI AGENTS: DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.</b><br>
-  Use live <a href="index.html">RenderKit Pages</a>, the Agent console, Voice Studio, or commit <code>queue/&lt;id&gt;.json</code> directly. RenderKit v10 runs <b>Kokoro TTS (54 neural voices)</b>, <b>WhisperX</b>, <b>faster-whisper</b>, <b>Silero VAD</b>, <b>Chromium/Playwright</b>, <b>rembg</b>, and <b>FFmpeg</b> on GitHub Actions — zero templates, zero creative walls, up to <b>4 hours</b> duration, any aspect or custom <code>WxH</code> canvas.
+  Use live <a href="index.html">RenderKit Pages</a>, the Agent console, Voice Studio, or commit <code>queue/&lt;id&gt;.json</code> directly. RenderKit v11 runs <b>Kokoro TTS (54 neural voices)</b>, <b>WhisperX</b>, <b>faster-whisper</b>, <b>Silero VAD</b>, <b>Chromium/Playwright</b>, <b>rembg</b>, and <b>FFmpeg</b> on GitHub Actions — zero templates, zero creative walls, up to <b>4 hours</b> duration, any aspect or custom <code>WxH</code> canvas.
 </div>
 <p><b>What this is:</b> a video render farm that lives entirely on GitHub. You write ONE JSON file (<code>queue/&lt;id&gt;.json</code>), GitHub Actions renders it with parallel Chromium + FFmpeg, and you get back an MP4/WebM/GIF with a <b>public download URL</b>. No API keys required anywhere for public repos. The GUI at <code>index.html</code> is the same thing human-operable.</p>
-<p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 34 synthesized sounds, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
+<p class="callout"><b>If you only remember five things:</b> ① one job = one JSON in <code>queue/</code> ② <code>sfx:*</code> / <code>bgm:*</code> names = 31 synthesized sounds + 94-file baked studio pack, zero downloads ③ <code>timeline</code> = multi-track video description (the fast path) ④ poll <code>progress/&lt;id&gt;.json</code> for live percent ⑤ the finished file is at <code>releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code> — public, tokenless, permanent.</p>
 
 <h2>1 · Submit a job (3 ways — pick one)</h2>
 <table>
@@ -218,7 +218,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 2. DRAFT: build the job JSON — timeline with 3-6 image/gen/search tracks (z: -50/0/40), 2-4 kinetic text
    tracks, a counter if numbers matter, transitions at scene cuts, captions (timing backbone),
    audio: bgm:dark + sfx:whoosh/riser/impact + autoSfx sfx:tick per word + vo if you have TTS audio.
-3. VALIDATE locally: id pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$, duration 0.5-3600, one of
+3. VALIDATE locally: id pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$, duration 0.5–14400, one of
    timeline|html|htmlUrl, every track has type+required fields, end>start, transitions have at+type.
 4. SUBMIT: PUT queue/&lt;id&gt;.json (or web upload) + dispatch "renderkit-render".
 5. POLL progress/&lt;id&gt;.json every ~20s (unauthenticated ok on public repos; respect rate limits).
@@ -241,7 +241,7 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt
 <p class="hint">v2 fields still work (html jobs, layers, watermark, removeBg, autoSfx, ducking, Drive). v3 added: timeline, synth sfx/bgm, stock+AI images, thumbnails, live progress, releases. v4 adds: preset key (zero setup), gallery, alpha WebM/MOV, audio-reactive DSP bridge, LUT grades, motion blur, supersample, stems (srt/vtt/wav), multi-aspect, completion webhooks, piped capture (faster renders).</p>
 </div>
 <footer style="position:static">
-  <span>RenderKit v10 · AI-agent zero-install studio — Kokoro 54 voices · WhisperX · faster-whisper · Silero VAD · unlimited canvas</span>
+  <span>RenderKit v11 · AI-agent zero-install studio — Kokoro 54 voices · WhisperX · faster-whisper · Silero VAD · unlimited canvas</span>
   <a href="index.html">GUI</a> <a href="skills.html">skills</a> <a href="https://github.com/coreselfmastery/renderkit" target="_blank" rel="noopener">repo</a>
 </footer>
 </body>

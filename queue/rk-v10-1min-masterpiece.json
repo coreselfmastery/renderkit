@@ -9,7 +9,11 @@
     "format": "mp4",
     "loudnorm": true,
     "qa": true,
-    "thumbnails": { "count": 4, "style": "viral", "title": "THE ARCHITECTURE OF INTELLIGENCE" }
+    "thumbnails": {
+      "count": 4,
+      "style": "viral",
+      "title": "THE ARCHITECTURE OF INTELLIGENCE"
+    }
   },
   "speech": {
     "align": true,
@@ -26,10 +30,26 @@
     "size": 0.058
   },
   "assets": [
-    { "id": "scene1", "kind": "image", "url": "ai:hyper-detailed cinematic macro shot of artificial intelligence neural network chips glowing with cyan and gold pulses in dark quantum server room, 8k photographic depth of field" },
-    { "id": "scene2", "kind": "image", "url": "ai:futuristic holographic data visualization streams floating over sleek obsidian console, cinematic teal and amber lighting, photorealistic 3d render" },
-    { "id": "scene3", "kind": "image", "url": "ai:golden ratio geometric matrix expanding across endless dark space with sparkling starlight, cinematic sci-fi masterpiece, highly detailed" },
-    { "id": "scene4", "kind": "image", "url": "ai:vibrant futuristic render of digital transformation studio, neon cyan highlights, deep shadows, 8k professional commercial photography" }
+    {
+      "id": "scene1",
+      "kind": "image",
+      "url": "ai:hyper-detailed cinematic macro shot of artificial intelligence neural network chips glowing with cyan and gold pulses in dark quantum server room, 8k photographic depth of field"
+    },
+    {
+      "id": "scene2",
+      "kind": "image",
+      "url": "ai:futuristic holographic data visualization streams floating over sleek obsidian console, cinematic teal and amber lighting, photorealistic 3d render"
+    },
+    {
+      "id": "scene3",
+      "kind": "image",
+      "url": "ai:golden ratio geometric matrix expanding across endless dark space with sparkling starlight, cinematic sci-fi masterpiece, highly detailed"
+    },
+    {
+      "id": "scene4",
+      "kind": "image",
+      "url": "ai:vibrant futuristic render of digital transformation studio, neon cyan highlights, deep shadows, 8k professional commercial photography"
+    }
   ],
   "audio": {
     "vo": [
@@ -40,16 +60,46 @@
       }
     ],
     "bgm": [
-      { "src": "gen:epic documentary electronic dark ambient beat, cinematic sub bass pulse, clean rhythmic marimba arp, 115 bpm", "start": 0, "volume": 0.28, "fadeIn": 0.5, "fadeOut": 1.2 }
+      {
+        "src": "gen:epic documentary electronic dark ambient beat, cinematic sub bass pulse, clean rhythmic marimba arp, 115 bpm",
+        "start": 0,
+        "volume": 0.28,
+        "fadeIn": 0.5,
+        "fadeOut": 1.2
+      }
     ],
     "sfx": [
-      { "src": "gen:deep cinematic sub bass impact boom with crisp metallic shimmer tail", "at": 0.15, "volume": 0.75 },
-      { "src": "sfx:whoosh", "atSentence": 1, "volume": 0.45 },
-      { "src": "sfx:riser", "atSentence": 2, "volume": 0.5 },
-      { "src": "sfx:impact", "atSentence": 3, "volume": 0.55 }
+      {
+        "src": "gen:deep cinematic sub bass impact boom with crisp metallic shimmer tail",
+        "at": 0.15,
+        "volume": 0.75
+      },
+      {
+        "src": "sfx:whoosh",
+        "atSentence": 1,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:riser",
+        "atSentence": 2,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:impact",
+        "atSentence": 3,
+        "volume": 0.55
+      }
     ],
-    "autoSfx": { "src": "sfx:tick", "per": "caption", "volume": 0.16 },
-    "duck": { "enabled": true, "ratio": 8, "threshold": 0.02 }
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "caption",
+      "volume": 0.16
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
   },
-  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: #05070b; font-family: Inter, system-ui, sans-serif; }\n  canvas { display: block; width: 100%; height: 100%; }\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<script>\nconst cv = document.getElementById(\"c\");\nconst ctx = cv.getContext(\"2d\");\nconst imgs = {};\n\nfunction loadAssetImg(id) {\n  if (imgs[id]) return imgs[id];\n  const url = window.renderkit && window.renderkit.assets && window.renderkit.assets[id];\n  const rec = { el: new Image(), ready: false };\n  imgs[id] = rec;\n  if (url) {\n    rec.el.crossOrigin = \"anonymous\";\n    rec.el.onload = () => { rec.ready = true; };\n    rec.el.src = url;\n  }\n  return rec;\n}\n\nconst STORYBOARD = [\n  { id: \"hook\",   atSentence: 0, title: \"THE ARCHITECTURE OF INTELLIGENCE\", sub: \"Where raw compute meets absolute creative freedom\", metric: \"2 × T4 GPUs\", img: \"scene1\", accent: \"#38bdf8\" },\n  { id: \"sync\",   atSentence: 1, title: \"ZERO TEMPLATE BOTTLENECKS\",      sub: \"Every scene locks to spoken WhisperX phonemes\", metric: \"0ms Drift\",  img: \"scene2\", accent: \"#34d399\" },\n  { id: \"motion\", atSentence: 2, title: \"CODE-TO-MOTION POWER\",         sub: \"Full Canvas & WebGL2 kinetic choreography\",    metric: \"60 FPS Pro\", img: \"scene3\", accent: \"#f59e0b\" },\n  { id: \"finish\", atSentence: 3, title: \"INSTANT CLOUD RELEASES\",       sub: \"Automated QA, stems & public GitHub artifacts\", metric: \"1080p Master\", img: \"scene4\", accent: \"#c084fc\" }\n];\n\nfunction drawCover(imgRec, W, H, scale, dx, dy, alpha) {\n  if (!imgRec || !imgRec.ready || !imgRec.el.naturalWidth) return;\n  const iw = imgRec.el.naturalWidth, ih = imgRec.el.naturalHeight;\n  const s = Math.max(W / iw, H / ih) * scale;\n  const dw = iw * s, dh = ih * s;\n  ctx.save();\n  ctx.globalAlpha = alpha;\n  ctx.drawImage(imgRec.el, (W - dw) * 0.5 + dx, (H - dh) * 0.5 + dy, dw, dh);\n  ctx.restore();\n}\n\nfunction render(t) {\n  const W = cv.width = window.innerWidth || 1920;\n  const H = cv.height = window.innerHeight || 1080;\n  const safe = rk.safeZone(\"captions\");\n  const sc = rk.scene(STORYBOARD, t);\n  const sObj = sc ? sc.scene : STORYBOARD[0];\n  const p = sc ? sc.progress : 0;\n  const easeOut = rk.ease.outCubic(rk.clamp(p * 2.2, 0, 1));\n  const beat = rk.beatPulse(t);\n  const bass = rk.bass(t);\n\n  ctx.fillStyle = \"#05070b\";\n  ctx.fillRect(0, 0, W, H);\n\n  const bgRec = loadAssetImg(sObj.img);\n  const kbScale = 1.03 + p * 0.07 + bass * 0.02;\n  const panX = Math.sin(sc.index * 1.7 + p * 1.8) * 24;\n  const panY = Math.cos(sc.index * 1.1 + p * 1.4) * 14;\n  drawCover(bgRec, W, H, kbScale, panX, panY, 0.42 * Math.max(0.25, sc.alpha));\n\n  const grad = ctx.createLinearGradient(0, 0, 0, H);\n  grad.addColorStop(0, \"rgba(5, 7, 11, 0.7)\");\n  grad.addColorStop(0.5, \"rgba(5, 7, 11, 0.55)\");\n  grad.addColorStop(1, \"rgba(5, 7, 11, 0.95)\");\n  ctx.fillStyle = grad;\n  ctx.fillRect(0, 0, W, H);\n\n  ctx.save();\n  ctx.strokeStyle = \"rgba(148, 163, 184, 0.06)\";\n  ctx.lineWidth = 1;\n  const step = 100;\n  const drift = (t * 16) % step;\n  for (let x = -drift; x < W; x += step) {\n    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();\n  }\n  ctx.restore();\n\n  const padX = W * 0.065;\n  const topY = H * 0.075;\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, padX, topY, 14, 42, 7);\n  ctx.fill();\n\n  rk.drawText(ctx, \"RENDERKIT V10 // MASTERPIECE REEL\", padX + 30, topY + 8, W * 0.5,\n    { size: 20, weight: 700, color: \"#cbd5e1\" }\n  );\n\n  for (let i = 0; i < STORYBOARD.length; i++) {\n    const active = i === sc.index;\n    const bx = W - padX - (STORYBOARD.length - i) * 34;\n    ctx.fillStyle = active ? sObj.accent : \"rgba(255,255,255,0.18)\";\n    rk.roundRect(ctx, bx, topY + 14, active ? 26 : 12, 10, 5);\n    ctx.fill();\n  }\n\n  const cardX = padX;\n  const cardY = H * 0.19 + (1 - easeOut) * 28;\n  const cardW = W - padX * 2;\n  const cardH = H * Math.min(0.48, safe.contentBottom - 0.22);\n\n  ctx.save();\n  ctx.globalAlpha = rk.clamp(sc.alpha * 1.15, 0.05, 1);\n  ctx.fillStyle = \"rgba(10, 15, 28, 0.82)\";\n  ctx.strokeStyle = \"rgba(255, 255, 255, 0.12)\";\n  ctx.lineWidth = 1.5;\n  rk.roundRect(ctx, cardX, cardY, cardW, cardH, 24);\n  ctx.fill();\n  ctx.stroke();\n\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, cardX + 28, cardY + 34, 8, cardH - 68, 4);\n  ctx.fill();\n\n  const textX = cardX + 64;\n  const textMaxW = cardW * 0.55;\n  const h1 = rk.drawText(ctx, sObj.title, textX, cardY + 44, textMaxW, {\n    size: Math.round(W * 0.035), weight: 800, lineHeight: 1.1, color: \"#f8fafc\", maxLines: 2\n  });\n  rk.drawText(ctx, sObj.sub, textX, cardY + 44 + h1.height + 18, textMaxW, {\n    size: Math.round(W * 0.017), weight: 500, lineHeight: 1.35, color: \"#94a3b8\", maxLines: 2\n  });\n\n  const rightX = cardX + cardW * 0.65;\n  const rightW = cardW * 0.3;\n  const pulseScale = 1 + beat * 0.04;\n  ctx.save();\n  ctx.translate(rightX + rightW * 0.5, cardY + cardH * 0.32);\n  ctx.scale(pulseScale, pulseScale);\n  rk.drawText(ctx, sObj.metric, 0, -24, rightW, {\n    size: Math.round(W * 0.028), weight: 800, color: sObj.accent, align: \"center\"\n  });\n  ctx.restore();\n\n  const spec = rk.spectrum(t) || [];\n  const bars = 16;\n  const barGap = 8;\n  const barW = (rightW - barGap * (bars - 1)) / bars;\n  const baseLine = cardY + cardH - 42;\n  const maxBarH = cardH * 0.35;\n  for (let b = 0; b < bars; b++) {\n    const v = rk.clamp(spec[b] != null ? spec[b] : (0.15 + 0.1 * Math.sin(t * 5 + b)), 0.04, 1);\n    const bh = Math.max(8, v * maxBarH);\n    ctx.fillStyle = sObj.accent;\n    ctx.globalAlpha = 0.35 + v * 0.65;\n    rk.roundRect(ctx, rightX + b * (barW + barGap), baseLine - bh, barW, bh, 4);\n    ctx.fill();\n  }\n  ctx.restore();\n\n  const barY = cardY + cardH + 26;\n  const dur = (window.renderkit && window.renderkit.duration) || 30;\n  const pct = rk.clamp(t / Math.max(0.1, dur), 0, 1);\n  ctx.fillStyle = \"rgba(255,255,255,0.12)\";\n  rk.roundRect(ctx, cardX, barY, cardW, 6, 3);\n  ctx.fill();\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, cardX, barY, cardW * pct, 6, 3);\n  ctx.fill();\n}\n\n(function loop() {\n  render(rk.time);\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>\n"\n}\nEOF
-node /tmp/rk2/engine/preflight-job.js /tmp/rk2/queue/rk-v10-1min-masterpiece.json --strict
+  "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: #05070b; font-family: Inter, system-ui, sans-serif; }\n  canvas { display: block; width: 100%; height: 100%; }\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<script>\nconst cv = document.getElementById(\"c\");\nconst ctx = cv.getContext(\"2d\");\nconst imgs = {};\n\nfunction loadAssetImg(id) {\n  if (imgs[id]) return imgs[id];\n  const url = window.renderkit && window.renderkit.assets && window.renderkit.assets[id];\n  const rec = { el: new Image(), ready: false };\n  imgs[id] = rec;\n  if (url) {\n    rec.el.crossOrigin = \"anonymous\";\n    rec.el.onload = () => { rec.ready = true; };\n    rec.el.src = url;\n  }\n  return rec;\n}\n\nconst STORYBOARD = [\n  { id: \"hook\",   atSentence: 0, title: \"THE ARCHITECTURE OF INTELLIGENCE\", sub: \"Where raw compute meets absolute creative freedom\", metric: \"2 × T4 GPUs\", img: \"scene1\", accent: \"#38bdf8\" },\n  { id: \"sync\",   atSentence: 1, title: \"ZERO TEMPLATE BOTTLENECKS\",      sub: \"Every scene locks to spoken WhisperX phonemes\", metric: \"0ms Drift\",  img: \"scene2\", accent: \"#34d399\" },\n  { id: \"motion\", atSentence: 2, title: \"CODE-TO-MOTION POWER\",         sub: \"Full Canvas & WebGL2 kinetic choreography\",    metric: \"60 FPS Pro\", img: \"scene3\", accent: \"#f59e0b\" },\n  { id: \"finish\", atSentence: 3, title: \"INSTANT CLOUD RELEASES\",       sub: \"Automated QA, stems & public GitHub artifacts\", metric: \"1080p Master\", img: \"scene4\", accent: \"#c084fc\" }\n];\n\nfunction drawCover(imgRec, W, H, scale, dx, dy, alpha) {\n  if (!imgRec || !imgRec.ready || !imgRec.el.naturalWidth) return;\n  const iw = imgRec.el.naturalWidth, ih = imgRec.el.naturalHeight;\n  const s = Math.max(W / iw, H / ih) * scale;\n  const dw = iw * s, dh = ih * s;\n  ctx.save();\n  ctx.globalAlpha = alpha;\n  ctx.drawImage(imgRec.el, (W - dw) * 0.5 + dx, (H - dh) * 0.5 + dy, dw, dh);\n  ctx.restore();\n}\n\nfunction render(t) {\n  const W = cv.width = window.innerWidth || 1920;\n  const H = cv.height = window.innerHeight || 1080;\n  const safe = rk.safeZone(\"captions\");\n  const sc = rk.scene(STORYBOARD, t);\n  const sObj = sc ? sc.scene : STORYBOARD[0];\n  const p = sc ? sc.progress : 0;\n  const easeOut = rk.ease.outCubic(rk.clamp(p * 2.2, 0, 1));\n  const beat = rk.beatPulse(t);\n  const bass = rk.bass(t);\n\n  ctx.fillStyle = \"#05070b\";\n  ctx.fillRect(0, 0, W, H);\n\n  const bgRec = loadAssetImg(sObj.img);\n  const kbScale = 1.03 + p * 0.07 + bass * 0.02;\n  const panX = Math.sin(sc.index * 1.7 + p * 1.8) * 24;\n  const panY = Math.cos(sc.index * 1.1 + p * 1.4) * 14;\n  drawCover(bgRec, W, H, kbScale, panX, panY, 0.42 * Math.max(0.25, sc.alpha));\n\n  const grad = ctx.createLinearGradient(0, 0, 0, H);\n  grad.addColorStop(0, \"rgba(5, 7, 11, 0.7)\");\n  grad.addColorStop(0.5, \"rgba(5, 7, 11, 0.55)\");\n  grad.addColorStop(1, \"rgba(5, 7, 11, 0.95)\");\n  ctx.fillStyle = grad;\n  ctx.fillRect(0, 0, W, H);\n\n  ctx.save();\n  ctx.strokeStyle = \"rgba(148, 163, 184, 0.06)\";\n  ctx.lineWidth = 1;\n  const step = 100;\n  const drift = (t * 16) % step;\n  for (let x = -drift; x < W; x += step) {\n    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();\n  }\n  ctx.restore();\n\n  const padX = W * 0.065;\n  const topY = H * 0.075;\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, padX, topY, 14, 42, 7);\n  ctx.fill();\n\n  rk.drawText(ctx, \"RENDERKIT V10 // MASTERPIECE REEL\", padX + 30, topY + 8, W * 0.5,\n    { size: 20, weight: 700, color: \"#cbd5e1\" }\n  );\n\n  for (let i = 0; i < STORYBOARD.length; i++) {\n    const active = i === sc.index;\n    const bx = W - padX - (STORYBOARD.length - i) * 34;\n    ctx.fillStyle = active ? sObj.accent : \"rgba(255,255,255,0.18)\";\n    rk.roundRect(ctx, bx, topY + 14, active ? 26 : 12, 10, 5);\n    ctx.fill();\n  }\n\n  const cardX = padX;\n  const cardY = H * 0.19 + (1 - easeOut) * 28;\n  const cardW = W - padX * 2;\n  const cardH = H * Math.min(0.48, safe.contentBottom - 0.22);\n\n  ctx.save();\n  ctx.globalAlpha = rk.clamp(sc.alpha * 1.15, 0.05, 1);\n  ctx.fillStyle = \"rgba(10, 15, 28, 0.82)\";\n  ctx.strokeStyle = \"rgba(255, 255, 255, 0.12)\";\n  ctx.lineWidth = 1.5;\n  rk.roundRect(ctx, cardX, cardY, cardW, cardH, 24);\n  ctx.fill();\n  ctx.stroke();\n\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, cardX + 28, cardY + 34, 8, cardH - 68, 4);\n  ctx.fill();\n\n  const textX = cardX + 64;\n  const textMaxW = cardW * 0.55;\n  const h1 = rk.drawText(ctx, sObj.title, textX, cardY + 44, textMaxW, {\n    size: Math.round(W * 0.035), weight: 800, lineHeight: 1.1, color: \"#f8fafc\", maxLines: 2\n  });\n  rk.drawText(ctx, sObj.sub, textX, cardY + 44 + h1.height + 18, textMaxW, {\n    size: Math.round(W * 0.017), weight: 500, lineHeight: 1.35, color: \"#94a3b8\", maxLines: 2\n  });\n\n  const rightX = cardX + cardW * 0.65;\n  const rightW = cardW * 0.3;\n  const pulseScale = 1 + beat * 0.04;\n  ctx.save();\n  ctx.translate(rightX + rightW * 0.5, cardY + cardH * 0.32);\n  ctx.scale(pulseScale, pulseScale);\n  rk.drawText(ctx, sObj.metric, 0, -24, rightW, {\n    size: Math.round(W * 0.028), weight: 800, color: sObj.accent, align: \"center\"\n  });\n  ctx.restore();\n\n  const spec = rk.spectrum(t) || [];\n  const bars = 16;\n  const barGap = 8;\n  const barW = (rightW - barGap * (bars - 1)) / bars;\n  const baseLine = cardY + cardH - 42;\n  const maxBarH = cardH * 0.35;\n  for (let b = 0; b < bars; b++) {\n    const v = rk.clamp(spec[b] != null ? spec[b] : (0.15 + 0.1 * Math.sin(t * 5 + b)), 0.04, 1);\n    const bh = Math.max(8, v * maxBarH);\n    ctx.fillStyle = sObj.accent;\n    ctx.globalAlpha = 0.35 + v * 0.65;\n    rk.roundRect(ctx, rightX + b * (barW + barGap), baseLine - bh, barW, bh, 4);\n    ctx.fill();\n  }\n  ctx.restore();\n\n  const barY = cardY + cardH + 26;\n  const dur = (window.renderkit && window.renderkit.duration) || 30;\n  const pct = rk.clamp(t / Math.max(0.1, dur), 0, 1);\n  ctx.fillStyle = \"rgba(255,255,255,0.12)\";\n  rk.roundRect(ctx, cardX, barY, cardW, 6, 3);\n  ctx.fill();\n  ctx.fillStyle = sObj.accent;\n  rk.roundRect(ctx, cardX, barY, cardW * pct, 6, 3);\n  ctx.fill();\n}\n\n(function loop() {\n  render(rk.time);\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>\n"
+}

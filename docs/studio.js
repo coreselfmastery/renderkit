@@ -489,7 +489,11 @@ window.RKStudio = (function () {
       if (tr.type === 'image' && tr.gen && !tr.gen.prompt) errs.push('track ' + i + ': gen.prompt required');
       if (tr.type === 'text' && !tr.text) errs.push('track ' + i + ' (text): text required');
       if (tr.type === 'counter' && tr.to == null) errs.push('track ' + i + ' (counter): to required');
-      if (tr.end != null && tr.start != null && !(tr.end > tr.start)) errs.push('track ' + i + ': end must be > start');
+      // v11 (H12): resolve string anchors ('end'/'auto' = timeline duration) before
+      // comparing — v10 rejected the engine's own `end: 'end'` anchors.
+      const __rEnd = (tr.end === 'end' || tr.end === 'auto') ? Number.POSITIVE_INFINITY : Number(tr.end);
+      const __rStart = (tr.start === 'auto' || tr.start === 'after') ? 0 : Number(tr.start);
+      if (tr.end != null && tr.start != null && (Number.isFinite(__rEnd) || __rEnd === Number.POSITIVE_INFINITY) && (Number.isFinite(__rStart) || __rEnd === Number.POSITIVE_INFINITY) && !(__rEnd > __rStart)) errs.push('track ' + i + ': end must be > start');
     });
     (tl.transitions || []).forEach((t, i) => {
       if (t.at == null) errs.push('transition ' + i + ': at required');

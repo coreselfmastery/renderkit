@@ -46,6 +46,9 @@ function stylize(frame, out, style, title, W, H) {
     args.push('-brightness-contrast', '-22x8');
   } else if (style === 'clean') {
     args.push('-brightness-contrast', '4x6');
+  } else if (style === 'minimal') {
+    // v11 (L8): 'minimal' was advertised but not implemented — subtle clean grade
+    args.push('-brightness-contrast', '2x2', '-modulate', '100,97');
   } else if (style === 'neon') {
     args.push('-modulate', '100,140', '-gamma', '1.05');
   } else if (style === 'viral') {

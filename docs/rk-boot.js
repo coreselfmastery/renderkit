@@ -1,39 +1,27 @@
-/* RenderKit v7 — boot shim. MUST be loaded BEFORE app.js.
+/* RenderKit v11 — boot shim. MUST be loaded BEFORE app.js.
  *
- * Decodes the preset access key embedded in config.js (obfuscated, never
- * plain text) and injects it into the GUI settings store so every visitor
- * can Render with zero setup — no GitHub option, no token pasting, nothing.
- * A user-entered token (Settings) always wins over the preset.
+ * v11 SECURITY: the v10 shim decoded an XOR-obfuscated GitHub PAT out of
+ * config.js and wrote it PLAINTEXT into localStorage — a token anyone could
+ * recover from view-source (full write access to the repo). That path is gone.
+ * The GUI now works with:
+ *   1. YOUR OWN token pasted once in Settings → GitHub (localStorage, your
+ *      browser only) — this is the recommended agent/human path.
+ *   2. The zero-token relay (worker/relay.js) when RK_CONFIG.relayUrl is set.
+ * This shim only sets the "needs setup" flag the GUI uses to show guidance.
  */
 (function () {
   'use strict';
   var LS_KEY = 'renderkit.settings.v2';
-
-  function decodePreset() {
-    try {
-      var cfg = window.RK_CONFIG || {};
-      var x = cfg.presetKeyX, k = cfg.presetKeyX2;
-      if (!x || !k) return null;
-      var raw = atob(x);
-      var out = '';
-      for (var i = 0; i < raw.length; i++) {
-        out += String.fromCharCode(raw.charCodeAt(i) ^ k.charCodeAt(i % k.length));
-      }
-      return /^(gh[pousr]_|github_pat_|github_oauth_)/.test(out) ? out : null;
-    } catch (e) { return null; }
-  }
-
-  var preset = decodePreset();
-  window.RK_PRESET_KEY_ACTIVE = !!preset;
-
+  var hasToken = false;
+  var hasRelay = false;
   try {
     var s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
-    if (preset && !s.token) {
-      // preset mode: no user token stored — inject the preset key for this
-      // visit. app.js reads localStorage at boot and picks it up directly.
-      s.token = preset;
-      s.preset = true;
-      localStorage.setItem(LS_KEY, JSON.stringify(s));
-    }
-  } catch (e) { /* private mode etc. — keyless fallback stays available */ }
+    hasToken = !!(s.token && /^(gh[pousr]_|github_pat_|github_oauth_)/.test(s.token));
+  } catch (e) {}
+  try {
+    var cfg = window.RK_CONFIG || {};
+    hasRelay = !!(cfg.relayUrl && /^https?:\/\//.test(String(cfg.relayUrl)));
+  } catch (e) {}
+  window.RK_PRESET_KEY_ACTIVE = hasToken || hasRelay; // compat flag: true when submit is possible
+  window.RK_NEEDS_SETUP = !window.RK_PRESET_KEY_ACTIVE; // GUI shows a setup hint when true
 })();
