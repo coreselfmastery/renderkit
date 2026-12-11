@@ -1,7 +1,11 @@
 {
   "id": "gw-r04-camp-david-02",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48771014233",
-  "updatedAt": "2026-12-11T11:13:19.472Z"
+  "updatedAt": "2026-12-11T11:14:45.225Z",
+  "note": "html job",
+  "durationSeconds": 44,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
