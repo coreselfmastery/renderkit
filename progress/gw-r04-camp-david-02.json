@@ -1,9 +1,7 @@
 {
   "id": "gw-r04-camp-david-02",
-  "stage": "failed",
-  "percent": 100,
-  "updatedAt": "2026-12-11T11:15:23.218Z",
-  "note": "not a synthable name: sfx:sub-boom — available sfx: tick, click, pop, snap, blip, typewriter, hat, whoosh, whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit, punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser, heartbeat, airhorn, bass / bgm: dark, tense,",
-  "etaSec": 0,
-  "seconds": 23
+  "stage": "claimed",
+  "percent": 2,
+  "runId": "48773735837",
+  "updatedAt": "2026-12-11T11:30:46.421Z"
 }
