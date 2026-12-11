@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-farm-final",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-11T10:36:31.053Z",
-  "note": "Kaggle kernels: 2/3 done",
-  "etaSec": 20023,
-  "seconds": 1054
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T10:39:37.128Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 29758,
+  "seconds": 1240
 }
