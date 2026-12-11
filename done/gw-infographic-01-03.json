@@ -1,0 +1,46 @@
+{
+  "id": "gw-infographic-01-03",
+  "createdAt": "2026-12-11T13:14:18.619Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger infographic — v3 (compressed timeline)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "background": "rgba(0,0,0,0.55)",
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-infographic-01-03.json",
+  "htmlOmitted": true,
+  "htmlBytes": 5538,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:17:31.355Z",
+  "runId": 48790033793,
+  "release": {
+    "tag": "rk-gw-infographic-01-03",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-infographic-01-03",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-03/gw-infographic-01-03.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-03/gw-infographic-01-03.png"
+  ]
+}
