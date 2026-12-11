@@ -90,7 +90,7 @@ function validate(job) {
         'output.width/height: 16..7680 px each');
     }
     need(['1080p', '4k'].includes(o.resolution) || (Number(o.width) > 0 && Number(o.height) > 0), 'output.resolution: 1080p | 4k (or custom width/height)');
-    need([24, 30, 60].includes(Number(o.fps)), 'output.fps: 24 | 30 | 60');
+    need(Number.isInteger(Number(o.fps)) && Number(o.fps) >= 1 && Number(o.fps) <= 240, 'output.fps: integer 1..240 (cinematic 24, broadcast 50/60, gaming 120)');
     const isGraphic = o.kind === 'graphic';
     need(isGraphic || ['graphic', 'video', undefined].includes(o.kind), 'output.kind: graphic | video (default: video)');
     need(isGraphic
