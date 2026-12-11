@@ -1,11 +1,8 @@
 {
   "id": "gw-logo-01",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:16:14.967Z",
-  "note": "html job",
-  "durationSeconds": 0.5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:16:16.469Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 2
 }
