@@ -1,9 +1,49 @@
 {
   "id": "gw-r08-what-backs-it-04",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:54:29.990Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:54:40.979Z",
   "note": "publishing public release",
   "etaSec": 7,
-  "seconds": 220
+  "seconds": 220,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/gw-r08-what-backs-it-04.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/gw-r08-what-backs-it-04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/gw-r08-what-backs-it-04-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-04/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r08-what-backs-it-04",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 40,
+      "expectedSeconds": 40,
+      "durationDrift": 0,
+      "sizeBytes": 2094441,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1200,
+      "expectedFrames": 1200,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 40,
+      "audioDuration": 40,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 80.6,
+      "frozenPct": 15.4,
+      "maxStaticRunSec": 2.27,
+      "sceneStaticPct": 58.8,
+      "maxSceneStaticRunSec": 0.6,
+      "blackPct": 0,
+      "sampledFrames": 1200,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
