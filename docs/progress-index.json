@@ -1,0 +1,1064 @@
+{
+  "generatedAt": "2026-12-11T16:39:34.919Z",
+  "count": 40,
+  "files": [
+    {
+      "name": "fin-01-compound-trap-mxh5k41v",
+      "sha": "f5d322e4f3257acc7692d6fcd795f7b3541d817d",
+      "meta": {
+        "id": "fin-01-compound-trap-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:12.576Z",
+        "framesDone": 134,
+        "framesTotal": 480,
+        "minutesRendered": 4.5,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-01-compound-trap-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-02-rule-of-72-mxh5k41v",
+      "sha": "2fa21c7a66eb2a6b83690d2964f7602b3b9d3848",
+      "meta": {
+        "id": "fin-02-rule-of-72-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:21.807Z",
+        "framesDone": 29,
+        "framesTotal": 450,
+        "minutesRendered": 1,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-02-rule-of-72-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-03-inflation-thief-mxh5k41v",
+      "sha": "2fec90e6d54b0da9da3b2e2c9abebdf7255aaa34",
+      "meta": {
+        "id": "fin-03-inflation-thief-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:31.074Z",
+        "note": "html job",
+        "durationSeconds": 16,
+        "fps": 30,
+        "workers": null,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-03-inflation-thief-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-04-index-vs-pros-mxh5k41v",
+      "sha": "681d075085ea52116b26f15fbccbe9b2bd7cb7bb",
+      "meta": {
+        "id": "fin-04-index-vs-pros-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:40.689Z",
+        "framesDone": 31,
+        "framesTotal": 480,
+        "minutesRendered": 1,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-04-index-vs-pros-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-05-car-payment-cost-mxh5k41v",
+      "sha": "de446726a31691f6ba2bce92883bb935e02875ac",
+      "meta": {
+        "id": "fin-05-car-payment-cost-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:49.926Z",
+        "framesDone": 306,
+        "framesTotal": 480,
+        "minutesRendered": 10.2,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-05-car-payment-cost-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-06-dividend-snowball-mxh5k41v",
+      "sha": "3c331ddf79ff65dc571da51bded0cd9df874f526",
+      "meta": {
+        "id": "fin-06-dividend-snowball-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:07:58.931Z",
+        "framesDone": 31,
+        "framesTotal": 480,
+        "minutesRendered": 1,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-06-dividend-snowball-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-07-credit-card-apr-mxh5k41v",
+      "sha": "ae44fad6cd40a3e653c89136997b615ff409b9d3",
+      "meta": {
+        "id": "fin-07-credit-card-apr-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:08:08.106Z",
+        "framesDone": 447,
+        "framesTotal": 450,
+        "minutesRendered": 14.9,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-07-credit-card-apr-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-08-first-100k-mxh5k41v",
+      "sha": "4cacd4bb5bf3fbbeeff7679c7b1eb01bed07a6fd",
+      "meta": {
+        "id": "fin-08-first-100k-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:08:17.336Z",
+        "framesDone": 31,
+        "framesTotal": 480,
+        "minutesRendered": 1,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-08-first-100k-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-09-emergency-runway-mxh5k41v",
+      "sha": "d0d9a7eb9dce5fb9c7780dad4d36c5e0d422557c",
+      "meta": {
+        "id": "fin-09-emergency-runway-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:08:26.792Z",
+        "framesDone": 351,
+        "framesTotal": 450,
+        "minutesRendered": 11.7,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/fin-09-emergency-runway-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-09-emergency-runway-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-09-emergency-runway-mxh5k41v"
+      }
+    },
+    {
+      "name": "fin-10-pay-yourself-first-mxh5k41v",
+      "sha": "6a0e8310404169ab2a56f71390631b27d261e65f",
+      "meta": {
+        "id": "fin-10-pay-yourself-first-mxh5k41v",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-10T06:08:36.394Z",
+        "framesTotal": 480,
+        "note": "Chromium frame capture",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/fin-10-pay-yourself-first-mxh5k41v-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-10-pay-yourself-first-mxh5k41v/neon-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-10-pay-yourself-first-mxh5k41v"
+      }
+    },
+    {
+      "name": "gw-car-01-02",
+      "sha": "455f1d66c05e473599e302d5ad718950de357f01",
+      "meta": {
+        "id": "gw-car-01-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:07:04.803Z",
+        "note": "graphic still capture (PNG/JPG)",
+        "seconds": 2,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-01.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-02.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-03.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-04.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-05.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-06.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-07.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-08.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-09.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-10.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-car-01-02"
+      }
+    },
+    {
+      "name": "gw-car-01-03",
+      "sha": "705cdd18854200f82a2c5da840df647204697d79",
+      "meta": {
+        "id": "gw-car-01-03",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:12:44.873Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 8,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-01.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-02.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-03.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-04.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-05.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-06.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-07.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-08.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-09.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-10.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-car-01-03"
+      }
+    },
+    {
+      "name": "gw-car-01-04",
+      "sha": "6db7dd8a6764b5c1367e615f82a8eb9e367196bd",
+      "meta": {
+        "id": "gw-car-01-04",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T12:49:16.982Z",
+        "note": "10 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-04/gw-car-01-04-01.png",
+        "etaSec": 0,
+        "seconds": 20
+      }
+    },
+    {
+      "name": "gw-car-01",
+      "sha": "64e06cce0d0f83f95602fc785f3bf90667b14df8",
+      "meta": {
+        "id": "gw-car-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:16:45.778Z",
+        "note": "10 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-01.png",
+        "etaSec": 0,
+        "seconds": 20
+      }
+    },
+    {
+      "name": "gw-community-01-02",
+      "sha": "76ae670ea54609ee5eb7ffe744ccd29f06cd466d",
+      "meta": {
+        "id": "gw-community-01-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T12:49:05.227Z",
+        "note": "1 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01-02/gw-community-01-02.png",
+        "etaSec": 0,
+        "seconds": 16
+      }
+    },
+    {
+      "name": "gw-community-01",
+      "sha": "e4d230bcacf8483445d6ecdf780527534da3fc6a",
+      "meta": {
+        "id": "gw-community-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T10:56:07.389Z",
+        "note": "1 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01/gw-community-01.png",
+        "etaSec": 0,
+        "seconds": 13
+      }
+    },
+    {
+      "name": "gw-dataviz-01-02",
+      "sha": "9238ba5211b0396e68eaee5491cf01ab81a18e80",
+      "meta": {
+        "id": "gw-dataviz-01-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:07:20.534Z",
+        "note": "graphic still capture (PNG/JPG)",
+        "seconds": 3,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-01.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-02/gw-dataviz-01-02-02.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-dataviz-01-02"
+      }
+    },
+    {
+      "name": "gw-dataviz-01-03",
+      "sha": "3de27fdd70aec4896a85f6b50f115bce68a7a161",
+      "meta": {
+        "id": "gw-dataviz-01-03",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:23:07.891Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 5,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-01.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-02.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-dataviz-01-03"
+      }
+    },
+    {
+      "name": "gw-dataviz-01",
+      "sha": "e8473d54ba007693de9f9eed4556fb8050c3e532",
+      "meta": {
+        "id": "gw-dataviz-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T10:56:14.960Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 5,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01/gw-dataviz-01-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01/gw-dataviz-01-01.png",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01/gw-dataviz-01-02.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-dataviz-01"
+      }
+    },
+    {
+      "name": "gw-doc-goldwindow",
+      "sha": "a8a64951ee73d4e564c9d239e0ab251976d33fc8",
+      "meta": {
+        "id": "gw-doc-goldwindow",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T14:26:09.318Z",
+        "note": "publishing stitched release",
+        "etaSec": 7,
+        "seconds": 211,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-doc-goldwindow/gw-doc-goldwindow-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-doc-goldwindow",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 582,
+            "expectedSeconds": 582,
+            "durationDrift": 0,
+            "sizeBytes": 32800819,
+            "codec": "h264",
+            "width": 1920,
+            "height": 1080,
+            "decodeErrors": 0,
+            "videoFrames": 17460,
+            "expectedFrames": 17460,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 582,
+            "audioDuration": 582,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 83.7,
+            "frozenPct": 33.8,
+            "maxStaticRunSec": 69.77,
+            "sceneStaticPct": 90.7,
+            "maxSceneStaticRunSec": 100.93,
+            "blackPct": 1.9,
+            "sampledFrames": 17460,
+            "audioPeakDb": 5.203381,
+            "audioClipped": 0,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-infographic-01-02",
+      "sha": "ad006da021eccbb4903cd3e1b42c4d46d4258762",
+      "meta": {
+        "id": "gw-infographic-01-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T12:48:56.171Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 6,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-02/gw-infographic-01-02.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-02/gw-infographic-01-02.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-infographic-01-02"
+      }
+    },
+    {
+      "name": "gw-infographic-01-03",
+      "sha": "e00fe60ea73917e3ecb14fb4aa0bb7dc4db1aff1",
+      "meta": {
+        "id": "gw-infographic-01-03",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:17:39.226Z",
+        "note": "publishing graphic release",
+        "seconds": 5,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-03/gw-infographic-01-03.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01-03/gw-infographic-01-03.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-infographic-01-03"
+      }
+    },
+    {
+      "name": "gw-infographic-01",
+      "sha": "7c9a7e27df644b709b14cc2d97b8d86610d68c97",
+      "meta": {
+        "id": "gw-infographic-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T10:55:42.248Z",
+        "note": "1 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-infographic-01/gw-infographic-01.png",
+        "etaSec": 0,
+        "seconds": 23
+      }
+    },
+    {
+      "name": "gw-logo-01-02",
+      "sha": "677477e5877980c904101eb4478b34214a0ca091",
+      "meta": {
+        "id": "gw-logo-01-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:07:26.731Z",
+        "note": "1 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01-02/gw-logo-01-02.png",
+        "etaSec": 0,
+        "seconds": 12
+      }
+    },
+    {
+      "name": "gw-logo-01",
+      "sha": "e891b92186cb51dd7454ab0a191978f2721758a2",
+      "meta": {
+        "id": "gw-logo-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:16:25.653Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 5,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01/gw-logo-01.png",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01/gw-logo-01.png"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-logo-01"
+      }
+    },
+    {
+      "name": "gw-quotes-01-02",
+      "sha": "bfdc5342a1761573bafb86320a394120527a8df5",
+      "meta": {
+        "id": "gw-quotes-01-02",
+        "stage": "publish",
+        "percent": 97,
+        "updatedAt": "2026-12-11T13:16:12.251Z",
+        "note": "publishing graphic release",
+        "etaSec": 0,
+        "seconds": 6
+      }
+    },
+    {
+      "name": "gw-quotes-01",
+      "sha": "32e7df0ee2944b163f896151c2508e82c3bd2739",
+      "meta": {
+        "id": "gw-quotes-01",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T10:55:18.962Z",
+        "note": "3 image(s) rendered",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-01.png",
+        "etaSec": 0,
+        "seconds": 13
+      }
+    },
+    {
+      "name": "gw-r01-backed-by-nothing-02",
+      "sha": "a3fbb2cbddd4263544475d99c22df03e1a11b781",
+      "meta": {
+        "id": "gw-r01-backed-by-nothing-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:22:39.501Z",
+        "note": "publishing public release",
+        "etaSec": 9,
+        "seconds": 298,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/gw-r01-backed-by-nothing-02-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-02/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r01-backed-by-nothing-02",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 42,
+            "expectedSeconds": 42,
+            "durationDrift": 0,
+            "sizeBytes": 3050018,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1260,
+            "expectedFrames": 1260,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 42,
+            "audioDuration": 42,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 77.7,
+            "frozenPct": 17.3,
+            "maxStaticRunSec": 5.3,
+            "blackPct": 0,
+            "sampledFrames": 1260,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r01-backed-by-nothing-03",
+      "sha": "8bfb47b08ce6c9440b2ebb4292529d44ad248873",
+      "meta": {
+        "id": "gw-r01-backed-by-nothing-03",
+        "stage": "failed",
+        "percent": 100,
+        "updatedAt": "2026-12-11T15:01:05.776Z",
+        "note": "preflight: page errors — ctx.lineWidth is not a function",
+        "etaSec": 0,
+        "seconds": 26
+      }
+    },
+    {
+      "name": "gw-r01-backed-by-nothing-04",
+      "sha": "4fe5f4ad235224db0c5e99dced1bc1a3416f9fbb",
+      "meta": {
+        "id": "gw-r01-backed-by-nothing-04",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:58:25.430Z",
+        "note": "publishing public release",
+        "etaSec": 14,
+        "seconds": 442,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r01-backed-by-nothing-04",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 42,
+            "expectedSeconds": 42,
+            "durationDrift": 0,
+            "sizeBytes": 2260233,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1260,
+            "expectedFrames": 1260,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 42,
+            "audioDuration": 42,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 78.1,
+            "frozenPct": 17.3,
+            "maxStaticRunSec": 5.3,
+            "sceneStaticPct": 70.5,
+            "maxSceneStaticRunSec": 1.07,
+            "blackPct": 0,
+            "sampledFrames": 1260,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r01-backed-by-nothing",
+      "sha": "a2fd9f295c66fff299a5171bee2ddd3d91c25076",
+      "meta": {
+        "id": "gw-r01-backed-by-nothing",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:22:18.223Z",
+        "note": "rendered OK",
+        "seconds": 339,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing/gw-r01-backed-by-nothing.mp4",
+        "etaSec": 0
+      }
+    },
+    {
+      "name": "gw-r02-100x-chart-02",
+      "sha": "eb4445869054621a1ecef23fe9170752ceb0157c",
+      "meta": {
+        "id": "gw-r02-100x-chart-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:18:29.772Z",
+        "note": "publishing public release",
+        "etaSec": 8,
+        "seconds": 248,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart-02",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 38,
+            "expectedSeconds": 38,
+            "durationDrift": 0,
+            "sizeBytes": 2755653,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1140,
+            "expectedFrames": 1140,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 38,
+            "audioDuration": 38,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 79.1,
+            "frozenPct": 15.8,
+            "maxStaticRunSec": 2.2,
+            "blackPct": 0,
+            "sampledFrames": 1140,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r02-100x-chart-03",
+      "sha": "33b5691a4a381bd61b5f6a5fd193157dfe0f36f7",
+      "meta": {
+        "id": "gw-r02-100x-chart-03",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:22:21.990Z",
+        "note": "publishing public release",
+        "etaSec": 11,
+        "seconds": 345,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/gw-r02-100x-chart-03.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/gw-r02-100x-chart-03.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/gw-r02-100x-chart-03-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-03/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart-03",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 38,
+            "expectedSeconds": 38,
+            "durationDrift": 0,
+            "sizeBytes": 1841659,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1140,
+            "expectedFrames": 1140,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 38,
+            "audioDuration": 38,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 80.4,
+            "frozenPct": 14,
+            "maxStaticRunSec": 2.2,
+            "sceneStaticPct": 48.7,
+            "maxSceneStaticRunSec": 0.53,
+            "blackPct": 0,
+            "sampledFrames": 1140,
+            "audioPeakDb": -1.444674,
+            "audioClipped": 0,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r02-100x-chart-04",
+      "sha": "415c517784f07036f5b9fd64244927ecccdf97f7",
+      "meta": {
+        "id": "gw-r02-100x-chart-04",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:54:46.963Z",
+        "note": "publishing public release",
+        "etaSec": 7,
+        "seconds": 237,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/gw-r02-100x-chart-04.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/gw-r02-100x-chart-04.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/gw-r02-100x-chart-04-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-04/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart-04",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 38,
+            "expectedSeconds": 38,
+            "durationDrift": 0,
+            "sizeBytes": 1888261,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1140,
+            "expectedFrames": 1140,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 38,
+            "audioDuration": 38,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 80.1,
+            "frozenPct": 14,
+            "maxStaticRunSec": 2.2,
+            "sceneStaticPct": 49,
+            "maxSceneStaticRunSec": 0.53,
+            "blackPct": 0,
+            "sampledFrames": 1140,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r02-100x-chart",
+      "sha": "b60a5561facf792e62b6bcc9e4bd2b511827b833",
+      "meta": {
+        "id": "gw-r02-100x-chart",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T10:40:59.584Z",
+        "note": "publishing public release",
+        "etaSec": 8,
+        "seconds": 256,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/gw-r02-100x-chart-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 38,
+            "expectedSeconds": 38,
+            "durationDrift": 0,
+            "sizeBytes": 2833851,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1140,
+            "expectedFrames": 1140,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 38,
+            "audioDuration": 38,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 79.3,
+            "frozenPct": 15,
+            "maxStaticRunSec": 1.17,
+            "blackPct": 0,
+            "sampledFrames": 1140,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r03-bretton-60s-02",
+      "sha": "7dd0922b9de91129d9dcda36d15f365ab5df6e78",
+      "meta": {
+        "id": "gw-r03-bretton-60s-02",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T11:23:19.923Z",
+        "note": "rendered OK",
+        "seconds": 303,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02.mp4",
+        "etaSec": 0
+      }
+    },
+    {
+      "name": "gw-r03-bretton-60s-03",
+      "sha": "6489f34df1882f71c3af66d58231dc23eee0563b",
+      "meta": {
+        "id": "gw-r03-bretton-60s-03",
+        "stage": "failed",
+        "percent": 100,
+        "updatedAt": "2026-12-11T14:26:29.903Z",
+        "note": "preflight: page errors — ctx.lineWidth is not a function",
+        "etaSec": 0,
+        "seconds": 26
+      }
+    },
+    {
+      "name": "gw-r03-bretton-60s-04",
+      "sha": "f75187e80dad899c4745cd2511cefc8d4f3ce43f",
+      "meta": {
+        "id": "gw-r03-bretton-60s-04",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T12:52:26.192Z",
+        "note": "publishing public release",
+        "etaSec": 7,
+        "seconds": 231,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/gw-r03-bretton-60s-04-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-04/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-04",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 45,
+            "expectedSeconds": 45,
+            "durationDrift": 0,
+            "sizeBytes": 2043186,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1350,
+            "expectedFrames": 1350,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 45,
+            "audioDuration": 45,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 80.9,
+            "frozenPct": 21.1,
+            "maxStaticRunSec": 5.43,
+            "sceneStaticPct": 76.1,
+            "maxSceneStaticRunSec": 2.47,
+            "blackPct": 0,
+            "sampledFrames": 1350,
+            "audioPeakDb": -1.407784,
+            "audioClipped": 0,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r03-bretton-60s-05",
+      "sha": "9235de1b918acc88c698e0c65d1a91905c024a8d",
+      "meta": {
+        "id": "gw-r03-bretton-60s-05",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:22:30.150Z",
+        "note": "publishing public release",
+        "etaSec": 7,
+        "seconds": 233,
+        "downloads": [],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-05",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 45,
+            "expectedSeconds": 45,
+            "durationDrift": 0,
+            "sizeBytes": 2042122,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1350,
+            "expectedFrames": 1350,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 45,
+            "audioDuration": 45,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 80.9,
+            "frozenPct": 21.1,
+            "maxStaticRunSec": 5.43,
+            "sceneStaticPct": 76.1,
+            "maxSceneStaticRunSec": 2.47,
+            "blackPct": 0,
+            "sampledFrames": 1350,
+            "audioPeakDb": -1.407784,
+            "audioClipped": 0,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "gw-r03-bretton-60s",
+      "sha": "75464a68a08cac6b93d606a40a99b209a36010d4",
+      "meta": {
+        "id": "gw-r03-bretton-60s",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T13:22:40.556Z",
+        "note": "publishing public release",
+        "etaSec": 11,
+        "seconds": 351,
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/gw-r03-bretton-60s.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/gw-r03-bretton-60s.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/gw-r03-bretton-60s-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s/neon-4.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 45,
+            "expectedSeconds": 45,
+            "durationDrift": 0,
+            "sizeBytes": 2415830,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1350,
+            "expectedFrames": 1350,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 45,
+            "audioDuration": 45,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 80,
+            "frozenPct": 21.1,
+            "maxStaticRunSec": 2.33,
+            "sceneStaticPct": 67,
+            "maxSceneStaticRunSec": 1.63,
+            "blackPct": 0,
+            "sampledFrames": 1350,
+            "audioPeakDb": -1.407784,
+            "audioClipped": 0,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        }
+      }
+    }
+  ]
+}
