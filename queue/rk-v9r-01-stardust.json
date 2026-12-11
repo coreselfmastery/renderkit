@@ -242,7 +242,5 @@
   },
   "engine": {
     "workers": 2
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-11T02:36:54.825Z"
+  }
 }
