@@ -1,7 +1,43 @@
 {
   "id": "rk-v9r-28-danakil",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48714888756",
-  "updatedAt": "2026-12-11T04:40:13.087Z"
+  "updatedAt": "2026-12-11T04:45:34.378Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-28-danakil",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8256213,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.5,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.6,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
