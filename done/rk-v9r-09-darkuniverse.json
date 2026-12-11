@@ -1,0 +1,946 @@
+{
+  "id": "rk-v9r-09-darkuniverse",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 9/10 — DARK UNIVERSE · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "DARK UNIVERSE"
+    }
+  },
+  "duration": 16,
+  "seed": 909,
+  "background": "#0a0612",
+  "script": "All you have ever seen is less than five percent of the universe. The rest is dark matter and dark energy — invisible threads steering it all. We are the exception. The universe is the rule.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "galaxy cluster connected by faint glowing dark matter filaments, deep purple space, scientific render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 190
+      },
+      {
+        "id": "broll2",
+        "prompt": "lone person standing under a vast starry night sky with invisible cosmic forces illustrated, moody",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 191
+      },
+      {
+        "id": "broll3",
+        "prompt": "cosmic web structure of the universe, glowing purple and blue threads spanning infinity",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 192
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "95% OF THE UNIVERSE IS INVISIBLE",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "95%",
+          "INVISIBLE"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#c084fc",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "STARS · PLANETS · YOU · JUST 5%",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#c084fc",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "WE ARE THE EXCEPTION · NOT THE RULE",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/kokoro-kokoro-af-bella-all-you-have-ever-seen-is-less-t-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_bella",
+        "__script": "All you have ever seen is less than five percent of the universe. The rest is dark matter and dark energy — invisible threads steering it all. We are the exception. The universe is the rule.",
+        "__speechLang": "en",
+        "__duration": 12.203
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-09-darkuniverse/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#c084fc"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-09-darkuniverse.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/galaxy%20cluster%20connected%20by%20faint%20glowing%20dark%20matter%20filaments%2C%20deep%20purple%20space%2C%20scientific%20render?width=1080&height=1920&seed=190&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/lone%20person%20standing%20under%20a%20vast%20starry%20night%20sky%20with%20invisible%20cosmic%20forces%20illustrated%2C%20moody?width=1080&height=1920&seed=191&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/cosmic%20web%20structure%20of%20the%20universe%2C%20glowing%20purple%20and%20blue%20threads%20spanning%20infinity?width=1080&height=1920&seed=192&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "All",
+      "start": 0.5,
+      "end": 0.721,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 0.761,
+      "end": 0.841,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 0.881,
+      "end": 0.982,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 1.062,
+      "end": 1.223,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "seen",
+      "start": 1.303,
+      "end": 1.584,
+      "score": 0.681,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.624,
+      "end": 1.785,
+      "score": 0.676,
+      "emphasis": false
+    },
+    {
+      "word": "less",
+      "start": 1.845,
+      "end": 2.045,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 2.106,
+      "end": 2.226,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 2.347,
+      "end": 2.648,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 2.728,
+      "end": 3.089,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 3.129,
+      "end": 3.169,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.21,
+      "end": 3.27,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "universe.",
+      "start": 3.37,
+      "end": 3.792,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 4.394,
+      "end": 4.474,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "rest",
+      "start": 4.534,
+      "end": 4.815,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 4.976,
+      "end": 5.036,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "dark",
+      "start": 5.076,
+      "end": 5.417,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "matter",
+      "start": 5.498,
+      "end": 5.819,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 5.919,
+      "end": 5.999,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "dark",
+      "start": 6.04,
+      "end": 6.381,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "energy",
+      "start": 6.481,
+      "end": 6.903,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 6.923,
+      "end": 6.963,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "invisible",
+      "start": 7.364,
+      "end": 7.846,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "threads",
+      "start": 7.926,
+      "end": 8.328,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "steering",
+      "start": 8.468,
+      "end": 8.809,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 8.869,
+      "end": 8.91,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "all.",
+      "start": 9.03,
+      "end": 9.171,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "We",
+      "start": 9.211,
+      "end": 9.933,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 9.993,
+      "end": 10.074,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.114,
+      "end": 10.194,
+      "score": 0.561,
+      "emphasis": false
+    },
+    {
+      "word": "exception.",
+      "start": 10.274,
+      "end": 10.776,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 11.298,
+      "end": 11.398,
+      "score": 0.69,
+      "emphasis": false
+    },
+    {
+      "word": "universe",
+      "start": 11.479,
+      "end": 11.92,
+      "score": 0.763,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 12.041,
+      "end": 12.101,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.121,
+      "end": 12.241,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "rule.",
+      "start": 12.302,
+      "end": 12.723,
+      "score": 0.717,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.223,
+      "text": "All you have ever",
+      "words": [
+        {
+          "word": "All",
+          "start": 0.5,
+          "end": 0.721,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 0.761,
+          "end": 0.841,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 0.881,
+          "end": 0.982,
+          "score": 0.793,
+          "emphasis": false
+        },
+        {
+          "word": "ever",
+          "start": 1.062,
+          "end": 1.223,
+          "score": 0.802,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.303,
+      "end": 2.226,
+      "text": "seen is less than",
+      "words": [
+        {
+          "word": "seen",
+          "start": 1.303,
+          "end": 1.584,
+          "score": 0.681,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 1.624,
+          "end": 1.785,
+          "score": 0.676,
+          "emphasis": false
+        },
+        {
+          "word": "less",
+          "start": 1.845,
+          "end": 2.045,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 2.106,
+          "end": 2.226,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.347,
+      "end": 3.27,
+      "text": "five percent of the",
+      "words": [
+        {
+          "word": "five",
+          "start": 2.347,
+          "end": 2.648,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 2.728,
+          "end": 3.089,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 3.129,
+          "end": 3.169,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.21,
+          "end": 3.27,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.37,
+      "end": 5.036,
+      "text": "universe. The rest is",
+      "words": [
+        {
+          "word": "universe.",
+          "start": 3.37,
+          "end": 3.792,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 4.394,
+          "end": 4.474,
+          "score": 0.958,
+          "emphasis": false
+        },
+        {
+          "word": "rest",
+          "start": 4.534,
+          "end": 4.815,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 4.976,
+          "end": 5.036,
+          "score": 0.738,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.076,
+      "end": 6.381,
+      "text": "dark matter and dark",
+      "words": [
+        {
+          "word": "dark",
+          "start": 5.076,
+          "end": 5.417,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "matter",
+          "start": 5.498,
+          "end": 5.819,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 5.919,
+          "end": 5.999,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "dark",
+          "start": 6.04,
+          "end": 6.381,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.481,
+      "end": 8.328,
+      "text": "energy — invisible threads",
+      "words": [
+        {
+          "word": "energy",
+          "start": 6.481,
+          "end": 6.903,
+          "score": 0.815,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 6.923,
+          "end": 6.963,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "invisible",
+          "start": 7.364,
+          "end": 7.846,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "threads",
+          "start": 7.926,
+          "end": 8.328,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.468,
+      "end": 9.933,
+      "text": "steering it all. We",
+      "words": [
+        {
+          "word": "steering",
+          "start": 8.468,
+          "end": 8.809,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 8.869,
+          "end": 8.91,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "all.",
+          "start": 9.03,
+          "end": 9.171,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "We",
+          "start": 9.211,
+          "end": 9.933,
+          "score": 0.846,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.993,
+      "end": 11.398,
+      "text": "are the exception. The",
+      "words": [
+        {
+          "word": "are",
+          "start": 9.993,
+          "end": 10.074,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.114,
+          "end": 10.194,
+          "score": 0.561,
+          "emphasis": false
+        },
+        {
+          "word": "exception.",
+          "start": 10.274,
+          "end": 10.776,
+          "score": 0.819,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 11.298,
+          "end": 11.398,
+          "score": 0.69,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.479,
+      "end": 12.723,
+      "text": "universe is the rule.",
+      "words": [
+        {
+          "word": "universe",
+          "start": 11.479,
+          "end": 11.92,
+          "score": 0.763,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 12.041,
+          "end": 12.101,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.121,
+          "end": 12.241,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "rule.",
+          "start": 12.302,
+          "end": 12.723,
+          "score": 0.717,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 36,
+    "captionCount": 9,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 336762,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:47:13.775Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-09-darkuniverse",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-09-darkuniverse",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/rk-v9r-09-darkuniverse.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/rk-v9r-09-darkuniverse-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/rk-v9r-09-darkuniverse.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/rk-v9r-09-darkuniverse-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-09-darkuniverse/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 9062115,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.5,
+      "frozenPct": 1.5,
+      "maxStaticRunSec": 0.23,
+      "blackPct": 0.8,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
