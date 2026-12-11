@@ -2,8 +2,10 @@
   "id": "rk-example-hello-gradient",
   "stage": "capture",
   "percent": 15,
-  "updatedAt": "2026-12-11T13:16:30.996Z",
+  "updatedAt": "2026-12-11T13:17:07.066Z",
+  "framesDone": 1,
   "framesTotal": 180,
-  "note": "Chromium frame capture",
-  "seconds": 3
+  "minutesRendered": 0.01,
+  "etaSec": 222,
+  "seconds": 39
 }
