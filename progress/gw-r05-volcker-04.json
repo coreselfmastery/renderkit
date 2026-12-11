@@ -1,9 +1,9 @@
 {
   "id": "gw-r05-volcker-04",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T11:56:24.801Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 42,
-  "seconds": 308
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T11:56:41.855Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 36,
+  "seconds": 325
 }
