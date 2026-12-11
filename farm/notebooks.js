@@ -614,11 +614,100 @@ function buildBgmNotebook({ jobId, tasks }) {
 }
 
 /* ----------------------------- kernel factory ---------------------------- */
-const BUILDERS = { image: buildImageNotebook, sfx: buildSfxNotebook, bgm: buildBgmNotebook };
+
+/* ----------------------------- VOICE: Kokoro-82M ------------------------------ */
+function buildVoiceRunnerSource(taskJson) {
+  return [
+    'import os, sys, json, time, shutil',
+    'sys.path.insert(0, os.getcwd())',
+    'WORK = "/kaggle/working"',
+    'TASKS = ' + taskJson,
+    'def log(m): print(m, flush=True)',
+    '',
+    'log("[farm] importing Kokoro-82M pipeline...")',
+    'try:',
+    '    from kokoro import KPipeline',
+    '    import soundfile as sf',
+    '    import numpy as np',
+    'except Exception as e:',
+    '    log("[farm] installing kokoro and soundfile...")',
+    '    import subprocess',
+    '    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-input", "kokoro", "soundfile", "misaki[en]"], check=True)',
+    '    from kokoro import KPipeline',
+    '    import soundfile as sf',
+    '    import numpy as np',
+    '',
+    'pipeline = KPipeline(lang_code="en")',
+    'results, errors = [], []',
+    'for t in TASKS:',
+    '    try:',
+    '        t0 = time.time()',
+    '        tid = t["id"]',
+    '        text = str(t.get("text") or t.get("prompt") or "voiceover")',
+    '        voice = str(t.get("voice") or "af_heart")',
+    '        speed = float(t.get("speed") or 1.0)',
+    '        log("[farm] generating voice %s with voice=%s, speed=%.2f..." % (tid, voice, speed))',
+    '        generator = pipeline(text, voice=voice, speed=speed)',
+    '        audio_chunks = []',
+    '        for i, (gs, ps, audio) in enumerate(generator):',
+    '            audio_chunks.append(audio)',
+    '        if not audio_chunks:',
+    '            raise RuntimeError("Kokoro produced empty audio generator")',
+    '        full_audio = np.concatenate(audio_chunks)',
+    '        out_file = tid + ".wav"',
+    '        out_path = os.path.join(WORK, out_file)',
+    '        sf.write(out_path, full_audio, 24000)',
+    '        results.append({"id": tid, "file": out_file, "model": "kokoro", "seconds": round(time.time() - t0, 1)})',
+    '        log("[farm] voice %s done in %.1fs" % (tid, time.time() - t0))',
+    '    except Exception as e:',
+    '        errors.append({"id": t["id"], "error": str(e)[:300]})',
+    '        log("[farm] voice %s FAILED: %s" % (t["id"], str(e)[:200]))',
+    '',
+    'json.dump({"shard": 0, "outputs": results, "errors": errors}, open(WORK + "/farm-manifest.json", "w"))',
+    'log("[farm] DONE voice — %d generated, %d error(s)" % (len(results), len(errors)))'
+  ].join('\n');
+}
+
+function buildVoiceNotebook({ jobId, tasks }) {
+  const taskJson = embedJson(tasks);
+  const runner = buildVoiceRunnerSource(taskJson);
+  const parent = [
+    ENV_PRELUDE,
+    'TASKS = ' + taskJson,
+    "log('[farm] voice tasks: ' + str(len(TASKS)))",
+    'os.makedirs("/kaggle/temp", exist_ok=True)',
+    'open("/kaggle/temp/rk-voice-runner.py", "w").write(' + JSON.stringify(runner) + ')',
+    'r2 = subprocess.run([sys.executable, "/kaggle/temp/rk-voice-runner.py"], capture_output=True, text=True)',
+    'print(r2.stdout or "", flush=True)',
+    'if r2.returncode != 0:',
+    '    print(r2.stderr or "", flush=True)',
+    '    log("[farm] voice runner failed (exit %s)" % r2.returncode)',
+    '    if not os.path.exists(WORK + "/farm-manifest.json"):',
+    '        sys.exit(1)',
+    'try:',
+    '    d = json.load(open(WORK + "/farm-manifest.json"))',
+    '    d.update({"farm": "v10.1", "modality": "voice", "jobId": ' + JSON.stringify(String(jobId)) + ', "gpus": _GPUS})',
+    '    json.dump(d, open(WORK + "/farm-manifest.json", "w"))',
+    '    if not d.get("outputs"): sys.exit(1)',
+    'except Exception:',
+    '    sys.exit(1)'
+  ].join('\n');
+  return {
+    modality: 'voice',
+    notebook: Object.assign({}, NB_META, {
+      cells: [
+        mdCell(headerMd({ jobId, modality: 'voice', title: 'AI Voiceover (Kokoro-82M Premade Voices · Apache-2.0)', models: ['Kokoro-82M'] })),
+        codeCell(parent)
+      ]
+    })
+  };
+}
+
+const BUILDERS = { image: buildImageNotebook, sfx: buildSfxNotebook, bgm: buildBgmNotebook, voice: buildVoiceNotebook };
 
 function buildKernel({ jobId, modality, shard, tasks, username }) {
   const fn = BUILDERS[modality];
-  if (!fn) throw new Error('unknown farm modality: ' + modality + ' (image | sfx | bgm — voice uses premade Kokoro on CPU)');
+  if (!fn) throw new Error('unknown farm modality: ' + modality + ' (image | sfx | bgm | voice)');
   const slug = ('rk-' + jobId + '-' + modality[0] + shard + '-' + taskHash(tasks))
     .toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
   const { notebook } = fn({ jobId, tasks });
@@ -649,7 +738,7 @@ function buildKernel({ jobId, modality, shard, tasks, username }) {
 }
 
 module.exports = {
-  buildKernel, buildImageNotebook, buildSfxNotebook, buildBgmNotebook,
+  buildKernel, buildImageNotebook, buildSfxNotebook, buildBgmNotebook, buildVoiceNotebook, buildVoiceRunnerSource,
   buildImageRunnerSource, buildSfxRunnerSource, buildBgmRunnerSource,
   taskHash
 };

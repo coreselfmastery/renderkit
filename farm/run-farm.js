@@ -153,6 +153,28 @@ function scanFarmTasks(job) {
     return tid;
   };
 
+  
+  const addVoice = ({ text, id, voice, speed, obj, key, kind, targetId }) => {
+    const tid = targetId || id || nextId('voice');
+    const v = String(voice || defaultVoice).trim() || 'af_heart';
+    const s = Number.isFinite(Number(speed)) ? Number(speed) : 1.0;
+    plan.voice.push({
+      id: tid,
+      text: String(text || '').slice(0, 1800),
+      voice: v,
+      speed: s,
+      model: 'kokoro'
+    });
+    if (obj) {
+      obj[key] = 'farm:' + tid;
+      if (obj.ref) delete obj.ref;
+      plan.targets.push({ modality: 'voice', id: tid, obj, key, kind, prompt: text });
+    }
+    plan.registry[tid] = { modality: 'voice' };
+    plan.usesFarm = true;
+    return tid;
+  };
+
   const addBgm = ({ prompt, id, seconds, seed, model, instrumental, bpm, lyrics, lang, obj, key, kind, targetId }) => {
     const tid = targetId || id || nextId('bgm');
     plan.bgm.push({
@@ -225,7 +247,12 @@ function scanFarmTasks(job) {
       const p = parseGenPrompt(tr.src);
       if (p) addBgm({ prompt: p, seconds: tr.seconds, seed: tr.seed, instrumental: tr.instrumental, bpm: tr.bpm, lyrics: tr.lyrics, obj: tr, key: 'src', kind: 'timeline' });
     } else if (tr.type === 'vo' && typeof tr.src === 'string') {
-      convertVoiceToPremade(tr, 'src', 'timeline', tr.src, tr.voice);
+      const c = parseCloneSrc(tr.src, tr.ref);
+      if (c && wantsFarm(tr.gen)) {
+        addVoice({ text: c.text, voice: tr.voice || defaultVoice, obj: tr, key: 'src', kind: 'timeline' });
+      } else {
+        convertVoiceToPremade(tr, 'src', 'timeline', tr.src, tr.voice);
+      }
     }
   });
 

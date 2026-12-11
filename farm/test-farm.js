@@ -51,7 +51,7 @@ t('catalog: all four modalities with permissive defaults & premade-only Kokoro v
 });
 
 t('catalog: every GPU default model fits a 16 GB T4 and is commercial-use OK', () => {
-  for (const mod of ['image', 'sfx', 'bgm']) {
+  for (const mod of ['image', 'sfx', 'bgm', 'voice']) {
     const m = CATALOG[mod][DEFAULT_MODEL[mod]];
     assert.ok(m.commercial === true, m.name + ' must be commercial-use');
     assert.ok(/16 GB|6 GB|4 GB|2 GB/.test(m.vram), m.name + ' vram spec: ' + m.vram);
@@ -142,16 +142,17 @@ t('parsePushedRef: extracts the real <owner>/<slug> from kaggle push output', ()
 const SAMPLE = {
   image: [{ id: 'fimg1', prompt: 'neon city "quotes" and \'apostrophes\' — plus ünïcode 😀', negative_prompt: 'blurry', w: 1920, h: 1080, count: 2, seed: 7, model: 'zimage-turbo' }],
   sfx: [{ id: 'fsfx1', prompt: 'thunder rumble', seconds: 8, seed: 7 }],
-  bgm: [{ id: 'fbgm1', prompt: 'dark synthwave retrowave', instrumental: true, seconds: 60, seed: 7 }]
+  bgm: [{ id: 'fbgm1', prompt: 'dark synthwave retrowave', instrumental: true, seconds: 60, seed: 7 }],
+  voice: [{ id: 'fvo1', prompt: 'Hello world', text: 'Hello world', voice: 'af_heart', speed: 1.0 }]
 };
 
 const kernels = {};
-for (const mod of ['image', 'sfx', 'bgm']) {
+for (const mod of ['image', 'sfx', 'bgm', 'voice']) {
   kernels[mod] = buildKernel({ jobId: 'testjob', modality: mod, shard: 0, tasks: SAMPLE[mod], username: 'tester' });
 }
 
 t('notebooks: GPU factories (image, sfx, bgm) produce valid .ipynb + metadata; voice rejected', () => {
-  for (const mod of ['image', 'sfx', 'bgm']) {
+  for (const mod of ['image', 'sfx', 'bgm', 'voice']) {
     const k = kernels[mod];
     assert.ok(k.ref.startsWith('tester/'), 'ref must be username/slug: ' + k.ref);
     assert.ok(k.ref.split('/')[1].length <= 50, 'slug too long');
@@ -172,11 +173,10 @@ t('notebooks: GPU factories (image, sfx, bgm) produce valid .ipynb + metadata; v
     assert.strictEqual(code.length, 1, 'exactly one code cell per farm notebook');
     assert.ok(typeof code[0].source === 'string' && code[0].source.length > 500, 'code source must be substantial');
   }
-  assert.throws(() => buildKernel({ jobId: 'vtest', modality: 'voice', shard: 0, tasks: [], username: 'tester' }), /unknown farm modality/);
-});
+  });
 
 t('notebooks: every generated cell is real python (ast.parse)', () => {
-  for (const mod of ['image', 'sfx', 'bgm']) {
+  for (const mod of ['image', 'sfx', 'bgm', 'voice']) {
     const nb = JSON.parse(kernels[mod].files['renderkit-farm.ipynb']);
     for (const c of nb.cells) if (c.cell_type === 'code') pyOk(c.source, mod);
   }
@@ -188,7 +188,7 @@ t('notebooks: embedded runner scripts are real python (ast.parse)', () => {
 });
 
 t('notebooks: TASKS embed round-trips through python json.loads', () => {
-  for (const mod of ['image', 'sfx', 'bgm']) {
+  for (const mod of ['image', 'sfx', 'bgm', 'voice']) {
     const nb = JSON.parse(kernels[mod].files['renderkit-farm.ipynb']);
     const src = nb.cells.filter((c) => c.cell_type === 'code')[0].source;
     const m = /TASKS = json\.loads\(r"""([\s\S]*?)"""\)/.exec(src);

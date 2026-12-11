@@ -84,6 +84,7 @@ const VOICE_MODELS = {
     repo: "hexgrad/Kokoro-82M",
     license: "Apache-2.0",
     commercial: true,
+    vram: "<2 GB CPU / GPU",
     where: "render runner (CPU, baked) — instant, zero GPU farm wait",
     why: "54+ premade neural voices across 9 languages, dual-voice blending, speed control, and multi-speaker dialogue. Runs baked on CPU with WhisperX word alignment — no voice cloning or Kaggle GPU wait."
   }
