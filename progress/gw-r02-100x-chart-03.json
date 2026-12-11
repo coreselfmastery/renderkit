@@ -1,9 +1,9 @@
 {
   "id": "gw-r02-100x-chart-03",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T13:21:42.149Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 44,
-  "seconds": 320
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T13:21:57.001Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 37,
+  "seconds": 335
 }
