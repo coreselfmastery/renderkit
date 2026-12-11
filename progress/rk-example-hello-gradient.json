@@ -1,8 +1,9 @@
 {
   "id": "rk-example-hello-gradient",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T10:29:49.954Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "seconds": 2
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T10:29:51.989Z",
+  "framesTotal": 180,
+  "note": "Chromium frame capture",
+  "seconds": 4
 }
