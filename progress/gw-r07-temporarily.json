@@ -1,9 +1,11 @@
 {
   "id": "gw-r07-temporarily",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T11:01:35.527Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 408,
-  "seconds": 17
+  "stage": "capture",
+  "percent": 24,
+  "updatedAt": "2026-12-11T11:02:14.872Z",
+  "framesDone": 137,
+  "framesTotal": 1020,
+  "minutesRendered": 0.13,
+  "etaSec": 178,
+  "seconds": 56
 }
