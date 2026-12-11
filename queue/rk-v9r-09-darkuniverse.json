@@ -57,9 +57,9 @@
         "end": 5.3,
         "kenburns": {
           "from": {
-            "zoom": 1.0,
-            "x": 0.0,
-            "y": 0.0
+            "zoom": 1,
+            "x": 0,
+            "y": 0
           },
           "to": {
             "zoom": 1.14,
@@ -82,9 +82,9 @@
             "y": -0.01
           },
           "to": {
-            "zoom": 1.0,
-            "x": 0.0,
-            "y": 0.0
+            "zoom": 1,
+            "x": 0,
+            "y": 0
           }
         },
         "fit": "cover",
@@ -97,9 +97,9 @@
         "end": 16,
         "kenburns": {
           "from": {
-            "zoom": 1.0,
-            "x": 0.0,
-            "y": 0.0
+            "zoom": 1,
+            "x": 0,
+            "y": 0
           },
           "to": {
             "zoom": 1.11,
@@ -156,7 +156,7 @@
         "type": "text",
         "text": "WE ARE THE EXCEPTION · NOT THE RULE",
         "kinetic": "glitchText",
-        "start": 11.0,
+        "start": 11,
         "end": 15.4,
         "stagger": 0.06,
         "style": {
@@ -242,5 +242,7 @@
   },
   "engine": {
     "workers": 2
-  }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-11T02:37:32.112Z"
 }
