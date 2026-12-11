@@ -1,9 +1,47 @@
 {
   "id": "gw-r08-what-backs-it",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:05:41.237Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:05:52.830Z",
   "note": "publishing public release",
   "etaSec": 8,
-  "seconds": 250
+  "seconds": 250,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/gw-r08-what-backs-it.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/gw-r08-what-backs-it.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/gw-r08-what-backs-it-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r08-what-backs-it",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 40,
+      "expectedSeconds": 40,
+      "durationDrift": 0,
+      "sizeBytes": 2690687,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1200,
+      "expectedFrames": 1200,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 40,
+      "audioDuration": 40,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 82.4,
+      "frozenPct": 17.9,
+      "maxStaticRunSec": 0.83,
+      "blackPct": 0,
+      "sampledFrames": 1200,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
