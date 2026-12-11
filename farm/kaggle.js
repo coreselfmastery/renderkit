@@ -144,40 +144,56 @@ function kaggle(args, opts = {}) {
 }
 
 /** Install the kaggle CLI if it is not already usable. Idempotent.
- *  v10: probes the `kaggle` entry-point AND the PATH-proof `python3 -m kaggle`
- *  module mode; pip warnings about HOME cache dirs no longer abort the install
- *  (exit code is what matters, and --no-cache-dir avoids the warning entirely). */
+ *  v10 ladder (each observed breaking on real runners, in order):
+ *   1. probe the `kaggle` entry-point and PATH-proof `python3 -m kaggle`
+ *   2. `python3 -m pip install --break-system-packages` — Debian/PEP 668
+ *      "externally-managed-environment" REFUSES plain system pip (this is
+ *      exactly what killed the farm on the Actions container)
+ *   3. plain `python3 -m pip install` (non-PEP668 images)
+ *   4. the pre-baked runner venv at /opt/rk-ai (Dockerfile.runner) — install
+ *      there and run /opt/rk-ai/bin/python -m kaggle
+ *  After each attempt both invocation modes are re-probed.
+ */
 async function ensureKaggle(log) {
+  const l = log || (() => {});
   const probe = async () => {
     let r = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
     if (r && r.ok) return true;
     _kaggleCmd = ['python3', '-m', 'kaggle'];
     r = await kaggle(['--version'], { timeout: 30000 }).catch(() => null);
-    if (r && r.ok) { return true; }
+    if (r && r.ok) return true;
     _kaggleCmd = ['kaggle'];
     return false;
   };
   if (await probe()) return true;
-  const l = log || (() => {});
-  l('farm: installing kaggle CLI (pip install kaggle --no-cache-dir)');
   const pipEnv = Object.assign({}, process.env, { PIP_CACHE_DIR: '/tmp/rk-pip-cache', PIP_DISABLE_PIP_VERSION_CHECK: '1' });
-  const inst = await new Promise((resolve) => {
-    execFile('python3', ['-m', 'pip', 'install', '--quiet', '--no-input', '--no-cache-dir', 'kaggle'], { timeout: 240000, maxBuffer: 16 * 1024 * 1024, env: pipEnv }, (error, stdout, stderr) => {
-      resolve({ ok: !error, stderr: String(stderr || ''), error: error ? String(error.message || error) : null });
+  const tryInstall = (cmd, args, timeout) => new Promise((resolve) => {
+    execFile(cmd, args.concat(['--quiet', '--no-input', '--no-cache-dir', 'kaggle']), { timeout: timeout || 240000, maxBuffer: 16 * 1024 * 1024, env: pipEnv }, (error, stdout, stderr) => {
+      resolve({ ok: !error, stderr: String(stderr || '') });
     });
   });
-  if (!inst.ok) {
-    const inst2 = await new Promise((resolve) => {
-      execFile('pip3', ['install', '--quiet', '--no-input', '--no-cache-dir', 'kaggle'], { timeout: 240000, maxBuffer: 16 * 1024 * 1024, env: pipEnv }, (error, stdout, stderr) => {
-        resolve({ ok: !error, stderr: String(stderr || ''), error: error ? String(error.message || error) : null });
-      });
-    });
-    if (!inst2.ok) {
-      l('farm: kaggle CLI install failed — ' + ((inst.stderr || inst.error || inst2.stderr || inst2.error || '').slice(0, 300)));
-      return false;
-    }
+  l('farm: installing kaggle CLI (pip ladder: --break-system-packages -> plain -> venv)');
+  let attempts = [
+    ['python3', ['-m', 'pip', 'install', '--break-system-packages']],
+    ['python3', ['-m', 'pip', 'install']]
+  ];
+  for (const [cmd, args] of attempts) {
+    const r = await tryInstall(cmd, args);
+    if (r.ok && await probe()) return true;
   }
-  return await probe();
+  // pre-baked runner venv (Dockerfile.runner installs the AI stack in /opt/rk-ai)
+  const RK_VENV_PY = '/opt/rk-ai/bin/python';
+  try {
+    if (fs.existsSync(RK_VENV_PY)) {
+      const r = await tryInstall(RK_VENV_PY, ['-m', 'pip', 'install']);
+      if (r.ok) {
+        let pv = await new Promise((resolve) => execFile(RK_VENV_PY, ['-m', 'kaggle', '--version'], { timeout: 30000 }, (e, so) => resolve(!e)));
+        if (pv) { _kaggleCmd = [RK_VENV_PY, '-m', 'kaggle']; return true; }
+      }
+    }
+  } catch (e) { /* venv missing — fall through */ }
+  l('farm: kaggle CLI install failed — all pip strategies rejected (PEP 668 system + no venv)');
+  return false;
 }
 
 /* --------------------------- username resolution --------------------------- */
