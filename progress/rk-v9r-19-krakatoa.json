@@ -1,7 +1,43 @@
 {
   "id": "rk-v9r-19-krakatoa",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48714888756",
-  "updatedAt": "2026-12-11T04:39:58.629Z"
+  "updatedAt": "2026-12-11T04:46:20.813Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/rk-v9r-19-krakatoa-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-19-krakatoa/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-19-krakatoa",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7037628,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
