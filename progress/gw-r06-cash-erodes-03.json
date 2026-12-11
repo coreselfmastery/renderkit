@@ -2,7 +2,7 @@
   "id": "gw-r06-cash-erodes-03",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T11:44:05.061Z",
+  "updatedAt": "2026-12-11T11:44:19.454Z",
   "note": "preflight: page errors — SyntaxError: missing ) after argument list",
   "etaSec": 0,
   "seconds": 38
