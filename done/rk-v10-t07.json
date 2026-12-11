@@ -1,0 +1,2190 @@
+{
+  "id": "rk-v10-t07",
+  "notes": "v10 batch · THE BLACK HOLE trap (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 13,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "THE BLACK HOLE trap"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 160,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 161,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 162,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 163,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 164,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "black holes, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 165,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "THE BLACK HOLE trap",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/kokoro-kokoro-af-heart-a-black-hole-is-not-a-hole-it-is-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A black hole is not a hole. It is an exit from the visible universe, a place where gravity won so completely that even light gave up. Stars many times heavier than the sun collapse into a point of infinite density, wrapped in an event horizon, the line where turning back becomes physically impossible. Fall in, and time itself stretches until the outside universe ages without you. The wildest part: at the center of most galaxies, including ours, sits a monster millions of suns heavy, calmly anchoring everything you see. You are orbiting one right now. Space is not empty. It is a machine.",
+        "__speechLang": "en",
+        "__duration": 37.549
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/kokoro-kokoro-af-heart-a-black-hole-is-not-a-hole-it-is-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A black hole is not a hole. It is an exit from the visible universe, a place where gravity won so completely that even light gave up. Stars many times heavier than the sun collapse into a point of infinite density, wrapped in an event horizon, the line where turning back becomes physically impossible. Fall in, and time itself stretches until the outside universe ages without you. The wildest part: at the center of most galaxies, including ours, sits a monster millions of suns heavy, calmly anchoring everything you see. You are orbiting one right now. Space is not empty. It is a machine.",
+        "__speechLang": "en",
+        "__duration": 37.549
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t07/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t07.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "A",
+      "start": 0.2,
+      "end": 0.32,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "black",
+      "start": 0.381,
+      "end": 0.661,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "hole",
+      "start": 0.701,
+      "end": 0.942,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.982,
+      "end": 1.163,
+      "score": 0.624,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 1.223,
+      "end": 1.404,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 1.444,
+      "end": 1.484,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "hole.",
+      "start": 1.544,
+      "end": 1.765,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 2.427,
+      "end": 2.487,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.547,
+      "end": 2.607,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 2.667,
+      "end": 2.707,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "exit",
+      "start": 2.868,
+      "end": 3.169,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 3.229,
+      "end": 3.349,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.369,
+      "end": 3.45,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "visible",
+      "start": 3.49,
+      "end": 3.811,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "universe,",
+      "start": 3.851,
+      "end": 4.352,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 4.774,
+      "end": 4.814,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 4.854,
+      "end": 5.115,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 5.155,
+      "end": 5.295,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "gravity",
+      "start": 5.355,
+      "end": 5.736,
+      "score": 0.966,
+      "emphasis": false
+    },
+    {
+      "word": "won",
+      "start": 5.756,
+      "end": 5.977,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "so",
+      "start": 6.037,
+      "end": 6.178,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "completely",
+      "start": 6.238,
+      "end": 6.779,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 6.799,
+      "end": 7.181,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "even",
+      "start": 7.321,
+      "end": 7.522,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "light",
+      "start": 7.582,
+      "end": 7.823,
+      "score": 0.722,
+      "emphasis": false
+    },
+    {
+      "word": "gave",
+      "start": 7.863,
+      "end": 8.063,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "up.",
+      "start": 8.184,
+      "end": 8.685,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "Stars",
+      "start": 8.665,
+      "end": 8.926,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "many",
+      "start": 8.966,
+      "end": 9.207,
+      "score": 0.711,
+      "emphasis": false
+    },
+    {
+      "word": "times",
+      "start": 9.267,
+      "end": 9.588,
+      "score": 0.636,
+      "emphasis": false
+    },
+    {
+      "word": "heavier",
+      "start": 9.628,
+      "end": 10.049,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 10.069,
+      "end": 10.21,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.25,
+      "end": 10.33,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "sun",
+      "start": 10.39,
+      "end": 10.611,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "collapse",
+      "start": 10.691,
+      "end": 11.112,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 11.173,
+      "end": 11.333,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 11.393,
+      "end": 11.433,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "point",
+      "start": 11.493,
+      "end": 11.754,
+      "score": 0.717,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.855,
+      "end": 11.895,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "infinite",
+      "start": 11.935,
+      "end": 12.396,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "density,",
+      "start": 12.436,
+      "end": 12.878,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "wrapped",
+      "start": 13.419,
+      "end": 13.74,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 13.861,
+      "end": 13.901,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 13.961,
+      "end": 14.001,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "event",
+      "start": 14.061,
+      "end": 14.342,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "horizon,",
+      "start": 14.382,
+      "end": 14.904,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 15.325,
+      "end": 15.405,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "line",
+      "start": 15.465,
+      "end": 15.766,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 15.846,
+      "end": 15.987,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "turning",
+      "start": 16.067,
+      "end": 16.348,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "back",
+      "start": 16.408,
+      "end": 16.649,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "becomes",
+      "start": 16.709,
+      "end": 17.07,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "physically",
+      "start": 17.191,
+      "end": 17.632,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "impossible.",
+      "start": 17.652,
+      "end": 19.377,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "Fall",
+      "start": 19.357,
+      "end": 19.518,
+      "score": 0.35,
+      "emphasis": false
+    },
+    {
+      "word": "in,",
+      "start": 19.538,
+      "end": 19.598,
+      "score": 0.508,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 19.98,
+      "end": 20.081,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "time",
+      "start": 20.141,
+      "end": 20.383,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "itself",
+      "start": 20.443,
+      "end": 20.724,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "stretches",
+      "start": 20.765,
+      "end": 21.287,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "until",
+      "start": 21.307,
+      "end": 21.79,
+      "score": 0.518,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 21.81,
+      "end": 21.891,
+      "score": 0.548,
+      "emphasis": false
+    },
+    {
+      "word": "outside",
+      "start": 22.011,
+      "end": 22.514,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "universe",
+      "start": 22.534,
+      "end": 23.037,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "ages",
+      "start": 23.157,
+      "end": 23.419,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "without",
+      "start": 23.499,
+      "end": 23.801,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "you.",
+      "start": 23.821,
+      "end": 24.404,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 24.384,
+      "end": 24.504,
+      "score": 0.166,
+      "emphasis": false
+    },
+    {
+      "word": "wildest",
+      "start": 24.524,
+      "end": 24.845,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "part:",
+      "start": 24.905,
+      "end": 25.185,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 25.646,
+      "end": 25.706,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 25.727,
+      "end": 25.807,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "center",
+      "start": 25.867,
+      "end": 26.167,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 26.207,
+      "end": 26.247,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 26.328,
+      "end": 26.508,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "galaxies,",
+      "start": 26.548,
+      "end": 27.189,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "including",
+      "start": 27.33,
+      "end": 27.71,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "ours,",
+      "start": 27.871,
+      "end": 28.151,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "sits",
+      "start": 28.512,
+      "end": 28.712,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 28.772,
+      "end": 28.812,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "monster",
+      "start": 28.872,
+      "end": 29.233,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "millions",
+      "start": 29.273,
+      "end": 29.634,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 29.674,
+      "end": 29.714,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "suns",
+      "start": 29.774,
+      "end": 30.015,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "heavy,",
+      "start": 30.095,
+      "end": 30.375,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "calmly",
+      "start": 30.736,
+      "end": 31.157,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "anchoring",
+      "start": 31.197,
+      "end": 31.698,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "everything",
+      "start": 31.718,
+      "end": 32.199,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 32.239,
+      "end": 32.359,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "see.",
+      "start": 32.419,
+      "end": 32.619,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 32.639,
+      "end": 33.221,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 33.281,
+      "end": 33.381,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "orbiting",
+      "start": 33.501,
+      "end": 33.842,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 33.882,
+      "end": 34.082,
+      "score": 0.717,
+      "emphasis": false
+    },
+    {
+      "word": "right",
+      "start": 34.142,
+      "end": 34.323,
+      "score": 0.678,
+      "emphasis": false
+    },
+    {
+      "word": "now.",
+      "start": 34.383,
+      "end": 34.523,
+      "score": 0.961,
+      "emphasis": true
+    },
+    {
+      "word": "Space",
+      "start": 35.264,
+      "end": 35.605,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 35.645,
+      "end": 35.805,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 35.865,
+      "end": 36.026,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "empty.",
+      "start": 36.146,
+      "end": 36.427,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 36.927,
+      "end": 36.988,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 37.048,
+      "end": 37.108,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 37.128,
+      "end": 37.168,
+      "score": 0.498,
+      "emphasis": false
+    },
+    {
+      "word": "machine.",
+      "start": 37.208,
+      "end": 37.769,
+      "score": 0.879,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.163,
+      "text": "A black hole is",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.2,
+          "end": 0.32,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "black",
+          "start": 0.381,
+          "end": 0.661,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "hole",
+          "start": 0.701,
+          "end": 0.942,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.982,
+          "end": 1.163,
+          "score": 0.624,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.223,
+      "end": 2.487,
+      "text": "not a hole. It",
+      "words": [
+        {
+          "word": "not",
+          "start": 1.223,
+          "end": 1.404,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 1.444,
+          "end": 1.484,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "hole.",
+          "start": 1.544,
+          "end": 1.765,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 2.427,
+          "end": 2.487,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.547,
+      "end": 3.349,
+      "text": "is an exit from",
+      "words": [
+        {
+          "word": "is",
+          "start": 2.547,
+          "end": 2.607,
+          "score": 0.755,
+          "emphasis": false
+        },
+        {
+          "word": "an",
+          "start": 2.667,
+          "end": 2.707,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "exit",
+          "start": 2.868,
+          "end": 3.169,
+          "score": 0.955,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 3.229,
+          "end": 3.349,
+          "score": 0.862,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.369,
+      "end": 4.814,
+      "text": "the visible universe, a",
+      "words": [
+        {
+          "word": "the",
+          "start": 3.369,
+          "end": 3.45,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "visible",
+          "start": 3.49,
+          "end": 3.811,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "universe,",
+          "start": 3.851,
+          "end": 4.352,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 4.774,
+          "end": 4.814,
+          "score": 0.996,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.854,
+      "end": 5.977,
+      "text": "place where gravity won",
+      "words": [
+        {
+          "word": "place",
+          "start": 4.854,
+          "end": 5.115,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "where",
+          "start": 5.155,
+          "end": 5.295,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "gravity",
+          "start": 5.355,
+          "end": 5.736,
+          "score": 0.966,
+          "emphasis": false
+        },
+        {
+          "word": "won",
+          "start": 5.756,
+          "end": 5.977,
+          "score": 0.791,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.037,
+      "end": 7.522,
+      "text": "so completely that even",
+      "words": [
+        {
+          "word": "so",
+          "start": 6.037,
+          "end": 6.178,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "completely",
+          "start": 6.238,
+          "end": 6.779,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 6.799,
+          "end": 7.181,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "even",
+          "start": 7.321,
+          "end": 7.522,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.582,
+      "end": 8.926,
+      "text": "light gave up. Stars",
+      "words": [
+        {
+          "word": "light",
+          "start": 7.582,
+          "end": 7.823,
+          "score": 0.722,
+          "emphasis": false
+        },
+        {
+          "word": "gave",
+          "start": 7.863,
+          "end": 8.063,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "up.",
+          "start": 8.184,
+          "end": 8.685,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "Stars",
+          "start": 8.665,
+          "end": 8.926,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.966,
+      "end": 10.21,
+      "text": "many times heavier than",
+      "words": [
+        {
+          "word": "many",
+          "start": 8.966,
+          "end": 9.207,
+          "score": 0.711,
+          "emphasis": false
+        },
+        {
+          "word": "times",
+          "start": 9.267,
+          "end": 9.588,
+          "score": 0.636,
+          "emphasis": false
+        },
+        {
+          "word": "heavier",
+          "start": 9.628,
+          "end": 10.049,
+          "score": 0.787,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 10.069,
+          "end": 10.21,
+          "score": 0.768,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.25,
+      "end": 11.333,
+      "text": "the sun collapse into",
+      "words": [
+        {
+          "word": "the",
+          "start": 10.25,
+          "end": 10.33,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "sun",
+          "start": 10.39,
+          "end": 10.611,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "collapse",
+          "start": 10.691,
+          "end": 11.112,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 11.173,
+          "end": 11.333,
+          "score": 0.989,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.393,
+      "end": 12.396,
+      "text": "a point of infinite",
+      "words": [
+        {
+          "word": "a",
+          "start": 11.393,
+          "end": 11.433,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "point",
+          "start": 11.493,
+          "end": 11.754,
+          "score": 0.717,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 11.855,
+          "end": 11.895,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "infinite",
+          "start": 11.935,
+          "end": 12.396,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.436,
+      "end": 14.001,
+      "text": "density, wrapped in an",
+      "words": [
+        {
+          "word": "density,",
+          "start": 12.436,
+          "end": 12.878,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "wrapped",
+          "start": 13.419,
+          "end": 13.74,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 13.861,
+          "end": 13.901,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "an",
+          "start": 13.961,
+          "end": 14.001,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.061,
+      "end": 15.766,
+      "text": "event horizon, the line",
+      "words": [
+        {
+          "word": "event",
+          "start": 14.061,
+          "end": 14.342,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "horizon,",
+          "start": 14.382,
+          "end": 14.904,
+          "score": 0.919,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 15.325,
+          "end": 15.405,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "line",
+          "start": 15.465,
+          "end": 15.766,
+          "score": 0.945,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.846,
+      "end": 17.07,
+      "text": "where turning back becomes",
+      "words": [
+        {
+          "word": "where",
+          "start": 15.846,
+          "end": 15.987,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "turning",
+          "start": 16.067,
+          "end": 16.348,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "back",
+          "start": 16.408,
+          "end": 16.649,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "becomes",
+          "start": 16.709,
+          "end": 17.07,
+          "score": 0.78,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.191,
+      "end": 19.598,
+      "text": "physically impossible. Fall in,",
+      "words": [
+        {
+          "word": "physically",
+          "start": 17.191,
+          "end": 17.632,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "impossible.",
+          "start": 17.652,
+          "end": 19.377,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "Fall",
+          "start": 19.357,
+          "end": 19.518,
+          "score": 0.35,
+          "emphasis": false
+        },
+        {
+          "word": "in,",
+          "start": 19.538,
+          "end": 19.598,
+          "score": 0.508,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.98,
+      "end": 21.287,
+      "text": "and time itself stretches",
+      "words": [
+        {
+          "word": "and",
+          "start": 19.98,
+          "end": 20.081,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "time",
+          "start": 20.141,
+          "end": 20.383,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "itself",
+          "start": 20.443,
+          "end": 20.724,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "stretches",
+          "start": 20.765,
+          "end": 21.287,
+          "score": 0.817,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.307,
+      "end": 23.037,
+      "text": "until the outside universe",
+      "words": [
+        {
+          "word": "until",
+          "start": 21.307,
+          "end": 21.79,
+          "score": 0.518,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 21.81,
+          "end": 21.891,
+          "score": 0.548,
+          "emphasis": false
+        },
+        {
+          "word": "outside",
+          "start": 22.011,
+          "end": 22.514,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "universe",
+          "start": 22.534,
+          "end": 23.037,
+          "score": 0.689,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.157,
+      "end": 24.504,
+      "text": "ages without you. The",
+      "words": [
+        {
+          "word": "ages",
+          "start": 23.157,
+          "end": 23.419,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "without",
+          "start": 23.499,
+          "end": 23.801,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "you.",
+          "start": 23.821,
+          "end": 24.404,
+          "score": 0.837,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 24.384,
+          "end": 24.504,
+          "score": 0.166,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.524,
+      "end": 25.807,
+      "text": "wildest part: at the",
+      "words": [
+        {
+          "word": "wildest",
+          "start": 24.524,
+          "end": 24.845,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "part:",
+          "start": 24.905,
+          "end": 25.185,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 25.646,
+          "end": 25.706,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 25.727,
+          "end": 25.807,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.867,
+      "end": 27.189,
+      "text": "center of most galaxies,",
+      "words": [
+        {
+          "word": "center",
+          "start": 25.867,
+          "end": 26.167,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 26.207,
+          "end": 26.247,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "most",
+          "start": 26.328,
+          "end": 26.508,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "galaxies,",
+          "start": 26.548,
+          "end": 27.189,
+          "score": 0.947,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.33,
+      "end": 28.812,
+      "text": "including ours, sits a",
+      "words": [
+        {
+          "word": "including",
+          "start": 27.33,
+          "end": 27.71,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "ours,",
+          "start": 27.871,
+          "end": 28.151,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "sits",
+          "start": 28.512,
+          "end": 28.712,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 28.772,
+          "end": 28.812,
+          "score": 0.993,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.872,
+      "end": 30.015,
+      "text": "monster millions of suns",
+      "words": [
+        {
+          "word": "monster",
+          "start": 28.872,
+          "end": 29.233,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "millions",
+          "start": 29.273,
+          "end": 29.634,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 29.674,
+          "end": 29.714,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "suns",
+          "start": 29.774,
+          "end": 30.015,
+          "score": 0.788,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.095,
+      "end": 32.199,
+      "text": "heavy, calmly anchoring everything",
+      "words": [
+        {
+          "word": "heavy,",
+          "start": 30.095,
+          "end": 30.375,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "calmly",
+          "start": 30.736,
+          "end": 31.157,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "anchoring",
+          "start": 31.197,
+          "end": 31.698,
+          "score": 0.774,
+          "emphasis": false
+        },
+        {
+          "word": "everything",
+          "start": 31.718,
+          "end": 32.199,
+          "score": 0.796,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.239,
+      "end": 33.381,
+      "text": "you see. You are",
+      "words": [
+        {
+          "word": "you",
+          "start": 32.239,
+          "end": 32.359,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "see.",
+          "start": 32.419,
+          "end": 32.619,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 32.639,
+          "end": 33.221,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 33.281,
+          "end": 33.381,
+          "score": 0.692,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.501,
+      "end": 34.523,
+      "text": "orbiting one right now.",
+      "words": [
+        {
+          "word": "orbiting",
+          "start": 33.501,
+          "end": 33.842,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 33.882,
+          "end": 34.082,
+          "score": 0.717,
+          "emphasis": false
+        },
+        {
+          "word": "right",
+          "start": 34.142,
+          "end": 34.323,
+          "score": 0.678,
+          "emphasis": false
+        },
+        {
+          "word": "now.",
+          "start": 34.383,
+          "end": 34.523,
+          "score": 0.961,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 35.264,
+      "end": 36.427,
+      "text": "Space is not empty.",
+      "words": [
+        {
+          "word": "Space",
+          "start": 35.264,
+          "end": 35.605,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 35.645,
+          "end": 35.805,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 35.865,
+          "end": 36.026,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "empty.",
+          "start": 36.146,
+          "end": 36.427,
+          "score": 0.856,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.927,
+      "end": 37.769,
+      "text": "It is a machine.",
+      "words": [
+        {
+          "word": "It",
+          "start": 36.927,
+          "end": 36.988,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 37.048,
+          "end": 37.108,
+          "score": 0.761,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 37.128,
+          "end": 37.168,
+          "score": 0.498,
+          "emphasis": false
+        },
+        {
+          "word": "machine.",
+          "start": 37.208,
+          "end": 37.769,
+          "score": 0.879,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 104,
+    "captionCount": 26,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 448921,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:28:00.710Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t07",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t07",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/rk-v10-t07.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/rk-v10-t07-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/rk-v10-t07.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t07/rk-v10-t07-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 22677543,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.6,
+      "frozenPct": 3,
+      "maxStaticRunSec": 1.77,
+      "blackPct": 0.2,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
