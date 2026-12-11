@@ -77,10 +77,20 @@ jobs:
               // "dubious ownership" and this needs no git at all.
               const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
               const files = [];
-              for (const c of (ev.commits || [])) {
+              // API-created commits may only populate head_commit, not commits[].
+              for (const c of [].concat(ev.head_commit ? [ev.head_commit] : [], ev.commits || [])) {
                 for (const f of [].concat(c.added || [], c.modified || [])) files.push(f);
               }
-              const target = files.filter((f) => /^previews\/.*\.json$/.test(f))[0];
+              let target = files.filter((f) => /^previews\/.*\.json$/.test(f))[0];
+              if (!target) {
+                // last resort: the request just written is the newest previews/*.json
+                try {
+                  const cand = fs.readdirSync("previews").filter((f) => f.endsWith(".json"))
+                    .map((f) => ({ f: "previews/" + f, t: fs.statSync("previews/" + f).mtimeMs }))
+                    .sort((a, b) => b.t - a.t);
+                  if (cand.length) target = cand[0].f;
+                } catch (e) {}
+              }
               if (target) {
                 try {
                   const req = JSON.parse(fs.readFileSync(target, "utf8"));
