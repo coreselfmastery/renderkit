@@ -1,11 +1,9 @@
 {
   "id": "gw-r05-volcker",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T11:05:46.010Z",
-  "framesDone": 1244,
-  "framesTotal": 1350,
-  "minutesRendered": 0.92,
-  "etaSec": 68,
-  "seconds": 272
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T11:06:07.932Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 40,
+  "seconds": 294
 }
