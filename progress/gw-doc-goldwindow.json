@@ -1,12 +1,12 @@
 {
   "id": "gw-doc-goldwindow",
   "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T13:20:47.724Z",
-  "framesDone": 8045,
+  "percent": 20,
+  "updatedAt": "2026-12-11T13:27:46.946Z",
+  "framesDone": 562,
   "framesTotal": 8730,
   "note": "chunk 1/2",
-  "minutesRendered": 0.92,
-  "etaSec": 485,
-  "seconds": 1940
+  "minutesRendered": 0.06,
+  "etaSec": 2729,
+  "seconds": 682
 }
