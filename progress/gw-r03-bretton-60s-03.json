@@ -1,9 +1,7 @@
 {
   "id": "gw-r03-bretton-60s-03",
-  "stage": "failed",
-  "percent": 100,
-  "updatedAt": "2026-12-11T11:44:11.119Z",
-  "note": "preflight: page errors — ctx.lineWidth is not a function",
-  "etaSec": 0,
-  "seconds": 27
+  "stage": "claimed",
+  "percent": 2,
+  "runId": "48790025290",
+  "updatedAt": "2026-12-11T13:14:37.052Z"
 }
