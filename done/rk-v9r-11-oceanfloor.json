@@ -1,0 +1,1134 @@
+{
+  "id": "rk-v9r-11-oceanfloor",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 1/20 — THE ABYSS · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "THE ABYSS"
+    }
+  },
+  "duration": 16,
+  "seed": 911,
+  "background": "#040b14",
+  "script": "Drop Mount Everest into the Mariana Trench, and its peak would still sit two kilometers below the waves. Almost eleven thousand meters down, the water pressure is over one thousand times stronger than at the surface. Most of this planet is a place no human has ever been.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "hadal trench underwater canyon walls plunging into blackness, deep ocean, volumetric light rays, vertical cinematic composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 210
+      },
+      {
+        "id": "broll2",
+        "prompt": "deep sea submersible with bright headlights exploring alien ocean floor terrain at extreme depth, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 211
+      },
+      {
+        "id": "broll3",
+        "prompt": "bioluminescent deep sea creatures glowing blue and violet in absolute blackness of the abyss, underwater photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 212
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "EVEREST WOULD STILL BE UNDERWATER",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "UNDERWATER"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#38bdf8",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "10,935 METERS DOWN · OVER 1,000 ATMOSPHERES",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#38bdf8",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "MOST OF EARTH · NEVER VISITED",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/kokoro-kokoro-af-heart-drop-mount-everest-into-the-mari-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Drop Mount Everest into the Mariana Trench, and its peak would still sit two kilometers below the waves. Almost eleven thousand meters down, the water pressure is over one thousand times stronger than at the surface. Most of this planet is a place no human has ever been.",
+        "__speechLang": "en",
+        "__duration": 16.235
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-11-oceanfloor/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#38bdf8"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-11-oceanfloor.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/hadal%20trench%20underwater%20canyon%20walls%20plunging%20into%20blackness%2C%20deep%20ocean%2C%20volumetric%20light%20rays%2C%20vertical%20cinematic%20composition?width=1080&height=1920&seed=210&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/deep%20sea%20submersible%20with%20bright%20headlights%20exploring%20alien%20ocean%20floor%20terrain%20at%20extreme%20depth%2C%20cinematic?width=1080&height=1920&seed=211&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/bioluminescent%20deep%20sea%20creatures%20glowing%20blue%20and%20violet%20in%20absolute%20blackness%20of%20the%20abyss%2C%20underwater%20photography?width=1080&height=1920&seed=212&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Drop",
+      "start": 0.5,
+      "end": 0.861,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "Mount",
+      "start": 1.081,
+      "end": 1.282,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "Everest",
+      "start": 1.402,
+      "end": 1.723,
+      "score": 0.687,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 1.763,
+      "end": 1.883,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.923,
+      "end": 1.983,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "Mariana",
+      "start": 2.023,
+      "end": 2.464,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "Trench,",
+      "start": 2.524,
+      "end": 2.845,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.286,
+      "end": 3.366,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 3.406,
+      "end": 3.506,
+      "score": 0.463,
+      "emphasis": false
+    },
+    {
+      "word": "peak",
+      "start": 3.607,
+      "end": 3.867,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "would",
+      "start": 3.927,
+      "end": 4.068,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 4.108,
+      "end": 4.348,
+      "score": 0.619,
+      "emphasis": false
+    },
+    {
+      "word": "sit",
+      "start": 4.428,
+      "end": 4.589,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "two",
+      "start": 4.609,
+      "end": 4.849,
+      "score": 0.71,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 4.93,
+      "end": 5.471,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "below",
+      "start": 5.571,
+      "end": 5.791,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.831,
+      "end": 5.892,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "waves.",
+      "start": 5.932,
+      "end": 6.313,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "Almost",
+      "start": 7.054,
+      "end": 7.395,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "eleven",
+      "start": 7.435,
+      "end": 7.856,
+      "score": 0.663,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 7.876,
+      "end": 8.297,
+      "score": 0.65,
+      "emphasis": false
+    },
+    {
+      "word": "meters",
+      "start": 8.357,
+      "end": 8.658,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "down,",
+      "start": 8.718,
+      "end": 9.018,
+      "score": 0.973,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.058,
+      "end": 9.499,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "water",
+      "start": 9.56,
+      "end": 9.82,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "pressure",
+      "start": 9.86,
+      "end": 10.221,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 10.241,
+      "end": 10.401,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "over",
+      "start": 10.482,
+      "end": 10.622,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 10.762,
+      "end": 10.862,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 10.922,
+      "end": 11.283,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "times",
+      "start": 11.343,
+      "end": 11.664,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "stronger",
+      "start": 11.744,
+      "end": 12.145,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 12.205,
+      "end": 12.305,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 12.366,
+      "end": 12.406,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.426,
+      "end": 12.506,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "surface.",
+      "start": 12.566,
+      "end": 13.508,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "Most",
+      "start": 13.488,
+      "end": 13.912,
+      "score": 0.591,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 13.952,
+      "end": 14.012,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 14.033,
+      "end": 14.174,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 14.234,
+      "end": 14.597,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.759,
+      "end": 14.819,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 14.88,
+      "end": 14.92,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 14.94,
+      "end": 15.182,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "no",
+      "start": 15.222,
+      "end": 15.565,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "human",
+      "start": 15.646,
+      "end": 15.948,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "has",
+      "start": 16.009,
+      "end": 16.13,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 16.231,
+      "end": 16.372,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "been.",
+      "start": 16.412,
+      "end": 16.755,
+      "score": 0.761,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.883,
+      "text": "Drop Mount Everest into",
+      "words": [
+        {
+          "word": "Drop",
+          "start": 0.5,
+          "end": 0.861,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "Mount",
+          "start": 1.081,
+          "end": 1.282,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "Everest",
+          "start": 1.402,
+          "end": 1.723,
+          "score": 0.687,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 1.763,
+          "end": 1.883,
+          "score": 0.972,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.923,
+      "end": 3.366,
+      "text": "the Mariana Trench, and",
+      "words": [
+        {
+          "word": "the",
+          "start": 1.923,
+          "end": 1.983,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "Mariana",
+          "start": 2.023,
+          "end": 2.464,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "Trench,",
+          "start": 2.524,
+          "end": 2.845,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.286,
+          "end": 3.366,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.406,
+      "end": 4.348,
+      "text": "its peak would still",
+      "words": [
+        {
+          "word": "its",
+          "start": 3.406,
+          "end": 3.506,
+          "score": 0.463,
+          "emphasis": false
+        },
+        {
+          "word": "peak",
+          "start": 3.607,
+          "end": 3.867,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "would",
+          "start": 3.927,
+          "end": 4.068,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 4.108,
+          "end": 4.348,
+          "score": 0.619,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.428,
+      "end": 5.791,
+      "text": "sit two kilometers below",
+      "words": [
+        {
+          "word": "sit",
+          "start": 4.428,
+          "end": 4.589,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "two",
+          "start": 4.609,
+          "end": 4.849,
+          "score": 0.71,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 4.93,
+          "end": 5.471,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "below",
+          "start": 5.571,
+          "end": 5.791,
+          "score": 0.872,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.831,
+      "end": 7.856,
+      "text": "the waves. Almost eleven",
+      "words": [
+        {
+          "word": "the",
+          "start": 5.831,
+          "end": 5.892,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "waves.",
+          "start": 5.932,
+          "end": 6.313,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "Almost",
+          "start": 7.054,
+          "end": 7.395,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "eleven",
+          "start": 7.435,
+          "end": 7.856,
+          "score": 0.663,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.876,
+      "end": 9.499,
+      "text": "thousand meters down, the",
+      "words": [
+        {
+          "word": "thousand",
+          "start": 7.876,
+          "end": 8.297,
+          "score": 0.65,
+          "emphasis": false
+        },
+        {
+          "word": "meters",
+          "start": 8.357,
+          "end": 8.658,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "down,",
+          "start": 8.718,
+          "end": 9.018,
+          "score": 0.973,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.058,
+          "end": 9.499,
+          "score": 0.794,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.56,
+      "end": 10.622,
+      "text": "water pressure is over",
+      "words": [
+        {
+          "word": "water",
+          "start": 9.56,
+          "end": 9.82,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "pressure",
+          "start": 9.86,
+          "end": 10.221,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 10.241,
+          "end": 10.401,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "over",
+          "start": 10.482,
+          "end": 10.622,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.762,
+      "end": 12.145,
+      "text": "one thousand times stronger",
+      "words": [
+        {
+          "word": "one",
+          "start": 10.762,
+          "end": 10.862,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 10.922,
+          "end": 11.283,
+          "score": 0.74,
+          "emphasis": false
+        },
+        {
+          "word": "times",
+          "start": 11.343,
+          "end": 11.664,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "stronger",
+          "start": 11.744,
+          "end": 12.145,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.205,
+      "end": 13.508,
+      "text": "than at the surface.",
+      "words": [
+        {
+          "word": "than",
+          "start": 12.205,
+          "end": 12.305,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 12.366,
+          "end": 12.406,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.426,
+          "end": 12.506,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "surface.",
+          "start": 12.566,
+          "end": 13.508,
+          "score": 0.86,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.488,
+      "end": 14.597,
+      "text": "Most of this planet",
+      "words": [
+        {
+          "word": "Most",
+          "start": 13.488,
+          "end": 13.912,
+          "score": 0.591,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 13.952,
+          "end": 14.012,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "this",
+          "start": 14.033,
+          "end": 14.174,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "planet",
+          "start": 14.234,
+          "end": 14.597,
+          "score": 0.748,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.759,
+      "end": 15.565,
+      "text": "is a place no",
+      "words": [
+        {
+          "word": "is",
+          "start": 14.759,
+          "end": 14.819,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 14.88,
+          "end": 14.92,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "place",
+          "start": 14.94,
+          "end": 15.182,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "no",
+          "start": 15.222,
+          "end": 15.565,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.646,
+      "end": 16.755,
+      "text": "human has ever been.",
+      "words": [
+        {
+          "word": "human",
+          "start": 15.646,
+          "end": 15.948,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "has",
+          "start": 16.009,
+          "end": 16.13,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "ever",
+          "start": 16.231,
+          "end": 16.372,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "been.",
+          "start": 16.412,
+          "end": 16.755,
+          "score": 0.761,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 48,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 232772,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:46:28.333Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-11-oceanfloor",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-11-oceanfloor",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/rk-v9r-11-oceanfloor.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/rk-v9r-11-oceanfloor-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/rk-v9r-11-oceanfloor.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/rk-v9r-11-oceanfloor-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-11-oceanfloor/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 6688230,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5.4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
