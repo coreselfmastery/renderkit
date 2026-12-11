@@ -1,9 +1,9 @@
 {
   "id": "gw-r07-temporarily-03",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T11:48:02.970Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 36,
-  "seconds": 261
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T11:48:17.229Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 31,
+  "seconds": 275
 }
