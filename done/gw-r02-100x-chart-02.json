@@ -1,0 +1,1549 @@
+{
+  "id": "gw-r02-100x-chart-02",
+  "createdAt": "2026-12-11T11:13:01.625Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "THE 100X CHART"
+    }
+  },
+  "duration": 38,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "In 1971, an ounce of gold cost thirty-five dollars — fixed by law. Then, one Sunday in August, Nixon suspended the dollar's convertibility to gold. Temporarily. Fifty-five years later, gold is about three thousand seven hundred dollars an ounce. That's more than one hundred times. Nothing about gold changed. What changed was what a dollar promises. In the same window, one 1971 dollar needs eight dollars thirty today to buy the same things. The chart isn't about gold. It's about the unit you measure everything with.",
+  "notes": "Ledger R2 — The 100x Chart · THE LEDGER (v2 — lifted layout clear of captions)",
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/kokoro-kokoro-af-heart-in-1971-an-ounce-of-gold-cost-th-0.wav",
+        "start": 0.8,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "In 1971, an ounce of gold cost thirty-five dollars — fixed by law. Then, one Sunday in August, Nixon suspended the dollar's convertibility to gold. Temporarily. Fifty-five years later, gold is about three thousand seven hundred dollars an ounce. That's more than one hundred times. Nothing about gold changed. What changed was what a dollar promises. In the same window, one 1971 dollar needs eight dollars thirty today to buy the same things. The chart isn't about gold. It's about the unit you measure everything with.",
+        "__speechLang": "en",
+        "__duration": 34.465
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.8,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-riser.wav",
+        "at": 4,
+        "volume": 0.45,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-sparkle.wav",
+        "at": 11.5,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-ding.wav",
+        "at": 12.8,
+        "volume": 0.5,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-whoosh.wav",
+        "at": 18,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-coin.wav",
+        "at": 28.5,
+        "volume": 0.55,
+        "__synth": "coin"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-downer.wav",
+        "at": 34,
+        "volume": 0.35,
+        "__synth": "downer"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/gw-r02-100x-chart-02/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-r02-100x-chart-02.json",
+  "words": [
+    {
+      "word": "In",
+      "start": 0.8,
+      "end": 0.94,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "1971,",
+      "start": 0.96,
+      "end": 1.261,
+      "score": 0.835,
+      "emphasis": true
+    },
+    {
+      "word": "an",
+      "start": 2.484,
+      "end": 2.544,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "ounce",
+      "start": 2.685,
+      "end": 2.885,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.925,
+      "end": 2.985,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 3.005,
+      "end": 3.306,
+      "score": 0.724,
+      "emphasis": false
+    },
+    {
+      "word": "cost",
+      "start": 3.386,
+      "end": 3.687,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "thirty-five",
+      "start": 3.767,
+      "end": 4.369,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 4.429,
+      "end": 4.81,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 4.83,
+      "end": 5.09,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "fixed",
+      "start": 5.111,
+      "end": 5.371,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 5.451,
+      "end": 5.572,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "law.",
+      "start": 5.612,
+      "end": 5.973,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "Then,",
+      "start": 6.614,
+      "end": 6.835,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 6.895,
+      "end": 7.396,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "Sunday",
+      "start": 7.476,
+      "end": 7.797,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 7.857,
+      "end": 7.917,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "August,",
+      "start": 8.018,
+      "end": 8.338,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "Nixon",
+      "start": 8.699,
+      "end": 9.1,
+      "score": 0.843,
+      "emphasis": false
+    },
+    {
+      "word": "suspended",
+      "start": 9.16,
+      "end": 9.622,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.662,
+      "end": 9.742,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "dollar's",
+      "start": 9.782,
+      "end": 10.143,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "convertibility",
+      "start": 10.203,
+      "end": 10.965,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 11.025,
+      "end": 11.085,
+      "score": 0.51,
+      "emphasis": false
+    },
+    {
+      "word": "gold.",
+      "start": 11.105,
+      "end": 11.205,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "Temporarily.",
+      "start": 11.225,
+      "end": 11.466,
+      "score": 0.116,
+      "emphasis": false
+    },
+    {
+      "word": "Fifty-five",
+      "start": 11.446,
+      "end": 13.833,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 13.893,
+      "end": 14.093,
+      "score": 0.603,
+      "emphasis": false
+    },
+    {
+      "word": "later,",
+      "start": 14.154,
+      "end": 14.414,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 14.454,
+      "end": 15.096,
+      "score": 0.652,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 15.176,
+      "end": 15.237,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 15.277,
+      "end": 15.477,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 15.557,
+      "end": 15.798,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 15.858,
+      "end": 16.179,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "seven",
+      "start": 16.239,
+      "end": 16.48,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 16.54,
+      "end": 16.741,
+      "score": 0.788,
+      "emphasis": true
+    },
+    {
+      "word": "dollars",
+      "start": 16.781,
+      "end": 17.122,
+      "score": 0.789,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 17.182,
+      "end": 17.242,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "ounce.",
+      "start": 17.322,
+      "end": 17.824,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "That's",
+      "start": 17.844,
+      "end": 18.064,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 18.125,
+      "end": 18.285,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 18.345,
+      "end": 18.466,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 18.486,
+      "end": 18.706,
+      "score": 0.571,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 18.806,
+      "end": 19.087,
+      "score": 0.61,
+      "emphasis": true
+    },
+    {
+      "word": "times.",
+      "start": 19.147,
+      "end": 19.569,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "Nothing",
+      "start": 20.07,
+      "end": 20.391,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 20.451,
+      "end": 20.652,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 20.712,
+      "end": 20.973,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "changed.",
+      "start": 21.073,
+      "end": 21.474,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "What",
+      "start": 22.035,
+      "end": 22.176,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "changed",
+      "start": 22.256,
+      "end": 22.657,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 22.737,
+      "end": 22.878,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 22.938,
+      "end": 23.058,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 23.098,
+      "end": 23.138,
+      "score": 0.671,
+      "emphasis": false
+    },
+    {
+      "word": "dollar",
+      "start": 23.179,
+      "end": 23.479,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "promises.",
+      "start": 23.52,
+      "end": 24.041,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "In",
+      "start": 24.021,
+      "end": 24.804,
+      "score": 0.677,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.824,
+      "end": 24.925,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 24.985,
+      "end": 25.206,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "window,",
+      "start": 25.226,
+      "end": 25.647,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 26.109,
+      "end": 26.189,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "1971",
+      "start": 26.21,
+      "end": 26.571,
+      "score": 0.817,
+      "emphasis": true
+    },
+    {
+      "word": "dollar",
+      "start": 26.691,
+      "end": 27.796,
+      "score": 0.519,
+      "emphasis": false
+    },
+    {
+      "word": "needs",
+      "start": 27.876,
+      "end": 28.097,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "eight",
+      "start": 28.137,
+      "end": 28.438,
+      "score": 0.557,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 28.499,
+      "end": 28.84,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "thirty",
+      "start": 28.88,
+      "end": 29.181,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "today",
+      "start": 29.241,
+      "end": 29.543,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 29.643,
+      "end": 29.763,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "buy",
+      "start": 29.864,
+      "end": 30.045,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 30.085,
+      "end": 30.185,
+      "score": 0.654,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 30.225,
+      "end": 30.446,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "things.",
+      "start": 30.506,
+      "end": 30.828,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 31.47,
+      "end": 31.55,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "chart",
+      "start": 31.611,
+      "end": 31.872,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "isn't",
+      "start": 31.992,
+      "end": 32.153,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 32.193,
+      "end": 32.374,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "gold.",
+      "start": 32.434,
+      "end": 32.735,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "It's",
+      "start": 33.237,
+      "end": 33.337,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 33.378,
+      "end": 33.538,
+      "score": 0.963,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 33.558,
+      "end": 33.639,
+      "score": 0.684,
+      "emphasis": false
+    },
+    {
+      "word": "unit",
+      "start": 33.719,
+      "end": 33.92,
+      "score": 0.733,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 33.96,
+      "end": 34.06,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "measure",
+      "start": 34.1,
+      "end": 34.382,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "everything",
+      "start": 34.542,
+      "end": 34.904,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "with.",
+      "start": 34.964,
+      "end": 35.285,
+      "score": 0.723,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 2.885,
+      "text": "In 1971, an ounce",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.8,
+          "end": 0.94,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "1971,",
+          "start": 0.96,
+          "end": 1.261,
+          "score": 0.835,
+          "emphasis": true
+        },
+        {
+          "word": "an",
+          "start": 2.484,
+          "end": 2.544,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "ounce",
+          "start": 2.685,
+          "end": 2.885,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.925,
+      "end": 4.369,
+      "text": "of gold cost thirty-five",
+      "words": [
+        {
+          "word": "of",
+          "start": 2.925,
+          "end": 2.985,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 3.005,
+          "end": 3.306,
+          "score": 0.724,
+          "emphasis": false
+        },
+        {
+          "word": "cost",
+          "start": 3.386,
+          "end": 3.687,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "thirty-five",
+          "start": 3.767,
+          "end": 4.369,
+          "score": 0.81,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.429,
+      "end": 5.572,
+      "text": "dollars — fixed by",
+      "words": [
+        {
+          "word": "dollars",
+          "start": 4.429,
+          "end": 4.81,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 4.83,
+          "end": 5.09,
+          "score": 0.923,
+          "emphasis": false
+        },
+        {
+          "word": "fixed",
+          "start": 5.111,
+          "end": 5.371,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 5.451,
+          "end": 5.572,
+          "score": 0.788,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.612,
+      "end": 7.797,
+      "text": "law. Then, one Sunday",
+      "words": [
+        {
+          "word": "law.",
+          "start": 5.612,
+          "end": 5.973,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "Then,",
+          "start": 6.614,
+          "end": 6.835,
+          "score": 0.979,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 6.895,
+          "end": 7.396,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "Sunday",
+          "start": 7.476,
+          "end": 7.797,
+          "score": 0.959,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.857,
+      "end": 9.622,
+      "text": "in August, Nixon suspended",
+      "words": [
+        {
+          "word": "in",
+          "start": 7.857,
+          "end": 7.917,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "August,",
+          "start": 8.018,
+          "end": 8.338,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "Nixon",
+          "start": 8.699,
+          "end": 9.1,
+          "score": 0.843,
+          "emphasis": false
+        },
+        {
+          "word": "suspended",
+          "start": 9.16,
+          "end": 9.622,
+          "score": 0.826,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.662,
+      "end": 11.085,
+      "text": "the dollar's convertibility to",
+      "words": [
+        {
+          "word": "the",
+          "start": 9.662,
+          "end": 9.742,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "dollar's",
+          "start": 9.782,
+          "end": 10.143,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "convertibility",
+          "start": 10.203,
+          "end": 10.965,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 11.025,
+          "end": 11.085,
+          "score": 0.51,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.105,
+      "end": 14.093,
+      "text": "gold. Temporarily. Fifty-five years",
+      "words": [
+        {
+          "word": "gold.",
+          "start": 11.105,
+          "end": 11.205,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "Temporarily.",
+          "start": 11.225,
+          "end": 11.466,
+          "score": 0.116,
+          "emphasis": false
+        },
+        {
+          "word": "Fifty-five",
+          "start": 11.446,
+          "end": 13.833,
+          "score": 0.738,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 13.893,
+          "end": 14.093,
+          "score": 0.603,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.154,
+      "end": 15.477,
+      "text": "later, gold is about",
+      "words": [
+        {
+          "word": "later,",
+          "start": 14.154,
+          "end": 14.414,
+          "score": 0.765,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 14.454,
+          "end": 15.096,
+          "score": 0.652,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 15.176,
+          "end": 15.237,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 15.277,
+          "end": 15.477,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.557,
+      "end": 16.741,
+      "text": "three thousand seven hundred",
+      "words": [
+        {
+          "word": "three",
+          "start": 15.557,
+          "end": 15.798,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 15.858,
+          "end": 16.179,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "seven",
+          "start": 16.239,
+          "end": 16.48,
+          "score": 0.909,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 16.54,
+          "end": 16.741,
+          "score": 0.788,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 16.781,
+      "end": 18.064,
+      "text": "dollars an ounce. That's",
+      "words": [
+        {
+          "word": "dollars",
+          "start": 16.781,
+          "end": 17.122,
+          "score": 0.789,
+          "emphasis": false
+        },
+        {
+          "word": "an",
+          "start": 17.182,
+          "end": 17.242,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "ounce.",
+          "start": 17.322,
+          "end": 17.824,
+          "score": 0.921,
+          "emphasis": false
+        },
+        {
+          "word": "That's",
+          "start": 17.844,
+          "end": 18.064,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.125,
+      "end": 19.087,
+      "text": "more than one hundred",
+      "words": [
+        {
+          "word": "more",
+          "start": 18.125,
+          "end": 18.285,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 18.345,
+          "end": 18.466,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 18.486,
+          "end": 18.706,
+          "score": 0.571,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 18.806,
+          "end": 19.087,
+          "score": 0.61,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 19.147,
+      "end": 20.973,
+      "text": "times. Nothing about gold",
+      "words": [
+        {
+          "word": "times.",
+          "start": 19.147,
+          "end": 19.569,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "Nothing",
+          "start": 20.07,
+          "end": 20.391,
+          "score": 0.808,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 20.451,
+          "end": 20.652,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 20.712,
+          "end": 20.973,
+          "score": 0.857,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.073,
+      "end": 22.878,
+      "text": "changed. What changed was",
+      "words": [
+        {
+          "word": "changed.",
+          "start": 21.073,
+          "end": 21.474,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "What",
+          "start": 22.035,
+          "end": 22.176,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "changed",
+          "start": 22.256,
+          "end": 22.657,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 22.737,
+          "end": 22.878,
+          "score": 0.747,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.938,
+      "end": 24.041,
+      "text": "what a dollar promises.",
+      "words": [
+        {
+          "word": "what",
+          "start": 22.938,
+          "end": 23.058,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 23.098,
+          "end": 23.138,
+          "score": 0.671,
+          "emphasis": false
+        },
+        {
+          "word": "dollar",
+          "start": 23.179,
+          "end": 23.479,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "promises.",
+          "start": 23.52,
+          "end": 24.041,
+          "score": 0.748,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.021,
+      "end": 25.647,
+      "text": "In the same window,",
+      "words": [
+        {
+          "word": "In",
+          "start": 24.021,
+          "end": 24.804,
+          "score": 0.677,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 24.824,
+          "end": 24.925,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 24.985,
+          "end": 25.206,
+          "score": 0.793,
+          "emphasis": false
+        },
+        {
+          "word": "window,",
+          "start": 25.226,
+          "end": 25.647,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.109,
+      "end": 28.097,
+      "text": "one 1971 dollar needs",
+      "words": [
+        {
+          "word": "one",
+          "start": 26.109,
+          "end": 26.189,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "1971",
+          "start": 26.21,
+          "end": 26.571,
+          "score": 0.817,
+          "emphasis": true
+        },
+        {
+          "word": "dollar",
+          "start": 26.691,
+          "end": 27.796,
+          "score": 0.519,
+          "emphasis": false
+        },
+        {
+          "word": "needs",
+          "start": 27.876,
+          "end": 28.097,
+          "score": 0.718,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.137,
+      "end": 29.543,
+      "text": "eight dollars thirty today",
+      "words": [
+        {
+          "word": "eight",
+          "start": 28.137,
+          "end": 28.438,
+          "score": 0.557,
+          "emphasis": false
+        },
+        {
+          "word": "dollars",
+          "start": 28.499,
+          "end": 28.84,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "thirty",
+          "start": 28.88,
+          "end": 29.181,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "today",
+          "start": 29.241,
+          "end": 29.543,
+          "score": 0.897,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.643,
+      "end": 30.446,
+      "text": "to buy the same",
+      "words": [
+        {
+          "word": "to",
+          "start": 29.643,
+          "end": 29.763,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "buy",
+          "start": 29.864,
+          "end": 30.045,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 30.085,
+          "end": 30.185,
+          "score": 0.654,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 30.225,
+          "end": 30.446,
+          "score": 0.804,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.506,
+      "end": 32.153,
+      "text": "things. The chart isn't",
+      "words": [
+        {
+          "word": "things.",
+          "start": 30.506,
+          "end": 30.828,
+          "score": 0.885,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 31.47,
+          "end": 31.55,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "chart",
+          "start": 31.611,
+          "end": 31.872,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "isn't",
+          "start": 31.992,
+          "end": 32.153,
+          "score": 0.875,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.193,
+      "end": 33.538,
+      "text": "about gold. It's about",
+      "words": [
+        {
+          "word": "about",
+          "start": 32.193,
+          "end": 32.374,
+          "score": 0.98,
+          "emphasis": false
+        },
+        {
+          "word": "gold.",
+          "start": 32.434,
+          "end": 32.735,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "It's",
+          "start": 33.237,
+          "end": 33.337,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 33.378,
+          "end": 33.538,
+          "score": 0.963,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.558,
+      "end": 34.382,
+      "text": "the unit you measure",
+      "words": [
+        {
+          "word": "the",
+          "start": 33.558,
+          "end": 33.639,
+          "score": 0.684,
+          "emphasis": false
+        },
+        {
+          "word": "unit",
+          "start": 33.719,
+          "end": 33.92,
+          "score": 0.733,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 33.96,
+          "end": 34.06,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "measure",
+          "start": 34.1,
+          "end": 34.382,
+          "score": 0.746,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.542,
+      "end": 35.285,
+      "text": "everything with.",
+      "words": [
+        {
+          "word": "everything",
+          "start": 34.542,
+          "end": 34.904,
+          "score": 0.787,
+          "emphasis": false
+        },
+        {
+          "word": "with.",
+          "start": 34.964,
+          "end": 35.285,
+          "score": 0.723,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 86,
+    "captionCount": 22,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 9455,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:18:26.752Z",
+  "runId": 48770997009,
+  "release": {
+    "tag": "rk-gw-r02-100x-chart-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r02-100x-chart-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/gw-r02-100x-chart-02-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r02-100x-chart-02/neon-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 38,
+      "expectedSeconds": 38,
+      "durationDrift": 0,
+      "sizeBytes": 2755653,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1140,
+      "expectedFrames": 1140,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 38,
+      "audioDuration": 38,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 79.1,
+      "frozenPct": 15.8,
+      "maxStaticRunSec": 2.2,
+      "blackPct": 0,
+      "sampledFrames": 1140,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
