@@ -1,9 +1,9 @@
 {
   "id": "gw-r06-cash-erodes",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T13:22:51.684Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 39,
-  "seconds": 288
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T13:23:05.944Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 34,
+  "seconds": 302
 }
