@@ -1,0 +1,1183 @@
+{
+  "id": "rk-v9r-22-baikal",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 12/20 — BLUE VAULT · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "BLUE VAULT"
+    }
+  },
+  "duration": 16,
+  "seed": 922,
+  "background": "#040a10",
+  "script": "Lake Baikal in Siberia holds one fifth of all the unfrozen fresh water on Earth — more than all the Great Lakes combined. At over sixteen hundred meters, it is also the deepest lake in the world. A quarter of the planet's clean water, sitting in one crack in the land.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "frozen lake baikal with translucent turquoise ice and deep fissures, winter photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 320
+      },
+      {
+        "id": "broll2",
+        "prompt": "siberian lake surrounded by snowy mountains at sunrise with mirror reflection, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 321
+      },
+      {
+        "id": "broll3",
+        "prompt": "crystal clear deep blue water with light rays seen from beneath the surface, serene underwater photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 322
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "A FIFTH OF EARTH'S WATER · ONE LAKE",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "ONE LAKE"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#67e8f9",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "1,642 M DEEP · THE WORLD RECORD",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#67e8f9",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE DEEPEST LAKE ON EARTH",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/kokoro-kokoro-am-adam-lake-baikal-in-siberia-holds-one--0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_adam",
+        "__script": "Lake Baikal in Siberia holds one fifth of all the unfrozen fresh water on Earth — more than all the Great Lakes combined. At over sixteen hundred meters, it is also the deepest lake in the world. A quarter of the planet's clean water, sitting in one crack in the land.",
+        "__speechLang": "en",
+        "__duration": 15.573
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-22-baikal/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#67e8f9"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-22-baikal.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/frozen%20lake%20baikal%20with%20translucent%20turquoise%20ice%20and%20deep%20fissures%2C%20winter%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=320&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/siberian%20lake%20surrounded%20by%20snowy%20mountains%20at%20sunrise%20with%20mirror%20reflection%2C%20cinematic?width=1080&height=1920&seed=321&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/crystal%20clear%20deep%20blue%20water%20with%20light%20rays%20seen%20from%20beneath%20the%20surface%2C%20serene%20underwater%20photography?width=1080&height=1920&seed=322&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Lake",
+      "start": 0.5,
+      "end": 0.701,
+      "score": 0.686,
+      "emphasis": false
+    },
+    {
+      "word": "Baikal",
+      "start": 0.761,
+      "end": 1.082,
+      "score": 0.594,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.122,
+      "end": 1.202,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "Siberia",
+      "start": 1.242,
+      "end": 1.844,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "holds",
+      "start": 1.904,
+      "end": 2.145,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 2.185,
+      "end": 2.426,
+      "score": 0.596,
+      "emphasis": false
+    },
+    {
+      "word": "fifth",
+      "start": 2.526,
+      "end": 2.767,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.827,
+      "end": 2.867,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 2.947,
+      "end": 3.048,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.088,
+      "end": 3.188,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "unfrozen",
+      "start": 3.288,
+      "end": 3.87,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "fresh",
+      "start": 3.95,
+      "end": 4.191,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "water",
+      "start": 4.251,
+      "end": 4.512,
+      "score": 0.655,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 4.592,
+      "end": 4.652,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 4.693,
+      "end": 4.953,
+      "score": 0.655,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 4.973,
+      "end": 5.013,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 5.435,
+      "end": 5.615,
+      "score": 0.722,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 5.655,
+      "end": 5.756,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 5.816,
+      "end": 5.936,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.956,
+      "end": 6.037,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "Great",
+      "start": 6.097,
+      "end": 6.317,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "Lakes",
+      "start": 6.398,
+      "end": 6.638,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "combined.",
+      "start": 6.739,
+      "end": 7.28,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "At",
+      "start": 8.002,
+      "end": 8.063,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "over",
+      "start": 8.103,
+      "end": 8.263,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "sixteen",
+      "start": 8.343,
+      "end": 8.725,
+      "score": 0.948,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 8.805,
+      "end": 9.066,
+      "score": 0.937,
+      "emphasis": true
+    },
+    {
+      "word": "meters,",
+      "start": 9.146,
+      "end": 9.487,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 9.888,
+      "end": 9.948,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 10.008,
+      "end": 10.069,
+      "score": 0.759,
+      "emphasis": false
+    },
+    {
+      "word": "also",
+      "start": 10.149,
+      "end": 10.45,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.47,
+      "end": 10.61,
+      "score": 0.577,
+      "emphasis": false
+    },
+    {
+      "word": "deepest",
+      "start": 10.67,
+      "end": 11.011,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "lake",
+      "start": 11.072,
+      "end": 11.232,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 11.272,
+      "end": 11.312,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.352,
+      "end": 11.433,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "world.",
+      "start": 11.473,
+      "end": 11.894,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 11.874,
+      "end": 12.459,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "quarter",
+      "start": 12.48,
+      "end": 12.722,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 12.762,
+      "end": 12.803,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.843,
+      "end": 12.904,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "planet's",
+      "start": 12.964,
+      "end": 13.328,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "clean",
+      "start": 13.428,
+      "end": 13.671,
+      "score": 0.622,
+      "emphasis": false
+    },
+    {
+      "word": "water,",
+      "start": 13.751,
+      "end": 14.095,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "sitting",
+      "start": 14.377,
+      "end": 14.62,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 14.66,
+      "end": 14.72,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 14.761,
+      "end": 14.963,
+      "score": 0.561,
+      "emphasis": false
+    },
+    {
+      "word": "crack",
+      "start": 15.064,
+      "end": 15.366,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 15.427,
+      "end": 15.488,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 15.528,
+      "end": 15.588,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "land.",
+      "start": 15.649,
+      "end": 16.093,
+      "score": 0.879,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.844,
+      "text": "Lake Baikal in Siberia",
+      "words": [
+        {
+          "word": "Lake",
+          "start": 0.5,
+          "end": 0.701,
+          "score": 0.686,
+          "emphasis": false
+        },
+        {
+          "word": "Baikal",
+          "start": 0.761,
+          "end": 1.082,
+          "score": 0.594,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 1.122,
+          "end": 1.202,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "Siberia",
+          "start": 1.242,
+          "end": 1.844,
+          "score": 0.803,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.904,
+      "end": 2.867,
+      "text": "holds one fifth of",
+      "words": [
+        {
+          "word": "holds",
+          "start": 1.904,
+          "end": 2.145,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 2.185,
+          "end": 2.426,
+          "score": 0.596,
+          "emphasis": false
+        },
+        {
+          "word": "fifth",
+          "start": 2.526,
+          "end": 2.767,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.827,
+          "end": 2.867,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.947,
+      "end": 4.191,
+      "text": "all the unfrozen fresh",
+      "words": [
+        {
+          "word": "all",
+          "start": 2.947,
+          "end": 3.048,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.088,
+          "end": 3.188,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "unfrozen",
+          "start": 3.288,
+          "end": 3.87,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "fresh",
+          "start": 3.95,
+          "end": 4.191,
+          "score": 0.809,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.251,
+      "end": 5.013,
+      "text": "water on Earth —",
+      "words": [
+        {
+          "word": "water",
+          "start": 4.251,
+          "end": 4.512,
+          "score": 0.655,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 4.592,
+          "end": 4.652,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 4.693,
+          "end": 4.953,
+          "score": 0.655,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 4.973,
+          "end": 5.013,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.435,
+      "end": 6.037,
+      "text": "more than all the",
+      "words": [
+        {
+          "word": "more",
+          "start": 5.435,
+          "end": 5.615,
+          "score": 0.722,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 5.655,
+          "end": 5.756,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "all",
+          "start": 5.816,
+          "end": 5.936,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 5.956,
+          "end": 6.037,
+          "score": 0.826,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.097,
+      "end": 8.063,
+      "text": "Great Lakes combined. At",
+      "words": [
+        {
+          "word": "Great",
+          "start": 6.097,
+          "end": 6.317,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "Lakes",
+          "start": 6.398,
+          "end": 6.638,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "combined.",
+          "start": 6.739,
+          "end": 7.28,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "At",
+          "start": 8.002,
+          "end": 8.063,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.103,
+      "end": 9.487,
+      "text": "over sixteen hundred meters,",
+      "words": [
+        {
+          "word": "over",
+          "start": 8.103,
+          "end": 8.263,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "sixteen",
+          "start": 8.343,
+          "end": 8.725,
+          "score": 0.948,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 8.805,
+          "end": 9.066,
+          "score": 0.937,
+          "emphasis": true
+        },
+        {
+          "word": "meters,",
+          "start": 9.146,
+          "end": 9.487,
+          "score": 0.915,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.888,
+      "end": 10.61,
+      "text": "it is also the",
+      "words": [
+        {
+          "word": "it",
+          "start": 9.888,
+          "end": 9.948,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 10.008,
+          "end": 10.069,
+          "score": 0.759,
+          "emphasis": false
+        },
+        {
+          "word": "also",
+          "start": 10.149,
+          "end": 10.45,
+          "score": 0.729,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.47,
+          "end": 10.61,
+          "score": 0.577,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.67,
+      "end": 11.433,
+      "text": "deepest lake in the",
+      "words": [
+        {
+          "word": "deepest",
+          "start": 10.67,
+          "end": 11.011,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "lake",
+          "start": 11.072,
+          "end": 11.232,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 11.272,
+          "end": 11.312,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 11.352,
+          "end": 11.433,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.473,
+      "end": 12.803,
+      "text": "world. A quarter of",
+      "words": [
+        {
+          "word": "world.",
+          "start": 11.473,
+          "end": 11.894,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "A",
+          "start": 11.874,
+          "end": 12.459,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "quarter",
+          "start": 12.48,
+          "end": 12.722,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 12.762,
+          "end": 12.803,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.843,
+      "end": 14.095,
+      "text": "the planet's clean water,",
+      "words": [
+        {
+          "word": "the",
+          "start": 12.843,
+          "end": 12.904,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "planet's",
+          "start": 12.964,
+          "end": 13.328,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "clean",
+          "start": 13.428,
+          "end": 13.671,
+          "score": 0.622,
+          "emphasis": false
+        },
+        {
+          "word": "water,",
+          "start": 13.751,
+          "end": 14.095,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.377,
+      "end": 15.366,
+      "text": "sitting in one crack",
+      "words": [
+        {
+          "word": "sitting",
+          "start": 14.377,
+          "end": 14.62,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 14.66,
+          "end": 14.72,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 14.761,
+          "end": 14.963,
+          "score": 0.561,
+          "emphasis": false
+        },
+        {
+          "word": "crack",
+          "start": 15.064,
+          "end": 15.366,
+          "score": 0.958,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.427,
+      "end": 16.093,
+      "text": "in the land.",
+      "words": [
+        {
+          "word": "in",
+          "start": 15.427,
+          "end": 15.488,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 15.528,
+          "end": 15.588,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "land.",
+          "start": 15.649,
+          "end": 16.093,
+          "score": 0.879,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 51,
+    "captionCount": 13,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 334277,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:45:14.910Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-22-baikal",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-22-baikal",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7965702,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.7,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
