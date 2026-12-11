@@ -1,9 +1,9 @@
 {
   "id": "gw-r04-camp-david-02",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:36:59.527Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 20,
-  "seconds": 315
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:37:02.452Z",
+  "note": "publishing public release",
+  "etaSec": 10,
+  "seconds": 318
 }
