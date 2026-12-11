@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:08:50.209Z",
+  "generatedAt": "2026-12-11T18:30:18.908Z",
   "count": 500,
   "files": [
     {
@@ -2092,6 +2092,23 @@
       }
     },
     {
+      "name": "rk-bench-100min",
+      "sha": "487434e40690841407b71962e2a068c608458753",
+      "meta": {
+        "id": "rk-bench-100min",
+        "stage": "capture",
+        "percent": 80,
+        "updatedAt": "2026-12-11T18:28:45.097Z",
+        "framesDone": 8293,
+        "framesTotal": 9000,
+        "note": "chunk 1/20",
+        "progressFraction": 0.921,
+        "etaSec": 243,
+        "seconds": 972,
+        "runId": "48844505025"
+      }
+    },
+    {
       "name": "rk-example-hello-gradient",
       "sha": "692b0fc2da26f7803ab2be5951e7c0cbcfd31104",
       "meta": {
@@ -5833,6 +5850,17 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "x-probe-farm-gate-do-not-render",
+      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
+      "meta": {
+        "id": "x-probe-farm-gate-do-not-render",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48846222898",
+        "updatedAt": "2026-12-11T18:26:43.843Z"
       }
     },
     {
@@ -7925,6 +7953,23 @@
       }
     },
     {
+      "name": "rk-bench-100min",
+      "sha": "487434e40690841407b71962e2a068c608458753",
+      "meta": {
+        "id": "rk-bench-100min",
+        "stage": "capture",
+        "percent": 80,
+        "updatedAt": "2026-12-11T18:28:45.097Z",
+        "framesDone": 8293,
+        "framesTotal": 9000,
+        "note": "chunk 1/20",
+        "progressFraction": 0.921,
+        "etaSec": 243,
+        "seconds": 972,
+        "runId": "48844505025"
+      }
+    },
+    {
       "name": "rk-example-hello-gradient",
       "sha": "692b0fc2da26f7803ab2be5951e7c0cbcfd31104",
       "meta": {
@@ -11666,6 +11711,17 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "x-probe-farm-gate-do-not-render",
+      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
+      "meta": {
+        "id": "x-probe-farm-gate-do-not-render",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48846222898",
+        "updatedAt": "2026-12-11T18:26:43.843Z"
       }
     },
     {
@@ -13758,6 +13814,23 @@
       }
     },
     {
+      "name": "rk-bench-100min",
+      "sha": "487434e40690841407b71962e2a068c608458753",
+      "meta": {
+        "id": "rk-bench-100min",
+        "stage": "capture",
+        "percent": 80,
+        "updatedAt": "2026-12-11T18:28:45.097Z",
+        "framesDone": 8293,
+        "framesTotal": 9000,
+        "note": "chunk 1/20",
+        "progressFraction": 0.921,
+        "etaSec": 243,
+        "seconds": 972,
+        "runId": "48844505025"
+      }
+    },
+    {
       "name": "rk-example-hello-gradient",
       "sha": "692b0fc2da26f7803ab2be5951e7c0cbcfd31104",
       "meta": {
@@ -17502,6 +17575,17 @@
       }
     },
     {
+      "name": "x-probe-farm-gate-do-not-render",
+      "sha": "d93e30539a01262c562b5eccfeea0a80c7500271",
+      "meta": {
+        "id": "x-probe-farm-gate-do-not-render",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48846222898",
+        "updatedAt": "2026-12-11T18:26:43.843Z"
+      }
+    },
+    {
       "name": "fin-01-compound-trap-mxh5k41v",
       "sha": "f5d322e4f3257acc7692d6fcd795f7b3541d817d",
       "meta": {
@@ -17541,133 +17625,6 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-2.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-02-rule-of-72-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-03-inflation-thief-mxh5k41v",
-      "sha": "2fec90e6d54b0da9da3b2e2c9abebdf7255aaa34",
-      "meta": {
-        "id": "fin-03-inflation-thief-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:31.074Z",
-        "note": "html job",
-        "durationSeconds": 16,
-        "fps": 30,
-        "workers": null,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-03-inflation-thief-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-04-index-vs-pros-mxh5k41v",
-      "sha": "681d075085ea52116b26f15fbccbe9b2bd7cb7bb",
-      "meta": {
-        "id": "fin-04-index-vs-pros-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:40.689Z",
-        "framesDone": 31,
-        "framesTotal": 480,
-        "minutesRendered": 1,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-04-index-vs-pros-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-05-car-payment-cost-mxh5k41v",
-      "sha": "de446726a31691f6ba2bce92883bb935e02875ac",
-      "meta": {
-        "id": "fin-05-car-payment-cost-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:49.926Z",
-        "framesDone": 306,
-        "framesTotal": 480,
-        "minutesRendered": 10.2,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-05-car-payment-cost-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-06-dividend-snowball-mxh5k41v",
-      "sha": "3c331ddf79ff65dc571da51bded0cd9df874f526",
-      "meta": {
-        "id": "fin-06-dividend-snowball-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:58.931Z",
-        "framesDone": 31,
-        "framesTotal": 480,
-        "minutesRendered": 1,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-06-dividend-snowball-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-07-credit-card-apr-mxh5k41v",
-      "sha": "ae44fad6cd40a3e653c89136997b615ff409b9d3",
-      "meta": {
-        "id": "fin-07-credit-card-apr-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:08:08.106Z",
-        "framesDone": 447,
-        "framesTotal": 450,
-        "minutesRendered": 14.9,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-07-credit-card-apr-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-08-first-100k-mxh5k41v",
-      "sha": "4cacd4bb5bf3fbbeeff7679c7b1eb01bed07a6fd",
-      "meta": {
-        "id": "fin-08-first-100k-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:08:17.336Z",
-        "framesDone": 31,
-        "framesTotal": 480,
-        "minutesRendered": 1,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-08-first-100k-mxh5k41v"
       }
     }
   ]
