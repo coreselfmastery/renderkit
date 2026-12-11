@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-t19",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T08:12:26.566Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 419,
-  "seconds": 17
+  "stage": "media",
+  "percent": 6,
+  "updatedAt": "2026-12-11T08:12:39.668Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "etaSec": 479,
+  "seconds": 31
 }
