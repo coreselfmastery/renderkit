@@ -1,8 +1,13 @@
 {
   "id": "gw-xpost-01",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T10:55:24.407Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T10:55:36.911Z",
   "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3
+  "seconds": 3,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-xpost-01/gw-xpost-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-xpost-01/gw-xpost-01.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-xpost-01"
 }
