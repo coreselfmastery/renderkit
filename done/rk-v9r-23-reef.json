@@ -1,0 +1,1106 @@
+{
+  "id": "rk-v9r-23-reef",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 13/20 — LIVING WALL · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "LIVING WALL"
+    }
+  },
+  "duration": 16,
+  "seed": 923,
+  "background": "#040d0b",
+  "script": "The Great Barrier Reef is the largest structure ever built by living creatures — so vast that astronauts have watched it from orbit. Two thousand kilometers of coral, engineered by billions of tiny animals, each one smaller than your fingernail. Life built a wall that big.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "aerial view of the great barrier reef turquoise patterns along the coast, drone photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 330
+      },
+      {
+        "id": "broll2",
+        "prompt": "vibrant coral wall teeming with tropical fish in clear blue water, underwater photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 331
+      },
+      {
+        "id": "broll3",
+        "prompt": "the earth seen from orbit with the reef visible along the coastline, nasa style photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 332
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "VISIBLE FROM SPACE · BUILT BY ANIMALS",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "ANIMALS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#2dd4bf",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "2,300 KM · THE LARGEST LIVING STRUCTURE",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#2dd4bf",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "MADE OF BILLIONS OF TINY BUILDERS",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/kokoro-kokoro-am-fenrir-the-great-barrier-reef-is-the-l-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_fenrir",
+        "__script": "The Great Barrier Reef is the largest structure ever built by living creatures — so vast that astronauts have watched it from orbit. Two thousand kilometers of coral, engineered by billions of tiny animals, each one smaller than your fingernail. Life built a wall that big.",
+        "__speechLang": "en",
+        "__duration": 16.555
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-23-reef/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#2dd4bf"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-23-reef.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/aerial%20view%20of%20the%20great%20barrier%20reef%20turquoise%20patterns%20along%20the%20coast%2C%20drone%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=330&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/vibrant%20coral%20wall%20teeming%20with%20tropical%20fish%20in%20clear%20blue%20water%2C%20underwater%20photography?width=1080&height=1920&seed=331&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/the%20earth%20seen%20from%20orbit%20with%20the%20reef%20visible%20along%20the%20coastline%2C%20nasa%20style%20photography?width=1080&height=1920&seed=332&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "The",
+      "start": 0.5,
+      "end": 0.661,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "Great",
+      "start": 0.721,
+      "end": 0.962,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "Barrier",
+      "start": 1.062,
+      "end": 1.464,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "Reef",
+      "start": 1.504,
+      "end": 1.725,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.826,
+      "end": 1.886,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.926,
+      "end": 2.047,
+      "score": 0.669,
+      "emphasis": false
+    },
+    {
+      "word": "largest",
+      "start": 2.107,
+      "end": 2.589,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "structure",
+      "start": 2.629,
+      "end": 3.071,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 3.232,
+      "end": 3.392,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "built",
+      "start": 3.452,
+      "end": 3.653,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 3.734,
+      "end": 3.834,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "living",
+      "start": 3.874,
+      "end": 4.176,
+      "score": 0.724,
+      "emphasis": false
+    },
+    {
+      "word": "creatures",
+      "start": 4.236,
+      "end": 4.698,
+      "score": 0.711,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 4.718,
+      "end": 5.039,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "so",
+      "start": 5.059,
+      "end": 5.2,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "vast",
+      "start": 5.3,
+      "end": 5.642,
+      "score": 0.968,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 5.702,
+      "end": 5.823,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "astronauts",
+      "start": 5.863,
+      "end": 6.606,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 6.646,
+      "end": 6.767,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "watched",
+      "start": 6.827,
+      "end": 7.148,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 7.208,
+      "end": 7.249,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 7.309,
+      "end": 7.429,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "orbit.",
+      "start": 7.469,
+      "end": 8.554,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "Two",
+      "start": 8.534,
+      "end": 8.634,
+      "score": 0.117,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 8.655,
+      "end": 8.835,
+      "score": 0.427,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 8.876,
+      "end": 9.458,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 9.539,
+      "end": 9.579,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "coral,",
+      "start": 9.68,
+      "end": 10.081,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "engineered",
+      "start": 10.323,
+      "end": 10.805,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 10.865,
+      "end": 10.966,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "billions",
+      "start": 11.006,
+      "end": 11.508,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.549,
+      "end": 11.649,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "tiny",
+      "start": 11.689,
+      "end": 12.131,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "animals,",
+      "start": 12.312,
+      "end": 12.674,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "each",
+      "start": 12.895,
+      "end": 13.056,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 13.196,
+      "end": 13.317,
+      "score": 0.717,
+      "emphasis": false
+    },
+    {
+      "word": "smaller",
+      "start": 13.397,
+      "end": 13.84,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 13.88,
+      "end": 14,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 14.04,
+      "end": 14.161,
+      "score": 0.563,
+      "emphasis": false
+    },
+    {
+      "word": "fingernail.",
+      "start": 14.201,
+      "end": 14.724,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "Life",
+      "start": 15.266,
+      "end": 15.548,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "built",
+      "start": 15.648,
+      "end": 15.869,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 15.889,
+      "end": 15.929,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "wall",
+      "start": 16.07,
+      "end": 16.332,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 16.372,
+      "end": 16.573,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "big.",
+      "start": 16.613,
+      "end": 17.075,
+      "score": 0.915,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.725,
+      "text": "The Great Barrier Reef",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.5,
+          "end": 0.661,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "Great",
+          "start": 0.721,
+          "end": 0.962,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "Barrier",
+          "start": 1.062,
+          "end": 1.464,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "Reef",
+          "start": 1.504,
+          "end": 1.725,
+          "score": 0.914,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.826,
+      "end": 3.071,
+      "text": "is the largest structure",
+      "words": [
+        {
+          "word": "is",
+          "start": 1.826,
+          "end": 1.886,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.926,
+          "end": 2.047,
+          "score": 0.669,
+          "emphasis": false
+        },
+        {
+          "word": "largest",
+          "start": 2.107,
+          "end": 2.589,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "structure",
+          "start": 2.629,
+          "end": 3.071,
+          "score": 0.82,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.232,
+      "end": 4.176,
+      "text": "ever built by living",
+      "words": [
+        {
+          "word": "ever",
+          "start": 3.232,
+          "end": 3.392,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "built",
+          "start": 3.452,
+          "end": 3.653,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 3.734,
+          "end": 3.834,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "living",
+          "start": 3.874,
+          "end": 4.176,
+          "score": 0.724,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.236,
+      "end": 5.642,
+      "text": "creatures — so vast",
+      "words": [
+        {
+          "word": "creatures",
+          "start": 4.236,
+          "end": 4.698,
+          "score": 0.711,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 4.718,
+          "end": 5.039,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "so",
+          "start": 5.059,
+          "end": 5.2,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "vast",
+          "start": 5.3,
+          "end": 5.642,
+          "score": 0.968,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.702,
+      "end": 7.148,
+      "text": "that astronauts have watched",
+      "words": [
+        {
+          "word": "that",
+          "start": 5.702,
+          "end": 5.823,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "astronauts",
+          "start": 5.863,
+          "end": 6.606,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 6.646,
+          "end": 6.767,
+          "score": 0.78,
+          "emphasis": false
+        },
+        {
+          "word": "watched",
+          "start": 6.827,
+          "end": 7.148,
+          "score": 0.878,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.208,
+      "end": 8.634,
+      "text": "it from orbit. Two",
+      "words": [
+        {
+          "word": "it",
+          "start": 7.208,
+          "end": 7.249,
+          "score": 0.94,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 7.309,
+          "end": 7.429,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "orbit.",
+          "start": 7.469,
+          "end": 8.554,
+          "score": 0.82,
+          "emphasis": false
+        },
+        {
+          "word": "Two",
+          "start": 8.534,
+          "end": 8.634,
+          "score": 0.117,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.655,
+      "end": 10.081,
+      "text": "thousand kilometers of coral,",
+      "words": [
+        {
+          "word": "thousand",
+          "start": 8.655,
+          "end": 8.835,
+          "score": 0.427,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 8.876,
+          "end": 9.458,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 9.539,
+          "end": 9.579,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "coral,",
+          "start": 9.68,
+          "end": 10.081,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.323,
+      "end": 11.649,
+      "text": "engineered by billions of",
+      "words": [
+        {
+          "word": "engineered",
+          "start": 10.323,
+          "end": 10.805,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 10.865,
+          "end": 10.966,
+          "score": 0.761,
+          "emphasis": false
+        },
+        {
+          "word": "billions",
+          "start": 11.006,
+          "end": 11.508,
+          "score": 0.819,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 11.549,
+          "end": 11.649,
+          "score": 0.762,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.689,
+      "end": 13.317,
+      "text": "tiny animals, each one",
+      "words": [
+        {
+          "word": "tiny",
+          "start": 11.689,
+          "end": 12.131,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "animals,",
+          "start": 12.312,
+          "end": 12.674,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "each",
+          "start": 12.895,
+          "end": 13.056,
+          "score": 0.777,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 13.196,
+          "end": 13.317,
+          "score": 0.717,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.397,
+      "end": 14.724,
+      "text": "smaller than your fingernail.",
+      "words": [
+        {
+          "word": "smaller",
+          "start": 13.397,
+          "end": 13.84,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 13.88,
+          "end": 14,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 14.04,
+          "end": 14.161,
+          "score": 0.563,
+          "emphasis": false
+        },
+        {
+          "word": "fingernail.",
+          "start": 14.201,
+          "end": 14.724,
+          "score": 0.828,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.266,
+      "end": 16.332,
+      "text": "Life built a wall",
+      "words": [
+        {
+          "word": "Life",
+          "start": 15.266,
+          "end": 15.548,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "built",
+          "start": 15.648,
+          "end": 15.869,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 15.889,
+          "end": 15.929,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "wall",
+          "start": 16.07,
+          "end": 16.332,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.372,
+      "end": 17.075,
+      "text": "that big.",
+      "words": [
+        {
+          "word": "that",
+          "start": 16.372,
+          "end": 16.573,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "big.",
+          "start": 16.613,
+          "end": 17.075,
+          "score": 0.915,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 46,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 368694,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:46:44.820Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-23-reef",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-23-reef",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8679882,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
