@@ -456,19 +456,38 @@ function tagWordEmphasis(wordStr) {
   return /^(NEVER|ALWAYS|STOP|SECRET|BILLION|MILLION|HUNDRED|FREE|FAST|ZERO|PROOF|REAL|VIRAL|SHOCKING|WARNING|TRUTH|BEST|ONLY|WHY|NOW)$/i.test(clean);
 }
 
-function groupWordsToCaptions(words, wordsPerCaption) {
-  const n = clamp(wordsPerCaption, 1, 10, 4);
+function groupWordsToCaptions(words, wordsPerCaption, opts) {
+  const n = clamp(wordsPerCaption, 1, 10, 3);
+  const maxPause = clamp(opts && opts.maxPauseSec, 0.12, 2.0, 0.36);
   const out = [];
-  for (let i = 0; i < words.length; i += n) {
-    const slice = words.slice(i, i + n);
-    if (!slice.length) continue;
+  let chunk = [];
+  const flush = () => {
+    if (!chunk.length) return;
     out.push({
-      start: Number(slice[0].start),
-      end: Number(Math.max(slice[slice.length - 1].end, slice[0].start + 0.15)),
-      text: slice.map((w) => w.word).join(' '),
-      words: slice.map((w) => Object.assign({}, w))
+      start: Number(chunk[0].start),
+      end: Number(Math.max(chunk[chunk.length - 1].end, chunk[0].start + 0.15)),
+      text: chunk.map((w) => w.word).join(' '),
+      words: chunk.map((w) => Object.assign({}, w))
     });
+    chunk = [];
+  };
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!w || !w.word) continue;
+    if (chunk.length) {
+      const prevEnd = Number(chunk[chunk.length - 1].end) || 0;
+      const curStart = Number(w.start) || 0;
+      if (curStart - prevEnd > maxPause) flush();
+    }
+    chunk.push(w);
+    const txt = String(w.word || '').trim();
+    const isSentenceEnd = /[.!?…—;:]$/.test(txt);
+    const isClauseComma = /,$/.test(txt) && chunk.length >= Math.max(2, Math.min(n, 3));
+    if (chunk.length >= n || (chunk.length >= 1 && isSentenceEnd) || isClauseComma) {
+      flush();
+    }
   }
+  flush();
   return out;
 }
 
@@ -611,6 +630,7 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
       cutInfo = applyVadJumpCut(filePath, trackRes, cutOpts, cutPath, log);
       if (cutInfo) {
         tr.src = cutInfo.file;
+        tr.__duration = cutInfo.trimmedDuration;
         log('silero-vad jumpcut (VO #' + (i + 1) + '): trimmed ' + cutInfo.removedSec + 's silence');
       }
     }
@@ -645,19 +665,53 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
   allSpeechSegs.sort((a, b) => a.start - b.start);
   allSilences.sort((a, b) => a.start - b.start);
 
+  let voEnd = 0;
+  for (const tr of voTracks) {
+    const st = Number(tr.start) || 0;
+    let d = Number(tr.__duration) || 0;
+    if (!d && tr.src && fs.existsSync(tr.src)) {
+      try { d = Number(probe(tr.src).duration) || 0; tr.__duration = d; } catch (e) {}
+    }
+    if (tr.end != null && Number.isFinite(Number(tr.end))) {
+      d = Math.min(d || (Number(tr.end) - st), Math.max(0, Number(tr.end) - st));
+    }
+    if (st + d > voEnd) voEnd = st + d;
+  }
+  if (allWords.length) {
+    voEnd = Math.max(voEnd, Number(allWords[allWords.length - 1].end) || 0);
+  }
+  if (allSpeechSegs.length) {
+    voEnd = Math.max(voEnd, Number(allSpeechSegs[allSpeechSegs.length - 1].end) || 0);
+  }
+
   // Write word timestamps & captions onto job when requested / missing
+  const outSpec = (job && job.output) || {};
+  const isPortrait = ['9:16', '4:5', '3:4'].includes(String(outSpec.aspect || '')) ||
+    (Number(outSpec.height) > 0 && Number(outSpec.width) > 0 && Number(outSpec.height) > Number(outSpec.width));
+  const defaultWpc = isPortrait ? 3 : 4;
+
   if (allWords.length) {
     if (!Array.isArray(job.words) || !job.words.length || sp.overwriteWords) {
       job.words = allWords;
     }
-    if (sp.autoCaptions === true || (!Array.isArray(job.captions) || !job.captions.length)) {
+    const existingCaps = Array.isArray(job.captions) ? job.captions : [];
+    const wordSpan = Math.max(0, (allWords[allWords.length - 1].end || 0) - (allWords[0].start || 0));
+    const looksLikeStalePlaceholder = existingCaps.length === 1 && allWords.length >= 4 &&
+      ((Number(existingCaps[0].end) - Number(existingCaps[0].start)) < wordSpan * 0.45);
+    if (sp.autoCaptions === true || !existingCaps.length || (sp.autoCaptions !== false && looksLikeStalePlaceholder)) {
       if (sp.autoCaptions !== false) {
-        job.captions = groupWordsToCaptions(allWords, sp.wordsPerCaption || 4);
+        job.captions = groupWordsToCaptions(allWords, sp.wordsPerCaption || defaultWpc);
+        if (looksLikeStalePlaceholder && log) {
+          log('speech AI: replaced partial placeholder caption with ' + job.captions.length + ' aligned captions');
+        }
       }
     }
     if (sp.captionStyle) {
-      job.captionsStyle = Object.assign({ style: sp.captionStyle }, job.captionsStyle || {});
+      job.captionsStyle = Object.assign({ style: sp.captionStyle, styleMode: sp.captionStyle }, job.captionsStyle || {});
       job.captionsStyle.style = sp.captionStyle;
+      job.captionsStyle.styleMode = sp.captionStyle;
+    } else if (job.captionsStyle && job.captionsStyle.style && !job.captionsStyle.styleMode) {
+      job.captionsStyle.styleMode = job.captionsStyle.style;
     }
     if (transcriptChunks.length && !job.script) {
       job.script = transcriptChunks.join(' ').trim();
@@ -669,6 +723,7 @@ async function runSpeechPipeline({ job, tmpDir, jobDir, log }) {
     language: detectedLang || 'en',
     wordCount: allWords.length,
     captionCount: (job.captions || []).length,
+    voEnd: Number(voEnd.toFixed(3)),
     speechSegments: allSpeechSegs,
     silences: allSilences
   };

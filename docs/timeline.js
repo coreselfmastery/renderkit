@@ -121,6 +121,17 @@ function compileTimeline(job, ctx) {
   const tl = job.timeline;
   const fps = num(job.output && job.output.fps, 30);
   const bg = css(tl.background, '#05060a');
+  const hasCaptions = (Array.isArray(job.captions) && job.captions.length > 0) ||
+    !!(job.speech && job.speech.autoCaptions !== false && (job.speech.transcribe ||
+      (job.audio && Array.isArray(job.audio.vo) && job.audio.vo.length > 0) ||
+      (tl.tracks || []).some((t) => t && t.type === 'vo')));
+  const capPos = (job.captionsStyle && job.captionsStyle.position) || 'bottom';
+  function safePosY(rawY, tr) {
+    if (!hasCaptions || (tr && tr.allowCaptionOverlap === true) || (tr && Array.isArray(tr.keyframes) && tr.keyframes.length)) return rawY;
+    if (capPos === 'bottom' && rawY >= 0.65 && rawY <= 0.94) return 0.60;
+    if (capPos === 'top' && rawY >= 0.05 && rawY <= 0.22) return 0.25;
+    return rawY;
+  }
 
   const cssParts = [];
   const bodyParts = [];
@@ -196,9 +207,9 @@ function compileTimeline(job, ctx) {
       const color = css(s.color, '#ffffff');
       const align = css(s.align, 'center');
       const valign = css(s.valign, 'middle');
-      const x = num(s.x, 0.5), y = num(s.y, 0.5);
+      const x = num(s.x, 0.5), y = safePosY(num(s.y, 0.5), tr);
       const w = num(s.w, 0.86);
-      const lh = num(s.lineHeight, 1.06);
+      const lh = num(s.lineHeight, 1.08);
       const caps = s.caps !== false;
       const tracking = num(s.tracking, 0);
       const z = num(tr.z, 0);
@@ -206,9 +217,9 @@ function compileTimeline(job, ctx) {
       const stroke = s.stroke ? ('-webkit-text-stroke:' + (num(s.strokeWidth, 0.35)) + 'rem ' + css(s.stroke, '#000') + ';paint-order:stroke fill;') : '';
       const rotT = num(s.rotate, 0);
       const glowT = s.glow ? ('filter:drop-shadow(0 0 ' + num(s.glowSize, 1.8) + 'rem ' + css(s.glow, color) + ');') : '';
-      const shadow = s.shadow !== false ? ('text-shadow:' + (s.shadow || '0 0.6rem 2.4rem rgba(0,0,0,0.65)') + ';') : '';
+      const shadow = s.shadow !== false ? ('text-shadow:' + (typeof s.shadow === 'string' ? s.shadow : '0 0.35rem 1.4rem rgba(0,0,0,0.88),0 0.1rem 0.25rem rgba(0,0,0,0.95)') + ';') : '';
       const bgst = s.bg ? ('background:' + s.bg + ';padding:0.3em 0.55em;border-radius:0.18em;') : '';
-      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}');
+      cssParts.push('.rkt-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + (y * 100) + '%;transform:translateY(-50%);width:' + (w * 100) + '%;display:flex;flex-direction:column;justify-content:' + (valign === 'top' ? 'flex-start' : valign === 'bottom' ? 'flex-end' : 'center') + ';align-items:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';text-align:' + align + ';font-family:' + fam + ';font-weight:' + weight + ';color:' + color + ';font-size:' + size + 'rem;line-height:' + lh + ';word-break:normal;overflow-wrap:break-word;text-wrap:balance;' + (caps ? 'text-transform:uppercase;' : '') + (tracking ? 'letter-spacing:' + tracking + 'em;' : '') + stroke + glowT + shadow + bgst + 'will-change:transform,opacity;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" style="z-index:' + (100 + Math.round(z)) + '"></div>');
       runners.push({ key, type: 'text', tr, start, end, z });
     } else if (type === 'shape') {
@@ -241,7 +252,7 @@ function compileTimeline(job, ctx) {
       const fam = css(s.family, 'Archivo Black, Arial Black, Arial, sans-serif');
       const size = num(s.size, 10);
       const color = css(s.color, '#ffd54a');
-      const x = num(s.x, 0.5), y = num(s.y, 0.5);
+      const x = num(s.x, 0.5), y = safePosY(num(s.y, 0.5), tr);
       const rot = num(s.rotate, 0);
       const z = num(tr.z, 0);
       const cls = 'rkc rkc-' + key;
@@ -299,7 +310,8 @@ function compileTimeline(job, ctx) {
 
   /* ---- runtime payload ---- */
   const payload = {
-    job: { timeline: tl, output: job.output, captions: job.captions || [] },
+    job: { timeline: tl, output: job.output, captions: job.captions || [], words: job.words || [] },
+    words: Array.isArray(job.words) ? job.words : [],
     fps,
     duration: job.duration,
     media: {
@@ -512,6 +524,34 @@ function buildRuntime() {
     var stag = Math.max(0, Number(tr.stagger != null ? tr.stagger : 0.05));
     runner.stagger = stag;
     runner.emph = (tr.emphasis || []).map(function (e) { return String(e).toUpperCase(); });
+    runner.wordTimings = null;
+    var allWords = (RK.words && RK.words.length) ? RK.words : ((RK.job && RK.job.words) || []);
+    if (tr.syncToSpeech !== false && allWords.length && segs.length && segs[0].kind === 'word') {
+      var winWords = allWords.filter(function (w) {
+        return w && Number(w.end) >= runner.start - 0.6 && Number(w.start) <= runner.end + 0.6;
+      });
+      var pool = winWords.length >= segs.length ? winWords : allWords;
+      var normTok = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+      var toks = segs.map(function (sg) { return normTok(sg.v); });
+      var bestStart = -1, bestScore = 0;
+      for (var wi = 0; wi <= pool.length - toks.length; wi++) {
+        var score = 0;
+        for (var ti = 0; ti < toks.length; ti++) {
+          if (normTok(pool[wi + ti].word) === toks[ti] && toks[ti]) score++;
+        }
+        if (score > bestScore) { bestScore = score; bestStart = wi; }
+      }
+      if (bestStart >= 0 && (tr.syncToSpeech === true || bestScore >= Math.ceil(toks.length * 0.65))) {
+        runner.wordTimings = [];
+        for (var k = 0; k < toks.length; k++) {
+          var sw = pool[bestStart + k];
+          runner.wordTimings.push({
+            s: Number(sw.start) - runner.start,
+            e: Number(sw.end != null ? sw.end : Number(sw.start) + 0.25) - runner.start
+          });
+        }
+      }
+    }
   }
 
   /* -------- counter format -------- */
@@ -768,6 +808,31 @@ function buildRuntime() {
           el.style.left = ((kf.x - num(stObj.w, 0.86) / 2) * 100) + '%';
           el.style.top = (kf.y * 100) + '%';
         }
+        if (!runner.__fitted && runner.tr.autoFit !== false && typeof el.getBoundingClientRect === 'function' && typeof window.getComputedStyle === 'function' && W > 0 && H > 0) {
+          runner.__fitted = true;
+          try {
+            var snsFit = runner.segNodes || [];
+            for (var fi = 0; fi < snsFit.length; fi++) snsFit[fi].style.display = '';
+            var csFit = window.getComputedStyle(el);
+            var fPx = parseFloat(csFit.fontSize) || 24;
+            var lhRatio = Number((stObj.lineHeight) || 1.08);
+            var maxLines = Number(runner.tr.maxLines || stObj.maxLines || (W < H ? 3 : 2));
+            var maxH = H * Number(stObj.maxHeightRatio || 0.36);
+            var boxW = el.clientWidth || (W * num(stObj.w, 0.86));
+            var guardFit = 18;
+            while (guardFit-- > 0 && fPx > 16) {
+              var rectFit = el.getBoundingClientRect();
+              var estLines = rectFit.height / Math.max(1, fPx * lhRatio);
+              var wordOverflow = false;
+              for (var si = 0; si < snsFit.length; si++) {
+                if (snsFit[si].offsetWidth > boxW * 0.98) { wordOverflow = true; break; }
+              }
+              if (!wordOverflow && el.scrollHeight <= maxH && estLines <= maxLines + 0.35) break;
+              fPx = Math.max(16, fPx * 0.88);
+              el.style.fontSize = fPx.toFixed(1) + 'px';
+            }
+          } catch (eFit) {}
+        }
         el.style.transform = 'translate(' + (dX * 100) + '%, calc(-50% + ' + (dY * 100) + '%)) scale(' + (ex.sc * (en.sc || 1) * kSc) + ')' + (kRot ? ' rotate(' + kRot + 'deg)' : '');
         updateText(runner, el, tIn, kOp, W, H);
       } else if (runner.type === 'shape') {
@@ -814,6 +879,13 @@ function buildRuntime() {
     var nodes = runner.segNodes || [];
     var stag = runner.stagger || 0.05;
     var emph = runner.emph || [];
+    var wt = runner.wordTimings;
+    var speechIdx = -1;
+    if (wt && wt.length === nodes.length) {
+      for (var si = 0; si < wt.length; si++) {
+        if (tIn >= wt[si].s) speechIdx = si;
+      }
+    }
     el.style.opacity = '1';
     var anyVisible = false;
     for (var i = 0; i < nodes.length; i++) {
@@ -843,30 +915,31 @@ function buildRuntime() {
           sc = 0.7 + 0.3 * qw;
           break;
         case 'focus':
-          // magnates-style word focus: each word takes the spotlight in turn
+          // magnates-style word focus: synced to WhisperX words when available, else hold timer
           var hold = Number(tr.hold != null ? tr.hold : 0.22);
-          var cur = Math.floor(Math.max(0, tIn) / Math.max(0.05, stag + hold));
-          var isCur = (i === Math.min(cur, nodes.length - 1));
-          segOp = isCur ? 1 : 0.26;
+          var cur = (wt && wt.length === nodes.length) ? speechIdx : Math.floor(Math.max(0, tIn) / Math.max(0.05, stag + hold));
+          var isCur = cur >= 0 && (i === Math.min(cur, nodes.length - 1));
+          segOp = cur < 0 ? 0 : (isCur ? 1 : 0.26);
           sc = isCur ? 1.02 : 0.99;
-          if (i > cur) segOp = 0; // words ahead not shown yet
+          if (cur >= 0 && i > cur) segOp = 0; // words ahead not shown yet
           break;
         case 'hormozi': {
           var hHold = Number(tr.hold != null ? tr.hold : 0.24);
-          var hIdx = Math.floor(tIn / Math.max(0.08, stag + hHold));
-          var isAct = i === Math.min(hIdx, nodes.length - 1);
-          segOp = i <= hIdx ? 1 : 0;
-          var hp = clamp01((tIn - i * (stag + hHold)) / 0.14);
+          var hIdx = (wt && wt.length === nodes.length) ? speechIdx : Math.floor(tIn / Math.max(0.08, stag + hHold));
+          var isAct = hIdx >= 0 && i === Math.min(hIdx, nodes.length - 1);
+          segOp = (hIdx >= 0 && i <= hIdx) ? 1 : 0;
+          var hStart = (wt && wt[i]) ? wt[i].s : (i * (stag + hHold));
+          var hp = clamp01((tIn - hStart) / 0.14);
           sc = isAct ? (1.16 * (0.85 + 0.15 * easeBack(hp))) : 0.96;
           n.style.color = isAct ? String(tr.style && tr.style.emphColor || '#ffd54a') : '';
           break;
         }
         case 'karaoke': {
           var kHold = Number(tr.hold != null ? tr.hold : 0.22);
-          var kIdx = Math.floor(tIn / Math.max(0.08, stag + kHold));
+          var kIdx = (wt && wt.length === nodes.length) ? speechIdx : Math.floor(tIn / Math.max(0.08, stag + kHold));
           segOp = 1;
-          sc = i === kIdx ? 1.08 : 1;
-          n.style.color = i <= kIdx ? String(tr.style && tr.style.emphColor || '#22d3a7') : 'rgba(255,255,255,0.42)';
+          sc = (kIdx >= 0 && i === kIdx) ? 1.08 : 1;
+          n.style.color = (kIdx >= 0 && i <= kIdx) ? String(tr.style && tr.style.emphColor || '#22d3a7') : 'rgba(255,255,255,0.42)';
           break;
         }
         case 'bounce': {

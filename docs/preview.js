@@ -397,7 +397,15 @@ window.RKPreview = (function () {
     st.aspect = CUSTOM ? 'custom' : (o.aspect || '16:9');
     st.res = (o.resolution) || '1080p';
     st.fps = Number(o.fps || 30);
-    st.dur = Math.max(0.5, Number(job.duration) || 6);
+    const rawDur = job.duration;
+    let estDur = Number(rawDur);
+    if (!Number.isFinite(estDur) || estDur <= 0) {
+      const voSrcs = ((job.audio && job.audio.vo) || []).concat(((job.timeline && job.timeline.tracks) || []).filter((t) => t && t.type === 'vo'));
+      const wordsTot = voSrcs.reduce((acc, v) => acc + String((v && v.src) || '').replace(/^kokoro:[^:]*:|^tts(?:-[a-z-]+)?:/i, '').trim().split(/\s+/).filter(Boolean).length, 0);
+      const tlEnd = ((job.timeline && job.timeline.tracks) || []).reduce((m, t) => Math.max(m, Number(t && t.end) || 0), 0);
+      estDur = Math.max(6, wordsTot > 0 ? Math.ceil(wordsTot / 2.6 + 0.6) : 0, tlEnd);
+    }
+    st.dur = Math.max(0.5, estDur || 6);
     if (!keepT) st.t = 0;
     st.t = clamp(st.t, 0, st.dur);
     st.ready = false; st.applyingScene = false; st.pendingSceneT = null;
@@ -474,17 +482,17 @@ window.RKPreview = (function () {
   /* ---------- public API ---------- */
   function applyCaptionStyle(cs) {
     const el = $id('pvCaption');
-    const s = Object.assign({ position: 'bottom', size: 0.05, color: '#ffffff', background: 'rgba(0,0,0,0.55)', family: 'Arial, Helvetica, sans-serif', weight: 700, inset: 0.09 }, cs || {});
+    const s = Object.assign({ position: 'bottom', size: 0.046, color: '#ffffff', background: 'rgba(6,8,14,0.72)', family: 'Arial, Helvetica, sans-serif', weight: 800, inset: 0.075 }, cs || {});
     const pos = s.position === 'top' ? ('top:' + (s.inset * 100) + '%;bottom:auto')
-      : s.position === 'center' ? ('top:50%;transform:translate(-50%,-50%);bottom:auto')
+      : s.position === 'center' ? ('top:50%;transform:translateY(-50%);bottom:auto')
       : ('bottom:' + (s.inset * 100) + '%');
     el.setAttribute('style',
-      'position:fixed;left:50%;transform:translateX(-50%);' + pos + ';max-width:86%;' +
-      'padding:0.35em 0.7em;background:' + s.background + ';color:' + s.color + ';' +
+      'position:absolute;left:6%;right:6%;width:fit-content;max-width:88%;margin:0 auto;' + pos + ';' +
+      'box-sizing:border-box;padding:0.28em 0.65em;background:' + s.background + ';color:' + s.color + ';' +
       'font-family:' + s.family + ';font-weight:' + s.weight + ';' +
-      'font-size:' + (s.size * 100) + 'cqh;text-align:center;border-radius:0.3em;' +
-      'line-height:1.35;z-index:2147483647;pointer-events:none;white-space:pre-wrap;');
-    el.style.position = 'absolute';
+      'font-size:clamp(14px,' + ((s.size || 0.046) * 85) + 'cqw,32px);text-align:center;border-radius:0.32em;' +
+      'line-height:1.24;z-index:2147483647;pointer-events:none;white-space:normal;word-break:normal;overflow-wrap:break-word;text-wrap:balance;' +
+      'text-shadow:0 2px 10px rgba(0,0,0,0.85),0 1px 3px rgba(0,0,0,0.95);');
   }
 
   function applyJob(job) {

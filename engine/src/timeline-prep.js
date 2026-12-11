@@ -22,7 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { downloadAsset, probe } = require('./assets');
+const { downloadAsset, probe, stripPollinationsWatermark } = require('./assets');
 const { fetchWithRetry, isPollinationsUrl } = require('./util');
 const { applyImageEdit } = require('./media');
 const { compileTimeline } = require('./timeline');
@@ -129,7 +129,7 @@ async function genImage(gen) {
   return { url, prompt };
 }
 
-async function downloadTo(url, dest) {
+async function downloadTo(url, dest, opts) {
   // v9.0.2: pollinations burst-throttle retries (429/402/5xx) — 10 parallel
   // farm jobs x 3 gen images no longer abort a whole reel.
   const isPoll = isPollinationsUrl(url);
@@ -143,6 +143,9 @@ async function downloadTo(url, dest) {
   const buf = Buffer.from(await res.arrayBuffer());
   if (!buf || buf.length < 500) throw new Error('image download empty: ' + String(url).slice(0, 140));
   fs.writeFileSync(dest, buf);
+  if (isPoll && !(opts && opts.cropWatermark === false)) {
+    stripPollinationsWatermark(dest, opts && opts.log);
+  }
   return dest;
 }
 
@@ -256,7 +259,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
       if (tr.search && tr.search.query) {
         try {
           const r = await searchStockImage(tr.search.query, Object.assign({}, tr.search));
-          file = await downloadTo(r.url, path.join(tmpDir, 'img-' + key + '.bin'));
+          file = await downloadTo(r.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
           log('stock: "' + tr.search.query + '" @' + r.source + ' -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
         } catch (e) {
           log('WARNING stock search failed for "' + key + '": ' + e.message + ' — track skipped');
@@ -265,7 +268,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
       } else if (tr.gen && (tr.gen.prompt || tr.gen.text)) {
         try {
           const g = await genImage(tr.gen);
-          file = await downloadTo(g.url, path.join(tmpDir, 'img-' + key + '.bin'));
+          file = await downloadTo(g.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
           log('gen: "' + String(tr.gen.prompt).slice(0, 60) + '" -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
         } catch (e) {
           log('WARNING AI gen failed for "' + key + '": ' + e.message + ' — track skipped');
@@ -326,7 +329,8 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
                   word: w.word, start: Number((off + w.start).toFixed(3)), end: Number((off + w.end).toFixed(3)), score: w.score
                 })));
                 if (!Array.isArray(job.captions) || !job.captions.length) {
-                  job.captions = groupWordsToCaptions(job.words, (job.speech && job.speech.wordsPerCaption) || 4);
+                  const _isP = ['9:16','4:5','3:4'].includes(String(spec.aspect || '')) || (Number(spec.height) > Number(spec.width));
+                  job.captions = groupWordsToCaptions(job.words, (job.speech && job.speech.wordsPerCaption) || (_isP ? 3 : 4));
                 }
                 job.__speech = Object.assign(job.__speech || {}, {
                   engine: spRes.engine || 'faster-whisper+whisperx',
@@ -357,4 +361,163 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
   return job;
 }
 
-module.exports = { prepareTimeline, searchStockImage, genImage, extractFilmstrip };
+
+/* ---------------- audio-first timeline anchor resolver ---------------- */
+function buildWordSentences(words) {
+  const sents = [];
+  let cur = [];
+  const flush = () => {
+    if (!cur.length) return;
+    sents.push({
+      start: Number(cur[0].start) || 0,
+      end: Number(cur[cur.length - 1].end) || (Number(cur[0].start) + 0.4),
+      text: cur.map((w) => w.word).join(' '),
+      words: cur
+    });
+    cur = [];
+  };
+  for (let i = 0; i < (words || []).length; i++) {
+    const w = words[i];
+    if (!w || !w.word) continue;
+    if (cur.length) {
+      const gap = (Number(w.start) || 0) - (Number(cur[cur.length - 1].end) || 0);
+      if (gap > 0.5) flush();
+    }
+    cur.push(w);
+    if (/[.!?…—]$/.test(String(w.word).trim())) flush();
+  }
+  flush();
+  return sents;
+}
+
+function findWordCue(words, query, occurrence) {
+  if (!Array.isArray(words) || !words.length || !query) return null;
+  const q = String(query).toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!q) return null;
+  const occ = Math.max(1, Number(occurrence) || 1);
+  let seen = 0;
+  for (const w of words) {
+    const cw = String(w.word || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (cw === q) {
+      seen++;
+      if (seen === occ) return w;
+    }
+  }
+  seen = 0;
+  for (const w of words) {
+    const cw = String(w.word || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (cw.startsWith(q) || cw.includes(q)) {
+      seen++;
+      if (seen === occ) return w;
+    }
+  }
+  return null;
+}
+
+function resolveTimelineAnchors(job, dur, log, opts) {
+  if (!job || typeof job !== 'object') return;
+  const origDur = opts && opts.origDur != null ? Number(opts.origDur) : null;
+  const durExtended = origDur != null && Number.isFinite(origDur) && dur > origDur + 0.05;
+  const words = Array.isArray(job.words) ? job.words : [];
+  const sentences = buildWordSentences(words);
+  const trackMap = {};
+  let resolvedCount = 0;
+
+  if (job.timeline && Array.isArray(job.timeline.tracks)) {
+    const tracks = job.timeline.tracks;
+    let lastBgIdx = -1;
+    let lastBgEnd = -1;
+    tracks.forEach((tr, idx) => {
+      if (tr && (tr.type === 'image' || tr.type === 'video') && Number(tr.w == null ? 1 : tr.w) >= 0.9) {
+        const e = Number(tr.end);
+        if (Number.isFinite(e) && e >= lastBgEnd) { lastBgEnd = e; lastBgIdx = idx; }
+      }
+    });
+
+    tracks.forEach((tr, idx) => {
+      if (!tr || typeof tr !== 'object') return;
+      if (tr.atWord != null) {
+        const w = findWordCue(words, tr.atWord, tr.atWordOccurrence);
+        if (w) { tr.start = Math.max(0, Number((Number(w.start) - 0.05).toFixed(3))); resolvedCount++; }
+      } else if (tr.atSentence != null) {
+        const sg = sentences[Math.max(0, Math.min(sentences.length - 1, Number(tr.atSentence) || 0))];
+        if (sg) { tr.start = Math.max(0, Number((sg.start - 0.04).toFixed(3))); resolvedCount++; }
+      } else if (typeof tr.start === 'string' && /^(auto|after)$/i.test(tr.start.trim())) {
+        tr.start = (tr.after && trackMap[tr.after] && Number.isFinite(Number(trackMap[tr.after].end)))
+          ? Number(trackMap[tr.after].end)
+          : 0;
+        resolvedCount++;
+      }
+
+      if (tr.untilWord != null) {
+        const w = findWordCue(words, tr.untilWord, tr.untilWordOccurrence);
+        if (w) { tr.end = Math.min(dur, Number((Number(w.end) + 0.22).toFixed(3))); resolvedCount++; }
+      } else if (tr.untilSentence != null) {
+        const sg = sentences[Math.max(0, Math.min(sentences.length - 1, Number(tr.untilSentence) || 0))];
+        if (sg) { tr.end = Math.min(dur, Number((sg.end + 0.15).toFixed(3))); resolvedCount++; }
+      } else if (typeof tr.end === 'string' && /^(auto|end)$/i.test(tr.end.trim())) {
+        tr.end = dur;
+        resolvedCount++;
+      } else if (durExtended && tr.extendToEnd !== false) {
+        const e = Number(tr.end);
+        if (Number.isFinite(e) && ((e >= origDur - 0.35 && ['image', 'video', 'bgm', 'sticker', 'shape'].includes(tr.type)) || (idx === lastBgIdx && e >= origDur - 1.5))) {
+          tr.end = dur;
+          resolvedCount++;
+        }
+      }
+      if (tr.end != null && tr.start != null && Number(tr.end) <= Number(tr.start)) {
+        tr.end = Math.min(dur, Number(tr.start) + 0.5);
+      }
+      if (tr.id) trackMap[tr.id] = tr;
+    });
+
+    if (Array.isArray(job.timeline.transitions)) {
+      job.timeline.transitions.forEach((tn) => {
+        if (!tn || typeof tn !== 'object') return;
+        if (tn.atWord != null) {
+          const w = findWordCue(words, tn.atWord, tn.atWordOccurrence);
+          if (w) { tn.at = Number(w.start); resolvedCount++; }
+        } else if (tn.atSentence != null) {
+          const sg = sentences[Math.max(0, Math.min(sentences.length - 1, Number(tn.atSentence) || 0))];
+          if (sg) { tn.at = Number(sg.start); resolvedCount++; }
+        } else if (typeof tn.at === 'string' && /^(end|auto)$/i.test(tn.at.trim())) {
+          tn.at = Math.max(0, dur - (Number(tn.dur) || 0.4));
+          resolvedCount++;
+        }
+      });
+    }
+
+    if (job.timeline.camera && Array.isArray(job.timeline.camera.keyframes) && job.timeline.camera.keyframes.length) {
+      const kfs = job.timeline.camera.keyframes;
+      kfs.forEach((kf) => {
+        if (kf && typeof kf.t === 'string' && /^(end|auto)$/i.test(kf.t.trim())) { kf.t = dur; resolvedCount++; }
+      });
+      const lastKf = kfs[kfs.length - 1];
+      if (durExtended && lastKf && Number(lastKf.t) >= origDur - 0.35) {
+        lastKf.t = dur;
+        resolvedCount++;
+      }
+    }
+  }
+
+  // Also resolve auto/end/word cues on job.audio.{sfx,bgm,vo}
+  if (job.audio) {
+    (job.audio.sfx || []).forEach((s) => {
+      if (!s) return;
+      if (s.atWord != null) { const w = findWordCue(words, s.atWord, s.atWordOccurrence); if (w) { s.at = Number(w.start); resolvedCount++; } }
+      else if (s.atSentence != null) { const sg = sentences[Number(s.atSentence) || 0]; if (sg) { s.at = Number(sg.start); resolvedCount++; } }
+      else if (typeof s.at === 'string' && /^(end|auto)$/i.test(s.at.trim())) { s.at = Math.max(0, dur - 0.5); resolvedCount++; }
+    });
+    (job.audio.bgm || []).forEach((b) => {
+      if (!b) return;
+      if (typeof b.end === 'string' && /^(end|auto)$/i.test(b.end.trim())) { b.end = dur; resolvedCount++; }
+      else if (durExtended && b.end != null && Number(b.end) >= origDur - 0.35) { b.end = dur; resolvedCount++; }
+    });
+  }
+
+  if (resolvedCount && log) {
+    log('timeline anchors: resolved ' + resolvedCount + ' audio-first/auto timing cue(s) to dur=' + dur.toFixed(2) + 's');
+  }
+}
+
+module.exports = { prepareTimeline, searchStockImage, genImage, extractFilmstrip, resolveTimelineAnchors };

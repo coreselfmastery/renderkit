@@ -118,15 +118,15 @@ function frameSignatures(video, fps, maxFrames) {
   return { totalDecoded: n, step, frames };
 }
 
-function pixelDiff(a, b) {
+function pixelDiff(a, b, limitLen) {
   let sum = 0, changed = 0;
-  const len = a.length;
+  const len = limitLen ? Math.min(a.length, limitLen) : a.length;
   for (let i = 0; i < len; i++) {
     const d = Math.abs(a[i] - b[i]);
     sum += d;
     if (d >= 3) changed++;
   }
-  return { mad: sum / len, changed };
+  return { mad: sum / Math.max(1, len), changed };
 }
 
 function audioStats(video) {
@@ -229,10 +229,12 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
         if (d1.mad < 0.03 && d1.changed <= 1) identical++;
         identCompared++;
       }
-      // 2. 0.5-second beat check (catches real stalls without flagging subtle motion)
+      // 2. 0.5-second beat check (full frame + upper 72% content zone excluding bottom captions)
       const beatStride = Math.max(1, Math.round(sampleRate * 0.5));
+      const contentLen = 64 * 26; // rows 0..25 out of 36 (excludes y=72..100% caption zone)
       let beatFrozen = 0, beatCompared = 0;
       let curStaticSamples = 0, maxStaticSamples = 0;
+      let sceneFrozen = 0, curSceneStatic = 0, maxSceneStatic = 0;
       for (let i = 0; i + beatStride < frames.length; i++) {
         const db = pixelDiff(frames[i].pixels, frames[i + beatStride].pixels);
         if (db.mad < 0.18 && db.changed <= 3) {
@@ -242,6 +244,14 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
         } else {
           curStaticSamples = 0;
         }
+        const dc = pixelDiff(frames[i].pixels, frames[i + beatStride].pixels, contentLen);
+        if (dc.mad < 0.16 && dc.changed <= 2) {
+          sceneFrozen++;
+          curSceneStatic++;
+          if (curSceneStatic > maxSceneStatic) maxSceneStatic = curSceneStatic;
+        } else {
+          curSceneStatic = 0;
+        }
         beatCompared++;
       }
       let black = 0;
@@ -250,6 +260,8 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
       checks.identicalFramesPct = Number((identical / Math.max(1, identCompared) * 100).toFixed(1));
       checks.frozenPct = Number((beatFrozen / Math.max(1, beatCompared) * 100).toFixed(1));
       checks.maxStaticRunSec = Number((maxStaticSamples / Math.max(1, sampleRate)).toFixed(2));
+      checks.sceneStaticPct = Number((sceneFrozen / Math.max(1, beatCompared) * 100).toFixed(1));
+      checks.maxSceneStaticRunSec = Number((maxSceneStatic / Math.max(1, sampleRate)).toFixed(2));
       checks.blackPct = Number((black / frames.length * 100).toFixed(1));
       checks.sampledFrames = frames.length;
 
@@ -259,6 +271,8 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
       const maxHoldLimit = Math.min(15, Math.max(4, Number(dur || 10) * 0.75));
       if (checks.frozenPct > hard.frozenPct && checks.maxStaticRunSec > maxHoldLimit) {
         fail('frozen-frame ' + checks.frozenPct + '% (max hold ' + checks.maxStaticRunSec + 's > ' + maxHoldLimit.toFixed(1) + 's)');
+      } else if (Number(dur || 0) >= 12 && !hard.allowStaticScene && checks.sceneStaticPct > 94 && checks.maxSceneStaticRunSec > Math.max(8, Number(dur) * 0.65)) {
+        fail('visual scene frozen in content zone (' + checks.sceneStaticPct + '% static, max hold ' + checks.maxSceneStaticRunSec + 's — moving captions alone do not animate a frozen scene)');
       } else if (checks.maxStaticRunSec > 4 && log) {
         log('qa: NOTE longest visual hold ' + checks.maxStaticRunSec + 's (pacing advisory, not a dropped-frame error)');
       }

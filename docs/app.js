@@ -214,11 +214,19 @@ $$('button[data-add]').forEach((b) => b.addEventListener('click', () => addRow(b
 
 /* ---------------- duration inputs ---------------- */
 function durFromInputs() {
+  const raw = $('#fDurRaw') ? $('#fDurRaw').value.trim().toLowerCase() : '';
+  if (raw === 'auto') return 'auto';
   const min = Number($('#fDurMin').value) || 0;
   const sec = Number($('#fDurSec').value) || 0;
   return Math.max(0, min * 60 + sec);
 }
 function setDurInputs(sec) {
+  if (typeof sec === 'string' && sec.trim().toLowerCase() === 'auto') {
+    if ($('#fDurRaw')) { $('#fDurRaw').value = 'auto'; $('#fDurRaw').classList.remove('bad-input'); }
+    updateDurEcho();
+    return;
+  }
+  if ($('#fDurRaw') && $('#fDurRaw').value.trim().toLowerCase() === 'auto') $('#fDurRaw').value = '';
   sec = Math.max(0, Number(sec) || 0);
   $('#fDurMin').value = Math.floor(sec / 60);
   $('#fDurSec').value = Math.round((sec % 60) * 10) / 10;
@@ -226,15 +234,23 @@ function setDurInputs(sec) {
 }
 function updateDurEcho() {
   const d = durFromInputs();
+  if (d === 'auto') {
+    $('#fDurEcho').textContent = 'auto (engine fits exact VO speech length)';
+    return;
+  }
   const m = Math.floor(d / 60);
   const s = Math.round((d % 60) * 10) / 10;
   $('#fDurEcho').textContent = (m > 0 ? m + 'm ' : '') + s + 's · ' + (m > 0 ? m + ':' + (s < 10 ? '0' : '') + s : s) + (d >= 14400 ? ' (4h max)' : '');
-  $('#fDurRaw').placeholder = d > 0 ? fmtDur(d).replace('s', 's e.g.') : '90 / 1:30 / 1m30s / 2m';
+  $('#fDurRaw').placeholder = d > 0 ? fmtDur(d).replace('s', 's e.g.') : '90 / 1:30 / 1m30s / auto';
 }
-['fDurMin', 'fDurSec'].forEach((id) => $('#' + id).addEventListener('input', updateDurEcho));
+['fDurMin', 'fDurSec'].forEach((id) => $('#' + id).addEventListener('input', () => {
+  if ($('#fDurRaw') && $('#fDurRaw').value.trim().toLowerCase() === 'auto') $('#fDurRaw').value = '';
+  updateDurEcho();
+}));
 $('#fDurRaw').addEventListener('input', (e) => {
   const v = e.target.value.trim();
   if (v === '') { updateDurEcho(); return; }
+  if (v.toLowerCase() === 'auto') { e.target.classList.remove('bad-input'); updateDurEcho(); return; }
   const d = parseDur(v);
   if (!isNaN(d)) {
     setDurInputs(d);
@@ -256,7 +272,10 @@ window.RK_GUI_USE_TIMELINE = function (tl) {
 function compilePreviewHtml(job) {
   if (!window.RKTimeline) return '';
   const j = JSON.parse(JSON.stringify(job));
+  const _estDur = Number(j.duration) > 0 ? Number(j.duration) : 12;
   (j.timeline.tracks || []).forEach((tr) => {
+    if (typeof tr.end === 'string' && /^(auto|end)$/i.test(tr.end)) tr.end = _estDur;
+    if (typeof tr.start === 'string' && /^auto$/i.test(tr.start)) tr.start = 0;
     if (tr.type === 'image' && tr.search) {
       if (tr.search.source === 'pollinations') tr.src = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(tr.search.query) + '?width=1280&height=720&nologo=true';
       else tr.src = 'https://picsum.photos/seed/' + encodeURIComponent(String(tr.search.query).replace(/\W+/g, '-').slice(0, 40)) + '/1280/720';
@@ -390,10 +409,10 @@ function collectJob() {
   }
   if (caps.length) {
     job.captions = caps.map((c) => ({ start: c.start || 0, end: c.end || 0, text: c.text || '' }));
-    job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.05, color: $('#capColor').value, background: $('#capBg').value };
-    if (spCapStyle) job.captionsStyle.style = spCapStyle;
+    job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.046, color: $('#capColor').value, background: $('#capBg').value };
+    if (spCapStyle) { job.captionsStyle.style = spCapStyle; job.captionsStyle.styleMode = spCapStyle; }
   } else if (spCapStyle) {
-    job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.05, color: $('#capColor').value, background: $('#capBg').value, style: spCapStyle };
+    job.captionsStyle = { position: $('#capPos').value, size: Number($('#capSize').value) || 0.046, color: $('#capColor').value, background: $('#capBg').value, style: spCapStyle, styleMode: spCapStyle };
   }
 
   // watermark
@@ -422,7 +441,7 @@ function collectJob() {
     delete job.audio;
     delete job.captions;
   }
-  return job;
+  return sanitizeAndPolishJob(job);
 }
 window.RK_GUI_COLLECT = collectJob;
 
@@ -446,7 +465,13 @@ function validateJob(job) {
   if (!['1080p', '4k'].includes(job.output.resolution)) errs.push('resolution invalid');
   if (![24, 30, 60].includes(job.output.fps)) errs.push('fps must be 24/30/60');
   if (!['mp4', 'webm', 'gif', 'mov'].includes(job.output.format)) errs.push('format must be mp4/webm/gif/mov');
-  if (!(job.duration >= 0.5 && job.duration <= 14400)) errs.push('duration must be 0.5..14400 s (up to 4h; chunked auto-fanout recommended >= 2m)');
+  const isAutoDur = typeof job.duration === 'string' && job.duration.trim().toLowerCase() === 'auto';
+  const hasVoForAuto = !!((job.audio && (job.audio.vo || []).length) || ((job.timeline && job.timeline.tracks || []).some((t) => t && (t.type === 'vo' || t.type === 'video'))) || (job.speech && (job.speech.src || job.speech.transcribe)));
+  if (isAutoDur) {
+    if (!hasVoForAuto) errs.push('duration "auto" requires a voiceover or speech track');
+  } else if (!(job.duration >= 0.5 && job.duration <= 14400)) {
+    errs.push('duration must be 0.5..14400 s or "auto" (up to 4h)');
+  }
   if (!(job.html && job.html.trim()) && !job.htmlUrl && !job.timeline) errs.push('html document, htmlUrl, or timeline (Studio tab) required');
   if ((job.html || '').includes('<script') && !/<\/script>/i.test(job.html || '')) errs.push('html: unclosed <script> tag');
   if (job.timeline) {
@@ -456,7 +481,7 @@ function validateJob(job) {
       if (['image', 'video', 'audio', 'bgm', 'vo'].includes(tr.type) && !tr.src && !(tr.type === 'image' && (tr.search || tr.gen))) errs.push('timeline track ' + i + ' (' + tr.type + '): src / search / gen required');
       if (tr.type === 'text' && !tr.text) errs.push('timeline track ' + i + ' (text): text required');
       if (tr.type === 'counter' && tr.to == null) errs.push('timeline track ' + i + ' (counter): to required');
-      if (tr.end != null && tr.start != null && !(tr.end > tr.start)) errs.push('timeline track ' + i + ': end must be > start');
+      if (tr.end != null && tr.start != null && typeof tr.end === 'number' && typeof tr.start === 'number' && !(tr.end > tr.start)) errs.push('timeline track ' + i + ': end must be > start');
     });
     (job.timeline.transitions || []).forEach((t, i) => { if (t.at == null || !t.type) errs.push('transition ' + i + ': at and type required'); });
   }
@@ -467,7 +492,50 @@ function validateJob(job) {
   return errs;
 }
 
+function sanitizeAndPolishJob(job) {
+  if (!job || typeof job !== 'object') return job;
+  const out = job.output || {};
+  const isPortrait = ['9:16', '4:5', '3:4'].includes(String(out.aspect || '')) || (Number(out.height) > Number(out.width));
+  const hasVo = !!((job.audio && (job.audio.vo || []).length) || ((job.timeline && job.timeline.tracks || []).some((t) => t && t.type === 'vo')) || (job.speech && job.speech.transcribe));
+  if (job.speech && job.speech.captionStyle) {
+    job.captionsStyle = Object.assign({ position: 'bottom', size: isPortrait ? 0.044 : 0.046, background: 'rgba(6,8,14,0.72)' }, job.captionsStyle || {});
+    job.captionsStyle.style = job.speech.captionStyle;
+    job.captionsStyle.styleMode = job.speech.captionStyle;
+    if (isPortrait && job.speech.wordsPerCaption == null) job.speech.wordsPerCaption = 3;
+  } else if (job.captionsStyle && job.captionsStyle.style && !job.captionsStyle.styleMode) {
+    job.captionsStyle.styleMode = job.captionsStyle.style;
+  }
+  const hasCaps = (Array.isArray(job.captions) && job.captions.length > 0) || (hasVo && (!job.speech || job.speech.autoCaptions !== false));
+  // Drop stale 1-item dummy captions when speech autoCaptions is enabled for a real VO
+  if (hasVo && (!job.speech || job.speech.autoCaptions !== false) && Array.isArray(job.captions) && job.captions.length === 1 && Number(job.captions[0].end) <= 4) {
+    delete job.captions;
+  }
+  const capPos = (job.captionsStyle && job.captionsStyle.position) || 'bottom';
+  if (job.watermark && capPos === 'bottom' && job.watermark.position === 'bottom-center' && hasCaps) {
+    job.watermark.position = 'bottom-right';
+  }
+  if (job.timeline && Array.isArray(job.timeline.tracks)) {
+    const camHasKf = !!(job.timeline.camera && Array.isArray(job.timeline.camera.keyframes) && job.timeline.camera.keyframes.length >= 2);
+    job.timeline.tracks.forEach((tr) => {
+      if (!tr || typeof tr !== 'object') return;
+      if ((tr.type === 'text' || tr.type === 'counter') && hasCaps && !tr.allowCaptionOverlap && (!Array.isArray(tr.keyframes) || !tr.keyframes.length)) {
+        tr.style = tr.style || {};
+        const y = Number(tr.style.y != null ? tr.style.y : 0.5);
+        if (capPos === 'bottom' && y >= 0.65 && y <= 0.94) tr.style.y = 0.60;
+        if (capPos === 'top' && y >= 0.05 && y <= 0.22) tr.style.y = 0.25;
+      }
+      if (tr.type === 'image' && tr.kenburns == null && (!Array.isArray(tr.keyframes) || !tr.keyframes.length) && !camHasKf) {
+        const span = (typeof tr.end === 'number' && typeof tr.start === 'number') ? (tr.end - tr.start) : 4;
+        if (span >= 3) tr.kenburns = true;
+      }
+    });
+  }
+  return job;
+}
+window.RK_SANITIZE_JOB = sanitizeAndPolishJob;
+
 function fillForm(job) {
+  job = sanitizeAndPolishJob(job);
   $('#fId').value = job.id || uid();
   if (job.output) {
     const hasCustom = (job.output.aspect === 'custom' || (Number(job.output.width) > 0 && Number(job.output.height) > 0)) && job.output.kind !== 'graphic';
@@ -488,7 +556,7 @@ function fillForm(job) {
   const th = job.output && job.output.thumbnails;
   $('#fThumbMode').value = th === true ? 'true' : (th && th.style) ? th.style : '';
   $('#fThumbTitle').value = (th && th.title) || '';
-  setDurInputs(parseDur(job.duration) || 6);
+  setDurInputs((typeof job.duration === 'string' && job.duration.trim().toLowerCase() === 'auto') ? 'auto' : (parseDur(job.duration) || 6));
   $('#fHtml').value = job.html || '';
   $('#fBg').value = job.background || '#000000';
   $('#fSettle').value = job.settleMs != null ? job.settleMs : 300;
@@ -1563,61 +1631,71 @@ function localBuilder(desc) {
       z: -30, w: 1, fit: 'cover', kenburns: true
     });
   }
+  const shortTitle = topic.split(/\s+/).filter(Boolean).slice(0, 5).join(' ').toUpperCase() || 'FEATURED STORY';
   const chapterTexts = [
-    topic.toUpperCase().slice(0, 60),
-    'what nobody tells you',
-    'the real numbers',
-    'watch this part',
-    'here is the twist',
-    'this changes everything',
-    'save this',
-    'the final shift'
+    shortTitle,
+    'THE HIDDEN MECHANISM',
+    'BY THE NUMBERS',
+    'WHY IT SCALES FAST',
+    'THE TURNING POINT',
+    'WHAT COMES NEXT',
+    'KEY TAKEAWAY',
+    'LOOK CLOSER'
   ];
   const textTracks = [];
   for (let c = 0; c < nChapters; c++) {
     const t = chapterTexts[c % chapterTexts.length];
     textTracks.push({
-      type: 'text', text: t, start: c * chapterLen + 0.2, end: Math.min(dur, (c + 1) * chapterLen) - 0.15,
-      kinetic: c % 2 === 0 ? 'popWords' : 'focus', stagger: fast ? 0.06 : 0.1,
-      style: { size: vertical ? 7 : 9, color: c === 0 ? '#fff' : accentColor, family: headingFont, y: 0.4 }
+      type: 'text', text: t, start: c * chapterLen + 0.15, end: c === nChapters - 1 ? 'end' : Math.min(dur, (c + 1) * chapterLen) - 0.15,
+      kinetic: c % 2 === 0 ? 'popWords' : 'focus', stagger: fast ? 0.055 : 0.08,
+      maxLines: vertical ? 3 : 2,
+      style: { size: vertical ? 6.2 : 8.4, color: c === 0 ? '#ffffff' : accentColor, family: headingFont, stroke: '#000000', strokeWidth: 0.35, y: 0.36 }
     });
   }
-  const voScript = ('This is ' + topic + '. ' +
-    (fast ? 'Stay with me to the end, because the last part flips everything you thought you knew. ' : 'Take a slow look at this, because the details matter more than the headline. ') +
-    'Every chapter you are seeing was generated and rendered in the cloud. ' +
-    'The numbers keep climbing, and the trend is not slowing down. ' +
-    'Save this, share it, and follow for the full series.'
-  ).slice(0, 900);
+  const baseSentences = [
+    topic + ' is moving faster than almost anyone expected.',
+    (fast ? 'Watch closely, because the middle shift explains everything.' : 'When you break down the timeline, the pattern becomes unmistakable.'),
+    'First came the early signal that most observers ignored.',
+    'Then the scale compounded week after week until the old ceiling broke.',
+    'Look at the numbers rising across the entire system right now.',
+    'That single inflection point changed how every team builds from here.'
+  ];
+  const targetWords = Math.max(18, Math.round(dur * 2.4));
+  let voParts = [], wCount = 0, si = 0;
+  while (wCount < targetWords && si < 24) {
+    const sent = baseSentences[si % baseSentences.length];
+    voParts.push(sent);
+    wCount += sent.split(/\s+/).length;
+    si++;
+  }
+  const voScript = voParts.join(' ').slice(0, 1400);
   const tl = {
     background: (BR && BR.colors && BR.colors.bg) || '#05060a',
     fonts: [{ family: headingFont, gfont: true }],
-    camera: { keyframes: [{ t: 0, zoom: 1 }, { t: dur, zoom: 1 + (fast ? 0.09 : 0.04), x: 0.04, y: -0.02 }] },
+    camera: { keyframes: [{ t: 0, zoom: 1 }, { t: 'end', zoom: 1 + (fast ? 0.09 : 0.05), x: 0.03, y: -0.02 }] },
     parallax: fast ? 1.3 : 1,
-    fx: { grain: 0.05, vignette: 0.45, letterbox: vertical ? 0 : 0.05 },
+    fx: { grain: 0.04, vignette: 0.45, letterbox: vertical ? 0 : 0.04 },
     tracks: [
-      ...imgTracks,
+      ...imgTracks.map((im, idx) => idx === imgTracks.length - 1 ? Object.assign({}, im, { end: 'end' }) : im),
       ...textTracks,
-      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: Math.min(dur * 0.7, 20), prefix: '$', style: { size: vertical ? 10 : 12, color: accentColor, y: 0.63 } },
-      { type: 'shape', shape: 'underline', start: 0.5, end: Math.min(dur * 0.45, 8), style: { color: primaryColor, x: 0.5, y: 0.52, w: 0.4 } },
-      { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.9 },
-      ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.7 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.6 }] : []),
+      { type: 'sticker', preset: 'progress-bar', start: 0, end: 'end', z: 45, style: { x: 0.5, y: 0.035, w: 0.9, h: 0.012, accent: accentColor } },
+      { type: 'shape', shape: 'underline', start: 0.4, end: Math.min(dur * 0.45, 7), style: { color: primaryColor, x: 0.5, y: 0.48, w: 0.38 } },
+      { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.85 },
+      ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.65 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.55 }] : []),
       { type: 'vo', src: 'kokoro:af_heart:' + voScript, start: 0.15, volume: 1 },
-      { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.28 },
-      { type: 'audio', src: 'sfx:boom', at: Math.max(0.1, dur - 0.5), volume: 0.8 }
+      { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, end: 'end', volume: 0.25 },
+      { type: 'audio', src: 'sfx:boom', at: 'end', volume: 0.75 }
     ],
-    transitions: [{ at: chapterLen, type: 'ink', dur: 0.5 }].concat(
-      Array.from({ length: Math.max(0, nChapters - 1) }, (_, i) => ({ at: (i + 1) * chapterLen, type: i % 2 ? 'whip' : 'ink', dur: 0.4 }))
-    )
+    transitions: Array.from({ length: Math.max(0, nChapters - 1) }, (_, i) => ({ at: (i + 1) * chapterLen, type: i % 2 ? 'whip' : 'ink', dur: 0.4 }))
   };
-  const caps = [{ start: 0.3, end: Math.min(dur * 0.4, 3), text: topic.slice(0, 60) }];
   const job = {
     id: uid(), createdAt: new Date().toISOString(),
     notes: 'agent build: ' + topic.slice(0, 40) + ((BR && RKBrand.hasBrand && RKBrand.hasBrand()) ? ' · brand kit' : ''),
-    output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: topic.toUpperCase().slice(0, 30) } },
+    output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: shortTitle.slice(0, 30) } },
     duration: dur,
     timeline: tl,
-    speech: { align: true, vad: true, autoCaptions: true, captionStyle: 'hormozi-pop' },
-    captions: caps,
+    speech: { align: true, vad: true, fitDuration: true, autoCaptions: true, wordsPerCaption: vertical ? 3 : 4, captionStyle: 'hormozi-pop' },
+    captionsStyle: { position: 'bottom', style: 'hormozi-pop', styleMode: 'hormozi-pop', size: vertical ? 0.044 : 0.046, background: 'rgba(6,8,14,0.72)' },
     audio: { autoSfx: { src: 'sfx:tick', per: 'word', volume: 0.35 }, duck: { enabled: true } }
   };
   // v10: long-form >= 4 min -> automatic chunked fan-out (parallel runners)
@@ -1639,7 +1717,12 @@ const RK_SYSTEM_PROMPT =
   'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1|4:5|21:9, resolution, fps, format, thumbnails{count,style: bold|dark|neon|clean|minimal|viral|code,title}}, duration (seconds or "1m30s"), audio{vo[](src may be "tts:text"),bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
   'STORAGE: RKStorage uploads files to the repo (uploads/) with permanent raw URLs — use them as srcs.\n' +
   'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"design","desc":"viral thumbnail: TITLE"} (v7 graphics) or {"do":"storage"} or {"do":"add_track","track":{...}} or {"do":"update_track","index":0,"patch":{...}} or {"do":"delete_track","index":0} or {"do":"add_keyframe","index":0,"keyframe":{"t":1,"x":0.5,"y":0.3,"scale":1.2,"ease":"spring"}} or {"do":"add_transition","transition":{"at":3,"type":"whip","dur":0.4}} or {"do":"set_fx","fx":{"grain":0.05,"vignette":0.45,"letterbox":0.08}} or {"do":"viral_polish"} or {"do":"status"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
-  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, tts: voiceover with ducked BGM for explainers. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active. THINK like a senior editor (the Skills tab has the full editing knowledge kernel).\n' +
+  'V10 PRO POLISH LAWS (CRITICAL — obey on EVERY job):\n' +
+  '1) AUDIO-FIRST DURATION: Use "duration": "auto" (or "speech": {"fitDuration": true}) whenever generating voiceover so trailing sentences are NEVER cut off; anchor tracks/transitions to speech with "end": "end", atWord: "...", or atSentence: N.\n' +
+  '2) SAFE ZONES: When bottom captions are on, reserve y = 0.72..0.94 (captions auto-set wordsPerCaption: 3 on portrait). Place headlines/charts/counters at y = 0.14..0.60, or in raw HTML use rk.safeZone("captions") / var(--rk-safe-bottom). Never collide watermark/bottom-center with captions.\n' +
+  '3) VISUAL BEATS & HEADLINE BUDGET: Never leave the upper 72% scene static while only captions move (the QA gate fails frozen content regions). Cut B-roll, advance chart data, pan camera, or animate kinetic beats every 2-4 seconds (rk.sceneBeat(t, N)). Keep headlines 2-6 punchy words and call rk.fitText(el, { maxLines: 3 }) in HTML.\n' +
+  '4) 2-PASS VISUAL QA: For complex scenes, set "output": {"draft": true} (540p @ 15fps) first, inspect out/<id>/contact-sheet.jpg and render.log, fix pacing/layout/framing, then re-render 1080p/4k.\n' +
+  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, kokoro:/tts: voiceover with ducked BGM for explainers. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active.\n' +
   'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block. When asked for a graphic (thumbnail/banner/logo/carousel/post), output a complete graphic job JSON (output.kind: "graphic") with the full static HTML design in ONE ```json block.';
 let chatHistory = [];
 /* v7: the brand kit rides along with every AI-director call */
@@ -1770,6 +1853,7 @@ async function executeAction(act) {
           t.style = Object.assign({ emphColor: '#ffd54a', stroke: '#000', strokeWidth: 0.35 }, t.style || {});
         }
       });
+      const fakeJob = sanitizeAndPolishJob({ output: { aspect: '9:16' }, captionsStyle: { position: 'bottom', styleMode: 'hormozi-pop', style: 'hormozi-pop' }, timeline: m });
       m.fx = Object.assign({ grain: 0.04, vignette: 0.4 }, m.fx || {});
       if (window.RKTimelineEditor && RKTimelineEditor.setModel) RKTimelineEditor.setModel(m, true);
       return 'applied viral v8 polish (progress bar + hormozi kinetic captions + vignette)';

@@ -681,25 +681,59 @@ const RK_HELPERS = String.raw`
 
   /* ================= safe zones + auto-fit (v5) ================= */
   var SAFE_ZONES = {
-    tiktok: { top: 0.09, bottom: 0.22, left: 0.06, right: 0.06 },   // Shorts/Reels UI: caption + right rail
-    ig: { top: 0.12, bottom: 0.18, left: 0.05, right: 0.05 },        // IG Reels: top title + bottom CTA
-    yt: { top: 0.07, bottom: 0.12, left: 0.05, right: 0.14 }        // YouTube Shorts: title + like rail
+    tiktok: { top: 0.09, bottom: 0.24, left: 0.06, right: 0.06 },   // Shorts/Reels UI + bottom captions
+    ig: { top: 0.12, bottom: 0.22, left: 0.05, right: 0.05 },        // IG Reels: top title + bottom CTA + captions
+    yt: { top: 0.07, bottom: 0.18, left: 0.05, right: 0.14 },        // YouTube Shorts: title + like rail
+    captions: { top: 0.08, bottom: 0.26, left: 0.06, right: 0.06 }   // Broadcast safe zone with bottom captions
   };
   function safeZone(name) {
-    var z = SAFE_ZONES[String(name || '').toLowerCase()] || SAFE_ZONES.tiktok;
-    return { top: z.top, bottom: z.bottom, left: z.left, right: z.right,
-             css: 'top:' + (z.top * 100) + '%;bottom:' + (z.bottom * 100) + '%;left:' + (z.left * 100) + '%;right:' + (z.right * 100) + '%' };
+    var base = SAFE_ZONES[String(name || '').toLowerCase()] || SAFE_ZONES.tiktok;
+    var top = base.top, bottom = base.bottom, left = base.left, right = base.right;
+    var rkSafe = window.__RK_SAFE__;
+    if (rkSafe) {
+      top = Math.max(top, Number(rkSafe.top) || 0);
+      bottom = Math.max(bottom, Number(rkSafe.bottom) || 0);
+    } else {
+      var job = window.renderkit && window.renderkit.job;
+      var hasCaps = job && ((Array.isArray(job.captions) && job.captions.length) || (job.speech && job.speech.autoCaptions !== false));
+      if (hasCaps) {
+        var pos = (job.captionsStyle && job.captionsStyle.position) || 'bottom';
+        if (pos === 'bottom') bottom = Math.max(bottom, 0.25);
+        else if (pos === 'top') top = Math.max(top, 0.22);
+      }
+    }
+    return { top: top, bottom: bottom, left: left, right: right,
+             contentTop: top, contentBottom: 1 - bottom, contentHeight: Math.max(0.2, 1 - top - bottom),
+             css: 'top:' + (top * 100) + '%;bottom:' + (bottom * 100) + '%;left:' + (left * 100) + '%;right:' + (right * 100) + '%' };
   }
-  /* shrink el's font-size until it fits parent box (or one line). Sync+deterministic. */
+  /* shrink el's font-size until it fits parent box (single-line default, or multi-line via maxLines/maxHeight). Sync+deterministic. */
   function fitText(el, opts) {
     if (!el || !el.parentElement) return el;
     opts = opts || {};
     var pad = opts.pad != null ? opts.pad : 0.02;
     var box = el.parentElement.getBoundingClientRect();
-    var maxW = box.width * (1 - pad * 2);
+    var maxW = opts.maxWidth != null ? opts.maxWidth : (box.width * (1 - pad * 2));
     var size = parseFloat(window.getComputedStyle(el).fontSize) || 24;
     var min = opts.min != null ? opts.min : 8;
     var guard = 60;
+    if (opts.maxLines != null || opts.maxHeight != null || opts.multiline) {
+      var maxH = opts.maxHeight != null ? opts.maxHeight : (box.height * (1 - pad * 2));
+      var maxLines = opts.maxLines != null ? Number(opts.maxLines) : 3;
+      var lh = parseFloat(window.getComputedStyle(el).lineHeight) / Math.max(1, size);
+      if (!isFinite(lh) || lh <= 0) lh = 1.15;
+      el.style.whiteSpace = 'normal';
+      el.style.wordBreak = 'normal';
+      el.style.overflowWrap = 'break-word';
+      el.style.textWrap = 'balance';
+      while (guard-- > 0 && size > min) {
+        var r = el.getBoundingClientRect();
+        var lines = r.height / Math.max(1, size * lh);
+        if (el.scrollWidth <= maxW && el.scrollHeight <= maxH && lines <= maxLines + 0.3) break;
+        size -= Math.max(0.5, size * 0.06);
+        el.style.fontSize = size + 'px';
+      }
+      return el;
+    }
     el.style.whiteSpace = 'nowrap';
     while (guard-- > 0 && size > min) {
       if (el.scrollWidth <= maxW && el.scrollWidth > 0) break;
@@ -831,6 +865,12 @@ const RK_HELPERS = String.raw`
     useCurrentFrame: useCurrentFrame,
     interpolate: interpolate,
     beatNear: beatNear,
+    sceneBeat: function (t, beats, dur) {
+      var n = Math.max(1, Number(beats) || 4);
+      var d = Number(dur) || ((RK && RK.duration) || 10);
+      var idx = Math.min(n - 1, Math.max(0, Math.floor((Number(t) || 0) / Math.max(0.1, d / n))));
+      return { index: idx, total: n, progress: Math.max(0, Math.min(1, (Number(t) - idx * (d / n)) / Math.max(0.1, d / n))) };
+    },
     get time() { return RK ? RK.time : 0; },
     get frame() { return Math.round((RK ? RK.time : 0) * ((RK && RK.fps) || 30)); },
     get audio() { return A(); }

@@ -59,6 +59,8 @@ with permanent tokenless download URLs.
       "language": "en",         // auto | en | es | fr | ja | zh | hi | ...
       "autoCaptions": true,
       "captionStyle": "hormozi-pop", // hormozi-pop|karaoke-fill|highlight-pill|typewriter|blur-reveal
+      "fitDuration": true,
+      "tailPad": 0.45,
       "wordsPerCaption": 3
     }
 
@@ -261,7 +263,7 @@ window.rk (v9 director toolkit):
   rk.version, rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
   rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...), rk.seq(t, s, e)
   rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
-  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.beat(t), rk.beatPulse(t)
+  rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.sceneBeat(t), rk.beatPulse(t)
   rk.spectrum(t, band?), rk.beatNear(t, w?), rk.silenceAt(t), rk.bpm
   rk.isSpeaking(t), rk.speechSegmentAt(t), rk.words(), rk.wordsAt(start, end)
   rk.activeWord(t), rk.activeCaption(t)

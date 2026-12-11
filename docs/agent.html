@@ -67,7 +67,7 @@
     "crf": 18,                                 // quality: mp4 0-51 (18), webm 4-63 (32)
     "thumbnails": { "count": 4, "style": "bold|dark|neon|clean|minimal", "title": "THUMB TEXT", "times": [1.5, 3.2] }
   },
-  "duration": 12 | "12" | "0:12" | "1m30s" | "2m 30s" | "1h 5m",   // 0.5 .. 14400 s (up to 4 hours)
+  "duration": "auto" | 12 | "0:12" | "1m30s" | "2m 30s",   // "auto" sizes to VO length (0.5 .. 14400 s)
   "engine": { "workers": 4 },                  // 1-8 parallel Chromium capture workers (default: auto = cores × RAM budget)
 
   // CONTENT — exactly ONE of: timeline (recommended) | html | htmlUrl
@@ -212,7 +212,8 @@ GET https://api.github.com/repos/&lt;owner&gt;/renderkit/actions/runs?per_page=5
 GET https://api.github.com/repos/&lt;owner&gt;/renderkit/contents/done/&lt;id&gt;.json     // has release.downloads[]</code></pre>
 <p class="callout"><b>Google Drive too?</b> If the repo secret <code>GDRIVE_CREDENTIALS</code> is set, every video is also pushed to Drive with an anyone-with-link URL recorded in <code>done/&lt;id&gt;.gdrive.json</code> and the artifact. Releases need <b>nothing</b> — they're automatic.</p>
 
-<h2>7 · End-to-end agent recipe (copy this flow)</h2>
+<h2>7 · End-to-end agent recipe (Audio-first + 2-Pass QA)</h2>
+<p class="callout"><b>Audio-first duration &amp; safe zones:</b> Set <code>"duration": "auto"</code> (or <code>speech.fitDuration: true</code>) so trailing narration is never clipped, and anchor tracks with <code>end: "end"</code> / <code>atWord</code> / <code>atSentence</code>. Keep headlines 2–6 words, reserve <code>y = 0.72..0.94</code> for captions (<code>rk.safeZone("captions")</code>), animate the upper 72% every 2–4s (<code>sceneStaticPct</code> QA fails frozen scenes), and render a fast <code>output.draft: true</code> pass first to inspect <code>contact-sheet.jpg</code> before final 1080p/4k.</p>
 <pre><code>1. INVENT: pick a story, write the hook first 3 seconds. Fast pacing: a visual event every 2-4s.
 2. DRAFT: build the job JSON — timeline with 3-6 image/gen/search tracks (z: -50/0/40), 2-4 kinetic text
    tracks, a counter if numbers matter, transitions at scene cuts, captions (timing backbone),

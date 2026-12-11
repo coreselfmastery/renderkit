@@ -25,10 +25,11 @@ const path = require('path');
 const { captureFrames, captureStills, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
-const { parseDuration, fmtDuration, engineInfo, MIN_DURATION, MAX_DURATION } = require('./src/util');
+const { parseDuration, fmtDuration, engineInfo, isAutoDuration, MIN_DURATION, MAX_DURATION } = require('./src/util');
+const { probe } = require('./src/assets');
 const { expandJobSynth } = require('./src/sfx');
 const { runSpeechPipeline } = require('./src/speech');
-const { prepareTimeline } = require('./src/timeline-prep');
+const { prepareTimeline, resolveTimelineAnchors } = require('./src/timeline-prep');
 const { createProgress } = require('./src/progress');
 const { generateThumbnails } = require('./src/thumbs');
 const { runFarm, scanFarmTasks, parseCloneSrc } = require('../farm/run-farm');
@@ -108,9 +109,17 @@ function validate(job) {
     if (o.chroma != null) need(Number(o.chroma) >= 0 && Number(o.chroma) <= 12, 'output.chroma: 0..12 px');
     if (job.seed != null) need(Number.isFinite(Number(job.seed)) && job.seed >= 0, 'seed: non-negative number (deterministic re-renders)');
     let d = null;
-    try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s"…)'); }
-    if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 4 hours; minutes are fine: "2:30" = 2m 30s)');
-    if (d == null && isGraphic) { /* graphic jobs get a default duration below — no error */ }
+    const autoDur = isAutoDuration(job.duration);
+    const hasSpeechOrVo = !!((job.audio && Array.isArray(job.audio.vo) && job.audio.vo.length) ||
+      (job.timeline && Array.isArray(job.timeline.tracks) && job.timeline.tracks.some((t) => t && (t.type === 'vo' || t.type === 'video'))) ||
+      (job.speech && (job.speech.src || job.speech.transcribe)));
+    if (autoDur) {
+      need(hasSpeechOrVo || isGraphic, 'duration: "auto" requires a voiceover, video, or speech track to size against');
+    } else {
+      try { d = parseDuration(job.duration); } catch (e) { errors.push('duration: ' + e.message + ' (accepts seconds, "mm:ss", "1m30s", "1.5m", "2m 30s", or "auto")'); }
+      if (d != null) need(d >= MIN_DURATION && d <= MAX_DURATION, 'duration: ' + MIN_DURATION + '..' + MAX_DURATION + ' seconds (i.e. up to 4 hours; minutes are fine: "2:30" = 2m 30s)');
+      if (d == null && isGraphic) { /* graphic jobs get a default duration below — no error */ }
+    }
     need(!!(job.html && String(job.html).trim()) || !!job.htmlUrl || !!job.timeline, 'html (inline document), htmlUrl, or timeline (v3 multi-track timeline) is required');
     if (job.timeline && typeof job.timeline !== 'object') errors.push('timeline: must be an object with tracks[]');
     if (job.timeline && !Array.isArray(job.timeline.tracks)) errors.push('timeline.tracks: required array (image/video/text/shape/counter/audio/bgm/vo tracks)');
@@ -249,11 +258,14 @@ async function main() {
   const prog = createProgress({ jobId: id, outDir, upload: upload && process.env.RK_PROGRESS !== '0' ? upload : null, log });
   try {
     const info = engineInfo();
-    const dur = parseDuration(job.duration);
+    const requestedAutoDur = isAutoDuration(job.duration);
+    const fitDurToSpeech = requestedAutoDur || !!(job.autoDuration || (job.speech && job.speech.fitDuration));
+    let origDur = requestedAutoDur ? null : parseDuration(job.duration);
+    let dur = origDur;
     const spec = outputSpec(job);
-    log('RenderKit v10 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v10 — job ' + id + ' (' + (spec.format) + ', ' + (requestedAutoDur ? 'auto' : fmtDuration(dur)) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
-    await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
+    await prog.report('prepare', { percent: 2, note: job.timeline ? 'timeline job' : 'html job', durationSeconds: dur || 0, fps: spec.fps, workers: null });
 
     // ---- stage (v9): Kaggle GPU farm — AI images / SFX / BGM / voice clones
     //  generated on T4 x2 kernels, results mapped straight back into the job.
@@ -267,7 +279,7 @@ async function main() {
     });
     if (farm && (farm.ran || (farm.fallbacks && farm.fallbacks.length))) job.__farm = farm;
 
-    // ---- stage 0 (v3): synth SFX expansion + timeline preparation ----
+    // ---- stage 0 (v3): synth SFX expansion + audio-first duration + timeline preparation ----
     if (job.audio || job.timeline) {
       await expandJobSynth(job, mediaDir, log);
     }
@@ -275,7 +287,48 @@ async function main() {
       await prog.report('speech', { percent: 4, note: 'v9 Speech AI (WhisperX + faster-whisper + Silero VAD)' });
       await runSpeechPipeline({ job, tmpDir: mediaDir, jobDir, log });
     }
+
+    // Audio-first duration resolution: measure true synthesized/aligned VO length before compiling timeline/scene
+    let measuredVoEnd = Number(job.__speech && job.__speech.voEnd) || 0;
+    const inspectVoEnd = (arr) => {
+      for (const t of arr || []) {
+        if (!t || !t.src) continue;
+        const st = Number(t.start) || 0;
+        let td = Number(t.__duration) || 0;
+        if (!td && typeof t.src === 'string' && fs.existsSync(t.src)) {
+          try { td = Number(probe(t.src).duration) || 0; t.__duration = td; } catch (e) {}
+        }
+        if (t.end != null && Number.isFinite(Number(t.end))) td = Math.min(td || (Number(t.end) - st), Math.max(0, Number(t.end) - st));
+        if (st + td > measuredVoEnd) measuredVoEnd = st + td;
+      }
+    };
+    inspectVoEnd(job.audio && job.audio.vo);
+    inspectVoEnd((job.timeline && job.timeline.tracks || []).filter((t) => t && t.type === 'vo'));
+
+    const tailPad = Number((job.speech && job.speech.tailPad != null) ? job.speech.tailPad : 0.45);
+    if (requestedAutoDur) {
+      let maxTrackEnd = 0;
+      if (job.timeline && Array.isArray(job.timeline.tracks)) {
+        for (const t of job.timeline.tracks) {
+          const e = Number(t && t.end);
+          if (Number.isFinite(e) && e > maxTrackEnd) maxTrackEnd = e;
+        }
+      }
+      const rawDur = measuredVoEnd > 0 ? (measuredVoEnd + tailPad) : (maxTrackEnd > 0 ? maxTrackEnd : 6);
+      dur = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.ceil(rawDur * 10) / 10));
+      job.duration = dur;
+      log('duration (auto): resolved to ' + dur.toFixed(2) + 's (VO end ' + measuredVoEnd.toFixed(2) + 's + ' + tailPad + 's tail)');
+    } else if (fitDurToSpeech && measuredVoEnd > 0 && measuredVoEnd + tailPad > dur) {
+      const prevDur = dur;
+      dur = Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.ceil((measuredVoEnd + tailPad) * 10) / 10));
+      job.duration = dur;
+      log('duration (fitDuration): extended ' + prevDur.toFixed(2) + 's -> ' + dur.toFixed(2) + 's to prevent VO cutoff');
+    } else if (measuredVoEnd > dur + 0.15) {
+      log('WARNING: voiceover ends at ' + measuredVoEnd.toFixed(2) + 's > job.duration (' + dur.toFixed(2) + 's) — trailing narration will be cut off; use "duration": "auto" or "speech.fitDuration": true');
+    }
+
     if (job.timeline) {
+      resolveTimelineAnchors(job, dur, log, { origDur });
       await prog.report('media', { percent: 6, note: 'resolving timeline media (stock/AI/images/videos)' });
       await prepareTimeline({ job, tmpDir: mediaDir, jobDir, log });
       await prog.report('media', { percent: 12, note: 'timeline compiled' });
@@ -565,7 +618,11 @@ async function main() {
   console.log(JSON.stringify(result));
 }
 
-main().catch((e) => {
-  console.error('[rk] fatal: ' + ((e && e.message) || e));
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error('[rk] fatal: ' + ((e && e.message) || e));
+    process.exit(1);
+  });
+}
+
+module.exports = { validate };

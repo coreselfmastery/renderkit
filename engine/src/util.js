@@ -191,12 +191,13 @@ async function fetchWithRetry(url, opts = {}) {
   throw lastErr || new Error('fetch failed: ' + String(url).slice(0, 140));
 }
 
-const POLLINATIONS_RE = /^https?:\/\/image\.pollinations\.ai\//i;
+const POLLINATIONS_RE = /^https?:\/\/(?:image|gen)\.pollinations\.ai\//i;
 function isPollinationsUrl(u) { return POLLINATIONS_RE.test(String(u || '')); }
+function isAutoDuration(v) { return typeof v === 'string' && v.trim().toLowerCase() === 'auto'; }
 
 module.exports = {
   MIN_DURATION, MAX_DURATION,
   parseDuration, fmtDuration, clamp,
-  fetchWithRetry, isPollinationsUrl, sleep,
+  fetchWithRetry, isPollinationsUrl, isAutoDuration, sleep,
   engineInfo, planWorkers, splitFrames, autoSfxTriggers
 };

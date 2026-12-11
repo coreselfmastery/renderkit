@@ -51,6 +51,46 @@ function probe(file) {
   };
 }
 
+function sniffImageExt(file) {
+  try {
+    const fd = fs.openSync(file, 'r');
+    const buf = Buffer.alloc(12);
+    const n = fs.readSync(fd, buf, 0, 12, 0);
+    fs.closeSync(fd);
+    if (n >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return '.jpg';
+    if (n >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return '.png';
+    if (n >= 4 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return '.webp';
+  } catch (e) {}
+  return null;
+}
+
+/**
+ * Pollinations keyless images sometimes bake a corner "pollinations.ai" badge
+ * into the bottom ~5% even with ?nologo=true. Crop bottom 7% + 1% side trim
+ * safely with ffmpeg (preserving aspect-clean even dimensions) unless opted out.
+ */
+function stripPollinationsWatermark(file, log) {
+  try {
+    if (!file || !fs.existsSync(file)) return file;
+    const ext = sniffImageExt(file) || '.jpg';
+    const out = file + '.crop' + ext;
+    const r = spawnSync('ffmpeg', [
+      '-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
+      '-i', file,
+      '-vf', 'crop=trunc(iw*0.98/2)*2:trunc(ih*0.93/2)*2:trunc(iw*0.01/2)*2:0',
+      ...(ext === '.jpg' ? ['-q:v', '2'] : []),
+      out
+    ], { encoding: 'utf8', timeout: 30000 });
+    if (r.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 500) {
+      fs.renameSync(out, file);
+      if (log) log('asset: cropped Pollinations bottom edge badge -> ' + path.basename(file));
+    } else {
+      try { fs.rmSync(out, { force: true }); } catch (e) {}
+    }
+  } catch (e) {}
+  return file;
+}
+
 function resolveSrc(src, job) {
   if (typeof src !== 'string' || !src.trim()) throw new Error('empty src');
   const asset = (job.assets || []).find((a) => a.id === src);
@@ -92,6 +132,7 @@ async function downloadAsset(src, tmpDir, jobDir, job) {
     await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(file));
     const st = fs.statSync(file);
     if (st.size > MAX_ASSET_BYTES) throw new Error('asset too large (>2GB): ' + url.slice(0, 200));
+    if (isPoll && !(job && job.__cropWatermark === false)) stripPollinationsWatermark(file);
     return file;
   }
   // local path: repo-relative or job-relative — walk up from the job file
@@ -110,4 +151,4 @@ async function downloadAsset(src, tmpDir, jobDir, job) {
   return hit;
 }
 
-module.exports = { probe, resolveSrc, downloadAsset, MAX_ASSET_BYTES, resolveSfxUrl };
+module.exports = { probe, resolveSrc, downloadAsset, stripPollinationsWatermark, MAX_ASSET_BYTES, resolveSfxUrl };

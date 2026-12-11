@@ -458,6 +458,182 @@ async function testV9SpeechAndBugfixes() {
   console.log('PASS [7/7] v9 Kokoro/WhisperX/faster-whisper/Silero VAD, runtime v9 helpers & bugfix regressions');
 }
 
+
+async function testV10PolishAndAudioFirst() {
+  const speech = require('./src/speech');
+  const { resolveTimelineAnchors } = require('./src/timeline-prep');
+  const { compileTimeline } = require('./src/timeline');
+  const { validate } = require('./run-job');
+  const { stripPollinationsWatermark, probe } = require('./src/assets');
+  const { RK_HELPERS } = require('./src/runtime');
+
+  // 1) render.js caption layout & styleMode normalization checks
+  const renderSrc = fs.readFileSync(path.join(__dirname, 'src/render.js'), 'utf8');
+  assert(renderSrc.includes('width:fit-content;max-width:88%;margin:0 auto'), 'render.js must use full-span fit-content caption centering');
+  assert(!renderSrc.includes("left:50%;transform:translateX(-50%);' + pos + ';max-width:86%"), 'render.js still has legacy 50%-wrap bug');
+  assert(renderSrc.includes('--rk-safe-bottom') && renderSrc.includes('__RK_SAFE__'), 'render.js must expose safe-zone CSS vars');
+  assert(renderSrc.includes('el.__cap = null;'), 'render.js must reset el.__cap when caption disappears');
+
+  // 2) preview.js caption layout check
+  const prevSrc = fs.readFileSync(path.join(__dirname, '../docs/preview.js'), 'utf8');
+  assert(prevSrc.includes('width:fit-content;max-width:88%;margin:0 auto'), 'docs/preview.js must match full-span fit-content centering');
+
+  // 3) Sentence & pause caption grouping (no multi-sentence collisions in one chunk)
+  const sentWords = [
+    { word: 'Mars.', start: 0.1, end: 0.45 },
+    { word: 'Venus.', start: 0.6, end: 0.95 },
+    { word: 'Every', start: 1.1, end: 1.4 },
+    { word: 'planet', start: 1.4, end: 1.75 },
+    { word: 'rotates.', start: 1.75, end: 2.1 }
+  ];
+  const sCaps = speech.groupWordsToCaptions(sentWords, 4);
+  assert.strictEqual(sCaps.length, 3, 'Expected sentence punctuation to split into 3 captions, got ' + sCaps.length);
+  assert.strictEqual(sCaps[0].text, 'Mars.');
+  assert.strictEqual(sCaps[1].text, 'Venus.');
+  assert.strictEqual(sCaps[2].text, 'Every planet rotates.');
+
+  // 4) duration: "auto" validation
+  validate({
+    id: 'rk-auto-ok',
+    duration: 'auto',
+    output: { aspect: '9:16', resolution: '1080p', fps: 30, format: 'mp4' },
+    audio: { vo: [{ src: 'kokoro:af_heart:Hello world' }] },
+    html: '<h1>Hello</h1>'
+  });
+  let badAutoThrew = false;
+  try {
+    validate({
+      id: 'rk-auto-bad',
+      duration: 'auto',
+      output: { aspect: '9:16', resolution: '1080p', fps: 30, format: 'mp4' },
+      html: '<h1>Silent</h1>'
+    });
+  } catch (e) { badAutoThrew = true; }
+  assert(badAutoThrew, 'duration: "auto" without VO/speech/video should fail validation');
+
+  // 5) Audio-first resolveTimelineAnchors (atWord, untilWord, atSentence, end, after, trailing bg extension)
+  const anchorJob = {
+    duration: 14,
+    words: [
+      { word: 'Look', start: 0.2, end: 0.5 },
+      { word: 'closer.', start: 0.5, end: 0.9 },
+      { word: 'Take', start: 5.0, end: 5.3 },
+      { word: 'care', start: 5.3, end: 5.7 },
+      { word: 'now.', start: 5.7, end: 6.1 }
+    ],
+    timeline: {
+      camera: { keyframes: [{ t: 0, zoom: 1 }, { t: 10, zoom: 1.1 }] },
+      transitions: [{ atSentence: 1, type: 'whip', dur: 0.4 }],
+      tracks: [
+        { id: 'bg', type: 'image', src: 'x.jpg', start: 0, end: 10, w: 1 },
+        { id: 'c1', type: 'text', text: 'TAKE CARE', atWord: 'Take', end: 'end' },
+        { id: 'c2', type: 'sticker', preset: 'callout', start: 'auto', after: 'bg', end: 'end' }
+      ]
+    }
+  };
+  resolveTimelineAnchors(anchorJob, 14, () => {}, { origDur: 10 });
+  assert.strictEqual(anchorJob.timeline.tracks[0].end, 14, 'Trailing background track should auto-extend to 14s');
+  assert(Math.abs(anchorJob.timeline.tracks[1].start - 4.95) < 0.05, 'atWord should resolve start near 5.0s');
+  assert.strictEqual(anchorJob.timeline.tracks[1].end, 14, 'end: "end" should resolve to 14s');
+  assert.strictEqual(anchorJob.timeline.transitions[0].at, 5.0, 'atSentence: 1 transition should land on sentence 2 start');
+  assert.strictEqual(anchorJob.timeline.camera.keyframes[1].t, 14, 'Camera end keyframe should extend to 14s');
+
+  // 6) timeline.js safe-zone auto-lift + WhisperX word-sync
+  const tlJob = {
+    id: 'rk-tl-sync',
+    duration: 5,
+    output: { aspect: '9:16', resolution: '1080p', fps: 30, format: 'mp4' },
+    captionsStyle: { position: 'bottom', style: 'hormozi-pop' },
+    captions: [{ start: 0.2, end: 3.0, text: 'WAIT FOR IT' }],
+    words: [
+      { word: 'WAIT', start: 0.2, end: 0.4 },
+      { word: 'FOR', start: 1.5, end: 1.9 },
+      { word: 'IT', start: 2.2, end: 2.8 }
+    ],
+    timeline: {
+      tracks: [
+        { type: 'text', text: 'WAIT FOR IT', start: 0, end: 4, kinetic: 'hormozi', style: { y: 0.80, size: 8 } }
+      ]
+    }
+  };
+  const tlHtml = compileTimeline(tlJob, { media: {} });
+  assert(tlHtml.includes('top:60%;'), 'Text track colliding with bottom captions at y=0.80 should auto-lift to 60%, got: ' + tlHtml.slice(0, 600));
+  const tlScripts = [];
+  const sre = /<script>([\s\S]*?)<\/script>/g;
+  let sm;
+  while ((sm = sre.exec(tlHtml))) tlScripts.push(sm[1]);
+  const mkNode = (id) => ({
+    id, style: {}, children: [], _attrs: {},
+    setAttribute(k, v) { this._attrs[k] = String(v); },
+    querySelector() { return null; },
+    appendChild(c) { if (c && c._isFrag) this.children.push(...c.children); else this.children.push(c); return c; }
+  });
+  const sEl = mkNode('rk-stage'), tEl = mkNode('rk-t0');
+  let curT = 1.6, onF = null;
+  const sbTl = {
+    innerWidth: 1080, innerHeight: 1920,
+    performance: { now: () => 0 },
+    document: {
+      getElementById: (id) => (id === 'rk-stage' ? sEl : id === 'rk-t0' ? tEl : null),
+      querySelectorAll: (sel) => (sel === '[id^="rk-"]' ? [tEl] : []),
+      createElement: (tag) => mkNode(tag),
+      createTextNode: (t) => ({ nodeType: 3, textContent: String(t) }),
+      createDocumentFragment: () => { const f = mkNode('#frag'); f._isFrag = true; return f; }
+    },
+    renderkit: { time: () => curT },
+    requestAnimationFrame: (cb) => { onF = cb; },
+    Math, Number, String, Array, Object, Boolean, JSON, console, parseFloat, parseInt, isFinite
+  };
+  sbTl.window = sbTl;
+  vm.runInNewContext(tlScripts[0] + '\n' + tlScripts[1], sbTl);
+  onF(1.6);
+  const hSpans = tEl.children.filter((c) => c && c.style);
+  assert.strictEqual(hSpans.length, 3);
+  assert.strictEqual(Number(hSpans[1].style.opacity), 1, 'FOR span should be visible at t=1.6s');
+  assert.strictEqual(Number(hSpans[2].style.opacity), 0, 'IT span should remain hidden until spoken at t=2.2s');
+
+  // 7) QA content-zone freeze detection + Pollinations edge watermark crop + runtime v10 helpers
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-v10-qa-'));
+  try {
+    const capOnlyMp4 = path.join(tmp, 'caption-only-motion.mp4');
+    runFfmpeg([
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'color=c=#0b1020:s=640x360:r=30:d=13',
+      '-f', 'lavfi', '-i', 'color=c=#ffffff:s=80x28:r=30:d=13',
+      '-filter_complex', "[0:v][1:v]overlay=x='100+mod(t*220,400)':y=318:shortest=1",
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', capOnlyMp4
+    ]);
+    const qaCapOnly = runQa({ video: capOnlyMp4, dur: 13, fps: 30, log: () => {} });
+    assert.strictEqual(qaCapOnly.ok, false, 'Dead upper scene with moving bottom captions MUST fail QA: ' + JSON.stringify(qaCapOnly));
+    assert(qaCapOnly.checks.sceneStaticPct > 94, 'Expected sceneStaticPct > 94, got ' + qaCapOnly.checks.sceneStaticPct);
+
+    const pollImg = path.join(tmp, 'poll.jpg');
+    runFfmpeg([
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'color=c=#336699:s=400x400',
+      '-frames:v', '1', pollImg
+    ]);
+    stripPollinationsWatermark(pollImg);
+    const infoImg = probe(pollImg);
+    assert(infoImg.w === 392 && infoImg.h === 372, 'Expected Pollinations crop 392x372, got ' + infoImg.w + 'x' + infoImg.h);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // 8) Runtime rk.safeZone('captions') & rk.beat helper
+  const sbRt = {
+    Math, Number, String, Array, Object, Boolean, JSON, Promise, console, document: { querySelectorAll: () => [] },
+    renderkit: { job: { captions: [{ start: 0, end: 2, text: 'Hi' }], captionsStyle: { position: 'bottom' } }, duration: 12, fps: 30, time: () => 6.5 }
+  };
+  sbRt.window = sbRt;
+  vm.runInNewContext(RK_HELPERS, sbRt);
+  const sz = sbRt.rk.safeZone('captions');
+  assert(sz.bottom >= 0.25 && sz.contentHeight < 0.7, 'safeZone("captions") must reserve bottom caption space');
+  assert.strictEqual(sbRt.rk.sceneBeat(6.5, 4, 12).index, 2, 'rk.sceneBeat(6.5, 4, 12) should be index 2');
+
+  console.log('PASS [8/8] v10 caption centering, sentence grouping, auto duration, word-sync, content QA, watermark crop & safe zones');
+}
+
 (async function main() {
   const target = process.argv[2];
   if (target) {
@@ -469,6 +645,7 @@ async function testV9SpeechAndBugfixes() {
   testExportsWithFfmpeg();
   testFrontendModules();
   await testV9SpeechAndBugfixes();
+  await testV10PolishAndAudioFirst();
   console.log('ALL EXPORT STABILITY & QA TESTS PASSED.');
 })().catch((e) => {
   console.error('TEST FAILED:', e);

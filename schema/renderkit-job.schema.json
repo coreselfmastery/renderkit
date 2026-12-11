@@ -169,7 +169,7 @@
       }
     },
     "duration": {
-      "description": "Video duration. Seconds as number OR friendly string (\"1:30\", \"2m 30s\", \"1h 5m\"). 0.5 to 14400 seconds (up to 4 hours).",
+      "description": "Video duration. Seconds as number, friendly string (\"1:30\", \"2m 30s\", \"1h 5m\"), or \"auto\" (sizes automatically to VO speech length + tailPad). 0.5 to 14400 seconds.",
       "anyOf": [
         {
           "type": "number",
