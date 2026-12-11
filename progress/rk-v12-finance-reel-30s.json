@@ -1,13 +1,13 @@
 {
   "id": "rk-v12-finance-reel-30s",
   "stage": "capture",
-  "percent": 50,
-  "updatedAt": "2026-12-11T16:36:45.700Z",
-  "framesDone": 456,
+  "percent": 64,
+  "updatedAt": "2026-12-11T16:37:10.801Z",
+  "framesDone": 634,
   "framesTotal": 900,
-  "minutesRendered": 15.2,
-  "progressFraction": 0.507,
-  "etaSec": 78,
-  "seconds": 78,
+  "minutesRendered": 21.1,
+  "progressFraction": 0.704,
+  "etaSec": 58,
+  "seconds": 103,
   "runId": "48826429251"
 }
