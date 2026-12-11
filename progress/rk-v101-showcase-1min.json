@@ -1,7 +1,11 @@
 {
   "id": "rk-v101-showcase-1min",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48785472291",
-  "updatedAt": "2026-12-11T12:46:16.221Z"
+  "updatedAt": "2026-12-11T12:47:45.566Z",
+  "note": "html job",
+  "durationSeconds": 0,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
