@@ -1,8 +1,10 @@
 {
   "id": "rk-v10-progresstest",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T06:06:53.590Z",
-  "note": "test prepare",
-  "seconds": 0
+  "stage": "capture",
+  "percent": 40,
+  "updatedAt": "2026-12-11T06:06:56.155Z",
+  "framesDone": 700,
+  "framesTotal": 1800,
+  "minutesRendered": 0.39,
+  "seconds": 3
 }
