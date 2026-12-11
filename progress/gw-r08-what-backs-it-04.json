@@ -1,11 +1,9 @@
 {
   "id": "gw-r08-what-backs-it-04",
-  "stage": "capture",
-  "percent": 85,
-  "updatedAt": "2026-12-11T11:54:08.929Z",
-  "framesDone": 1199,
-  "framesTotal": 1200,
-  "minutesRendered": 1,
-  "etaSec": 35,
-  "seconds": 199
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T11:54:21.661Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 24,
+  "seconds": 212
 }
