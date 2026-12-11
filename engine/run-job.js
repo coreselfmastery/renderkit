@@ -189,7 +189,6 @@ function validate(job) {
       });
       checkArr('voice', (t, w) => {
         need(t && typeof t === 'object' && !!String(t.text || '').trim(), w + '.text: required script');
-        need(t && !!String(t.ref || '').trim() && /^https?:\/\//i.test(String(t.ref)), w + '.ref: required http(s) URL of a 5-10s reference clip');
       });
     }
     // inline farm sources must be well-formed
@@ -203,8 +202,8 @@ function validate(job) {
     });
     (A.vo || []).forEach((t, i) => {
       if (t && typeof t.src === 'string' && /^clone:/i.test(t.src)) {
-        const c = parseCloneSrc(t.src, t.ref);
-        need(!!(c && !c.bad), 'audio.vo[' + i + '].src clone:<text>@<reference-url> — text and reference are both required (or set vo.ref)');
+        const body = t.src.replace(/^clone:\s*/i, '').trim();
+        need(!!body, 'audio.vo[' + i + '].src clone:<text>: script text is empty');
       }
     });
     ((job.timeline || {}).tracks || []).forEach((tr, i) => {
@@ -212,8 +211,8 @@ function validate(job) {
       if (tr.type === 'image' && tr.gen) need(!!String(tr.gen.prompt || tr.gen.text || '').trim(), 'timeline.tracks[' + i + '].gen.prompt: required');
       if (typeof tr.src === 'string' && /^gen:/i.test(tr.src)) need(genPromptOk(tr.src), 'timeline.tracks[' + i + '].src gen:<prompt>: prompt is empty');
       if (typeof tr.src === 'string' && /^clone:/i.test(tr.src)) {
-        const c = parseCloneSrc(tr.src, tr.ref);
-        need(!!(c && !c.bad), 'timeline.tracks[' + i + '].src clone:<text>@<reference-url> — text and reference are both required');
+        const body = tr.src.replace(/^clone:\s*/i, '').trim();
+        need(!!body, 'timeline.tracks[' + i + '].src clone:<text>: script text is empty');
       }
     });
     if (Array.isArray(job.words)) {

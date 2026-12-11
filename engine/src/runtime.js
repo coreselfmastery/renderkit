@@ -428,6 +428,12 @@ const RK_HELPERS = String.raw`
     linear: function (t) { return t; },
     in2: function (t) { return t * t; },
     out2: function (t) { return 1 - (1 - t) * (1 - t); },
+    outQuad: function (t) { return 1 - (1 - t) * (1 - t); },
+    outCubic: function (t) { return 1 - Math.pow(1 - t, 3); },
+    easeOut: function (t) { return 1 - Math.pow(1 - t, 3); },
+    easeIn: function (t) { return t * t * t; },
+    easeInOut: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
+    inOutCubic: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
     inOut3: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
     out5: function (t) { return 1 - Math.pow(1 - t, 5); },
     expoOut: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); },
@@ -1056,6 +1062,317 @@ const RK_HELPERS = String.raw`
     };
   }
 
+
+  /* ================= v10.1 Code-to-Motion Director Toolkit ================= */
+  var _assetImgs = {};
+  var _preloadPromise = null;
+  function getAssetImage(idOrUrl) {
+    var key = String(idOrUrl || "");
+    if (!key) return null;
+    if (_assetImgs[key]) return _assetImgs[key];
+    var map = (window.renderkit && window.renderkit.assets) || {};
+    var url = map[key] || ((/^https?:|^data:|^\//i.test(key)) ? key : "");
+    var rec = { id: key, el: typeof Image !== "undefined" ? new Image() : null, ready: false, failed: false, w: 0, h: 0 };
+    _assetImgs[key] = rec;
+    if (url && rec.el) {
+      if (/^https?:/i.test(url)) rec.el.crossOrigin = "anonymous";
+      rec.el.onload = function () { rec.ready = true; rec.w = rec.el.naturalWidth || 0; rec.h = rec.el.naturalHeight || 0; };
+      rec.el.onerror = function () { rec.failed = true; };
+      rec.el.src = url;
+    } else if (!url) {
+      rec.failed = true;
+    }
+    return rec;
+  }
+
+  function preloadAssets(ids) {
+    var map = (window.renderkit && window.renderkit.assets) || {};
+    var list = Array.isArray(ids) ? ids : Object.keys(map);
+    var recs = [];
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var u = String(map[id] || "");
+      if (id && u && !/\.(mp3|wav|flac|ogg|aac|m4a|mp4|webm|mov)(?:$|[?#])/i.test(u)) {
+        recs.push(getAssetImage(id));
+      }
+    }
+    var prom = Promise.all(recs.map(function (r) {
+      if (!r || r.ready || r.failed || !r.el) return Promise.resolve(r);
+      if (r.el.complete && r.el.naturalWidth > 0) { r.ready = true; r.w = r.el.naturalWidth; r.h = r.el.naturalHeight; return Promise.resolve(r); }
+      return new Promise(function (resolve) {
+        var done = false;
+        var finish = function () { if (!done) { done = true; resolve(r); } };
+        var prevLoad = r.el.onload, prevErr = r.el.onerror;
+        r.el.onload = function () { if (prevLoad) prevLoad(); finish(); };
+        r.el.onerror = function () { if (prevErr) prevErr(); finish(); };
+        var rt = (RK && RK.realTimeout) || (typeof setTimeout === "function" ? setTimeout : null);
+        if (rt) rt(finish, 8000);
+      });
+    }));
+    if (typeof window.renderkitReady !== "function") {
+      _preloadPromise = prom;
+      window.renderkitReady = function () { return _preloadPromise || prom; };
+    }
+    return _assetImgs;
+  }
+
+  function drawMediaCover(ctx, imgOrId, rect, opts) {
+    opts = opts || {};
+    var r = rect || { x: 0, y: 0, w: ctx.canvas ? ctx.canvas.width : 1920, h: ctx.canvas ? ctx.canvas.height : 1080 };
+    var rec = (typeof imgOrId === "string") ? getAssetImage(imgOrId) : imgOrId;
+    var el = rec && rec.el ? rec.el : rec;
+    var iw = (rec && rec.w) || (el && (el.naturalWidth || el.videoWidth || el.width)) || 0;
+    var ih = (rec && rec.h) || (el && (el.naturalHeight || el.videoHeight || el.height)) || 0;
+    var alpha = opts.alpha != null ? Number(opts.alpha) : 1;
+    var kb = opts.kenBurns != null ? Number(opts.kenBurns) : 0;
+    var prog = clamp(Number(opts.progress || 0), 0, 1);
+    var scale = (opts.scale != null ? Number(opts.scale) : 1) + kb * prog;
+    var panX = Number(opts.panX || 0) + (opts.driftX ? Number(opts.driftX) * (prog - 0.5) : 0);
+    var panY = Number(opts.panY || 0) + (opts.driftY ? Number(opts.driftY) * (prog - 0.5) : 0);
+    ctx.save();
+    if (opts.radius > 0) {
+      roundRectPath(ctx, r.x, r.y, r.w, r.h, opts.radius);
+      ctx.clip();
+    } else {
+      ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+    }
+    if (el && iw > 0 && ih > 0 && (!rec || rec.ready !== false)) {
+      var s = Math.max(r.w / iw, r.h / ih) * scale;
+      var dw = iw * s, dh = ih * s;
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.drawImage(el, r.x + (r.w - dw) * 0.5 + panX, r.y + (r.h - dh) * 0.5 + panY, dw, dh);
+    } else if (opts.fallbackBg) {
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.fillStyle = opts.fallbackBg;
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    }
+    if (opts.scrim) {
+      var scAlpha = typeof opts.scrim === "number" ? opts.scrim : 0.68;
+      var g = ctx.createLinearGradient(r.x, r.y, r.x, r.y + r.h);
+      if (opts.scrim === "bottom") {
+        g.addColorStop(0, "rgba(5,7,14,0.18)");
+        g.addColorStop(0.55, "rgba(5,7,14,0.38)");
+        g.addColorStop(1, "rgba(5,7,14,0.92)");
+      } else {
+        g.addColorStop(0, "rgba(5,7,14," + (scAlpha * 0.85).toFixed(2) + ")");
+        g.addColorStop(0.5, "rgba(5,7,14," + (scAlpha * 0.58).toFixed(2) + ")");
+        g.addColorStop(1, "rgba(5,7,14," + Math.min(0.95, scAlpha * 1.25).toFixed(2) + ")");
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = g;
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    }
+    ctx.restore();
+    return r;
+  }
+
+  function layoutStage(W, H, opts) {
+    opts = opts || {};
+    var safe = safeZone(opts.safe || "captions");
+    var portrait = H >= W;
+    var padX = Math.round(W * (opts.padX != null ? opts.padX : (portrait ? 0.065 : 0.055)));
+    var topY = Math.round(H * Math.max(safe.top, opts.top != null ? opts.top : (portrait ? 0.065 : 0.075)));
+    var bottomY = Math.round(H * safe.contentBottom);
+    var headerH = Math.round(H * (portrait ? 0.055 : 0.065));
+    var stageY = topY + headerH + Math.round(H * 0.02);
+    var stageW = Math.max(100, W - padX * 2);
+    var stageH = Math.max(120, bottomY - stageY);
+    var stage = { x: padX, y: stageY, w: stageW, h: stageH };
+    var header = { x: padX, y: topY, w: stageW, h: headerH };
+    function split(ratio, gap) {
+      ratio = clamp(ratio != null ? ratio : 0.55, 0.25, 0.75);
+      gap = gap != null ? gap : Math.round(Math.min(W, H) * 0.028);
+      if (portrait) {
+        var th = Math.round((stageH - gap) * ratio);
+        return {
+          portrait: true,
+          primary: { x: stage.x, y: stage.y, w: stage.w, h: th },
+          secondary: { x: stage.x, y: stage.y + th + gap, w: stage.w, h: stageH - th - gap }
+        };
+      }
+      var lw = Math.round((stageW - gap) * ratio);
+      return {
+        portrait: false,
+        primary: { x: stage.x, y: stage.y, w: lw, h: stageH },
+        secondary: { x: stage.x + lw + gap, y: stage.y, w: stageW - lw - gap, h: stageH }
+      };
+    }
+    function cards(count, gap) {
+      count = Math.max(1, Math.min(4, Number(count) || 2));
+      gap = gap != null ? gap : Math.round(Math.min(W, H) * 0.024);
+      var out = [];
+      if (portrait) {
+        var ch = Math.round((stageH - gap * (count - 1)) / count);
+        for (var i = 0; i < count; i++) out.push({ x: stage.x, y: stage.y + i * (ch + gap), w: stageW, h: ch });
+      } else {
+        var cw = Math.round((stageW - gap * (count - 1)) / count);
+        for (var j = 0; j < count; j++) out.push({ x: stage.x + j * (cw + gap), y: stage.y, w: cw, h: stageH });
+      }
+      return out;
+    }
+    return { W: W, H: H, portrait: portrait, safe: safe, header: header, stage: stage, split: split, cards: cards };
+  }
+
+  function drawCard(ctx, rect, opts) {
+    opts = opts || {};
+    var rad = opts.radius != null ? opts.radius : 22;
+    ctx.save();
+    if (opts.alpha != null) ctx.globalAlpha = clamp(opts.alpha, 0, 1);
+    ctx.fillStyle = opts.bg || "rgba(11, 16, 28, 0.80)";
+    roundRectPath(ctx, rect.x, rect.y, rect.w, rect.h, rad);
+    ctx.fill();
+    if (opts.border !== false) {
+      ctx.strokeStyle = opts.border || "rgba(255,255,255,0.13)";
+      ctx.lineWidth = opts.borderWidth || 1.5;
+      ctx.stroke();
+    }
+    if (opts.accent) {
+      ctx.fillStyle = opts.accent;
+      if (opts.accentSide === "top") {
+        roundRectPath(ctx, rect.x + 24, rect.y + 14, Math.max(24, rect.w - 48), 5, 3);
+      } else {
+        roundRectPath(ctx, rect.x + 18, rect.y + 22, 6, Math.max(20, rect.h - 44), 3);
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+    return rect;
+  }
+
+  function drawChart(ctx, rect, data, opts) {
+    opts = opts || {};
+    var type = opts.type || "bars";
+    var prog = ease.outCubic(clamp(opts.progress != null ? opts.progress : 1, 0, 1));
+    var accent = opts.accent || "#38bdf8";
+    var items = Array.isArray(data) ? data : [];
+    if (!items.length) return;
+    var vals = items.map(function (d) { return typeof d === "number" ? d : Number(d.value || d.v || 0); });
+    var labels = items.map(function (d, idx) { return (d && d.label) ? String(d.label) : String(idx + 1); });
+    var maxV = opts.max != null ? Number(opts.max) : Math.max(1, Math.max.apply(null, vals));
+    ctx.save();
+    if (type === "ring") {
+      var v0 = clamp((vals[0] / maxV) * prog, 0, 1);
+      var cx = rect.x + rect.w * 0.5, cy = rect.y + rect.h * 0.5;
+      var rad = Math.max(16, Math.min(rect.w, rect.h) * 0.40);
+      var lw = opts.strokeWidth || Math.max(8, rad * 0.16);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = opts.trackColor || "rgba(255,255,255,0.12)";
+      ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = accent;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * v0); ctx.stroke();
+      drawText(ctx, Math.round(vals[0] * prog) + (opts.suffix || "%"), cx, cy - Math.round(rad * 0.24), rad * 1.5, {
+        size: Math.max(18, Math.round(rad * 0.46)), weight: 800, color: "#f8fafc", align: "center"
+      });
+    } else if (type === "line") {
+      var pad = 18, gx = rect.x + pad, gy = rect.y + pad, gw = Math.max(20, rect.w - pad * 2), gh = Math.max(20, rect.h - pad * 2 - 24);
+      var pts = vals.map(function (v, i) {
+        return {
+          x: gx + (vals.length === 1 ? gw * 0.5 : (i / (vals.length - 1)) * gw),
+          y: gy + gh - clamp(v / maxV, 0, 1) * gh
+        };
+      });
+      var shown = Math.max(1, Math.min(pts.length, Math.ceil(pts.length * prog)));
+      ctx.strokeStyle = "rgba(148,163,184,0.16)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = opts.lineWidth || 4;
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.beginPath();
+      for (var k = 0; k < shown; k++) {
+        if (k === 0) ctx.moveTo(pts[k].x, pts[k].y);
+        else ctx.lineTo(pts[k].x, pts[k].y);
+      }
+      ctx.stroke();
+      var tip = pts[shown - 1];
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, 7, 0, Math.PI * 2); ctx.fill();
+    } else {
+      var padB = 14, bx = rect.x + padB, by = rect.y + padB, bw = Math.max(20, rect.w - padB * 2), bh = Math.max(24, rect.h - padB * 2 - 26);
+      var gap = Math.max(6, Math.round(bw * 0.03));
+      var colW = Math.max(8, (bw - gap * (vals.length - 1)) / vals.length);
+      var hi = Math.max.apply(null, vals);
+      for (var b = 0; b < vals.length; b++) {
+        var frac = clamp(vals[b] / maxV, 0, 1) * prog;
+        var hBar = Math.max(6, frac * bh);
+        var xBar = bx + b * (colW + gap), yBar = by + bh - hBar;
+        var isPeak = vals[b] === hi;
+        ctx.fillStyle = isPeak ? accent : (opts.barColor || "rgba(148,163,184,0.45)");
+        roundRectPath(ctx, xBar, yBar, colW, hBar, Math.min(8, colW * 0.3));
+        ctx.fill();
+        if (opts.labels !== false) {
+          drawText(ctx, labels[b], xBar + colW * 0.5, by + bh + 6, colW + gap * 0.8, {
+            size: Math.max(11, Math.min(18, Math.round(colW * 0.28))), weight: 700, color: isPeak ? "#f8fafc" : "#94a3b8", align: "center", maxLines: 1
+          });
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawProgressTrack(ctx, rect, progress, opts) {
+    opts = opts || {};
+    var p = clamp(progress, 0, 1);
+    var rad = opts.radius != null ? opts.radius : Math.max(2, rect.h * 0.5);
+    ctx.save();
+    ctx.fillStyle = opts.bg || "rgba(255,255,255,0.14)";
+    roundRectPath(ctx, rect.x, rect.y, rect.w, rect.h, rad);
+    ctx.fill();
+    ctx.fillStyle = opts.accent || "#38bdf8";
+    if (p > 0.002) {
+      roundRectPath(ctx, rect.x, rect.y, Math.max(rect.h, rect.w * p), rect.h, rad);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawPill(ctx, x, y, text, opts) {
+    opts = opts || {};
+    var size = opts.size || 20;
+    var padX = opts.padX || Math.round(size * 0.85);
+    var padY = opts.padY || Math.round(size * 0.42);
+    ctx.save();
+    ctx.font = (opts.weight || 800) + " " + size + "px " + (opts.family || "Inter, Arial, sans-serif");
+    var tw = Math.ceil(ctx.measureText(String(text)).width);
+    var w = tw + padX * 2, h = size + padY * 2;
+    var rx = opts.align === "center" ? (x - w * 0.5) : opts.align === "right" ? (x - w) : x;
+    ctx.fillStyle = opts.bg || "rgba(56, 189, 248, 0.18)";
+    roundRectPath(ctx, rx, y, w, h, opts.radius || 999);
+    ctx.fill();
+    if (opts.border) {
+      ctx.strokeStyle = opts.border; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    ctx.fillStyle = opts.color || "#f8fafc";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(text), rx + padX, y + h * 0.52);
+    ctx.restore();
+    return { x: rx, y: y, w: w, h: h };
+  }
+
+  function transitionOverlay(ctx, W, H, p, type, opts) {
+    opts = opts || {};
+    p = clamp(p, 0, 1);
+    if (p <= 0 || p >= 1) return;
+    var env = Math.sin(p * Math.PI);
+    ctx.save();
+    if (type === "flash") {
+      ctx.fillStyle = opts.color || "#ffffff";
+      ctx.globalAlpha = env * 0.65;
+      ctx.fillRect(0, 0, W, H);
+    } else if (type === "wipe") {
+      ctx.fillStyle = opts.color || "#07090f";
+      var wx = p < 0.5 ? (p * 2 * W) : W;
+      var sx = p < 0.5 ? 0 : ((p - 0.5) * 2 * W);
+      ctx.fillRect(sx, 0, Math.max(0, wx - sx), H);
+    } else {
+      ctx.fillStyle = opts.color || "#07090f";
+      ctx.globalAlpha = env * 0.85;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+
   /* ================= Remotion-style shim (v5) ================= */
   function useCurrentFrame() { return Math.round((RK ? RK.time : 0) * (RK ? RK.fps || 30 : 30)); }
   function interpolate(frame, inputRange, outputRange, options) {
@@ -1107,7 +1424,16 @@ const RK_HELPERS = String.raw`
       }
       return out;
     },
-    version: '9',
+    version: '10.1',
+    preloadAssets: preloadAssets,
+    getAssetImage: getAssetImage,
+    drawMediaCover: drawMediaCover,
+    layoutStage: layoutStage,
+    drawCard: drawCard,
+    drawChart: drawChart,
+    drawProgressTrack: drawProgressTrack,
+    drawPill: drawPill,
+    transitionOverlay: transitionOverlay,
     palette: palette,
     useCurrentFrame: useCurrentFrame,
     interpolate: interpolate,

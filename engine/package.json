@@ -2,7 +2,7 @@
   "name": "renderkit-engine",
   "version": "9.0.0",
   "private": true,
-  "description": "RenderKit v10 engine: template-free parallel video & graphic rendering with the Kaggle T4x2 GPU farm (Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3), Kokoro TTS (54 voices + blends), WhisperX word timestamps, faster-whisper CPU transcription, Silero VAD jump-cutting, CapCut-style stickers & keyframes, unlimited canvas & 4h duration",
+  "description": "RenderKit v10 engine: template-free parallel video & graphic rendering with the Kaggle T4x2 GPU farm (SDXL Karras / Z-Image-Turbo / MMAudio / ACE-Step), Kokoro TTS (54 voices + blends), WhisperX word timestamps, faster-whisper CPU transcription, Silero VAD jump-cutting, CapCut-style stickers & keyframes, unlimited canvas & 4h duration",
   "main": "run-job.js",
   "engines": {
     "node": ">=18"

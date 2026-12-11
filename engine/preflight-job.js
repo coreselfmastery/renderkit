@@ -206,11 +206,13 @@ async function preflightJob({ job, jobDir, strict = false, browser = false }) {
         const hint = closest(name, packSfx);
         errors.push(r.where + ': unknown baked pack SFX "' + s + '"' + (hint ? ' (closest: "sfx://' + hint + '")' : ''));
       }
+    } else if (/^clone:/i.test(s)) {
+      warnings.push(r.where + ': voice cloning (clone:) is disabled (premade voices only) — RenderKit auto-converts this to fast CPU kokoro:af_heart:');
     } else if (/^kokoro:/i.test(s)) {
       if (!parseKokoroSrc(s)) {
         errors.push(r.where + ': invalid kokoro:<voice>[@speed]:<text> spec — missing text');
       }
-    } else if (!/^(https?:|data:|tts:|clone:|ai:|gen:|farm:|\/opt\/)/i.test(s) && !assetIds.has(s)) {
+    } else if (!/^(https?:|data:|tts:|ai:|gen:|farm:|\/opt\/)/i.test(s) && !assetIds.has(s)) {
       const cand = path.isAbsolute(s) ? s : path.resolve(jobDir || '.', s);
       if (!fs.existsSync(cand)) {
         warnings.push(r.where + ': local file not found at ' + s + ' (ok if generated on container/repo root)');
@@ -233,6 +235,57 @@ async function preflightJob({ job, jobDir, strict = false, browser = false }) {
       warnings.push('audio.autoSfx per="word" on >15s video can feel repetitive — prefer per="caption" (volume 0.14..0.2) or beat-synced atWord/atSentence SFX cues');
     }
   }
+
+
+  // 4b. Visual-to-script coherence, layout overlap & motion density checks
+  if (!isGraphic && job.timeline && Array.isArray(job.timeline.tracks)) {
+    const trs = job.timeline.tracks;
+    const seenPrompts = new Map();
+    const fgBoxes = [];
+    trs.forEach((tr, idx) => {
+      if (!tr || typeof tr !== "object") return;
+      const pr = (tr.gen && (tr.gen.prompt || tr.gen.text)) || (tr.search && tr.search.query) || "";
+      if (pr) {
+        const clean = String(pr).toLowerCase().trim();
+        if (/^(?:.*\bcinematic b-roll\b|.*\bultra detailed\b)/i.test(clean) && clean.split(/\s+/).length <= 8) {
+          warnings.push("timeline.tracks[" + idx + "] visual query/prompt is generic (\"" + String(pr).slice(0, 50) + "\") — describe concrete physical subjects & camera framing matched to the spoken narration");
+        }
+        seenPrompts.set(clean, (seenPrompts.get(clean) || 0) + 1);
+      }
+      if (tr.type === "image" && tr.kenburns === false && (!Array.isArray(tr.keyframes) || tr.keyframes.length < 2)) {
+        const st = Number(tr.start) || 0, en = Number(tr.end);
+        if (Number.isFinite(en) && en - st > 7) {
+          warnings.push("timeline.tracks[" + idx + "] holds a static image for " + (en - st).toFixed(1) + "s with kenburns=false — enable kenburns or shorten beat to <=6s to avoid QA freeze penalty");
+        }
+      }
+      if ((tr.type === "text" || tr.type === "counter") && !tr.allowOverlap) {
+        const s = tr.style || {};
+        const x = Number(s.x != null ? s.x : 0.5);
+        const y = Number(s.y != null ? s.y : 0.5);
+        const st = Number(tr.start) || 0;
+        const en = typeof tr.end === "number" ? tr.end : (numDur || 60);
+        fgBoxes.push({ idx, type: tr.type, x, y, st, en });
+      }
+    });
+    for (const [pr, count] of seenPrompts.entries()) {
+      if (count >= 3) warnings.push("same visual prompt/query repeated " + count + " times (\"" + pr.slice(0, 40) + "\") — give each beat a distinct concrete visual");
+    }
+    for (let i = 0; i < fgBoxes.length; i++) {
+      for (let j = i + 1; j < fgBoxes.length; j++) {
+        const a = fgBoxes[i], b = fgBoxes[j];
+        const tOv = Math.min(a.en, b.en) - Math.max(a.st, b.st);
+        if (tOv > 0.25 && Math.abs(a.x - b.x) < 0.32 && Math.abs(a.y - b.y) < 0.14) {
+          warnings.push("timeline.tracks[" + a.idx + "] (" + a.type + ") & tracks[" + b.idx + "] (" + b.type + ") share y=" + a.y.toFixed(2) + " — auto-stacked at compile time, consider spacing vertically");
+        }
+      }
+    }
+  }
+  (job.assets || []).forEach((a, i) => {
+    if (a && typeof a.url === "string" && /^ai:/i.test(a.url)) {
+      const p = a.url.slice(3).trim();
+      if (p.split(/\s+/).length < 4) warnings.push("assets[" + i + "] ai: prompt is very short (\"" + p + "\") — add specific subject, lighting, framing & setting");
+    }
+  });
 
   // 5. Optional Playwright 3-frame smoke test
   if (browser && !errors.length && !isGraphic) {

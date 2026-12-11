@@ -432,7 +432,7 @@ async function testV9SpeechAndBugfixes() {
   };
   rSb.window = rSb;
   vm.runInNewContext(RK_HELPERS, rSb);
-  assert.strictEqual(rSb.rk.version, '9', 'Expected rk.version === 9');
+  assert(Number.parseFloat(rSb.rk.version) >= 9, 'Expected rk.version >= 9, got ' + rSb.rk.version);
   assert.strictEqual(rSb.rk.isSpeaking(0.7), true, 'Expected rk.isSpeaking(0.7) === true');
   assert.strictEqual(rSb.rk.isSpeaking(1.8), false, 'Expected rk.isSpeaking(1.8) === false');
   assert.deepStrictEqual(JSON.parse(JSON.stringify(rSb.rk.speechSegmentAt(0.7))), { start: 0.2, end: 1.1, index: 0 });
@@ -771,6 +771,87 @@ async function testV10EngineHardening() {
     sb.rk.roundRect(mockCtx, 0, 0, 100, 50, 12);
     const dt = sb.rk.drawText(mockCtx, 'This should wrap nicely', 10, 20, 120, { size: 20 });
     assert(dt.lines.length >= 2 && calls.length >= 2, 'drawText wraps multi-line text cleanly');
+
+    // 8) v10.1 Code-to-Motion toolkit in RK_HELPERS
+    assert.strictEqual(sb.rk.version, '10.1', 'rk.version must be 10.1');
+    const portStage = sb.rk.layoutStage(1080, 1920);
+    assert.strictEqual(portStage.portrait, true, '1080x1920 is portrait');
+    const portSplit = portStage.split(0.55);
+    assert(portSplit.secondary.y > portSplit.primary.y, 'portrait split stacks vertically');
+    assert.strictEqual(portStage.cards(3).length, 3, 'portrait cards(3) returns 3 rects');
+    const landStage = sb.rk.layoutStage(1920, 1080);
+    assert.strictEqual(landStage.portrait, false, '1920x1080 is landscape');
+    const landSplit = landStage.split(0.55);
+    assert(landSplit.secondary.x > landSplit.primary.x, 'landscape split places columns horizontally');
+
+    let rectsFilled = 0, arcsDrawn = 0;
+    const drawCtx = {
+      canvas: { width: 1080, height: 1920 },
+      save() {}, restore() {}, beginPath() {}, closePath() {},
+      moveTo() {}, lineTo() {}, quadraticCurveTo() {}, stroke() {},
+      rect() {}, clip() {}, arc() { arcsDrawn++; },
+      fillRect() { rectsFilled++; },
+      fill() { rectsFilled++; },
+      createLinearGradient: () => ({ addColorStop() {} }),
+      drawImage() {},
+      measureText: (txt) => ({ width: String(txt).length * 10 }),
+      fillText: (txt, x, y) => calls.push({ txt, x, y }),
+      strokeText: () => {}
+    };
+    sb.setTimeout = (fn) => { fn(); return 0; };
+    sb.Image = function MockImage() { this.onload = null; this.onerror = null; this.naturalWidth = 1280; this.naturalHeight = 720; };
+    sb.renderkit.assets = { hero: 'data:image/png;base64,iVBORw0KGgo=' };
+    const pre = sb.rk.preloadAssets();
+    assert(pre.hero && typeof sb.renderkitReady === 'function', 'preloadAssets registers asset & window.renderkitReady');
+    sb.rk.drawCard(drawCtx, landSplit.primary, { accent: '#22d3a7' });
+    sb.rk.drawChart(drawCtx, landSplit.secondary, [{ label: 'Q1', value: 25 }, { label: 'Q2', value: 80 }], { type: 'bars', progress: 1 });
+    sb.rk.drawChart(drawCtx, { x: 20, y: 20, w: 200, h: 120 }, [10, 40, 90], { type: 'line', progress: 0.8 });
+    sb.rk.drawChart(drawCtx, { x: 20, y: 20, w: 180, h: 180 }, [76], { type: 'ring', progress: 1 });
+    sb.rk.drawMediaCover(drawCtx, { el: {}, ready: true, w: 1280, h: 720 }, landStage.stage, { kenBurns: 0.08, progress: 0.5, scrim: 'bottom', radius: 18 });
+    sb.rk.drawProgressTrack(drawCtx, { x: 40, y: 40, w: 500, h: 10 }, 0.6);
+    const pillBox = sb.rk.drawPill(drawCtx, 100, 100, 'SIGNAL LIVE', { align: 'center' });
+    assert(pillBox.w > 80 && arcsDrawn >= 2 && rectsFilled >= 4, 'drawCard / drawChart / drawMediaCover / drawPill execute cleanly');
+    const sbBeat = sb.rk.sceneBeat(3.5, 4, 6);
+    assert.strictEqual(sbBeat.index, 2, 'sceneBeat maps timestamp to beat index');
+
+    // 9) v10.1 timeline overlap solver + preflight advisories
+    const { compileTimeline } = require('./src/timeline');
+    const overlapTl = {
+      duration: 6,
+      captions: [{ start: 0, end: 5, text: 'Captions active at bottom' }],
+      timeline: {
+        tracks: [
+          { type: 'text', text: 'FIRST LINE', start: 0, end: 4, style: { y: 0.55, size: 7 } },
+          { type: 'counter', from: 0, to: 99, start: 0, end: 4, style: { y: 0.55, size: 8 } }
+        ]
+      }
+    };
+    const compOut = compileTimeline(overlapTl);
+    const m0 = /\.rkt-t0\{[^}]*top:([0-9.]+)%/.exec(compOut);
+    const m1 = /\.rkc-t1\{[^}]*top:([0-9.]+)%/.exec(compOut);
+    assert(m0 && m1, 'compiled timeline CSS exposes resolved top% for text & counter');
+    const y0 = parseFloat(m0[1]) / 100, y1 = parseFloat(m1[1]) / 100;
+    assert(Math.abs(y0 - y1) >= 0.08 && y0 <= 0.68 && y1 <= 0.68,
+      'resolveConcurrentOverlaps separated overlapping tracks cleanly & kept above caption safe zone: y0=' + y0 + ' y1=' + y1);
+
+    const warnPref = await preflightJob({
+      job: {
+        id: 'warn1', duration: 10,
+        output: { aspect: '9:16', resolution: '1080p', fps: 30, format: 'mp4' },
+        audio: { vo: [{ src: 'clone:Legacy clone text@https://example.com/a.wav', start: 0 }] },
+        timeline: {
+          tracks: [
+            { type: 'image', search: { query: 'cinematic b-roll' }, start: 0, end: 9, kenburns: false },
+            { type: 'text', text: 'TOP TITLE', start: 0, end: 4, style: { y: 0.35 } },
+            { type: 'text', text: 'COLLIDING TITLE', start: 0.5, end: 4, style: { y: 0.37 } }
+          ]
+        }
+      }
+    });
+    assert(warnPref.warnings.some((w) => w.includes('premade voices only')), 'preflight warns on deprecated clone:');
+    assert(warnPref.warnings.some((w) => w.includes('generic')), 'preflight warns on generic query');
+    assert(warnPref.warnings.some((w) => w.includes('static')), 'preflight warns on >7s static image');
+    assert(warnPref.warnings.some((w) => w.includes('share y=')), 'preflight warns on colliding concurrent text bands');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

@@ -1281,7 +1281,7 @@ const HELP_TEXT =
 '`/audio cinematic drums` — CC music & SFX search (openverse audio)\n' +
 '`/voice The market crashed in 1987…` — draft timed tts: voiceover tracks + captions\n' +
 '`/gen cinematic gold vault` — AI-generate images (keyless)\n' +
-'`/farm` — v9 KAGGLE GPU FARM: best-model catalog (Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3) + ready job snippets for `ai:` / `gen:` / `clone:` sources\n' +
+'`/farm` — v10.1 KAGGLE GPU FARM: SDXL (Karras 24-step) / Z-Image-Turbo / MMAudio / ACE-Step + premade Kokoro voices + snippets for `ai:` / `gen:` sources\n' +
 '`/storage` — list your repo uploads (GitHub storage)\n' +
 '`/thumbs neon|viral|code|bold` — set thumbnail style on the job\n' +
 '`/design viral thumbnail: WHY BITCOIN WILL HIT $500K` — v7 GRAPHICS: drafts a thumbnail/banner/logo/carousel/post in the Design tab (AI or code template)\n' +
@@ -1450,15 +1450,16 @@ async function handleCommand(cmdline) {
       return 'thumbnail style set to **' + s + '** (' + (title || 'uses notes/job title') + ') — 4 candidates render with the video.';
     }
     case '/farm': {
-      chatPush('assistant', '**v9 Kaggle GPU Farm** — every `ai:` / `gen:` / `clone:` source below renders on auto-pushed T4 x2 notebooks (Z-Image-Turbo · MMAudio · ACE-Step v1.5 · ZONOS3-Mini, all permissively licensed). No creds = keyless fallbacks, jobs always render.\n' +
+      chatPush('assistant', '**v10.1 Kaggle GPU Farm (Premade Voices Only)** — `ai:` / `gen:` sources render on auto-pushed T4 x2 notebooks (SDXL Karras 24-step default / opt-in Z-Image-Turbo · MMAudio SFX · ACE-Step v1.5 music). Voiceover uses **54+ premade Kokoro neural voices** on fast CPU (no voice cloning GPU burn).\n' +
         '```json\n' +
-        '{ "farm": { "images": [{ "id": "hero", "prompt": "photoreal neon mega-city night, cinematic", "w": 1920, "h": 1080 }] },\n' +
-        '  "audio": { "sfx": [{ "src": "gen:deep cinematic boom", "at": 0.2 }],\n' +
-        '            "bgm": [{ "src": "gen:dark synthwave retrowave, instrumental", "volume": 0.3 }],\n' +
-        '            "vo":  [{ "src": "kokoro:af_heart:Narrate this farm render.", "start": 0.5 }] },\n' +
-        '  "timeline": { "tracks": [{ "type": "image", "gen": { "prompt": "aerial volcanic coast golden hour", "engine": "kaggle" }, "start": 0, "end": 4 }] } }\n' +
+        '{ "farm": { "parallel": 2, "style": "35mm editorial film photography, natural contrast, crisp focus",\n' +
+        '            "images": [{ "id": "hero", "prompt": "aerial drone view over glowing volcanic caldera at dawn, sharp relief", "seed": 11 }] },\n' +
+        '  "audio": { "sfx": [{ "src": "gen:deep cinematic sub impact", "at": 0.2 }],\n' +
+        '            "bgm": [{ "src": "gen:modern documentary electronic pulse, instrumental", "volume": 0.28 }],\n' +
+        '            "vo":  [{ "src": "kokoro:af_heart:0.6+am_michael:0.4:Narrate this farm render.", "start": 0.35 }] },\n' +
+        '  "timeline": { "tracks": [{ "type": "image", "gen": { "prompt": "macro silicon processor wafer under clean amber studio light", "engine": "kaggle" }, "start": 0, "end": 4 }] } }\n' +
         '```\n' +
-        'Voice cloning: `"clone:<text>@<ref-audio-url>"` — WhisperX re-aligns clones for captions. Full spec: Farm tab + llms.txt. Arm it: repo secrets `KAGGLE_USERNAME` + `KAGGLE_KEY`.');
+        'Aspect ratio (1080x1920 vs 1920x1080) inherits automatically from `output.aspect`. Full spec: Farm tab + llms.txt.');
       break;
     }
     case '/gen': {
@@ -1621,35 +1622,45 @@ function localBuilder(desc) {
   // v10: chaptered scenes covering the WHOLE duration (~6s each, varied stock)
   const chapterLen = Math.max(4, Math.min(8, Math.round(dur / Math.max(4, Math.ceil(dur / 6)))));
   const nChapters = Math.max(1, Math.ceil(dur / chapterLen));
-  const looks = ['cinematic', 'aerial', 'macro detail', 'neon lit', 'moody', 'golden hour', 'rain', 'night sky', 'skyline', 'close-up dramatic'];
+  const shotFramings = [
+    'wide establishing landscape view',
+    'close-up hardware or object detail',
+    'editorial architectural interior',
+    'aerial overhead perspective',
+    'studio portrait lighting subject',
+    'precision craft process action',
+    'high-contrast silhouette horizon',
+    'clean minimalist composition'
+  ];
   const imgTracks = [];
   for (let c = 0; c < nChapters; c++) {
     imgTracks.push({
       type: 'image',
-      search: { query: (topic.slice(0, 50) + ' ' + looks[c % looks.length]).slice(0, 60), source: 'openverse', pick: c % 3 },
+      search: { query: (topic.slice(0, 44) + ' ' + shotFramings[c % shotFramings.length]).slice(0, 72), source: 'openverse', pick: c % 4 },
       start: c * chapterLen, end: Math.min(dur, (c + 1) * chapterLen),
       z: -30, w: 1, fit: 'cover', kenburns: true
     });
   }
-  const shortTitle = topic.split(/\s+/).filter(Boolean).slice(0, 5).join(' ').toUpperCase() || 'FEATURED STORY';
-  const chapterTexts = [
+  const cleanWords = topic.split(/\s+/).filter(Boolean);
+  const shortTitle = cleanWords.slice(0, 5).join(' ').toUpperCase() || 'FEATURED STORY';
+  const headlineSlots = [
     shortTitle,
-    'THE HIDDEN MECHANISM',
-    'BY THE NUMBERS',
-    'WHY IT SCALES FAST',
-    'THE TURNING POINT',
-    'WHAT COMES NEXT',
-    'KEY TAKEAWAY',
-    'LOOK CLOSER'
+    (cleanWords.slice(0, 3).join(' ').toUpperCase() || 'CHAPTER 01') + ' ORIGINS',
+    'CORE DATA SIGNAL',
+    'REAL-WORLD PROOF',
+    'THE SHIFT',
+    'NEXT FRONTIER',
+    'FINAL VERDICT'
   ];
   const textTracks = [];
   for (let c = 0; c < nChapters; c++) {
-    const t = chapterTexts[c % chapterTexts.length];
+    const t = headlineSlots[c % headlineSlots.length];
+    const bandY = vertical ? (c % 2 === 0 ? 0.24 : 0.30) : (c % 2 === 0 ? 0.28 : 0.36);
     textTracks.push({
       type: 'text', text: t, start: c * chapterLen + 0.15, end: c === nChapters - 1 ? 'end' : Math.min(dur, (c + 1) * chapterLen) - 0.15,
-      kinetic: c % 2 === 0 ? 'popWords' : 'focus', stagger: fast ? 0.055 : 0.08,
+      kinetic: c % 2 === 0 ? 'popWords' : 'fade', stagger: fast ? 0.055 : 0.08,
       maxLines: vertical ? 3 : 2,
-      style: { size: vertical ? 6.2 : 8.4, color: c === 0 ? '#ffffff' : accentColor, family: headingFont, stroke: '#000000', strokeWidth: 0.35, y: 0.36 }
+      style: { size: vertical ? 5.6 : 7.6, color: c === 0 ? '#ffffff' : accentColor, family: headingFont, stroke: '#000000', strokeWidth: 0.35, y: bandY }
     });
   }
   const baseSentences = [
@@ -1704,26 +1715,23 @@ function localBuilder(desc) {
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent v10 — AI Agents: DO NOT install anything on your sandbox; drive live RenderKit Pages, Schema, Kokoro TTS (54+ voices), WhisperX, faster-whisper, Silero VAD, the armed Kaggle T4x2 GPU farm (ai:/gen:/clone: sources) and the GitHub parallel render farm directly via queue/<id>.json.\n' +
-  'V10 VIDEO LENGTH RULE (CRITICAL): build FULL-LENGTH videos by default — a normal ask means a complete 60-second (or longer) video with scene coverage for EVERY second, NOT a 20-30s clip. Parse any duration spelling ("1 min", "2 minutes", "1:30", "90 seconds", "3m30s") and set job.duration accordingly; 4h max; >= 4 minutes auto-chunks across parallel runners (engine.chunked). Cover the whole timeline with image/scene tracks — never leave dead air after the first 6 seconds.\n' +
-  'V10 KAGGLE GPU FARM (armed in-repo, zero setup): sources "ai:<prompt>" (Z-Image-Turbo images), "gen:<prompt>" (MMAudio SFX / ACE-Step v1.5 music), "clone:<text>@<ref-audio-url>" (ZONOS3-Mini voice clones) render on auto-pushed Kaggle T4 x2 notebooks — one notebook per modality (up to 4 separate notebooks per job), pushed and polled in parallel; outputs map back into the video automatically. If Kaggle is unavailable everything falls back to keyless paths — jobs ALWAYS render.\n' +
-  'V9 SPEECH AI: audio.vo[].src & timeline vo tracks accept "kokoro:<voice_id>[@speed]:<text>" (54+ voices across 9 languages + blends like "kokoro:af_heart:0.6+am_michael:0.4@1.1:Hello!") and keyless "tts:<text>". Add top-level "speech": { align: true (WhisperX wav2vec2 word timestamps -> words[]), vad: true (Silero VAD speechSegments/silences), vadCut: true (auto-jumpcut silence trim), transcribe: true (faster-whisper CPU int8), model: "base|small", captionStyle: "hormozi-pop|karaoke-fill|highlight-pill|blur-reveal|typewriter", autoCaptions: true }. Any video/html scene reads window.renderkit.audio.speechSegments, rk.isSpeaking(t), rk.activeWord(t), rk.words().\n' +
-  'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished render gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner) with real designed thumbnails.\n' +
-  'GRAPHIC JOBS (v7): for thumbnails, banners, logos, carousels, single/Instagram posts, stories, X headers — set output.kind: "graphic" (custom width/height for the exact canvas, format "png"|"jpg", transparent true for alpha logos), graphic.slides N for carousels, duration = slides * 0.5, and "html": one complete STATIC design document (no entrance animations — captured as stills at times). For multi-slide carousels mark each slide div with data-slide="0..N-1" (the engine switches them on the virtual clock). Graphic sizes: thumbnail 1280x720 · banner 1920x640 · logo 1024x1024 (or 512x512) · IG post 1080x1080 · portrait 1080x1350 · story 1080x1920 · X header 1500x500.\n' +
-  'TIMELINE: job.timeline = { background, fonts[{family,gfont:true}], camera{keyframes[{t,zoom,x,y,rot}]}, parallax, fx{grain,vignette,letterbox,scanlines}, tracks[], transitions[{at,type,dur}] }.\n' +
-  'TRACK TYPES: image (src | search{query,source:openverse|wikimedia|picsum|pollinations|pixabay|unsplash|pexels,pick} | gen{prompt,w,h,seed}; z=depth for parallax; kenburns; blur; edit.removeBg for cutouts), video (src — wikimedia CC footage works keyless, ask me to search), text (text, kinetic: hormozi|karaoke|bounce|glitchText|popWords|charSlide|typewriter|wobble|focus|shake|fade, stagger, emphasis[], style{size vh-rem,color,family,y,x,w,stroke,shadow,bg,caps}), shape (rect|bar|circle|pill|ring|underline, style{color,x,y,w,h,glow,border,rotate}), sticker|graphic (preset: subscribe|like-bell|badge-live|arrow-up|arrow-right|arrow-curve|lower-third|callout|progress-bar|star-burst|check-badge|flame|crown|sparkle-frame|pill-tag|glass-card|emoji, text, sub, style{x,y,w,h,rotate,accent,color,bg}, keyframes:[{t,x,y,scale,rotate,opacity,ease}]), counter (from,to,prefix,suffix,format smart, pop), audio (src sfx:NAME, at), bgm (bgm:dark|tense|lofi), vo (src "tts:text" — KEYLESS synthesized voiceover in any language via tts-<lang>:).\n' +
-  'SYNTH SOUNDS (keyless, no downloads): sfx: tick click pop snap blip typewriter hat whoosh whooshlong swoosh riser downer impact boom subdrop kick drumhit punch coin cash ding bell sparkle alarm shutter glitch zap laser heartbeat airhorn bass. BGM beds: bgm:dark (120bpm trap pulse), bgm:tense (cinematic), bgm:lofi (85bpm).\n' +
-  'STOCK/AI APIs (all keyless unless noted): openverse images+audio, wikimedia images+VIDEO footage, picsum, pollinations AI images. Keyed (user keys in Settings): pexels, pixabay, unsplash.\n' +
-  'OUTPUT/AUDIO FIELDS: output{aspect 16:9|9:16|1:1|4:5|21:9, resolution, fps, format, thumbnails{count,style: bold|dark|neon|clean|minimal|viral|code,title}}, duration (seconds or "1m30s"), audio{vo[](src may be "tts:text"),bgm[],sfx[],autoSfx{src,per},duck}, captions[{start,end,text}], watermark, publish.gdrive.\n' +
-  'STORAGE: RKStorage uploads files to the repo (uploads/) with permanent raw URLs — use them as srcs.\n' +
-  'ACTIONS — to DO things in this GUI, reply with a fenced block: ```rkaction {"do":"search","query":"..."} ``` or {"do":"video","query":"drone city"} (stock footage) or {"do":"voice","script":"narration text"} (timed tts: VO + captions) or {"do":"gen","prompt":"..."} or {"do":"timeline","preset":"finance-doc"} or {"do":"thumbs","style":"neon"} or {"do":"design","desc":"viral thumbnail: TITLE"} (v7 graphics) or {"do":"storage"} or {"do":"add_track","track":{...}} or {"do":"update_track","index":0,"patch":{...}} or {"do":"delete_track","index":0} or {"do":"add_keyframe","index":0,"keyframe":{"t":1,"x":0.5,"y":0.3,"scale":1.2,"ease":"spring"}} or {"do":"add_transition","transition":{"at":3,"type":"whip","dur":0.4}} or {"do":"set_fx","fx":{"grain":0.05,"vignette":0.45,"letterbox":0.08}} or {"do":"viral_polish"} or {"do":"status"} or {"do":"fill","job":{...complete job json...}} or {"do":"submit"}. Plain ```json blocks just display with a fill-form button.\n' +
-  'V10 PRO POLISH LAWS (CRITICAL — obey on EVERY job):\n' +
-  '1) AUDIO-FIRST DURATION: Use "duration": "auto" (or "speech": {"fitDuration": true}) whenever generating voiceover so trailing sentences are NEVER cut off; anchor tracks/transitions to speech with "end": "end", atWord: "...", or atSentence: N.\n' +
-  '2) SAFE ZONES: When bottom captions are on, reserve y = 0.72..0.94 (captions auto-set wordsPerCaption: 3 on portrait). Place headlines/charts/counters at y = 0.14..0.60, or in raw HTML use rk.safeZone("captions") / var(--rk-safe-bottom). Never collide watermark/bottom-center with captions.\n' +
-  '3) VISUAL BEATS & HEADLINE BUDGET: Never leave the upper 72% scene static while only captions move (the QA gate fails frozen content regions). Cut B-roll, advance chart data, pan camera, or animate kinetic beats every 2-4 seconds (rk.sceneBeat(t, N)). Keep headlines 2-6 punchy words and call rk.fitText(el, { maxLines: 3 }) in HTML.\n' +
-  '4) 2-PASS VISUAL QA: For complex scenes, set "output": {"draft": true} (540p @ 15fps) first, inspect out/<id>/contact-sheet.jpg and render.log, fix pacing/layout/framing, then re-render 1080p/4k.\n' +
-  'STYLE BAR: use "duration":"auto" when VO drives the cut; pace scenes cleanly with rk.scene()/rk.sentences()/rk.seg()/rk.drawText(); use subtle autoSfx (per:"caption" vol 0.16 for >15s, or per:"word" vol 0.14 only on <15s reels) + beat-synced atWord SFX (sfx:whoosh/riser/impact) + transitions at scene changes + ducked BGM. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active.\n' +
-  'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block. When asked for a graphic (thumbnail/banner/logo/carousel/post), output a complete graphic job JSON (output.kind: "graphic") with the full static HTML design in ONE ```json block.';
+  'You are RenderKit Agent v10.1 — AI Agents: DO NOT install anything on your sandbox; drive live RenderKit Pages, Schema, Kokoro Premade Neural Voices (54+ voices), WhisperX, faster-whisper, Silero VAD, the armed Kaggle T4x2 GPU farm (ai:/gen: sources) and the GitHub parallel render farm directly via queue/<id>.json.\n' +
+  'V10.1 FULL CREATIVE FREEDOM + ZERO-TEMPLATE RULE: RenderKit is a blank deterministic canvas engine. Prefer custom raw HTML/Canvas/SVG/Three.js scenes for infographics, motion graphics, kinetic data stories, and explainers using the v10.1 Code-to-Motion toolkit (window.rk), OR crisp CapCut-style timeline JSON for photography/video cuts.\n' +
+  'V10.1 CODE-TO-MOTION TOOLKIT (window.rk inside custom html scenes):\n' +
+  '  rk.preloadAssets() (registers window.renderkitReady image loader), rk.getAssetImage(id),\n' +
+  '  rk.layoutStage(W, H, { safe:"captions" }) -> { portrait, safe, header, stage, split(ratio), cards(count) },\n' +
+  '  rk.drawMediaCover(ctx, assetId, rect, { kenBurns, driftX, progress, scrim:"bottom"|0.65, radius }),\n' +
+  '  rk.drawCard(ctx, rect, { bg, border, accent, radius }), rk.drawChart(ctx, rect, data, { type:"bars"|"line"|"ring", progress, accent }),\n' +
+  '  rk.drawProgressTrack(ctx, rect, p, { accent }), rk.drawPill(ctx, x, y, label, opts), rk.transitionOverlay(ctx, W, H, p, "flash"|"wipe"|"fade"),\n' +
+  '  rk.scene(list, t), rk.sentences(), rk.sceneBeat(t, count), rk.seg(t, a, b), rk.drawText(ctx, text, x, y, maxW, opts), rk.fitText(el).\n' +
+  'SCRIPT-TO-VISUAL ALIGNMENT LAW (CRITICAL): Every image prompt or search query MUST depict the concrete, literal object, place, or action spoken in that exact sentence ("inflation shrinks groceries" -> "overhead shot of half-empty shopping basket beside rising grocery price tags, warm store lighting"). NEVER write generic mood words like "abstract concept", "cinematic background", or "futuristic neon". Reuse consistent look/palette via top-level farm.style and farm.negativePrompt.\n' +
+  'PREMADE VOICES ONLY (NO VOICE CLONING): Use Kokoro neural voices via "kokoro:<voice_id>[@speed]:<text>" (54+ voices across 9 languages + dual blends like "kokoro:af_heart:0.6+am_michael:0.4@1.06:Script" + multi-speaker "kokoro:multi:[af_heart]Line 1 [am_michael]Line 2") or "tts:<text>" fallback. Never emit legacy voice cloning.\n' +
+  'KAGGLE GPU FARM (v10.1 — armed in-repo, fast & aspect-accurate): "ai:<prompt>" / farm.images[] / timeline track.gen run SDXL Base 1.0 (dpmpp_2m_karras 24 steps, inherited 9:16/16:9 aspect, shared HF weight preload, anti-watermark negative prompt) or opt-in model:"zimage-turbo"; "gen:<prompt>" runs MMAudio (SFX) & ACE-Step v1.5 (BGM). Default farm.parallel=2 prevents Kaggle 2-GPU session cancellations. Without Kaggle, keyless fallbacks always render.\n' +
+  'VIDEO LENGTH & CONTINUOUS MOTION LAW: Build full-length stories (default 60s when unspecified; "duration":"auto" when VO drives the cut; up to 4h with engine.chunked >= 4m). Never leave a static frame for >6s — drive continuous camera/kenburns/chart/canvas motion in the upper stage every beat.\n' +
+  'SAFE ZONES & NON-OVERLAPPING LAYOUT: Reserve bottom y=0.72..0.94 for captions (wordsPerCaption: 3 on 9:16, 4 on 16:9). Keep headlines, counters, cards, and charts in non-overlapping bands inside y=0.10..0.68.\n' +
+  'TIMELINE & GRAPHIC JOBS: Timeline tracks support image, video, text (hormozi|karaoke|popWords|focus|typewriter|shake|fade), shape, sticker (17 presets), counter, audio (sfx:NAME), bgm (bgm:dark|tense|lofi), vo (kokoro:...). Graphic jobs use output.kind:"graphic" with static html.\n' +
+  '2-PASS VISUAL QA: Run node engine/preflight-job.js queue/<id>.json --strict --browser before committing; for complex scenes use draft:true first to inspect contact-sheet.jpg.\n' +
+  'When asked for a video, output ONE complete ```json block (raw Code-to-Motion HTML or timeline).';
 let chatHistory = [];
 /* v7: the brand kit rides along with every AI-director call */
 function systemPrompt() {

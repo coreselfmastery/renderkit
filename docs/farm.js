@@ -11,8 +11,8 @@
 const RK_FARM_MODELS = {
   image: [
     { id: 'sdxl', name: 'SDXL Base 1.0', vendor: 'Stability AI', license: 'Open RAIL++-M',
-      vram: '3.5B · ~7 GB fp16 · 16 GB T4 proven', flag: 'DEFAULT (v10)',
-      why: 'The most reliable T4 image model ever shipped — v10 verified END-TO-END on Kaggle T4 x2: real 1920x1080 frames in ~78s with vae tiling, zero failures. Farm default since the 6B Z-Image DiT proved to need 16-20 GB for full-size inference (a T4 offers 14.6).' },
+      vram: '3.5B · ~7 GB fp16 · 16 GB T4 proven', flag: 'DEFAULT (v10.1)',
+      why: 'Fast 24-step DPMSolver++ Karras schedule with parent-process HF weight caching (prevents dual-T4 RAM OOM), automatic aspect inheritance, farm.style consistency, and built-in anti-watermark negative prompts.' },
     { id: 'zimage-turbo', name: 'Z-Image-Turbo', vendor: 'Alibaba Tongyi-MAI', license: 'Apache-2.0',
       vram: '6B DiT · 16-20 GB full-size · OPT-IN', flag: 'OPT-IN (capped)',
       why: 'Top-ranked open image model of 2026 — photoreal, EN/CN text-in-image, 8 NFEs. On a 14.6 GB T4 it runs as an explicit opt-in (model: "zimage-turbo") with bf16 + cpu-offload at a capped canvas, then upscales to your exact WxH. Shines on bigger GPUs.' }
@@ -29,15 +29,13 @@ const RK_FARM_MODELS = {
   ],
   voice: [
     { id: 'kokoro', name: 'Kokoro-82M', vendor: 'hexgrad', license: 'Apache-2.0',
-      vram: 'CPU · baked on every runner', flag: 'ALWAYS ON',
-      why: 'Top-ranked permissive TTS (54 neural voices, 9 languages, blending, speed) — runs on the CPU render runner, zero farm needed. Use "kokoro:af_heart:text" anywhere.' },
-    { id: 'zonos3', name: 'ZONOS3-Mini', vendor: 'Zyphra', license: 'Apache-2.0',
-      vram: '0.9B MoE · ~2 GB fp16', flag: 'CLONE ENGINE',
-      why: 'Best permissive voice cloning — zero-shot from a 5-10s reference clip, sentence-chunked long scripts, WhisperX re-aligns every clone for word-perfect captions.' }
+      vram: 'CPU · baked on every runner', flag: 'PREMADE ONLY',
+      why: 'Top-ranked permissive neural TTS (54+ premade voices across 9 languages, dual-voice blends, speed control, multi-speaker dialogue). Runs instantly on CPU with WhisperX alignment — zero GPU wait and no voice cloning.' }
   ]
 };
 
 const RK_FARM_REJECTED = [
+  ['ZONOS3-Mini / Voice Cloning', 'removed by policy — premade Kokoro-82M neural voices only (instant CPU, zero GPU burn)'],
   ['FLUX.1 [dev]', 'non-commercial weights — unusable for commercial renders'],
   ['Qwen-Image-2.1', 'Qwen Research License (research-only for most teams)'],
   ['MusicGen', 'CC-BY-NC weights + 30 s cap + 16 GB fp32'],
@@ -52,10 +50,10 @@ const RK_FARM_REJECTED = [
   }
 
   const SNIPPETS = {
-    image: '{\n  "farm": { "images": [\n    { "id": "hero", "prompt": "ultra-photorealistic neon mega-city at night, cinematic", "w": 1920, "h": 1080, "count": 1, "seed": 11 }\n  ]},\n  "timeline": { "tracks": [\n    { "type": "image", "src": "hero", "start": 0, "end": 5, "kenburns": { "from": 1.0, "to": 1.12 } }\n  ]}\n}',
+    image: '{\n  "farm": { "style": "35mm editorial film, sharp focus, rich lighting", "images": [\n    { "id": "hero", "prompt": "ultra-photorealistic neon mega-city at night, cinematic", "w": 1920, "h": 1080, "count": 1, "seed": 11 }\n  ]},\n  "timeline": { "tracks": [\n    { "type": "image", "src": "hero", "start": 0, "end": 5, "kenburns": { "from": 1.0, "to": 1.12 } }\n  ]}\n}',
     sfx: '{\n  "audio": { "sfx": [\n    { "src": "gen:deep cinematic boom impact with sub rumble", "at": 0.2, "volume": 0.8, "seconds": 5 },\n    { "src": "gen:futuristic whoosh transition", "at": 5, "volume": 0.7, "seconds": 3 }\n  ]}\n}',
     bgm: '{\n  "audio": { "bgm": [\n    { "src": "gen:dark synthwave retrowave, instrumental", "start": 0, "volume": 0.3, "loop": true, "seconds": 90 }\n  ]}\n}',
-    voice: '{\n  "audio": { "vo": [\n    { "src": "clone:Welcome to the farm — every word in my voice.@https://raw.githubusercontent.com/YOU/REPO/main/ref.wav", "start": 0.5 }\n  ]}\n}',
+    voice: '{\n  "audio": { "vo": [\n    { "src": "kokoro:bm_george:0.55+am_michael:0.45@1.02:Every frame is anchored to premade neural voices with millisecond WhisperX sync.", "start": 0.35, "fx": "podcast" }\n  ]}\n}',
     timeline: '{\n  "timeline": { "tracks": [\n    { "type": "image", "gen": { "prompt": "aerial drone shot of volcanic coast at golden hour", "engine": "kaggle" }, "start": 0, "end": 4 }\n  ]}\n}'
   };
 
@@ -79,7 +77,7 @@ const RK_FARM_REJECTED = [
       ['image', 'Image generation — assets, layers, timeline b-roll'],
       ['sfx', 'Sound effects — one-shots, risers, impacts'],
       ['bgm', 'Background music — instrumental beds & full songs'],
-      ['voice', 'Voice — 54 baked voices + zero-shot cloning']
+      ['voice', 'Voice — 54+ premade Kokoro neural voices (CPU baked)']
     ];
     for (const [key, title] of sections) {
       html += '<h3 style="margin:18px 0 8px">' + esc(title) + '</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';

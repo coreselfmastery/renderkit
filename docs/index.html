@@ -36,7 +36,7 @@
   <div class="v9-agent-hero" id="v9AgentHero">
     <div>
       <h1>Full creative freedom — build &amp; render complete videos live in the cloud, zero installs.</h1>
-      <p>One JSON job in, a finished mastered MP4 out: the <b>Kaggle T4 x2 GPU Farm</b> (armed with the in-repo API token — <b>Z-Image-Turbo</b> images, <b>MMAudio</b> SFX, <b>ACE-Step v1.5</b> music, <b>ZONOS3</b> voice clones — one separate notebook per modality, up to 4 in parallel), <b>Kokoro Neural TTS</b> (54+ voices + blends), <b>WhisperX</b> word-level alignment, <b>faster-whisper</b> + <b>Silero VAD</b>, HTML/WebGL/Three.js scenes, CapCut Studio timeline, any duration up to 4 hours — free GitHub runners, public permanent downloads.</p>
+      <p>One JSON job in, a finished mastered MP4 out: the <b>Kaggle T4 x2 GPU Farm</b> (armed with the in-repo API token — <b>SDXL Karras</b> / <b>Z-Image-Turbo</b> images, <b>MMAudio</b> SFX &amp; <b>ACE-Step v1.5</b> music — parallel notebooks with premade <b>Kokoro</b> CPU voices), <b>Kokoro Neural TTS</b> (54+ voices + blends), <b>WhisperX</b> word-level alignment, <b>faster-whisper</b> + <b>Silero VAD</b>, HTML/WebGL/Three.js scenes, CapCut Studio timeline, any duration up to 4 hours — free GitHub runners, public permanent downloads.</p>
     </div>
     <div class="v9-hero-acts">
       <button type="button" class="btn small primary" id="btnGoAgentTab">🤖 Agent Console</button>
@@ -53,8 +53,8 @@
   </div>
 
   <div class="v5-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
-    <span class="tagv3">v10 · Kaggle farm ARMED in-repo — ai:/gen:/clone: render on real T4 x2, zero setup</span>
-    <span class="tagv3">v10 · 4 separate Kaggle notebooks per job (image/sfx/bgm/voice) pushed in parallel</span>
+    <span class="tagv3">v10.1 · Kaggle GPU farm (ai:/gen: on T4 x2) + 54+ premade Kokoro voices + Code-to-Motion</span>
+    <span class="tagv3">v10.1 · 3 GPU modalities per job (image/sfx/bgm, parallel=2) + CPU Kokoro premade voices</span>
     <span class="tagv3">v10 · agents build FULL-length videos — 60s+ default, up to 4 hours</span>
     <span class="tagv3">v10 · live progress — 10% milestones, farm kernel notes, ETA in the Jobs tab</span>
     <span class="tagv3">v10 · Studio human-edit panel — every text, script &amp; mix editable in one place</span>
@@ -631,13 +631,12 @@
 <!-- ============ FARM TAB (v10 Kaggle GPU Farm) ============ -->
 <section id="tab-farm" hidden>
   <div class="card" style="max-width:1080px">
-    <h2>Kaggle GPU Farm <span class="tagv3">v10 · ARMED IN-REPO · 4 separate notebooks · T4 x2 · both GPUs</span></h2>
+    <h2>Kaggle GPU Farm <span class="tagv3">v10.1 · ARMED IN-REPO · image/sfx/bgm on T4 x2 · Kokoro CPU voice</span></h2>
     <p style="margin:6px 0 14px;font-size:14px;line-height:1.55">
-      Write <code>ai:</code> / <code>gen:</code> / <code>clone:</code> sources (or a <code>farm{}</code> block) and RenderKit
+      Write <code>ai:</code> / <code>gen:</code> sources (or a <code>farm{}</code> block with global <code>style</code> / <code>negativePrompt</code>) and RenderKit
       <b>generates a fresh Kaggle notebook per job</b> — never preset — pushes it with the Kaggle API, runs it on
       <b>free T4 x2</b> (both GPUs, fp16, all vCPUs, private + internet), polls, and maps the outputs straight back into your
-      video. <b>v10: one separate notebook per modality — image / sfx / bgm / voice — up to 4 notebooks pushed, run and
-      polled in parallel</b> (default 4 concurrent, up to 16), unlimited notebooks behind the pool, chunked jobs
+      video. <b>v10.1: one separate notebook per GPU modality (image / sfx / bgm — up to 3 notebooks, pooled at 2 concurrent to match Kaggle's T4 x2 session cap)</b>, unlimited notebooks behind the pool, chunked jobs
       auto-dedupe kernels by task hash, session limits waited out automatically.
       <b>Farm is ARMED out of the box</b> — the committed <code>farm/kaggle.json</code> carries the API token, so any AI agent
       (or the GUI, or a plain <code>curl</code> to <code>queue/</code>) gets real T4 x2 renders with ZERO setup.
@@ -662,7 +661,7 @@
       <button class="btn small" data-farm-snip="image">farm image + timeline</button>
       <button class="btn small" data-farm-snip="sfx">gen: SFX</button>
       <button class="btn small" data-farm-snip="bgm">gen: BGM</button>
-      <button class="btn small" data-farm-snip="voice">clone: voice</button>
+      <button class="btn small" data-farm-snip="voice">kokoro: premade voice</button>
       <button class="btn small" data-farm-snip="timeline">gen{engine:kaggle} track</button>
     </div>
     <textarea id="farmSnippet" style="width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea>

@@ -45,6 +45,29 @@ const VIEWPORTS = {
   '2:1': { w: 2160, h: 1080 }
 };
 
+function optimizeImageForDataUrl(file, maxEdge, tmpDir) {
+  try {
+    const info = probe(file);
+    if (!info || !info.w || !info.h) return file;
+    const edge = Math.max(info.w, info.h);
+    const limit = Math.max(1280, Number(maxEdge) || 2048);
+    if (edge <= limit && fs.statSync(file).size < 1.8 * 1024 * 1024) return file;
+    const ext = info.hasAlpha ? ".png" : ".jpg";
+    const out = path.join(tmpDir, "opt-" + path.basename(file, path.extname(file)) + ext);
+    const scaleExpr = info.w >= info.h
+      ? "scale='min(iw," + limit + ")':-2"
+      : "scale=-2:'min(ih," + limit + ")'";
+    const args = ["-y", "-hide_banner", "-loglevel", "error", "-nostdin", "-i", file, "-vf", scaleExpr]
+      .concat(info.hasAlpha ? [] : ["-q:v", "3"])
+      .concat([out]);
+    const r = spawnSync("ffmpeg", args, { encoding: "utf8", timeout: 30000 });
+    if (r.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 500) {
+      return out;
+    }
+  } catch (e) {}
+  return file;
+}
+
 function dataUrlFromFile(file) {
   const buf = fs.readFileSync(file);
   const ext = path.extname(file).replace('.', '').toLowerCase() || 'png';
@@ -72,7 +95,12 @@ async function searchStockImage(q, opts) {
   if (source === 'openverse') {
     const d = await fetchJson('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(q) +
       '&page_size=20&mature=false' + (orient ? '&aspect_ratio=' + (orient === 'wide' ? 'wide' : orient === 'tall' ? 'tall' : 'square') : ''));
-    (d.results || []).forEach((r) => { if (r.url) urls.push(r.url); });
+    (d.results || []).forEach((r) => {
+      if (!r.url || /\.svg(?:$|[?#])/i.test(r.url)) return;
+      if (r.width && r.height && Math.max(r.width, r.height) < 500) return;
+      urls.push(r.url);
+    });
+    if (!urls.length) (d.results || []).forEach((r) => { if (r.url && !/\.svg(?:$|[?#])/i.test(r.url)) urls.push(r.url); });
   } else if (source === 'picsum') {
     // keyless random photography, query used as a deterministic seed
     const seed = encodeURIComponent(q).replace(/%/g, '').slice(0, 24) || 'rk';
@@ -102,7 +130,7 @@ async function searchStockImage(q, opts) {
     const pages = (d.query && d.query.pages) || {};
     Object.keys(pages).forEach((p) => {
       const ii = (pages[p].imageinfo || [])[0];
-      if (ii && (ii.thumburl || ii.url) && /image|photo|bitmap/i.test(String(pages[p].title || '') + (ii.mime || '')) !== false) {
+      if (ii && (ii.thumburl || ii.url) && !/svg|icon|logo/i.test(String(ii.mime || '') + pages[p].title) && (!ii.width || ii.width >= 480) && /image|photo|bitmap/i.test(String(pages[p].title || '') + (ii.mime || '')) !== false) {
         if (ii.thumburl) urls.push(ii.thumburl);
         else if (ii.url) urls.push(ii.url);
       }
@@ -143,7 +171,8 @@ async function downloadTo(url, dest, opts) {
   const buf = Buffer.from(await res.arrayBuffer());
   if (!buf || buf.length < 500) throw new Error('image download empty: ' + String(url).slice(0, 140));
   fs.writeFileSync(dest, buf);
-  if (isPoll && !(opts && opts.cropWatermark === false)) {
+  const finalPoll = isPoll || isPollinationsUrl(res.url);
+  if (finalPoll && !(opts && opts.cropWatermark === false)) {
     stripPollinationsWatermark(dest, opts && opts.log);
   }
   return dest;
@@ -278,109 +307,126 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
   // ---- audio / sfx / bgm / vo tracks -> job.audio ----
   extractTimelineAudioTracks(job);
 
-  // ---- image + video tracks ----
-  for (let i = 0; i < (tl.tracks || []).length; i++) {
-    const tr = tl.tracks[i];
-    const key = tr.id || ('t' + i);
-    if (tr.type === 'image') {
-      let file = null;
-      if (tr.search && tr.search.query) {
-        try {
-          const r = await searchStockImage(tr.search.query, Object.assign({}, tr.search));
-          file = await downloadTo(r.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
-          log('stock: "' + tr.search.query + '" @' + r.source + ' -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
-        } catch (e) {
-          log('WARNING stock search failed for "' + key + '": ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
-        }
-      } else if (tr.gen && (tr.gen.prompt || tr.gen.text)) {
-        try {
-          const g = await genImage(tr.gen);
-          file = await downloadTo(g.url, path.join(tmpDir, 'img-' + key + '.bin'), { cropWatermark: tr.cropWatermark, log });
-          log('gen: "' + String(tr.gen.prompt).slice(0, 60) + '" -> ' + path.basename(file) + ' (' + Math.round(fs.statSync(file).size / 1024) + ' KB)');
-        } catch (e) {
-          log('WARNING AI gen failed for "' + key + '": ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
-        }
-      } else if (tr.src) {
-        try {
-          file = await downloadAsset(tr.src, tmpDir, jobDir, job);
-        } catch (e) {
-          log('WARNING image "' + key + '" failed: ' + e.message + ' — track skipped');
-          images[key] = ''; continue;
-        }
-      } else { images[key] = ''; continue; }
-
-      // edit pipeline (removeBg / ImageMagick)
-      if (tr.edit && (tr.edit.removeBg || tr.edit.chroma || tr.edit.im || tr.edit.imArgs)) {
-        try {
-          const r = await applyImageEdit(file, tr.edit, tmpDir, log);
-          file = r.file;
-          log('edit "' + key + '": ' + r.steps.map((s) => s.kind).join('+'));
-        } catch (e) {
-          log('WARNING edit failed for "' + key + '": ' + e.message + ' (using raw image)');
-        }
-      }
-      if (!IMG_RE.test(file) && !/\.bin$/.test(file)) { /* keep — mime sniffed at data url time */ }
-      images[key] = dataUrlFromFile(file);
-    } else if (tr.type === 'video' && tr.src) {
-      try {
-        const srcFile = await downloadAsset(tr.src, tmpDir, jobDir, job);
-        const info = probe(srcFile);
-        if (!info.w) throw new Error('no video stream in ' + String(tr.src).slice(0, 80));
-        const trim = Array.isArray(tr.trim) ? [Number(tr.trim[0]) || 0, Number(tr.trim[1]) || info.duration] : [0, info.duration];
-        const trim0 = Math.max(0, trim[0]);
-        const trim1 = Math.min(info.duration || trim[1], trim[1]);
-        const film = extractFilmstrip({
-          srcFile, trim0, trim1: Math.max(trim0 + 0.04, trim1),
-          fps: Number(spec.fps) || 30, aspect: spec.aspect || '16:9',
-          width: Number(spec.width) || 0, height: Number(spec.height) || 0,
-          speed: Number(tr.speed) || 1, tmpDir, key, log
-        });
-        film.audioFile = extractAudio({ srcFile, trim0, trim1, speed: Number(tr.speed) || 1, tmpDir, key });
-        films[key] = film;
-        if (film.audioFile) {
-          job.audio = job.audio || {}; job.audio.sfx = job.audio.sfx || [];
-          job.audio.sfx.push({ src: film.audioFile, at: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
-          const wantVidSpeech = tr.transcribe === true || (job.speech && job.speech.transcribe === true && !job.speech.src && !(job.audio.vo || []).length);
-          if (wantVidSpeech) {
-            try {
-              const spRes = transcribeAndAlign(film.audioFile, {
-                model: (job.speech && job.speech.model) || 'base',
-                language: (job.speech && job.speech.language) || 'auto',
-                align: !(job.speech && job.speech.align === false),
-                vad: !(job.speech && job.speech.vad === false)
-              }, log);
-              const off = Number(tr.start) || 0;
-              if (Array.isArray(spRes.words) && spRes.words.length) {
-                job.words = (job.words || []).concat(spRes.words.map((w) => ({
-                  word: w.word, start: Number((off + w.start).toFixed(3)), end: Number((off + w.end).toFixed(3)), score: w.score
-                })));
-                if (!Array.isArray(job.captions) || !job.captions.length) {
-                  const _isP = ['9:16','4:5','3:4'].includes(String(spec.aspect || '')) || (Number(spec.height) > Number(spec.width));
-                  job.captions = groupWordsToCaptions(job.words, (job.speech && job.speech.wordsPerCaption) || (_isP ? 3 : 4));
-                }
-                job.__speech = Object.assign(job.__speech || {}, {
-                  engine: spRes.engine || 'faster-whisper+whisperx',
-                  language: spRes.language || 'en',
-                  wordCount: job.words.length,
-                  speechSegments: (spRes.speechSegments || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) })),
-                  silences: (spRes.silences || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) }))
-                });
-                log('speech AI (timeline video "' + key + '"): ' + spRes.words.length + ' words aligned');
-              }
-            } catch (errSp) {
-              log('WARNING video speech transcribe skipped: ' + errSp.message.slice(0, 120));
+  // ---- image + video tracks (bounded parallel prep + aspect inheritance + size cap) ----
+  const vpOut = (Number(spec.width) > 0 && Number(spec.height) > 0)
+    ? { w: Number(spec.width), h: Number(spec.height) }
+    : (VIEWPORTS[spec.aspect] || VIEWPORTS["16:9"]);
+  const maxImgEdge = Math.max(1920, vpOut.w, vpOut.h);
+  const globalStyle = String((job.farm && job.farm.style) || "").trim();
+  const tracks = tl.tracks || [];
+  const concurrency = Math.max(1, Math.min(4, Number(process.env.RK_PREP_CONCURRENCY) || 4));
+  let cursor = 0;
+  const prepWorker = async () => {
+    while (cursor < tracks.length) {
+      const i = cursor++;
+      const tr = tracks[i];
+      if (!tr) continue;
+      const key = tr.id || ("t" + i);
+      if (tr.type === "image") {
+        let file = null;
+        if (tr.search && tr.search.query) {
+          try {
+            const orient = tr.search.orientation || (vpOut.h > vpOut.w ? "tall" : vpOut.w === vpOut.h ? "square" : "wide");
+            const r = await searchStockImage(tr.search.query, Object.assign({ orientation: orient }, tr.search));
+            file = await downloadTo(r.url, path.join(tmpDir, "img-" + key + ".bin"), { cropWatermark: tr.cropWatermark, log });
+            log("stock: \"" + tr.search.query + "\" @" + r.source + " -> " + path.basename(file) + " (" + Math.round(fs.statSync(file).size / 1024) + " KB)");
+          } catch (e) {
+            log("WARNING stock search failed for \"" + key + "\": " + e.message + " — track skipped");
+            images[key] = ""; continue;
+          }
+        } else if (tr.gen && (tr.gen.prompt || tr.gen.text)) {
+          try {
+            const gSpec = Object.assign({ w: vpOut.w, h: vpOut.h }, tr.gen);
+            const rawP = String(gSpec.prompt || gSpec.text || "").trim();
+            if (globalStyle && !rawP.toLowerCase().includes(globalStyle.toLowerCase())) {
+              gSpec.prompt = rawP + ", " + globalStyle;
             }
+            const g = await genImage(gSpec);
+            file = await downloadTo(g.url, path.join(tmpDir, "img-" + key + ".bin"), { cropWatermark: tr.cropWatermark, log });
+            log("gen: \"" + String(gSpec.prompt).slice(0, 60) + "\" -> " + path.basename(file) + " (" + Math.round(fs.statSync(file).size / 1024) + " KB)");
+          } catch (e) {
+            log("WARNING AI gen failed for \"" + key + "\": " + e.message + " — track skipped");
+            images[key] = ""; continue;
+          }
+        } else if (tr.src) {
+          try {
+            file = await downloadAsset(tr.src, tmpDir, jobDir, job);
+          } catch (e) {
+            log("WARNING image \"" + key + "\" failed: " + e.message + " — track skipped");
+            images[key] = ""; continue;
+          }
+        } else { images[key] = ""; continue; }
+        if (tr.edit && (tr.edit.removeBg || tr.edit.chroma || tr.edit.im || tr.edit.imArgs)) {
+          try {
+            const r = await applyImageEdit(file, tr.edit, tmpDir, log);
+            file = r.file;
+            log("edit \"" + key + "\": " + r.steps.map((s) => s.kind).join("+"));
+          } catch (e) {
+            log("WARNING edit failed for \"" + key + "\": " + e.message + " (using raw image)");
           }
         }
-        log('filmstrip "' + key + '": ' + film.count + ' frames, ' + film.sheets.length + ' sheet(s), audio ' + (film.audioFile ? 'yes' : 'no'));
-      } catch (e) {
-        log('WARNING video track "' + key + '" failed: ' + e.message + ' — track skipped');
-        films[key] = null;
+        file = optimizeImageForDataUrl(file, maxImgEdge, tmpDir);
+        images[key] = dataUrlFromFile(file);
+      } else if (tr.type === "video" && tr.src) {
+        try {
+          const srcFile = await downloadAsset(tr.src, tmpDir, jobDir, job);
+          const info = probe(srcFile);
+          if (!info.w) throw new Error("no video stream in " + String(tr.src).slice(0, 80));
+          const trim = Array.isArray(tr.trim) ? [Number(tr.trim[0]) || 0, Number(tr.trim[1]) || info.duration] : [0, info.duration];
+          const trim0 = Math.max(0, trim[0]);
+          const trim1 = Math.min(info.duration || trim[1], trim[1]);
+          const film = extractFilmstrip({
+            srcFile, trim0, trim1: Math.max(trim0 + 0.04, trim1),
+            fps: Number(spec.fps) || 30, aspect: spec.aspect || "16:9",
+            width: Number(spec.width) || 0, height: Number(spec.height) || 0,
+            speed: Number(tr.speed) || 1, tmpDir, key, log
+          });
+          film.audioFile = extractAudio({ srcFile, trim0, trim1, speed: Number(tr.speed) || 1, tmpDir, key });
+          films[key] = film;
+          if (film.audioFile) {
+            job.audio = job.audio || {}; job.audio.sfx = job.audio.sfx || [];
+            job.audio.sfx.push({ src: film.audioFile, at: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
+            const wantVidSpeech = tr.transcribe === true || (job.speech && job.speech.transcribe === true && !job.speech.src && !(job.audio.vo || []).length);
+            if (wantVidSpeech) {
+              try {
+                const spRes = transcribeAndAlign(film.audioFile, {
+                  model: (job.speech && job.speech.model) || "base",
+                  language: (job.speech && job.speech.language) || "auto",
+                  align: !(job.speech && job.speech.align === false),
+                  vad: !(job.speech && job.speech.vad === false)
+                }, log);
+                const off = Number(tr.start) || 0;
+                if (Array.isArray(spRes.words) && spRes.words.length) {
+                  job.words = (job.words || []).concat(spRes.words.map((w) => ({
+                    word: w.word, start: Number((off + w.start).toFixed(3)), end: Number((off + w.end).toFixed(3)), score: w.score
+                  })));
+                  if (!Array.isArray(job.captions) || !job.captions.length) {
+                    const _isP = ["9:16", "4:5", "3:4"].includes(String(spec.aspect || "")) || (Number(spec.height) > Number(spec.width));
+                    job.captions = groupWordsToCaptions(job.words, (job.speech && job.speech.wordsPerCaption) || (_isP ? 3 : 4));
+                  }
+                  job.__speech = Object.assign(job.__speech || {}, {
+                    engine: spRes.engine || "faster-whisper+whisperx",
+                    language: spRes.language || "en",
+                    wordCount: job.words.length,
+                    speechSegments: (spRes.speechSegments || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) })),
+                    silences: (spRes.silences || []).map((sg) => ({ start: +(off + sg.start).toFixed(3), end: +(off + sg.end).toFixed(3) }))
+                  });
+                  log("speech AI (timeline video \"" + key + "\"): " + spRes.words.length + " words aligned");
+                }
+              } catch (errSp) {
+                log("WARNING video speech transcribe skipped: " + errSp.message.slice(0, 120));
+              }
+            }
+          }
+          log("filmstrip \"" + key + "\": " + film.count + " frames, " + film.sheets.length + " sheet(s), audio " + (film.audioFile ? "yes" : "no"));
+        } catch (e) {
+          log("WARNING video track \"" + key + "\" failed: " + e.message + " — track skipped");
+          films[key] = null;
+        }
       }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, tracks.length)) }, () => prepWorker()));
 
   // ---- compile ----
   const html = compileTimeline(job, { media: { images, films } });
