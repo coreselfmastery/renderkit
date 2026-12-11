@@ -1,11 +1,9 @@
 {
   "id": "gw-r04-camp-david",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T13:20:37.064Z",
-  "framesDone": 1217,
-  "framesTotal": 1320,
-  "minutesRendered": 0.92,
-  "etaSec": 67,
-  "seconds": 269
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T13:20:57.264Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 39,
+  "seconds": 290
 }
