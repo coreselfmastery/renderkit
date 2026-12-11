@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T16:39:50.948Z",
-  "count": 6,
+  "generatedAt": "2026-12-11T16:57:14.743Z",
+  "count": 7,
   "files": [
     {
       "name": "gw-r01-backed-by-nothing-03",
@@ -681,6 +681,29 @@
         "failedAt": "2026-12-11T14:26:39.117Z",
         "runId": 48790025290,
         "failure": "render produced no media (see run logs)"
+      }
+    },
+    {
+      "name": "x-test-farm",
+      "sha": "6aa683a4e068106a7c785d433b84309caf04c5ab",
+      "meta": {
+        "id": "x-test-farm",
+        "duration": 5,
+        "farm": {
+          "images": [
+            {
+              "id": "a",
+              "prompt": "x"
+            }
+          ]
+        },
+        "attempts": 2,
+        "lastTriedAt": "2026-12-11T16:56:55.932Z",
+        "htmlBytes": 8,
+        "htmlOmitted": true,
+        "status": "failed",
+        "failedAt": "2026-12-11T16:56:55.940Z",
+        "runId": 48830373356
       }
     }
   ]
