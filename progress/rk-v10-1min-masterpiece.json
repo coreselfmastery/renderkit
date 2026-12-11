@@ -1,10 +1,11 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T15:07:00.468Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 5230,
-  "seconds": 218,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T15:07:13.399Z",
+  "framesTotal": 576,
+  "note": "Chromium frame capture",
+  "etaSec": 1308,
+  "seconds": 231,
   "runId": "48808853496"
 }
