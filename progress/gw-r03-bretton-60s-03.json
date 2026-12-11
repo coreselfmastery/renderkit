@@ -1,7 +1,11 @@
 {
   "id": "gw-r03-bretton-60s-03",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:37.052Z"
+  "updatedAt": "2026-12-11T13:15:56.594Z",
+  "note": "html job",
+  "durationSeconds": 45,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
