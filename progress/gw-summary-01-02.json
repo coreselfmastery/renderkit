@@ -1,9 +1,14 @@
 {
   "id": "gw-summary-01-02",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:07:05.728Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:07:11.855Z",
   "note": "publishing graphic release",
   "etaSec": 0,
-  "seconds": 6
+  "seconds": 6,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-summary-01-02/gw-summary-01-02.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-summary-01-02/gw-summary-01-02.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-summary-01-02"
 }
