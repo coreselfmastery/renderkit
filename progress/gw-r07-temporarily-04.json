@@ -1,9 +1,9 @@
 {
   "id": "gw-r07-temporarily-04",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:53:41.953Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 11,
-  "seconds": 178
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:53:44.755Z",
+  "note": "publishing public release",
+  "etaSec": 6,
+  "seconds": 181
 }
