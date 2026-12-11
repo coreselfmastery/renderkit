@@ -1,11 +1,8 @@
 {
   "id": "gw-xpost-01-02",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T12:48:43.434Z",
-  "note": "html job",
-  "durationSeconds": 0.5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T12:48:45.023Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 2
 }
