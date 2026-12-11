@@ -1,0 +1,2872 @@
+{
+  "id": "rk-v101-showcase-1min",
+  "createdAt": "2026-12-11T12:30:00.000Z",
+  "notes": "v10.1 1-minute Code-to-Motion vertical showcase: exponential compounding curves, premade Kokoro blend VO, WhisperX captions, and aspect-locked SDXL scenes",
+  "duration": 72.6,
+  "seed": 101,
+  "background": "#060911",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "loudnorm": true,
+    "stems": true,
+    "qa": true,
+    "thumbnails": {
+      "count": 4,
+      "style": "viral",
+      "title": "1.01^365 = 37.78x"
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "fitDuration": true,
+    "tailPad": 0.75,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.044,
+    "background": "rgba(6,8,14,0.78)"
+  },
+  "farm": {
+    "engine": "kaggle",
+    "parallel": 2,
+    "style": "35mm editorial film photography, high contrast directional light, deep obsidian shadows, fine film grain",
+    "negativePrompt": "watermark, text, logo, signature, blurry, cartoon, low resolution"
+  },
+  "assets": [
+    {
+      "id": "desk_late",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/farm/out-rk-rk-v101-showcase-1min-i0-a62531/desk_late.png"
+    },
+    {
+      "id": "precision_gears",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/farm/out-rk-rk-v101-showcase-1min-i0-a62531/precision_gears.png"
+    },
+    {
+      "id": "sprint_track",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/farm/out-rk-rk-v101-showcase-1min-i0-a62531/sprint_track.png"
+    },
+    {
+      "id": "morning_desk",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/farm/out-rk-rk-v101-showcase-1min-i0-a62531/morning_desk.png"
+    }
+  ],
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/kokoro-kokoro-am-michael-0-55-bm-george-0-45-1-07-most--0.wav",
+        "start": 0.35,
+        "fx": "podcast",
+        "__kokoro": true,
+        "__voice": "am_michael:0.55+bm_george:0.45",
+        "__script": "Most people chase giant overnight breakthroughs, yet quietly burn out within fourteen exhausting days. Look closely at what actually compounds inside a creative system across a full three hundred sixty-five day year. Drop just one percent every morning and your cumulative output collapses nearly to zero. Improve just one percent every single morning and that identical curve multiplies thirty-seven times higher. The real trap sits right inside the silent middle. For the first ninety days, disciplined effort looks completely flat on paper, right before stored momentum finally breaks above resistance. Lasting leverage comes from four tight daily feedback loops: clear inputs, minimal friction, rapid evening reviews, and consistent recovery. Across three full months, sixty focused twenty-minute sessions always beat one frantic twelve-hour marathon sprint. Each small repetition reinforces identity while intensity leaves zero margin when energy dips. Stop waiting for rare peak inspiration days. Design the smallest repeatable loop you can finish effortlessly every single morning.",
+        "__speechLang": "en",
+        "__duration": 71.429
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/farm/out-rk-rk-v101-showcase-1min-b0-f21e80/bgmf1.flac",
+        "start": 0,
+        "volume": 0.27,
+        "fadeIn": 0.5,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-impact.wav",
+        "at": 0.3,
+        "volume": 0.78,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 2,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-riser.wav",
+        "atWord": "multiplies",
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 4,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-impact.wav",
+        "atWord": "breaks",
+        "volume": 0.72,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 6,
+        "volume": 0.58,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-ding.wav",
+        "atSentence": 7,
+        "volume": 0.6,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 9,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-boom.wav",
+        "atSentence": 10,
+        "volume": 0.75,
+        "__synth": "boom"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v101-showcase-1min/.media/sfx-sfx-tick.wav",
+      "per": "caption",
+      "volume": 0.14,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v101-showcase-1min.json",
+  "__farm": {
+    "ran": true,
+    "usedKaggle": true,
+    "kernels": [
+      {
+        "modality": "bgm",
+        "ref": "corethrive/rk-rk-v101-showcase-1min-b0-f21e80",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v101-showcase-1min-b0-f21e80",
+        "ok": true,
+        "outputs": 4,
+        "seconds": 252
+      },
+      {
+        "modality": "image",
+        "ref": "corethrive/rk-rk-v101-showcase-1min-i0-a62531",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v101-showcase-1min-i0-a62531",
+        "ok": true,
+        "outputs": 8,
+        "seconds": 858
+      }
+    ],
+    "outputs": [
+      {
+        "id": "bgmf1",
+        "file": "bgmf1.flac"
+      },
+      {
+        "id": "desk_late",
+        "file": "desk_late.png"
+      },
+      {
+        "id": "sprint_track",
+        "file": "sprint_track.png"
+      },
+      {
+        "id": "precision_gears",
+        "file": "precision_gears.png"
+      },
+      {
+        "id": "morning_desk",
+        "file": "morning_desk.png"
+      }
+    ],
+    "fallbacks": [],
+    "parallel": 2,
+    "seconds": 858
+  },
+  "words": [
+    {
+      "word": "Most",
+      "start": 0.35,
+      "end": 0.61,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 0.671,
+      "end": 0.951,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "chase",
+      "start": 1.011,
+      "end": 1.312,
+      "score": 0.66,
+      "emphasis": false
+    },
+    {
+      "word": "giant",
+      "start": 1.412,
+      "end": 1.813,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "overnight",
+      "start": 1.953,
+      "end": 2.374,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "breakthroughs,",
+      "start": 2.434,
+      "end": 3.035,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "yet",
+      "start": 3.476,
+      "end": 3.616,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "quietly",
+      "start": 3.716,
+      "end": 4.157,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "burn",
+      "start": 4.237,
+      "end": 4.457,
+      "score": 0.797,
+      "emphasis": false
+    },
+    {
+      "word": "out",
+      "start": 4.558,
+      "end": 4.678,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "within",
+      "start": 4.778,
+      "end": 5.019,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "fourteen",
+      "start": 5.119,
+      "end": 5.64,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "exhausting",
+      "start": 5.8,
+      "end": 6.361,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "days.",
+      "start": 6.421,
+      "end": 6.762,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "Look",
+      "start": 7.443,
+      "end": 7.623,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "closely",
+      "start": 7.663,
+      "end": 8.104,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 8.144,
+      "end": 8.365,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 8.425,
+      "end": 8.545,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "actually",
+      "start": 8.705,
+      "end": 9.046,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "compounds",
+      "start": 9.126,
+      "end": 9.707,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 9.907,
+      "end": 10.348,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 10.388,
+      "end": 10.428,
+      "score": 0.977,
+      "emphasis": false
+    },
+    {
+      "word": "creative",
+      "start": 10.468,
+      "end": 10.909,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "system",
+      "start": 10.969,
+      "end": 11.33,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "across",
+      "start": 11.791,
+      "end": 12.091,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 12.132,
+      "end": 12.172,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "full",
+      "start": 12.252,
+      "end": 12.492,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 12.592,
+      "end": 12.813,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 12.873,
+      "end": 13.173,
+      "score": 0.883,
+      "emphasis": true
+    },
+    {
+      "word": "sixty-five",
+      "start": 13.274,
+      "end": 13.895,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "day",
+      "start": 13.955,
+      "end": 14.135,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "year.",
+      "start": 14.235,
+      "end": 14.616,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "Drop",
+      "start": 14.596,
+      "end": 14.997,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 15.077,
+      "end": 15.258,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 15.418,
+      "end": 15.518,
+      "score": 0.634,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 15.578,
+      "end": 15.939,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 16.04,
+      "end": 16.24,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "morning",
+      "start": 16.3,
+      "end": 16.641,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 16.661,
+      "end": 17.042,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 17.082,
+      "end": 17.203,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "cumulative",
+      "start": 17.263,
+      "end": 17.824,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "output",
+      "start": 17.985,
+      "end": 18.325,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "collapses",
+      "start": 18.426,
+      "end": 18.967,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "nearly",
+      "start": 19.007,
+      "end": 19.388,
+      "score": 0.77,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 19.428,
+      "end": 19.529,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "zero.",
+      "start": 19.589,
+      "end": 20.03,
+      "score": 0.955,
+      "emphasis": true
+    },
+    {
+      "word": "Improve",
+      "start": 20.611,
+      "end": 21.032,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 21.113,
+      "end": 21.313,
+      "score": 0.714,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 21.494,
+      "end": 21.594,
+      "score": 0.67,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 21.654,
+      "end": 22.035,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 22.075,
+      "end": 22.376,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 22.456,
+      "end": 22.757,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "morning",
+      "start": 22.837,
+      "end": 23.158,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 23.178,
+      "end": 23.639,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 23.679,
+      "end": 23.799,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "identical",
+      "start": 23.94,
+      "end": 24.441,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "curve",
+      "start": 24.521,
+      "end": 24.862,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "multiplies",
+      "start": 25.022,
+      "end": 25.644,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "thirty-seven",
+      "start": 25.684,
+      "end": 26.426,
+      "score": 0.706,
+      "emphasis": false
+    },
+    {
+      "word": "times",
+      "start": 26.506,
+      "end": 26.827,
+      "score": 0.701,
+      "emphasis": false
+    },
+    {
+      "word": "higher.",
+      "start": 26.907,
+      "end": 27.609,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 27.589,
+      "end": 27.93,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 27.99,
+      "end": 28.211,
+      "score": 0.95,
+      "emphasis": true
+    },
+    {
+      "word": "trap",
+      "start": 28.291,
+      "end": 28.612,
+      "score": 0.977,
+      "emphasis": false
+    },
+    {
+      "word": "sits",
+      "start": 28.712,
+      "end": 28.932,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "right",
+      "start": 29.053,
+      "end": 29.253,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 29.313,
+      "end": 29.694,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 29.734,
+      "end": 29.815,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "silent",
+      "start": 29.895,
+      "end": 30.276,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "middle.",
+      "start": 30.316,
+      "end": 30.577,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "For",
+      "start": 30.837,
+      "end": 30.917,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 30.958,
+      "end": 31.018,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "first",
+      "start": 31.078,
+      "end": 31.298,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "ninety",
+      "start": 31.379,
+      "end": 31.639,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "days,",
+      "start": 31.699,
+      "end": 32,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "disciplined",
+      "start": 32.02,
+      "end": 32.883,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "effort",
+      "start": 32.923,
+      "end": 33.304,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "looks",
+      "start": 33.344,
+      "end": 33.544,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "completely",
+      "start": 33.624,
+      "end": 34.126,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "flat",
+      "start": 34.226,
+      "end": 34.487,
+      "score": 0.913,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 34.567,
+      "end": 34.647,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "paper,",
+      "start": 34.727,
+      "end": 35.088,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "right",
+      "start": 35.549,
+      "end": 35.75,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "before",
+      "start": 35.81,
+      "end": 36.091,
+      "score": 0.783,
+      "emphasis": false
+    },
+    {
+      "word": "stored",
+      "start": 36.171,
+      "end": 36.532,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "momentum",
+      "start": 36.592,
+      "end": 37.113,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "finally",
+      "start": 37.234,
+      "end": 37.675,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "breaks",
+      "start": 37.775,
+      "end": 38.056,
+      "score": 0.766,
+      "emphasis": false
+    },
+    {
+      "word": "above",
+      "start": 38.136,
+      "end": 38.377,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "resistance.",
+      "start": 38.437,
+      "end": 40.141,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "Lasting",
+      "start": 40.121,
+      "end": 40.262,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "leverage",
+      "start": 40.282,
+      "end": 40.643,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "comes",
+      "start": 40.703,
+      "end": 40.944,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 41.024,
+      "end": 41.145,
+      "score": 0.76,
+      "emphasis": false
+    },
+    {
+      "word": "four",
+      "start": 41.185,
+      "end": 41.546,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "tight",
+      "start": 41.627,
+      "end": 41.867,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "daily",
+      "start": 41.928,
+      "end": 42.209,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "feedback",
+      "start": 42.269,
+      "end": 42.731,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "loops:",
+      "start": 42.771,
+      "end": 43.513,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "clear",
+      "start": 43.534,
+      "end": 43.815,
+      "score": 0.801,
+      "emphasis": false
+    },
+    {
+      "word": "inputs,",
+      "start": 43.895,
+      "end": 44.316,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "minimal",
+      "start": 44.738,
+      "end": 45.079,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "friction,",
+      "start": 45.139,
+      "end": 45.541,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "rapid",
+      "start": 45.963,
+      "end": 46.304,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "evening",
+      "start": 46.464,
+      "end": 46.725,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "reviews,",
+      "start": 46.786,
+      "end": 47.287,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 47.629,
+      "end": 47.709,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "consistent",
+      "start": 47.769,
+      "end": 48.371,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "recovery.",
+      "start": 48.412,
+      "end": 49.375,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "Across",
+      "start": 49.355,
+      "end": 49.495,
+      "score": 0.001,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 49.515,
+      "end": 49.736,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "full",
+      "start": 49.796,
+      "end": 49.996,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "months,",
+      "start": 50.036,
+      "end": 50.337,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "sixty",
+      "start": 50.758,
+      "end": 51.099,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "focused",
+      "start": 51.159,
+      "end": 51.52,
+      "score": 0.688,
+      "emphasis": false
+    },
+    {
+      "word": "twenty-minute",
+      "start": 51.58,
+      "end": 52.121,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "sessions",
+      "start": 52.161,
+      "end": 52.582,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "always",
+      "start": 52.903,
+      "end": 53.203,
+      "score": 0.624,
+      "emphasis": true
+    },
+    {
+      "word": "beat",
+      "start": 53.284,
+      "end": 53.464,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 53.684,
+      "end": 53.805,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "frantic",
+      "start": 53.925,
+      "end": 54.286,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "twelve-hour",
+      "start": 54.346,
+      "end": 54.887,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "marathon",
+      "start": 54.947,
+      "end": 55.508,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "sprint.",
+      "start": 55.568,
+      "end": 56.531,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "Each",
+      "start": 56.551,
+      "end": 56.691,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "small",
+      "start": 56.771,
+      "end": 57.072,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "repetition",
+      "start": 57.152,
+      "end": 57.733,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "reinforces",
+      "start": 57.753,
+      "end": 58.615,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "identity",
+      "start": 58.655,
+      "end": 59.236,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "while",
+      "start": 59.657,
+      "end": 59.818,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "intensity",
+      "start": 59.878,
+      "end": 60.479,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "leaves",
+      "start": 60.559,
+      "end": 60.84,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "zero",
+      "start": 61,
+      "end": 61.381,
+      "score": 0.914,
+      "emphasis": true
+    },
+    {
+      "word": "margin",
+      "start": 61.441,
+      "end": 61.902,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "when",
+      "start": 61.962,
+      "end": 62.103,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "energy",
+      "start": 62.203,
+      "end": 62.544,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "dips.",
+      "start": 62.604,
+      "end": 63.225,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "Stop",
+      "start": 63.205,
+      "end": 63.767,
+      "score": 0.929,
+      "emphasis": true
+    },
+    {
+      "word": "waiting",
+      "start": 63.848,
+      "end": 64.169,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 64.249,
+      "end": 64.37,
+      "score": 0.964,
+      "emphasis": false
+    },
+    {
+      "word": "rare",
+      "start": 64.47,
+      "end": 64.711,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "peak",
+      "start": 64.811,
+      "end": 65.072,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "inspiration",
+      "start": 65.153,
+      "end": 65.755,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "days.",
+      "start": 65.835,
+      "end": 66.137,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "Design",
+      "start": 66.478,
+      "end": 66.98,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 67,
+      "end": 67.161,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "smallest",
+      "start": 67.241,
+      "end": 67.703,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "repeatable",
+      "start": 67.783,
+      "end": 68.305,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "loop",
+      "start": 68.325,
+      "end": 68.586,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 68.948,
+      "end": 69.068,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 69.108,
+      "end": 69.229,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "finish",
+      "start": 69.289,
+      "end": 69.55,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "effortlessly",
+      "start": 69.671,
+      "end": 70.233,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 70.273,
+      "end": 70.875,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 70.956,
+      "end": 71.277,
+      "score": 0.801,
+      "emphasis": false
+    },
+    {
+      "word": "morning.",
+      "start": 71.357,
+      "end": 71.799,
+      "score": 0.805,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 1.312,
+      "text": "Most people chase",
+      "words": [
+        {
+          "word": "Most",
+          "start": 0.35,
+          "end": 0.61,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 0.671,
+          "end": 0.951,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "chase",
+          "start": 1.011,
+          "end": 1.312,
+          "score": 0.66,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.412,
+      "end": 3.035,
+      "text": "giant overnight breakthroughs,",
+      "words": [
+        {
+          "word": "giant",
+          "start": 1.412,
+          "end": 1.813,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "overnight",
+          "start": 1.953,
+          "end": 2.374,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "breakthroughs,",
+          "start": 2.434,
+          "end": 3.035,
+          "score": 0.817,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.476,
+      "end": 4.457,
+      "text": "yet quietly burn",
+      "words": [
+        {
+          "word": "yet",
+          "start": 3.476,
+          "end": 3.616,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "quietly",
+          "start": 3.716,
+          "end": 4.157,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "burn",
+          "start": 4.237,
+          "end": 4.457,
+          "score": 0.797,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.558,
+      "end": 5.64,
+      "text": "out within fourteen",
+      "words": [
+        {
+          "word": "out",
+          "start": 4.558,
+          "end": 4.678,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "within",
+          "start": 4.778,
+          "end": 5.019,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "fourteen",
+          "start": 5.119,
+          "end": 5.64,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.8,
+      "end": 6.762,
+      "text": "exhausting days.",
+      "words": [
+        {
+          "word": "exhausting",
+          "start": 5.8,
+          "end": 6.361,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "days.",
+          "start": 6.421,
+          "end": 6.762,
+          "score": 0.893,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.443,
+      "end": 8.365,
+      "text": "Look closely at",
+      "words": [
+        {
+          "word": "Look",
+          "start": 7.443,
+          "end": 7.623,
+          "score": 0.902,
+          "emphasis": false
+        },
+        {
+          "word": "closely",
+          "start": 7.663,
+          "end": 8.104,
+          "score": 0.773,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 8.144,
+          "end": 8.365,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.425,
+      "end": 9.707,
+      "text": "what actually compounds",
+      "words": [
+        {
+          "word": "what",
+          "start": 8.425,
+          "end": 8.545,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "actually",
+          "start": 8.705,
+          "end": 9.046,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "compounds",
+          "start": 9.126,
+          "end": 9.707,
+          "score": 0.844,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.907,
+      "end": 10.909,
+      "text": "inside a creative",
+      "words": [
+        {
+          "word": "inside",
+          "start": 9.907,
+          "end": 10.348,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 10.388,
+          "end": 10.428,
+          "score": 0.977,
+          "emphasis": false
+        },
+        {
+          "word": "creative",
+          "start": 10.468,
+          "end": 10.909,
+          "score": 0.868,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.969,
+      "end": 11.33,
+      "text": "system",
+      "words": [
+        {
+          "word": "system",
+          "start": 10.969,
+          "end": 11.33,
+          "score": 0.951,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.791,
+      "end": 12.492,
+      "text": "across a full",
+      "words": [
+        {
+          "word": "across",
+          "start": 11.791,
+          "end": 12.091,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 12.132,
+          "end": 12.172,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "full",
+          "start": 12.252,
+          "end": 12.492,
+          "score": 0.923,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.592,
+      "end": 13.895,
+      "text": "three hundred sixty-five",
+      "words": [
+        {
+          "word": "three",
+          "start": 12.592,
+          "end": 12.813,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 12.873,
+          "end": 13.173,
+          "score": 0.883,
+          "emphasis": true
+        },
+        {
+          "word": "sixty-five",
+          "start": 13.274,
+          "end": 13.895,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.955,
+      "end": 14.616,
+      "text": "day year.",
+      "words": [
+        {
+          "word": "day",
+          "start": 13.955,
+          "end": 14.135,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "year.",
+          "start": 14.235,
+          "end": 14.616,
+          "score": 0.758,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.596,
+      "end": 15.518,
+      "text": "Drop just one",
+      "words": [
+        {
+          "word": "Drop",
+          "start": 14.596,
+          "end": 14.997,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 15.077,
+          "end": 15.258,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 15.418,
+          "end": 15.518,
+          "score": 0.634,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.578,
+      "end": 16.641,
+      "text": "percent every morning",
+      "words": [
+        {
+          "word": "percent",
+          "start": 15.578,
+          "end": 15.939,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 16.04,
+          "end": 16.24,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "morning",
+          "start": 16.3,
+          "end": 16.641,
+          "score": 0.808,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.661,
+      "end": 17.824,
+      "text": "and your cumulative",
+      "words": [
+        {
+          "word": "and",
+          "start": 16.661,
+          "end": 17.042,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 17.082,
+          "end": 17.203,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "cumulative",
+          "start": 17.263,
+          "end": 17.824,
+          "score": 0.815,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.985,
+      "end": 19.388,
+      "text": "output collapses nearly",
+      "words": [
+        {
+          "word": "output",
+          "start": 17.985,
+          "end": 18.325,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "collapses",
+          "start": 18.426,
+          "end": 18.967,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "nearly",
+          "start": 19.007,
+          "end": 19.388,
+          "score": 0.77,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.428,
+      "end": 20.03,
+      "text": "to zero.",
+      "words": [
+        {
+          "word": "to",
+          "start": 19.428,
+          "end": 19.529,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "zero.",
+          "start": 19.589,
+          "end": 20.03,
+          "score": 0.955,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 20.611,
+      "end": 21.594,
+      "text": "Improve just one",
+      "words": [
+        {
+          "word": "Improve",
+          "start": 20.611,
+          "end": 21.032,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 21.113,
+          "end": 21.313,
+          "score": 0.714,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 21.494,
+          "end": 21.594,
+          "score": 0.67,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.654,
+      "end": 22.757,
+      "text": "percent every single",
+      "words": [
+        {
+          "word": "percent",
+          "start": 21.654,
+          "end": 22.035,
+          "score": 0.74,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 22.075,
+          "end": 22.376,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "single",
+          "start": 22.456,
+          "end": 22.757,
+          "score": 0.931,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.837,
+      "end": 23.799,
+      "text": "morning and that",
+      "words": [
+        {
+          "word": "morning",
+          "start": 22.837,
+          "end": 23.158,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 23.178,
+          "end": 23.639,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 23.679,
+          "end": 23.799,
+          "score": 0.792,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.94,
+      "end": 25.644,
+      "text": "identical curve multiplies",
+      "words": [
+        {
+          "word": "identical",
+          "start": 23.94,
+          "end": 24.441,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "curve",
+          "start": 24.521,
+          "end": 24.862,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "multiplies",
+          "start": 25.022,
+          "end": 25.644,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.684,
+      "end": 27.609,
+      "text": "thirty-seven times higher.",
+      "words": [
+        {
+          "word": "thirty-seven",
+          "start": 25.684,
+          "end": 26.426,
+          "score": 0.706,
+          "emphasis": false
+        },
+        {
+          "word": "times",
+          "start": 26.506,
+          "end": 26.827,
+          "score": 0.701,
+          "emphasis": false
+        },
+        {
+          "word": "higher.",
+          "start": 26.907,
+          "end": 27.609,
+          "score": 0.794,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.589,
+      "end": 28.612,
+      "text": "The real trap",
+      "words": [
+        {
+          "word": "The",
+          "start": 27.589,
+          "end": 27.93,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "real",
+          "start": 27.99,
+          "end": 28.211,
+          "score": 0.95,
+          "emphasis": true
+        },
+        {
+          "word": "trap",
+          "start": 28.291,
+          "end": 28.612,
+          "score": 0.977,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.712,
+      "end": 29.694,
+      "text": "sits right inside",
+      "words": [
+        {
+          "word": "sits",
+          "start": 28.712,
+          "end": 28.932,
+          "score": 0.734,
+          "emphasis": false
+        },
+        {
+          "word": "right",
+          "start": 29.053,
+          "end": 29.253,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "inside",
+          "start": 29.313,
+          "end": 29.694,
+          "score": 0.863,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.734,
+      "end": 30.577,
+      "text": "the silent middle.",
+      "words": [
+        {
+          "word": "the",
+          "start": 29.734,
+          "end": 29.815,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "silent",
+          "start": 29.895,
+          "end": 30.276,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "middle.",
+          "start": 30.316,
+          "end": 30.577,
+          "score": 0.927,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.837,
+      "end": 31.298,
+      "text": "For the first",
+      "words": [
+        {
+          "word": "For",
+          "start": 30.837,
+          "end": 30.917,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 30.958,
+          "end": 31.018,
+          "score": 0.953,
+          "emphasis": false
+        },
+        {
+          "word": "first",
+          "start": 31.078,
+          "end": 31.298,
+          "score": 0.787,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.379,
+      "end": 32.883,
+      "text": "ninety days, disciplined",
+      "words": [
+        {
+          "word": "ninety",
+          "start": 31.379,
+          "end": 31.639,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "days,",
+          "start": 31.699,
+          "end": 32,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "disciplined",
+          "start": 32.02,
+          "end": 32.883,
+          "score": 0.828,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.923,
+      "end": 34.126,
+      "text": "effort looks completely",
+      "words": [
+        {
+          "word": "effort",
+          "start": 32.923,
+          "end": 33.304,
+          "score": 0.923,
+          "emphasis": false
+        },
+        {
+          "word": "looks",
+          "start": 33.344,
+          "end": 33.544,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "completely",
+          "start": 33.624,
+          "end": 34.126,
+          "score": 0.806,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.226,
+      "end": 35.088,
+      "text": "flat on paper,",
+      "words": [
+        {
+          "word": "flat",
+          "start": 34.226,
+          "end": 34.487,
+          "score": 0.913,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 34.567,
+          "end": 34.647,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "paper,",
+          "start": 34.727,
+          "end": 35.088,
+          "score": 0.983,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.549,
+      "end": 36.532,
+      "text": "right before stored",
+      "words": [
+        {
+          "word": "right",
+          "start": 35.549,
+          "end": 35.75,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "before",
+          "start": 35.81,
+          "end": 36.091,
+          "score": 0.783,
+          "emphasis": false
+        },
+        {
+          "word": "stored",
+          "start": 36.171,
+          "end": 36.532,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.592,
+      "end": 38.056,
+      "text": "momentum finally breaks",
+      "words": [
+        {
+          "word": "momentum",
+          "start": 36.592,
+          "end": 37.113,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "finally",
+          "start": 37.234,
+          "end": 37.675,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "breaks",
+          "start": 37.775,
+          "end": 38.056,
+          "score": 0.766,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.136,
+      "end": 40.141,
+      "text": "above resistance.",
+      "words": [
+        {
+          "word": "above",
+          "start": 38.136,
+          "end": 38.377,
+          "score": 0.899,
+          "emphasis": false
+        },
+        {
+          "word": "resistance.",
+          "start": 38.437,
+          "end": 40.141,
+          "score": 0.899,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 40.121,
+      "end": 40.944,
+      "text": "Lasting leverage comes",
+      "words": [
+        {
+          "word": "Lasting",
+          "start": 40.121,
+          "end": 40.262,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "leverage",
+          "start": 40.282,
+          "end": 40.643,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "comes",
+          "start": 40.703,
+          "end": 40.944,
+          "score": 0.737,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 41.024,
+      "end": 41.867,
+      "text": "from four tight",
+      "words": [
+        {
+          "word": "from",
+          "start": 41.024,
+          "end": 41.145,
+          "score": 0.76,
+          "emphasis": false
+        },
+        {
+          "word": "four",
+          "start": 41.185,
+          "end": 41.546,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "tight",
+          "start": 41.627,
+          "end": 41.867,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 41.928,
+      "end": 43.513,
+      "text": "daily feedback loops:",
+      "words": [
+        {
+          "word": "daily",
+          "start": 41.928,
+          "end": 42.209,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "feedback",
+          "start": 42.269,
+          "end": 42.731,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "loops:",
+          "start": 42.771,
+          "end": 43.513,
+          "score": 0.926,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 43.534,
+      "end": 44.316,
+      "text": "clear inputs,",
+      "words": [
+        {
+          "word": "clear",
+          "start": 43.534,
+          "end": 43.815,
+          "score": 0.801,
+          "emphasis": false
+        },
+        {
+          "word": "inputs,",
+          "start": 43.895,
+          "end": 44.316,
+          "score": 0.953,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 44.738,
+      "end": 45.541,
+      "text": "minimal friction,",
+      "words": [
+        {
+          "word": "minimal",
+          "start": 44.738,
+          "end": 45.079,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "friction,",
+          "start": 45.139,
+          "end": 45.541,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 45.963,
+      "end": 47.287,
+      "text": "rapid evening reviews,",
+      "words": [
+        {
+          "word": "rapid",
+          "start": 45.963,
+          "end": 46.304,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "evening",
+          "start": 46.464,
+          "end": 46.725,
+          "score": 0.908,
+          "emphasis": false
+        },
+        {
+          "word": "reviews,",
+          "start": 46.786,
+          "end": 47.287,
+          "score": 0.854,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 47.629,
+      "end": 49.375,
+      "text": "and consistent recovery.",
+      "words": [
+        {
+          "word": "and",
+          "start": 47.629,
+          "end": 47.709,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "consistent",
+          "start": 47.769,
+          "end": 48.371,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "recovery.",
+          "start": 48.412,
+          "end": 49.375,
+          "score": 0.786,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 49.355,
+      "end": 49.996,
+      "text": "Across three full",
+      "words": [
+        {
+          "word": "Across",
+          "start": 49.355,
+          "end": 49.495,
+          "score": 0.001,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 49.515,
+          "end": 49.736,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "full",
+          "start": 49.796,
+          "end": 49.996,
+          "score": 0.854,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 50.036,
+      "end": 50.337,
+      "text": "months,",
+      "words": [
+        {
+          "word": "months,",
+          "start": 50.036,
+          "end": 50.337,
+          "score": 0.918,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 50.758,
+      "end": 52.121,
+      "text": "sixty focused twenty-minute",
+      "words": [
+        {
+          "word": "sixty",
+          "start": 50.758,
+          "end": 51.099,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "focused",
+          "start": 51.159,
+          "end": 51.52,
+          "score": 0.688,
+          "emphasis": false
+        },
+        {
+          "word": "twenty-minute",
+          "start": 51.58,
+          "end": 52.121,
+          "score": 0.819,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 52.161,
+      "end": 53.464,
+      "text": "sessions always beat",
+      "words": [
+        {
+          "word": "sessions",
+          "start": 52.161,
+          "end": 52.582,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "always",
+          "start": 52.903,
+          "end": 53.203,
+          "score": 0.624,
+          "emphasis": true
+        },
+        {
+          "word": "beat",
+          "start": 53.284,
+          "end": 53.464,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 53.684,
+      "end": 54.887,
+      "text": "one frantic twelve-hour",
+      "words": [
+        {
+          "word": "one",
+          "start": 53.684,
+          "end": 53.805,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "frantic",
+          "start": 53.925,
+          "end": 54.286,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "twelve-hour",
+          "start": 54.346,
+          "end": 54.887,
+          "score": 0.753,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 54.947,
+      "end": 56.531,
+      "text": "marathon sprint.",
+      "words": [
+        {
+          "word": "marathon",
+          "start": 54.947,
+          "end": 55.508,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "sprint.",
+          "start": 55.568,
+          "end": 56.531,
+          "score": 0.942,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 56.551,
+      "end": 57.733,
+      "text": "Each small repetition",
+      "words": [
+        {
+          "word": "Each",
+          "start": 56.551,
+          "end": 56.691,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "small",
+          "start": 56.771,
+          "end": 57.072,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "repetition",
+          "start": 57.152,
+          "end": 57.733,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 57.753,
+      "end": 59.236,
+      "text": "reinforces identity",
+      "words": [
+        {
+          "word": "reinforces",
+          "start": 57.753,
+          "end": 58.615,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "identity",
+          "start": 58.655,
+          "end": 59.236,
+          "score": 0.915,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 59.657,
+      "end": 60.84,
+      "text": "while intensity leaves",
+      "words": [
+        {
+          "word": "while",
+          "start": 59.657,
+          "end": 59.818,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "intensity",
+          "start": 59.878,
+          "end": 60.479,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "leaves",
+          "start": 60.559,
+          "end": 60.84,
+          "score": 0.835,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 61,
+      "end": 62.103,
+      "text": "zero margin when",
+      "words": [
+        {
+          "word": "zero",
+          "start": 61,
+          "end": 61.381,
+          "score": 0.914,
+          "emphasis": true
+        },
+        {
+          "word": "margin",
+          "start": 61.441,
+          "end": 61.902,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "when",
+          "start": 61.962,
+          "end": 62.103,
+          "score": 0.933,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 62.203,
+      "end": 63.225,
+      "text": "energy dips.",
+      "words": [
+        {
+          "word": "energy",
+          "start": 62.203,
+          "end": 62.544,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "dips.",
+          "start": 62.604,
+          "end": 63.225,
+          "score": 0.916,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 63.205,
+      "end": 64.37,
+      "text": "Stop waiting for",
+      "words": [
+        {
+          "word": "Stop",
+          "start": 63.205,
+          "end": 63.767,
+          "score": 0.929,
+          "emphasis": true
+        },
+        {
+          "word": "waiting",
+          "start": 63.848,
+          "end": 64.169,
+          "score": 0.805,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 64.249,
+          "end": 64.37,
+          "score": 0.964,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 64.47,
+      "end": 65.755,
+      "text": "rare peak inspiration",
+      "words": [
+        {
+          "word": "rare",
+          "start": 64.47,
+          "end": 64.711,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "peak",
+          "start": 64.811,
+          "end": 65.072,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "inspiration",
+          "start": 65.153,
+          "end": 65.755,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 65.835,
+      "end": 66.137,
+      "text": "days.",
+      "words": [
+        {
+          "word": "days.",
+          "start": 65.835,
+          "end": 66.137,
+          "score": 0.942,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 66.478,
+      "end": 67.703,
+      "text": "Design the smallest",
+      "words": [
+        {
+          "word": "Design",
+          "start": 66.478,
+          "end": 66.98,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 67,
+          "end": 67.161,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "smallest",
+          "start": 67.241,
+          "end": 67.703,
+          "score": 0.891,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 67.783,
+      "end": 68.586,
+      "text": "repeatable loop",
+      "words": [
+        {
+          "word": "repeatable",
+          "start": 67.783,
+          "end": 68.305,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "loop",
+          "start": 68.325,
+          "end": 68.586,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 68.948,
+      "end": 69.55,
+      "text": "you can finish",
+      "words": [
+        {
+          "word": "you",
+          "start": 68.948,
+          "end": 69.068,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 69.108,
+          "end": 69.229,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "finish",
+          "start": 69.289,
+          "end": 69.55,
+          "score": 0.778,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 69.671,
+      "end": 71.277,
+      "text": "effortlessly every single",
+      "words": [
+        {
+          "word": "effortlessly",
+          "start": 69.671,
+          "end": 70.233,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 70.273,
+          "end": 70.875,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "single",
+          "start": 70.956,
+          "end": 71.277,
+          "score": 0.801,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 71.357,
+      "end": 71.799,
+      "text": "morning.",
+      "words": [
+        {
+          "word": "morning.",
+          "start": 71.357,
+          "end": 71.799,
+          "score": 0.805,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 156,
+    "captionCount": 58,
+    "voEnd": 71.799,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 15348,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:07:53.651Z",
+  "runId": 48785472291,
+  "release": {
+    "tag": "rk-rk-v101-showcase-1min",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v101-showcase-1min",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-4.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min-audio-mix.wav",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.srt",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.vtt"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/viral-4.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min-audio-mix.wav",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.srt",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v101-showcase-1min/rk-v101-showcase-1min.vtt"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 72.6,
+      "expectedSeconds": 72.6,
+      "durationDrift": 0,
+      "sizeBytes": 4839226,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 2178,
+      "expectedFrames": 2178,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 72.6,
+      "audioDuration": 72.6,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 52.3,
+      "frozenPct": 6,
+      "maxStaticRunSec": 0.47,
+      "sceneStaticPct": 34.8,
+      "maxSceneStaticRunSec": 0.97,
+      "blackPct": 0,
+      "sampledFrames": 2178,
+      "audioPeakDb": -1.428298,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
