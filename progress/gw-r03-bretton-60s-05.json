@@ -2,20 +2,11 @@
   "id": "gw-r03-bretton-60s-05",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T13:22:23.792Z",
+  "updatedAt": "2026-12-11T13:22:30.150Z",
   "note": "publishing public release",
   "etaSec": 7,
   "seconds": 233,
-  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05.mp4",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05.mp4",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/contact-sheet.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/gw-r03-bretton-60s-05-poster.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-1.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-2.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-3.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-05/neon-4.jpg"
-  ],
+  "downloads": [],
   "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-05",
   "qa": {
     "ok": true,
