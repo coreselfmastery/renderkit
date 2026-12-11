@@ -1,12 +1,11 @@
 {
   "id": "rk-bench-100min",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T18:12:33.539Z",
-  "note": "html job",
-  "durationSeconds": 6000,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T18:13:40.417Z",
+  "framesTotal": 180000,
+  "note": "chunked capture (1/20)",
+  "etaSec": 379,
+  "seconds": 67,
   "runId": "48844505025"
 }
