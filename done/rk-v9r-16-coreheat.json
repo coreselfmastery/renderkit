@@ -1,0 +1,1107 @@
+{
+  "id": "rk-v9r-16-coreheat",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 6/20 — HIDDEN FURNACE · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "HIDDEN FURNACE"
+    }
+  },
+  "duration": 16,
+  "seed": 916,
+  "background": "#0d0603",
+  "script": "Four thousand kilometers beneath your feet, Earth's inner core burns at about the same temperature as the surface of the Sun. A ball of solid iron, five thousand degrees hot, wrapped inside the planet you are standing on. You live on the roof of a furnace.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "dramatic cutaway of planet earth revealing a glowing molten core, scientific visualization, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 260
+      },
+      {
+        "id": "broll2",
+        "prompt": "blinding glowing iron sphere deep inside dark rocky layers of the planet, cinematic scientific render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 261
+      },
+      {
+        "id": "broll3",
+        "prompt": "erupting lava lake glowing orange at night with swirling crust plates, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 262
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "A SUN BURIED INSIDE THE EARTH",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "SUN",
+          "BURIED"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#f97316",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "5,400°C · THE HEART OF THE PLANET",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#f97316",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "YOU LIVE ON A FURNACE",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/kokoro-kokoro-am-onyx-four-thousand-kilometers-beneath--0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_onyx",
+        "__script": "Four thousand kilometers beneath your feet, Earth's inner core burns at about the same temperature as the surface of the Sun. A ball of solid iron, five thousand degrees hot, wrapped inside the planet you are standing on. You live on the roof of a furnace.",
+        "__speechLang": "en",
+        "__duration": 14.059
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-16-coreheat/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#f97316"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-16-coreheat.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/dramatic%20cutaway%20of%20planet%20earth%20revealing%20a%20glowing%20molten%20core%2C%20scientific%20visualization%2C%20vertical%20composition?width=1080&height=1920&seed=260&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/blinding%20glowing%20iron%20sphere%20deep%20inside%20dark%20rocky%20layers%20of%20the%20planet%2C%20cinematic%20scientific%20render?width=1080&height=1920&seed=261&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/erupting%20lava%20lake%20glowing%20orange%20at%20night%20with%20swirling%20crust%20plates%2C%20cinematic?width=1080&height=1920&seed=262&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Four",
+      "start": 0.5,
+      "end": 0.741,
+      "score": 0.628,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 0.801,
+      "end": 1.163,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 1.203,
+      "end": 1.766,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "beneath",
+      "start": 1.846,
+      "end": 2.067,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 2.107,
+      "end": 2.228,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "feet,",
+      "start": 2.268,
+      "end": 2.529,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "Earth's",
+      "start": 2.73,
+      "end": 2.971,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "inner",
+      "start": 3.032,
+      "end": 3.233,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "core",
+      "start": 3.253,
+      "end": 3.474,
+      "score": 0.687,
+      "emphasis": false
+    },
+    {
+      "word": "burns",
+      "start": 3.534,
+      "end": 3.896,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 3.916,
+      "end": 4.036,
+      "score": 0.204,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 4.097,
+      "end": 4.257,
+      "score": 0.801,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.298,
+      "end": 4.378,
+      "score": 0.513,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 4.438,
+      "end": 4.659,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "temperature",
+      "start": 4.74,
+      "end": 5.262,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "as",
+      "start": 5.282,
+      "end": 5.423,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.443,
+      "end": 5.584,
+      "score": 0.573,
+      "emphasis": false
+    },
+    {
+      "word": "surface",
+      "start": 5.644,
+      "end": 5.965,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 6.006,
+      "end": 6.066,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.086,
+      "end": 6.186,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "Sun.",
+      "start": 6.247,
+      "end": 7.412,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 7.392,
+      "end": 7.432,
+      "score": 0.524,
+      "emphasis": false
+    },
+    {
+      "word": "ball",
+      "start": 7.432,
+      "end": 7.512,
+      "score": 0.25,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 7.533,
+      "end": 7.573,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "solid",
+      "start": 7.593,
+      "end": 7.954,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "iron,",
+      "start": 8.095,
+      "end": 8.315,
+      "score": 0.661,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 8.456,
+      "end": 8.697,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 8.777,
+      "end": 9.119,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "degrees",
+      "start": 9.159,
+      "end": 9.44,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "hot,",
+      "start": 9.52,
+      "end": 9.801,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "wrapped",
+      "start": 10.002,
+      "end": 10.263,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 10.343,
+      "end": 10.704,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.745,
+      "end": 10.805,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 10.845,
+      "end": 11.166,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 11.206,
+      "end": 11.307,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 11.347,
+      "end": 11.427,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "standing",
+      "start": 11.467,
+      "end": 11.849,
+      "score": 0.843,
+      "emphasis": false
+    },
+    {
+      "word": "on.",
+      "start": 12.05,
+      "end": 12.13,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 12.531,
+      "end": 12.632,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "live",
+      "start": 12.672,
+      "end": 12.832,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 12.893,
+      "end": 12.953,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.993,
+      "end": 13.073,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "roof",
+      "start": 13.093,
+      "end": 13.314,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 13.354,
+      "end": 13.415,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 13.435,
+      "end": 13.495,
+      "score": 0.332,
+      "emphasis": false
+    },
+    {
+      "word": "furnace.",
+      "start": 13.575,
+      "end": 14.579,
+      "score": 0.932,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 2.067,
+      "text": "Four thousand kilometers beneath",
+      "words": [
+        {
+          "word": "Four",
+          "start": 0.5,
+          "end": 0.741,
+          "score": 0.628,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 0.801,
+          "end": 1.163,
+          "score": 0.755,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 1.203,
+          "end": 1.766,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "beneath",
+          "start": 1.846,
+          "end": 2.067,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.107,
+      "end": 3.233,
+      "text": "your feet, Earth's inner",
+      "words": [
+        {
+          "word": "your",
+          "start": 2.107,
+          "end": 2.228,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "feet,",
+          "start": 2.268,
+          "end": 2.529,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "Earth's",
+          "start": 2.73,
+          "end": 2.971,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "inner",
+          "start": 3.032,
+          "end": 3.233,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.253,
+      "end": 4.257,
+      "text": "core burns at about",
+      "words": [
+        {
+          "word": "core",
+          "start": 3.253,
+          "end": 3.474,
+          "score": 0.687,
+          "emphasis": false
+        },
+        {
+          "word": "burns",
+          "start": 3.534,
+          "end": 3.896,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 3.916,
+          "end": 4.036,
+          "score": 0.204,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 4.097,
+          "end": 4.257,
+          "score": 0.801,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.298,
+      "end": 5.423,
+      "text": "the same temperature as",
+      "words": [
+        {
+          "word": "the",
+          "start": 4.298,
+          "end": 4.378,
+          "score": 0.513,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 4.438,
+          "end": 4.659,
+          "score": 0.729,
+          "emphasis": false
+        },
+        {
+          "word": "temperature",
+          "start": 4.74,
+          "end": 5.262,
+          "score": 0.718,
+          "emphasis": false
+        },
+        {
+          "word": "as",
+          "start": 5.282,
+          "end": 5.423,
+          "score": 0.777,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.443,
+      "end": 6.186,
+      "text": "the surface of the",
+      "words": [
+        {
+          "word": "the",
+          "start": 5.443,
+          "end": 5.584,
+          "score": 0.573,
+          "emphasis": false
+        },
+        {
+          "word": "surface",
+          "start": 5.644,
+          "end": 5.965,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 6.006,
+          "end": 6.066,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.086,
+          "end": 6.186,
+          "score": 0.777,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.247,
+      "end": 7.573,
+      "text": "Sun. A ball of",
+      "words": [
+        {
+          "word": "Sun.",
+          "start": 6.247,
+          "end": 7.412,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "A",
+          "start": 7.392,
+          "end": 7.432,
+          "score": 0.524,
+          "emphasis": false
+        },
+        {
+          "word": "ball",
+          "start": 7.432,
+          "end": 7.512,
+          "score": 0.25,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 7.533,
+          "end": 7.573,
+          "score": 0,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.593,
+      "end": 9.119,
+      "text": "solid iron, five thousand",
+      "words": [
+        {
+          "word": "solid",
+          "start": 7.593,
+          "end": 7.954,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "iron,",
+          "start": 8.095,
+          "end": 8.315,
+          "score": 0.661,
+          "emphasis": false
+        },
+        {
+          "word": "five",
+          "start": 8.456,
+          "end": 8.697,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 8.777,
+          "end": 9.119,
+          "score": 0.863,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.159,
+      "end": 10.704,
+      "text": "degrees hot, wrapped inside",
+      "words": [
+        {
+          "word": "degrees",
+          "start": 9.159,
+          "end": 9.44,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "hot,",
+          "start": 9.52,
+          "end": 9.801,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "wrapped",
+          "start": 10.002,
+          "end": 10.263,
+          "score": 0.864,
+          "emphasis": false
+        },
+        {
+          "word": "inside",
+          "start": 10.343,
+          "end": 10.704,
+          "score": 0.914,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.745,
+      "end": 11.427,
+      "text": "the planet you are",
+      "words": [
+        {
+          "word": "the",
+          "start": 10.745,
+          "end": 10.805,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "planet",
+          "start": 10.845,
+          "end": 11.166,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 11.206,
+          "end": 11.307,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 11.347,
+          "end": 11.427,
+          "score": 0.818,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.467,
+      "end": 12.832,
+      "text": "standing on. You live",
+      "words": [
+        {
+          "word": "standing",
+          "start": 11.467,
+          "end": 11.849,
+          "score": 0.843,
+          "emphasis": false
+        },
+        {
+          "word": "on.",
+          "start": 12.05,
+          "end": 12.13,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 12.531,
+          "end": 12.632,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "live",
+          "start": 12.672,
+          "end": 12.832,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.893,
+      "end": 13.415,
+      "text": "on the roof of",
+      "words": [
+        {
+          "word": "on",
+          "start": 12.893,
+          "end": 12.953,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.993,
+          "end": 13.073,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "roof",
+          "start": 13.093,
+          "end": 13.314,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 13.354,
+          "end": 13.415,
+          "score": 0.898,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.435,
+      "end": 14.579,
+      "text": "a furnace.",
+      "words": [
+        {
+          "word": "a",
+          "start": 13.435,
+          "end": 13.495,
+          "score": 0.332,
+          "emphasis": false
+        },
+        {
+          "word": "furnace.",
+          "start": 13.575,
+          "end": 14.579,
+          "score": 0.932,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 46,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 280581,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:48:44.860Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-16-coreheat",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-16-coreheat",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/rk-v9r-16-coreheat.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/rk-v9r-16-coreheat-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/rk-v9r-16-coreheat.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/rk-v9r-16-coreheat-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-16-coreheat/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7092914,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.2,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
