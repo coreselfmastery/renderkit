@@ -1,6 +1,6 @@
 {
   "id": "gw-doc-goldwindow",
-  "createdAt": "2026-12-11T11:30:33.001Z",
+  "createdAt": "2026-12-11T12:47:19.268Z",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -441,9 +441,10 @@
   "captionsStyle": {
     "position": "bottom",
     "size": 0.036,
-    "color": "#F2EEE3",
     "background": "rgba(7,13,24,0.66)",
-    "style": "highlight-pill"
+    "color": "#F2EEE3",
+    "style": "highlight-pill",
+    "styleMode": "highlight-pill"
   },
   "watermark": {
     "position": "top-right",
