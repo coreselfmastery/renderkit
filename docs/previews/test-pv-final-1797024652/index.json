@@ -1,0 +1,33 @@
+{
+  "id": "test-pv-final-1797024652",
+  "generatedAt": "2026-12-11T21:31:59.150Z",
+  "durationSeconds": 10,
+  "aspect": "16:9",
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "times": [
+    2,
+    5,
+    8
+  ],
+  "frames": [
+    {
+      "t": 2,
+      "file": "f-2s.jpg",
+      "bytes": 15094
+    },
+    {
+      "t": 5,
+      "file": "f-5s.jpg",
+      "bytes": 15094
+    },
+    {
+      "t": 8,
+      "file": "f-8s.jpg",
+      "bytes": 15094
+    }
+  ],
+  "errors": []
+}
