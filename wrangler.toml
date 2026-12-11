@@ -1,0 +1,26 @@
+# RenderKit v12 relay — one-command deploy:
+#
+#   1. wrangler kv namespace create RATE_LIMIT
+#      -> copy the printed id below
+#   2. wrangler secret put RK_TOKEN        # GitHub PAT, contents:write on the repo
+#   3. wrangler secret put RELAY_KEY       # optional: keyed tier (browser submitters)
+#   4. wrangler deploy
+#   5. curl https://renderkit-relay.<subdomain>.workers.dev/health
+#
+# No wrangler? scripts/deploy-relay.py does the same via the CF API.
+
+name = "renderkit-relay"
+main = "worker/relay.js"
+compatibility_date = "2024-09-01"
+
+[vars]
+OWNER = "coreselfmastery"
+REPO = "renderkit"
+BRANCH = "main"
+
+# Durable per-IP rate limiting (10 jobs/hour/IP). Without this binding the
+# worker degrades to a per-isolate counter (resets on cold start).
+# Create with: wrangler kv namespace create RATE_LIMIT
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

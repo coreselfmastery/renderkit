@@ -86,6 +86,7 @@ async function main() {
     if (!id) die(2, 'usage: rk ' + cmd + ' <id>');
     const t0 = Date.now();
     for (;;) {
+      if (Date.now() - t0 > 3600e3) die(5, 'timeout after 60 min watching ' + id + ' — poll again later or check the Actions run');
       let d = null;
       try { d = await (await fetch(RELAY + '/v1/jobs/' + id)).json(); } catch (e) {}
       if (!d) { if (cmd === 'get') die(5, 'unreachable'); say({ state: 'unknown', id }); if (jsonOut) process.exit(5); process.exit(0); }

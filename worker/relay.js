@@ -1,33 +1,48 @@
 /**
  * RenderKit v12 — zero-token submission relay (Cloudflare Worker).
  *
- * Deploy: wrangler deploy worker/relay.js   (or via the CF API — see README)
+ * Deploy: wrangler deploy   (or via the CF API — see scripts/deploy-relay.py)
  *   secrets: RK_TOKEN  (a GitHub PAT with contents:write on this repo)
  *            RELAY_KEY (optional — required from browsers/anonymous submitters;
  *                       agents with no key go through the abuse-limited tier)
  *   vars:    OWNER, REPO, BRANCH
+ *   KV:      RATE_LIMIT namespace (optional but recommended — the durable
+ *            per-IP counter; without it the limit degrades to per-isolate)
  *
  * The Worker ONLY writes queue/*.json — it cannot render, delete or read
  * anything else, so a leaked key is worst-case: someone queues a job.
  *
  * v12 hardening (public endpoint = someone WILL hammer it):
- *   - per-IP rate limit: 10 jobs/hour (best-effort per isolate, no KV needed)
+ *   - per-IP rate limit: 10 jobs/hour — KV-backed when the RATE_LIMIT binding
+ *     exists (survives isolate recycle), globalThis fallback otherwise
  *   - 1.5 MB body cap on top of the 600 KB html cap
- *   - anonymous tier (no RELAY_KEY) may NOT submit farm:/gen: jobs — those
- *     burn the Kaggle GPU quota and must never be free for strangers
+ *   - anonymous tier (no RELAY_KEY) may NOT submit farm jobs — the gate now
+ *     catches the `farm:{...}` OBJECT and `ai:`/`gen:`/`farm:` srcs in every
+ *     audio/timeline/assets field (v12.4: the old raw-regex missed job.farm
+ *     objects entirely — the x-test-farm probe slipped through and burned a
+ *     Kaggle kernel slot)
  *   - idempotency: same id + same job content = same queue commit (overwrite,
  *     no duplicate renders)
- *   - GET /v1/jobs/{id} — live progress read-through for `rk watch`
+ *   - GET /v1/jobs/{id}         — live progress read-through for `rk watch`
+ *   - GET /v1/jobs/{id}/result  — 302 straight to the MP4 when done (one call)
+ *   - GET /v1/jobs/{id}/events  — SSE progress stream (no polling storm)
+ *   - GET /v1/schema · /v1/openapi.json · /v1/limits — agents self-serve
  *
  * Endpoints:
- *   POST /submit              body: { key?, job: <job JSON> } -> { ok, id, watch }
- *   GET  /v1/jobs/{id}        -> { state, stage, percent, etaSec, download }
- *   GET  /health              -> { ok, repo, queue }
+ *   POST /submit                  body: { key?, job: <job JSON> } -> { ok, id, watch }
+ *   GET  /v1/jobs/{id}            -> { state, stage, percent, etaSec, download }
+ *   GET  /v1/jobs/{id}/result     -> 302 MP4 | 202 {state} | 404
+ *   GET  /v1/jobs/{id}/events     -> text/event-stream progress
+ *   GET  /v1/schema               -> renderkit-job.schema.json
+ *   GET  /v1/openapi.json          -> OpenAPI 3.1 description of this API
+ *   GET  /v1/limits               -> the abuse tier's real numbers
+ *   GET  /health                  -> { ok, repo, queue }
  */
 
 const API = 'https://api.github.com';
 const IP_LIMIT_PER_HOUR = 10;
 const BODY_CAP = 1500000;
+const RAW_BASE = 'https://raw.githubusercontent.com';
 
 export default {
   async fetch(request, env) {
@@ -35,40 +50,66 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, x-relay-key, Idempotency-Key'
+      'Access-Control-Allow-Headers': 'Content-Type, x-relay-key, Idempotency-Key, Last-Event-ID'
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (request.method === 'GET' && url.pathname === '/health') {
-      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/' }, { headers: cors });
+      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' } }, { headers: cors });
     }
+
+    if (request.method === 'GET' && url.pathname === '/v1/limits') {
+      return Response.json({
+        submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'relay-key OR anonymous tier' : 'anonymous tier only (no RELAY_KEY configured)' },
+        anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
+        jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
+        meta: { schema: '/v1/schema', openapi: '/v1/openapi.json' }
+      }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
+    }
+
+    if (request.method === 'GET' && (url.pathname === '/v1/schema' || url.pathname === '/schema.json')) {
+      return proxyRaw(env, '/schema/renderkit-job.schema.json', 'application/schema+json', cors);
+    }
+    if (request.method === 'GET' && (url.pathname === '/v1/openapi.json' || url.pathname === '/openapi.json')) {
+      return Response.json(openapi(env), { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
+    }
+
     if (request.method === 'GET' && url.pathname.startsWith('/v1/jobs/')) {
-      const id = url.pathname.slice('/v1/jobs/'.length).replace(/\.json$/, '');
+      const rest = url.pathname.slice('/v1/jobs/'.length).replace(/\.json$/, '');
+      const id = rest.split('/')[0];
       if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id)) return Response.json({ error: 'bad id' }, { status: 400, headers: cors });
-      const repo = env.OWNER + '/' + env.REPO;
-      const p = await gh(env, 'GET', '/repos/' + repo + '/contents/progress/' + encodeURIComponent(id) + '.json');
-      if (!p || !p.content) return Response.json({ state: 'unknown' }, { status: 404, headers: cors });
-      let d = null;
-      try { d = JSON.parse(atob((p.content || '').replace(/\n/g, ''))); } catch (e) {}
+      const sub = rest.includes('/') ? rest.split('/')[1] : '';
+
+      if (sub === 'events' && request.headers.get('accept') !== 'application/json') {
+        return sseProgress(env, id, cors);
+      }
+      if (sub === 'result') {
+        const d = await readProgress(env, id);
+        if (!d) return Response.json({ state: 'unknown', error: 'no progress for ' + id }, { status: 404, headers: cors });
+        if (d.stage === 'done' && d.download) {
+          return new Response(null, { status: 302, headers: Object.assign({ Location: d.download, 'Cache-Control': 'public, max-age=60' }, cors) });
+        }
+        return Response.json({ state: d.stage === 'failed' ? 'failed' : 'running', stage: d.stage || 'queued', percent: d.percent || 0, note: d.note || null },
+          { status: d.stage === 'failed' ? 409 : 202, headers: Object.assign({ 'Cache-Control': 'no-store' }, cors) });
+      }
+
+      const d = await readProgress(env, id);
       if (!d) return Response.json({ state: 'unknown' }, { status: 404, headers: cors });
       return new Response(JSON.stringify({
         state: d.stage === 'done' ? 'done' : d.stage === 'failed' ? 'failed' : 'running',
         stage: d.stage || 'queued', percent: d.percent || 0,
-        framesDone: d.framesDone, etaSec: d.etaSec, note: d.note, download: d.download
+        framesDone: d.framesDone, etaSec: d.etaSec, note: d.note, download: d.download,
+        result: '/v1/jobs/' + id + '/result', events: '/v1/jobs/' + id + '/events'
       }), { headers: Object.assign({ 'Cache-Control': 'public, max-age=5' }, cors) });
     }
+
     if (request.method === 'POST' && (url.pathname === '/submit' || url.pathname === '/' || url.pathname === '/v1/jobs')) {
-      // v12: per-IP hourly budget — a public submit endpoint is a free render
-      // farm for anyone with a loop unless we cap it on day one.
+      // v12.4: per-IP hourly budget — KV-backed when the RATE_LIMIT binding
+      // exists so the counter SURVIVES isolate recycle (globalThis alone resets
+      // on every cold start: the old limit only held against a single isolate).
       const ip = (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
-      const now = Date.now();
-      if (!globalThis.__rkIps) globalThis.__rkIps = new Map();
-      const hits = (globalThis.__rkIps.get(ip) || []).filter((t) => now - t < 3600000);
-      if (hits.length >= IP_LIMIT_PER_HOUR) {
-        return Response.json({ error: 'rate limited: ' + IP_LIMIT_PER_HOUR + ' jobs/hour/IP' }, { status: 429, headers: cors });
+      if (await rateLimited(env, ip)) {
+        return Response.json({ error: 'rate limited: ' + IP_LIMIT_PER_HOUR + ' jobs/hour/IP', retryAfter: 3600 }, { status: 429, headers: Object.assign({ 'Retry-After': '3600' }, cors) });
       }
-      hits.push(now);
-      globalThis.__rkIps.set(ip, hits);
-      if (globalThis.__rkIps.size > 10000) globalThis.__rkIps.clear(); // isolate memory guard
 
       let body;
       try { body = await request.json(); } catch (e) {
@@ -91,10 +132,14 @@ export default {
       if (String(job.html || '').length > 600000) {
         return Response.json({ error: 'html too large (>600KB)' }, { status: 413, headers: cors });
       }
-      // v12: anonymous submitters may not burn the Kaggle GPU farm quota
-      const raw = JSON.stringify(job);
-      if (anon && (/\bfarm:/.test(raw) || /\bgen:/.test(raw) || (job.engine && job.engine.farm))) {
-        return Response.json({ error: 'anonymous tier cannot submit farm:/gen: jobs (GPU quota is not free for strangers)' }, { status: 403, headers: cors });
+      // v12.4: anonymous submitters may not burn the Kaggle GPU farm quota.
+      // The v12.2 gate regexed the raw JSON for "farm:"/"gen:" but MISSED the
+      // `farm:{...}` OBJECT completely (x-test-farm slipped through) and never
+      // covered ai: srcs. Scan the fields the engine actually treats as farm
+      // work — never the whole raw JSON (captions saying "AI: the future"
+      // must still submit fine).
+      if (anon && jobUsesFarm(job)) {
+        return Response.json({ error: 'anonymous tier cannot submit farm jobs (farm:{}, ai:/gen:/farm: sources burn GPU quota — get a relay key or use your own PAT)', field: farmField(job) || 'farm' }, { status: 403, headers: cors });
       }
       const repo = env.OWNER + '/' + env.REPO;
       const path = '/repos/' + repo + '/contents/queue/' + encodeURIComponent(id) + '.json';
@@ -114,13 +159,186 @@ export default {
         ok: true, id,
         queued: true,
         watch: 'https://' + (url.hostname) + '/v1/jobs/' + id,
-        progress: 'https://raw.githubusercontent.com/' + repo + '/' + (env.BRANCH || 'main') + '/progress/' + id + '.json',
+        result: 'https://' + (url.hostname) + '/v1/jobs/' + id + '/result',
+        events: 'https://' + (url.hostname) + '/v1/jobs/' + id + '/events',
+        progress: RAW_BASE + '/' + repo + '/' + (env.BRANCH || 'main') + '/progress/' + id + '.json',
         studio: 'https://' + env.OWNER + '.github.io/' + env.REPO + '/?job=' + id
       }, { headers: cors });
     }
     return Response.json({ error: 'not found' }, { status: 404, headers: cors });
   }
 };
+
+/* ---- v12.4 farm gate: scan the exact fields the engine treats as farm work.
+ * Mirrors engine/run-farm.js: job.farm{images,sfx,bgm,voice,enabled:false},
+ * engine.farm, and any src starting with ai:/gen:/farm: in audio.*, timeline
+ * tracks, autoSfx and assets. Returns false positives never (captions that
+ * merely MENTION "AI:" are untouched). ---- */
+function jobUsesFarm(job) {
+  return !!farmField(job);
+}
+function farmField(job) {
+  if (!job || typeof job !== 'object') return null;
+  if (job.farm && job.farm.enabled !== false) return 'farm';
+  if (job.engine && job.engine.farm) return 'engine.farm';
+  const srcs = [];
+  const a = job.audio || {};
+  ['vo', 'bgm', 'sfx'].forEach((k) => (Array.isArray(a[k]) ? a[k] : []).forEach((t) => { if (t && typeof t.src === 'string') srcs.push(['audio.' + k, t.src]); }));
+  if (a.autoSfx && typeof a.autoSfx.src === 'string') srcs.push(['audio.autoSfx.src', a.autoSfx.src]);
+  const tracks = (job.timeline && Array.isArray(job.timeline.tracks)) ? job.timeline.tracks : [];
+  tracks.forEach((t, i) => {
+    if (!t) return;
+    if (typeof t.src === 'string') srcs.push(['timeline.tracks[' + i + '].src', t.src]);
+    if (t.gen) srcs.push(['timeline.tracks[' + i + '].gen', 'gen:' + (t.gen.prompt || '')]);
+    if (t.search && typeof t.search.query === 'string' && t.search.source === 'farm') srcs.push(['timeline.tracks[' + i + '].search', 'farm:']);
+  });
+  (Array.isArray(job.assets) ? job.assets : []).forEach((x, i) => { if (x && typeof x.url === 'string') srcs.push(['assets[' + i + '].url', x.url]); });
+  for (const [field, s] of srcs) {
+    if (/^(ai|gen|farm):/i.test(String(s).trim())) return field;
+  }
+  return null;
+}
+
+/* ---- rate limit: KV-backed when available, isolate fallback ---- */
+async function rateLimited(env, ip) {
+  const now = Date.now();
+  if (!globalThis.__rkIps) globalThis.__rkIps = new Map();
+  const hits = (globalThis.__rkIps.get(ip) || []).filter((t) => now - t < 3600000);
+  const isolateOver = hits.length >= IP_LIMIT_PER_HOUR;
+  const KV = env.RATE_LIMIT;
+  let kvOver = false;
+  if (KV) {
+    try {
+      const key = 'rl:' + ip;
+      // KV is eventually consistent (~60s) — combined with the isolate counter
+      // this is best-effort exact; bursts slightly above the limit are possible
+      // for ~a minute, sustained abuse is not.
+      const cur = parseInt((await KV.get(key)) || '0', 10);
+      if (cur >= IP_LIMIT_PER_HOUR) {
+        kvOver = true;
+      } else {
+        await KV.put(key, String(cur + 1), { expirationTtl: 3600 });
+      }
+    } catch (e) { /* KV unavailable -> isolate counter only */ }
+  }
+  hits.push(now);
+  globalThis.__rkIps.set(ip, hits);
+  if (globalThis.__rkIps.size > 10000) globalThis.__rkIps.clear(); // isolate memory guard
+  return isolateOver || kvOver;
+}
+
+/* ---- progress helpers ---- */
+async function readProgress(env, id) {
+  const repo = env.OWNER + '/' + env.REPO;
+  const p = await gh(env, 'GET', '/repos/' + repo + '/contents/progress/' + encodeURIComponent(id) + '.json');
+  if (!p || !p.content) return null;
+  try { return JSON.parse(atob((p.content || '').replace(/\n/g, ''))); } catch (e) { return null; }
+}
+
+/* ---- SSE progress stream: one connection, zero polling from the client ---- */
+async function sseProgress(env, id, cors) {
+  const encoder = new TextEncoder();
+  const started = Date.now();
+  const MAX_MS = 30 * 60 * 1000; // hand the client back to `rk watch` after 30 min
+  let last = '';
+  const stream = new ReadableStream({
+    async start(controller) {
+      let closed = false;
+      const send = (event, data) => {
+        if (closed) return;
+        try { controller.enqueue(encoder.encode('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n')); } catch (e) { closed = true; }
+      };
+      const heartbeat = setInterval(() => { if (!closed) { try { controller.enqueue(encoder.encode(': ping\n\n')); } catch (e) { closed = true; } } }, 15000);
+      const stop = () => { closed = true; clearInterval(heartbeat); try { controller.close(); } catch (e) {} };
+      setTimeout(stop, MAX_MS);
+      send('open', { id, at: new Date().toISOString() });
+      while (!closed && Date.now() - started < MAX_MS) {
+        const d = await readProgress(env, id);
+        const snapshot = d ? JSON.stringify({ state: d.stage === 'done' ? 'done' : d.stage === 'failed' ? 'failed' : 'running', stage: d.stage || 'queued', percent: d.percent || 0, framesDone: d.framesDone, etaSec: d.etaSec, download: d.download }) : null;
+        if (snapshot && snapshot !== last) {
+          last = snapshot;
+          send('progress', JSON.parse(snapshot));
+          if (d.stage === 'done' || d.stage === 'failed') {
+            send(d.stage === 'done' ? 'done' : 'failed', { id, download: d.download, note: d.note || null });
+            stop();
+            return;
+          }
+        } else if (!snapshot && !last) {
+          send('progress', { state: 'queued', stage: 'queued', percent: 0 });
+          last = 'queued';
+        }
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+      if (!closed) { send('bye', { reason: 'max duration — reconnect or use /v1/jobs/' + id }); stop(); }
+    }
+  });
+  return new Response(stream, {
+    headers: Object.assign({
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      'Connection': 'keep-alive',
+      'X-Accel-Buffering': 'no'
+    }, cors)
+  });
+}
+
+/* ---- static schema proxy (edge-cached raw.githubusercontent) ---- */
+async function proxyRaw(env, path, ctype, cors) {
+  const url = RAW_BASE + '/' + env.OWNER + '/' + env.REPO + '/' + (env.BRANCH || 'main') + path;
+  const res = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!res.ok) return Response.json({ error: 'schema unavailable (HTTP ' + res.status + ')', url }, { status: 502, headers: cors });
+  return new Response(res.body, { headers: Object.assign({ 'Content-Type': ctype, 'Cache-Control': 'public, max-age=300' }, cors) });
+}
+
+/* ---- inline OpenAPI 3.1 (the relay IS the contract; keep it in sync here) ---- */
+function openapi(env) {
+  const base = 'https://' + (env.OWNER ? 'renderkit-relay.' + (env.SUBDOMAIN || 'coreselfmastery') + '.workers.dev' : 'localhost');
+  return {
+    openapi: '3.1.0',
+    info: { title: 'RenderKit Agent API', version: '12.4.0', description: 'Zero-install video render farm for AI agents. Submit a job JSON, watch progress, get the MP4. Full agent docs: https://coreselfmastery.github.io/renderkit/llms.txt' },
+    servers: [{ url: base }],
+    paths: {
+      '/submit': {
+        post: {
+          summary: 'Queue a render job (curl/node friendly, no token)',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { key: { type: 'string', description: 'relay key (skips the anonymous-tier limits)' }, job: { type: 'object', description: 'RenderKit job JSON — see /v1/schema' } }, required: ['job'] } } } },
+          responses: {
+            '200': { description: 'queued', content: { 'application/json': {} } },
+            '413': { description: 'body/html too large' },
+            '429': { description: 'rate limited: 10 jobs/hour/IP' },
+            '403': { description: 'anonymous tier cannot submit farm jobs' },
+            '422': { description: 'invalid job' }
+          }
+        }
+      },
+      '/v1/jobs/{id}': {
+        get: {
+          summary: 'Job progress (poll this)',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' } }],
+          responses: { '200': { description: 'state/stage/percent/etaSec/download' }, '404': { description: 'unknown id' } }
+        }
+      },
+      '/v1/jobs/{id}/result': {
+        get: {
+          summary: 'One call to the MP4 — 302 when done',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '302': { description: 'redirect to the public MP4' }, '202': { description: 'still running' }, '409': { description: 'failed' }, '404': { description: 'unknown id' } }
+        }
+      },
+      '/v1/jobs/{id}/events': {
+        get: {
+          summary: 'SSE progress stream (no polling storm)',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: 'text/event-stream: open/progress/done|failed/bye events' } }
+        }
+      },
+      '/v1/schema': { get: { summary: 'renderkit-job.schema.json (the job contract)', responses: { '200': { description: 'JSON Schema' } } } },
+      '/v1/openapi.json': { get: { summary: 'this document', responses: { '200': { description: 'OpenAPI 3.1' } } } },
+      '/v1/limits': { get: { summary: 'rate limits, body caps, tier rules', responses: { '200': { description: 'the abuse tier numbers' } } } },
+      '/health': { get: { summary: 'liveness', responses: { '200': { description: 'ok' } } } }
+    }
+  };
+}
 
 async function gh(env, method, path, body) {
   const init = {
