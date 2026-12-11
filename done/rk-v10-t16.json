@@ -1,0 +1,2379 @@
+{
+  "id": "rk-v10-t16",
+  "notes": "v10 batch · how LUCK actually works (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 22,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "how LUCK actually works"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 250,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 251,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 252,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 253,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 254,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 255,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "how LUCK actually works",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/kokoro-kokoro-af-heart-luck-is-not-a-lottery-it-is-traf-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Luck is not a lottery. It is traffic, and you can build roads for it. Analyze any lucky break and you find the same recipe: someone was in motion, in a place with options, holding a prepared mind. Do more attempts, in more rooms, with skills ready to catch whatever falls. That is why the same people keep getting lucky and the same people keep missing chances. Serendipity loves a moving target. Increase surface area: publish the thing, attend the thing, email the person, ship the side project. Most attempts miss. That is the tax. But you cannot win a lottery you never bought, and every ticket also teaches you something. Motion first. Luck follows motion.",
+        "__speechLang": "en",
+        "__duration": 41.411
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/kokoro-kokoro-af-heart-luck-is-not-a-lottery-it-is-traf-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Luck is not a lottery. It is traffic, and you can build roads for it. Analyze any lucky break and you find the same recipe: someone was in motion, in a place with options, holding a prepared mind. Do more attempts, in more rooms, with skills ready to catch whatever falls. That is why the same people keep getting lucky and the same people keep missing chances. Serendipity loves a moving target. Increase surface area: publish the thing, attend the thing, email the person, ship the side project. Most attempts miss. That is the tax. But you cannot win a lottery you never bought, and every ticket also teaches you something. Motion first. Luck follows motion.",
+        "__speechLang": "en",
+        "__duration": 41.411
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t16/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t16.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Luck",
+      "start": 0.2,
+      "end": 0.541,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.681,
+      "end": 0.742,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 0.822,
+      "end": 0.982,
+      "score": 0.964,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 1.042,
+      "end": 1.082,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "lottery.",
+      "start": 1.123,
+      "end": 1.564,
+      "score": 0.954,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 1.584,
+      "end": 2.085,
+      "score": 0.724,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.166,
+      "end": 2.226,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "traffic,",
+      "start": 2.246,
+      "end": 2.767,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 2.928,
+      "end": 3.008,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 3.048,
+      "end": 3.148,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 3.188,
+      "end": 3.309,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "build",
+      "start": 3.369,
+      "end": 3.57,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "roads",
+      "start": 3.65,
+      "end": 3.911,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 3.971,
+      "end": 4.091,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 4.171,
+      "end": 4.231,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "Analyze",
+      "start": 4.813,
+      "end": 5.214,
+      "score": 0.952,
+      "emphasis": false
+    },
+    {
+      "word": "any",
+      "start": 5.294,
+      "end": 5.415,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "lucky",
+      "start": 5.475,
+      "end": 5.736,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "break",
+      "start": 5.776,
+      "end": 6.057,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 6.137,
+      "end": 6.217,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 6.237,
+      "end": 6.337,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "find",
+      "start": 6.378,
+      "end": 6.578,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.618,
+      "end": 6.718,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 6.759,
+      "end": 6.979,
+      "score": 0.696,
+      "emphasis": false
+    },
+    {
+      "word": "recipe:",
+      "start": 6.999,
+      "end": 7.501,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "someone",
+      "start": 8.122,
+      "end": 8.423,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 8.443,
+      "end": 8.564,
+      "score": 0.702,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 8.624,
+      "end": 8.664,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "motion,",
+      "start": 8.744,
+      "end": 9.145,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 9.386,
+      "end": 9.426,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 9.466,
+      "end": 9.506,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 9.547,
+      "end": 9.767,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 9.807,
+      "end": 9.928,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "options,",
+      "start": 10.068,
+      "end": 10.449,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "holding",
+      "start": 10.77,
+      "end": 11.111,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 11.131,
+      "end": 11.211,
+      "score": 0.273,
+      "emphasis": false
+    },
+    {
+      "word": "prepared",
+      "start": 11.251,
+      "end": 11.632,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "mind.",
+      "start": 11.693,
+      "end": 12.555,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "Do",
+      "start": 12.535,
+      "end": 12.816,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 12.856,
+      "end": 13.037,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "attempts,",
+      "start": 13.097,
+      "end": 13.498,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 13.659,
+      "end": 13.719,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 13.779,
+      "end": 13.98,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "rooms,",
+      "start": 14.04,
+      "end": 14.341,
+      "score": 0.944,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 14.622,
+      "end": 14.743,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "skills",
+      "start": 14.843,
+      "end": 15.204,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "ready",
+      "start": 15.285,
+      "end": 15.465,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 15.505,
+      "end": 15.586,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "catch",
+      "start": 15.626,
+      "end": 15.907,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "whatever",
+      "start": 15.987,
+      "end": 16.348,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "falls.",
+      "start": 16.409,
+      "end": 16.73,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 17.131,
+      "end": 17.292,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.352,
+      "end": 17.412,
+      "score": 0.616,
+      "emphasis": false
+    },
+    {
+      "word": "why",
+      "start": 17.472,
+      "end": 17.633,
+      "score": 0.833,
+      "emphasis": true
+    },
+    {
+      "word": "the",
+      "start": 17.673,
+      "end": 17.814,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 17.874,
+      "end": 18.095,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 18.175,
+      "end": 18.476,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 18.536,
+      "end": 18.737,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "getting",
+      "start": 18.777,
+      "end": 19.018,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "lucky",
+      "start": 19.078,
+      "end": 19.359,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 19.399,
+      "end": 19.74,
+      "score": 0.661,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 19.76,
+      "end": 19.841,
+      "score": 0.634,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 19.901,
+      "end": 20.142,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 20.202,
+      "end": 20.503,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 20.563,
+      "end": 20.744,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "missing",
+      "start": 20.824,
+      "end": 21.085,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "chances.",
+      "start": 21.145,
+      "end": 21.587,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "Serendipity",
+      "start": 22.309,
+      "end": 22.952,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "loves",
+      "start": 23.052,
+      "end": 23.313,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 23.333,
+      "end": 23.373,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "moving",
+      "start": 23.494,
+      "end": 23.774,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "target.",
+      "start": 23.855,
+      "end": 25.079,
+      "score": 0.971,
+      "emphasis": false
+    },
+    {
+      "word": "Increase",
+      "start": 25.059,
+      "end": 25.28,
+      "score": 0.177,
+      "emphasis": false
+    },
+    {
+      "word": "surface",
+      "start": 25.32,
+      "end": 25.682,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "area:",
+      "start": 25.762,
+      "end": 26.064,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "publish",
+      "start": 26.446,
+      "end": 26.828,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 26.868,
+      "end": 26.948,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "thing,",
+      "start": 26.988,
+      "end": 27.25,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "attend",
+      "start": 27.29,
+      "end": 27.752,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 27.792,
+      "end": 27.893,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "thing,",
+      "start": 27.913,
+      "end": 28.174,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "email",
+      "start": 28.214,
+      "end": 28.797,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 28.858,
+      "end": 28.918,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "person,",
+      "start": 28.958,
+      "end": 29.36,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "ship",
+      "start": 29.661,
+      "end": 29.882,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 29.923,
+      "end": 30.003,
+      "score": 0.707,
+      "emphasis": false
+    },
+    {
+      "word": "side",
+      "start": 30.063,
+      "end": 30.325,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "project.",
+      "start": 30.385,
+      "end": 30.928,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "Most",
+      "start": 31.43,
+      "end": 31.651,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "attempts",
+      "start": 31.732,
+      "end": 32.113,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "miss.",
+      "start": 32.194,
+      "end": 32.435,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 32.957,
+      "end": 33.138,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 33.219,
+      "end": 33.299,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 33.339,
+      "end": 33.42,
+      "score": 0.963,
+      "emphasis": false
+    },
+    {
+      "word": "tax.",
+      "start": 33.46,
+      "end": 33.701,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "But",
+      "start": 33.681,
+      "end": 34.163,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 34.203,
+      "end": 34.303,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "cannot",
+      "start": 34.344,
+      "end": 34.645,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "win",
+      "start": 34.705,
+      "end": 34.845,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 34.886,
+      "end": 34.926,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "lottery",
+      "start": 34.966,
+      "end": 35.408,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 35.448,
+      "end": 35.548,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 35.588,
+      "end": 35.789,
+      "score": 0.753,
+      "emphasis": true
+    },
+    {
+      "word": "bought,",
+      "start": 35.849,
+      "end": 36.13,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 36.411,
+      "end": 36.492,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 36.652,
+      "end": 36.853,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "ticket",
+      "start": 36.913,
+      "end": 37.234,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "also",
+      "start": 37.375,
+      "end": 37.636,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "teaches",
+      "start": 37.736,
+      "end": 38.078,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 38.118,
+      "end": 38.198,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "something.",
+      "start": 38.238,
+      "end": 38.6,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "Motion",
+      "start": 39.162,
+      "end": 39.523,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "first.",
+      "start": 39.603,
+      "end": 39.925,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "Luck",
+      "start": 40.406,
+      "end": 40.607,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "follows",
+      "start": 40.688,
+      "end": 41.029,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "motion.",
+      "start": 41.109,
+      "end": 41.631,
+      "score": 0.89,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.082,
+      "text": "Luck is not a",
+      "words": [
+        {
+          "word": "Luck",
+          "start": 0.2,
+          "end": 0.541,
+          "score": 0.734,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.681,
+          "end": 0.742,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 0.822,
+          "end": 0.982,
+          "score": 0.964,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 1.042,
+          "end": 1.082,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.123,
+      "end": 2.767,
+      "text": "lottery. It is traffic,",
+      "words": [
+        {
+          "word": "lottery.",
+          "start": 1.123,
+          "end": 1.564,
+          "score": 0.954,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 1.584,
+          "end": 2.085,
+          "score": 0.724,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 2.166,
+          "end": 2.226,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "traffic,",
+          "start": 2.246,
+          "end": 2.767,
+          "score": 0.825,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.928,
+      "end": 3.57,
+      "text": "and you can build",
+      "words": [
+        {
+          "word": "and",
+          "start": 2.928,
+          "end": 3.008,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 3.048,
+          "end": 3.148,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 3.188,
+          "end": 3.309,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "build",
+          "start": 3.369,
+          "end": 3.57,
+          "score": 0.716,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.65,
+      "end": 5.214,
+      "text": "roads for it. Analyze",
+      "words": [
+        {
+          "word": "roads",
+          "start": 3.65,
+          "end": 3.911,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 3.971,
+          "end": 4.091,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 4.171,
+          "end": 4.231,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "Analyze",
+          "start": 4.813,
+          "end": 5.214,
+          "score": 0.952,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.294,
+      "end": 6.217,
+      "text": "any lucky break and",
+      "words": [
+        {
+          "word": "any",
+          "start": 5.294,
+          "end": 5.415,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "lucky",
+          "start": 5.475,
+          "end": 5.736,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "break",
+          "start": 5.776,
+          "end": 6.057,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 6.137,
+          "end": 6.217,
+          "score": 0.851,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.237,
+      "end": 6.979,
+      "text": "you find the same",
+      "words": [
+        {
+          "word": "you",
+          "start": 6.237,
+          "end": 6.337,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "find",
+          "start": 6.378,
+          "end": 6.578,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.618,
+          "end": 6.718,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 6.759,
+          "end": 6.979,
+          "score": 0.696,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.999,
+      "end": 8.664,
+      "text": "recipe: someone was in",
+      "words": [
+        {
+          "word": "recipe:",
+          "start": 6.999,
+          "end": 7.501,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "someone",
+          "start": 8.122,
+          "end": 8.423,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 8.443,
+          "end": 8.564,
+          "score": 0.702,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 8.624,
+          "end": 8.664,
+          "score": 0.992,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.744,
+      "end": 9.767,
+      "text": "motion, in a place",
+      "words": [
+        {
+          "word": "motion,",
+          "start": 8.744,
+          "end": 9.145,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 9.386,
+          "end": 9.426,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 9.466,
+          "end": 9.506,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "place",
+          "start": 9.547,
+          "end": 9.767,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.807,
+      "end": 11.211,
+      "text": "with options, holding a",
+      "words": [
+        {
+          "word": "with",
+          "start": 9.807,
+          "end": 9.928,
+          "score": 0.953,
+          "emphasis": false
+        },
+        {
+          "word": "options,",
+          "start": 10.068,
+          "end": 10.449,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "holding",
+          "start": 10.77,
+          "end": 11.111,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 11.131,
+          "end": 11.211,
+          "score": 0.273,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.251,
+      "end": 13.037,
+      "text": "prepared mind. Do more",
+      "words": [
+        {
+          "word": "prepared",
+          "start": 11.251,
+          "end": 11.632,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "mind.",
+          "start": 11.693,
+          "end": 12.555,
+          "score": 0.907,
+          "emphasis": false
+        },
+        {
+          "word": "Do",
+          "start": 12.535,
+          "end": 12.816,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "more",
+          "start": 12.856,
+          "end": 13.037,
+          "score": 0.868,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.097,
+      "end": 14.341,
+      "text": "attempts, in more rooms,",
+      "words": [
+        {
+          "word": "attempts,",
+          "start": 13.097,
+          "end": 13.498,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 13.659,
+          "end": 13.719,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "more",
+          "start": 13.779,
+          "end": 13.98,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "rooms,",
+          "start": 14.04,
+          "end": 14.341,
+          "score": 0.944,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.622,
+      "end": 15.586,
+      "text": "with skills ready to",
+      "words": [
+        {
+          "word": "with",
+          "start": 14.622,
+          "end": 14.743,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "skills",
+          "start": 14.843,
+          "end": 15.204,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "ready",
+          "start": 15.285,
+          "end": 15.465,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 15.505,
+          "end": 15.586,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.626,
+      "end": 17.292,
+      "text": "catch whatever falls. That",
+      "words": [
+        {
+          "word": "catch",
+          "start": 15.626,
+          "end": 15.907,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "whatever",
+          "start": 15.987,
+          "end": 16.348,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "falls.",
+          "start": 16.409,
+          "end": 16.73,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 17.131,
+          "end": 17.292,
+          "score": 0.996,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.352,
+      "end": 18.095,
+      "text": "is why the same",
+      "words": [
+        {
+          "word": "is",
+          "start": 17.352,
+          "end": 17.412,
+          "score": 0.616,
+          "emphasis": false
+        },
+        {
+          "word": "why",
+          "start": 17.472,
+          "end": 17.633,
+          "score": 0.833,
+          "emphasis": true
+        },
+        {
+          "word": "the",
+          "start": 17.673,
+          "end": 17.814,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 17.874,
+          "end": 18.095,
+          "score": 0.924,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.175,
+      "end": 19.359,
+      "text": "people keep getting lucky",
+      "words": [
+        {
+          "word": "people",
+          "start": 18.175,
+          "end": 18.476,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "keep",
+          "start": 18.536,
+          "end": 18.737,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "getting",
+          "start": 18.777,
+          "end": 19.018,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "lucky",
+          "start": 19.078,
+          "end": 19.359,
+          "score": 0.819,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.399,
+      "end": 20.503,
+      "text": "and the same people",
+      "words": [
+        {
+          "word": "and",
+          "start": 19.399,
+          "end": 19.74,
+          "score": 0.661,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 19.76,
+          "end": 19.841,
+          "score": 0.634,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 19.901,
+          "end": 20.142,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 20.202,
+          "end": 20.503,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.563,
+      "end": 22.952,
+      "text": "keep missing chances. Serendipity",
+      "words": [
+        {
+          "word": "keep",
+          "start": 20.563,
+          "end": 20.744,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "missing",
+          "start": 20.824,
+          "end": 21.085,
+          "score": 0.923,
+          "emphasis": false
+        },
+        {
+          "word": "chances.",
+          "start": 21.145,
+          "end": 21.587,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "Serendipity",
+          "start": 22.309,
+          "end": 22.952,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.052,
+      "end": 25.079,
+      "text": "loves a moving target.",
+      "words": [
+        {
+          "word": "loves",
+          "start": 23.052,
+          "end": 23.313,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 23.333,
+          "end": 23.373,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "moving",
+          "start": 23.494,
+          "end": 23.774,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "target.",
+          "start": 23.855,
+          "end": 25.079,
+          "score": 0.971,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.059,
+      "end": 26.828,
+      "text": "Increase surface area: publish",
+      "words": [
+        {
+          "word": "Increase",
+          "start": 25.059,
+          "end": 25.28,
+          "score": 0.177,
+          "emphasis": false
+        },
+        {
+          "word": "surface",
+          "start": 25.32,
+          "end": 25.682,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "area:",
+          "start": 25.762,
+          "end": 26.064,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "publish",
+          "start": 26.446,
+          "end": 26.828,
+          "score": 0.908,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.868,
+      "end": 27.893,
+      "text": "the thing, attend the",
+      "words": [
+        {
+          "word": "the",
+          "start": 26.868,
+          "end": 26.948,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "thing,",
+          "start": 26.988,
+          "end": 27.25,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "attend",
+          "start": 27.29,
+          "end": 27.752,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 27.792,
+          "end": 27.893,
+          "score": 0.748,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.913,
+      "end": 29.36,
+      "text": "thing, email the person,",
+      "words": [
+        {
+          "word": "thing,",
+          "start": 27.913,
+          "end": 28.174,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "email",
+          "start": 28.214,
+          "end": 28.797,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 28.858,
+          "end": 28.918,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "person,",
+          "start": 28.958,
+          "end": 29.36,
+          "score": 0.877,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.661,
+      "end": 30.928,
+      "text": "ship the side project.",
+      "words": [
+        {
+          "word": "ship",
+          "start": 29.661,
+          "end": 29.882,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 29.923,
+          "end": 30.003,
+          "score": 0.707,
+          "emphasis": false
+        },
+        {
+          "word": "side",
+          "start": 30.063,
+          "end": 30.325,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "project.",
+          "start": 30.385,
+          "end": 30.928,
+          "score": 0.965,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.43,
+      "end": 33.138,
+      "text": "Most attempts miss. That",
+      "words": [
+        {
+          "word": "Most",
+          "start": 31.43,
+          "end": 31.651,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "attempts",
+          "start": 31.732,
+          "end": 32.113,
+          "score": 0.715,
+          "emphasis": false
+        },
+        {
+          "word": "miss.",
+          "start": 32.194,
+          "end": 32.435,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 32.957,
+          "end": 33.138,
+          "score": 0.91,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.219,
+      "end": 34.163,
+      "text": "is the tax. But",
+      "words": [
+        {
+          "word": "is",
+          "start": 33.219,
+          "end": 33.299,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 33.339,
+          "end": 33.42,
+          "score": 0.963,
+          "emphasis": false
+        },
+        {
+          "word": "tax.",
+          "start": 33.46,
+          "end": 33.701,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "But",
+          "start": 33.681,
+          "end": 34.163,
+          "score": 0.976,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.203,
+      "end": 34.926,
+      "text": "you cannot win a",
+      "words": [
+        {
+          "word": "you",
+          "start": 34.203,
+          "end": 34.303,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "cannot",
+          "start": 34.344,
+          "end": 34.645,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "win",
+          "start": 34.705,
+          "end": 34.845,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 34.886,
+          "end": 34.926,
+          "score": 0.993,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.966,
+      "end": 36.13,
+      "text": "lottery you never bought,",
+      "words": [
+        {
+          "word": "lottery",
+          "start": 34.966,
+          "end": 35.408,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 35.448,
+          "end": 35.548,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 35.588,
+          "end": 35.789,
+          "score": 0.753,
+          "emphasis": true
+        },
+        {
+          "word": "bought,",
+          "start": 35.849,
+          "end": 36.13,
+          "score": 0.909,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.411,
+      "end": 37.636,
+      "text": "and every ticket also",
+      "words": [
+        {
+          "word": "and",
+          "start": 36.411,
+          "end": 36.492,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 36.652,
+          "end": 36.853,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "ticket",
+          "start": 36.913,
+          "end": 37.234,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "also",
+          "start": 37.375,
+          "end": 37.636,
+          "score": 0.978,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.736,
+      "end": 39.523,
+      "text": "teaches you something. Motion",
+      "words": [
+        {
+          "word": "teaches",
+          "start": 37.736,
+          "end": 38.078,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 38.118,
+          "end": 38.198,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "something.",
+          "start": 38.238,
+          "end": 38.6,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "Motion",
+          "start": 39.162,
+          "end": 39.523,
+          "score": 0.892,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 39.603,
+      "end": 41.631,
+      "text": "first. Luck follows motion.",
+      "words": [
+        {
+          "word": "first.",
+          "start": 39.603,
+          "end": 39.925,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "Luck",
+          "start": 40.406,
+          "end": 40.607,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "follows",
+          "start": 40.688,
+          "end": 41.029,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "motion.",
+          "start": 41.109,
+          "end": 41.631,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 116,
+    "captionCount": 29,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 531022,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:28:48.735Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t16",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t16",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/rk-v10-t16.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/rk-v10-t16-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/rk-v10-t16.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t16/rk-v10-t16-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 24407686,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.2,
+      "frozenPct": 2.5,
+      "maxStaticRunSec": 1.4,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
