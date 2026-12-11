@@ -1,7 +1,11 @@
 {
   "id": "gw-r01-backed-by-nothing",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:33.591Z"
+  "updatedAt": "2026-12-11T13:16:39.578Z",
+  "note": "html job",
+  "durationSeconds": 42,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
