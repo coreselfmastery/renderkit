@@ -2,7 +2,7 @@
   "id": "rk-v10-verify-farm",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T12:09:25.473Z",
+  "updatedAt": "2026-12-11T12:09:42.337Z",
   "note": "preflight: page errors — TypeError: rk.ease.outCubic is not a function",
   "etaSec": 0,
   "seconds": 714
