@@ -1,0 +1,49 @@
+{
+  "id": "gw-dataviz-01-03",
+  "createdAt": "2026-12-11T11:21:11.142Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 1,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger dataviz — v3 (kpi lift)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "graphic": {
+    "slides": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-dataviz-01-03.json",
+  "htmlOmitted": true,
+  "htmlBytes": 7434,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:23:04.528Z",
+  "runId": 48772265128,
+  "release": {
+    "tag": "rk-gw-dataviz-01-03",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-dataviz-01-03",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-02.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-dataviz-01-03/gw-dataviz-01-03-02.png"
+  ]
+}
