@@ -1,8 +1,8 @@
 {
   "id": "gw-infographic-01-03",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T13:17:26.205Z",
-  "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T13:17:28.234Z",
+  "note": "publishing graphic release",
+  "seconds": 5
 }
