@@ -1,11 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-04",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T11:57:15.146Z",
-  "framesDone": 1161,
-  "framesTotal": 1260,
-  "minutesRendered": 0.92,
-  "etaSec": 96,
-  "seconds": 385
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T11:57:45.426Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 57,
+  "seconds": 416
 }
