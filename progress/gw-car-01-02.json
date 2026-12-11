@@ -1,8 +1,22 @@
 {
   "id": "gw-car-01-02",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T11:06:47.953Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:07:04.803Z",
   "note": "graphic still capture (PNG/JPG)",
-  "seconds": 2
+  "seconds": 2,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-03.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-04.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-05.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-06.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-07.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-08.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-09.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-02/gw-car-01-02-10.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-car-01-02"
 }
