@@ -1,11 +1,11 @@
 {
   "id": "rk-v10-t07",
   "stage": "capture",
-  "percent": 30,
-  "updatedAt": "2026-12-11T08:22:02.540Z",
-  "framesDone": 373,
+  "percent": 40,
+  "updatedAt": "2026-12-11T08:23:02.755Z",
+  "framesDone": 630,
   "framesTotal": 1800,
-  "minutesRendered": 0.21,
-  "etaSec": 1404,
-  "seconds": 602
+  "minutesRendered": 0.35,
+  "etaSec": 993,
+  "seconds": 662
 }
