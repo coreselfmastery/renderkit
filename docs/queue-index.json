@@ -1,20 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:30:15.591Z",
-  "count": 1,
-  "files": [
-    {
-      "name": "rk-bench-100min",
-      "sha": "63c00e6b71adea18bcf2f85ba2cfd46fbc2794e1",
-      "meta": {
-        "id": "rk-bench-100min",
-        "duration": 6000,
-        "output": {
-          "aspect": "16:9",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    }
-  ]
+  "generatedAt": "2026-12-11T18:50:10.632Z",
+  "count": 0,
+  "files": []
 }

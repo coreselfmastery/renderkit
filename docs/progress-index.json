@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:30:18.908Z",
+  "generatedAt": "2026-12-11T18:50:14.118Z",
   "count": 500,
   "files": [
     {
@@ -2093,19 +2093,21 @@
     },
     {
       "name": "rk-bench-100min",
-      "sha": "487434e40690841407b71962e2a068c608458753",
+      "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
         "id": "rk-bench-100min",
-        "stage": "capture",
-        "percent": 80,
-        "updatedAt": "2026-12-11T18:28:45.097Z",
-        "framesDone": 8293,
-        "framesTotal": 9000,
-        "note": "chunk 1/20",
-        "progressFraction": 0.921,
-        "etaSec": 243,
-        "seconds": 972,
-        "runId": "48844505025"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T18:47:10.288Z",
+        "note": "publishing stitched release",
+        "etaSec": 16,
+        "seconds": 504,
+        "runId": "48844505025",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
       }
     },
     {
@@ -7954,19 +7956,21 @@
     },
     {
       "name": "rk-bench-100min",
-      "sha": "487434e40690841407b71962e2a068c608458753",
+      "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
         "id": "rk-bench-100min",
-        "stage": "capture",
-        "percent": 80,
-        "updatedAt": "2026-12-11T18:28:45.097Z",
-        "framesDone": 8293,
-        "framesTotal": 9000,
-        "note": "chunk 1/20",
-        "progressFraction": 0.921,
-        "etaSec": 243,
-        "seconds": 972,
-        "runId": "48844505025"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T18:47:10.288Z",
+        "note": "publishing stitched release",
+        "etaSec": 16,
+        "seconds": 504,
+        "runId": "48844505025",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
       }
     },
     {
@@ -13815,19 +13819,21 @@
     },
     {
       "name": "rk-bench-100min",
-      "sha": "487434e40690841407b71962e2a068c608458753",
+      "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
         "id": "rk-bench-100min",
-        "stage": "capture",
-        "percent": 80,
-        "updatedAt": "2026-12-11T18:28:45.097Z",
-        "framesDone": 8293,
-        "framesTotal": 9000,
-        "note": "chunk 1/20",
-        "progressFraction": 0.921,
-        "etaSec": 243,
-        "seconds": 972,
-        "runId": "48844505025"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-11T18:47:10.288Z",
+        "note": "publishing stitched release",
+        "etaSec": 16,
+        "seconds": 504,
+        "runId": "48844505025",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
       }
     },
     {
