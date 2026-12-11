@@ -1,9 +1,9 @@
 {
   "id": "rk-v101-showcase-1min",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T13:07:39.202Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 76,
-  "seconds": 1194
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T13:07:42.101Z",
+  "note": "publishing public release",
+  "etaSec": 37,
+  "seconds": 1197
 }
