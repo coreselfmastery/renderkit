@@ -2,7 +2,8 @@
   "id": "rk-v101-showcase-1min",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-11T12:47:47.180Z",
-  "note": "Kaggle farm armed: API token KGAT_88ab6…",
-  "seconds": 2
+  "updatedAt": "2026-12-11T12:51:59.247Z",
+  "note": "Kaggle kernels: 1/2 done",
+  "etaSec": 4820,
+  "seconds": 254
 }
