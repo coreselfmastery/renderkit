@@ -1,9 +1,49 @@
 {
   "id": "gw-r01-backed-by-nothing-04",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:58:11.892Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:58:25.430Z",
   "note": "publishing public release",
   "etaSec": 14,
-  "seconds": 442
+  "seconds": 442,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/gw-r01-backed-by-nothing-04-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r01-backed-by-nothing-04/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r01-backed-by-nothing-04",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 42,
+      "expectedSeconds": 42,
+      "durationDrift": 0,
+      "sizeBytes": 2260233,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1260,
+      "expectedFrames": 1260,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 42,
+      "audioDuration": 42,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 78.1,
+      "frozenPct": 17.3,
+      "maxStaticRunSec": 5.3,
+      "sceneStaticPct": 70.5,
+      "maxSceneStaticRunSec": 1.07,
+      "blackPct": 0,
+      "sampledFrames": 1260,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
