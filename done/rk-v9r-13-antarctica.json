@@ -1,0 +1,994 @@
+{
+  "id": "rk-v9r-13-antarctica",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 3/20 — WHITE DESERT · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "WHITE DESERT"
+    }
+  },
+  "duration": 16,
+  "seed": 913,
+  "background": "#060b12",
+  "script": "A desert is measured by rain, not sand. Antarctica is the largest desert on Earth — nearly fourteen million square kilometers of ice, drier at its heart than many sandy deserts. The largest desert on this planet is frozen.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "endless antarctic ice shelf horizon under a deep blue sky, minimalist vertical composition, polar photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 230
+      },
+      {
+        "id": "broll2",
+        "prompt": "colossal blue glacier wall with deep crevasses towering above a tiny human figure in a red parka, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 231
+      },
+      {
+        "id": "broll3",
+        "prompt": "antarctic polar night with green aurora australis over snowfields and a research station silhouette, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 232
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE LARGEST DESERT IS WHITE",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "WHITE"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#bae6fd",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "14 MILLION KM² · ICE, NOT SAND",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#bae6fd",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "DESERTS ARE MEASURED IN RAIN",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/kokoro-kokoro-am-fenrir-a-desert-is-measured-by-rain-no-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_fenrir",
+        "__script": "A desert is measured by rain, not sand. Antarctica is the largest desert on Earth — nearly fourteen million square kilometers of ice, drier at its heart than many sandy deserts. The largest desert on this planet is frozen.",
+        "__speechLang": "en",
+        "__duration": 14.336
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-13-antarctica/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#bae6fd"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-13-antarctica.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/endless%20antarctic%20ice%20shelf%20horizon%20under%20a%20deep%20blue%20sky%2C%20minimalist%20vertical%20composition%2C%20polar%20photography?width=1080&height=1920&seed=230&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/colossal%20blue%20glacier%20wall%20with%20deep%20crevasses%20towering%20above%20a%20tiny%20human%20figure%20in%20a%20red%20parka%2C%20cinematic?width=1080&height=1920&seed=231&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/antarctic%20polar%20night%20with%20green%20aurora%20australis%20over%20snowfields%20and%20a%20research%20station%20silhouette%2C%20cinematic?width=1080&height=1920&seed=232&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "A",
+      "start": 0.5,
+      "end": 0.681,
+      "score": 0.653,
+      "emphasis": false
+    },
+    {
+      "word": "desert",
+      "start": 0.701,
+      "end": 1.042,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.142,
+      "end": 1.223,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "measured",
+      "start": 1.323,
+      "end": 1.644,
+      "score": 0.684,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 1.704,
+      "end": 1.845,
+      "score": 0.969,
+      "emphasis": false
+    },
+    {
+      "word": "rain,",
+      "start": 1.885,
+      "end": 2.266,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 2.427,
+      "end": 2.648,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "sand.",
+      "start": 2.748,
+      "end": 3.13,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "Antarctica",
+      "start": 3.611,
+      "end": 4.314,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 4.414,
+      "end": 4.475,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.535,
+      "end": 4.635,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "largest",
+      "start": 4.695,
+      "end": 5.177,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "desert",
+      "start": 5.257,
+      "end": 5.619,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 5.759,
+      "end": 5.819,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 5.86,
+      "end": 6.161,
+      "score": 0.611,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 6.181,
+      "end": 6.221,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "nearly",
+      "start": 6.382,
+      "end": 6.663,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "fourteen",
+      "start": 6.763,
+      "end": 7.205,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "million",
+      "start": 7.285,
+      "end": 7.686,
+      "score": 0.814,
+      "emphasis": true
+    },
+    {
+      "word": "square",
+      "start": 7.747,
+      "end": 8.048,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 8.108,
+      "end": 8.73,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 8.79,
+      "end": 8.83,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "ice,",
+      "start": 8.871,
+      "end": 9.232,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "drier",
+      "start": 9.413,
+      "end": 9.834,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 9.935,
+      "end": 9.995,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 10.055,
+      "end": 10.175,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "heart",
+      "start": 10.236,
+      "end": 10.476,
+      "score": 0.657,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 10.537,
+      "end": 10.657,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "many",
+      "start": 10.737,
+      "end": 10.978,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "sandy",
+      "start": 11.079,
+      "end": 11.42,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "deserts.",
+      "start": 11.48,
+      "end": 12.002,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 11.982,
+      "end": 12.448,
+      "score": 0.973,
+      "emphasis": false
+    },
+    {
+      "word": "largest",
+      "start": 12.508,
+      "end": 12.954,
+      "score": 0.973,
+      "emphasis": false
+    },
+    {
+      "word": "desert",
+      "start": 13.014,
+      "end": 13.379,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 13.439,
+      "end": 13.48,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 13.52,
+      "end": 13.642,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 13.702,
+      "end": 14.026,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.128,
+      "end": 14.188,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "frozen.",
+      "start": 14.269,
+      "end": 14.856,
+      "score": 0.772,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.644,
+      "text": "A desert is measured",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.5,
+          "end": 0.681,
+          "score": 0.653,
+          "emphasis": false
+        },
+        {
+          "word": "desert",
+          "start": 0.701,
+          "end": 1.042,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 1.142,
+          "end": 1.223,
+          "score": 0.586,
+          "emphasis": false
+        },
+        {
+          "word": "measured",
+          "start": 1.323,
+          "end": 1.644,
+          "score": 0.684,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.704,
+      "end": 3.13,
+      "text": "by rain, not sand.",
+      "words": [
+        {
+          "word": "by",
+          "start": 1.704,
+          "end": 1.845,
+          "score": 0.969,
+          "emphasis": false
+        },
+        {
+          "word": "rain,",
+          "start": 1.885,
+          "end": 2.266,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 2.427,
+          "end": 2.648,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "sand.",
+          "start": 2.748,
+          "end": 3.13,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.611,
+      "end": 5.177,
+      "text": "Antarctica is the largest",
+      "words": [
+        {
+          "word": "Antarctica",
+          "start": 3.611,
+          "end": 4.314,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 4.414,
+          "end": 4.475,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.535,
+          "end": 4.635,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "largest",
+          "start": 4.695,
+          "end": 5.177,
+          "score": 0.786,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.257,
+      "end": 6.221,
+      "text": "desert on Earth —",
+      "words": [
+        {
+          "word": "desert",
+          "start": 5.257,
+          "end": 5.619,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 5.759,
+          "end": 5.819,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 5.86,
+          "end": 6.161,
+          "score": 0.611,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 6.181,
+          "end": 6.221,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.382,
+      "end": 8.048,
+      "text": "nearly fourteen million square",
+      "words": [
+        {
+          "word": "nearly",
+          "start": 6.382,
+          "end": 6.663,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "fourteen",
+          "start": 6.763,
+          "end": 7.205,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "million",
+          "start": 7.285,
+          "end": 7.686,
+          "score": 0.814,
+          "emphasis": true
+        },
+        {
+          "word": "square",
+          "start": 7.747,
+          "end": 8.048,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.108,
+      "end": 9.834,
+      "text": "kilometers of ice, drier",
+      "words": [
+        {
+          "word": "kilometers",
+          "start": 8.108,
+          "end": 8.73,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 8.79,
+          "end": 8.83,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "ice,",
+          "start": 8.871,
+          "end": 9.232,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "drier",
+          "start": 9.413,
+          "end": 9.834,
+          "score": 0.893,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.935,
+      "end": 10.657,
+      "text": "at its heart than",
+      "words": [
+        {
+          "word": "at",
+          "start": 9.935,
+          "end": 9.995,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 10.055,
+          "end": 10.175,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "heart",
+          "start": 10.236,
+          "end": 10.476,
+          "score": 0.657,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 10.537,
+          "end": 10.657,
+          "score": 0.923,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.737,
+      "end": 12.448,
+      "text": "many sandy deserts. The",
+      "words": [
+        {
+          "word": "many",
+          "start": 10.737,
+          "end": 10.978,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "sandy",
+          "start": 11.079,
+          "end": 11.42,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "deserts.",
+          "start": 11.48,
+          "end": 12.002,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 11.982,
+          "end": 12.448,
+          "score": 0.973,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.508,
+      "end": 13.642,
+      "text": "largest desert on this",
+      "words": [
+        {
+          "word": "largest",
+          "start": 12.508,
+          "end": 12.954,
+          "score": 0.973,
+          "emphasis": false
+        },
+        {
+          "word": "desert",
+          "start": 13.014,
+          "end": 13.379,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 13.439,
+          "end": 13.48,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "this",
+          "start": 13.52,
+          "end": 13.642,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.702,
+      "end": 14.856,
+      "text": "planet is frozen.",
+      "words": [
+        {
+          "word": "planet",
+          "start": 13.702,
+          "end": 14.026,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.128,
+          "end": 14.188,
+          "score": 0.715,
+          "emphasis": false
+        },
+        {
+          "word": "frozen.",
+          "start": 14.269,
+          "end": 14.856,
+          "score": 0.772,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 39,
+    "captionCount": 10,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 202712,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:46:56.145Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-13-antarctica",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-13-antarctica",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/rk-v9r-13-antarctica.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/rk-v9r-13-antarctica-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/rk-v9r-13-antarctica.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/rk-v9r-13-antarctica-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-13-antarctica/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5335698,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 26.1,
+      "frozenPct": 1.1,
+      "maxStaticRunSec": 0.1,
+      "blackPct": 8.1,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
