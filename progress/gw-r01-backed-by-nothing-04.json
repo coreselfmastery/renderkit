@@ -1,9 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-04",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T11:58:01.295Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 48,
-  "seconds": 432
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T11:58:08.619Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 28,
+  "seconds": 439
 }
