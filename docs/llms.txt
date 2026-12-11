@@ -14,8 +14,13 @@ Base URL: https://coreselfmastery.github.io/renderkit/
 Repo: https://github.com/coreselfmastery/renderkit
 Submit a render: commit queue/<id>.json to the repo (Studio UI preset key or
 relay does it in-browser), or press Render on the live page.
-FINANCE REELS PACK (v11): copy examples/finance-reel-30s.json (flagship, rendered
-and QA-verified) or examples/finance-reel-60s-formula.json (60s timeline template).
+FINANCE REELS PACK (v11): load finance-reel-30s from the Studio example
+picker (first option), or copy the raw job JSON directly:
+https://raw.githubusercontent.com/coreselfmastery/renderkit/main/examples/finance-reel-30s.json
+(flagship 30s reel, rendered + QA-verified) or
+https://raw.githubusercontent.com/coreselfmastery/renderkit/main/examples/finance-reel-60s-formula.json
+(60s timeline template). Watch it rendered:
+https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v11-finance-reel-30s
 The formula: 0-4s HOOK number ($10/day) · 4-12s SETUP sacrifice -> invest ·
 12-24s ENGINE animated math ($300/mo @ 8%) · 24-40s PAYOFF real FV curve with
 milestone pills (fv = 300*((1+0.08/12)^(12y)-1)/(0.08/12); yr40 ~ $1.05M) ·

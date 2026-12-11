@@ -78,18 +78,70 @@ async function api(path) {
   return res.json();
 }
 
+/* v11.1: slim a full API release down to the fields the gallery actually
+ * uses — keeps the localStorage cache far below the 5MB quota even with
+ * 1000+ releases, and is the exact shape shipped in releases-index.json. */
+function slimRelease(r) {
+  return {
+    tag_name: r.tag_name,
+    name: r.name,
+    published_at: r.published_at,
+    created_at: r.created_at,
+    html_url: r.html_url,
+    draft: !!r.draft,
+    prerelease: !!r.prerelease,
+    assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url }))
+  };
+}
+
 async function loadReleases() {
-  // v11 (M23): v10 capped at 3 pages (300 releases) — the oldest renders silently
-  // vanished from "every video ever made". Now loads up to 10 pages (1000) and
-  // stops as soon as a page runs dry.
-  const all = [];
-  for (let page = 1; page <= 10; page++) {
-    const d = await api('/repos/' + REPO + '/releases?per_page=100&page=' + page);
-    if (!Array.isArray(d) || !d.length) break;
-    all.push(...d);
-    if (d.length < 100) break;
-  }
-  return all.filter((r) => /^rk-/i.test(r.tag_name || '') && !(r.draft || r.prerelease));
+  const keep = (all) => all.filter((r) => /^rk-/i.test(r.tag_name || '') && !(r.draft || r.prerelease));
+  const cachePut = (releases) => {
+    try { localStorage.setItem('renderkit.gallery.cache', JSON.stringify({ t: Date.now(), releases })); } catch (e) {}
+  };
+  const cacheGet = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem('renderkit.gallery.cache') || 'null');
+      if (c && Array.isArray(c.releases) && c.releases.length) return c.releases;
+    } catch (e) {}
+    return null;
+  };
+  // v11.1 (gallery 403 fix): the old API-only path burned 10+ unauthenticated
+  // calls per visit — the shared 60 req/hr per-IP limit meant visitors who
+  // refreshed a few times saw an EMPTY gallery for an hour. Load order now:
+  //   1) releases-index.json — a static index the farm workflow keeps fresh,
+  //      served straight from these Pages (zero API calls, works for everyone)
+  //   2) the GitHub REST API (authenticated when a Studio token is present)
+  //   3) the last successful load cached in this browser
+  try {
+    const res = await fetch('releases-index.json', { cache: 'no-store' });
+    if (res.ok) {
+      const idx = await res.json();
+      if (idx && Array.isArray(idx.releases) && idx.releases.length) {
+        cachePut(idx.releases);
+        return keep(idx.releases);
+      }
+    }
+  } catch (e) { /* no static index (older deploy) — fall through */ }
+  try {
+    // v11 (M23): v10 capped at 3 pages (300 releases) — the oldest renders silently
+    // vanished from "every video ever made". Now loads up to 10 pages (1000) and
+    // stops as soon as a page runs dry.
+    const all = [];
+    for (let page = 1; page <= 10; page++) {
+      const d = await api('/repos/' + REPO + '/releases?per_page=100&page=' + page);
+      if (!Array.isArray(d) || !d.length) break;
+      all.push(...d);
+      if (d.length < 100) break;
+    }
+    if (all.length) {
+      cachePut(all.map(slimRelease));
+      return keep(all);
+    }
+  } catch (e) { /* rate-limited / offline — fall through to the cache */ }
+  const cached = cacheGet();
+  if (cached) return keep(cached);
+  throw new Error('HTTP 403 — index, API and local cache all unavailable');
 }
 
 async function enrichFromDone(rel) {

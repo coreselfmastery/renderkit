@@ -1,0 +1,38 @@
+name: Gallery index
+
+# v11.1 — keeps docs/releases-index.json fresh so the PUBLIC gallery loads
+# every render straight from Pages with ZERO GitHub API calls.
+#
+# Root cause fixed: unauthenticated API = 60 req/hr per IP; the gallery used
+# to burn 10+ per visit, so visitors (and us) who refreshed a few times got
+# "could not load releases: HTTP 403" and an EMPTY gallery for an hour.
+#
+# Triggers: every render publishes a GitHub Release (rk-*) -> this refreshes
+# the index -> the docs/** push redeploys Pages -> the gallery is instantly
+# current. The twice-daily schedule is a safety net (drafts flipped to
+# published by hand, deleted releases, index drift).
+on:
+  release:
+    types: [published, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gallery-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate docs/releases-index.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .github/scripts/gallery-index.js
