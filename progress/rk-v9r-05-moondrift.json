@@ -1,7 +1,43 @@
 {
   "id": "rk-v9r-05-moondrift",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48700077641",
-  "updatedAt": "2026-12-11T02:41:32.930Z"
+  "updatedAt": "2026-12-11T02:48:17.067Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/rk-v9r-05-moondrift-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-05-moondrift/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-05-moondrift",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5924206,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.3,
+      "frozenPct": 0.9,
+      "maxStaticRunSec": 0.13,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
