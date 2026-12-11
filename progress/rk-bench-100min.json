@@ -1,7 +1,12 @@
 {
   "id": "rk-bench-100min",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48844505025",
-  "updatedAt": "2026-12-11T18:11:20.739Z"
+  "updatedAt": "2026-12-11T18:12:33.539Z",
+  "note": "html job",
+  "durationSeconds": 6000,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48844505025"
 }
