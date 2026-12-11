@@ -1,10 +1,11 @@
 {
   "id": "rk-v10-t17",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T08:21:43.317Z",
+  "percent": 17,
+  "updatedAt": "2026-12-11T08:22:08.407Z",
+  "framesDone": 61,
   "framesTotal": 1800,
-  "note": "Chromium frame capture",
-  "etaSec": 3326,
-  "seconds": 587
+  "minutesRendered": 0.03,
+  "etaSec": 2988,
+  "seconds": 612
 }
