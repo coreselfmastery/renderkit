@@ -1,7 +1,12 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48813030241",
-  "updatedAt": "2026-12-11T15:23:56.502Z"
+  "updatedAt": "2026-12-11T15:25:24.278Z",
+  "note": "html job",
+  "durationSeconds": 6,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48813030241"
 }
