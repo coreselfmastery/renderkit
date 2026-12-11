@@ -1,0 +1,44 @@
+{
+  "id": "rk-bench-100min",
+  "notes": "v12.4 long-form benchmark — 100 minutes, no farm, deterministic canvas scenes. THE benchmark: v11 rendered this class of job at ~8x realtime (78+ min); v12.4 targets <= 20 min wall via 20-runner chunk fan-out + slice-aware speech + screencast capture + -c:v copy stitch. Wall-clock numbers belong in README (the benchmark table). Re-run with a fresh id to avoid the done/ idempotency skip.",
+  "duration": 6000,
+  "seed": 42,
+  "html": "<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;background:#05060c;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id='c'></canvas><script>\n(function () {\n  var c = document.getElementById('c');\n  var ctx = c.getContext('2d');\n  c.width = 1920; c.height = 1080;\n  var SECT = ['THE GOLD WINDOW', 'BRETTON WOODS', 'THE VOLCKER SHOCK', 'CAMP DAVID', 'WHAT BACKS IT'];\n  function draw() {\n    var t = window.renderkit ? window.renderkit.time() : 0;\n    var g = ctx.createLinearGradient(0, 0, 1920, 1080);\n    g.addColorStop(0, 'hsl(' + Math.floor((t * 12) % 360) + ',62%,12%)');\n    g.addColorStop(1, 'hsl(' + Math.floor((t * 12 + 140) % 360) + ',70%,6%)');\n    ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080);\n    for (var i = 0; i < 60; i++) {\n      var a = t * 0.35 + i * 0.105;\n      var x = 960 + Math.cos(a) * (320 + 420 * Math.sin(t * 0.21 + i * 0.4));\n      var y = 540 + Math.sin(a * 1.13) * (240 + 300 * Math.cos(t * 0.17 + i));\n      var r = 8 + 30 * (0.5 + 0.5 * Math.sin(t * 1.3 + i));\n      ctx.beginPath(); ctx.arc(x, y, r, 0, 7);\n      ctx.fillStyle = 'hsla(' + ((i * 6 + t * 40) % 360) + ',88%,' + (42 + 22 * Math.sin(i)) + '%,0.9)';\n      ctx.fill();\n    }\n    var sec = SECT[Math.floor(t / 1200) % SECT.length];\n    var fi = (t % 1200) / 1200;\n    ctx.globalAlpha = Math.min(1, Math.min(fi * 8, (1 - fi) * 8));\n    ctx.fillStyle = '#fff';\n    ctx.textAlign = 'center';\n    ctx.font = '900 120px sans-serif';\n    ctx.fillText(sec, 960, 520);\n    ctx.font = '600 44px monospace';\n    ctx.fillStyle = '#7ef0c9';\n    ctx.fillText('chapter ' + (Math.floor(t / 1200) + 1) + ' / ' + SECT.length + '  ·  t=' + Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), 960, 600);\n    ctx.globalAlpha = 1;\n    requestAnimationFrame(draw);\n  }\n  draw();\n})();\n</script></body></html>",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "qa": false,
+    "thumbnails": false
+  },
+  "engine": {
+    "chunked": 20,
+    "pipe": true,
+    "screencast": true
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:af_sarah@1.0:In nineteen forty four delegates from forty four nations gathered at Bretton Woods to design a monetary order for the postwar world. They anchored currencies to the dollar and the dollar to gold at thirty five dollars an ounce. For a quarter century that anchor held and trade boomed. Then the sixties arrived. Gold demand outstripped supply as economies expanded faster than the metal could be mined. By nineteen seventy one the United States was spending far more abroad than it earned and foreign central banks began converting their dollars at an accelerating pace. In August of that year the window closed. The dollar would float and the age of fiat money began in earnest. What followed was a decade of inflation the developed world had not seen in peace time. Prices in America more than doubled. Bonds were called certificates of confiscation and the price of gold itself rose from thirty five dollars to over eight hundred by January of nineteen eighty. Then came the turn. A new central bank chairman decided that inflation was a monetary phenomenon and that the cure was monetary restraint regardless of the short run pain. Interest rates were pushed into the high teens. The economy fell into recession twice. But by the mid nineteen eighties inflation was back near three percent and a twenty year expansion of stable prices followed. The lesson of that window is simple. Monetary anchors are choices. They can hold for decades and they can be abandoned in an afternoon. Every generation rediscovers this. The window opens, the window closes, and the holders of the old anchor learn the difference between a promise and a policy. This benchmark narrates one hundred minutes of that story so the render farm can be measured against it honestly.",
+        "start": 0,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.18,
+        "loop": true
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  }
+}
