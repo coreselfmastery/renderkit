@@ -1,0 +1,1719 @@
+{
+  "id": "rk-v124-smoke-chunked",
+  "notes": "v12.4 slice-aware speech smoke — 4 chunks x 60s, kokoro narration + captions, verifies: per-chunk TTS windowing (script spoken 1x fleet-wide), per-chunk chunk-audio.json, stitch merge of vo+words+captions, -c:v copy fast stitch.",
+  "duration": 240,
+  "seed": 7,
+  "output": {
+    "aspect": "16:9",
+    "fps": 30,
+    "format": "mp4",
+    "qa": true,
+    "thumbnails": false
+  },
+  "engine": {
+    "chunked": 4,
+    "pipe": true,
+    "screencast": true
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v124-smoke-chunked/chunk-0/audio/vo-0-0.wav",
+        "start": 0,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Welcome to the slice aware speech smoke test. Four parallel runners will each render sixty seconds of this timeline. Each runner synthesizes only the sentences that begin inside its own window. Across the fleet the script is spoken exactly once instead of four times. When the chunks finish, the stitcher merges every voice segment, every aligned word, and every caption into one timeline. If you can hear this sentence in the final video, the window planner worked. If the captions track the voice, the per chunk alignment and the merge both worked. This is the end of the smoke test.",
+        "__speechLang": "en",
+        "__duration": 35.8
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v124-smoke-chunked/chunk-0/audio/bgm-0-0.wav",
+        "start": 0,
+        "volume": 0.16,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  },
+  "publish": true,
+  "__file": "/__w/renderkit/renderkit/queue/rk-v124-smoke-chunked.json",
+  "words": [
+    {
+      "word": "Welcome",
+      "start": 0,
+      "end": 0.441,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 0.481,
+      "end": 0.541,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 0.582,
+      "end": 0.642,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "slice",
+      "start": 0.682,
+      "end": 1.043,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "aware",
+      "start": 1.323,
+      "end": 1.604,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "speech",
+      "start": 1.664,
+      "end": 2.005,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "smoke",
+      "start": 2.085,
+      "end": 2.366,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "test.",
+      "start": 2.446,
+      "end": 2.807,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "Four",
+      "start": 3.389,
+      "end": 3.629,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "parallel",
+      "start": 3.73,
+      "end": 4.171,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "runners",
+      "start": 4.251,
+      "end": 4.572,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 4.612,
+      "end": 4.833,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "each",
+      "start": 4.933,
+      "end": 5.093,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "render",
+      "start": 5.174,
+      "end": 5.434,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "sixty",
+      "start": 5.474,
+      "end": 5.895,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "seconds",
+      "start": 5.976,
+      "end": 6.276,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 6.317,
+      "end": 6.357,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 6.397,
+      "end": 6.537,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "timeline.",
+      "start": 6.597,
+      "end": 7.119,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "Each",
+      "start": 7.76,
+      "end": 7.921,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "runner",
+      "start": 8.001,
+      "end": 8.262,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "synthesizes",
+      "start": 8.382,
+      "end": 9.064,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 9.104,
+      "end": 9.485,
+      "score": 0.891,
+      "emphasis": true
+    },
+    {
+      "word": "the",
+      "start": 9.525,
+      "end": 9.625,
+      "score": 0.76,
+      "emphasis": false
+    },
+    {
+      "word": "sentences",
+      "start": 9.705,
+      "end": 10.247,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 10.267,
+      "end": 10.608,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "begin",
+      "start": 10.648,
+      "end": 10.949,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 10.989,
+      "end": 11.49,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 11.57,
+      "end": 11.63,
+      "score": 0.359,
+      "emphasis": false
+    },
+    {
+      "word": "own",
+      "start": 11.65,
+      "end": 11.711,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "window.",
+      "start": 11.731,
+      "end": 11.871,
+      "score": 0.286,
+      "emphasis": false
+    },
+    {
+      "word": "Across",
+      "start": 11.851,
+      "end": 13.335,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 13.375,
+      "end": 13.456,
+      "score": 0.693,
+      "emphasis": false
+    },
+    {
+      "word": "fleet",
+      "start": 13.496,
+      "end": 13.737,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 13.917,
+      "end": 13.997,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "script",
+      "start": 14.057,
+      "end": 14.378,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.459,
+      "end": 14.499,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "spoken",
+      "start": 14.539,
+      "end": 14.9,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "exactly",
+      "start": 15,
+      "end": 15.522,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "once",
+      "start": 15.542,
+      "end": 15.883,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "instead",
+      "start": 16.043,
+      "end": 16.344,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 16.384,
+      "end": 16.424,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "four",
+      "start": 16.464,
+      "end": 16.665,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "times.",
+      "start": 16.725,
+      "end": 17.106,
+      "score": 0.944,
+      "emphasis": false
+    },
+    {
+      "word": "When",
+      "start": 17.427,
+      "end": 17.528,
+      "score": 0.971,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 17.548,
+      "end": 17.628,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "chunks",
+      "start": 17.668,
+      "end": 17.949,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "finish,",
+      "start": 18.009,
+      "end": 18.35,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 18.731,
+      "end": 18.811,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "stitcher",
+      "start": 18.851,
+      "end": 19.213,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "merges",
+      "start": 19.273,
+      "end": 19.654,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 19.694,
+      "end": 20.035,
+      "score": 0.719,
+      "emphasis": false
+    },
+    {
+      "word": "voice",
+      "start": 20.075,
+      "end": 20.336,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "segment,",
+      "start": 20.356,
+      "end": 20.717,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 21.138,
+      "end": 21.339,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "aligned",
+      "start": 21.399,
+      "end": 21.78,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "word,",
+      "start": 21.86,
+      "end": 22.161,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 22.402,
+      "end": 22.482,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 22.643,
+      "end": 22.843,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "caption",
+      "start": 22.883,
+      "end": 23.284,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 23.365,
+      "end": 23.525,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 23.585,
+      "end": 23.645,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "timeline.",
+      "start": 23.666,
+      "end": 23.846,
+      "score": 0.224,
+      "emphasis": false
+    },
+    {
+      "word": "If",
+      "start": 23.826,
+      "end": 24.047,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 25.13,
+      "end": 25.21,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 25.25,
+      "end": 25.39,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "hear",
+      "start": 25.431,
+      "end": 25.611,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 25.651,
+      "end": 25.792,
+      "score": 0.759,
+      "emphasis": false
+    },
+    {
+      "word": "sentence",
+      "start": 25.852,
+      "end": 26.233,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 26.313,
+      "end": 26.373,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 26.413,
+      "end": 26.474,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "final",
+      "start": 26.554,
+      "end": 26.875,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "video,",
+      "start": 26.935,
+      "end": 27.316,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 27.637,
+      "end": 27.737,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "window",
+      "start": 27.777,
+      "end": 28.098,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "planner",
+      "start": 28.138,
+      "end": 28.499,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "worked.",
+      "start": 28.539,
+      "end": 28.82,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "If",
+      "start": 29.161,
+      "end": 29.221,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 29.261,
+      "end": 29.322,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "captions",
+      "start": 29.362,
+      "end": 29.823,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "track",
+      "start": 29.883,
+      "end": 30.124,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 30.164,
+      "end": 30.244,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "voice,",
+      "start": 30.284,
+      "end": 30.605,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 30.946,
+      "end": 31.026,
+      "score": 0.672,
+      "emphasis": false
+    },
+    {
+      "word": "per",
+      "start": 31.067,
+      "end": 31.227,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "chunk",
+      "start": 31.247,
+      "end": 31.468,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "alignment",
+      "start": 31.508,
+      "end": 31.989,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 32.13,
+      "end": 32.19,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 32.23,
+      "end": 32.29,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "merge",
+      "start": 32.33,
+      "end": 32.631,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "both",
+      "start": 32.691,
+      "end": 32.912,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "worked.",
+      "start": 32.972,
+      "end": 33.293,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "This",
+      "start": 33.895,
+      "end": 34.055,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 34.155,
+      "end": 34.216,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 34.276,
+      "end": 34.356,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "end",
+      "start": 34.496,
+      "end": 34.657,
+      "score": 0.717,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 34.697,
+      "end": 34.817,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 34.877,
+      "end": 34.938,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "smoke",
+      "start": 35.018,
+      "end": 35.319,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "test.",
+      "start": 35.379,
+      "end": 35.82,
+      "score": 0.951,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 1.043,
+      "text": "Welcome to the slice",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0,
+          "end": 0.441,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 0.481,
+          "end": 0.541,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 0.582,
+          "end": 0.642,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "slice",
+          "start": 0.682,
+          "end": 1.043,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.323,
+      "end": 2.807,
+      "text": "aware speech smoke test.",
+      "words": [
+        {
+          "word": "aware",
+          "start": 1.323,
+          "end": 1.604,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "speech",
+          "start": 1.664,
+          "end": 2.005,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "smoke",
+          "start": 2.085,
+          "end": 2.366,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "test.",
+          "start": 2.446,
+          "end": 2.807,
+          "score": 0.99,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.389,
+      "end": 4.833,
+      "text": "Four parallel runners will",
+      "words": [
+        {
+          "word": "Four",
+          "start": 3.389,
+          "end": 3.629,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "parallel",
+          "start": 3.73,
+          "end": 4.171,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "runners",
+          "start": 4.251,
+          "end": 4.572,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 4.612,
+          "end": 4.833,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.933,
+      "end": 6.276,
+      "text": "each render sixty seconds",
+      "words": [
+        {
+          "word": "each",
+          "start": 4.933,
+          "end": 5.093,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "render",
+          "start": 5.174,
+          "end": 5.434,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "sixty",
+          "start": 5.474,
+          "end": 5.895,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "seconds",
+          "start": 5.976,
+          "end": 6.276,
+          "score": 0.88,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.317,
+      "end": 7.119,
+      "text": "of this timeline.",
+      "words": [
+        {
+          "word": "of",
+          "start": 6.317,
+          "end": 6.357,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "this",
+          "start": 6.397,
+          "end": 6.537,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "timeline.",
+          "start": 6.597,
+          "end": 7.119,
+          "score": 0.925,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.76,
+      "end": 9.485,
+      "text": "Each runner synthesizes only",
+      "words": [
+        {
+          "word": "Each",
+          "start": 7.76,
+          "end": 7.921,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "runner",
+          "start": 8.001,
+          "end": 8.262,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "synthesizes",
+          "start": 8.382,
+          "end": 9.064,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 9.104,
+          "end": 9.485,
+          "score": 0.891,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 9.525,
+      "end": 10.949,
+      "text": "the sentences that begin",
+      "words": [
+        {
+          "word": "the",
+          "start": 9.525,
+          "end": 9.625,
+          "score": 0.76,
+          "emphasis": false
+        },
+        {
+          "word": "sentences",
+          "start": 9.705,
+          "end": 10.247,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 10.267,
+          "end": 10.608,
+          "score": 0.953,
+          "emphasis": false
+        },
+        {
+          "word": "begin",
+          "start": 10.648,
+          "end": 10.949,
+          "score": 0.869,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.989,
+      "end": 11.871,
+      "text": "inside its own window.",
+      "words": [
+        {
+          "word": "inside",
+          "start": 10.989,
+          "end": 11.49,
+          "score": 0.805,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 11.57,
+          "end": 11.63,
+          "score": 0.359,
+          "emphasis": false
+        },
+        {
+          "word": "own",
+          "start": 11.65,
+          "end": 11.711,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "window.",
+          "start": 11.731,
+          "end": 11.871,
+          "score": 0.286,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.851,
+      "end": 13.997,
+      "text": "Across the fleet the",
+      "words": [
+        {
+          "word": "Across",
+          "start": 11.851,
+          "end": 13.335,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 13.375,
+          "end": 13.456,
+          "score": 0.693,
+          "emphasis": false
+        },
+        {
+          "word": "fleet",
+          "start": 13.496,
+          "end": 13.737,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 13.917,
+          "end": 13.997,
+          "score": 0.947,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.057,
+      "end": 15.522,
+      "text": "script is spoken exactly",
+      "words": [
+        {
+          "word": "script",
+          "start": 14.057,
+          "end": 14.378,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.459,
+          "end": 14.499,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "spoken",
+          "start": 14.539,
+          "end": 14.9,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "exactly",
+          "start": 15,
+          "end": 15.522,
+          "score": 0.863,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.542,
+      "end": 16.665,
+      "text": "once instead of four",
+      "words": [
+        {
+          "word": "once",
+          "start": 15.542,
+          "end": 15.883,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "instead",
+          "start": 16.043,
+          "end": 16.344,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 16.384,
+          "end": 16.424,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "four",
+          "start": 16.464,
+          "end": 16.665,
+          "score": 0.784,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.725,
+      "end": 17.106,
+      "text": "times.",
+      "words": [
+        {
+          "word": "times.",
+          "start": 16.725,
+          "end": 17.106,
+          "score": 0.944,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.427,
+      "end": 18.35,
+      "text": "When the chunks finish,",
+      "words": [
+        {
+          "word": "When",
+          "start": 17.427,
+          "end": 17.528,
+          "score": 0.971,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 17.548,
+          "end": 17.628,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "chunks",
+          "start": 17.668,
+          "end": 17.949,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "finish,",
+          "start": 18.009,
+          "end": 18.35,
+          "score": 0.839,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.731,
+      "end": 20.035,
+      "text": "the stitcher merges every",
+      "words": [
+        {
+          "word": "the",
+          "start": 18.731,
+          "end": 18.811,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "stitcher",
+          "start": 18.851,
+          "end": 19.213,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "merges",
+          "start": 19.273,
+          "end": 19.654,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 19.694,
+          "end": 20.035,
+          "score": 0.719,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.075,
+      "end": 20.717,
+      "text": "voice segment,",
+      "words": [
+        {
+          "word": "voice",
+          "start": 20.075,
+          "end": 20.336,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "segment,",
+          "start": 20.356,
+          "end": 20.717,
+          "score": 0.927,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.138,
+      "end": 22.161,
+      "text": "every aligned word,",
+      "words": [
+        {
+          "word": "every",
+          "start": 21.138,
+          "end": 21.339,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "aligned",
+          "start": 21.399,
+          "end": 21.78,
+          "score": 0.774,
+          "emphasis": false
+        },
+        {
+          "word": "word,",
+          "start": 21.86,
+          "end": 22.161,
+          "score": 0.837,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.402,
+      "end": 23.525,
+      "text": "and every caption into",
+      "words": [
+        {
+          "word": "and",
+          "start": 22.402,
+          "end": 22.482,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 22.643,
+          "end": 22.843,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "caption",
+          "start": 22.883,
+          "end": 23.284,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 23.365,
+          "end": 23.525,
+          "score": 0.845,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.585,
+      "end": 23.846,
+      "text": "one timeline.",
+      "words": [
+        {
+          "word": "one",
+          "start": 23.585,
+          "end": 23.645,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "timeline.",
+          "start": 23.666,
+          "end": 23.846,
+          "score": 0.224,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.826,
+      "end": 24.047,
+      "text": "If",
+      "words": [
+        {
+          "word": "If",
+          "start": 23.826,
+          "end": 24.047,
+          "score": 0.792,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.13,
+      "end": 25.792,
+      "text": "you can hear this",
+      "words": [
+        {
+          "word": "you",
+          "start": 25.13,
+          "end": 25.21,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 25.25,
+          "end": 25.39,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "hear",
+          "start": 25.431,
+          "end": 25.611,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "this",
+          "start": 25.651,
+          "end": 25.792,
+          "score": 0.759,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.852,
+      "end": 26.875,
+      "text": "sentence in the final",
+      "words": [
+        {
+          "word": "sentence",
+          "start": 25.852,
+          "end": 26.233,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 26.313,
+          "end": 26.373,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 26.413,
+          "end": 26.474,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "final",
+          "start": 26.554,
+          "end": 26.875,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.935,
+      "end": 28.499,
+      "text": "video, the window planner",
+      "words": [
+        {
+          "word": "video,",
+          "start": 26.935,
+          "end": 27.316,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 27.637,
+          "end": 27.737,
+          "score": 0.755,
+          "emphasis": false
+        },
+        {
+          "word": "window",
+          "start": 27.777,
+          "end": 28.098,
+          "score": 0.938,
+          "emphasis": false
+        },
+        {
+          "word": "planner",
+          "start": 28.138,
+          "end": 28.499,
+          "score": 0.84,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.539,
+      "end": 28.82,
+      "text": "worked.",
+      "words": [
+        {
+          "word": "worked.",
+          "start": 28.539,
+          "end": 28.82,
+          "score": 0.959,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.161,
+      "end": 30.124,
+      "text": "If the captions track",
+      "words": [
+        {
+          "word": "If",
+          "start": 29.161,
+          "end": 29.221,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 29.261,
+          "end": 29.322,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "captions",
+          "start": 29.362,
+          "end": 29.823,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "track",
+          "start": 29.883,
+          "end": 30.124,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.164,
+      "end": 31.227,
+      "text": "the voice, the per",
+      "words": [
+        {
+          "word": "the",
+          "start": 30.164,
+          "end": 30.244,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "voice,",
+          "start": 30.284,
+          "end": 30.605,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 30.946,
+          "end": 31.026,
+          "score": 0.672,
+          "emphasis": false
+        },
+        {
+          "word": "per",
+          "start": 31.067,
+          "end": 31.227,
+          "score": 0.814,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.247,
+      "end": 32.29,
+      "text": "chunk alignment and the",
+      "words": [
+        {
+          "word": "chunk",
+          "start": 31.247,
+          "end": 31.468,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "alignment",
+          "start": 31.508,
+          "end": 31.989,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 32.13,
+          "end": 32.19,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 32.23,
+          "end": 32.29,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.33,
+      "end": 33.293,
+      "text": "merge both worked.",
+      "words": [
+        {
+          "word": "merge",
+          "start": 32.33,
+          "end": 32.631,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "both",
+          "start": 32.691,
+          "end": 32.912,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "worked.",
+          "start": 32.972,
+          "end": 33.293,
+          "score": 0.927,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.895,
+      "end": 34.657,
+      "text": "This is the end",
+      "words": [
+        {
+          "word": "This",
+          "start": 33.895,
+          "end": 34.055,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 34.155,
+          "end": 34.216,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 34.276,
+          "end": 34.356,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "end",
+          "start": 34.496,
+          "end": 34.657,
+          "score": 0.717,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.697,
+      "end": 35.82,
+      "text": "of the smoke test.",
+      "words": [
+        {
+          "word": "of",
+          "start": 34.697,
+          "end": 34.817,
+          "score": 0.782,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 34.877,
+          "end": 34.938,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "smoke",
+          "start": 35.018,
+          "end": 35.319,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "test.",
+          "start": 35.379,
+          "end": 35.82,
+          "score": 0.951,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 100,
+    "speechSegments": [],
+    "silences": [],
+    "voEnd": 35.82,
+    "captionCount": 29
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 1464,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T18:05:23.419Z",
+  "runId": 48841874546,
+  "release": {
+    "tag": "rk-rk-v124-smoke-chunked",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v124-smoke-chunked",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 240,
+      "expectedSeconds": 240,
+      "durationDrift": 0,
+      "sizeBytes": 266967260,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 7200,
+      "expectedFrames": 7200,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 240,
+      "audioDuration": 240,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 7200,
+      "audioPeakDb": -1.446744,
+      "audioClipped": 0,
+      "audioLufsI": -18.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
