@@ -1,0 +1,245 @@
+{
+  "id": "rk-v9r-06-redspot",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 6/10 — RED SPOT · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RED SPOT"
+    }
+  },
+  "duration": 16,
+  "seed": 906,
+  "background": "#100708",
+  "script": "Jupiter's Great Red Spot is a storm wider than Earth itself. It has raged for centuries, with winds over six hundred kilometers per hour. On Jupiter, the weather never ends — and never repeats.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "dramatic close-up of jupiter with the great red spot storm, swirling bands, vertical cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 160
+      },
+      {
+        "id": "broll2",
+        "prompt": "tiny planet earth overlaid inside a giant red storm vortex for scale comparison, dramatic space render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 161
+      },
+      {
+        "id": "broll3",
+        "prompt": "colossal lightning bolts inside massive orange storm clouds seen from orbit, epic scale",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 162
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THIS STORM SWALLOWS EARTH",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "SWALLOWS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#ff5a3c",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "WINDS OVER 600 KM PER HOUR",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#ff5a3c",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "RAGING FOR CENTURIES · NEVER REPEATING",
+        "kinetic": "glitchText",
+        "start": 11.0,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_onyx:Jupiter's Great Red Spot is a storm wider than Earth itself. It has raged for centuries, with winds over six hundred kilometers per hour. On Jupiter, the weather never ends — and never repeats.",
+        "start": 0.5,
+        "fx": "studio"
+      }
+    ],
+    "bgm": [
+      {
+        "src": "gen:epic cinematic storm music, tense orchestral pulse, powerful atmosphere",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60
+      }
+    ],
+    "sfx": [
+      {
+        "src": "gen:deep cinematic boom impact with sub rumble",
+        "at": 0.15,
+        "volume": 0.85
+      },
+      {
+        "src": "gen:futuristic whoosh transition",
+        "at": 5.3,
+        "volume": 0.7
+      },
+      {
+        "src": "gen:magic sparkle shimmer",
+        "at": 7.4,
+        "volume": 0.5
+      },
+      {
+        "src": "gen:electric glitch zap",
+        "at": 10.7,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:riser",
+        "at": 13.6,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:impact",
+        "at": 15.55,
+        "volume": 0.9
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#ff5a3c"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  }
+}
