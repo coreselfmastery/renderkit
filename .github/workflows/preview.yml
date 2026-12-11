@@ -49,7 +49,12 @@ jobs:
       image: ghcr.io/coreselfmastery/renderkit-v5:main
     timeout-minutes: 8
     steps:
+      # v12.5.4: depth 2 so the pushed head has its parent — diff-tree below
+      # diffs the head commit exactly. (depth 1 leaves the head grafted and
+      # diff-tree printed nothing, silently falling through to the fallback.)
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Trust the workspace (container uid differs from the checkout owner)
         run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
@@ -80,8 +85,10 @@ jobs:
               let files = [];
               try {
                 const { execSync } = require("child_process");
+                // no --root: a grafted (shallow) head would explode into the
+                // whole tree; empty output fails safe into payload+fallback.
                 files = execSync(
-                  "git diff-tree --no-commit-id --name-only -r --root --diff-filter=AM " + process.env.GITHUB_SHA,
+                  "git diff-tree --no-commit-id --name-only -r --diff-filter=AM " + process.env.GITHUB_SHA,
                   { cwd: process.env.GITHUB_WORKSPACE, encoding: "utf8" }
                 ).split("\n").map((s) => s.trim()).filter(Boolean);
               } catch (e) { console.error("preview: git diff-tree failed: " + (e.stderr || e.message)); }
