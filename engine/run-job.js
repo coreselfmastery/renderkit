@@ -213,7 +213,8 @@ async function main() {
     console.log('env: RK_WORKERS=N (capture workers) · RK_PROGRESS_REPO=owner/repo + GITHUB_TOKEN (live progress commits) ·');
     console.log('     RK_PUBLISH_REPO=owner/repo + GITHUB_TOKEN + RK_RUN_ID (v4 per-job release publish) ·');
     console.log('     PIXABAY_API_KEY / UNSPLASH_ACCESS_KEY / PEXELS_API_KEY (stock search upgrades — keyless: openverse/picsum/pollinations) ·');
-    console.log('     KAGGLE_USERNAME + KAGGLE_KEY (v9 GPU farm: Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3 on Kaggle T4 x2) ·');
+    console.log('     KAGGLE_API_TOKEN (v10 — new API token, beats everything) OR KAGGLE_USERNAME + KAGGLE_KEY (v9 GPU farm) — the committed');
+    console.log('     farm/kaggle.json also arms the farm automatically (see farm/kaggle.js for the full ladder) ·');
     console.log('     RK_FARM=0 (disable the farm, force keyless fallbacks)');
     return;
   }
@@ -250,7 +251,7 @@ async function main() {
     const info = engineInfo();
     const dur = parseDuration(job.duration);
     const spec = outputSpec(job);
-    log('RenderKit v9 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
+    log('RenderKit v10 — job ' + id + ' (' + (spec.format) + ', ' + fmtDuration(dur) + ')' + (job.seed != null ? ' [seed ' + job.seed + ']' : ''));
     log('hardware: ' + info.cores + ' cores (' + info.model + ') · ' + info.memGB + ' GB RAM · ' + process.platform + ' ' + info.arch);
     await prog.report('prepare', { percent: 2, note: job.__timelineCompiled ? 'timeline job' : 'html job', durationSeconds: dur, fps: spec.fps, workers: null });
 
@@ -306,7 +307,7 @@ async function main() {
       fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
         id,
         createdAt: new Date().toISOString(),
-        engine: 'RenderKit v9',
+        engine: 'RenderKit v10',
         output: {
           kind: 'graphic',
           files: cap.files.map((f) => path.basename(f)),
@@ -475,7 +476,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, id + '.manifest.json'), JSON.stringify({
       id,
       createdAt: new Date().toISOString(),
-      engine: 'RenderKit v9',
+      engine: 'RenderKit v10',
       qa: (outputs[0] && outputs[0].qa) || undefined,
       output: {
         file: main.file,

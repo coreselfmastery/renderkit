@@ -1,4 +1,4 @@
-/* farm.js — RenderKit v9 Kaggle GPU Farm tab (browser).
+/* farm.js — RenderKit v10 Kaggle GPU Farm tab (browser).
  *
  * The static mirror of farm/models.js + the farm section of llms.txt: shows
  * the best-model catalog for Kaggle T4 x2, how the auto-notebook pipeline

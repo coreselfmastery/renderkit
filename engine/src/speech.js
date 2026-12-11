@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * speech.js — RenderKit v9 neural speech, alignment & silence-intelligence bridge.
+ * speech.js — RenderKit v10 neural speech, alignment & silence-intelligence bridge.
  *
  * Unifies:
  *   - Kokoro TTS      (kokoro-onnx: 54+ neural voices across 8 languages, voice

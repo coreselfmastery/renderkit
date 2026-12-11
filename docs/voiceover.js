@@ -1,4 +1,4 @@
-/* RenderKit v9 — voiceover.js — Kokoro Neural TTS (54+ voices + voice blend + multi-speaker)
+/* RenderKit v10 — voiceover.js — Kokoro Neural TTS (54+ voices + voice blend + multi-speaker)
  * + WhisperX / Silero VAD Speech AI Studio + reference-video timestamp extractor.
  */
 (function () {

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * models.js — RenderKit v9 Farm model catalog. (v9)
+ * models.js — RenderKit v10 Farm model catalog. (v10)
  *
  * The definitive "best model for Kaggle T4 x2" picks, researched 2026-12
  * (verified against model cards + leaderboards — see README "The Farm models"

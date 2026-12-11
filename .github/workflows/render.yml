@@ -87,11 +87,12 @@ jobs:
     container:
       image: ghcr.io/coreselfmastery/renderkit-v5:main
     runs-on: ubuntu-24.04
-    # v9: 90 min — the Kaggle GPU farm stage (auto-pushed T4x2 kernels:
-    # Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3) runs in parallel with
-    # generous slack for kernel queueing + model downloads. Jobs WITHOUT farm
-    # tasks never touch the farm (zero-cost fast path) and render as before.
-    timeout-minutes: 90
+    # v10: 110 min — the Kaggle GPU farm stage (auto-pushed T4x2 notebooks:
+    # Z-Image-Turbo / MMAudio / ACE-Step / ZONOS3, one per modality = up to 4
+    # separate notebooks per job) runs in parallel with slack for kernel queueing
+    # + model downloads + Kaggle session-limit backoff. Jobs WITHOUT farm tasks
+    # never touch the farm (zero-cost fast path) and render as before.
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
 
@@ -120,11 +121,13 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          # v9 KAGGLE GPU FARM — set these two repo secrets and every job's
-          # ai:/gen:/clone: sources render on real T4 x2 kernels (Z-Image-Turbo
-          # images, MMAudio SFX, ACE-Step BGM, ZONOS3 voice clones). Without
-          # them the farm transparently falls back to keyless paths — jobs
-          # always render. kaggle.com -> Settings -> API -> Create New Token.
+          # v10 KAGGLE GPU FARM — armed OUT OF THE BOX: the committed
+          # farm/kaggle.json carries an API token, so every job's ai:/gen:/clone:
+          # sources render on real T4 x2 notebooks with ZERO setup. Optional
+          # overrides: KAGGLE_API_TOKEN secret (KGAT_... token beats the file),
+          # or classic KAGGLE_USERNAME + KAGGLE_KEY. Without any of them the
+          # farm transparently falls back to keyless paths — jobs always render.
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           # optional S3/R2 mirror + HMAC webhook signing (v5)

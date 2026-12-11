@@ -7,7 +7,7 @@ window.RK_CONFIG = {
   owner: "coreselfmastery",
   repo: "renderkit",
   branch: "main",
-  version: "9",
+  version: "10",
   // obfuscated preset key — decoded at runtime by rk-boot.js (XOR + base64)
   presetKeyX: "FQJZHkFPLwIEBzpFHDE3Nis6GnMAB0QULxQEenk2NlA6OhtbHxYAFjpAZnFZbxkGdxpnTCcCEgUCOmU7Bi44Ixx6BFFREBxiOm1rHCotODIzZkQ0PFkcGQsAXg5F",
   presetKeyX2: "rk-v4-preset-relay-2026", // encoder key (keep in sync)

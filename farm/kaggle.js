@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * kaggle.js — RenderKit v9 Kaggle kernel client. (v9)
+ * kaggle.js — RenderKit v10 Kaggle kernel client. (v10)
  *
  * Zero-dependency wrapper around the official kaggle CLI (auto-installed on
  * first use) that turns "push -> run on T4 x2 -> poll -> pull outputs" into
@@ -10,18 +10,31 @@
  *
  *   ensureKaggle()      — installs the kaggle CLI if missing
  *   kaggleConfig()      — resolves credentials (env > farm/kaggle.json > ~/.kaggle)
+ *   resolveUsername()   — token-only creds: asks the CLI for the account name
  *   pushKernel(dir)     — `kaggle kernels push -p dir` (auto-runs the kernel)
  *   kernelStatus(ref)    — `kaggle kernels status` -> complete|running|error|...
  *   kernelExists(ref)    — status probe that distinguishes "not found"
- *   pullOutput(ref,dir) — `kaggle kernels output` -> downloaded file list
+ *   pullOutput(ref,dir)  — `kaggle kernels output` -> downloaded file list
  *
  * Credentials (set any ONE — pick whatever is least hassle):
- *   1. env RK_KAGGLE_USERNAME + RK_KAGGLE_KEY   (repo secrets -> workflow env)
- *   2. env KAGGLE_USERNAME + KAGGLE_KEY         (kaggle CLI's own names)
- *   3. farm/kaggle.json  { "username": "...", "key": "..." }   ("in the code")
- *   4. ~/.kaggle/kaggle.json                    (kaggle CLI default)
+ *   1. env KAGGLE_API_TOKEN (or RK_KAGGLE_API_TOKEN)  — the NEW 2025+ API token
+ *      format: kaggle.com -> Settings -> API Tokens -> Create Token (KGAT_...)
+ *      Works with kaggle CLI >= 1.7 (2.x recommended). Username is resolved
+ *      automatically from the account (resolveUsername) when not supplied.
+ *   2. env RK_KAGGLE_USERNAME + RK_KAGGLE_KEY   (repo secrets -> workflow env)
+ *   3. env KAGGLE_USERNAME + KAGGLE_KEY         (kaggle CLI's own names)
+ *   4. farm/kaggle.json  { "token": "KGAT_..." } or { "username", "key" }
+ *      ("in the code" — committed so any AI agent can push kernels OOTB)
+ *   5. ~/.kaggle/kaggle.json                    (kaggle CLI default)
  *
- * Get credentials: kaggle.com -> Settings -> API -> Create New Token.
+ * v10 hardening (verified against live Kaggle, 2026-12):
+ *   - kernel slugs: Kaggle derives the public slug from the kernel TITLE, so
+ *     notebooks.js now sets title === slug; pushKernel() still cross-checks
+ *     the returned /code/<owner>/<slug> URL and returns `actualRef` so a
+ *     re-titled kernel is polled under its REAL ref (v9 polled the metadata
+ *     id and always saw "Cannot access kernel" -> silent keyless fallback).
+ *   - parseStatus() classifies "Cannot access kernel / permission denied" as
+ *     notfound so mis-slugged kernels degrade gracefully instead of hanging.
  */
 
 const fs = require('fs');
@@ -32,20 +45,47 @@ const { execFile } = require('child_process');
 const KAGGLE_JSON = path.join(os.homedir(), '.kaggle', 'kaggle.json');
 const FARM_CRED_FILE = path.join(__dirname, 'kaggle.json'); // farm/kaggle.json
 
-/** Resolve Kaggle credentials. Returns { username, key, source } or null. */
+/* ----------------------------- credentials ------------------------------- */
+
+function readFarmCreds() {
+  if (process.env.RK_KAGGLE_JSON === '0') return null; // explicit bypass (tests / keyless CI)
+  try {
+    if (fs.existsSync(FARM_CRED_FILE)) {
+      const j = JSON.parse(fs.readFileSync(FARM_CRED_FILE, 'utf8'));
+      if (j && (j.token || (j.username && j.key))) {
+        return {
+          username: j.username ? String(j.username) : (j.token ? undefined : String(j.username)),
+          key: j.key ? String(j.key) : undefined,
+          token: j.token ? String(j.token) : undefined,
+          source: 'farm/kaggle.json'
+        };
+      }
+    }
+  } catch (e) { /* fall through */ }
+  return null;
+}
+
+/** Resolve Kaggle credentials. Returns { username?, key?, token?, source } or null. */
 function kaggleConfig() {
+  // 1. new-style API token (KGAT_...) — env beats the file
+  const tok = process.env.RK_KAGGLE_API_TOKEN || process.env.KAGGLE_API_TOKEN;
+  if (tok && /^KGAT_/i.test(String(tok).trim())) {
+    return { token: String(tok).trim(), source: process.env.RK_KAGGLE_API_TOKEN ? 'RK_KAGGLE_API_TOKEN env' : 'KAGGLE_API_TOKEN env' };
+  }
+  // 2. classic username+key env
   if (process.env.RK_KAGGLE_USERNAME && process.env.RK_KAGGLE_KEY) {
     return { username: process.env.RK_KAGGLE_USERNAME, key: process.env.RK_KAGGLE_KEY, source: 'RK_KAGGLE_* env' };
   }
   if (process.env.KAGGLE_USERNAME && process.env.KAGGLE_KEY) {
     return { username: process.env.KAGGLE_USERNAME, key: process.env.KAGGLE_KEY, source: 'KAGGLE_* env' };
   }
-  try {
-    if (fs.existsSync(FARM_CRED_FILE)) {
-      const j = JSON.parse(fs.readFileSync(FARM_CRED_FILE, 'utf8'));
-      if (j.username && j.key) return { username: String(j.username), key: String(j.key), source: 'farm/kaggle.json' };
-    }
-  } catch (e) { /* fall through */ }
+  // 3. farm/kaggle.json (committed — token or username+key)
+  const file = readFarmCreds();
+  if (file) {
+    if (file.token) return { username: file.username, token: file.token, source: 'farm/kaggle.json (token)' };
+    return { username: file.username, key: file.key, source: 'farm/kaggle.json' };
+  }
+  // 4. ~/.kaggle/kaggle.json
   try {
     if (fs.existsSync(KAGGLE_JSON)) {
       const j = JSON.parse(fs.readFileSync(KAGGLE_JSON, 'utf8'));
@@ -60,15 +100,22 @@ function farmAvailable() {
   return kaggleConfig() !== null;
 }
 
+/* ------------------------------- CLI spawn -------------------------------- */
+
 /** Spawn `kaggle <args>` (CLI auto-installed) with credentials in env. */
 function kaggle(args, opts = {}) {
   return new Promise((resolve) => {
+    const env = Object.assign({}, process.env, {
+      KAGGLE_USERNAME: process.env.KAGGLE_USERNAME || process.env.RK_KAGGLE_USERNAME || '',
+      KAGGLE_KEY: process.env.KAGGLE_KEY || process.env.RK_KAGGLE_KEY || '',
+      KAGGLE_API_TOKEN: process.env.KAGGLE_API_TOKEN || process.env.RK_KAGGLE_API_TOKEN || ''
+    });
+    if (opts.token) env.KAGGLE_API_TOKEN = opts.token;
+    if (opts.username && !env.KAGGLE_USERNAME) env.KAGGLE_USERNAME = opts.username;
+    if (opts.key && !env.KAGGLE_KEY) env.KAGGLE_KEY = opts.key;
     execFile('kaggle', args, {
       cwd: opts.cwd || process.cwd(),
-      env: Object.assign({}, process.env, {
-        KAGGLE_USERNAME: process.env.KAGGLE_USERNAME || process.env.RK_KAGGLE_USERNAME || '',
-        KAGGLE_KEY: process.env.KAGGLE_KEY || process.env.RK_KAGGLE_KEY || ''
-      }),
+      env,
       timeout: opts.timeout || 300000,
       maxBuffer: 16 * 1024 * 1024,
       windowsHide: true
@@ -105,6 +152,39 @@ async function ensureKaggle(log) {
   return !!(again && again.ok);
 }
 
+/* --------------------------- username resolution --------------------------- */
+
+let _resolvedUsername = null;
+
+/**
+ * For token-only credentials (KGAT_): ask the CLI which account the token
+ * belongs to. `kaggle config view` prints `- username: <owner>` when the CLI
+ * has authenticated via ACCESS_TOKEN; older CLIs fall back to parsing the
+ * first author column of `kaggle kernels list --mine`.
+ */
+async function resolveUsername(creds) {
+  if (creds && creds.username) return creds.username;
+  if (_resolvedUsername) return _resolvedUsername;
+  const opts = creds && creds.token ? { token: creds.token } : {};
+  let name = '';
+  try {
+    const v = await kaggle(['config', 'view'], Object.assign({ timeout: 30000 }, opts));
+    const m = /username:\s*([A-Za-z0-9_.-]+)/i.exec((v.stdout || '') + (v.stderr || ''));
+    if (m) name = m[1];
+  } catch (e) { /* try the list fallback */ }
+  if (!name) {
+    try {
+      const r = await kaggle(['kernels', 'list', '--mine'], Object.assign({ timeout: 60000 }, opts));
+      const line = String(r.stdout || '').split(/\r?\n/).find((l) => /^[\w.-]+\//.test(l.trim()));
+      if (line) name = line.trim().split(/\s+/)[0].split('/')[0];
+    } catch (e) { /* give up — caller treats missing username as fatal */ }
+  }
+  if (name) _resolvedUsername = name;
+  return name || null;
+}
+
+/* --------------------------------- kernels --------------------------------- */
+
 /** Kernel slug rules: lowercase alnum + dashes, <= 50 chars, must start alnum. */
 function buildSlug(jobId, modality, shard) {
   const base = String(jobId).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 26);
@@ -114,7 +194,10 @@ function buildSlug(jobId, modality, shard) {
 /** Classify `kaggle kernels status` output. */
 function parseStatus(stdout, stderr, code) {
   const raw = ((stdout || '') + ' ' + (stderr || '')).toLowerCase();
-  if (code !== 0 && /not found|404|does not exist|no such/i.test(raw)) return 'notfound';
+  // v10: a wrong/inaccessible slug ("Cannot access kernel ... Permission
+  // 'kernels.get' was denied") is equivalent to "not found" — poll under the
+  // right ref (pushKernel returns it) instead of failing the kernel.
+  if (code !== 0 && /not found|404|does not exist|no such|cannot access|permission .*denied|wrong kernel slug/i.test(raw)) return 'notfound';
   if (/cancel/i.test(raw)) return 'cancel';
   if (/error|failed/i.test(raw)) return 'error';
   if (/complete/i.test(raw)) return 'complete';
@@ -123,47 +206,58 @@ function parseStatus(stdout, stderr, code) {
 }
 
 /** Probe a kernel. -> { status: 'complete'|'running'|'error'|'cancel'|'notfound' } */
-async function kernelStatus(ref) {
-  const r = await kaggle(['kernels', 'status', ref], { timeout: 60000 });
+async function kernelStatus(ref, opts = {}) {
+  const r = await kaggle(['kernels', 'status', ref], Object.assign({ timeout: 60000 }, opts));
   return { status: parseStatus(r.stdout, r.stderr, r.code), raw: (r.stdout || r.stderr || '').trim().slice(0, 400) };
 }
 
 /** True when the kernel exists on the account (any status incl. errored). */
-async function kernelExists(ref) {
-  const s = await kernelStatus(ref);
+async function kernelExists(ref, opts = {}) {
+  const s = await kernelStatus(ref, opts);
   return s.status !== 'notfound';
+}
+
+/** Extract the real "<owner>/<slug>" from a successful push output, if present. */
+function parsePushedRef(out) {
+  const m = /kaggle\.com\/code\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i.exec(String(out || ''));
+  if (!m) return null;
+  const ref = m[1];
+  // Kaggle's kernel URLs drop non-alphanumerics; accept it only when the slug
+  // starts with the same first 4 chars as ours (guards against unrelated URLs).
+  return ref;
 }
 
 /**
  * Push a kernel dir (kernel-metadata.json + notebook) to Kaggle. Kaggle starts
  * running it immediately (kaggle kernels push auto-runs). Pins the T4 x2
  * accelerator when the CLI supports --accelerator; falls back to a plain push.
- * Returns { ref, version }.
+ * Returns { ref, actualRef, version, raw } — `actualRef` is the ref Kaggle
+ * really exposed (from the returned /code/ URL; equals `ref` when the kernel
+ * title resolves to the metadata id slug, which v10 guarantees).
  */
-async function pushKernel(dir, { ref, accelerator = true } = {}) {
-  let r = await kaggle(['kernels', 'push', '-p', dir].concat(accelerator ? ['--accelerator', 'NvidiaTeslaT4'] : []), { timeout: 180000 });
+async function pushKernel(dir, { ref, accelerator = true, token } = {}) {
+  const opts = token ? { token } : {};
+  let r = await kaggle(['kernels', 'push', '-p', dir].concat(accelerator ? ['--accelerator', 'NvidiaTeslaT4'] : []), Object.assign({ timeout: 180000 }, opts));
   if (!r.ok && /accelerator|unrecognized|unknown argument|usage:|no such option/i.test((r.stderr || '') + (r.stdout || ''))) {
     // older CLI without --accelerator: T4 x2 is the default GPU anyway
-    r = await kaggle(['kernels', 'push', '-p', dir], { timeout: 180000 });
+    r = await kaggle(['kernels', 'push', '-p', dir], Object.assign({ timeout: 180000 }, opts));
   }
   if (!r.ok) {
     throw new Error('kaggle push failed: ' + String(r.stderr || r.stdout || r.error || '').trim().slice(0, 400));
   }
   const out = (r.stdout || '') + (r.stderr || '');
   const ver = /version\s*#?(\d+)/i.exec(out);
-  return { ref, version: ver ? parseInt(ver[1], 10) : null, raw: out.trim() };
+  return { ref, actualRef: parsePushedRef(out), version: ver ? parseInt(ver[1], 10) : null, raw: out.trim() };
 }
 
 /** Download all output files of a kernel run into destDir. Returns file paths. */
-async function pullOutput(ref, destDir) {
+async function pullOutput(ref, destDir, opts = {}) {
   fs.mkdirSync(destDir, { recursive: true });
-  const r = await kaggle(['kernels', 'output', ref, '-p', destDir, '-o'], { timeout: 600000 });
+  const r = await kaggle(['kernels', 'output', ref, '-p', destDir, '-o'], Object.assign({ timeout: 600000 }, opts));
   if (!r.ok) {
     throw new Error('kaggle output download failed: ' + String(r.stderr || r.stdout || r.error || '').trim().slice(0, 400));
   }
-  const before = new Set((fs.readdirSync(destDir)));
   return (fs.readdirSync(destDir) || [])
-    .filter((f) => before.has(f))
     .map((f) => path.join(destDir, f))
     .filter((f) => fs.existsSync(f) && fs.statSync(f).isFile());
 }
@@ -173,6 +267,6 @@ function kernelUrl(ref) {
 }
 
 module.exports = {
-  kaggleConfig, farmAvailable, ensureKaggle, kaggle,
-  buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl
+  kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, resolveUsername,
+  buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };

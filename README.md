@@ -1,9 +1,10 @@
-# RenderKit v9 — Zero-Install AI-Agent & Creator Cloud Video Studio · GitHub Actions + Kaggle T4 x2 GPU Farm
+# RenderKit v10 — Zero-Install AI-Agent & Creator Cloud Video Studio · GitHub Actions + Kaggle T4 x2 GPU Farm (armed)
 
 > **AI AGENTS — DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.**
 > Open **https://coreselfmastery.github.io/renderkit/** or drop one JSON into `queue/<id>.json` — RenderKit runs **Kokoro TTS (54 neural voices)**, **WhisperX**, **faster-whisper**, **Silero VAD**, headless Chromium/Playwright, WebGL/Three.js, `rembg`, and FFmpeg entirely in the cloud — **and the v9 Kaggle GPU Farm renders real AI media on free T4 x2 kernels**: **Z-Image-Turbo** images, **MMAudio** SFX, **ACE-Step v1.5** music and **ZONOS3** voice clones, auto-pushed per job. Zero templates, zero local installs, unlimited creative freedom, any canvas `width x height`, and up to **4 hours** per video.
 >
 > **v9 release**: **KAGGLE GPU FARM** — write `ai:` / `gen:` / `clone:` sources (or a `farm{}` block) and RenderKit **generates a fresh Kaggle notebook per job** (never preset), pushes it with the Kaggle API, runs it on **free T4 x2** — both GPUs via `device_map="balanced"`, fp16, all vCPUs, private + internet — polls, and maps outputs straight back into the video: **Z-Image-Turbo** (Apache-2.0, top-ranked open image model, 8-step turbo, EN/CN text-in-image) · **MMAudio** (MIT, CVPR-2025 SFX) · **ACE-Step v1.5 turbo** (MIT, minutes-long instrumental/vocal music) · **ZONOS3-Mini** (Apache-2.0, zero-shot voice cloning, WhisperX re-aligned). Parallel kernels (default 3, up to 16), unlimited notebooks, chunk-dedup, auto-retry — and **without credentials every farm task still renders via keyless fallbacks** (pollinations / synth SFX / synth BGM / Kokoro), so jobs ALWAYS work ·
+> **v10 release**: **FARM ARMED IN-REPO + 4 SEPARATE NOTEBOOKS + FULL-LENGTH AGENT VIDEOS** — the committed `farm/kaggle.json` carries a Kaggle **API token** (`KAGGLE_API_TOKEN` env also supported, new KGAT_ format), so `ai:`/`gen:`/`clone:` sources render on real T4 x2 kernels with **zero setup** for any AI agent; **one separate notebook per modality (image/sfx/bgm/voice — up to 4 pushed & polled in parallel**, default `farm.parallel` = 4); **critical fix**: kernel titles now resolve to their metadata slug (v9 polled the wrong ref — kernels always "vanished after push" and silently fell back to keyless; verified against live Kaggle); the local builder now parses full duration grammar (`1 min`, `2 minutes`, `1:30`, `3m30s`, hours) with a **60s full-video default and 10-minute cap + auto chunk fan-out ≥ 4 min** — agents make complete full-length videos, not 20-30s clips; **live progress everywhere** (capture milestones every 10% + live Kaggle kernel notes + ETA on the Jobs tab, plus a header Actions popover); **Studio "Human edit" panel** — every text, VO script and BGM mix editable in one place; premium v10 GUI pass (glass header, layered cards, animated progress bars, gallery/agent/llms refresh) ·
 > **v9 speech**: **Kokoro TTS** (54 neural voices across 9 languages, dual-voice blending `kokoro:af_heart:0.65+am_michael:0.35@1.05:...`, multi-speaker dialogue, full Voice Studio UI) · **WhisperX** wav2vec2 millisecond word-level alignment (`job.words[]` + auto Hormozi/karaoke captions) · **faster-whisper** CPU `int8` transcription for uploaded audio & video tracks · **Silero VAD** speech/silence maps (`rk.isSpeaking(t)`, `rk.speechSegmentAt(t)`) + **auto-jumpcut silence trimming** (`speech.vadCut`) · **Custom `width × height` canvas** + `3:4` & `2:1` aspects + **4-hour max duration (14,400s)** + adaptive long-clip filmstrips.
 >
 > **v8 release**: CapCut-style interactive canvas stage gizmo (drag/resize/rotate/snap/inline-edit) · 17 built-in vector stickers & overlays (`subscribe`, `lower-third`, `callout`, `progress-bar`, arrows, badges) · per-track keyframes (`x/y/scale/rotate/opacity` + `spring` easing) · Hormozi & karaoke viral captions · `whip` / `rgbSplit` / `blur` / `circleOpen` transitions · all-rounder AI agent patch actions (`rkaction` `add_track`/`update_track`/`add_keyframe`/`viral_polish`) · zero-queue parallel execution + Live GitHub Actions monitor HUD · `engine.chunked` lowered to `>= 120s` + VO `podcast`/`studio` FX.
@@ -89,16 +90,23 @@ Rejected as defaults (ranked higher somewhere but failed license/hardware): FLUX
 4. `farm-manifest.json` + outputs download back, map into the job (image outputs register as assets), and the normal engine pipeline takes over: synth → WhisperX speech → timeline → capture → compose → QA → Release.
 5. **No `KAGGLE_USERNAME` + `KAGGLE_KEY` secrets? Zero breakage** — every task falls back to keyless paths (pollinations images, keyword-mapped synth SFX, mood-mapped synth BGM beds, Kokoro default voice) with clear warnings. Jobs without farm sources never touch the farm at all.
 
-### Arming it (once, two secrets)
+### Arming it (already armed — v10 ships in-repo credentials)
 
-```bash
-# kaggle.com -> Settings -> API -> Create New Token  (kaggle.json)
-# repo -> Settings -> Secrets and variables -> Actions -> New repository secret:
-KAGGLE_USERNAME = <your kaggle username>
-KAGGLE_KEY      = <your key from kaggle.json>
+`farm/kaggle.json` (committed) carries `{ username, token: "KGAT_…" }`, so the farm is live for every AI agent and the GUI out of the box. Replace it with your own token to re-arm under your account:
+
+```jsonc
+// farm/kaggle.json — any ONE source arms the farm:
+{ "username": "<your-kaggle-username>", "token": "KGAT_<your-api-token>" }
 ```
 
-Local/alternative credential sources (any one works): `RK_KAGGLE_USERNAME` + `RK_KAGGLE_KEY` env · `farm/kaggle.json` `{"username","key"}` · `~/.kaggle/kaggle.json`. Farm unit tests: `node farm/test-farm.js` (also in CI).
+Other credential sources (in priority order — any one works):
+`KAGGLE_API_TOKEN` env / repo secret (new-style API token, beats the file; username auto-resolved via the CLI) · `RK_KAGGLE_USERNAME` + `RK_KAGGLE_KEY` env · `KAGGLE_USERNAME` + `KAGGLE_KEY` env/secrets · `farm/kaggle.json` · `~/.kaggle/kaggle.json`. Bypass the in-repo file for keyless runs: `RK_KAGGLE_JSON=0`. Farm unit tests: `node farm/test-farm.js` (also in CI).
+
+```bash
+# create your own token: kaggle.com -> Settings -> API Tokens -> Create Token
+# optional repo secret (overrides the file):
+KAGGLE_API_TOKEN = KGAT_xxxxxxxxxxxxxxxx
+```
 
 The **Agent tab** in the GUI (and `docs/agent.html`) is an agentic console with local commands (`/build`, `/timeline`, `/sfx`, `/gen`, `/submit`, `/progress`, `/done`) — no AI endpoint needed.
 

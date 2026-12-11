@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * test-farm.js — RenderKit v9 Kaggle GPU Farm unit tests. (v9)
+ * test-farm.js — RenderKit v10 Kaggle GPU Farm unit tests. (v10)
  *
  * Zero-network, zero-credential suite: validates the model catalog, the
  * kaggle CLI wrapper, all four generated notebooks (valid .ipynb JSON +
@@ -18,7 +18,7 @@ const assert = require('assert');
 const { spawnSync } = require('child_process');
 
 const { CATALOG, DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
-const { buildSlug, parseStatus, kaggleConfig } = require('./kaggle');
+const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef } = require('./kaggle');
 const {
   buildKernel, buildSfxRunnerSource, buildVoiceRunnerSource, buildBgmRunnerSource, taskHash
 } = require('./notebooks');
@@ -41,7 +41,7 @@ function pyOk(code, label) {
   assert.ok(r.status === 0, label + ' python syntax: ' + String(r.stderr || '').split('\n').slice(-3).join(' | '));
 }
 
-console.log('[farm tests] RenderKit v9 — Kaggle GPU Farm suite\n');
+console.log('[farm tests] RenderKit v10 — Kaggle GPU Farm suite\n');
 
 /* ------------------------------- models --------------------------------- */
 t('catalog: all four modalities with permissive default models', () => {
@@ -82,20 +82,62 @@ t('parseStatus: maps all kaggle status strings', () => {
   assert.strictEqual(parseStatus('unknown status', '', 0), 'running');
 });
 
-t('kaggleConfig: env priority RK_KAGGLE_* over KAGGLE_*', () => {
+t('kaggleConfig: env priority RK_KAGGLE_API_TOKEN > KAGGLE_API_TOKEN > RK_KAGGLE_* > KAGGLE_*', () => {
   const s = { rku: process.env.RK_KAGGLE_USERNAME, rkk: process.env.RK_KAGGLE_KEY, ku: process.env.KAGGLE_USERNAME, kk: process.env.KAGGLE_KEY };
+  const savedFile = process.env.RK_KAGGLE_JSON;
+  process.env.RK_KAGGLE_JSON = '0'; // ignore the committed farm/kaggle.json for env tests
   try {
+    process.env.RK_KAGGLE_API_TOKEN = 'KGAT_testtoken1';
+    process.env.KAGGLE_API_TOKEN = 'KGAT_testtoken2';
+    let c = kaggleConfig();
+    assert.strictEqual(c.token, 'KGAT_testtoken1');
+    assert.strictEqual(c.username, undefined, 'token-only creds carry no username yet');
+    delete process.env.RK_KAGGLE_API_TOKEN;
+    assert.strictEqual(kaggleConfig().token, 'KGAT_testtoken2');
+    delete process.env.KAGGLE_API_TOKEN;
     process.env.RK_KAGGLE_USERNAME = 'rkuser'; process.env.RK_KAGGLE_KEY = 'rkkey';
     process.env.KAGGLE_USERNAME = 'kuser'; process.env.KAGGLE_KEY = 'kkey';
     assert.strictEqual(kaggleConfig().username, 'rkuser');
     delete process.env.RK_KAGGLE_USERNAME; delete process.env.RK_KAGGLE_KEY;
     assert.strictEqual(kaggleConfig().username, 'kuser');
+    delete process.env.KAGGLE_USERNAME; delete process.env.KAGGLE_KEY;
   } finally {
+    if (savedFile != null) process.env.RK_KAGGLE_JSON = savedFile; else delete process.env.RK_KAGGLE_JSON;
+    delete process.env.RK_KAGGLE_API_TOKEN; delete process.env.KAGGLE_API_TOKEN;
     ['rku', 'rkk', 'ku', 'kk'].forEach((k, i) => {
       const keys = ['RK_KAGGLE_USERNAME', 'RK_KAGGLE_KEY', 'KAGGLE_USERNAME', 'KAGGLE_KEY'];
       if (s[k]) process.env[keys[i]] = s[k]; else delete process.env[keys[i]];
     });
   }
+});
+
+t('kaggleConfig: committed farm/kaggle.json (token arming, RK_KAGGLE_JSON=0 bypass)', () => {
+  process.env.RK_KAGGLE_JSON = '0';
+  assert.strictEqual(readFarmCreds(), null, 'RK_KAGGLE_JSON=0 must bypass the committed cred file');
+  delete process.env.RK_KAGGLE_JSON;
+  const saved = { ...process.env };
+  delete process.env.RK_KAGGLE_API_TOKEN; delete process.env.KAGGLE_API_TOKEN;
+  delete process.env.RK_KAGGLE_USERNAME; delete process.env.RK_KAGGLE_KEY;
+  delete process.env.KAGGLE_USERNAME; delete process.env.KAGGLE_KEY;
+  try {
+    const c = kaggleConfig();
+    const file = readFarmCreds();
+    if (file) { // farm/kaggle.json is committed in-repo — it must arm the farm
+      assert.ok(c, 'committed farm/kaggle.json must arm the farm');
+      assert.ok(c.token || (c.username && c.key), 'file carries token or username+key');
+      assert.ok(/farm\/kaggle\.json/.test(c.source), 'source reported: ' + c.source);
+    }
+  } finally { Object.assign(process.env, saved); }
+});
+
+t('parseStatus: "Cannot access kernel / permission denied" maps to notfound (v10 title-slug regression)', () => {
+  assert.strictEqual(parseStatus("Cannot access kernel 'x/y' (Permission 'kernels.get' was denied)", '', 1), 'notfound');
+  assert.strictEqual(parseStatus('The most likely cause is a wrong kernel slug', '', 1), 'notfound');
+});
+
+t('parsePushedRef: extracts the real <owner>/<slug> from kaggle push output', () => {
+  assert.strictEqual(parsePushedRef('Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/corethrive/rk-job-image-s0-abc123'), 'corethrive/rk-job-image-s0-abc123');
+  assert.strictEqual(parsePushedRef('no url here'), null);
 });
 
 /* ------------------------------ notebooks -------------------------------- */
@@ -119,6 +161,11 @@ t('notebooks: all four factories produce valid .ipynb + metadata', () => {
     assert.ok(k.ref.split('/')[1].length <= 50, 'slug too long');
     const meta = JSON.parse(k.files['kernel-metadata.json']);
     assert.strictEqual(meta.id, k.ref);
+    // v10 CRITICAL regression: Kaggle derives the public slug from the TITLE —
+    // title must resolve to exactly the metadata id slug or status polling 404s
+    const slugOf = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    assert.strictEqual(slugOf(meta.title), k.ref.split('/')[1], 'kernel title must slugify to the metadata id slug: ' + meta.title);
+    assert.strictEqual(meta.title, k.ref.split('/')[1], 'v10: title === slug exactly');
     assert.strictEqual(meta.enable_gpu, 'true');
     assert.strictEqual(meta.enable_internet, 'true');
     assert.strictEqual(meta.is_private, 'true');
@@ -213,6 +260,7 @@ t('scanFarmTasks: finds every farm surface (assets/layers/timeline/audio/farm)',
   const saved = { ...process.env };
   delete process.env.RK_KAGGLE_USERNAME; delete process.env.RK_KAGGLE_KEY;
   delete process.env.KAGGLE_USERNAME; delete process.env.KAGGLE_KEY;
+  process.env.RK_KAGGLE_JSON = '0'; // committed farm/kaggle.json would arm the farm — test the UNARMED path here
   try {
     plan = scanFarmTasks(JSON.parse(JSON.stringify(FIXTURE)));
     // hero asset + layer + kaggle timeline track + 2 farm.images entries = 5 image tasks
@@ -230,10 +278,27 @@ t('scanFarmTasks: finds every farm surface (assets/layers/timeline/audio/farm)',
     assert.ok(plan.image.some((x) => x.id === 'plainref'), 'second farm.images entry scanned');
     const tl = plan.targets.filter((x) => x.kind === 'timeline' && x.modality === 'image');
     assert.strictEqual(tl.length, 1, 'auto-gen track excluded without creds, kaggle-gen track included');
+  } finally { delete process.env.RK_KAGGLE_JSON; Object.assign(process.env, saved); }
+});
+
+t('scanFarmTasks: farm/kaggle.json in-repo auto-arms even auto-gen tracks (v10 default armed)', () => {
+  if (!readFarmCreds()) return; // no committed cred file in this checkout — skip
+  const saved = { ...process.env };
+  delete process.env.RK_KAGGLE_JSON;
+  delete process.env.RK_KAGGLE_USERNAME; delete process.env.RK_KAGGLE_KEY;
+  delete process.env.KAGGLE_USERNAME; delete process.env.KAGGLE_KEY;
+  delete process.env.RK_KAGGLE_API_TOKEN; delete process.env.KAGGLE_API_TOKEN;
+  try {
+    const p = scanFarmTasks(JSON.parse(JSON.stringify(FIXTURE)));
+    const tl = p.targets.filter((x) => x.kind === 'timeline' && x.modality === 'image');
+    assert.strictEqual(tl.length, 2, 'auto-gen track INCLUDED because farm/kaggle.json arms the farm');
   } finally { Object.assign(process.env, saved); }
 });
 
 t('applyFallbacks: every surface degrades to working keyless paths', () => {
+  const saved = { ...process.env };
+  process.env.RK_KAGGLE_JSON = '0'; // committed farm/kaggle.json arms the farm — test the keyless fallback path
+  try {
   const job = JSON.parse(JSON.stringify(FIXTURE));
   const p = scanFarmTasks(job);
   const applied = applyFallbacks(job, p, () => {});
@@ -262,6 +327,7 @@ t('applyFallbacks: every surface degrades to working keyless paths', () => {
   assert.ok(fh.url.includes('image.pollinations.ai'), 'registered asset must be a pollinations URL');
   assert.ok(job.timeline.tracks[4].src === 'plainref', 'plain-id timeline src unchanged');
   assert.ok(applied.length >= 8, 'fallbacks recorded: ' + applied.length);
+  } finally { delete process.env.RK_KAGGLE_JSON; Object.assign(process.env, saved); }
 });
 
 t('fallbacks: keyword maps + pollinations URL formats', () => {
@@ -323,9 +389,9 @@ t('runFarm: no farm syntax -> zero-cost fast path', async () => {
   assert.strictEqual(p.image.length + p.sfx.length + p.bgm.length + p.voice.length, 0);
 });
 
-t('shard sizes keep kernels light (image<=3, sfx<=4, bgm=1, voice<=3)', () => {
-  assert.strictEqual(SHARD_SIZE.image, 3);
-  assert.strictEqual(SHARD_SIZE.sfx, 4);
+t('shard sizes: v10 one notebook per modality (image<=6, sfx<=8, bgm=1, voice<=3)', () => {
+  assert.strictEqual(SHARD_SIZE.image, 6);
+  assert.strictEqual(SHARD_SIZE.sfx, 8);
   assert.strictEqual(SHARD_SIZE.bgm, 1);
   assert.strictEqual(SHARD_SIZE.voice, 3);
 });

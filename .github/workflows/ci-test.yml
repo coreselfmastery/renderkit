@@ -42,8 +42,8 @@ jobs:
             if (a !== b) throw new Error("engine/src/timeline.js !== docs/timeline.js");
             console.log("Syntax OK:", files.length, "files; timeline synced");
           '
-      - name: Run RenderKit v9 farm unit tests (notebooks, kaggle client, orchestrator)
+      - name: Run RenderKit v10 farm unit tests (token auth, notebooks, kaggle client, orchestrator)
         run: node farm/test-farm.js
-      - name: Run RenderKit v9 export stability & QA test suite
+      - name: Run RenderKit v10 export stability & QA test suite
         working-directory: engine
         run: npm test

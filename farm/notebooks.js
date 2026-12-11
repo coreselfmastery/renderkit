@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * notebooks.js — RenderKit v9 Farm notebook factories. (v9)
+ * notebooks.js — RenderKit v10 Farm notebook factories. (v10)
  *
  * "We don't want preset Kaggle notebooks" — every kernel below is GENERATED
  * from the job at render time: fresh .ipynb + kernel-metadata.json written into
@@ -44,7 +44,7 @@ function headerMd({ jobId, modality, title, models }) {
   return [
     '# RenderKit Farm — ' + title,
     '',
-    '**Auto-dispatched by RenderKit v9** (job `' + jobId + '`, modality: `' + modality + '`).',
+    '**Auto-dispatched by RenderKit v10** (job `' + jobId + '`, modality: `' + modality + '`).',
     'This notebook was generated programmatically — it is safe to delete or re-run.',
     '',
     'Models: ' + models.map((m) => '`' + m + '`').join(' · ') +
@@ -614,12 +614,19 @@ function buildVoiceNotebook({ jobId, tasks }) {
  * Package a factory result into a kaggle push dir: returns
  * { slug, ref, title, meta, files } — files maps filename -> content (string).
  * Kaggle requires metadata id to be "<username>/<slug>".
+ *
+ * v10 CRITICAL FIX (verified against live Kaggle 2026-12): Kaggle derives the
+ * public kernel slug from the TITLE, not the metadata id. When title-slug !=
+ * id-slug, `kaggle kernels status <id>` answers "Cannot access kernel"
+ * forever — v9 polled the wrong ref, every kernel "vanished after push" and all
+ * farm tasks silently fell back to keyless. Now title === slug (they slugify
+ * to themselves), so status/output calls resolve on the exact same ref.
  */
 function packageKernel({ jobId, modality, shard, tasks, notebook, username }) {
   const slugBase = require('./kaggle').buildSlug(jobId, modality, shard);
   const slug = (slugBase + '-' + taskHash(tasks)).slice(0, 50);
   const ref = String(username || 'renderkit') + '/' + slug;
-  const title = ('RenderKit Farm ' + modality.toUpperCase() + ' — ' + String(jobId)).slice(0, 60);
+  const title = slug; // v10: must resolve to exactly the id slug (see above)
   const meta = {
     id: ref,
     title,
@@ -646,7 +653,9 @@ function packageKernel({ jobId, modality, shard, tasks, notebook, username }) {
 
 const BUILDERS = { image: buildImageNotebook, sfx: buildSfxNotebook, bgm: buildBgmNotebook, voice: buildVoiceNotebook };
 
-/** Build + package a kernel for one shard of one modality. */
+/** Build + package a kernel for one shard of one modality.
+ * v10: one notebook per modality by default (image/sfx/bgm/voice -> up to 4
+ * separate notebooks per job — each pushed, run and polled in parallel). */
 function buildKernel({ jobId, modality, shard, tasks, username }) {
   const factory = BUILDERS[modality];
   if (!factory) throw new Error('unknown farm modality: ' + modality);

@@ -1,31 +1,41 @@
 'use strict';
 
 /**
- * progress.js — RenderKit v4 live render progress.
+ * progress.js — RenderKit v10 live render progress.
  *
  * run-job.js reports stage/percent through this module. The file lands in the
  * job's out dir; when the workflow provides RK_PROGRESS_REPO + GITHUB_TOKEN,
  * it is ALSO committed to progress/<id>.json in the repo via the Contents API,
  * so the GUI (or any agent polling the public repo) sees live progress.
  *
- * v4 throttling: 20 parallel runners used to fight over git push locks with
- * ~15 progress commits per job. Now the remote PUTs fire ONLY on:
- *   - stage changes (prepare/media/capture/compose/thumbs/done/failed)
- *   - capture MILESTONES: 25% / 50% / 75%
- * so a job makes ~6 commits instead of ~15, and a 20-runner sweep makes ~120
- * instead of ~300.
+ * v10 visibility upgrades ("we want to SEE the progress"):
+ *   - capture MILESTONES every 10% (10..90) instead of 25/50/75 — a 20-runner
+ *     sweep still makes a sane number of commits because remote PUTs are
+ *     throttled to one per 25s per job (stage changes always push immediately)
+ *   - 'farm' stage notes are pushed whenever the NOTE changes (kernel
+ *     push/poll/done/queue counts from the Kaggle farm), min 15s apart — you
+ *     watch each T4x2 notebook land, run and complete
+ *   - every state carries { stage, percent, note, framesDone, framesTotal,
+ *     minutesRendered, etaSec, seconds } so the GUI renders a real progress bar
+ *
+ * v4 throttling logic kept: 20 parallel runners used to fight over git push
+ * locks with ~15 progress commits per job; now a job makes ~6-10 commits.
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const API = 'https://api.github.com';
-const MILESTONES = [25, 50, 75];
+const MILESTONES = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+const CAPTURE_MIN_INTERVAL_MS = 25000;  // milestone PUTs, per job
+const FARM_MIN_INTERVAL_MS = 15000;     // farm note changes, per job
 
 function createProgress({ jobId, outDir, upload, log }) {
   // upload = { repo, runId, token } | null
   let lastSent = null;
+  let lastNote = null;
   let lastMilestone = -1;
+  let lastRemoteAt = 0;
   let sha = null;
   const filePath = path.join(outDir, 'progress.json');
 
@@ -57,32 +67,60 @@ function createProgress({ jobId, outDir, upload, log }) {
   }
 
   async function report(stage, extra) {
+    const started = createProgress._t0 || (createProgress._t0 = Date.now());
     const state = Object.assign({
       id: jobId,
-      stage,                     // prepare | media | capture | compose | thumbs | done | failed
+      stage,                     // prepare | farm | speech | media | capture | compose | qa | thumbs | publish | done | failed
       percent: 0,
       updatedAt: new Date().toISOString()
     }, extra || {});
+    // v10: live ETA on capture progress
+    if (state.framesDone && state.framesTotal) {
+      state.minutesRendered = Math.round((state.framesDone / (state.framesTotal || 1)) * 100) / 100;
+    }
+    const elapsed = (Date.now() - started) / 1000;
+    if (state.percent > 3 && elapsed > 5) {
+      state.etaSec = Math.max(0, Math.round(elapsed * (100 / Math.max(1, state.percent)) - elapsed));
+    }
+    state.seconds = Math.round(elapsed);
     try { fs.writeFileSync(filePath, JSON.stringify(state, null, 2)); } catch (e) {}
-    const force = ['done', 'failed', 'compose', 'thumbs', 'media', 'prepare'].indexOf(stage) >= 0;
     const pct = Number(state.percent) || 0;
-    if (force) {
+    const now = Date.now();
+    const forcedStages = ['done', 'failed', 'compose', 'thumbs', 'qa', 'publish', 'media', 'prepare', 'speech'];
+    if (forcedStages.indexOf(stage) >= 0) {
       lastSent = stage;
+      lastRemoteAt = now;
       await putRemote(state);
       if (upload) log('progress: ' + stage + ' ' + Math.round(pct) + '%');
+      return;
+    }
+    if (stage === 'farm') {
+      // v10: farm notes are stream-like — push whenever the note CHANGES
+      // (throttled to one per 15s so 20 parallel runners stay lock-friendly)
+      const note = String(state.note || '');
+      if (stage !== lastSent || (note && note !== lastNote && now - lastRemoteAt >= FARM_MIN_INTERVAL_MS)) {
+        lastSent = stage;
+        lastNote = note;
+        lastRemoteAt = now;
+        await putRemote(state);
+        if (upload) log('progress: farm — ' + note.slice(0, 90));
+      }
       return;
     }
     if (stage !== lastSent) {
       lastSent = stage;
+      lastNote = null;
       lastMilestone = -1;
+      lastRemoteAt = now;
       await putRemote(state);
       if (upload) log('progress: ' + stage + ' ' + Math.round(pct) + '%');
       return;
     }
-    // capture stage: milestone commits only (25 / 50 / 75)
+    // capture stage: milestone commits every 10% (v10), 25s throttled
     const ms = MILESTONES.find((m) => pct >= m && lastMilestone < m);
-    if (ms != null) {
+    if (ms != null && now - lastRemoteAt >= CAPTURE_MIN_INTERVAL_MS) {
       lastMilestone = ms;
+      lastRemoteAt = now;
       await putRemote(state);
       if (upload) log('progress: capture ' + Math.round(pct) + '% (milestone ' + ms + '%)');
     }

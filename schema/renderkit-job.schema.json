@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
   "title": "RenderKit Job (v9)",
-  "description": "One RenderKit v9 render job. AI Agents: do NOT install anything locally — submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
+  "description": "One RenderKit v10 render job. AI Agents: do NOT install anything locally — submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
   "type": "object",
   "required": [
     "id",

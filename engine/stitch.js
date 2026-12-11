@@ -57,7 +57,7 @@ async function main() {
   const dur = parseDuration(job.duration);
   const spec = outputSpec(job);
   const chunksDir = path.resolve(args.chunks || path.join(outDir, '..', job.id));
-  log('RenderKit v9 STITCH — job ' + job.id + ' (' + fmtDuration(dur) + ')');
+  log('RenderKit v10 STITCH — job ' + job.id + ' (' + fmtDuration(dur) + ')');
 
   // ---- collect chunk segments in order --------------------------------
   const chunks = [];
@@ -138,7 +138,7 @@ async function main() {
   fs.writeFileSync(path.join(outDir, job.id + '.manifest.json'), JSON.stringify({
     id: job.id,
     createdAt: new Date().toISOString(),
-    engine: 'RenderKit v9 (chunked stitch)',
+    engine: 'RenderKit v10 (chunked stitch)',
     chunks: chunks.length,
     qa: qa || undefined,
     output: {

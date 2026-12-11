@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * run-farm.js — RenderKit v9 Kaggle GPU Farm orchestrator. (v9)
+ * run-farm.js — RenderKit v10 Kaggle GPU Farm orchestrator. (v10)
  *
  * The bridge between a job JSON and a fleet of freshly GENERATED Kaggle T4 x2
  * kernels. Runs as a new engine stage BEFORE synth/speech/timeline prep:
@@ -31,12 +31,15 @@
 
 const fs = require('fs');
 const path = require('path');
-const { farmAvailable, ensureKaggle, kaggleConfig, buildSlug, kernelStatus, pushKernel, pullOutput, kernelUrl } = require('./kaggle');
+const { farmAvailable, ensureKaggle, kaggleConfig, resolveUsername, buildSlug, kernelStatus, pushKernel, pullOutput, kernelUrl } = require('./kaggle');
 const { buildKernel } = require('./notebooks');
 const { DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
 
 const POLL_INTERVAL_MS = 20000;
-const SHARD_SIZE = { image: 3, sfx: 4, bgm: 1, voice: 3 };
+// v10: one notebook per modality by default — image≤6 / sfx≤8 / bgm=1 / voice≤3
+// tasks per kernel, so a typical ai:+gen:+clone: job pushes exactly up to 4
+// separate Kaggle notebooks (image / sfx / bgm / voice), all running in parallel.
+const SHARD_SIZE = { image: 6, sfx: 8, bgm: 1, voice: 3 };
 const TIMEOUT_MINUTES = { image: 75, sfx: 60, bgm: 150, voice: 45 };
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -337,13 +340,13 @@ function applyFallbacks(job, plan, log) {
 /* ------------------------------------------------------------------ */
 
 /** Push a kernel dir, waiting out Kaggle concurrent-session limits. */
-async function pushWithSessionRetry(kdir, ref, timeoutMs, log) {
+async function pushWithSessionRetry(kdir, ref, timeoutMs, log, token) {
   const deadline = Date.now() + timeoutMs;
   let attempt = 0;
   for (;;) {
     attempt++;
     try {
-      return await pushKernel(kdir, { ref });
+      return await pushKernel(kdir, { ref, token });
     } catch (e) {
       const msg = String(e.message || e);
       if (/quota|exceed|limit|session|concurrent/i.test(msg) && Date.now() < deadline && attempt < 40) {
@@ -356,38 +359,44 @@ async function pushWithSessionRetry(kdir, ref, timeoutMs, log) {
   }
 }
 
-/** Ensure the kernel exists (push if missing), then poll to completion. */
+/** Ensure the kernel exists (push if missing), then poll to completion.
+ * v10: after every push, reconcile the ref with the /code/<owner>/<slug> URL
+ * Kaggle returned (title-slug vs metadata-id safety net) and poll the REAL ref. */
 async function runKernel(k, log) {
   const t0 = Date.now();
-  let st = await kernelStatus(k.ref).catch(() => ({ status: 'notfound' }));
+  const kOpts = k.token ? { token: k.token } : {};
+  let ref = k.ref;
+  let st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
   if (st.status === 'notfound') {
     // chunk-dedup grace: another worker of the same job may be pushing it right now
     await sleep(12000);
-    st = await kernelStatus(k.ref).catch(() => ({ status: 'notfound' }));
+    st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
   }
   let pushed = false;
   let retried = false;
   const deadline = Date.now() + k.timeoutMs;
   while (Date.now() < deadline) {
     if (st.status === 'complete') {
-      const files = await pullOutput(k.ref, k.outDir);
-      return { ok: true, files, seconds: Math.round((Date.now() - t0) / 1000), pushed, ref: k.ref };
+      const files = await pullOutput(ref, k.outDir, kOpts);
+      return { ok: true, files, seconds: Math.round((Date.now() - t0) / 1000), pushed, ref };
     }
     if (st.status === 'error' || st.status === 'cancel') {
-      if (retried) return { ok: false, error: 'kernel ' + st.status + ' (after retry)', ref: k.ref };
+      if (retried) return { ok: false, error: 'kernel ' + st.status + ' (after retry)', ref };
       retried = true;
-      log('farm: kernel ' + k.ref + ' ' + st.status + ' — re-pushing once (fresh version)');
-      await pushWithSessionRetry(k.dir, k.ref, deadline - Date.now(), log);
+      log('farm: kernel ' + ref + ' ' + st.status + ' — re-pushing once (fresh version)');
+      const push2 = await pushWithSessionRetry(k.dir, ref, deadline - Date.now(), log, k.token);
+      if (push2 && push2.actualRef && push2.actualRef !== ref) { ref = push2.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
     } else if (st.status === 'notfound') {
-      if (pushed) return { ok: false, error: 'kernel vanished after push', ref: k.ref };
-      await pushWithSessionRetry(k.dir, k.ref, Math.min(deadline - Date.now(), 20 * 60000), log);
+      if (pushed) return { ok: false, error: 'kernel vanished after push', ref };
+      const push1 = await pushWithSessionRetry(k.dir, ref, Math.min(deadline - Date.now(), 20 * 60000), log, k.token);
+      if (push1 && push1.actualRef && push1.actualRef !== ref) { ref = push1.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
     }
     await sleep(POLL_INTERVAL_MS);
-    st = await kernelStatus(k.ref).catch(() => ({ status: 'running' }));
+    st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'running' }));
   }
-  return { ok: false, error: 'timeout after ' + Math.round(k.timeoutMs / 60000) + ' min', ref: k.ref };
+  return { ok: false, error: 'timeout after ' + Math.round(k.timeoutMs / 60000) + ' min', ref };
 }
 
 /** Map successful kernel outputs back into the job (targets, farm: refs,
@@ -476,22 +485,39 @@ async function runFarm(opts) {
 
   const creds = kaggleConfig();
   if (!creds) {
-    log('farm: no Kaggle credentials (set KAGGLE_USERNAME + KAGGLE_KEY secrets, farm/kaggle.json, or ~/.kaggle/kaggle.json) — using keyless fallbacks for ' +
+    log('farm: no Kaggle credentials (set KAGGLE_API_TOKEN / KAGGLE_USERNAME + KAGGLE_KEY env or secrets, or farm/kaggle.json) — using keyless fallbacks for ' +
       (plan.image.length + plan.sfx.length + plan.bgm.length + plan.voice.length) + ' task(s)');
     const fb = applyFallbacks(job, plan, log);
     return { ran: false, reason: 'no credentials', fallbacks: fb };
   }
 
+  // v10: token-only credentials (KGAT_) — resolve the account username once
+  // (kernel refs need <username>/<slug>). Falls back to keyless when the CLI
+  // can't tell us who we are.
+  if (!creds.username && creds.token) {
+    log('farm: KAGGLE_API_TOKEN detected — resolving account username via kaggle CLI…');
+    const uname = await resolveUsername(creds);
+    if (!uname) {
+      log('farm: could not resolve the Kaggle username for the API token — using keyless fallbacks');
+      const fb = applyFallbacks(job, plan, log);
+      return { ran: false, reason: 'username unresolvable', fallbacks: fb };
+    }
+    creds.username = uname;
+  }
+
+  const credNote = creds.token ? ('API token ' + String(creds.token).slice(0, 10) + '…') : creds.username;
   log('farm: Kaggle GPU Farm armed (' + creds.username + ', creds via ' + creds.source + ') — ' +
     plan.image.length + ' image / ' + plan.sfx.length + ' sfx / ' + plan.bgm.length + ' bgm / ' + plan.voice.length + ' voice task(s)');
+  report('Kaggle farm armed: ' + credNote);
   if (!(await ensureKaggle(log))) {
     const fb = applyFallbacks(job, plan, log);
     return { ran: false, reason: 'kaggle CLI unavailable', fallbacks: fb };
   }
 
-  // ---- build kernels (one per modality shard) -------------------------
+  // ---- build kernels (v10: one per modality -> up to 4 separate ----------
+  // notebooks per job, image/sfx/bgm/voice, pushed in parallel) ------------
   const farmCfg = job.farm || {};
-  const parallel = Math.max(1, Math.min(16, Number(farmCfg.parallel) || 3));
+  const parallel = Math.max(1, Math.min(16, Number(farmCfg.parallel) || 4));
   const timeoutOverride = Number(farmCfg.timeoutMinutes);
   const farmRoot = path.join(tmpDir, 'farm');
   fs.mkdirSync(farmRoot, { recursive: true });
@@ -510,14 +536,15 @@ async function runFarm(opts) {
       kernels.push({
         kernel, dir, modality, shard: i, tasks: tasks_shard,
         ref: kernel.ref,
+        token: creds.token || null,
         outDir: path.join(farmRoot, 'out-' + kernel.slug),
         timeoutMs: (Number.isFinite(timeoutOverride) ? Math.max(5, timeoutOverride) : TIMEOUT_MINUTES[modality]) * 60000
       });
     });
   }
-  log('farm: ' + kernels.length + ' kernel(s) queued — ' + parallel + ' concurrent Kaggle sessions max, shards: image≤' +
+  log('farm: ' + kernels.length + ' notebook(s) queued (one per modality — up to 4 separate Kaggle notebooks) — ' + parallel + ' concurrent sessions max, shards: image≤' +
     SHARD_SIZE.image + ' sfx≤' + SHARD_SIZE.sfx + ' bgm≤' + SHARD_SIZE.bgm + ' voice≤' + SHARD_SIZE.voice);
-  report('pushing ' + kernels.length + ' Kaggle T4x2 kernel(s)');
+  report('pushing ' + kernels.length + ' separate Kaggle notebook(s) — T4 x2');
 
   // ---- parallel pool ---------------------------------------------------
   const results = [];
@@ -532,7 +559,7 @@ async function runFarm(opts) {
         active.add(k);
         report('Kaggle kernels: ' + done + ' done, ' + active.size + ' running, ' + queue.length + ' queued');
         runKernel(k, log)
-          .then((r) => { results.push(Object.assign({ modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(k.ref) }, r)); })
+          .then((r) => { results.push(Object.assign({ modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(r.ref || k.ref) }, r)); })
           .catch((e) => { results.push({ ok: false, modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(k.ref), error: String(e && e.message || e).slice(0, 300) }); })
           .finally(() => {
             active.delete(k); done++;

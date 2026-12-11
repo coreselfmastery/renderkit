@@ -1,4 +1,4 @@
-/* RenderKit v9 — AI-Agent-First Zero-Sandbox-Install + Kokoro/WhisperX/Silero Studio (vanilla JS, no dependencies)
+/* RenderKit v10 — AI-Agent-First Zero-Sandbox-Install + Kokoro/WhisperX/Silero Studio (vanilla JS, no dependencies)
  * v3: timeline JSON jobs, synth SFX names, stock+AI asset panel, live render
  * progress (progress/*.json), public release downloads, agentic console with
  * local commands + rkaction protocol. Keyless everything.
@@ -1002,7 +1002,7 @@ async function refreshProgressTable() {
   if (!tb) return;
   try {
     const list = await api(repoPath() + '/contents/progress?per_page=100');
-    if (!Array.isArray(list) || !list.length) { tb.innerHTML = '<tr><td colspan="6" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
+    if (!Array.isArray(list) || !list.length) { tb.innerHTML = '<tr><td colspan="8" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
     const rows = [];
     for (const f of list.filter((x) => x.name.endsWith('.json')).slice(0, 25)) {
       try {
@@ -1011,17 +1011,21 @@ async function refreshProgressTable() {
         const pct = Math.round(Number(p.percent) || 0);
         const stage = String(p.stage || '?');
         const stageCls = stage === 'done' ? 'ok' : stage === 'failed' ? 'bad' : 'run';
+        const eta = Number(p.etaSec);
+        const farmNote = stage === 'farm' && p.note ? (' · <b style="color:#62f0c6">' + esc(String(p.note).slice(0, 80)) + '</b>') : '';
         rows.push('<tr><td class="mono">' + esc(p.id || f.name.replace(/\.json$/, '')) + '</td>' +
           '<td><span class="badge ' + (stage === 'done' ? 'success' : stage === 'failed' ? 'failure' : 'running') + '"><span class="b-led"></span>' + esc(stage) + '</span></td>' +
           '<td style="min-width:110px"><div class="pbar"><div class="pfill ' + stageCls + '" style="width:' + pct + '%"></div><span class="ptxt">' + pct + '%</span></div></td>' +
           '<td class="mono">' + (p.framesDone != null ? p.framesDone + '/' + (p.framesTotal || '?') : '—') + '</td>' +
           '<td class="mono">' + (p.minutesRendered != null ? p.minutesRendered + 'm' : '—') + '</td>' +
+          '<td class="mono">' + (isFinite(eta) && eta > 0 && stage !== 'done' ? '≤' + (eta > 90 ? Math.round(eta / 60) + 'm' : eta + 's') : '—') + '</td>' +
+          '<td class="hint" style="max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (p.note ? esc(String(p.note).slice(0, 90)) : '—') + farmNote + '</td>' +
           '<td class="hint">' + esc(fmtDate(p.updatedAt)) + (p.download ? ' · <a href="' + esc(p.download) + '" download>⬇</a>' : '') + '</td></tr>');
       } catch (e) { /* skip unreadable */ }
     }
-    tb.innerHTML = rows.join('') || '<tr><td colspan="6" class="hint">no active renders</td></tr>';
+    tb.innerHTML = rows.join('') || '<tr><td colspan="8" class="hint">no active renders</td></tr>';
   } catch (e) {
-    tb.innerHTML = '<tr><td colspan="6" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
+    tb.innerHTML = '<tr><td colspan="8" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
   }
 }
 
@@ -1474,7 +1478,7 @@ async function handleCommand(cmdline) {
       }
       const job = localBuilder(arg || cmdline);
       fillForm(job);
-      return 'drafted a complete **timeline job** from your description and loaded it into the form. Check the preview, adjust anything, then `/submit`.\n\n- aspect: ' + job.output.aspect + ' · duration: ' + job.duration + 's\n- tracks: ' + (job.timeline.tracks || []).length + ' · sfx: ' + (job.timeline.tracks || []).filter((t) => t.type === 'audio').length + ' · bgm: ' + ((job.timeline.tracks || []).some((t) => t.type === 'bgm') ? 'yes' : 'no');
+      return 'drafted a complete **timeline job** from your description and loaded it into the form. Check the preview, adjust anything, then `/submit`.\n\n- aspect: ' + job.output.aspect + ' · duration: ' + job.duration + 's (v10: full-length by default — scene tracks cover every second)\n- chapters: ' + (job.timeline.tracks || []).filter((t) => t.type === 'image').length + ' · tracks: ' + (job.timeline.tracks || []).length + ' · sfx: ' + (job.timeline.tracks || []).filter((t) => t.type === 'audio').length + ' · bgm: ' + ((job.timeline.tracks || []).some((t) => t.type === 'bgm') ? 'yes' : 'no') + (job.engine && job.engine.chunked ? ' · chunked x' + job.engine.chunked : '');
     }
     case '/design': { // v7 — graphics: thumbnail/banner/logo/carousel/post/story
       if (!window.RK_DESIGN_APPLY) return 'design.js not loaded';
@@ -1503,19 +1507,87 @@ async function handleCommand(cmdline) {
   }
 }
 
-/* local builder: description -> complete timeline job (deterministic heuristics) */
+/* local builder: description -> complete timeline job (deterministic heuristics)
+ * v10 FIX: agents used to build 10-30s videos (duration regex only matched
+ * "N s|sec", capped at 60, ignored "1 min"/"1:30"/"2 minutes"; and a single
+ * 6s image track covered almost nothing). Now: full duration grammar
+ * (min/sec/clock/1m30s/hour), default FULL 1-MINUTE video, cap 10 min with
+ * auto chunk fan-out >= 4 min, and chaptered image tracks covering the WHOLE
+ * timeline (one scene per ~6s with its own search query). */
+function parseAgentDuration(desc, fallback) {
+  const d = String(desc || '').toLowerCase().replace(/,/g, ' ');
+  // "1:30" / "2:05" / "1:30:00" clock spellings
+  const clock = /(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?/.exec(d);
+  if (clock) {
+    const a = +clock[1], b = +clock[2], c = clock[3] != null ? +clock[3] : null;
+    return c != null ? a * 3600 + b * 60 + c : a * 60 + b;
+  }
+  // "1h 5m", "2 hours", "90 seconds", "1 min", "45 secs", "1m30s", "half a minute"
+  if (/half a minute|half-minute/.test(d)) return 30;
+  let total = 0, matched = false;
+  const re = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)(?![a-z])/g;
+  let m;
+  while ((m = re.exec(d))) {
+    const n = parseFloat(m[1]);
+    const u = m[2].toLowerCase();
+    total += n * (u[0] === 'h' ? 3600 : u[0] === 'm' ? 60 : 1);
+    matched = true;
+  }
+  if (matched) return total;
+  if (/\b(one|a single|full)\s+minute\b/.test(d) || /\b1\s*minute\b/.test(d)) return 60;
+  return fallback;
+}
 function localBuilder(desc) {
   const d = String(desc || '').toLowerCase();
   const vertical = /(vertical|reel|short|tiktok|9:16)/.test(d);
   const fast = !(d.includes('slow') || /(lofi|chill|calm)/.test(d));
-  const durMatch = /(\d+(?:\.\d+)?)\s*(s|sec|seconds)\b/.exec(d);
-  const dur = durMatch ? Math.min(60, Math.max(4, Number(durMatch[1]))) : 10;
-  const topic = (desc || 'the story').replace(/\b(a|an|the)\b/gi, '').replace(/\b(fast|quick|vertical|reel|short)\b/gi, '').trim() || 'money';
+  // v10: full duration grammar; agents default to a FULL 1-minute video
+  const durRaw = parseAgentDuration(desc, 60);
+  const dur = Math.min(600, Math.max(4, Math.round(durRaw * 10) / 10));
+  const topic = (desc || 'the story').replace(/\b(a|an|the)\b/gi, '').replace(/\b(fast|quick|vertical|reel|short|minute|minutes|seconds?|long|video)\b/gi, '').replace(/\d+[:msh]?\d*\s*(min|sec|hour)?s?\b/gi, '').trim() || 'money';
   // v7: brand kit drives the local builder's fonts + colors when active
   const BR = (window.RKBrand && RKBrand.get()) || null;
   const headingFont = (BR && BR.fonts && BR.fonts.heading) || 'Archivo Black';
   const accentColor = (BR && BR.colors && BR.colors.accent) || '#7df9ff';
   const primaryColor = (BR && BR.colors && BR.colors.primary) || '#7c5cff';
+  // v10: chaptered scenes covering the WHOLE duration (~6s each, varied stock)
+  const chapterLen = Math.max(4, Math.min(8, Math.round(dur / Math.max(4, Math.ceil(dur / 6)))));
+  const nChapters = Math.max(1, Math.ceil(dur / chapterLen));
+  const looks = ['cinematic', 'aerial', 'macro detail', 'neon lit', 'moody', 'golden hour', 'rain', 'night sky', 'skyline', 'close-up dramatic'];
+  const imgTracks = [];
+  for (let c = 0; c < nChapters; c++) {
+    imgTracks.push({
+      type: 'image',
+      search: { query: (topic.slice(0, 50) + ' ' + looks[c % looks.length]).slice(0, 60), source: 'openverse', pick: c % 3 },
+      start: c * chapterLen, end: Math.min(dur, (c + 1) * chapterLen),
+      z: -30, w: 1, fit: 'cover', kenburns: true
+    });
+  }
+  const chapterTexts = [
+    topic.toUpperCase().slice(0, 60),
+    'what nobody tells you',
+    'the real numbers',
+    'watch this part',
+    'here is the twist',
+    'this changes everything',
+    'save this',
+    'the final shift'
+  ];
+  const textTracks = [];
+  for (let c = 0; c < nChapters; c++) {
+    const t = chapterTexts[c % chapterTexts.length];
+    textTracks.push({
+      type: 'text', text: t, start: c * chapterLen + 0.2, end: Math.min(dur, (c + 1) * chapterLen) - 0.15,
+      kinetic: c % 2 === 0 ? 'popWords' : 'focus', stagger: fast ? 0.06 : 0.1,
+      style: { size: vertical ? 7 : 9, color: c === 0 ? '#fff' : accentColor, family: headingFont, y: 0.4 }
+    });
+  }
+  const voScript = ('This is ' + topic + '. ' +
+    (fast ? 'Stay with me to the end, because the last part flips everything you thought you knew. ' : 'Take a slow look at this, because the details matter more than the headline. ') +
+    'Every chapter you are seeing was generated and rendered in the cloud. ' +
+    'The numbers keep climbing, and the trend is not slowing down. ' +
+    'Save this, share it, and follow for the full series.'
+  ).slice(0, 900);
   const tl = {
     background: (BR && BR.colors && BR.colors.bg) || '#05060a',
     fonts: [{ family: headingFont, gfont: true }],
@@ -1523,33 +1595,40 @@ function localBuilder(desc) {
     parallax: fast ? 1.3 : 1,
     fx: { grain: 0.05, vignette: 0.45, letterbox: vertical ? 0 : 0.05 },
     tracks: [
-      { type: 'image', search: { query: topic.slice(0, 60), source: 'openverse', pick: 0 }, start: 0, end: Math.min(dur, 6), z: -30, w: 1, fit: 'cover', kenburns: true },
-      { type: 'text', text: topic.toUpperCase().slice(0, 60), start: 0.3, end: dur * 0.45, kinetic: 'popWords', stagger: fast ? 0.06 : 0.1, style: { size: vertical ? 7 : 9, color: '#fff', family: headingFont, y: 0.4 } },
-      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: dur * 0.7, prefix: '$', style: { size: vertical ? 10 : 12, color: accentColor, y: 0.63 } },
-      { type: 'text', text: 'watch till the end', start: dur * 0.55, end: dur - 0.2, kinetic: 'focus', stagger: 0.25, style: { size: 6, color: '#ffd54a', family: headingFont, y: 0.5 } },
-      { type: 'shape', shape: 'underline', start: 0.5, end: dur * 0.45, style: { color: primaryColor, x: 0.5, y: 0.52, w: 0.4 } },
+      ...imgTracks,
+      ...textTracks,
+      { type: 'counter', from: 0, to: 1000000, start: 0.5, end: Math.min(dur * 0.7, 20), prefix: '$', style: { size: vertical ? 10 : 12, color: accentColor, y: 0.63 } },
+      { type: 'shape', shape: 'underline', start: 0.5, end: Math.min(dur * 0.45, 8), style: { color: primaryColor, x: 0.5, y: 0.52, w: 0.4 } },
       { type: 'audio', src: 'sfx:impact', at: 0.05, volume: 0.9 },
       ...(fast ? [{ type: 'audio', src: 'sfx:whoosh', at: dur * 0.25, volume: 0.7 }, { type: 'audio', src: 'sfx:zap', at: dur * 0.5, volume: 0.6 }] : []),
-      { type: 'vo', src: 'kokoro:af_heart:' + topic.slice(0, 140), start: 0.15, volume: 1 },
+      { type: 'vo', src: 'kokoro:af_heart:' + voScript, start: 0.15, volume: 1 },
       { type: 'bgm', src: fast ? 'bgm:dark' : 'bgm:lofi', start: 0, volume: 0.28 },
       { type: 'audio', src: 'sfx:boom', at: Math.max(0.1, dur - 0.5), volume: 0.8 }
     ],
-    transitions: [{ at: dur * 0.5, type: 'ink', dur: 0.5 }]
+    transitions: [{ at: chapterLen, type: 'ink', dur: 0.5 }].concat(
+      Array.from({ length: Math.max(0, nChapters - 1) }, (_, i) => ({ at: (i + 1) * chapterLen, type: i % 2 ? 'whip' : 'ink', dur: 0.4 }))
+    )
   };
   const caps = [{ start: 0.3, end: Math.min(dur * 0.4, 3), text: topic.slice(0, 60) }];
-  return {
+  const job = {
     id: uid(), createdAt: new Date().toISOString(),
     notes: 'agent build: ' + topic.slice(0, 40) + ((BR && RKBrand.hasBrand && RKBrand.hasBrand()) ? ' · brand kit' : ''),
     output: { aspect: vertical ? '9:16' : '16:9', resolution: '1080p', fps: 30, format: 'mp4', thumbnails: { count: 4, style: 'bold', title: topic.toUpperCase().slice(0, 30) } },
     duration: dur,
     timeline: tl,
     speech: { align: true, vad: true, autoCaptions: true, captionStyle: 'hormozi-pop' },
-    captions: caps
+    captions: caps,
+    audio: { autoSfx: { src: 'sfx:tick', per: 'word', volume: 0.35 }, duck: { enabled: true } }
   };
+  // v10: long-form >= 4 min -> automatic chunked fan-out (parallel runners)
+  if (dur >= 240) job.engine = Object.assign(job.engine || {}, { chunked: Math.min(10, Math.max(2, Math.ceil(dur / 120))) });
+  return job;
 }
 
 const RK_SYSTEM_PROMPT =
-  'You are RenderKit Agent v9 — AI Agents: DO NOT install anything on your sandbox; drive live RenderKit Pages, Schema, Kokoro TTS (54+ voices), WhisperX, faster-whisper, Silero VAD & GitHub parallel render farm directly via queue/<id>.json.\n' +
+  'You are RenderKit Agent v10 — AI Agents: DO NOT install anything on your sandbox; drive live RenderKit Pages, Schema, Kokoro TTS (54+ voices), WhisperX, faster-whisper, Silero VAD, the armed Kaggle T4x2 GPU farm (ai:/gen:/clone: sources) and the GitHub parallel render farm directly via queue/<id>.json.\n' +
+  'V10 VIDEO LENGTH RULE (CRITICAL): build FULL-LENGTH videos by default — a normal ask means a complete 60-second (or longer) video with scene coverage for EVERY second, NOT a 20-30s clip. Parse any duration spelling ("1 min", "2 minutes", "1:30", "90 seconds", "3m30s") and set job.duration accordingly; 4h max; >= 4 minutes auto-chunks across parallel runners (engine.chunked). Cover the whole timeline with image/scene tracks — never leave dead air after the first 6 seconds.\n' +
+  'V10 KAGGLE GPU FARM (armed in-repo, zero setup): sources "ai:<prompt>" (Z-Image-Turbo images), "gen:<prompt>" (MMAudio SFX / ACE-Step v1.5 music), "clone:<text>@<ref-audio-url>" (ZONOS3-Mini voice clones) render on auto-pushed Kaggle T4 x2 notebooks — one notebook per modality (up to 4 separate notebooks per job), pushed and polled in parallel; outputs map back into the video automatically. If Kaggle is unavailable everything falls back to keyless paths — jobs ALWAYS render.\n' +
   'V9 SPEECH AI: audio.vo[].src & timeline vo tracks accept "kokoro:<voice_id>[@speed]:<text>" (54+ voices across 9 languages + blends like "kokoro:af_heart:0.6+am_michael:0.4@1.1:Hello!") and keyless "tts:<text>". Add top-level "speech": { align: true (WhisperX wav2vec2 word timestamps -> words[]), vad: true (Silero VAD speechSegments/silences), vadCut: true (auto-jumpcut silence trim), transcribe: true (faster-whisper CPU int8), model: "base|small", captionStyle: "hormozi-pop|karaoke-fill|highlight-pill|blur-reveal|typewriter", autoCaptions: true }. Any video/html scene reads window.renderkit.audio.speechSegments, rk.isSpeaking(t), rk.activeWord(t), rk.words().\n' +
   'RENDER FACTS: jobs render via GitHub Actions (preset key embedded, zero setup); every finished render gets a PUBLIC release download URL; live progress lands in progress/<id>.json; the gallery has 4 view modes (shelves/thumbs/carousel/banner) with real designed thumbnails.\n' +
   'GRAPHIC JOBS (v7): for thumbnails, banners, logos, carousels, single/Instagram posts, stories, X headers — set output.kind: "graphic" (custom width/height for the exact canvas, format "png"|"jpg", transparent true for alpha logos), graphic.slides N for carousels, duration = slides * 0.5, and "html": one complete STATIC design document (no entrance animations — captured as stills at times). For multi-slide carousels mark each slide div with data-slide="0..N-1" (the engine switches them on the virtual clock). Graphic sizes: thumbnail 1280x720 · banner 1920x640 · logo 1024x1024 (or 512x512) · IG post 1080x1080 · portrait 1080x1350 · story 1080x1920 · X header 1500x500.\n' +
@@ -2051,7 +2130,7 @@ chatPush('assistant', HELP_TEXT.split('\n').slice(0, 4).join('\n') + '\n(full li
 const btnAgentCopy = document.getElementById('btnCopyAgentPrompt');
 if (btnAgentCopy) btnAgentCopy.addEventListener('click', () => {
   copy(
-    'RENDERKIT v9 — AI AGENT ZERO-INSTALL BRIEF:\n' +
+    'RENDERKIT v10 — AI AGENT ZERO-INSTALL BRIEF:\n' +
     'DO NOT install or download anything on your local sandbox. Use live RenderKit Pages directly:\n' +
     '- Live Studio: https://' + settings.owner + '.github.io/' + settings.repo + '/\n' +
     '- Agent Spec: https://' + settings.owner + '.github.io/' + settings.repo + '/agent.html\n' +
