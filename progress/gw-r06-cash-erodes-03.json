@@ -1,10 +1,9 @@
 {
   "id": "gw-r06-cash-erodes-03",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T13:18:34.508Z",
-  "framesTotal": 1080,
-  "note": "Chromium frame capture",
-  "etaSec": 166,
-  "seconds": 29
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T13:18:37.284Z",
+  "note": "preflight: page errors — SyntaxError: missing ) after argument list",
+  "etaSec": 0,
+  "seconds": 32
 }
