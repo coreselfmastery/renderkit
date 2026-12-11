@@ -1,0 +1,1709 @@
+{
+  "id": "gw-r03-bretton-60s-02",
+  "createdAt": "2026-12-11T11:16:05.704Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "BRETTON WOODS IN 45S"
+    }
+  },
+  "duration": 45,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "Here's the entire post-war money system in under a minute. 1944 — 44 nations meet at Bretton Woods. The rules — every major currency is pegged to the dollar. The dollar is pegged to gold. Thirty-five dollars an ounce. And only foreign governments can swap dollars for gold — a gold window at the Treasury. Why did everyone agree? America held about three-quarters of the world's official gold. The dollar was as good as gold — because it literally was exchangeable for it. Keep that phrase. In the next reel, you'll see exactly how it died.",
+  "notes": "Ledger R3 — Bretton Woods in 45s · THE LEDGER (v2 — lifted layout + valid sfx)",
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/kokoro-kokoro-am-michael-here-s-the-entire-post-war-mon-0.wav",
+        "start": 0.8,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "am_michael",
+        "__script": "Here's the entire post-war money system in under a minute. 1944 — 44 nations meet at Bretton Woods. The rules — every major currency is pegged to the dollar. The dollar is pegged to gold. Thirty-five dollars an ounce. And only foreign governments can swap dollars for gold — a gold window at the Treasury. Why did everyone agree? America held about three-quarters of the world's official gold. The dollar was as good as gold — because it literally was exchangeable for it. Keep that phrase. In the next reel, you'll see exactly how it died.",
+        "__speechLang": "en",
+        "__duration": 38.232
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-impact.wav",
+        "at": 0.15,
+        "volume": 0.8,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-coin.wav",
+        "at": 6.5,
+        "volume": 0.55,
+        "__synth": "coin"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-ding.wav",
+        "at": 9,
+        "volume": 0.5,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-whoosh.wav",
+        "at": 14,
+        "volume": 0.55,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-riser.wav",
+        "at": 16.5,
+        "volume": 0.4,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-sparkle.wav",
+        "at": 20.5,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-ding.wav",
+        "at": 26,
+        "volume": 0.55,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-whoosh.wav",
+        "at": 33,
+        "volume": 0.5,
+        "__synth": "whoosh"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/gw-r03-bretton-60s-02/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-r03-bretton-60s-02.json",
+  "words": [
+    {
+      "word": "Here's",
+      "start": 0.8,
+      "end": 1.101,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.141,
+      "end": 1.281,
+      "score": 0.571,
+      "emphasis": false
+    },
+    {
+      "word": "entire",
+      "start": 1.341,
+      "end": 1.823,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "post-war",
+      "start": 1.923,
+      "end": 2.505,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "money",
+      "start": 2.605,
+      "end": 2.865,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "system",
+      "start": 2.946,
+      "end": 3.347,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 3.507,
+      "end": 3.567,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "under",
+      "start": 3.688,
+      "end": 3.888,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 3.948,
+      "end": 3.988,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "minute.",
+      "start": 4.009,
+      "end": 4.289,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "1944",
+      "start": 4.911,
+      "end": 5.011,
+      "score": 0.728,
+      "emphasis": true
+    },
+    {
+      "word": "—",
+      "start": 5.031,
+      "end": 5.212,
+      "score": 0.226,
+      "emphasis": false
+    },
+    {
+      "word": "44",
+      "start": 5.232,
+      "end": 6.756,
+      "score": 0.733,
+      "emphasis": true
+    },
+    {
+      "word": "nations",
+      "start": 7.137,
+      "end": 7.598,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "meet",
+      "start": 7.698,
+      "end": 7.899,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 7.959,
+      "end": 7.999,
+      "score": 0.922,
+      "emphasis": false
+    },
+    {
+      "word": "Bretton",
+      "start": 8.099,
+      "end": 8.44,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "Woods.",
+      "start": 8.48,
+      "end": 8.861,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 9.443,
+      "end": 9.523,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "rules",
+      "start": 9.603,
+      "end": 10.004,
+      "score": 0.711,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 10.025,
+      "end": 10.065,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 10.506,
+      "end": 10.706,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "major",
+      "start": 10.787,
+      "end": 11.148,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "currency",
+      "start": 11.228,
+      "end": 11.729,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 11.809,
+      "end": 11.889,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "pegged",
+      "start": 11.97,
+      "end": 12.27,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 12.311,
+      "end": 12.411,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.451,
+      "end": 12.511,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "dollar.",
+      "start": 12.551,
+      "end": 12.932,
+      "score": 0.957,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 13.454,
+      "end": 13.534,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "dollar",
+      "start": 13.594,
+      "end": 13.955,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.055,
+      "end": 14.115,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "pegged",
+      "start": 14.216,
+      "end": 14.537,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 14.577,
+      "end": 14.677,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "gold.",
+      "start": 14.757,
+      "end": 15.138,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "Thirty-five",
+      "start": 15.66,
+      "end": 15.88,
+      "score": 0.091,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 15.9,
+      "end": 16.041,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 16.061,
+      "end": 16.101,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "ounce.",
+      "start": 16.121,
+      "end": 16.241,
+      "score": 0.176,
+      "emphasis": false
+    },
+    {
+      "word": "And",
+      "start": 16.221,
+      "end": 16.341,
+      "score": 0.469,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 16.542,
+      "end": 18.287,
+      "score": 0.654,
+      "emphasis": true
+    },
+    {
+      "word": "foreign",
+      "start": 18.427,
+      "end": 18.808,
+      "score": 0.669,
+      "emphasis": false
+    },
+    {
+      "word": "governments",
+      "start": 18.869,
+      "end": 19.33,
+      "score": 0.789,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 19.39,
+      "end": 19.531,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "swap",
+      "start": 19.591,
+      "end": 19.932,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 20.032,
+      "end": 20.433,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 20.493,
+      "end": 20.614,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 20.694,
+      "end": 21.075,
+      "score": 0.704,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 21.095,
+      "end": 21.135,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 21.476,
+      "end": 21.516,
+      "score": 0.567,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 21.577,
+      "end": 21.897,
+      "score": 0.641,
+      "emphasis": false
+    },
+    {
+      "word": "window",
+      "start": 21.998,
+      "end": 22.379,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 22.439,
+      "end": 22.499,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 22.519,
+      "end": 22.599,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "Treasury.",
+      "start": 22.68,
+      "end": 23.181,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "Why",
+      "start": 23.763,
+      "end": 23.923,
+      "score": 0.996,
+      "emphasis": true
+    },
+    {
+      "word": "did",
+      "start": 23.963,
+      "end": 24.084,
+      "score": 0.971,
+      "emphasis": false
+    },
+    {
+      "word": "everyone",
+      "start": 24.224,
+      "end": 24.565,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "agree?",
+      "start": 24.605,
+      "end": 24.986,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "America",
+      "start": 25.006,
+      "end": 26.15,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "held",
+      "start": 26.23,
+      "end": 26.471,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 26.531,
+      "end": 26.751,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "three-quarters",
+      "start": 26.892,
+      "end": 27.574,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 27.654,
+      "end": 27.694,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 27.734,
+      "end": 27.815,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "world's",
+      "start": 27.875,
+      "end": 28.196,
+      "score": 0.598,
+      "emphasis": false
+    },
+    {
+      "word": "official",
+      "start": 28.276,
+      "end": 28.557,
+      "score": 0.354,
+      "emphasis": false
+    },
+    {
+      "word": "gold.",
+      "start": 28.577,
+      "end": 28.677,
+      "score": 0.385,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 28.657,
+      "end": 29.801,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "dollar",
+      "start": 29.861,
+      "end": 30.242,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 30.303,
+      "end": 30.423,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "as",
+      "start": 30.503,
+      "end": 30.563,
+      "score": 0.25,
+      "emphasis": false
+    },
+    {
+      "word": "good",
+      "start": 30.604,
+      "end": 30.824,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "as",
+      "start": 30.885,
+      "end": 30.945,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "gold",
+      "start": 30.985,
+      "end": 31.426,
+      "score": 0.73,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 31.446,
+      "end": 31.486,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "because",
+      "start": 31.627,
+      "end": 31.888,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 31.968,
+      "end": 32.028,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "literally",
+      "start": 32.149,
+      "end": 32.55,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 32.63,
+      "end": 32.751,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "exchangeable",
+      "start": 32.871,
+      "end": 33.674,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 33.734,
+      "end": 33.935,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 34.015,
+      "end": 34.075,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Keep",
+      "start": 34.557,
+      "end": 34.778,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 34.838,
+      "end": 34.978,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "phrase.",
+      "start": 35.079,
+      "end": 35.56,
+      "score": 0.769,
+      "emphasis": false
+    },
+    {
+      "word": "In",
+      "start": 36.042,
+      "end": 36.102,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 36.142,
+      "end": 36.202,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 36.263,
+      "end": 36.463,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "reel,",
+      "start": 36.544,
+      "end": 36.845,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "you'll",
+      "start": 37.146,
+      "end": 37.366,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "see",
+      "start": 37.407,
+      "end": 37.547,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "exactly",
+      "start": 37.627,
+      "end": 38.089,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 38.169,
+      "end": 38.289,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 38.39,
+      "end": 38.43,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "died.",
+      "start": 38.51,
+      "end": 39.052,
+      "score": 0.724,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 2.505,
+      "text": "Here's the entire post-war",
+      "words": [
+        {
+          "word": "Here's",
+          "start": 0.8,
+          "end": 1.101,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.141,
+          "end": 1.281,
+          "score": 0.571,
+          "emphasis": false
+        },
+        {
+          "word": "entire",
+          "start": 1.341,
+          "end": 1.823,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "post-war",
+          "start": 1.923,
+          "end": 2.505,
+          "score": 0.856,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.605,
+      "end": 3.888,
+      "text": "money system in under",
+      "words": [
+        {
+          "word": "money",
+          "start": 2.605,
+          "end": 2.865,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "system",
+          "start": 2.946,
+          "end": 3.347,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 3.507,
+          "end": 3.567,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "under",
+          "start": 3.688,
+          "end": 3.888,
+          "score": 0.828,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.948,
+      "end": 5.212,
+      "text": "a minute. 1944 —",
+      "words": [
+        {
+          "word": "a",
+          "start": 3.948,
+          "end": 3.988,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "minute.",
+          "start": 4.009,
+          "end": 4.289,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "1944",
+          "start": 4.911,
+          "end": 5.011,
+          "score": 0.728,
+          "emphasis": true
+        },
+        {
+          "word": "—",
+          "start": 5.031,
+          "end": 5.212,
+          "score": 0.226,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.232,
+      "end": 7.999,
+      "text": "44 nations meet at",
+      "words": [
+        {
+          "word": "44",
+          "start": 5.232,
+          "end": 6.756,
+          "score": 0.733,
+          "emphasis": true
+        },
+        {
+          "word": "nations",
+          "start": 7.137,
+          "end": 7.598,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "meet",
+          "start": 7.698,
+          "end": 7.899,
+          "score": 0.97,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 7.959,
+          "end": 7.999,
+          "score": 0.922,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.099,
+      "end": 10.004,
+      "text": "Bretton Woods. The rules",
+      "words": [
+        {
+          "word": "Bretton",
+          "start": 8.099,
+          "end": 8.44,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "Woods.",
+          "start": 8.48,
+          "end": 8.861,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 9.443,
+          "end": 9.523,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "rules",
+          "start": 9.603,
+          "end": 10.004,
+          "score": 0.711,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.025,
+      "end": 11.729,
+      "text": "— every major currency",
+      "words": [
+        {
+          "word": "—",
+          "start": 10.025,
+          "end": 10.065,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 10.506,
+          "end": 10.706,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "major",
+          "start": 10.787,
+          "end": 11.148,
+          "score": 0.727,
+          "emphasis": false
+        },
+        {
+          "word": "currency",
+          "start": 11.228,
+          "end": 11.729,
+          "score": 0.942,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.809,
+      "end": 12.511,
+      "text": "is pegged to the",
+      "words": [
+        {
+          "word": "is",
+          "start": 11.809,
+          "end": 11.889,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "pegged",
+          "start": 11.97,
+          "end": 12.27,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 12.311,
+          "end": 12.411,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.451,
+          "end": 12.511,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.551,
+      "end": 14.115,
+      "text": "dollar. The dollar is",
+      "words": [
+        {
+          "word": "dollar.",
+          "start": 12.551,
+          "end": 12.932,
+          "score": 0.957,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 13.454,
+          "end": 13.534,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "dollar",
+          "start": 13.594,
+          "end": 13.955,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.055,
+          "end": 14.115,
+          "score": 0.782,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.216,
+      "end": 15.88,
+      "text": "pegged to gold. Thirty-five",
+      "words": [
+        {
+          "word": "pegged",
+          "start": 14.216,
+          "end": 14.537,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 14.577,
+          "end": 14.677,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "gold.",
+          "start": 14.757,
+          "end": 15.138,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "Thirty-five",
+          "start": 15.66,
+          "end": 15.88,
+          "score": 0.091,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.9,
+      "end": 16.341,
+      "text": "dollars an ounce. And",
+      "words": [
+        {
+          "word": "dollars",
+          "start": 15.9,
+          "end": 16.041,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "an",
+          "start": 16.061,
+          "end": 16.101,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "ounce.",
+          "start": 16.121,
+          "end": 16.241,
+          "score": 0.176,
+          "emphasis": false
+        },
+        {
+          "word": "And",
+          "start": 16.221,
+          "end": 16.341,
+          "score": 0.469,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.542,
+      "end": 19.531,
+      "text": "only foreign governments can",
+      "words": [
+        {
+          "word": "only",
+          "start": 16.542,
+          "end": 18.287,
+          "score": 0.654,
+          "emphasis": true
+        },
+        {
+          "word": "foreign",
+          "start": 18.427,
+          "end": 18.808,
+          "score": 0.669,
+          "emphasis": false
+        },
+        {
+          "word": "governments",
+          "start": 18.869,
+          "end": 19.33,
+          "score": 0.789,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 19.39,
+          "end": 19.531,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.591,
+      "end": 21.075,
+      "text": "swap dollars for gold",
+      "words": [
+        {
+          "word": "swap",
+          "start": 19.591,
+          "end": 19.932,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "dollars",
+          "start": 20.032,
+          "end": 20.433,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 20.493,
+          "end": 20.614,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 20.694,
+          "end": 21.075,
+          "score": 0.704,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.095,
+      "end": 22.379,
+      "text": "— a gold window",
+      "words": [
+        {
+          "word": "—",
+          "start": 21.095,
+          "end": 21.135,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 21.476,
+          "end": 21.516,
+          "score": 0.567,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 21.577,
+          "end": 21.897,
+          "score": 0.641,
+          "emphasis": false
+        },
+        {
+          "word": "window",
+          "start": 21.998,
+          "end": 22.379,
+          "score": 0.95,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.439,
+      "end": 23.923,
+      "text": "at the Treasury. Why",
+      "words": [
+        {
+          "word": "at",
+          "start": 22.439,
+          "end": 22.499,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 22.519,
+          "end": 22.599,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "Treasury.",
+          "start": 22.68,
+          "end": 23.181,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "Why",
+          "start": 23.763,
+          "end": 23.923,
+          "score": 0.996,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 23.963,
+      "end": 26.15,
+      "text": "did everyone agree? America",
+      "words": [
+        {
+          "word": "did",
+          "start": 23.963,
+          "end": 24.084,
+          "score": 0.971,
+          "emphasis": false
+        },
+        {
+          "word": "everyone",
+          "start": 24.224,
+          "end": 24.565,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "agree?",
+          "start": 24.605,
+          "end": 24.986,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "America",
+          "start": 25.006,
+          "end": 26.15,
+          "score": 0.838,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.23,
+      "end": 27.694,
+      "text": "held about three-quarters of",
+      "words": [
+        {
+          "word": "held",
+          "start": 26.23,
+          "end": 26.471,
+          "score": 0.794,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 26.531,
+          "end": 26.751,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "three-quarters",
+          "start": 26.892,
+          "end": 27.574,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 27.654,
+          "end": 27.694,
+          "score": 0.972,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.734,
+      "end": 28.677,
+      "text": "the world's official gold.",
+      "words": [
+        {
+          "word": "the",
+          "start": 27.734,
+          "end": 27.815,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "world's",
+          "start": 27.875,
+          "end": 28.196,
+          "score": 0.598,
+          "emphasis": false
+        },
+        {
+          "word": "official",
+          "start": 28.276,
+          "end": 28.557,
+          "score": 0.354,
+          "emphasis": false
+        },
+        {
+          "word": "gold.",
+          "start": 28.577,
+          "end": 28.677,
+          "score": 0.385,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.657,
+      "end": 30.563,
+      "text": "The dollar was as",
+      "words": [
+        {
+          "word": "The",
+          "start": 28.657,
+          "end": 29.801,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "dollar",
+          "start": 29.861,
+          "end": 30.242,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 30.303,
+          "end": 30.423,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "as",
+          "start": 30.503,
+          "end": 30.563,
+          "score": 0.25,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.604,
+      "end": 31.486,
+      "text": "good as gold —",
+      "words": [
+        {
+          "word": "good",
+          "start": 30.604,
+          "end": 30.824,
+          "score": 0.692,
+          "emphasis": false
+        },
+        {
+          "word": "as",
+          "start": 30.885,
+          "end": 30.945,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "gold",
+          "start": 30.985,
+          "end": 31.426,
+          "score": 0.73,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 31.446,
+          "end": 31.486,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.627,
+      "end": 32.751,
+      "text": "because it literally was",
+      "words": [
+        {
+          "word": "because",
+          "start": 31.627,
+          "end": 31.888,
+          "score": 0.782,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 31.968,
+          "end": 32.028,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "literally",
+          "start": 32.149,
+          "end": 32.55,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 32.63,
+          "end": 32.751,
+          "score": 0.837,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.871,
+      "end": 34.778,
+      "text": "exchangeable for it. Keep",
+      "words": [
+        {
+          "word": "exchangeable",
+          "start": 32.871,
+          "end": 33.674,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 33.734,
+          "end": 33.935,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 34.015,
+          "end": 34.075,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "Keep",
+          "start": 34.557,
+          "end": 34.778,
+          "score": 0.904,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.838,
+      "end": 36.202,
+      "text": "that phrase. In the",
+      "words": [
+        {
+          "word": "that",
+          "start": 34.838,
+          "end": 34.978,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "phrase.",
+          "start": 35.079,
+          "end": 35.56,
+          "score": 0.769,
+          "emphasis": false
+        },
+        {
+          "word": "In",
+          "start": 36.042,
+          "end": 36.102,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 36.142,
+          "end": 36.202,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.263,
+      "end": 37.547,
+      "text": "next reel, you'll see",
+      "words": [
+        {
+          "word": "next",
+          "start": 36.263,
+          "end": 36.463,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "reel,",
+          "start": 36.544,
+          "end": 36.845,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "you'll",
+          "start": 37.146,
+          "end": 37.366,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "see",
+          "start": 37.407,
+          "end": 37.547,
+          "score": 0.93,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.627,
+      "end": 39.052,
+      "text": "exactly how it died.",
+      "words": [
+        {
+          "word": "exactly",
+          "start": 37.627,
+          "end": 38.089,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 38.169,
+          "end": 38.289,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 38.39,
+          "end": 38.43,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "died.",
+          "start": 38.51,
+          "end": 39.052,
+          "score": 0.724,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 96,
+    "captionCount": 24,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 9503,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:23:15.584Z",
+  "runId": 48771481670,
+  "release": {
+    "tag": "rk-gw-r03-bretton-60s-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 45,
+      "expectedSeconds": 45,
+      "durationDrift": 0,
+      "sizeBytes": 3003358,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1350,
+      "expectedFrames": 1350,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 45,
+      "audioDuration": 45,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 80.8,
+      "frozenPct": 24.1,
+      "maxStaticRunSec": 5.43,
+      "blackPct": 0,
+      "sampledFrames": 1350,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
