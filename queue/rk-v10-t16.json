@@ -1,0 +1,369 @@
+{
+  "id": "rk-v10-t16",
+  "notes": "v10 batch · how LUCK actually works (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 22,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "how LUCK actually works"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 250,
+          "engine": "kaggle"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 251,
+          "engine": "kaggle"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 252,
+          "engine": "kaggle"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 253,
+          "engine": "kaggle"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 254,
+          "engine": "kaggle"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "luck and positioning, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 255,
+          "engine": "kaggle"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "how LUCK actually works",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "how"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "gen:deep cinematic impact boom with sub rumble",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4
+      },
+      {
+        "type": "audio",
+        "src": "gen:futuristic riser whoosh transition",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3
+      },
+      {
+        "type": "audio",
+        "src": "sfx:tick",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "type": "audio",
+        "src": "sfx:boom",
+        "at": 59.4,
+        "volume": 0.8
+      },
+      {
+        "type": "vo",
+        "src": "kokoro:af_heart:Luck is not a lottery. It is traffic, and you can build roads for it. Analyze any lucky break and you find the same recipe: someone was in motion, in a place with options, holding a prepared mind. Do more attempts, in more rooms, with skills ready to catch whatever falls. That is why the same people keep getting lucky and the same people keep missing chances. Serendipity loves a moving target. Increase surface area: publish the thing, attend the thing, email the person, ship the side project. Most attempts miss. That is the tax. But you cannot win a lottery you never bought, and every ticket also teaches you something. Motion first. Luck follows motion.",
+        "start": 0.2,
+        "volume": 1
+      },
+      {
+        "type": "bgm",
+        "src": "gen:dark cinematic pulse, instrumental",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  }
+}
