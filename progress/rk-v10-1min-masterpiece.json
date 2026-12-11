@@ -1,10 +1,11 @@
 {
   "id": "rk-v10-1min-masterpiece",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-11T15:28:45.252Z",
-  "note": "Kaggle kernels: 3/3 done",
-  "etaSec": 3819,
-  "seconds": 201,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T15:29:00.604Z",
+  "framesTotal": 576,
+  "note": "Chromium frame capture",
+  "etaSec": 1226,
+  "seconds": 216,
   "runId": "48813030241"
 }
