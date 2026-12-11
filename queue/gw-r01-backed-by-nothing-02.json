@@ -1,6 +1,6 @@
 {
   "id": "gw-r01-backed-by-nothing-02",
-  "createdAt": "2026-12-11T11:12:58.561Z",
+  "createdAt": "2026-12-11T11:16:02.641Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -20,7 +20,7 @@
   },
   "settleMs": 500,
   "script": "Quick question — what backs the money in your pocket? Gold? No — that ended in 1971. The government's vault? There isn't one — not for you. Here's the real answer — the dollar is backed by the full faith and credit of the United States. Translation — it's backed by a promise, kept well enough, for long enough, that we all keep believing it. That's not a conspiracy. It's just how fiat money works. Every modern currency runs on the same engine — trust, plus central banks managing the supply. The scary part isn't that money is a promise. It's that most people never found out. Follow The Ledger for what the textbooks skipped.",
-  "notes": "Ledger R1 — Backed by Nothing · THE LEDGER (v2 — lifted layout clear of captions)",
+  "notes": "Ledger R1 — Backed by Nothing · THE LEDGER (v2 — lifted layout + valid sfx)",
   "audio": {
     "vo": [
       {
@@ -71,7 +71,7 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 36,
         "volume": 0.6
       }
