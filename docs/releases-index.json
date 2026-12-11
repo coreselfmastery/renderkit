@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T18:07:19.652Z",
-  "count": 165,
+  "generatedAt": "2026-12-11T18:50:08.295Z",
+  "count": 166,
   "releases": [
     {
       "tag_name": "rk-rk-v9r-30-exception",
@@ -2120,6 +2120,22 @@
       "draft": false,
       "prerelease": false,
       "assets": []
+    },
+    {
+      "tag_name": "rk-rk-bench-100min",
+      "name": "renderkit · v12.4 long-form benchmark — 100 minutes, no farm, deterministic canvas scenes. T",
+      "published_at": "2026-12-11T18:47:05Z",
+      "created_at": "2026-12-11T18:47:03Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "rk-bench-100min-poster.jpg",
+          "size": 51259,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
+        }
+      ]
     },
     {
       "tag_name": "rk-gw-xpost-01-02",
