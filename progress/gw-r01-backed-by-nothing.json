@@ -1,11 +1,11 @@
 {
   "id": "gw-r01-backed-by-nothing",
   "stage": "capture",
-  "percent": 70,
-  "updatedAt": "2026-12-11T13:20:39.763Z",
-  "framesDone": 981,
+  "percent": 80,
+  "updatedAt": "2026-12-11T13:21:17.886Z",
+  "framesDone": 1161,
   "framesTotal": 1260,
-  "minutesRendered": 0.78,
-  "etaSec": 103,
-  "seconds": 240
+  "minutesRendered": 0.92,
+  "etaSec": 70,
+  "seconds": 278
 }
