@@ -1,11 +1,11 @@
 {
   "id": "gw-r03-bretton-60s-04",
   "stage": "capture",
-  "percent": 23,
-  "updatedAt": "2026-12-11T12:49:11.554Z",
-  "framesDone": 153,
+  "percent": 33,
+  "updatedAt": "2026-12-11T12:49:36.818Z",
+  "framesDone": 345,
   "framesTotal": 1350,
-  "minutesRendered": 0.11,
-  "etaSec": 158,
-  "seconds": 47
+  "minutesRendered": 0.26,
+  "etaSec": 147,
+  "seconds": 73
 }
