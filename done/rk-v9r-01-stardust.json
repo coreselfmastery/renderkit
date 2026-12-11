@@ -1,0 +1,932 @@
+{
+  "id": "rk-v9r-01-stardust",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 1/10 — STARDUST · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "STARDUST"
+    }
+  },
+  "duration": 16,
+  "seed": 901,
+  "background": "#0b0710",
+  "script": "Every atom in your body was forged inside a dying star. The iron in your blood, the calcium in your bones — all cooked in stellar furnaces, eons ago. You are the universe, remembering itself.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "hyperrealistic supernova explosion, gold and amber debris clouds expanding in deep space, vertical cinematic composition, volumetric light, 8k detail",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 110
+      },
+      {
+        "id": "broll2",
+        "prompt": "glowing stellar nursery nebula with newborn stars, orange and violet dust columns, deep space telescope photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 111
+      },
+      {
+        "id": "broll3",
+        "prompt": "silhouette of a standing human figure filled with starfield and glowing constellations, cosmic energy inside the body, dark background, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 112
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "YOU ARE MADE OF DEAD STARS",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "DEAD",
+          "STARS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#ffd54a",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "IRON IN YOUR BLOOD · CALCIUM IN YOUR BONES",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#ffd54a",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "FORGED IN STELLAR FIRE · BILLIONS OF YEARS AGO",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/kokoro-kokoro-af-heart-every-atom-in-your-body-was-forg-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Every atom in your body was forged inside a dying star. The iron in your blood, the calcium in your bones — all cooked in stellar furnaces, eons ago. You are the universe, remembering itself.",
+        "__speechLang": "en",
+        "__duration": 11.968
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-01-stardust/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#ffd54a"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-01-stardust.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/hyperrealistic%20supernova%20explosion%2C%20gold%20and%20amber%20debris%20clouds%20expanding%20in%20deep%20space%2C%20vertical%20cinematic%20composition%2C%20volumetric%20light%2C%208k%20detail?width=1080&height=1920&seed=110&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/glowing%20stellar%20nursery%20nebula%20with%20newborn%20stars%2C%20orange%20and%20violet%20dust%20columns%2C%20deep%20space%20telescope%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=111&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/silhouette%20of%20a%20standing%20human%20figure%20filled%20with%20starfield%20and%20glowing%20constellations%2C%20cosmic%20energy%20inside%20the%20body%2C%20dark%20background%2C%20cinematic?width=1080&height=1920&seed=112&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.5,
+      "end": 0.821,
+      "score": 0.699,
+      "emphasis": false
+    },
+    {
+      "word": "atom",
+      "start": 0.961,
+      "end": 1.142,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.182,
+      "end": 1.222,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 1.262,
+      "end": 1.362,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "body",
+      "start": 1.402,
+      "end": 1.663,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 1.723,
+      "end": 1.843,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "forged",
+      "start": 1.923,
+      "end": 2.344,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 2.445,
+      "end": 2.765,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 2.805,
+      "end": 2.845,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "dying",
+      "start": 2.886,
+      "end": 3.206,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "star.",
+      "start": 3.266,
+      "end": 3.547,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 4.249,
+      "end": 4.349,
+      "score": 0.698,
+      "emphasis": false
+    },
+    {
+      "word": "iron",
+      "start": 4.509,
+      "end": 4.69,
+      "score": 0.67,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 4.71,
+      "end": 4.77,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 4.79,
+      "end": 4.89,
+      "score": 0.635,
+      "emphasis": false
+    },
+    {
+      "word": "blood,",
+      "start": 4.93,
+      "end": 5.231,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.492,
+      "end": 5.572,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "calcium",
+      "start": 5.632,
+      "end": 6.113,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 6.133,
+      "end": 6.193,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 6.213,
+      "end": 6.334,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "bones",
+      "start": 6.374,
+      "end": 6.735,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 6.755,
+      "end": 6.795,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 7.216,
+      "end": 7.356,
+      "score": 0.952,
+      "emphasis": false
+    },
+    {
+      "word": "cooked",
+      "start": 7.416,
+      "end": 7.657,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 7.677,
+      "end": 7.817,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "stellar",
+      "start": 7.877,
+      "end": 8.218,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "furnaces,",
+      "start": 8.258,
+      "end": 8.719,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "eons",
+      "start": 8.779,
+      "end": 9.401,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "ago.",
+      "start": 9.461,
+      "end": 9.722,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 9.742,
+      "end": 10.523,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 10.604,
+      "end": 10.684,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.704,
+      "end": 10.784,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "universe,",
+      "start": 10.884,
+      "end": 11.305,
+      "score": 0.732,
+      "emphasis": false
+    },
+    {
+      "word": "remembering",
+      "start": 11.466,
+      "end": 11.907,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "itself.",
+      "start": 11.987,
+      "end": 12.488,
+      "score": 0.907,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.362,
+      "text": "Every atom in your",
+      "words": [
+        {
+          "word": "Every",
+          "start": 0.5,
+          "end": 0.821,
+          "score": 0.699,
+          "emphasis": false
+        },
+        {
+          "word": "atom",
+          "start": 0.961,
+          "end": 1.142,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 1.182,
+          "end": 1.222,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 1.262,
+          "end": 1.362,
+          "score": 0.875,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.402,
+      "end": 2.765,
+      "text": "body was forged inside",
+      "words": [
+        {
+          "word": "body",
+          "start": 1.402,
+          "end": 1.663,
+          "score": 0.921,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 1.723,
+          "end": 1.843,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "forged",
+          "start": 1.923,
+          "end": 2.344,
+          "score": 0.919,
+          "emphasis": false
+        },
+        {
+          "word": "inside",
+          "start": 2.445,
+          "end": 2.765,
+          "score": 0.974,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.805,
+      "end": 4.349,
+      "text": "a dying star. The",
+      "words": [
+        {
+          "word": "a",
+          "start": 2.805,
+          "end": 2.845,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "dying",
+          "start": 2.886,
+          "end": 3.206,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "star.",
+          "start": 3.266,
+          "end": 3.547,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 4.249,
+          "end": 4.349,
+          "score": 0.698,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.509,
+      "end": 5.231,
+      "text": "iron in your blood,",
+      "words": [
+        {
+          "word": "iron",
+          "start": 4.509,
+          "end": 4.69,
+          "score": 0.67,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 4.71,
+          "end": 4.77,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 4.79,
+          "end": 4.89,
+          "score": 0.635,
+          "emphasis": false
+        },
+        {
+          "word": "blood,",
+          "start": 4.93,
+          "end": 5.231,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.492,
+      "end": 6.334,
+      "text": "the calcium in your",
+      "words": [
+        {
+          "word": "the",
+          "start": 5.492,
+          "end": 5.572,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "calcium",
+          "start": 5.632,
+          "end": 6.113,
+          "score": 0.967,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 6.133,
+          "end": 6.193,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 6.213,
+          "end": 6.334,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.374,
+      "end": 7.657,
+      "text": "bones — all cooked",
+      "words": [
+        {
+          "word": "bones",
+          "start": 6.374,
+          "end": 6.735,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 6.755,
+          "end": 6.795,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "all",
+          "start": 7.216,
+          "end": 7.356,
+          "score": 0.952,
+          "emphasis": false
+        },
+        {
+          "word": "cooked",
+          "start": 7.416,
+          "end": 7.657,
+          "score": 0.951,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.677,
+      "end": 9.401,
+      "text": "in stellar furnaces, eons",
+      "words": [
+        {
+          "word": "in",
+          "start": 7.677,
+          "end": 7.817,
+          "score": 0.815,
+          "emphasis": false
+        },
+        {
+          "word": "stellar",
+          "start": 7.877,
+          "end": 8.218,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "furnaces,",
+          "start": 8.258,
+          "end": 8.719,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "eons",
+          "start": 8.779,
+          "end": 9.401,
+          "score": 0.894,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.461,
+      "end": 10.784,
+      "text": "ago. You are the",
+      "words": [
+        {
+          "word": "ago.",
+          "start": 9.461,
+          "end": 9.722,
+          "score": 0.976,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 9.742,
+          "end": 10.523,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 10.604,
+          "end": 10.684,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.704,
+          "end": 10.784,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.884,
+      "end": 12.488,
+      "text": "universe, remembering itself.",
+      "words": [
+        {
+          "word": "universe,",
+          "start": 10.884,
+          "end": 11.305,
+          "score": 0.732,
+          "emphasis": false
+        },
+        {
+          "word": "remembering",
+          "start": 11.466,
+          "end": 11.907,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "itself.",
+          "start": 11.987,
+          "end": 12.488,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 35,
+    "captionCount": 9,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 334967,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:49:05.834Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-01-stardust",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-01-stardust",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/rk-v9r-01-stardust.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/rk-v9r-01-stardust-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/rk-v9r-01-stardust.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/rk-v9r-01-stardust-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8433293,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.8,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.8,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
