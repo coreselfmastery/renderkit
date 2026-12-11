@@ -1,12 +1,8 @@
 {
   "id": "gw-doc-goldwindow",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T14:09:11.794Z",
-  "framesDone": 8045,
-  "framesTotal": 8730,
-  "note": "chunk 1/2",
-  "minutesRendered": 0.92,
-  "etaSec": 792,
-  "seconds": 3167
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T14:22:27.724Z",
+  "note": "stitching 2 chunks + audio mastering",
+  "seconds": 0
 }
