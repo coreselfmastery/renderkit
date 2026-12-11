@@ -1,0 +1,122 @@
+{
+  "id": "gw-r08-what-backs-it-03",
+  "createdAt": "2026-12-11T11:42:05.356Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "FULL FAITH & CREDIT"
+    }
+  },
+  "duration": 40,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "Turn a dollar bill over. What's it actually backed by? Not gold — that ended in 1971. Not silver — that ended in the 1960s. The answer is printed right there — full faith and credit. That means taxes, courts, institutions, and the Fed managing supply. Is that weak? Here's the twist — it's also what lets a currency survive wars, panics, and a pandemic without collapsing. The dollar still holds about fifty-seven percent of world reserves. Trust is the asset. Which is exactly why you should watch it.",
+  "notes": "Ledger R8 — Full Faith & Credit · THE LEDGER (v3 — top-zone layout)",
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:Turn a dollar bill over. What's it actually backed by? Not gold — that ended in 1971. Not silver — that ended in the 1960s. The answer is printed right there — full faith and credit. That means taxes, courts, institutions, and the Fed managing supply. Is that weak? Here's the twist — it's also what lets a currency survive wars, panics, and a pandemic without collapsing. The dollar still holds about fifty-seven percent of world reserves. Trust is the asset. Which is exactly why you should watch it.",
+        "start": 0.8,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:lofi",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:pop",
+        "at": 0.15,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 4.2,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ding",
+        "at": 8.5,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 13.5,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ding",
+        "at": 18,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:riser",
+        "at": 24,
+        "volume": 0.4
+      },
+      {
+        "src": "sfx:ding",
+        "at": 28.8,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ding",
+        "at": 35,
+        "volume": 0.55
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.036,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)",
+    "style": "hormozi-pop"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-11T15:01:08.066Z",
+  "htmlBytes": 9443,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-11T15:01:08.066Z",
+  "runId": 48808245727,
+  "failure": "render produced no media (see run logs)"
+}
