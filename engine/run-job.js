@@ -255,7 +255,8 @@ async function main() {
   const upload = (process.env.RK_PROGRESS_REPO && process.env.GITHUB_TOKEN)
     ? { repo: process.env.RK_PROGRESS_REPO, runId: process.env.RK_RUN_ID || null, token: process.env.GITHUB_TOKEN }
     : null;
-  const prog = createProgress({ jobId: id, outDir, upload: upload && process.env.RK_PROGRESS !== '0' ? upload : null, log });
+  const isNonZeroChunk = Number(process.env.RK_SLICES || 0) > 1 && Number(process.env.RK_SLICE || 0) > 0;
+  const prog = createProgress({ jobId: id, outDir, upload: (upload && process.env.RK_PROGRESS !== '0' && !isNonZeroChunk) ? upload : null, log });
   try {
     const info = engineInfo();
     const requestedAutoDur = isAutoDuration(job.duration);
@@ -402,10 +403,19 @@ async function main() {
       await prog.report('done', { percent: 100, note: cap.files.length + ' image(s) rendered', download: release ? release.downloads[0] : undefined });
     } else if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
-      const info0 = engineInfo();
-      log('RenderKit v9 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      const chunkSpec = outputSpec(job);
+      extra.viewport = { w: chunkSpec.viewport ? chunkSpec.viewport.w : chunkSpec.width, h: chunkSpec.viewport ? chunkSpec.viewport.h : chunkSpec.height };
+      log('RenderKit v10 CHUNK ' + (job.__slice.i + 1) + '/' + job.__slice.n + ' — job ' + id);
+      if (job.__slice.i === 0) {
+        await prog.report('capture', { percent: 15, framesTotal: Math.round(dur * chunkSpec.fps), note: 'chunked capture (1/' + job.__slice.n + ')' });
+      }
       const framesDir0 = path.join(outDir, '.frames');
-      const cap0 = await captureFrames({ job, framesDir: framesDir0, log, outDir, extra });
+      const cap0 = await captureFrames({
+        job, framesDir: framesDir0, log, outDir, extra,
+        onProgress: job.__slice.i === 0
+          ? (frac, done, total) => prog.report('capture', { percent: 15 + Math.round(frac * 70), framesDone: done, framesTotal: total, note: 'chunk 1/' + job.__slice.n })
+          : undefined
+      });
       const seg0 = (cap0.segments || [])[0];
       if (!seg0) throw new Error('chunk produced no segment');
       fs.writeFileSync(path.join(outDir, 'chunk.json'), JSON.stringify({
@@ -416,6 +426,36 @@ async function main() {
       }, null, 2));
       if (job.__pageAudio && fs.existsSync(job.__pageAudio)) {
         fs.copyFileSync(job.__pageAudio, path.join(outDir, 'page-audio.wav'));
+      }
+      if (job.__slice.i === 0) {
+        const chunkAudioDir = path.join(outDir, 'audio');
+        fs.mkdirSync(chunkAudioDir, { recursive: true });
+        const copyTrackSrc = (srcVal, tag) => {
+          if (typeof srcVal !== 'string' || !srcVal || /^https?:\/\//i.test(srcVal) || /^(sfx|bgm|synth|tts|kokoro|clone|ai|gen):/i.test(srcVal)) return srcVal;
+          const abs = path.isAbsolute(srcVal) ? srcVal : path.resolve(jobDir, srcVal);
+          if (!fs.existsSync(abs)) return srcVal;
+          const ext = path.extname(abs) || '.wav';
+          const dstName = tag + ext;
+          fs.copyFileSync(abs, path.join(chunkAudioDir, dstName));
+          return 'audio/' + dstName;
+        };
+        const clonedAudio = job.audio ? JSON.parse(JSON.stringify(job.audio)) : null;
+        if (clonedAudio) {
+          ['vo', 'bgm', 'sfx'].forEach((kind) => {
+            if (Array.isArray(clonedAudio[kind])) {
+              clonedAudio[kind].forEach((tr, ti) => { if (tr && tr.src) tr.src = copyTrackSrc(tr.src, kind + '-' + ti); });
+            }
+          });
+        }
+        fs.writeFileSync(path.join(outDir, 'chunk-audio.json'), JSON.stringify({
+          duration: dur,
+          audio: clonedAudio,
+          words: job.words || undefined,
+          captions: job.captions || undefined,
+          captionsStyle: job.captionsStyle || undefined,
+          __speech: job.__speech || undefined,
+          __farm: job.__farm || undefined
+        }, null, 2));
       }
       log('chunk done: ' + path.basename(seg0) + ' (stitch job will finalize)');
       result = { id, status: 'chunk', chunk: job.__slice.i, chunks: job.__slice.n, seg: path.basename(seg0) };
@@ -625,4 +665,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { validate };
+module.exports = { validate, loadJob };

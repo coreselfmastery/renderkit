@@ -178,7 +178,7 @@
         },
         {
           "type": "string",
-          "pattern": "^[0-9:.hms ]+$"
+          "pattern": "^(auto|[0-9:.hms ]+)$"
         }
       ]
     },
@@ -968,6 +968,18 @@
         "emphasisAuto": {
           "type": "boolean",
           "default": true
+        },
+        "fitDuration": {
+          "type": "boolean",
+          "default": false,
+          "description": "Extend duration to fit voiceover + tailPad instead of clipping speech."
+        },
+        "tailPad": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0.45,
+          "description": "Tail padding seconds added after final VO word when duration=auto or fitDuration=true."
         }
       }
     },

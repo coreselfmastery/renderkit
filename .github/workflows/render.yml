@@ -188,6 +188,7 @@ jobs:
 
       - name: Organize chunks + stitch + publish
         env:
+          RK_PROGRESS_REPO: ${{ github.repository }}
           RK_PUBLISH_REPO: ${{ github.repository }}
           RK_RUN_ID: ${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -203,7 +204,11 @@ jobs:
             ID=$(basename "$d" | sed 's/renderkit-//; s/-chunk[0-9]*$//')
             CID=$(basename "$d" | sed 's/.*-chunk//')
             mkdir -p "out/$ID"
-            cp -r "$d" "out/$ID/chunk-$CID"
+            if [ -d "$d/chunk-$CID" ]; then
+              cp -r "$d/chunk-$CID" "out/$ID/chunk-$CID"
+            else
+              cp -r "$d" "out/$ID/chunk-$CID"
+            fi
           done
           for mf in out/*/chunk-*/chunk.json; do
             [ -f "$mf" ] || continue

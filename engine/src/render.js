@@ -805,10 +805,11 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   await preflight({ job, spec, html, duration, fps, extra, log });
 
   const t0 = Date.now();
+  const segTotal = segments.reduce((sum, sg) => sum + Math.max(0, (sg.end || 0) - (sg.start || 0)), 0) || total;
   let capturedSoFar = 0;
   const onFrame = () => {
     capturedSoFar++;
-    if (onProgress) onProgress(capturedSoFar / total, capturedSoFar, total);
+    if (onProgress) onProgress(capturedSoFar / segTotal, capturedSoFar, segTotal);
   };
 
   const segFiles = [];

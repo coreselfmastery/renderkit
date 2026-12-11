@@ -20,7 +20,7 @@ const { spawnSync } = require('child_process');
 const { CATALOG, DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
 const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef } = require('./kaggle');
 const {
-  buildKernel, buildSfxRunnerSource, buildVoiceRunnerSource, buildBgmRunnerSource, taskHash
+  buildKernel, buildImageRunnerSource, buildSfxRunnerSource, buildVoiceRunnerSource, buildBgmRunnerSource, taskHash
 } = require('./notebooks');
 const {
   scanFarmTasks, applyFallbacks, applyFarmOutputs, parseCloneSrc, pollinationsUrl, synthSfxFor, synthBgmFor, SHARD_SIZE
@@ -397,6 +397,21 @@ t('shard sizes: v10 one notebook per modality (image<=6, sfx<=8, bgm=1, voice<=3
   assert.strictEqual(SHARD_SIZE.sfx, 8);
   assert.strictEqual(SHARD_SIZE.bgm, 1);
   assert.strictEqual(SHARD_SIZE.voice, 3);
+});
+
+
+t('buildImageRunnerSource: valid Python AST, multi-GPU sharding, VRAM opts & safe manifest finally', () => {
+  const runner = buildImageRunnerSource();
+  pyOk(runner, 'image runner');
+  assert.ok(runner.includes('PYTORCH_CUDA_ALLOC_CONF'), 'alloc conf missing');
+  assert.ok(runner.includes('enable_attention_slicing'), 'attention slicing missing');
+  assert.ok(runner.includes('err_retry = str(e2)') && !runner.includes('"error": str(e2)'), 'NameError e2 pattern must not exist');
+  assert.ok(runner.includes('finally:'), 'shard manifest finally guard missing');
+  const k = buildKernel({ jobId: 'img-test', modality: 'image', shard: 0, tasks: [{ id: 'i1', prompt: 'test', w: 1920, h: 1080 }, { id: 'i2', prompt: 'test2', w: 1920, h: 1080 }], username: 'u' });
+  const nb = JSON.parse(k.files['renderkit-farm.ipynb']);
+  pyOk(nb.cells[1].source, 'image parent notebook');
+  assert.ok(nb.cells[1].source.includes('CUDA_VISIBLE_DEVICES'), 'dual-GPU image sharding missing');
+  assert.ok(nb.cells[1].source.includes('farm-manifest.json'), 'farm-manifest write missing');
 });
 
 /* ------------------------------- verdict --------------------------------- */

@@ -131,17 +131,23 @@ function pixelDiff(a, b, limitLen) {
 
 function audioStats(video) {
   const r = spawnSync('ffmpeg', [
-    '-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
+    '-y', '-hide_banner', '-loglevel', 'info', '-nostdin',
     '-i', video, '-vn', '-ac', '2', '-ar', '44100',
     '-filter:a', 'astats=metadata=0:reset=0', '-f', 'null', '-'
   ], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 120000 });
   const err = String(r.stderr || '');
-  const peak = /Peak level dB:\s*(-?[\d.]+)/i.exec(err);
-  const rms = /RMS level dB:\s*(-?[\d.]+)/i.exec(err);
+  const peak = /Peak level dB:\s*(-?inf|-?[\d.]+)/i.exec(err);
+  const rms = /RMS level dB:\s*(-?inf|-?[\d.]+)/i.exec(err);
   const clip = /Clipped samples:\s*(\d+)/i.exec(err);
+  const parseDb = (m) => {
+    if (!m) return null;
+    if (/^-?inf$/i.test(m[1])) return -120;
+    const v = Number(m[1]);
+    return Number.isFinite(v) ? v : null;
+  };
   return {
-    peakDb: peak ? Number(peak[1]) : null,
-    rmsDb: rms ? Number(rms[1]) : null,
+    peakDb: parseDb(peak),
+    rmsDb: parseDb(rms),
     clipped: clip ? Number(clip[1]) : null
   };
 }
@@ -312,4 +318,4 @@ function runQa({ video, dur, fps, outDir, log, hard }) {
   return { ok, reasons, checks };
 }
 
-module.exports = { runQa, auditStream, makeContactSheet };
+module.exports = { runQa, auditStream, makeContactSheet, audioStats };

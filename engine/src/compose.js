@@ -274,11 +274,12 @@ function makeMaskPng(w, h, radius, tmpDir, key) {
   const isCircle = radius === 'circle';
   const r = isCircle ? Math.floor(Math.min(w, h) / 2) : Math.round(clamp(radius, 0, Math.min(w, h) / 2, 24));
   const file = path.join(tmpDir, 'mask-' + key + '.png');
-  const cmd = isCircle
-    ? '-size ' + w + 'x' + h + ' xc:black -fill white -draw "circle ' + (w / 2) + ',' + (h / 2) + ',' + (w / 2) + ',' + (h / 2 + r) + '"'
-    : '-size ' + w + 'x' + h + ' xc:black -fill white -draw "roundrectangle 0,0,' + (w - 1) + ',' + (h - 1) + ',' + r + ',' + r + '"';
+  const draw = isCircle
+    ? 'circle ' + (w / 2) + ',' + (h / 2) + ',' + (w / 2) + ',' + (h / 2 + r)
+    : 'roundrectangle 0,0,' + (w - 1) + ',' + (h - 1) + ',' + r + ',' + r;
+  const args = ['-size', w + 'x' + h, 'xc:black', '-fill', 'white', '-draw', draw, file];
   for (const tool of ['magick', 'convert']) {
-    const rr = spawnSync(tool, cmd.split(' '), { timeout: 20000 });
+    const rr = spawnSync(tool, args, { timeout: 20000 });
     if (!rr.error && rr.status === 0 && fs.existsSync(file)) return file;
   }
   return null;
@@ -286,27 +287,25 @@ function makeMaskPng(w, h, radius, tmpDir, key) {
 
 /** Build piecewise-linear FFmpeg expression from keyframes for a property. */
 function keyframeExpr(kfs, fallback) {
-  const stops = kfs.filter((k) => k && Number.isFinite(Number(k.t))).sort((a, b) => a.t - b.t);
-  if (!stops.length) return String(fallback);
-  let expr = String(fallback);
-  for (let i = stops.length - 1; i >= 0; i--) {
-    const k = stops[i];
-    const v = Number.isFinite(Number(k.v)) ? Number(k.v) : fallback;
-    expr = 'if(lt(t,' + Number(k.t).toFixed(3) + '),' + expr + ',' + v + ')';
-    // ramp between consecutive stops
-    const prev = stops[i - 1];
-    if (prev && Number.isFinite(Number(prev.v))) {
-      const pv = Number(prev.v);
-      const t0 = Number(prev.t).toFixed(3), t1 = Number(k.t).toFixed(3);
-      const ramp = pv + '(' + (v - pv) + ')*(t-' + t0 + ')/(' + t1 + '-' + t0 + ')';
-      expr = 'if(lt(t,' + t1 + '),' + ramp + ',' + v + ')';
-    } else {
-      expr = 'if(lt(t,' + Number(k.t).toFixed(3) + '),' + fallback + ',' + v + ')';
-    }
+  const fb = Number.isFinite(Number(fallback)) ? Number(fallback) : 0;
+  const stops = (kfs || [])
+    .filter((k) => k && Number.isFinite(Number(k.t)))
+    .map((k) => ({ t: Number(k.t), v: Number.isFinite(Number(k.v)) ? Number(k.v) : fb }))
+    .sort((a, b) => a.t - b.t);
+  if (!stops.length) return String(fb);
+  let tail = String(stops[stops.length - 1].v);
+  for (let i = stops.length - 2; i >= 0; i--) {
+    const s0 = stops[i], s1 = stops[i + 1];
+    const dt = s1.t - s0.t;
+    const t0 = s0.t.toFixed(3), t1 = s1.t.toFixed(3);
+    const dv = s1.v - s0.v;
+    const seg = dt > 0.0005 && Math.abs(dv) > 1e-9
+      ? s0.v + '+(' + dv + ')*(t-' + t0 + ')/' + dt.toFixed(3)
+      : String(s0.v);
+    tail = 'if(lt(t,' + t1 + '),' + seg + ',' + tail + ')';
   }
-  // v6 fix: escape commas so if(lt(t,x),a,b) chains parse as filter option
-  // values (ffmpeg splits filter args on unescaped ',' — same convention as
-  // the enable=between(t\,x\,y) escapes used elsewhere in this file).
+  const firstT = stops[0].t.toFixed(3);
+  const expr = 'if(lt(t,' + firstT + '),' + fb + ',' + tail + ')';
   return expr.replace(/,/g, '\\,');
 }
 
@@ -871,4 +870,4 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   return { outPath, stems: stemFiles };
 }
 
-module.exports = { compose, probe, downloadAsset, LUT_LOOKS, VO_FX };
+module.exports = { compose, probe, downloadAsset, LUT_LOOKS, VO_FX, keyframeExpr, makeMaskPng };

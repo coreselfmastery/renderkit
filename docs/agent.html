@@ -91,7 +91,7 @@
     "vo":  [ { "src": "https://…/vo.mp3", "start": 0, "volume": 1 } ],     // voiceover — the timing backbone
     "bgm": [ { "src": "bgm:dark", "start": 0, "volume": 0.3, "loop": true, "fadeIn": 0.3, "fadeOut": 1.5 } ],
     "sfx": [ { "src": "sfx:impact", "at": 2.4, "volume": 0.9 } ],          // one-shots at exact seconds
-    "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.5, "offset": 0.005, "minGap": 0.08 }, // tick on EVERY word
+    "autoSfx": { "src": "sfx:tick", "per": "caption", "volume": 0.16 }, // per:"caption" (recommended >15s) or subtle per:"word" (0.14) on <15s shorts
     "duck": { "enabled": true, "threshold": 0.02, "ratio": 8, "attack": 8, "release": 350 }  // BGM auto-duck under VO
   },
   "captions":   [ { "start": 0.2, "end": 2.4, "text": "burned-in caption" } ],   // also the autoSfx timing source
@@ -153,7 +153,7 @@ sfx: impact  boom  subdrop  kick  drumhit  punch              // impacts & booms
 sfx: coin  cash  ding  bell  sparkle  alarm  shutter          // money & brights
 sfx: glitch  zap  laser  heartbeat  airhorn  bass             // glitch / tech
 bgm: dark (120bpm trap pulse) · bgm:tense (cinematic) · bgm:lofi (85bpm warm)</code></pre>
-<p class="callout">Fast-paced edit recipe: <code>autoSfx {src:"sfx:tick", per:"word"}</code> = a tick on <b>every word</b>; add <code>sfx:whoosh</code> at every scene change, <code>sfx:riser</code> 1.5s before each reveal, <code>sfx:impact</code> on the reveal, <code>bgm:dark</code> under everything with auto-ducking under VO.</p>
+<p class="callout">Editorial sound recipe: use <code>autoSfx {src:"sfx:tick", per:"caption", volume:0.16}</code> for >15s videos (or subtle <code>per:"word", volume:0.14</code> on <15s reels), plus intentional <code>atWord</code>/<code>atSentence</code> cues (<code>sfx:whoosh</code> on cuts, <code>sfx:riser</code> before reveals, <code>sfx:impact</code> on reveals) and ducked <code>bgm:dark</code>. Run <code>node engine/preflight-job.js queue/&lt;id&gt;.json</code> before committing to catch JS/Canvas/audio bugs in 0.2s.</p>
 
 <h2>5 · Stock photos & AI images (keyless by default)</h2>
 <table>

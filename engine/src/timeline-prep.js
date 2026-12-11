@@ -212,25 +212,39 @@ function extractAudio({ srcFile, trim0, trim1, speed, tmpDir, key }) {
   return out;
 }
 
-/* ---------------- main prepare ---------------- */
-async function prepareTimeline({ job, tmpDir, jobDir, log }) {
-  const tl = job.timeline;
-  fs.mkdirSync(tmpDir, { recursive: true });
-  const images = {};
-  const films = {};
-  const dur = Number(job.duration) || 0;
-  const spec = (job.output || {});
-
-  // ---- audio / bgm / vo tracks -> job.audio ----
+function extractTimelineAudioTracks(job) {
+  if (!job || !job.timeline || !Array.isArray(job.timeline.tracks) || job.__tlAudioExtracted) return;
+  job.__tlAudioExtracted = true;
   const a = job.audio = job.audio || {};
-  for (const tr of tl.tracks || []) {
-    if (tr.type === 'audio' && tr.src) {
+  for (const tr of job.timeline.tracks) {
+    if (!tr || !tr.src) continue;
+    if ((tr.type === 'audio' || tr.type === 'sfx')) {
       a.sfx = a.sfx || [];
-      a.sfx.push({ src: tr.src, at: Number(tr.at != null ? tr.at : tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
-    } else if (tr.type === 'bgm' && tr.src) {
+      const item = {
+        src: tr.src,
+        at: tr.at != null ? tr.at : (Number(tr.start) || 0),
+        atWord: tr.atWord,
+        atWordOccurrence: tr.atWordOccurrence,
+        atSentence: tr.atSentence,
+        volume: Number(tr.volume != null ? tr.volume : 0.8),
+        pan: tr.pan, pitch: tr.pitch, reverb: tr.reverb, lowpass: tr.lowpass,
+        __synth: tr.__synth
+      };
+      a.sfx.push(item);
+    } else if (tr.type === 'bgm') {
       a.bgm = a.bgm || [];
-      a.bgm.push({ src: tr.src, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.3), loop: tr.loop !== false, fadeIn: Number(tr.fadeIn != null ? tr.fadeIn : 0.3), fadeOut: Number(tr.fadeOut != null ? tr.fadeOut : 1.2) });
-    } else if (tr.type === 'vo' && tr.src) {
+      a.bgm.push({
+        src: tr.src,
+        start: Number(tr.start) || 0,
+        end: tr.end != null ? tr.end : undefined,
+        volume: Number(tr.volume != null ? tr.volume : 0.3),
+        loop: tr.loop !== false,
+        fadeIn: Number(tr.fadeIn != null ? tr.fadeIn : 0.3),
+        fadeOut: Number(tr.fadeOut != null ? tr.fadeOut : 1.2),
+        crossfade: tr.crossfade,
+        __synth: tr.__synth
+      });
+    } else if (tr.type === 'vo') {
       a.vo = a.vo || [];
       a.vo.push({
         src: tr.src,
@@ -240,6 +254,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
         fadeIn: tr.fadeIn != null ? Number(tr.fadeIn) : undefined,
         fadeOut: tr.fadeOut != null ? Number(tr.fadeOut) : undefined,
         fx: tr.fx,
+        chain: tr.chain,
         __kokoro: tr.__kokoro,
         __tts: tr.__tts,
         __voice: tr.__voice,
@@ -249,6 +264,19 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
       });
     }
   }
+}
+
+/* ---------------- main prepare ---------------- */
+async function prepareTimeline({ job, tmpDir, jobDir, log }) {
+  const tl = job.timeline;
+  fs.mkdirSync(tmpDir, { recursive: true });
+  const images = {};
+  const films = {};
+  const dur = Number(job.duration) || 0;
+  const spec = (job.output || {});
+
+  // ---- audio / sfx / bgm / vo tracks -> job.audio ----
+  extractTimelineAudioTracks(job);
 
   // ---- image + video tracks ----
   for (let i = 0; i < (tl.tracks || []).length; i++) {
@@ -520,4 +548,4 @@ function resolveTimelineAnchors(job, dur, log, opts) {
   }
 }
 
-module.exports = { prepareTimeline, searchStockImage, genImage, extractFilmstrip, resolveTimelineAnchors };
+module.exports = { prepareTimeline, searchStockImage, genImage, extractFilmstrip, resolveTimelineAnchors, extractTimelineAudioTracks };

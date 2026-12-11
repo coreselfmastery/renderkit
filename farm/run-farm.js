@@ -382,7 +382,15 @@ async function runKernel(k, log) {
       return { ok: true, files, seconds: Math.round((Date.now() - t0) / 1000), pushed, ref };
     }
     if (st.status === 'error') {
-      if (retried) return { ok: false, error: 'kernel error (after retry)', ref };
+      if (retried) {
+        const errFiles = await pullOutput(ref, k.outDir, kOpts).catch(() => []);
+        const logFile = errFiles.find((f) => path.basename(f) === 'farm-log.txt');
+        if (logFile && fs.existsSync(logFile)) {
+          const tail = fs.readFileSync(logFile, 'utf8').trim().split(/\r?\n/).slice(-14).join(' | ');
+          if (tail) log('farm: ' + ref + ' log tail: ' + tail.slice(0, 600));
+        }
+        return { ok: false, error: 'kernel error (after retry)', files: errFiles, ref };
+      }
       retried = true;
       log('farm: kernel ' + ref + ' error — re-pushing once (fresh version)');
       const push2 = await pushWithSessionRetry(k.dir, ref, deadline - Date.now(), log, k.token);
@@ -598,15 +606,22 @@ async function runFarm(opts) {
       modality: r.modality, ref: r.ref, url: r.url, ok: !!r.ok,
       outputs: (r.files || []).length, seconds: r.seconds || undefined, error: r.error || undefined
     });
-    if (!r.ok) continue;
     const mf = (r.files || []).find((f) => path.basename(f) === 'farm-manifest.json');
-    if (!mf) { log('farm: WARNING no farm-manifest.json in output of ' + r.ref); continue; }
+    if (!mf) {
+      if (r.ok) log('farm: WARNING no farm-manifest.json in output of ' + r.ref);
+      continue;
+    }
     try {
       const manifest = JSON.parse(fs.readFileSync(mf, 'utf8'));
+      let salvaged = 0;
       for (const out of manifest.outputs || []) {
         const f = (r.files || []).find((x) => path.basename(x) === out.file);
-        if (f && fs.existsSync(f)) idToFile.set(out.id, f);
+        if (f && fs.existsSync(f) && fs.statSync(f).size > 0) {
+          idToFile.set(out.id, f);
+          if (!r.ok) salvaged++;
+        }
       }
+      if (salvaged > 0) log('farm: salvaged ' + salvaged + ' partial output(s) from failed kernel ' + r.ref);
       if ((manifest.errors || []).length) log('farm: kernel ' + r.ref + ' reported ' + (manifest.errors || []).length + ' in-kernel error(s): ' + JSON.stringify(manifest.errors).slice(0, 300));
     } catch (e) {
       log('farm: manifest parse failed for ' + r.ref + ' — ' + e.message);

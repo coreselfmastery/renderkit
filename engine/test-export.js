@@ -634,6 +634,149 @@ async function testV10PolishAndAudioFirst() {
   console.log('PASS [8/8] v10 caption centering, sentence grouping, auto duration, word-sync, content QA, watermark crop & safe zones');
 }
 
+
+async function testV10EngineHardening() {
+  const { audioStats } = require('./src/qa');
+  const { keyframeExpr } = require('./src/compose');
+  const { extractTimelineAudioTracks } = require('./src/timeline-prep');
+  const { hydrateChunkAudio } = require('./stitch');
+  const { preflightJob } = require('./preflight-job');
+  const { RK_HELPERS } = require('./src/runtime');
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-v10-hard-'));
+  try {
+    // 1) audioStats() actually detects peak dBFS instead of returning null (-loglevel info fix)
+    const toneMp4 = path.join(tmp, 'tone.mp4');
+    runFfmpeg([
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'color=c=#112233:s=320x180:r=24:d=2',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2,volume=0.5',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', toneMp4
+    ]);
+    const st = audioStats(toneMp4);
+    assert(st.peakDb != null && st.peakDb > -35 && st.peakDb < 0, 'Expected valid peakDb around -6 dB, got ' + JSON.stringify(st));
+
+    // 2) keyframeExpr() produces valid multi-stop FFmpeg overlay expression (verified by ffmpeg!)
+    const expr = keyframeExpr([{ t: 0, v: 0 }, { t: 1, v: 80 }, { t: 2, v: 200 }], 0);
+    assert(!/\d\(/.test(expr), 'keyframeExpr must have + before parenthesized delta: ' + expr);
+    assert(expr.includes('1.000') && expr.includes('2.000'), 'keyframeExpr must retain all stops: ' + expr);
+    const kfMp4 = path.join(tmp, 'kf.mp4');
+    runFfmpeg([
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'color=c=#000000:s=320x180:r=24:d=2.2',
+      '-f', 'lavfi', '-i', 'color=c=#ff3366:s=40x40:r=24:d=2.2',
+      '-filter_complex', "[0:v][1:v]overlay=x='" + expr + "':y=40:shortest=1",
+      '-c:v', 'libx264', '-preset', 'ultrafast', kfMp4
+    ]);
+    assert(fs.existsSync(kfMp4) && fs.statSync(kfMp4).size > 1000, 'keyframeExpr overlay rendered cleanly');
+
+    // 3) timeline-prep extractTimelineAudioTracks preserves sfx track + mixing options + BGM end/crossfade + VO chain
+    const tlJob = {
+      timeline: {
+        tracks: [
+          { type: 'sfx', src: 'sfx:impact', atWord: 'boom', volume: 0.9, pan: -0.5, pitch: 1.1 },
+          { type: 'bgm', src: 'bgm:dark', start: 0, end: 8, crossfade: 1.2, volume: 0.25 },
+          { type: 'vo', src: 'kokoro:af_heart:Test', start: 0.2, chain: 'highpass=f=80' }
+        ]
+      }
+    };
+    extractTimelineAudioTracks(tlJob);
+    assert.strictEqual(tlJob.audio.sfx.length, 1, 'type:sfx track must extract');
+    assert.strictEqual(tlJob.audio.sfx[0].pan, -0.5, 'sfx pan preserved');
+    assert.strictEqual(tlJob.audio.sfx[0].atWord, 'boom', 'sfx atWord preserved');
+    assert.strictEqual(tlJob.audio.bgm[0].end, 8, 'bgm end preserved');
+    assert.strictEqual(tlJob.audio.bgm[0].crossfade, 1.2, 'bgm crossfade preserved');
+    assert.strictEqual(tlJob.audio.vo[0].chain, 'highpass=f=80', 'vo chain preserved');
+
+    // 4) stitch hydrateChunkAudio restores chunk audio paths
+    const c0Dir = path.join(tmp, 'chunk-0');
+    fs.mkdirSync(path.join(c0Dir, 'audio'), { recursive: true });
+    const fakeWav = path.join(c0Dir, 'audio', 'vo-0.wav');
+    fs.writeFileSync(fakeWav, Buffer.from('RIFF0000'));
+    fs.writeFileSync(path.join(c0Dir, 'chunk-audio.json'), JSON.stringify({
+      duration: 42.5,
+      audio: { vo: [{ src: 'audio/vo-0.wav', start: 0 }] },
+      words: [{ word: 'Hi', start: 0.1, end: 0.4 }]
+    }));
+    const stJob = { id: 'st1', duration: 'auto' };
+    const okHyd = hydrateChunkAudio(stJob, [{ dir: c0Dir, meta: { chunk: 0 } }], tmp, () => {});
+    assert.strictEqual(okHyd, true, 'hydrateChunkAudio returned true');
+    assert.strictEqual(stJob.duration, 42.5, 'hydrated duration');
+    assert.strictEqual(stJob.audio.vo[0].src, fakeWav, 'hydrated audio relative path -> absolute');
+
+    // 5) schema accepts duration: "auto"
+    const schema = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'schema', 'renderkit-job.schema.json'), 'utf8'));
+    const pat = new RegExp(schema.properties.duration.anyOf[1].pattern);
+    assert(pat.test('auto'), 'schema duration pattern must accept "auto"');
+
+    // 6) preflight-job catches syntax error + Canvas2D typo + bad SFX + passes clean job
+    const badPref = await preflightJob({
+      job: {
+        id: 'bad1', duration: 5,
+        output: { aspect: '16:9', resolution: '1080p', fps: 30, format: 'mp4' },
+        audio: { sfx: [{ src: 'sfx:whooshh', at: 1 }] },
+        html: '<html><body><script>ctx.lineWidth(3); const x = (1 + 2;</script></body></html>'
+      }
+    });
+    assert.strictEqual(badPref.ok, false, 'bad job must fail preflight');
+    assert(badPref.errors.some((e) => e.includes('syntax error')), 'should report script syntax error');
+    assert(badPref.errors.some((e) => e.includes('lineWidth')), 'should report Canvas2D lineWidth call');
+    assert(badPref.errors.some((e) => e.includes('sfx:whoosh')), 'should suggest sfx:whoosh');
+
+    const goodPref = await preflightJob({
+      job: {
+        id: 'good1', duration: 'auto',
+        output: { aspect: '16:9', resolution: '1080p', fps: 30, format: 'mp4' },
+        audio: { vo: [{ src: 'kokoro:af_heart:First sentence here. Second sentence now.', start: 0 }], sfx: [{ src: 'sfx:impact', at: 0.5 }] },
+        html: '<html><body><script>const t = rk.time; const s = rk.seg(t, 0, 2);</script></body></html>'
+      }
+    });
+    assert.strictEqual(goodPref.ok, true, 'good job must pass preflight: ' + JSON.stringify(goodPref));
+
+    // 7) RK_HELPERS storyboard & canvas primitives
+    const calls = [];
+    const mockCtx = {
+      save() {}, restore() {}, beginPath() {}, closePath() {},
+      moveTo() {}, lineTo() {}, quadraticCurveTo() {},
+      measureText: (txt) => ({ width: String(txt).length * 10 }),
+      fillText: (txt, x, y) => calls.push({ txt, x, y }),
+      strokeText: () => {}
+    };
+    const sb = {
+      Math, Number, String, Array, Object, Boolean, JSON, Promise, console,
+      document: { querySelectorAll: () => [] },
+      renderkit: {
+        job: {
+          words: [
+            { word: 'Hello', start: 0.2, end: 0.6 },
+            { word: 'world.', start: 0.6, end: 1.2 },
+            { word: 'Next', start: 2.0, end: 2.5 },
+            { word: 'act.', start: 2.5, end: 3.1 }
+          ]
+        },
+        duration: 6, fps: 30, time: () => 2.3
+      }
+    };
+    sb.window = sb;
+    vm.runInNewContext(RK_HELPERS, sb);
+    assert.strictEqual(sb.rk.clamp(15, 0, 10), 10);
+    assert.strictEqual(sb.rk.lerp(10, 20, 0.25), 12.5);
+    assert.strictEqual(sb.rk.seg(1.5, 1, 3), 0.25);
+    const sents = sb.rk.sentences();
+    assert.strictEqual(sents.length, 2, 'sentences() grouped by punctuation/gap');
+    const curS = sb.rk.sentenceAt(2.3);
+    assert.strictEqual(curS && curS.index, 1, 'sentenceAt(2.3) -> sentence 1');
+    const sc = sb.rk.scene([{ id: 'hook', atSentence: 0 }, { id: 'main', atSentence: 1, end: 6 }], 2.3);
+    assert.strictEqual(sc.id, 'main', 'rk.scene resolves atSentence');
+    sb.rk.roundRect(mockCtx, 0, 0, 100, 50, 12);
+    const dt = sb.rk.drawText(mockCtx, 'This should wrap nicely', 10, 20, 120, { size: 20 });
+    assert(dt.lines.length >= 2 && calls.length >= 2, 'drawText wraps multi-line text cleanly');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  console.log('PASS [9/9] v10 hardening: audioStats, multi-stop keyframeExpr, timeline sfx/bgm/vo, stitch hydration, schema auto, preflight CLI & rk primitives');
+}
+
 (async function main() {
   const target = process.argv[2];
   if (target) {
@@ -646,6 +789,7 @@ async function testV10PolishAndAudioFirst() {
   testFrontendModules();
   await testV9SpeechAndBugfixes();
   await testV10PolishAndAudioFirst();
+  await testV10EngineHardening();
   console.log('ALL EXPORT STABILITY & QA TESTS PASSED.');
 })().catch((e) => {
   console.error('TEST FAILED:', e);

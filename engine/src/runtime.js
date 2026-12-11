@@ -819,6 +819,243 @@ const RK_HELPERS = String.raw`
     });
   }
 
+  /* ================= v10 Canvas & Storyboard Primitives ================= */
+  function clamp(v, lo, hi) {
+    v = Number(v); if (!Number.isFinite(v)) v = 0;
+    lo = Number(lo); if (!Number.isFinite(lo)) lo = 0;
+    hi = Number(hi); if (!Number.isFinite(hi)) hi = 1;
+    if (lo > hi) { var t = lo; lo = hi; hi = t; }
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function lerp(a, b, k) {
+    a = Number(a) || 0; b = Number(b) || 0; k = Number(k) || 0;
+    return a + (b - a) * k;
+  }
+  function remap(v, inA, inB, outA, outB, easeName) {
+    var d = inB - inA;
+    var p = Math.abs(d) < 1e-9 ? 1 : clamp((v - inA) / d, 0, 1);
+    if (easeName && ease[easeName]) p = ease[easeName](p);
+    return lerp(outA, outB, p);
+  }
+  function seg(t, s, e, easeName) {
+    if (typeof easeName === "number") return seq(t, s, e, easeName);
+    var tt = t == null ? (RK ? RK.time : 0) : Number(t);
+    var p = e > s ? clamp((tt - s) / (e - s), 0, 1) : (tt >= s ? 1 : 0);
+    if (easeName && ease[easeName]) p = ease[easeName](p);
+    return p;
+  }
+  function fade(t, s, e, fadeIn, fadeOut) {
+    var tt = t == null ? (RK ? RK.time : 0) : Number(t);
+    var fi = fadeIn == null ? 0.3 : Math.max(0.001, Number(fadeIn));
+    var fo = fadeOut == null ? fi : Math.max(0.001, Number(fadeOut));
+    if (tt < s || tt > e) return 0;
+    return clamp(Math.min((tt - s) / fi, (e - tt) / fo), 0, 1);
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    if (!ctx) return;
+    var tl = 0, tr = 0, br = 0, bl = 0;
+    if (Array.isArray(r)) {
+      tl = Number(r[0]) || 0; tr = Number(r[1] != null ? r[1] : tl) || 0;
+      br = Number(r[2] != null ? r[2] : tl) || 0; bl = Number(r[3] != null ? r[3] : tr) || 0;
+    } else {
+      tl = tr = br = bl = Math.max(0, Number(r) || 0);
+    }
+    var m = Math.min(Math.abs(w), Math.abs(h)) * 0.5;
+    tl = Math.min(tl, m); tr = Math.min(tr, m); br = Math.min(br, m); bl = Math.min(bl, m);
+    ctx.beginPath();
+    ctx.moveTo(x + tl, y);
+    ctx.lineTo(x + w - tr, y);
+    if (tr > 0) ctx.quadraticCurveTo(x + w, y, x + w, y + tr); else ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w, y + h - br);
+    if (br > 0) ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h); else ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x + bl, y + h);
+    if (bl > 0) ctx.quadraticCurveTo(x, y + h, x, y + h - bl); else ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + tl);
+    if (tl > 0) ctx.quadraticCurveTo(x, y, x + tl, y); else ctx.lineTo(x, y);
+    ctx.closePath();
+  }
+  function drawText(ctx, text, x, y, maxW, opts) {
+    if (!ctx) return { height: 0, lines: [] };
+    opts = opts || {};
+    var sz = Number(opts.size) || 32;
+    var weight = opts.weight || 600;
+    var family = opts.family || "Inter, system-ui, sans-serif";
+    var lh = (Number(opts.lineHeight) || 1.25) * sz;
+    var maxLines = opts.maxLines != null ? Math.max(1, Number(opts.maxLines)) : 99;
+    ctx.save();
+    ctx.font = opts.font || (weight + " " + sz + "px " + family);
+    ctx.textAlign = opts.align || "left";
+    ctx.textBaseline = "top";
+    if (opts.color) ctx.fillStyle = opts.color;
+    if (opts.shadowColor) {
+      ctx.shadowColor = opts.shadowColor;
+      ctx.shadowBlur = opts.shadowBlur != null ? opts.shadowBlur : 12;
+      ctx.shadowOffsetX = opts.shadowX || 0;
+      ctx.shadowOffsetY = opts.shadowY || 2;
+    }
+    var raw = String(text == null ? "" : text).split(/\r?\n/);
+    var lines = [];
+    for (var p = 0; p < raw.length; p++) {
+      var words = raw[p].split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(""); continue; }
+      var cur = words[0];
+      for (var i = 1; i < words.length; i++) {
+        var next = cur + " " + words[i];
+        if (maxW > 0 && ctx.measureText(next).width > maxW) {
+          lines.push(cur);
+          cur = words[i];
+        } else {
+          cur = next;
+        }
+      }
+      lines.push(cur);
+    }
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[lines.length - 1];
+      while (last.length > 1 && maxW > 0 && ctx.measureText(last + "...").width > maxW) {
+        last = last.slice(0, -1);
+      }
+      lines[lines.length - 1] = last.replace(/\s+$/, "") + "...";
+    }
+    var totalH = lines.length * lh;
+    var oy = y;
+    if (opts.valign === "middle" || opts.valign === "center") oy = y - totalH * 0.5;
+    else if (opts.valign === "bottom") oy = y - totalH;
+    for (var li = 0; li < lines.length; li++) {
+      var ly = oy + li * lh;
+      if (opts.strokeColor) {
+        ctx.lineWidth = Number(opts.strokeWidth) || Math.max(2, sz * 0.08);
+        ctx.strokeStyle = opts.strokeColor;
+        ctx.lineJoin = "round";
+        ctx.strokeText(lines[li], x, ly);
+      }
+      ctx.fillText(lines[li], x, ly);
+    }
+    ctx.restore();
+    return { height: totalH, lines: lines, lineHeightPx: lh };
+  }
+  var _sentCache = null;
+  function sentences() {
+    var words = (RK && RK.words && RK.words.length) ? RK.words : ((window.renderkit && window.renderkit.job && window.renderkit.job.words) || []);
+    if (_sentCache && _sentCache.srcLen === words.length) return _sentCache.list;
+    var out = [];
+    if (words && words.length) {
+      var cur = [];
+      var flush = function () {
+        if (!cur.length) return;
+        out.push({
+          index: out.length,
+          start: Number(cur[0].start) || 0,
+          end: Number(cur[cur.length - 1].end) || ((Number(cur[0].start) || 0) + 0.4),
+          text: cur.map(function (w) { return w.word; }).join(" "),
+          words: cur.slice()
+        });
+        cur = [];
+      };
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (!w || !w.word) continue;
+        if (cur.length) {
+          var gap = (Number(w.start) || 0) - (Number(cur[cur.length - 1].end) || 0);
+          if (gap > 0.55) flush();
+        }
+        cur.push(w);
+        if (/[.!?…—]$/.test(String(w.word).trim())) flush();
+      }
+      flush();
+    } else {
+      var caps = (window.renderkit && window.renderkit.job && window.renderkit.job.captions) || [];
+      for (var j = 0; j < caps.length; j++) {
+        out.push({ index: j, start: Number(caps[j].start) || 0, end: Number(caps[j].end) || 0, text: caps[j].text || "", words: caps[j].words || [] });
+      }
+    }
+    _sentCache = { srcLen: words ? words.length : 0, list: out };
+    return out;
+  }
+  function sentenceAt(t) {
+    var tt = t == null ? (RK ? RK.time : 0) : Number(t);
+    var sents = sentences();
+    for (var i = 0; i < sents.length; i++) {
+      var s = sents[i];
+      if (tt >= s.start && tt <= s.end) {
+        var dur = Math.max(0.001, s.end - s.start);
+        return Object.assign({}, s, { localT: tt - s.start, progress: clamp((tt - s.start) / dur, 0, 1) });
+      }
+    }
+    return null;
+  }
+  function _findWordTime(query, occ) {
+    var words = (RK && RK.words && RK.words.length) ? RK.words : ((window.renderkit && window.renderkit.job && window.renderkit.job.words) || []);
+    if (!words.length || !query) return null;
+    var q = String(query).toLowerCase().replace(/[^a-z0-9]/g, "");
+    var n = Math.max(1, Number(occ) || 1), seen = 0;
+    for (var i = 0; i < words.length; i++) {
+      var cw = String(words[i].word || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (cw === q && ++seen === n) return words[i];
+    }
+    seen = 0;
+    for (var j = 0; j < words.length; j++) {
+      var cw2 = String(words[j].word || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if ((cw2.indexOf(q) === 0 || cw2.indexOf(q) >= 0) && ++seen === n) return words[j];
+    }
+    return null;
+  }
+  function resolveScenes(list) {
+    var dur = (RK && Number(RK.duration)) || (window.renderkit && Number(window.renderkit.duration)) || 10;
+    var sents = sentences();
+    var arr = Array.isArray(list) ? list : [];
+    var n = arr.length;
+    if (!n) return [];
+    var resolved = arr.map(function (sc, i) {
+      sc = sc || {};
+      var st = null, en = null;
+      if (sc.atSentence != null && sents[Number(sc.atSentence)]) st = sents[Number(sc.atSentence)].start;
+      else if (sc.atWord != null) { var w0 = _findWordTime(sc.atWord, sc.atWordOccurrence); if (w0) st = w0.start; }
+      else if (Array.isArray(sc.pct)) st = Number(sc.pct[0]) * dur;
+      else if (sc.start != null) st = Number(sc.start);
+      else if (sc.at != null) st = Number(sc.at);
+
+      if (sc.endSentence != null && sents[Number(sc.endSentence)]) en = sents[Number(sc.endSentence)].end;
+      else if (sc.endWord != null) { var w1 = _findWordTime(sc.endWord, sc.endWordOccurrence); if (w1) en = w1.end; }
+      else if (Array.isArray(sc.pct) && sc.pct[1] != null) en = Number(sc.pct[1]) * dur;
+      else if (sc.end != null) en = Number(sc.end);
+      else if (sc.dur != null && st != null) en = st + Number(sc.dur);
+      return { raw: sc, index: i, id: sc.id != null ? sc.id : ("scene-" + i), start: st, end: en, fade: sc.fade != null ? Number(sc.fade) : 0.35 };
+    });
+    for (var i = 0; i < resolved.length; i++) {
+      if (resolved[i].start == null) resolved[i].start = (i === 0 ? 0 : (resolved[i - 1].end != null ? resolved[i - 1].end : (dur * i / n)));
+      if (resolved[i].end == null) resolved[i].end = (i + 1 < resolved.length && resolved[i + 1].start != null) ? resolved[i + 1].start : dur;
+    }
+    return resolved;
+  }
+  function scene(list, t) {
+    var tt = t == null ? (RK ? RK.time : 0) : Number(t);
+    var res = resolveScenes(list);
+    if (!res.length) return null;
+    var match = null;
+    for (var i = 0; i < res.length; i++) {
+      var r = res[i];
+      if (tt >= r.start && (tt < r.end || i === res.length - 1)) { match = r; break; }
+    }
+    if (!match) match = tt < res[0].start ? res[0] : res[res.length - 1];
+    var sdur = Math.max(0.001, match.end - match.start);
+    var localT = clamp(tt - match.start, 0, sdur);
+    var alpha = fade(tt, match.start, match.end, match.fade, match.fade);
+    return {
+      index: match.index,
+      id: match.id,
+      scene: match.raw,
+      start: match.start,
+      end: match.end,
+      dur: sdur,
+      localT: localT,
+      progress: clamp(localT / sdur, 0, 1),
+      alpha: alpha,
+      scenes: res
+    };
+  }
+
   /* ================= Remotion-style shim (v5) ================= */
   function useCurrentFrame() { return Math.round((RK ? RK.time : 0) * (RK ? RK.fps || 30 : 30)); }
   function interpolate(frame, inputRange, outputRange, options) {
@@ -837,6 +1074,16 @@ const RK_HELPERS = String.raw`
   }
 
   window.rk = Object.assign({
+    clamp: clamp,
+    lerp: lerp,
+    remap: remap,
+    seg: seg,
+    fade: fade,
+    roundRect: roundRectPath,
+    drawText: drawText,
+    sentences: sentences,
+    sentenceAt: sentenceAt,
+    scene: scene,
     rand: rand,
     noise2d: noise2d,
     spring: spring,

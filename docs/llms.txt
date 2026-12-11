@@ -225,7 +225,7 @@ ever upgrades quality.
     ],
     "bgm": [{ "src": "bgm:dark", "start": 0, "volume": 0.28, "fadeIn": 0.3, "fadeOut": 1.2 }],
     "sfx": [{ "src": "sfx://whoosh-whip", "at": 2.4, "pan": -0.7, "pitch": 1.15 }],
-    "autoSfx": { "src": "sfx:tick", "per": "word", "volume": 0.45 },
+    "autoSfx": { "src": "sfx:tick", "per": "caption", "volume": 0.16 }, // per:"caption" for >15s; subtle per:"word" (0.14) only on punchy <15s reels
     "duck": { "enabled": true, "ratio": 8, "threshold": 0.02 }
   },
 
@@ -261,6 +261,10 @@ window.renderkit = {
 
 window.rk (v9 director toolkit):
   rk.version, rk.time, rk.frame, rk.useCurrentFrame(), rk.interpolate(...)
+  rk.clamp(v, lo, hi), rk.lerp(a, b, k), rk.remap(v, a, b, c, d, ease?)
+  rk.seg(t, s, e, ease?), rk.fade(t, s, e, in?, out?), rk.roundRect(ctx, x, y, w, h, r)
+  rk.drawText(ctx, text, x, y, maxW, opts), rk.sentences(), rk.sentenceAt(t)
+  rk.scene([{ id, at|pct|atSentence|atWord, end|dur|endSentence|endWord }], t)
   rk.rand(min?, max?), rk.noise2d(x, y), rk.spring(t, ...), rk.seq(t, s, e)
   rk.keyframes(t, ...), rk.timeMap(fn), rk.ease.*
   rk.energy(t), rk.bass(t), rk.mid(t), rk.high(t), rk.sceneBeat(t), rk.beatPulse(t)
@@ -278,6 +282,11 @@ TopoJSON, Tailwind Play runtime.
 Baked offline assets: /opt/rk-geo, /opt/rk-hdri, /opt/rk-emoji, Noto CJK/Arabic/
 Indic/Thai/Hebrew/Korean/Japanese fonts, 90+ baked studio SFX WAVs, /opt/rk-models
 (Kokoro ONNX + voices bin, Silero VAD, faster-whisper base, WhisperX en align).
+
+# OFFLINE PREFLIGHT (run before committing!)
+  node engine/preflight-job.js queue/<id>.json [--strict] [--browser]
+  Validates schema (incl. duration:"auto"), <script> JS syntax via vm.Script,
+  Canvas2D typos (ctx.lineWidth(...)), sfx:/bgm:/kokoro:/gen: catalogs, and VO cutoff.
 
 # ERROR MODES
 - preflight fails in <3s with page errors / blank frames / dead asset URLs.

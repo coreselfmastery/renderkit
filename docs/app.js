@@ -1521,7 +1521,7 @@ async function handleCommand(cmdline) {
           ],
           transitions: [{ at: 6, type: 'ink', dur: .6 }]
         },
-        audio: { vo: [{ src: '…', start: 0 }], bgm: [{ src: 'bgm:dark', volume: .3 }], sfx: [{ src: 'sfx:impact', at: 2 }], autoSfx: { src: 'sfx:tick', per: 'word', volume: .5 }, duck: { enabled: true } },
+        audio: { vo: [{ src: '…', start: 0 }], bgm: [{ src: 'bgm:dark', volume: .28 }], sfx: [{ src: 'sfx:impact', at: 2 }], autoSfx: { src: 'sfx:tick', per: 'caption', volume: .16 }, duck: { enabled: true } },
         captions: [{ start: .2, end: 2.4, text: 'caption text' }],
         watermark: { text: '© me', position: 'bottom-right' },
         publish: { gdrive: { folderId: '…' } }
@@ -1696,7 +1696,7 @@ function localBuilder(desc) {
     timeline: tl,
     speech: { align: true, vad: true, fitDuration: true, autoCaptions: true, wordsPerCaption: vertical ? 3 : 4, captionStyle: 'hormozi-pop' },
     captionsStyle: { position: 'bottom', style: 'hormozi-pop', styleMode: 'hormozi-pop', size: vertical ? 0.044 : 0.046, background: 'rgba(6,8,14,0.72)' },
-    audio: { autoSfx: { src: 'sfx:tick', per: 'word', volume: 0.35 }, duck: { enabled: true } }
+    audio: { autoSfx: { src: 'sfx:tick', per: 'caption', volume: 0.16 }, duck: { enabled: true } }
   };
   // v10: long-form >= 4 min -> automatic chunked fan-out (parallel runners)
   if (dur >= 240) job.engine = Object.assign(job.engine || {}, { chunked: Math.min(10, Math.max(2, Math.ceil(dur / 120))) });
@@ -1722,7 +1722,7 @@ const RK_SYSTEM_PROMPT =
   '2) SAFE ZONES: When bottom captions are on, reserve y = 0.72..0.94 (captions auto-set wordsPerCaption: 3 on portrait). Place headlines/charts/counters at y = 0.14..0.60, or in raw HTML use rk.safeZone("captions") / var(--rk-safe-bottom). Never collide watermark/bottom-center with captions.\n' +
   '3) VISUAL BEATS & HEADLINE BUDGET: Never leave the upper 72% scene static while only captions move (the QA gate fails frozen content regions). Cut B-roll, advance chart data, pan camera, or animate kinetic beats every 2-4 seconds (rk.sceneBeat(t, N)). Keep headlines 2-6 punchy words and call rk.fitText(el, { maxLines: 3 }) in HTML.\n' +
   '4) 2-PASS VISUAL QA: For complex scenes, set "output": {"draft": true} (540p @ 15fps) first, inspect out/<id>/contact-sheet.jpg and render.log, fix pacing/layout/framing, then re-render 1080p/4k.\n' +
-  'STYLE BAR: fast-paced edits, SFX on every meaningful beat (word ticks via autoSfx sfx:tick), transitions at scene changes, kinetic typography over parallax backgrounds, counters for numbers, kokoro:/tts: voiceover with ducked BGM for explainers. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active.\n' +
+  'STYLE BAR: use "duration":"auto" when VO drives the cut; pace scenes cleanly with rk.scene()/rk.sentences()/rk.seg()/rk.drawText(); use subtle autoSfx (per:"caption" vol 0.16 for >15s, or per:"word" vol 0.14 only on <15s reels) + beat-synced atWord SFX (sfx:whoosh/riser/impact) + transitions at scene changes + ducked BGM. For graphics: high contrast, readable at thumbnail size, one focal point, brand kit colors/fonts when active.\n' +
   'When asked for a video, output the complete job JSON (timeline preferred for cinematic content; raw html for custom scenes) in ONE ```json block. When asked for a graphic (thumbnail/banner/logo/carousel/post), output a complete graphic job JSON (output.kind: "graphic") with the full static HTML design in ONE ```json block.';
 let chatHistory = [];
 /* v7: the brand kit rides along with every AI-director call */

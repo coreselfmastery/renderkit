@@ -14,7 +14,8 @@
     "example:three": "node run-job.js --job ../examples/threejs-cube.json --out out/threejs-cube",
     "example:v2": "node run-job.js --job ../examples/v2-showcase.json --out out/v2-showcase",
     "test": "node ../farm/test-farm.js && node test-export.js",
-    "test:farm": "node ../farm/test-farm.js"
+    "test:farm": "node ../farm/test-farm.js",
+    "preflight": "node preflight-job.js"
   },
   "dependencies": {
     "playwright": "1.57.0"
