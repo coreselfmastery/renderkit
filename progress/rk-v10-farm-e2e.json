@@ -1,9 +1,10 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-11T08:45:44.003Z",
-  "note": "timeline compiled",
-  "etaSec": 1521,
-  "seconds": 207
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T08:45:45.469Z",
+  "framesTotal": 900,
+  "note": "Chromium frame capture",
+  "etaSec": 1184,
+  "seconds": 209
 }
