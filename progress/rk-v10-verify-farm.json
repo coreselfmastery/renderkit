@@ -2,8 +2,8 @@
   "id": "rk-v10-verify-farm",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-11T12:05:11.448Z",
-  "note": "Kaggle kernels: 1/3 done",
-  "etaSec": 8748,
-  "seconds": 460
+  "updatedAt": "2026-12-11T12:07:11.588Z",
+  "note": "Kaggle kernels: 2/3 done",
+  "etaSec": 11031,
+  "seconds": 581
 }
