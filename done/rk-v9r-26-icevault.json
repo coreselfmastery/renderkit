@@ -1,0 +1,1092 @@
+{
+  "id": "rk-v9r-26-icevault",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 16/20 — WATER VAULT · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "WATER VAULT"
+    }
+  },
+  "duration": 16,
+  "seed": 926,
+  "background": "#050810",
+  "script": "Antarctica holds about ninety percent of Earth's ice, and seventy percent of all its fresh water. If it all melted, the oceans would rise by roughly sixty meters. Every coastal city on this planet is quietly betting that this ice stays exactly where it is.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "colossal antarctic ice cliffs meeting dark polar ocean water, vertical composition, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 360
+      },
+      {
+        "id": "broll2",
+        "prompt": "glacier cross section with ancient blue ice layers glowing in deep crevasse light, scientific art",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 361
+      },
+      {
+        "id": "broll3",
+        "prompt": "flooded coastal city skyline half submerged in rising ocean water, dramatic concept art",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 362
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "90% OF EARTH'S ICE · ONE PLACE",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "ONE PLACE"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#60a5fa",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "IF IT MELTS · +60 METERS OF OCEAN",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#60a5fa",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "EVERY COASTAL CITY · BETTING ON ICE",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/kokoro-kokoro-am-onyx-antarctica-holds-about-ninety-per-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_onyx",
+        "__script": "Antarctica holds about ninety percent of Earth's ice, and seventy percent of all its fresh water. If it all melted, the oceans would rise by roughly sixty meters. Every coastal city on this planet is quietly betting that this ice stays exactly where it is.",
+        "__speechLang": "en",
+        "__duration": 14.357
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-26-icevault/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#60a5fa"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-26-icevault.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/colossal%20antarctic%20ice%20cliffs%20meeting%20dark%20polar%20ocean%20water%2C%20vertical%20composition%2C%20cinematic?width=1080&height=1920&seed=360&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/glacier%20cross%20section%20with%20ancient%20blue%20ice%20layers%20glowing%20in%20deep%20crevasse%20light%2C%20scientific%20art?width=1080&height=1920&seed=361&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/flooded%20coastal%20city%20skyline%20half%20submerged%20in%20rising%20ocean%20water%2C%20dramatic%20concept%20art?width=1080&height=1920&seed=362&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Antarctica",
+      "start": 0.5,
+      "end": 1.203,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "holds",
+      "start": 1.243,
+      "end": 1.484,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 1.545,
+      "end": 1.726,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "ninety",
+      "start": 1.746,
+      "end": 2.047,
+      "score": 0.646,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 2.107,
+      "end": 2.409,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.429,
+      "end": 2.469,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Earth's",
+      "start": 2.509,
+      "end": 2.81,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "ice,",
+      "start": 3.011,
+      "end": 3.172,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.353,
+      "end": 3.433,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "seventy",
+      "start": 3.514,
+      "end": 3.835,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 3.895,
+      "end": 4.197,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 4.217,
+      "end": 4.257,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 4.337,
+      "end": 4.458,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 4.518,
+      "end": 4.619,
+      "score": 0.677,
+      "emphasis": false
+    },
+    {
+      "word": "fresh",
+      "start": 4.699,
+      "end": 4.92,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "water.",
+      "start": 4.98,
+      "end": 5.302,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "If",
+      "start": 5.784,
+      "end": 5.844,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 5.884,
+      "end": 5.944,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 5.985,
+      "end": 6.105,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "melted,",
+      "start": 6.145,
+      "end": 6.507,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.708,
+      "end": 6.808,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "oceans",
+      "start": 6.929,
+      "end": 7.23,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "would",
+      "start": 7.27,
+      "end": 7.431,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "rise",
+      "start": 7.491,
+      "end": 7.813,
+      "score": 0.72,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 7.873,
+      "end": 7.994,
+      "score": 0.948,
+      "emphasis": false
+    },
+    {
+      "word": "roughly",
+      "start": 8.054,
+      "end": 8.315,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "sixty",
+      "start": 8.375,
+      "end": 8.677,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "meters.",
+      "start": 8.737,
+      "end": 9.641,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 9.621,
+      "end": 9.822,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "coastal",
+      "start": 9.883,
+      "end": 10.286,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "city",
+      "start": 10.326,
+      "end": 10.547,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 10.588,
+      "end": 10.648,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 10.668,
+      "end": 10.789,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 10.87,
+      "end": 11.192,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 11.292,
+      "end": 11.353,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "quietly",
+      "start": 11.413,
+      "end": 11.836,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "betting",
+      "start": 11.897,
+      "end": 12.179,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 12.239,
+      "end": 12.36,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "this",
+      "start": 12.38,
+      "end": 12.541,
+      "score": 0.632,
+      "emphasis": false
+    },
+    {
+      "word": "ice",
+      "start": 12.682,
+      "end": 12.783,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "stays",
+      "start": 12.823,
+      "end": 13.105,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "exactly",
+      "start": 13.206,
+      "end": 13.649,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 13.709,
+      "end": 13.87,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 13.91,
+      "end": 13.951,
+      "score": 0.966,
+      "emphasis": false
+    },
+    {
+      "word": "is.",
+      "start": 14.072,
+      "end": 14.877,
+      "score": 0.953,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 2.047,
+      "text": "Antarctica holds about ninety",
+      "words": [
+        {
+          "word": "Antarctica",
+          "start": 0.5,
+          "end": 1.203,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "holds",
+          "start": 1.243,
+          "end": 1.484,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 1.545,
+          "end": 1.726,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "ninety",
+          "start": 1.746,
+          "end": 2.047,
+          "score": 0.646,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.107,
+      "end": 3.172,
+      "text": "percent of Earth's ice,",
+      "words": [
+        {
+          "word": "percent",
+          "start": 2.107,
+          "end": 2.409,
+          "score": 0.794,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.429,
+          "end": 2.469,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "Earth's",
+          "start": 2.509,
+          "end": 2.81,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "ice,",
+          "start": 3.011,
+          "end": 3.172,
+          "score": 0.951,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.353,
+      "end": 4.257,
+      "text": "and seventy percent of",
+      "words": [
+        {
+          "word": "and",
+          "start": 3.353,
+          "end": 3.433,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "seventy",
+          "start": 3.514,
+          "end": 3.835,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 3.895,
+          "end": 4.197,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 4.217,
+          "end": 4.257,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.337,
+      "end": 5.302,
+      "text": "all its fresh water.",
+      "words": [
+        {
+          "word": "all",
+          "start": 4.337,
+          "end": 4.458,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 4.518,
+          "end": 4.619,
+          "score": 0.677,
+          "emphasis": false
+        },
+        {
+          "word": "fresh",
+          "start": 4.699,
+          "end": 4.92,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "water.",
+          "start": 4.98,
+          "end": 5.302,
+          "score": 0.846,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.784,
+      "end": 6.507,
+      "text": "If it all melted,",
+      "words": [
+        {
+          "word": "If",
+          "start": 5.784,
+          "end": 5.844,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 5.884,
+          "end": 5.944,
+          "score": 0.958,
+          "emphasis": false
+        },
+        {
+          "word": "all",
+          "start": 5.985,
+          "end": 6.105,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "melted,",
+          "start": 6.145,
+          "end": 6.507,
+          "score": 0.853,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.708,
+      "end": 7.813,
+      "text": "the oceans would rise",
+      "words": [
+        {
+          "word": "the",
+          "start": 6.708,
+          "end": 6.808,
+          "score": 0.692,
+          "emphasis": false
+        },
+        {
+          "word": "oceans",
+          "start": 6.929,
+          "end": 7.23,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "would",
+          "start": 7.27,
+          "end": 7.431,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "rise",
+          "start": 7.491,
+          "end": 7.813,
+          "score": 0.72,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.873,
+      "end": 9.641,
+      "text": "by roughly sixty meters.",
+      "words": [
+        {
+          "word": "by",
+          "start": 7.873,
+          "end": 7.994,
+          "score": 0.948,
+          "emphasis": false
+        },
+        {
+          "word": "roughly",
+          "start": 8.054,
+          "end": 8.315,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "sixty",
+          "start": 8.375,
+          "end": 8.677,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "meters.",
+          "start": 8.737,
+          "end": 9.641,
+          "score": 0.847,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.621,
+      "end": 10.648,
+      "text": "Every coastal city on",
+      "words": [
+        {
+          "word": "Every",
+          "start": 9.621,
+          "end": 9.822,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "coastal",
+          "start": 9.883,
+          "end": 10.286,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "city",
+          "start": 10.326,
+          "end": 10.547,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 10.588,
+          "end": 10.648,
+          "score": 0.996,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.668,
+      "end": 11.836,
+      "text": "this planet is quietly",
+      "words": [
+        {
+          "word": "this",
+          "start": 10.668,
+          "end": 10.789,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "planet",
+          "start": 10.87,
+          "end": 11.192,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 11.292,
+          "end": 11.353,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "quietly",
+          "start": 11.413,
+          "end": 11.836,
+          "score": 0.755,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.897,
+      "end": 12.783,
+      "text": "betting that this ice",
+      "words": [
+        {
+          "word": "betting",
+          "start": 11.897,
+          "end": 12.179,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 12.239,
+          "end": 12.36,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "this",
+          "start": 12.38,
+          "end": 12.541,
+          "score": 0.632,
+          "emphasis": false
+        },
+        {
+          "word": "ice",
+          "start": 12.682,
+          "end": 12.783,
+          "score": 0.984,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.823,
+      "end": 13.951,
+      "text": "stays exactly where it",
+      "words": [
+        {
+          "word": "stays",
+          "start": 12.823,
+          "end": 13.105,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "exactly",
+          "start": 13.206,
+          "end": 13.649,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "where",
+          "start": 13.709,
+          "end": 13.87,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 13.91,
+          "end": 13.951,
+          "score": 0.966,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.072,
+      "end": 14.877,
+      "text": "is.",
+      "words": [
+        {
+          "word": "is.",
+          "start": 14.072,
+          "end": 14.877,
+          "score": 0.953,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 45,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 288191,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:46:00.703Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-26-icevault",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-26-icevault",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7575957,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.8,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
