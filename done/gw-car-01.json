@@ -1,0 +1,65 @@
+{
+  "id": "gw-car-01",
+  "createdAt": "2026-12-11T10:53:38.494Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger carousel — Why money stopped being real in 1971 · 10 slides",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "graphic": {
+    "slides": 10
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-car-01.json",
+  "htmlOmitted": true,
+  "htmlBytes": 19824,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:16:41.781Z",
+  "runId": 48790025290,
+  "release": {
+    "tag": "rk-gw-car-01",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-car-01",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-03.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-04.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-05.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-06.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-07.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-08.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-09.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-10.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-03.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-04.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-05.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-06.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-07.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-08.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-09.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01/gw-car-01-10.png"
+  ]
+}
