@@ -1,10 +1,9 @@
 {
   "id": "gw-r08-what-backs-it-03",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T15:00:49.298Z",
-  "framesTotal": 1200,
-  "note": "Chromium frame capture",
-  "etaSec": 145,
-  "seconds": 26
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:00:51.405Z",
+  "note": "preflight: page errors — SyntaxError: missing ) after argument list",
+  "etaSec": 0,
+  "seconds": 28
 }
