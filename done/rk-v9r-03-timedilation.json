@@ -1,0 +1,883 @@
+{
+  "id": "rk-v9r-03-timedilation",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 3/10 — TIME DILATION · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "TIME DILATION"
+    }
+  },
+  "duration": 16,
+  "seed": 903,
+  "background": "#08060f",
+  "script": "Near a black hole, time itself slows down. Watch from a safe distance, and a friend falling in appears frozen forever at the horizon. Gravity does not just pull. It bends time.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "massive black hole with glowing orange accretion disk and gravitational lensing, interstellar style, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 130
+      },
+      {
+        "id": "broll2",
+        "prompt": "surreal clock face warping and stretching as it approaches a dark sphere, time distortion concept, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 131
+      },
+      {
+        "id": "broll3",
+        "prompt": "lone astronaut silhouette floating toward a black hole event horizon, faint red shift glow, deep space",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 132
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "TIME STOPS AT THE EDGE",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "TIME",
+          "STOPS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#a78bfa",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE HORIZON FREEZES EVERYTHING",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#a78bfa",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "GRAVITY BENDS TIME ITSELF",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/kokoro-kokoro-am-fenrir-near-a-black-hole-time-itself-s-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_fenrir",
+        "__script": "Near a black hole, time itself slows down. Watch from a safe distance, and a friend falling in appears frozen forever at the horizon. Gravity does not just pull. It bends time.",
+        "__speechLang": "en",
+        "__duration": 11.563
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-03-timedilation/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#a78bfa"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-03-timedilation.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/massive%20black%20hole%20with%20glowing%20orange%20accretion%20disk%20and%20gravitational%20lensing%2C%20interstellar%20style%2C%20vertical%20composition?width=1080&height=1920&seed=130&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/surreal%20clock%20face%20warping%20and%20stretching%20as%20it%20approaches%20a%20dark%20sphere%2C%20time%20distortion%20concept%2C%20cinematic?width=1080&height=1920&seed=131&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/lone%20astronaut%20silhouette%20floating%20toward%20a%20black%20hole%20event%20horizon%2C%20faint%20red%20shift%20glow%2C%20deep%20space?width=1080&height=1920&seed=132&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Near",
+      "start": 0.5,
+      "end": 0.861,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 0.901,
+      "end": 0.941,
+      "score": 0.011,
+      "emphasis": false
+    },
+    {
+      "word": "black",
+      "start": 0.982,
+      "end": 1.243,
+      "score": 0.963,
+      "emphasis": false
+    },
+    {
+      "word": "hole,",
+      "start": 1.303,
+      "end": 1.584,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "time",
+      "start": 1.704,
+      "end": 1.965,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "itself",
+      "start": 2.026,
+      "end": 2.367,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "slows",
+      "start": 2.467,
+      "end": 2.869,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "down.",
+      "start": 2.929,
+      "end": 3.23,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "Watch",
+      "start": 3.29,
+      "end": 3.933,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 3.973,
+      "end": 4.113,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 4.154,
+      "end": 4.194,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "safe",
+      "start": 4.254,
+      "end": 4.515,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "distance,",
+      "start": 4.575,
+      "end": 5.017,
+      "score": 0.932,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 5.097,
+      "end": 5.177,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 5.218,
+      "end": 5.258,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "friend",
+      "start": 5.338,
+      "end": 5.639,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "falling",
+      "start": 5.78,
+      "end": 6.161,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 6.302,
+      "end": 6.402,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "appears",
+      "start": 6.422,
+      "end": 6.844,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "frozen",
+      "start": 6.964,
+      "end": 7.386,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "forever",
+      "start": 7.486,
+      "end": 7.847,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 7.928,
+      "end": 7.968,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.008,
+      "end": 8.108,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "horizon.",
+      "start": 8.148,
+      "end": 8.69,
+      "score": 0.969,
+      "emphasis": false
+    },
+    {
+      "word": "Gravity",
+      "start": 9.192,
+      "end": 9.654,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "does",
+      "start": 9.714,
+      "end": 9.875,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 9.915,
+      "end": 10.076,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 10.116,
+      "end": 10.296,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "pull.",
+      "start": 10.377,
+      "end": 10.698,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 10.718,
+      "end": 11.119,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "bends",
+      "start": 11.18,
+      "end": 11.461,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "time.",
+      "start": 11.501,
+      "end": 12.083,
+      "score": 0.901,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.584,
+      "text": "Near a black hole,",
+      "words": [
+        {
+          "word": "Near",
+          "start": 0.5,
+          "end": 0.861,
+          "score": 0.777,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 0.901,
+          "end": 0.941,
+          "score": 0.011,
+          "emphasis": false
+        },
+        {
+          "word": "black",
+          "start": 0.982,
+          "end": 1.243,
+          "score": 0.963,
+          "emphasis": false
+        },
+        {
+          "word": "hole,",
+          "start": 1.303,
+          "end": 1.584,
+          "score": 0.919,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.704,
+      "end": 3.23,
+      "text": "time itself slows down.",
+      "words": [
+        {
+          "word": "time",
+          "start": 1.704,
+          "end": 1.965,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "itself",
+          "start": 2.026,
+          "end": 2.367,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "slows",
+          "start": 2.467,
+          "end": 2.869,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "down.",
+          "start": 2.929,
+          "end": 3.23,
+          "score": 0.962,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.29,
+      "end": 4.515,
+      "text": "Watch from a safe",
+      "words": [
+        {
+          "word": "Watch",
+          "start": 3.29,
+          "end": 3.933,
+          "score": 0.976,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 3.973,
+          "end": 4.113,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 4.154,
+          "end": 4.194,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "safe",
+          "start": 4.254,
+          "end": 4.515,
+          "score": 0.777,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.575,
+      "end": 5.639,
+      "text": "distance, and a friend",
+      "words": [
+        {
+          "word": "distance,",
+          "start": 4.575,
+          "end": 5.017,
+          "score": 0.932,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 5.097,
+          "end": 5.177,
+          "score": 0.955,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 5.218,
+          "end": 5.258,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "friend",
+          "start": 5.338,
+          "end": 5.639,
+          "score": 0.689,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.78,
+      "end": 7.386,
+      "text": "falling in appears frozen",
+      "words": [
+        {
+          "word": "falling",
+          "start": 5.78,
+          "end": 6.161,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 6.302,
+          "end": 6.402,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "appears",
+          "start": 6.422,
+          "end": 6.844,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "frozen",
+          "start": 6.964,
+          "end": 7.386,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.486,
+      "end": 8.69,
+      "text": "forever at the horizon.",
+      "words": [
+        {
+          "word": "forever",
+          "start": 7.486,
+          "end": 7.847,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 7.928,
+          "end": 7.968,
+          "score": 0.586,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.008,
+          "end": 8.108,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "horizon.",
+          "start": 8.148,
+          "end": 8.69,
+          "score": 0.969,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.192,
+      "end": 10.296,
+      "text": "Gravity does not just",
+      "words": [
+        {
+          "word": "Gravity",
+          "start": 9.192,
+          "end": 9.654,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "does",
+          "start": 9.714,
+          "end": 9.875,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 9.915,
+          "end": 10.076,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 10.116,
+          "end": 10.296,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.377,
+      "end": 12.083,
+      "text": "pull. It bends time.",
+      "words": [
+        {
+          "word": "pull.",
+          "start": 10.377,
+          "end": 10.698,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 10.718,
+          "end": 11.119,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "bends",
+          "start": 11.18,
+          "end": 11.461,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "time.",
+          "start": 11.501,
+          "end": 12.083,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 32,
+    "captionCount": 8,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 214652,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:45:09.197Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-03-timedilation",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-03-timedilation",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/rk-v9r-03-timedilation.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/rk-v9r-03-timedilation-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/rk-v9r-03-timedilation.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/rk-v9r-03-timedilation-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-03-timedilation/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 5855054,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5.8,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 1,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
