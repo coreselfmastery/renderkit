@@ -1,6 +1,6 @@
 {
   "id": "gw-doc-goldwindow",
-  "createdAt": "2026-12-11T10:31:59.961Z",
+  "createdAt": "2026-12-11T10:59:19.291Z",
   "output": {
     "aspect": "16:9",
     "resolution": "1080p",
@@ -138,17 +138,17 @@
     ],
     "sfx": [
       {
-        "src": "sfx:sub-boom-cinema",
+        "src": "sfx:boom",
         "at": 0.15,
         "volume": 0.9
       },
       {
-        "src": "sfx:whoosh-whip",
+        "src": "sfx:whoosh",
         "at": 24.6,
         "volume": 0.7
       },
       {
-        "src": "sfx:ding-bright",
+        "src": "sfx:ding",
         "at": 46.4,
         "volume": 0.5
       },
@@ -158,17 +158,17 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:whoosh-deep",
+        "src": "sfx:whoosh",
         "at": 84.6,
         "volume": 0.65
       },
       {
-        "src": "sfx:tick-tense",
+        "src": "sfx:tick",
         "at": 96,
         "volume": 0.45
       },
       {
-        "src": "sfx:tick-tense",
+        "src": "sfx:tick",
         "at": 104,
         "volume": 0.45
       },
@@ -178,17 +178,17 @@
         "volume": 0.55
       },
       {
-        "src": "sfx:whoosh-deep",
+        "src": "sfx:whoosh",
         "at": 124.6,
         "volume": 0.7
       },
       {
-        "src": "sfx:tape-hiss",
+        "src": "sfx:hat",
         "at": 126.5,
         "volume": 0.3
       },
       {
-        "src": "sfx:sub-boom-cinema",
+        "src": "sfx:boom",
         "at": 164.9,
         "volume": 0.8
       },
@@ -293,37 +293,37 @@
         "volume": 0.42
       },
       {
-        "src": "sfx:impact-slam",
+        "src": "sfx:impact",
         "at": 183.5,
         "volume": 0.8
       },
       {
-        "src": "sfx:whoosh-blade",
+        "src": "sfx:whoosh",
         "at": 204.6,
         "volume": 0.7
       },
       {
-        "src": "sfx:riser-3s",
+        "src": "sfx:riser",
         "at": 211,
         "volume": 0.5
       },
       {
-        "src": "sfx:impact-punch",
+        "src": "sfx:punch",
         "at": 213.6,
         "volume": 0.9
       },
       {
-        "src": "sfx:whoosh-pan",
+        "src": "sfx:whoosh",
         "at": 244.6,
         "volume": 0.75
       },
       {
-        "src": "sfx:riser-5s",
+        "src": "sfx:riser",
         "at": 247,
         "volume": 0.45
       },
       {
-        "src": "sfx:alarm-classic",
+        "src": "sfx:alarm",
         "at": 251.2,
         "volume": 0.3
       },
@@ -333,7 +333,7 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:whoosh-big",
+        "src": "sfx:whoosh",
         "at": 284.6,
         "volume": 0.75
       },
@@ -358,32 +358,32 @@
         "volume": 0.4
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 298,
         "volume": 0.6
       },
       {
-        "src": "sfx:whoosh-wide",
+        "src": "sfx:whoosh",
         "at": 324.6,
         "volume": 0.7
       },
       {
-        "src": "sfx:cash-ding",
+        "src": "sfx:cash",
         "at": 328.6,
         "volume": 0.65
       },
       {
-        "src": "sfx:sub-boom",
+        "src": "sfx:boom",
         "at": 334.2,
         "volume": 0.85
       },
       {
-        "src": "sfx:whoosh-fast",
+        "src": "sfx:whoosh",
         "at": 364.6,
         "volume": 0.7
       },
       {
-        "src": "sfx:riser-5s",
+        "src": "sfx:riser",
         "at": 367,
         "volume": 0.5
       },
@@ -393,12 +393,12 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:ding-bright",
+        "src": "sfx:ding",
         "at": 376,
         "volume": 0.5
       },
       {
-        "src": "sfx:whoosh-soft",
+        "src": "sfx:whoosh",
         "at": 404.6,
         "volume": 0.7
       },
@@ -408,47 +408,47 @@
         "volume": 0.45
       },
       {
-        "src": "sfx:ui-hover",
+        "src": "sfx:click",
         "at": 413.5,
         "volume": 0.35
       },
       {
-        "src": "sfx:whoosh-deep",
+        "src": "sfx:whoosh",
         "at": 444.6,
         "volume": 0.75
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 447,
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 447.8,
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 448.6,
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 449.4,
         "volume": 0.5
       },
       {
-        "src": "sfx:whoosh-deep",
+        "src": "sfx:whoosh",
         "at": 479.6,
         "volume": 0.75
       },
       {
-        "src": "sfx:swell-deep",
+        "src": "sfx:bell",
         "at": 490.2,
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 493.2,
         "volume": 0.6
       },
@@ -458,7 +458,7 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:swell-warm",
+        "src": "sfx:bell",
         "at": 565,
         "volume": 0.45
       }
