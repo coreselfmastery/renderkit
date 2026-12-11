@@ -46,7 +46,10 @@ console.log('[farm tests] RenderKit v10 — Kaggle GPU Farm suite\n');
 /* ------------------------------- models --------------------------------- */
 t('catalog: all four modalities with permissive default models', () => {
   for (const m of ['image', 'sfx', 'bgm', 'voice']) assert.ok(CATALOG[m], 'missing modality ' + m);
-  assert.strictEqual(getModel('image', DEFAULT_MODEL.image).license, 'Apache-2.0');
+  // v10: SDXL (Open RAIL++-M) is the verified T4 farm image default —
+  // commercial use OK; Z-Image-Turbo (Apache-2.0) is the opt-in.
+  assert.strictEqual(getModel('image', DEFAULT_MODEL.image).license, 'CreativeML Open RAIL++-M');
+  assert.strictEqual(getModel('image', 'zimage-turbo').license, 'Apache-2.0');
   assert.strictEqual(getModel('sfx', DEFAULT_MODEL.sfx).license, 'MIT (code + weights)');
   assert.strictEqual(getModel('bgm', DEFAULT_MODEL.bgm).license, 'MIT (code) + open weights');
   assert.strictEqual(getModel('voice', DEFAULT_MODEL.voice).license, 'Apache-2.0');
