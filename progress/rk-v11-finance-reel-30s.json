@@ -1,10 +1,10 @@
 {
   "id": "rk-v11-finance-reel-30s",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T15:06:16.484Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 22,
-  "seconds": 159,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T15:06:56.663Z",
+  "note": "publishing public release",
+  "etaSec": 6,
+  "seconds": 199,
   "runId": "48808853496"
 }
