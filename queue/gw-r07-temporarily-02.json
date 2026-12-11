@@ -1,6 +1,6 @@
 {
   "id": "gw-r07-temporarily-02",
-  "createdAt": "2026-12-11T11:13:16.963Z",
+  "createdAt": "2026-12-11T11:16:17.989Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -20,7 +20,7 @@
   },
   "settleMs": 500,
   "script": "The funniest word in monetary history — temporarily. August 15th, 1971 — I have directed Secretary Connally to suspend temporarily the convertibility of the dollar into gold. Temporary. It has now been fifty-five years. There was a devaluation to thirty-eight dollars in December. Then forty-two. Then, 1973 — the currencies float, and the temporary measure became permanent architecture. Nothing is as permanent as a temporary government program. Especially one that prints money.",
-  "notes": "Ledger R7 — Temporarily: 55 Years · THE LEDGER (v2 — lifted layout clear of captions)",
+  "notes": "Ledger R7 — Temporarily: 55 Years · THE LEDGER (v2 — lifted layout + valid sfx)",
   "audio": {
     "vo": [
       {
@@ -66,7 +66,7 @@
         "volume": 0.45
       },
       {
-        "src": "sfx:impact-punch",
+        "src": "sfx:punch",
         "at": 12.2,
         "volume": 0.85
       },
@@ -116,7 +116,5 @@
     "opacity": 0.4,
     "margin": 0.03,
     "text": "THE LEDGER"
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-11T11:14:53.172Z"
+  }
 }
