@@ -1,0 +1,1071 @@
+{
+  "id": "rk-v9r-14-lightning",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 4/20 — STORM FACTORY · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "STORM FACTORY"
+    }
+  },
+  "duration": 16,
+  "seed": 914,
+  "background": "#0a0a04",
+  "script": "Around the planet, lightning strikes about eight million times every single day. Each bolt heats the air around it to thirty thousand degrees — five times hotter than the surface of the Sun. And thunder? That is just the sky, echoing after the flash.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "colossal forked lightning bolts striking a dark plain at night, multiple branching channels, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 240
+      },
+      {
+        "id": "broll2",
+        "prompt": "lightning channel glowing inside towering storm clouds seen from above, aircraft view, dramatic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 241
+      },
+      {
+        "id": "broll3",
+        "prompt": "ground lightning strike explosion with debris and plasma glow, ultra slow motion look, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 242
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "8 MILLION STRIKES EVERY DAY",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "8 MILLION"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#fde047",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "30,000°C INSIDE EVERY BOLT",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#fde047",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE SKY IS AN ARSENAL",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/kokoro-kokoro-af-nova-around-the-planet-lightning-strik-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_nova",
+        "__script": "Around the planet, lightning strikes about eight million times every single day. Each bolt heats the air around it to thirty thousand degrees — five times hotter than the surface of the Sun. And thunder? That is just the sky, echoing after the flash.",
+        "__speechLang": "en",
+        "__duration": 13.611
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-14-lightning/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#fde047"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-14-lightning.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/colossal%20forked%20lightning%20bolts%20striking%20a%20dark%20plain%20at%20night%2C%20multiple%20branching%20channels%2C%20vertical%20composition?width=1080&height=1920&seed=240&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/lightning%20channel%20glowing%20inside%20towering%20storm%20clouds%20seen%20from%20above%2C%20aircraft%20view%2C%20dramatic?width=1080&height=1920&seed=241&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/ground%20lightning%20strike%20explosion%20with%20debris%20and%20plasma%20glow%2C%20ultra%20slow%20motion%20look%2C%20cinematic?width=1080&height=1920&seed=242&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Around",
+      "start": 0.5,
+      "end": 0.761,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 0.801,
+      "end": 0.861,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "planet,",
+      "start": 0.901,
+      "end": 1.242,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "lightning",
+      "start": 1.383,
+      "end": 1.744,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "strikes",
+      "start": 1.804,
+      "end": 2.125,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 2.185,
+      "end": 2.366,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "eight",
+      "start": 2.466,
+      "end": 2.627,
+      "score": 0.497,
+      "emphasis": false
+    },
+    {
+      "word": "million",
+      "start": 2.727,
+      "end": 3.068,
+      "score": 0.886,
+      "emphasis": true
+    },
+    {
+      "word": "times",
+      "start": 3.129,
+      "end": 3.43,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 3.47,
+      "end": 3.771,
+      "score": 0.696,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 3.851,
+      "end": 4.132,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "day.",
+      "start": 4.192,
+      "end": 4.413,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "Each",
+      "start": 4.433,
+      "end": 5.155,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "bolt",
+      "start": 5.235,
+      "end": 5.476,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "heats",
+      "start": 5.536,
+      "end": 5.777,
+      "score": 0.648,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.817,
+      "end": 5.918,
+      "score": 0.666,
+      "emphasis": false
+    },
+    {
+      "word": "air",
+      "start": 6.018,
+      "end": 6.118,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "around",
+      "start": 6.178,
+      "end": 6.379,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 6.419,
+      "end": 6.459,
+      "score": 0.504,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 6.499,
+      "end": 6.6,
+      "score": 0.534,
+      "emphasis": false
+    },
+    {
+      "word": "thirty",
+      "start": 6.68,
+      "end": 6.941,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 7.001,
+      "end": 7.342,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "degrees",
+      "start": 7.382,
+      "end": 7.744,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 7.764,
+      "end": 7.804,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 8.004,
+      "end": 8.245,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "times",
+      "start": 8.305,
+      "end": 8.586,
+      "score": 0.683,
+      "emphasis": false
+    },
+    {
+      "word": "hotter",
+      "start": 8.626,
+      "end": 8.927,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 8.967,
+      "end": 9.068,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.108,
+      "end": 9.188,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "surface",
+      "start": 9.228,
+      "end": 9.549,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 9.589,
+      "end": 9.63,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.67,
+      "end": 9.77,
+      "score": 0.334,
+      "emphasis": false
+    },
+    {
+      "word": "Sun.",
+      "start": 9.81,
+      "end": 10.031,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "And",
+      "start": 10.653,
+      "end": 10.713,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "thunder?",
+      "start": 10.793,
+      "end": 11.616,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 11.596,
+      "end": 11.758,
+      "score": 0.315,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 11.799,
+      "end": 11.839,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 11.88,
+      "end": 12.204,
+      "score": 0.529,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.225,
+      "end": 12.286,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "sky,",
+      "start": 12.306,
+      "end": 12.529,
+      "score": 0.469,
+      "emphasis": false
+    },
+    {
+      "word": "echoing",
+      "start": 12.549,
+      "end": 12.914,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "after",
+      "start": 13.016,
+      "end": 13.198,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 13.239,
+      "end": 13.3,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "flash.",
+      "start": 13.34,
+      "end": 14.131,
+      "score": 0.809,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.744,
+      "text": "Around the planet, lightning",
+      "words": [
+        {
+          "word": "Around",
+          "start": 0.5,
+          "end": 0.761,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 0.801,
+          "end": 0.861,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "planet,",
+          "start": 0.901,
+          "end": 1.242,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "lightning",
+          "start": 1.383,
+          "end": 1.744,
+          "score": 0.752,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.804,
+      "end": 3.068,
+      "text": "strikes about eight million",
+      "words": [
+        {
+          "word": "strikes",
+          "start": 1.804,
+          "end": 2.125,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "about",
+          "start": 2.185,
+          "end": 2.366,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "eight",
+          "start": 2.466,
+          "end": 2.627,
+          "score": 0.497,
+          "emphasis": false
+        },
+        {
+          "word": "million",
+          "start": 2.727,
+          "end": 3.068,
+          "score": 0.886,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 3.129,
+      "end": 4.413,
+      "text": "times every single day.",
+      "words": [
+        {
+          "word": "times",
+          "start": 3.129,
+          "end": 3.43,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 3.47,
+          "end": 3.771,
+          "score": 0.696,
+          "emphasis": false
+        },
+        {
+          "word": "single",
+          "start": 3.851,
+          "end": 4.132,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "day.",
+          "start": 4.192,
+          "end": 4.413,
+          "score": 0.791,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.433,
+      "end": 5.918,
+      "text": "Each bolt heats the",
+      "words": [
+        {
+          "word": "Each",
+          "start": 4.433,
+          "end": 5.155,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "bolt",
+          "start": 5.235,
+          "end": 5.476,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "heats",
+          "start": 5.536,
+          "end": 5.777,
+          "score": 0.648,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 5.817,
+          "end": 5.918,
+          "score": 0.666,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.018,
+      "end": 6.6,
+      "text": "air around it to",
+      "words": [
+        {
+          "word": "air",
+          "start": 6.018,
+          "end": 6.118,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "around",
+          "start": 6.178,
+          "end": 6.379,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 6.419,
+          "end": 6.459,
+          "score": 0.504,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 6.499,
+          "end": 6.6,
+          "score": 0.534,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.68,
+      "end": 7.804,
+      "text": "thirty thousand degrees —",
+      "words": [
+        {
+          "word": "thirty",
+          "start": 6.68,
+          "end": 6.941,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 7.001,
+          "end": 7.342,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "degrees",
+          "start": 7.382,
+          "end": 7.744,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 7.764,
+          "end": 7.804,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.004,
+      "end": 9.068,
+      "text": "five times hotter than",
+      "words": [
+        {
+          "word": "five",
+          "start": 8.004,
+          "end": 8.245,
+          "score": 0.788,
+          "emphasis": false
+        },
+        {
+          "word": "times",
+          "start": 8.305,
+          "end": 8.586,
+          "score": 0.683,
+          "emphasis": false
+        },
+        {
+          "word": "hotter",
+          "start": 8.626,
+          "end": 8.927,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 8.967,
+          "end": 9.068,
+          "score": 0.879,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.108,
+      "end": 9.77,
+      "text": "the surface of the",
+      "words": [
+        {
+          "word": "the",
+          "start": 9.108,
+          "end": 9.188,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "surface",
+          "start": 9.228,
+          "end": 9.549,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 9.589,
+          "end": 9.63,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.67,
+          "end": 9.77,
+          "score": 0.334,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.81,
+      "end": 11.758,
+      "text": "Sun. And thunder? That",
+      "words": [
+        {
+          "word": "Sun.",
+          "start": 9.81,
+          "end": 10.031,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "And",
+          "start": 10.653,
+          "end": 10.713,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "thunder?",
+          "start": 10.793,
+          "end": 11.616,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 11.596,
+          "end": 11.758,
+          "score": 0.315,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.799,
+      "end": 12.529,
+      "text": "is just the sky,",
+      "words": [
+        {
+          "word": "is",
+          "start": 11.799,
+          "end": 11.839,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 11.88,
+          "end": 12.204,
+          "score": 0.529,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.225,
+          "end": 12.286,
+          "score": 0.333,
+          "emphasis": false
+        },
+        {
+          "word": "sky,",
+          "start": 12.306,
+          "end": 12.529,
+          "score": 0.469,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.549,
+      "end": 14.131,
+      "text": "echoing after the flash.",
+      "words": [
+        {
+          "word": "echoing",
+          "start": 12.549,
+          "end": 12.914,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "after",
+          "start": 13.016,
+          "end": 13.198,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 13.239,
+          "end": 13.3,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "flash.",
+          "start": 13.34,
+          "end": 14.131,
+          "score": 0.809,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 44,
+    "captionCount": 11,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 224421,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:48:59.368Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-14-lightning",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-14-lightning",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/rk-v9r-14-lightning.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/rk-v9r-14-lightning-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/rk-v9r-14-lightning.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/rk-v9r-14-lightning-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-14-lightning/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 6442921,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
