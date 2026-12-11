@@ -8,9 +8,12 @@ name: Gallery index
 # "could not load releases: HTTP 403" and an EMPTY gallery for an hour.
 #
 # Triggers: every render publishes a GitHub Release (rk-*) -> this refreshes
-# the index -> the docs/** push redeploys Pages -> the gallery is instantly
-# current. The twice-daily schedule is a safety net (drafts flipped to
+# the index. The twice-daily schedule is a safety net (drafts flipped to
 # published by hand, deleted releases, index drift).
+#
+# NOTE: the index commit is pushed with GITHUB_TOKEN, and pushes made with
+# GITHUB_TOKEN NEVER trigger on:push workflows (GitHub's recursion guard) —
+# so this workflow explicitly dispatches the Pages deploy right after.
 on:
   release:
     types: [published, deleted]
@@ -20,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: gallery-index
@@ -32,7 +36,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Regenerate docs/releases-index.json
+        id: gen
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node .github/scripts/gallery-index.js
+      - name: Redeploy Pages with the fresh index
+        if: steps.gen.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 5
+          gh workflow run pages.yml
+          echo "pages.yml dispatched — the static index goes live in ~1 min"

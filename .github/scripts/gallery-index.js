@@ -85,6 +85,11 @@ function main() {
   execFileSync('git', ['commit', '-m', 'renderkit: gallery releases-index.json (' + releases.length + ' releases)']);
   execFileSync('git', ['push']);
   console.log('committed — Pages will redeploy with the fresh index');
+  // Signal the workflow step (GITHUB_TOKEN pushes never trigger on:push
+  // workflows, so the workflow dispatches the Pages deploy itself).
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, 'committed=true\n');
+  }
 }
 
 try { main(); } catch (e) { console.error(e && e.message ? e.message : e); process.exit(1); }
