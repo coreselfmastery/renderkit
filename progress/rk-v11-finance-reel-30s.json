@@ -1,10 +1,49 @@
 {
   "id": "rk-v11-finance-reel-30s",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T15:06:56.663Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:07:04.977Z",
   "note": "publishing public release",
   "etaSec": 6,
   "seconds": 199,
-  "runId": "48808853496"
+  "runId": "48808853496",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v11-finance-reel-30s/rk-v11-finance-reel-30s.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v11-finance-reel-30s/rk-v11-finance-reel-30s.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v11-finance-reel-30s/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v11-finance-reel-30s/rk-v11-finance-reel-30s-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v11-finance-reel-30s",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 30,
+      "expectedSeconds": 30,
+      "durationDrift": 0,
+      "sizeBytes": 9493260,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 900,
+      "expectedFrames": 900,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 30,
+      "audioDuration": 30,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 5.2,
+      "maxStaticRunSec": 0.2,
+      "sceneStaticPct": 13.6,
+      "maxSceneStaticRunSec": 1.33,
+      "blackPct": 24,
+      "sampledFrames": 900,
+      "audioPeakDb": -1.37271,
+      "audioClipped": 0,
+      "audioLufsI": -14.7,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
