@@ -1,7 +1,9 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48790025290",
-  "updatedAt": "2026-12-11T13:14:57.890Z"
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-11T13:19:56.141Z",
+  "note": "Kaggle kernels: 1/3 done",
+  "etaSec": 4090,
+  "seconds": 215
 }
