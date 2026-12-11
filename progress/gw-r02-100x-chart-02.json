@@ -1,9 +1,9 @@
 {
   "id": "gw-r02-100x-chart-02",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:18:14.833Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 16,
-  "seconds": 245
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:18:17.702Z",
+  "note": "publishing public release",
+  "etaSec": 8,
+  "seconds": 248
 }
