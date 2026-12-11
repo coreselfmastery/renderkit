@@ -1,11 +1,9 @@
 {
   "id": "gw-r03-bretton-60s",
-  "stage": "capture",
-  "percent": 60,
-  "updatedAt": "2026-12-11T13:20:15.428Z",
-  "framesDone": 859,
-  "framesTotal": 1350,
-  "minutesRendered": 0.64,
-  "etaSec": 144,
-  "seconds": 216
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T13:22:02.078Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 44,
+  "seconds": 323
 }
