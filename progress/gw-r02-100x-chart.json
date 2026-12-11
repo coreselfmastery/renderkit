@@ -1,9 +1,9 @@
 {
   "id": "gw-r02-100x-chart",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T10:40:40.797Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 27,
-  "seconds": 247
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T10:40:46.160Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 16,
+  "seconds": 253
 }
