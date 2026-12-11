@@ -1,11 +1,9 @@
 {
   "id": "gw-r07-temporarily",
-  "stage": "capture",
-  "percent": 82,
-  "updatedAt": "2026-12-11T11:04:20.260Z",
-  "framesDone": 982,
-  "framesTotal": 1020,
-  "minutesRendered": 0.96,
-  "etaSec": 40,
-  "seconds": 182
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T11:04:26.806Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 26,
+  "seconds": 188
 }
