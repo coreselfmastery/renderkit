@@ -1,7 +1,11 @@
 {
   "id": "rk-v10-verify-farm",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48777664186",
-  "updatedAt": "2026-12-11T11:56:19.322Z"
+  "updatedAt": "2026-12-11T11:57:31.036Z",
+  "note": "html job",
+  "durationSeconds": 0,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
