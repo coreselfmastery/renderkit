@@ -1,7 +1,11 @@
 {
   "id": "gw-r06-cash-erodes",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48790033793",
-  "updatedAt": "2026-12-11T13:14:49.963Z"
+  "updatedAt": "2026-12-11T13:18:04.049Z",
+  "note": "html job",
+  "durationSeconds": 36,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
