@@ -1,11 +1,11 @@
 {
   "id": "rk-v10-farm-final",
   "stage": "capture",
-  "percent": 35,
-  "updatedAt": "2026-12-11T11:20:28.067Z",
-  "framesDone": 255,
+  "percent": 43,
+  "updatedAt": "2026-12-11T11:20:53.238Z",
+  "framesDone": 361,
   "framesTotal": 900,
-  "minutesRendered": 0.28,
-  "etaSec": 3086,
-  "seconds": 1662
+  "minutesRendered": 0.4,
+  "etaSec": 2236,
+  "seconds": 1687
 }
