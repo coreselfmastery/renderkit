@@ -1,9 +1,9 @@
 {
   "id": "gw-r05-volcker",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T11:06:26.798Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 35,
-  "seconds": 312
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T11:06:33.199Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 20,
+  "seconds": 319
 }
