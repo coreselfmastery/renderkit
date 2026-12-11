@@ -1,0 +1,882 @@
+{
+  "id": "rk-v9r-02-scale",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 2/10 — THE SCALE · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "THE SCALE"
+    }
+  },
+  "duration": 16,
+  "seed": 902,
+  "background": "#060a10",
+  "script": "Light takes eight minutes to reach us from the Sun. Four years to arrive from the nearest star. And the observable universe? Ninety three billion light years wide — and still growing.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "extreme close-up of the sun surface with towering solar flares and plasma arcs, vertical composition, photoreal",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 120
+      },
+      {
+        "id": "broll2",
+        "prompt": "warp speed flight through starfield with motion light streaks toward a distant bright star, vertical cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 121
+      },
+      {
+        "id": "broll3",
+        "prompt": "hubble deep field style image, thousands of tiny galaxies scattered across pure black space, awe and depth",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 122
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "LIGHT IS SURPRISINGLY SLOW",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "SLOW"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#22d3ee",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "8 MINUTES · SUN TO YOUR SKIN",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#22d3ee",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "93 BILLION LIGHT YEARS · STILL EXPANDING",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/kokoro-kokoro-am-adam-light-takes-eight-minutes-to-reac-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_adam",
+        "__script": "Light takes eight minutes to reach us from the Sun. Four years to arrive from the nearest star. And the observable universe? Ninety three billion light years wide — and still growing.",
+        "__speechLang": "en",
+        "__duration": 10.24
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-02-scale/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#22d3ee"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-02-scale.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/extreme%20close-up%20of%20the%20sun%20surface%20with%20towering%20solar%20flares%20and%20plasma%20arcs%2C%20vertical%20composition%2C%20photoreal?width=1080&height=1920&seed=120&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/warp%20speed%20flight%20through%20starfield%20with%20motion%20light%20streaks%20toward%20a%20distant%20bright%20star%2C%20vertical%20cinematic?width=1080&height=1920&seed=121&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/hubble%20deep%20field%20style%20image%2C%20thousands%20of%20tiny%20galaxies%20scattered%20across%20pure%20black%20space%2C%20awe%20and%20depth?width=1080&height=1920&seed=122&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Light",
+      "start": 0.5,
+      "end": 0.761,
+      "score": 0.666,
+      "emphasis": false
+    },
+    {
+      "word": "takes",
+      "start": 0.801,
+      "end": 1.042,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "eight",
+      "start": 1.143,
+      "end": 1.283,
+      "score": 0.606,
+      "emphasis": false
+    },
+    {
+      "word": "minutes",
+      "start": 1.343,
+      "end": 1.604,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 1.665,
+      "end": 1.745,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "reach",
+      "start": 1.825,
+      "end": 2.026,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "us",
+      "start": 2.086,
+      "end": 2.167,
+      "score": 0.56,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 2.227,
+      "end": 2.347,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.387,
+      "end": 2.468,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "Sun.",
+      "start": 2.528,
+      "end": 2.769,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "Four",
+      "start": 3.331,
+      "end": 3.552,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 3.632,
+      "end": 3.893,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 3.953,
+      "end": 4.054,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "arrive",
+      "start": 4.134,
+      "end": 4.476,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 4.536,
+      "end": 4.656,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.676,
+      "end": 4.757,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "nearest",
+      "start": 4.817,
+      "end": 5.098,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "star.",
+      "start": 5.138,
+      "end": 5.5,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "And",
+      "start": 5.961,
+      "end": 6.042,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.062,
+      "end": 6.142,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "observable",
+      "start": 6.202,
+      "end": 6.744,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "universe?",
+      "start": 6.764,
+      "end": 7.648,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "Ninety",
+      "start": 7.668,
+      "end": 7.929,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 7.989,
+      "end": 8.21,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "billion",
+      "start": 8.29,
+      "end": 8.672,
+      "score": 0.929,
+      "emphasis": true
+    },
+    {
+      "word": "light",
+      "start": 8.732,
+      "end": 8.953,
+      "score": 0.61,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 8.993,
+      "end": 9.234,
+      "score": 0.666,
+      "emphasis": false
+    },
+    {
+      "word": "wide",
+      "start": 9.335,
+      "end": 9.716,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 9.736,
+      "end": 9.836,
+      "score": 0.742,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 9.857,
+      "end": 9.937,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 9.997,
+      "end": 10.218,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "growing.",
+      "start": 10.278,
+      "end": 10.76,
+      "score": 0.768,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.604,
+      "text": "Light takes eight minutes",
+      "words": [
+        {
+          "word": "Light",
+          "start": 0.5,
+          "end": 0.761,
+          "score": 0.666,
+          "emphasis": false
+        },
+        {
+          "word": "takes",
+          "start": 0.801,
+          "end": 1.042,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "eight",
+          "start": 1.143,
+          "end": 1.283,
+          "score": 0.606,
+          "emphasis": false
+        },
+        {
+          "word": "minutes",
+          "start": 1.343,
+          "end": 1.604,
+          "score": 0.747,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.665,
+      "end": 2.347,
+      "text": "to reach us from",
+      "words": [
+        {
+          "word": "to",
+          "start": 1.665,
+          "end": 1.745,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "reach",
+          "start": 1.825,
+          "end": 2.026,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "us",
+          "start": 2.086,
+          "end": 2.167,
+          "score": 0.56,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 2.227,
+          "end": 2.347,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.387,
+      "end": 3.893,
+      "text": "the Sun. Four years",
+      "words": [
+        {
+          "word": "the",
+          "start": 2.387,
+          "end": 2.468,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "Sun.",
+          "start": 2.528,
+          "end": 2.769,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "Four",
+          "start": 3.331,
+          "end": 3.552,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 3.632,
+          "end": 3.893,
+          "score": 0.805,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.953,
+      "end": 4.757,
+      "text": "to arrive from the",
+      "words": [
+        {
+          "word": "to",
+          "start": 3.953,
+          "end": 4.054,
+          "score": 0.985,
+          "emphasis": false
+        },
+        {
+          "word": "arrive",
+          "start": 4.134,
+          "end": 4.476,
+          "score": 0.908,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 4.536,
+          "end": 4.656,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.676,
+          "end": 4.757,
+          "score": 0.715,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.817,
+      "end": 6.142,
+      "text": "nearest star. And the",
+      "words": [
+        {
+          "word": "nearest",
+          "start": 4.817,
+          "end": 5.098,
+          "score": 0.837,
+          "emphasis": false
+        },
+        {
+          "word": "star.",
+          "start": 5.138,
+          "end": 5.5,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "And",
+          "start": 5.961,
+          "end": 6.042,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.062,
+          "end": 6.142,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.202,
+      "end": 8.21,
+      "text": "observable universe? Ninety three",
+      "words": [
+        {
+          "word": "observable",
+          "start": 6.202,
+          "end": 6.744,
+          "score": 0.761,
+          "emphasis": false
+        },
+        {
+          "word": "universe?",
+          "start": 6.764,
+          "end": 7.648,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "Ninety",
+          "start": 7.668,
+          "end": 7.929,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 7.989,
+          "end": 8.21,
+          "score": 0.757,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.29,
+      "end": 9.716,
+      "text": "billion light years wide",
+      "words": [
+        {
+          "word": "billion",
+          "start": 8.29,
+          "end": 8.672,
+          "score": 0.929,
+          "emphasis": true
+        },
+        {
+          "word": "light",
+          "start": 8.732,
+          "end": 8.953,
+          "score": 0.61,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 8.993,
+          "end": 9.234,
+          "score": 0.666,
+          "emphasis": false
+        },
+        {
+          "word": "wide",
+          "start": 9.335,
+          "end": 9.716,
+          "score": 0.91,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.736,
+      "end": 10.76,
+      "text": "— and still growing.",
+      "words": [
+        {
+          "word": "—",
+          "start": 9.736,
+          "end": 9.836,
+          "score": 0.742,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 9.857,
+          "end": 9.937,
+          "score": 0.967,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 9.997,
+          "end": 10.218,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "growing.",
+          "start": 10.278,
+          "end": 10.76,
+          "score": 0.768,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 32,
+    "captionCount": 8,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 318116,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:46:56.364Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-02-scale",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-02-scale",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8423350,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.6,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 1.3,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
