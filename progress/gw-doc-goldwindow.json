@@ -1,11 +1,9 @@
 {
   "id": "gw-doc-goldwindow",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T11:17:53.666Z",
-  "note": "html job",
-  "durationSeconds": 582,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:24:17.085Z",
+  "note": "preflight: page errors — Failed to load resource: the server responded with a status of 402 () | Failed to load resource: the server responded with a status of 402 () | Failed to load resource: the server responded with a status of 402 () | Failed to load resource: the server responded with a status",
+  "etaSec": 0,
+  "seconds": 383
 }
