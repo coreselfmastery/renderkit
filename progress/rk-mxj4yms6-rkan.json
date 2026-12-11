@@ -1,12 +1,9 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T15:25:35.876Z",
-  "note": "html job",
-  "durationSeconds": 30,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T15:25:38.085Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 2,
   "runId": "48813030241"
 }
