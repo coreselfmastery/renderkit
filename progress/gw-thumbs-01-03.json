@@ -1,7 +1,11 @@
 {
   "id": "gw-thumbs-01-03",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48770589440",
-  "updatedAt": "2026-12-11T11:10:36.872Z"
+  "updatedAt": "2026-12-11T11:11:49.267Z",
+  "note": "html job",
+  "durationSeconds": 2,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
