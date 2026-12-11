@@ -1,9 +1,10 @@
 {
   "id": "gw-r08-what-backs-it-03",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T15:00:37.854Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 338,
-  "seconds": 14
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T15:00:49.298Z",
+  "framesTotal": 1200,
+  "note": "Chromium frame capture",
+  "etaSec": 145,
+  "seconds": 26
 }
