@@ -1,13 +1,10 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "capture",
-  "percent": 83,
-  "updatedAt": "2026-12-11T15:28:11.366Z",
-  "framesDone": 876,
-  "framesTotal": 900,
-  "minutesRendered": 29.2,
-  "progressFraction": 0.973,
-  "etaSec": 32,
-  "seconds": 155,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T15:28:16.335Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 22,
+  "seconds": 160,
   "runId": "48813030241"
 }
