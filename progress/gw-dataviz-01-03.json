@@ -1,8 +1,9 @@
 {
   "id": "gw-dataviz-01-03",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T11:22:57.740Z",
-  "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:23:00.200Z",
+  "note": "publishing graphic release",
+  "etaSec": 0,
+  "seconds": 5
 }
