@@ -1,9 +1,10 @@
 {
   "id": "gw-r05-volcker-03",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T13:18:07.737Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 432,
-  "seconds": 18
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T13:18:23.477Z",
+  "framesTotal": 1350,
+  "note": "Chromium frame capture",
+  "etaSec": 191,
+  "seconds": 34
 }
