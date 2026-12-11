@@ -1,0 +1,1155 @@
+{
+  "id": "rk-v9r-18-poleshift",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 8/20 — WANDERING POLE · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "WANDERING POLE"
+    }
+  },
+  "duration": 16,
+  "seed": 918,
+  "background": "#070810",
+  "script": "The magnetic North Pole is on the move — drifting across the Arctic from Canada toward Siberia, at speeds up to fifty kilometers in a single year. Navigation models have to update every five years just to keep up. The compass is chasing something that will not stand still.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "vintage brass compass trembling on a dark arctic map, moody macro photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 280
+      },
+      {
+        "id": "broll2",
+        "prompt": "aurora borealis over snowy arctic landscape with glowing magnetic field lines visualization overlay, scientific art",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 281
+      },
+      {
+        "id": "broll3",
+        "prompt": "the arctic seen from orbit with a glowing migration trail of the wandering north pole, earth science render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 282
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE NORTH POLE IS RUNNING AWAY",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "RUNNING"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#818cf8",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "TOWARD SIBERIA · UP TO 50 KM A YEAR",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#818cf8",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "EVEN THE COMPASS IS CHASING",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/kokoro-kokoro-am-puck-the-magnetic-north-pole-is-on-the-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_puck",
+        "__script": "The magnetic North Pole is on the move — drifting across the Arctic from Canada toward Siberia, at speeds up to fifty kilometers in a single year. Navigation models have to update every five years just to keep up. The compass is chasing something that will not stand still.",
+        "__speechLang": "en",
+        "__duration": 16.448
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-18-poleshift/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#818cf8"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-18-poleshift.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/vintage%20brass%20compass%20trembling%20on%20a%20dark%20arctic%20map%2C%20moody%20macro%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=280&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/aurora%20borealis%20over%20snowy%20arctic%20landscape%20with%20glowing%20magnetic%20field%20lines%20visualization%20overlay%2C%20scientific%20art?width=1080&height=1920&seed=281&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/the%20arctic%20seen%20from%20orbit%20with%20a%20glowing%20migration%20trail%20of%20the%20wandering%20north%20pole%2C%20earth%20science%20render?width=1080&height=1920&seed=282&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "The",
+      "start": 0.5,
+      "end": 0.62,
+      "score": 0.783,
+      "emphasis": false
+    },
+    {
+      "word": "magnetic",
+      "start": 0.681,
+      "end": 1.122,
+      "score": 0.964,
+      "emphasis": false
+    },
+    {
+      "word": "North",
+      "start": 1.182,
+      "end": 1.423,
+      "score": 0.698,
+      "emphasis": false
+    },
+    {
+      "word": "Pole",
+      "start": 1.483,
+      "end": 1.764,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.804,
+      "end": 1.944,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 2.045,
+      "end": 2.105,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.145,
+      "end": 2.225,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "move",
+      "start": 2.265,
+      "end": 2.607,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 2.627,
+      "end": 2.667,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "drifting",
+      "start": 2.787,
+      "end": 3.128,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "across",
+      "start": 3.208,
+      "end": 3.489,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.529,
+      "end": 3.63,
+      "score": 0.512,
+      "emphasis": false
+    },
+    {
+      "word": "Arctic",
+      "start": 3.73,
+      "end": 4.071,
+      "score": 0.707,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 4.111,
+      "end": 4.252,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "Canada",
+      "start": 4.332,
+      "end": 4.753,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "toward",
+      "start": 4.833,
+      "end": 5.175,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "Siberia,",
+      "start": 5.235,
+      "end": 5.897,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 6.057,
+      "end": 6.117,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "speeds",
+      "start": 6.218,
+      "end": 6.619,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "up",
+      "start": 6.699,
+      "end": 6.78,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 6.82,
+      "end": 6.9,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "fifty",
+      "start": 6.98,
+      "end": 7.281,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 7.321,
+      "end": 7.903,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 7.943,
+      "end": 8.043,
+      "score": 0.668,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 8.084,
+      "end": 8.124,
+      "score": 0.001,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 8.204,
+      "end": 8.525,
+      "score": 0.759,
+      "emphasis": false
+    },
+    {
+      "word": "year.",
+      "start": 8.585,
+      "end": 8.826,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "Navigation",
+      "start": 8.866,
+      "end": 9.969,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "models",
+      "start": 10.01,
+      "end": 10.371,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 10.451,
+      "end": 10.591,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 10.631,
+      "end": 10.692,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "update",
+      "start": 10.792,
+      "end": 11.133,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 11.253,
+      "end": 11.454,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 11.554,
+      "end": 11.855,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 11.875,
+      "end": 12.196,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 12.277,
+      "end": 12.457,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 12.477,
+      "end": 12.537,
+      "score": 0.252,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 12.598,
+      "end": 12.778,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "up.",
+      "start": 12.899,
+      "end": 13.4,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 13.38,
+      "end": 13.501,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "compass",
+      "start": 13.561,
+      "end": 13.944,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.025,
+      "end": 14.065,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "chasing",
+      "start": 14.186,
+      "end": 14.569,
+      "score": 0.905,
+      "emphasis": false
+    },
+    {
+      "word": "something",
+      "start": 14.63,
+      "end": 15.013,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 15.073,
+      "end": 15.174,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 15.194,
+      "end": 15.335,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 15.376,
+      "end": 15.537,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "stand",
+      "start": 15.597,
+      "end": 15.9,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "still.",
+      "start": 15.96,
+      "end": 16.968,
+      "score": 0.874,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.764,
+      "text": "The magnetic North Pole",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.5,
+          "end": 0.62,
+          "score": 0.783,
+          "emphasis": false
+        },
+        {
+          "word": "magnetic",
+          "start": 0.681,
+          "end": 1.122,
+          "score": 0.964,
+          "emphasis": false
+        },
+        {
+          "word": "North",
+          "start": 1.182,
+          "end": 1.423,
+          "score": 0.698,
+          "emphasis": false
+        },
+        {
+          "word": "Pole",
+          "start": 1.483,
+          "end": 1.764,
+          "score": 0.883,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.804,
+      "end": 2.607,
+      "text": "is on the move",
+      "words": [
+        {
+          "word": "is",
+          "start": 1.804,
+          "end": 1.944,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 2.045,
+          "end": 2.105,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 2.145,
+          "end": 2.225,
+          "score": 0.817,
+          "emphasis": false
+        },
+        {
+          "word": "move",
+          "start": 2.265,
+          "end": 2.607,
+          "score": 0.78,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.627,
+      "end": 3.63,
+      "text": "— drifting across the",
+      "words": [
+        {
+          "word": "—",
+          "start": 2.627,
+          "end": 2.667,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "drifting",
+          "start": 2.787,
+          "end": 3.128,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "across",
+          "start": 3.208,
+          "end": 3.489,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.529,
+          "end": 3.63,
+          "score": 0.512,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.73,
+      "end": 5.175,
+      "text": "Arctic from Canada toward",
+      "words": [
+        {
+          "word": "Arctic",
+          "start": 3.73,
+          "end": 4.071,
+          "score": 0.707,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 4.111,
+          "end": 4.252,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "Canada",
+          "start": 4.332,
+          "end": 4.753,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "toward",
+          "start": 4.833,
+          "end": 5.175,
+          "score": 0.807,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.235,
+      "end": 6.78,
+      "text": "Siberia, at speeds up",
+      "words": [
+        {
+          "word": "Siberia,",
+          "start": 5.235,
+          "end": 5.897,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 6.057,
+          "end": 6.117,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "speeds",
+          "start": 6.218,
+          "end": 6.619,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "up",
+          "start": 6.699,
+          "end": 6.78,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.82,
+      "end": 8.043,
+      "text": "to fifty kilometers in",
+      "words": [
+        {
+          "word": "to",
+          "start": 6.82,
+          "end": 6.9,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "fifty",
+          "start": 6.98,
+          "end": 7.281,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 7.321,
+          "end": 7.903,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 7.943,
+          "end": 8.043,
+          "score": 0.668,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.084,
+      "end": 9.969,
+      "text": "a single year. Navigation",
+      "words": [
+        {
+          "word": "a",
+          "start": 8.084,
+          "end": 8.124,
+          "score": 0.001,
+          "emphasis": false
+        },
+        {
+          "word": "single",
+          "start": 8.204,
+          "end": 8.525,
+          "score": 0.759,
+          "emphasis": false
+        },
+        {
+          "word": "year.",
+          "start": 8.585,
+          "end": 8.826,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "Navigation",
+          "start": 8.866,
+          "end": 9.969,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.01,
+      "end": 11.133,
+      "text": "models have to update",
+      "words": [
+        {
+          "word": "models",
+          "start": 10.01,
+          "end": 10.371,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 10.451,
+          "end": 10.591,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 10.631,
+          "end": 10.692,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "update",
+          "start": 10.792,
+          "end": 11.133,
+          "score": 0.904,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.253,
+      "end": 12.457,
+      "text": "every five years just",
+      "words": [
+        {
+          "word": "every",
+          "start": 11.253,
+          "end": 11.454,
+          "score": 0.586,
+          "emphasis": false
+        },
+        {
+          "word": "five",
+          "start": 11.554,
+          "end": 11.855,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 11.875,
+          "end": 12.196,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 12.277,
+          "end": 12.457,
+          "score": 0.734,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.477,
+      "end": 13.501,
+      "text": "to keep up. The",
+      "words": [
+        {
+          "word": "to",
+          "start": 12.477,
+          "end": 12.537,
+          "score": 0.252,
+          "emphasis": false
+        },
+        {
+          "word": "keep",
+          "start": 12.598,
+          "end": 12.778,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "up.",
+          "start": 12.899,
+          "end": 13.4,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 13.38,
+          "end": 13.501,
+          "score": 0.85,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.561,
+      "end": 15.013,
+      "text": "compass is chasing something",
+      "words": [
+        {
+          "word": "compass",
+          "start": 13.561,
+          "end": 13.944,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.025,
+          "end": 14.065,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "chasing",
+          "start": 14.186,
+          "end": 14.569,
+          "score": 0.905,
+          "emphasis": false
+        },
+        {
+          "word": "something",
+          "start": 14.63,
+          "end": 15.013,
+          "score": 0.744,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.073,
+      "end": 15.9,
+      "text": "that will not stand",
+      "words": [
+        {
+          "word": "that",
+          "start": 15.073,
+          "end": 15.174,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 15.194,
+          "end": 15.335,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 15.376,
+          "end": 15.537,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "stand",
+          "start": 15.597,
+          "end": 15.9,
+          "score": 0.836,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.96,
+      "end": 16.968,
+      "text": "still.",
+      "words": [
+        {
+          "word": "still.",
+          "start": 15.96,
+          "end": 16.968,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 49,
+    "captionCount": 13,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 347435,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:47:33.765Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-18-poleshift",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-18-poleshift",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/rk-v9r-18-poleshift.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/rk-v9r-18-poleshift-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/rk-v9r-18-poleshift.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/rk-v9r-18-poleshift-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-18-poleshift/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7985979,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.2,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
