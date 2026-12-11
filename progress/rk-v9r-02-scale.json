@@ -1,7 +1,43 @@
 {
   "id": "rk-v9r-02-scale",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "done",
+  "percent": 100,
   "runId": "48700077641",
-  "updatedAt": "2026-12-11T02:41:27.435Z"
+  "updatedAt": "2026-12-11T02:46:59.406Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/rk-v9r-02-scale-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-02-scale/viral-2.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-02-scale",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8423350,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.6,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 1.3,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
