@@ -1,10 +1,49 @@
 {
   "id": "rk-v124-smoke-chunked",
-  "stage": "qa",
-  "percent": 91,
-  "updatedAt": "2026-12-11T18:04:13.693Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T18:05:25.994Z",
   "note": "QA gate on stitched video",
   "etaSec": 2,
   "seconds": 22,
-  "runId": "48841874546"
+  "runId": "48841874546",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v124-smoke-chunked",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 240,
+      "expectedSeconds": 240,
+      "durationDrift": 0,
+      "sizeBytes": 266967260,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 7200,
+      "expectedFrames": 7200,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 240,
+      "audioDuration": 240,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 7200,
+      "audioPeakDb": -1.446744,
+      "audioClipped": 0,
+      "audioLufsI": -18.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
