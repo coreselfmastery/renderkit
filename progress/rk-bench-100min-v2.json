@@ -1,9 +1,10 @@
 {
   "id": "rk-bench-100min-v2",
   "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T20:59:54.903Z",
-  "note": "stitching 20 chunks + audio mastering",
-  "seconds": 0,
+  "percent": 90,
+  "updatedAt": "2026-12-11T21:09:09.464Z",
+  "note": "re-encoding to fit the 1.5 GB release cap (1676 kbps)",
+  "etaSec": 62,
+  "seconds": 555,
   "runId": "48869749768"
 }
