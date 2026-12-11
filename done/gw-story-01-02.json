@@ -1,0 +1,46 @@
+{
+  "id": "gw-story-01-02",
+  "createdAt": "2026-12-11T12:47:06.935Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger story — doc promo (v2 — fixed positioning/labels)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "background": "rgba(0,0,0,0.55)",
+    "color": "#ffffff",
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-story-01-02.json",
+  "htmlOmitted": true,
+  "htmlBytes": 3815,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:16:35.073Z",
+  "runId": 48790025290,
+  "release": {
+    "tag": "rk-gw-story-01-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-story-01-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-story-01-02/gw-story-01-02.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-story-01-02/gw-story-01-02.png"
+  ]
+}
