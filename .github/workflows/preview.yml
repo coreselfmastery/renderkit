@@ -72,22 +72,46 @@ jobs:
                 try { job = JSON.parse(fs.readFileSync("queue/" + p.job_id + ".json", "utf8")); } catch (e) {}
               }
             } else if (process.env.EVENT_NAME === "push") {
-              // v12.5: tokenless preview request written by the relay.
-              // Read the push payload — `git show` fails in the container with
-              // "dubious ownership" and this needs no git at all.
-              const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
-              const files = [];
-              // API-created commits may only populate head_commit, not commits[].
-              for (const c of [].concat(ev.head_commit ? [ev.head_commit] : [], ev.commits || [])) {
-                for (const f of [].concat(c.added || [], c.modified || [])) files.push(f);
-              }
+              // v12.5.4: the relay writes previews/<id>.json through the Contents
+              // API and those commits arrive with head_commit/commits[] EMPTY in
+              // the push payload, so the v12.5.3 payload parse never matched and
+              // the mtime fallback re-rendered an arbitrary old request while the
+              // new one waited forever. The checkout IS the pushed head — diff it.
+              let files = [];
+              try {
+                const { execSync } = require("child_process");
+                files = execSync(
+                  "git diff-tree --no-commit-id --name-only -r --root --diff-filter=AM " + process.env.GITHUB_SHA,
+                  { cwd: process.env.GITHUB_WORKSPACE, encoding: "utf8" }
+                ).split("\n").map((s) => s.trim()).filter(Boolean);
+              } catch (e) { console.error("preview: git diff-tree failed: " + (e.stderr || e.message)); }
+              // payload parse kept as a secondary source (harmless when empty)
+              try {
+                const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
+                for (const c of [].concat(ev.head_commit ? [ev.head_commit] : [], ev.commits || [])) {
+                  for (const f of [].concat(c.added || [], c.modified || [])) files.push(f);
+                }
+              } catch (e) {}
               let target = files.filter((f) => /^previews\/.*\.json$/.test(f))[0];
               if (!target) {
-                // last resort: the request just written is the newest previews/*.json
+                // last resort: the newest request that has NO rendered frames
+                // yet — never re-render an id whose docs/previews/<id>/index.json
+                // already exists (that is how rk-pv-e2e2 got rendered twice).
                 try {
+                  const rendered = new Set();
+                  try {
+                    for (const d of fs.readdirSync("docs/previews")) {
+                      try { fs.statSync("docs/previews/" + d + "/index.json"); rendered.add(d); } catch (e2) {}
+                    }
+                  } catch (e2) {}
                   const cand = fs.readdirSync("previews").filter((f) => f.endsWith(".json"))
-                    .map((f) => ({ f: "previews/" + f, t: fs.statSync("previews/" + f).mtimeMs }))
-                    .sort((a, b) => b.t - a.t);
+                    .map((f) => {
+                      const id = f.replace(/\.json$/, "");
+                      const m = id.match(/(\d{8,})$/); // relay ids end in a unix-ms stamp
+                      return { f: "previews/" + f, id, t: m ? Number(m[1]) : 0, m: fs.statSync("previews/" + f).mtimeMs };
+                    })
+                    .filter((x) => !rendered.has(x.id))
+                    .sort((a, b) => (b.t - a.t) || (b.m - a.m));
                   if (cand.length) target = cand[0].f;
                 } catch (e) {}
               }
@@ -96,14 +120,20 @@ jobs:
                   const req = JSON.parse(fs.readFileSync(target, "utf8"));
                   job = req.job;
                   if (Array.isArray(req.at) && req.at.length) at = req.at.join(",");
-                } catch (e) { console.error("preview: unreadable request " + target); }
+                } catch (e) {
+                  console.error("preview: unreadable request " + target + " - " + e.message);
+                  process.exit(1); // a real request that cannot be parsed is a loud failure
+                }
               }
             } else if (process.env.INPUT_JOB_ID) {
               job = JSON.parse(fs.readFileSync("queue/" + process.env.INPUT_JOB_ID + ".json", "utf8"));
             }
             if (!job || typeof job !== "object" || !(job.html || job.htmlUrl || job.timeline)) {
-              console.error("preview: no job in payload and no job_id — aborting cleanly");
-              process.exit(78); // clean no-op: nothing to preview
+              // v12.5.4: pushes that only DELETE preview probes (cleanup commits)
+              // also match the previews/*.json trigger — nothing to preview is a
+              // green no-op, not a red exit(78).
+              console.log("preview: nothing to preview in this event - clean no-op");
+              process.exit(0);
             }
             if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || ""))) {
               console.error("preview: bad job id"); process.exit(1);
