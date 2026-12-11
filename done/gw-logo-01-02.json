@@ -1,0 +1,45 @@
+{
+  "id": "gw-logo-01-02",
+  "createdAt": "2026-12-11T11:05:35.077Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1024,
+    "height": 1024,
+    "fps": 30,
+    "format": "png",
+    "transparent": true
+  },
+  "duration": 0.5,
+  "background": "transparent",
+  "settleMs": 400,
+  "notes": "THE LEDGER logo — transparent PNG (v2 — fixed positioning/labels)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-logo-01-02.json",
+  "htmlOmitted": true,
+  "htmlBytes": 1300,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:07:22.679Z",
+  "runId": 48769803913,
+  "release": {
+    "tag": "rk-gw-logo-01-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-logo-01-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01-02/gw-logo-01-02.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01-02/gw-logo-01-02.png"
+  ]
+}
