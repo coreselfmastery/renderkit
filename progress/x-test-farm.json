@@ -1,7 +1,7 @@
 {
   "id": "x-test-farm",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "failed",
+  "percent": 100,
   "runId": "48830373356",
-  "updatedAt": "2026-12-11T16:55:14.732Z"
+  "updatedAt": "2026-12-11T16:56:58.370Z"
 }
