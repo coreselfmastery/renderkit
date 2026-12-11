@@ -1,7 +1,11 @@
 {
   "id": "rk-v10-t20",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48742411861",
-  "updatedAt": "2026-12-11T08:10:38.566Z"
+  "updatedAt": "2026-12-11T08:14:07.722Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
