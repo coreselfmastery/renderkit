@@ -413,7 +413,7 @@ async function main() {
         if (prevState.framesTotal) prevState.framesDone = prevState.framesTotal;
         const finalState = Object.assign({}, prevState, {
           stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
-          download: release ? release.downloads[0] : undefined,
+          download: release ? (release.download || release.downloads[0]) : undefined,
           downloads: release ? release.downloads : [],
           releaseUrl: release ? release.releaseUrl : undefined
         });

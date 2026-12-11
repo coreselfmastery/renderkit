@@ -23,4 +23,4 @@ BRANCH = "main"
 # Create with: wrangler kv namespace create RATE_LIMIT
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "dec51794e693473389b01abb465f01ae"

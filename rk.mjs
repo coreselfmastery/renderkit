@@ -334,7 +334,42 @@ async function main() {
       }
       if (!jsonOut) console.log('warm host failed (HTTP ' + r.status + ') — falling back to the repo workflow');
     }
-    if (!token) die(2, 'preview needs a PAT (set RK_GH_TOKEN / GITHUB_TOKEN) — or use `rk submit` for the tokenless relay path');
+    if (!token) {
+      // v12.5: tokenless preview through the relay. The relay writes
+      // previews/<id>.json with its own token; preview.yml renders the frames.
+      const relay = (process.env.RK_RELAY_URL || 'https://renderkit-relay.coreselfmastery.workers.dev').replace(/\/$/, '');
+      const times = at.split(',').map(Number).filter(Number.isFinite);
+      const r = await fetch(relay + '/v1/preview', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job, at: times })
+      });
+      const q = await r.json().catch(() => ({}));
+      if (!r.ok) die(5, 'relay preview failed: HTTP ' + r.status + ' ' + (q.error || ''));
+      if (!jsonOut) console.log('preview queued via relay (no PAT needed) — rendering 3-12 frames, ~90s');
+      const deadline = Date.now() + 5 * 60 * 1000;
+      let out = null;
+      while (Date.now() < deadline) {
+        await new Promise((res) => setTimeout(res, 4000));
+        const sr = await fetch(relay + '/v1/preview/' + encodeURIComponent(job.id));
+        const j = await sr.json().catch(() => ({}));
+        if (j.state === 'ready') { out = j; break; }
+        if (!jsonOut && process.stderr.isTTY) process.stderr.write('.');
+      }
+      if (!jsonOut && process.stderr.isTTY) process.stderr.write('\n');
+      if (!out) die(6, 'preview timed out (~90s expected) — poll ' + (q.index || '/v1/preview/' + job.id));
+      const dir = path.resolve('previews-' + job.id);
+      fs.mkdirSync(dir, { recursive: true });
+      const files = [];
+      for (const f of (out.frames || [])) {
+        const fr = await fetch(f.url);
+        if (!fr.ok) continue;
+        const file = path.join(dir, 'f-' + String(f.t).replace('.', '_') + 's.jpg');
+        fs.writeFileSync(file, Buffer.from(await fr.arrayBuffer()));
+        files.push(file);
+      }
+      say({ ok: true, id: job.id, relay: true, frames: files, index: out.index, errors: [] });
+      return;
+    }
     if (JSON.stringify(job).length > 60000) {
       say('NOTE: job payload > 60KB — repository_dispatch may reject it; consider htmlUrl or rk submit');
     }

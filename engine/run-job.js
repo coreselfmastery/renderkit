@@ -470,7 +470,7 @@ async function main() {
         release: release ? { url: release.releaseUrl, downloads: release.downloads } : undefined
       };
       log('DONE ' + id + ' — graphic, ' + cap.files.length + ' image(s), ' + (size / 1024).toFixed(1) + ' KB' + (release ? ', published' : ''));
-      await prog.report('done', { percent: 100, note: cap.files.length + ' image(s) rendered', download: release ? release.downloads[0] : undefined });
+      await prog.report('done', { percent: 100, note: cap.files.length + ' image(s) rendered', download: release ? (release.download || release.downloads[0]) : undefined });
     } else if (process.env.RK_SLICES && Number(process.env.RK_SLICES) > 1) {
       job.__slice = { i: Number(process.env.RK_SLICE || 0), n: Number(process.env.RK_SLICES) };
       const chunkSpec = outputSpec(job);
@@ -744,7 +744,7 @@ async function main() {
     log('DONE ' + id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + main.capture.total + ' frames, ' +
         ((Date.now() - t0) / 1000).toFixed(1) + 's total (' + main.capture.workers + ' capture worker(s)' +
         (release ? ', published' : '') + ')');
-    await prog.report('done', { percent: 100, note: 'rendered OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), download: release ? release.downloads[0] : undefined });
+    await prog.report('done', { percent: 100, note: 'rendered OK', seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), download: release ? (release.download || release.downloads[0]) : undefined });
     } // end full-pipeline else (non-chunked path)
   } catch (e) {
     result = { id, status: 'error', error: String((e && e.message) || e) };
