@@ -1,0 +1,2316 @@
+{
+  "id": "rk-v10-t02",
+  "notes": "v10 batch · THE 4-HOUR focus block (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 8,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "THE 4-HOUR focus block"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 110,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 111,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 112,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 113,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 114,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "deep work and focus, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 115,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "THE 4-HOUR focus block",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "THE"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/kokoro-kokoro-af-heart-your-attention-is-the-most-expen-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Your attention is the most expensive thing you own, and you are spending it in notifications. Here is the sixty second reset. Block four hours of focus tomorrow morning. Phone in another room, not another pocket. One task, written on paper, visible from space. When the urge to switch hits, and it will hit, write the thought on the same paper and return to the task. Focus is not a personality trait. It is a schedule with nothing else on it. People who protect four hours a day get decades of compounding. People who protect nothing get ten second video feeds, forever scrolling. Choose the block. Guard the block. Become the block.",
+        "__speechLang": "en",
+        "__duration": 39.235
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/kokoro-kokoro-af-heart-your-attention-is-the-most-expen-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Your attention is the most expensive thing you own, and you are spending it in notifications. Here is the sixty second reset. Block four hours of focus tomorrow morning. Phone in another room, not another pocket. One task, written on paper, visible from space. When the urge to switch hits, and it will hit, write the thought on the same paper and return to the task. Focus is not a personality trait. It is a schedule with nothing else on it. People who protect four hours a day get decades of compounding. People who protect nothing get ten second video feeds, forever scrolling. Choose the block. Guard the block. Become the block.",
+        "__speechLang": "en",
+        "__duration": 39.235
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t02/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t02.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.2,
+      "end": 0.401,
+      "score": 0.672,
+      "emphasis": false
+    },
+    {
+      "word": "attention",
+      "start": 0.461,
+      "end": 0.962,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.982,
+      "end": 1.143,
+      "score": 0.585,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.183,
+      "end": 1.263,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 1.304,
+      "end": 1.484,
+      "score": 0.672,
+      "emphasis": false
+    },
+    {
+      "word": "expensive",
+      "start": 1.584,
+      "end": 2.146,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "thing",
+      "start": 2.206,
+      "end": 2.367,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 2.407,
+      "end": 2.527,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "own,",
+      "start": 2.688,
+      "end": 2.848,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.149,
+      "end": 3.23,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 3.27,
+      "end": 3.37,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 3.41,
+      "end": 3.511,
+      "score": 0.614,
+      "emphasis": false
+    },
+    {
+      "word": "spending",
+      "start": 3.571,
+      "end": 3.992,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 4.052,
+      "end": 4.112,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 4.173,
+      "end": 4.233,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "notifications.",
+      "start": 4.313,
+      "end": 5.116,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "Here",
+      "start": 5.778,
+      "end": 5.938,
+      "score": 0.743,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 6.019,
+      "end": 6.079,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.119,
+      "end": 6.199,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "sixty",
+      "start": 6.239,
+      "end": 6.56,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "second",
+      "start": 6.62,
+      "end": 6.901,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "reset.",
+      "start": 6.941,
+      "end": 7.363,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "Block",
+      "start": 7.884,
+      "end": 8.125,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "four",
+      "start": 8.226,
+      "end": 8.446,
+      "score": 0.661,
+      "emphasis": false
+    },
+    {
+      "word": "hours",
+      "start": 8.506,
+      "end": 8.787,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 8.848,
+      "end": 8.888,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "focus",
+      "start": 8.948,
+      "end": 9.329,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "tomorrow",
+      "start": 9.369,
+      "end": 9.73,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "morning.",
+      "start": 9.791,
+      "end": 10.112,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "Phone",
+      "start": 10.774,
+      "end": 11.055,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 11.115,
+      "end": 11.175,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "another",
+      "start": 11.235,
+      "end": 11.496,
+      "score": 0.699,
+      "emphasis": false
+    },
+    {
+      "word": "room,",
+      "start": 11.536,
+      "end": 11.737,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 11.937,
+      "end": 12.098,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "another",
+      "start": 12.158,
+      "end": 12.399,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "pocket.",
+      "start": 12.459,
+      "end": 13.402,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "One",
+      "start": 13.382,
+      "end": 13.663,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "task,",
+      "start": 13.723,
+      "end": 14.164,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "written",
+      "start": 14.425,
+      "end": 14.665,
+      "score": 0.731,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 14.725,
+      "end": 14.785,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "paper,",
+      "start": 14.846,
+      "end": 15.207,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "visible",
+      "start": 15.547,
+      "end": 15.928,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 15.988,
+      "end": 16.109,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "space.",
+      "start": 16.189,
+      "end": 16.53,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "When",
+      "start": 16.871,
+      "end": 16.971,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 17.011,
+      "end": 17.091,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "urge",
+      "start": 17.171,
+      "end": 17.392,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 17.452,
+      "end": 17.512,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "switch",
+      "start": 17.572,
+      "end": 17.833,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "hits,",
+      "start": 17.873,
+      "end": 18.174,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 18.515,
+      "end": 18.615,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 18.655,
+      "end": 18.695,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 18.715,
+      "end": 18.856,
+      "score": 0.708,
+      "emphasis": false
+    },
+    {
+      "word": "hit,",
+      "start": 18.916,
+      "end": 19.156,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "write",
+      "start": 19.557,
+      "end": 19.778,
+      "score": 0.657,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 19.798,
+      "end": 19.898,
+      "score": 0.633,
+      "emphasis": false
+    },
+    {
+      "word": "thought",
+      "start": 19.958,
+      "end": 20.219,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 20.319,
+      "end": 20.379,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 20.399,
+      "end": 20.5,
+      "score": 0.668,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 20.56,
+      "end": 20.78,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "paper",
+      "start": 20.861,
+      "end": 21.241,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 21.422,
+      "end": 21.502,
+      "score": 0.991,
+      "emphasis": false
+    },
+    {
+      "word": "return",
+      "start": 21.582,
+      "end": 21.963,
+      "score": 0.741,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 21.983,
+      "end": 22.043,
+      "score": 0.564,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 22.104,
+      "end": 22.164,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "task.",
+      "start": 22.204,
+      "end": 22.625,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "Focus",
+      "start": 23.267,
+      "end": 23.728,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 23.908,
+      "end": 23.988,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 24.048,
+      "end": 24.209,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 24.269,
+      "end": 24.309,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "personality",
+      "start": 24.349,
+      "end": 24.951,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "trait.",
+      "start": 24.971,
+      "end": 25.091,
+      "score": 0.332,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 25.071,
+      "end": 25.291,
+      "score": 0.508,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 25.772,
+      "end": 25.973,
+      "score": 0.464,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 26.033,
+      "end": 26.073,
+      "score": 0.989,
+      "emphasis": false
+    },
+    {
+      "word": "schedule",
+      "start": 26.133,
+      "end": 26.654,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 26.694,
+      "end": 26.815,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "nothing",
+      "start": 26.895,
+      "end": 27.135,
+      "score": 0.801,
+      "emphasis": false
+    },
+    {
+      "word": "else",
+      "start": 27.195,
+      "end": 27.376,
+      "score": 0.685,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 27.476,
+      "end": 27.556,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 27.616,
+      "end": 27.676,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "People",
+      "start": 28.278,
+      "end": 28.558,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "who",
+      "start": 28.578,
+      "end": 28.698,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "protect",
+      "start": 28.738,
+      "end": 29.119,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "four",
+      "start": 29.199,
+      "end": 29.4,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "hours",
+      "start": 29.46,
+      "end": 29.761,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 29.841,
+      "end": 29.881,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "day",
+      "start": 29.901,
+      "end": 30.061,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "get",
+      "start": 30.101,
+      "end": 30.302,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "decades",
+      "start": 30.322,
+      "end": 30.823,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 30.883,
+      "end": 30.923,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "compounding.",
+      "start": 30.983,
+      "end": 31.604,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "People",
+      "start": 31.885,
+      "end": 32.145,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "who",
+      "start": 32.185,
+      "end": 32.286,
+      "score": 0.486,
+      "emphasis": false
+    },
+    {
+      "word": "protect",
+      "start": 32.346,
+      "end": 32.666,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "nothing",
+      "start": 32.747,
+      "end": 33.027,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "get",
+      "start": 33.107,
+      "end": 33.248,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "ten",
+      "start": 33.268,
+      "end": 33.528,
+      "score": 0.652,
+      "emphasis": false
+    },
+    {
+      "word": "second",
+      "start": 33.588,
+      "end": 33.849,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "video",
+      "start": 33.869,
+      "end": 34.21,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "feeds,",
+      "start": 34.27,
+      "end": 34.63,
+      "score": 0.993,
+      "emphasis": false
+    },
+    {
+      "word": "forever",
+      "start": 34.811,
+      "end": 35.171,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "scrolling.",
+      "start": 35.232,
+      "end": 35.673,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "Choose",
+      "start": 36.234,
+      "end": 36.474,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 36.534,
+      "end": 36.594,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "block.",
+      "start": 36.634,
+      "end": 36.975,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "Guard",
+      "start": 37.516,
+      "end": 37.737,
+      "score": 0.704,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 37.777,
+      "end": 37.857,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "block.",
+      "start": 37.877,
+      "end": 38.398,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "Become",
+      "start": 38.378,
+      "end": 38.834,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 38.875,
+      "end": 38.938,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "block.",
+      "start": 38.979,
+      "end": 39.456,
+      "score": 0.949,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.263,
+      "text": "Your attention is the",
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.2,
+          "end": 0.401,
+          "score": 0.672,
+          "emphasis": false
+        },
+        {
+          "word": "attention",
+          "start": 0.461,
+          "end": 0.962,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.982,
+          "end": 1.143,
+          "score": 0.585,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.183,
+          "end": 1.263,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.304,
+      "end": 2.527,
+      "text": "most expensive thing you",
+      "words": [
+        {
+          "word": "most",
+          "start": 1.304,
+          "end": 1.484,
+          "score": 0.672,
+          "emphasis": false
+        },
+        {
+          "word": "expensive",
+          "start": 1.584,
+          "end": 2.146,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "thing",
+          "start": 2.206,
+          "end": 2.367,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 2.407,
+          "end": 2.527,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.688,
+      "end": 3.511,
+      "text": "own, and you are",
+      "words": [
+        {
+          "word": "own,",
+          "start": 2.688,
+          "end": 2.848,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.149,
+          "end": 3.23,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 3.27,
+          "end": 3.37,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 3.41,
+          "end": 3.511,
+          "score": 0.614,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.571,
+      "end": 5.116,
+      "text": "spending it in notifications.",
+      "words": [
+        {
+          "word": "spending",
+          "start": 3.571,
+          "end": 3.992,
+          "score": 0.908,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 4.052,
+          "end": 4.112,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 4.173,
+          "end": 4.233,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "notifications.",
+          "start": 4.313,
+          "end": 5.116,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.778,
+      "end": 6.56,
+      "text": "Here is the sixty",
+      "words": [
+        {
+          "word": "Here",
+          "start": 5.778,
+          "end": 5.938,
+          "score": 0.743,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 6.019,
+          "end": 6.079,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.119,
+          "end": 6.199,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "sixty",
+          "start": 6.239,
+          "end": 6.56,
+          "score": 0.809,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.62,
+      "end": 8.446,
+      "text": "second reset. Block four",
+      "words": [
+        {
+          "word": "second",
+          "start": 6.62,
+          "end": 6.901,
+          "score": 0.985,
+          "emphasis": false
+        },
+        {
+          "word": "reset.",
+          "start": 6.941,
+          "end": 7.363,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "Block",
+          "start": 7.884,
+          "end": 8.125,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "four",
+          "start": 8.226,
+          "end": 8.446,
+          "score": 0.661,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.506,
+      "end": 9.73,
+      "text": "hours of focus tomorrow",
+      "words": [
+        {
+          "word": "hours",
+          "start": 8.506,
+          "end": 8.787,
+          "score": 0.788,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 8.848,
+          "end": 8.888,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "focus",
+          "start": 8.948,
+          "end": 9.329,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "tomorrow",
+          "start": 9.369,
+          "end": 9.73,
+          "score": 0.779,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.791,
+      "end": 11.496,
+      "text": "morning. Phone in another",
+      "words": [
+        {
+          "word": "morning.",
+          "start": 9.791,
+          "end": 10.112,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "Phone",
+          "start": 10.774,
+          "end": 11.055,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 11.115,
+          "end": 11.175,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "another",
+          "start": 11.235,
+          "end": 11.496,
+          "score": 0.699,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.536,
+      "end": 13.402,
+      "text": "room, not another pocket.",
+      "words": [
+        {
+          "word": "room,",
+          "start": 11.536,
+          "end": 11.737,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 11.937,
+          "end": 12.098,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "another",
+          "start": 12.158,
+          "end": 12.399,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "pocket.",
+          "start": 12.459,
+          "end": 13.402,
+          "score": 0.972,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.382,
+      "end": 14.785,
+      "text": "One task, written on",
+      "words": [
+        {
+          "word": "One",
+          "start": 13.382,
+          "end": 13.663,
+          "score": 0.773,
+          "emphasis": false
+        },
+        {
+          "word": "task,",
+          "start": 13.723,
+          "end": 14.164,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "written",
+          "start": 14.425,
+          "end": 14.665,
+          "score": 0.731,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 14.725,
+          "end": 14.785,
+          "score": 0.985,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.846,
+      "end": 16.53,
+      "text": "paper, visible from space.",
+      "words": [
+        {
+          "word": "paper,",
+          "start": 14.846,
+          "end": 15.207,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "visible",
+          "start": 15.547,
+          "end": 15.928,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 15.988,
+          "end": 16.109,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "space.",
+          "start": 16.189,
+          "end": 16.53,
+          "score": 0.826,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.871,
+      "end": 17.512,
+      "text": "When the urge to",
+      "words": [
+        {
+          "word": "When",
+          "start": 16.871,
+          "end": 16.971,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 17.011,
+          "end": 17.091,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "urge",
+          "start": 17.171,
+          "end": 17.392,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 17.452,
+          "end": 17.512,
+          "score": 0.962,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.572,
+      "end": 18.695,
+      "text": "switch hits, and it",
+      "words": [
+        {
+          "word": "switch",
+          "start": 17.572,
+          "end": 17.833,
+          "score": 0.959,
+          "emphasis": false
+        },
+        {
+          "word": "hits,",
+          "start": 17.873,
+          "end": 18.174,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 18.515,
+          "end": 18.615,
+          "score": 0.919,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 18.655,
+          "end": 18.695,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.715,
+      "end": 19.898,
+      "text": "will hit, write the",
+      "words": [
+        {
+          "word": "will",
+          "start": 18.715,
+          "end": 18.856,
+          "score": 0.708,
+          "emphasis": false
+        },
+        {
+          "word": "hit,",
+          "start": 18.916,
+          "end": 19.156,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "write",
+          "start": 19.557,
+          "end": 19.778,
+          "score": 0.657,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 19.798,
+          "end": 19.898,
+          "score": 0.633,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.958,
+      "end": 20.78,
+      "text": "thought on the same",
+      "words": [
+        {
+          "word": "thought",
+          "start": 19.958,
+          "end": 20.219,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 20.319,
+          "end": 20.379,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 20.399,
+          "end": 20.5,
+          "score": 0.668,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 20.56,
+          "end": 20.78,
+          "score": 0.979,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.861,
+      "end": 22.043,
+      "text": "paper and return to",
+      "words": [
+        {
+          "word": "paper",
+          "start": 20.861,
+          "end": 21.241,
+          "score": 0.792,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 21.422,
+          "end": 21.502,
+          "score": 0.991,
+          "emphasis": false
+        },
+        {
+          "word": "return",
+          "start": 21.582,
+          "end": 21.963,
+          "score": 0.741,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 21.983,
+          "end": 22.043,
+          "score": 0.564,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.104,
+      "end": 23.988,
+      "text": "the task. Focus is",
+      "words": [
+        {
+          "word": "the",
+          "start": 22.104,
+          "end": 22.164,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "task.",
+          "start": 22.204,
+          "end": 22.625,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "Focus",
+          "start": 23.267,
+          "end": 23.728,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 23.908,
+          "end": 23.988,
+          "score": 0.878,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.048,
+      "end": 25.091,
+      "text": "not a personality trait.",
+      "words": [
+        {
+          "word": "not",
+          "start": 24.048,
+          "end": 24.209,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 24.269,
+          "end": 24.309,
+          "score": 0.97,
+          "emphasis": false
+        },
+        {
+          "word": "personality",
+          "start": 24.349,
+          "end": 24.951,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "trait.",
+          "start": 24.971,
+          "end": 25.091,
+          "score": 0.332,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.071,
+      "end": 26.654,
+      "text": "It is a schedule",
+      "words": [
+        {
+          "word": "It",
+          "start": 25.071,
+          "end": 25.291,
+          "score": 0.508,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 25.772,
+          "end": 25.973,
+          "score": 0.464,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 26.033,
+          "end": 26.073,
+          "score": 0.989,
+          "emphasis": false
+        },
+        {
+          "word": "schedule",
+          "start": 26.133,
+          "end": 26.654,
+          "score": 0.846,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.694,
+      "end": 27.556,
+      "text": "with nothing else on",
+      "words": [
+        {
+          "word": "with",
+          "start": 26.694,
+          "end": 26.815,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "nothing",
+          "start": 26.895,
+          "end": 27.135,
+          "score": 0.801,
+          "emphasis": false
+        },
+        {
+          "word": "else",
+          "start": 27.195,
+          "end": 27.376,
+          "score": 0.685,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 27.476,
+          "end": 27.556,
+          "score": 0.831,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.616,
+      "end": 29.119,
+      "text": "it. People who protect",
+      "words": [
+        {
+          "word": "it.",
+          "start": 27.616,
+          "end": 27.676,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "People",
+          "start": 28.278,
+          "end": 28.558,
+          "score": 0.78,
+          "emphasis": false
+        },
+        {
+          "word": "who",
+          "start": 28.578,
+          "end": 28.698,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "protect",
+          "start": 28.738,
+          "end": 29.119,
+          "score": 0.718,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.199,
+      "end": 30.061,
+      "text": "four hours a day",
+      "words": [
+        {
+          "word": "four",
+          "start": 29.199,
+          "end": 29.4,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "hours",
+          "start": 29.46,
+          "end": 29.761,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 29.841,
+          "end": 29.881,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "day",
+          "start": 29.901,
+          "end": 30.061,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.101,
+      "end": 31.604,
+      "text": "get decades of compounding.",
+      "words": [
+        {
+          "word": "get",
+          "start": 30.101,
+          "end": 30.302,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "decades",
+          "start": 30.322,
+          "end": 30.823,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 30.883,
+          "end": 30.923,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "compounding.",
+          "start": 30.983,
+          "end": 31.604,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.885,
+      "end": 33.027,
+      "text": "People who protect nothing",
+      "words": [
+        {
+          "word": "People",
+          "start": 31.885,
+          "end": 32.145,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "who",
+          "start": 32.185,
+          "end": 32.286,
+          "score": 0.486,
+          "emphasis": false
+        },
+        {
+          "word": "protect",
+          "start": 32.346,
+          "end": 32.666,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "nothing",
+          "start": 32.747,
+          "end": 33.027,
+          "score": 0.758,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.107,
+      "end": 34.21,
+      "text": "get ten second video",
+      "words": [
+        {
+          "word": "get",
+          "start": 33.107,
+          "end": 33.248,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "ten",
+          "start": 33.268,
+          "end": 33.528,
+          "score": 0.652,
+          "emphasis": false
+        },
+        {
+          "word": "second",
+          "start": 33.588,
+          "end": 33.849,
+          "score": 0.958,
+          "emphasis": false
+        },
+        {
+          "word": "video",
+          "start": 33.869,
+          "end": 34.21,
+          "score": 0.831,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.27,
+      "end": 36.474,
+      "text": "feeds, forever scrolling. Choose",
+      "words": [
+        {
+          "word": "feeds,",
+          "start": 34.27,
+          "end": 34.63,
+          "score": 0.993,
+          "emphasis": false
+        },
+        {
+          "word": "forever",
+          "start": 34.811,
+          "end": 35.171,
+          "score": 0.819,
+          "emphasis": false
+        },
+        {
+          "word": "scrolling.",
+          "start": 35.232,
+          "end": 35.673,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "Choose",
+          "start": 36.234,
+          "end": 36.474,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.534,
+      "end": 37.857,
+      "text": "the block. Guard the",
+      "words": [
+        {
+          "word": "the",
+          "start": 36.534,
+          "end": 36.594,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "block.",
+          "start": 36.634,
+          "end": 36.975,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "Guard",
+          "start": 37.516,
+          "end": 37.737,
+          "score": 0.704,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 37.777,
+          "end": 37.857,
+          "score": 0.836,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.877,
+      "end": 39.456,
+      "text": "block. Become the block.",
+      "words": [
+        {
+          "word": "block.",
+          "start": 37.877,
+          "end": 38.398,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "Become",
+          "start": 38.378,
+          "end": 38.834,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 38.875,
+          "end": 38.938,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "block.",
+          "start": 38.979,
+          "end": 39.456,
+          "score": 0.949,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 112,
+    "captionCount": 28,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 399171,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T06:14:24.008Z",
+  "runId": 48723956124,
+  "release": {
+    "tag": "rk-rk-v10-t02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/rk-v10-t02.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/rk-v10-t02-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/rk-v10-t02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t02/rk-v10-t02-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 22051061,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 15.1,
+      "frozenPct": 12.4,
+      "maxStaticRunSec": 6.17,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
