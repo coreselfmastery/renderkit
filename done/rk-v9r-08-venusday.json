@@ -1,0 +1,918 @@
+{
+  "id": "rk-v9r-08-venusday",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "COSMOS 8/10 — VENUS DAYS · v9 reel pack: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "VENUS DAYS"
+    }
+  },
+  "duration": 16,
+  "seed": 908,
+  "background": "#0d0906",
+  "script": "Venus spins so slowly, its day outlasts its year. Two hundred forty three Earth days to turn once, only two hundred twenty five to orbit the Sun. On Venus, your birthday comes before sunset.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "planet venus rotating slowly wrapped in thick golden sulfuric clouds, vertical cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 180
+      },
+      {
+        "id": "broll2",
+        "prompt": "scorching venus rocky surface with cracked basalt under heavy orange sky, dramatic haze",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 181
+      },
+      {
+        "id": "broll3",
+        "prompt": "sun rising over the venus horizon seen from the surface, blinding glow, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 182
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "A DAY LONGER THAN ITS YEAR",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "DAY",
+          "LONGER"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#fbbf24",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "243 DAYS TO SPIN · 225 TO ORBIT",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#fbbf24",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "BIRTHDAY BEFORE SUNSET",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/kokoro-kokoro-am-puck-venus-spins-so-slowly-its-day-out-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_puck",
+        "__script": "Venus spins so slowly, its day outlasts its year. Two hundred forty three Earth days to turn once, only two hundred twenty five to orbit the Sun. On Venus, your birthday comes before sunset.",
+        "__speechLang": "en",
+        "__duration": 12.544
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-08-venusday/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#fbbf24"
+  },
+  "watermark": {
+    "text": "COSMOS · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-08-venusday.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/planet%20venus%20rotating%20slowly%20wrapped%20in%20thick%20golden%20sulfuric%20clouds%2C%20vertical%20cinematic?width=1080&height=1920&seed=180&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/scorching%20venus%20rocky%20surface%20with%20cracked%20basalt%20under%20heavy%20orange%20sky%2C%20dramatic%20haze?width=1080&height=1920&seed=181&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/sun%20rising%20over%20the%20venus%20horizon%20seen%20from%20the%20surface%2C%20blinding%20glow%2C%20cinematic?width=1080&height=1920&seed=182&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Venus",
+      "start": 0.5,
+      "end": 0.942,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "spins",
+      "start": 1.002,
+      "end": 1.383,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "so",
+      "start": 1.443,
+      "end": 1.664,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "slowly,",
+      "start": 1.744,
+      "end": 2.166,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 2.286,
+      "end": 2.407,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "day",
+      "start": 2.467,
+      "end": 2.648,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "outlasts",
+      "start": 2.688,
+      "end": 3.35,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 3.43,
+      "end": 3.571,
+      "score": 0.519,
+      "emphasis": false
+    },
+    {
+      "word": "year.",
+      "start": 3.631,
+      "end": 3.892,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "Two",
+      "start": 4.354,
+      "end": 4.494,
+      "score": 0.732,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 4.554,
+      "end": 4.775,
+      "score": 0.641,
+      "emphasis": true
+    },
+    {
+      "word": "forty",
+      "start": 4.815,
+      "end": 5.116,
+      "score": 0.644,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 5.176,
+      "end": 5.397,
+      "score": 0.706,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 5.437,
+      "end": 5.718,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "days",
+      "start": 5.758,
+      "end": 5.999,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 6.06,
+      "end": 6.16,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "turn",
+      "start": 6.2,
+      "end": 6.441,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "once,",
+      "start": 6.461,
+      "end": 6.842,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 7.043,
+      "end": 7.224,
+      "score": 0.811,
+      "emphasis": true
+    },
+    {
+      "word": "two",
+      "start": 7.304,
+      "end": 7.444,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 7.505,
+      "end": 7.725,
+      "score": 0.851,
+      "emphasis": true
+    },
+    {
+      "word": "twenty",
+      "start": 7.765,
+      "end": 8.006,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "five",
+      "start": 8.087,
+      "end": 8.388,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 8.408,
+      "end": 8.528,
+      "score": 0.701,
+      "emphasis": false
+    },
+    {
+      "word": "orbit",
+      "start": 8.649,
+      "end": 8.909,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.93,
+      "end": 9.03,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "Sun.",
+      "start": 9.09,
+      "end": 9.331,
+      "score": 0.952,
+      "emphasis": false
+    },
+    {
+      "word": "On",
+      "start": 9.833,
+      "end": 9.913,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "Venus,",
+      "start": 9.973,
+      "end": 10.314,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 10.455,
+      "end": 10.595,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "birthday",
+      "start": 10.656,
+      "end": 11.037,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "comes",
+      "start": 11.097,
+      "end": 11.338,
+      "score": 0.763,
+      "emphasis": false
+    },
+    {
+      "word": "before",
+      "start": 11.438,
+      "end": 11.719,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "sunset.",
+      "start": 11.8,
+      "end": 13.064,
+      "score": 0.977,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 2.166,
+      "text": "Venus spins so slowly,",
+      "words": [
+        {
+          "word": "Venus",
+          "start": 0.5,
+          "end": 0.942,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "spins",
+          "start": 1.002,
+          "end": 1.383,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "so",
+          "start": 1.443,
+          "end": 1.664,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "slowly,",
+          "start": 1.744,
+          "end": 2.166,
+          "score": 0.903,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.286,
+      "end": 3.571,
+      "text": "its day outlasts its",
+      "words": [
+        {
+          "word": "its",
+          "start": 2.286,
+          "end": 2.407,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "day",
+          "start": 2.467,
+          "end": 2.648,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "outlasts",
+          "start": 2.688,
+          "end": 3.35,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 3.43,
+          "end": 3.571,
+          "score": 0.519,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.631,
+      "end": 5.116,
+      "text": "year. Two hundred forty",
+      "words": [
+        {
+          "word": "year.",
+          "start": 3.631,
+          "end": 3.892,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "Two",
+          "start": 4.354,
+          "end": 4.494,
+          "score": 0.732,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 4.554,
+          "end": 4.775,
+          "score": 0.641,
+          "emphasis": true
+        },
+        {
+          "word": "forty",
+          "start": 4.815,
+          "end": 5.116,
+          "score": 0.644,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.176,
+      "end": 6.16,
+      "text": "three Earth days to",
+      "words": [
+        {
+          "word": "three",
+          "start": 5.176,
+          "end": 5.397,
+          "score": 0.706,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 5.437,
+          "end": 5.718,
+          "score": 0.716,
+          "emphasis": false
+        },
+        {
+          "word": "days",
+          "start": 5.758,
+          "end": 5.999,
+          "score": 0.787,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 6.06,
+          "end": 6.16,
+          "score": 0.832,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.2,
+      "end": 7.444,
+      "text": "turn once, only two",
+      "words": [
+        {
+          "word": "turn",
+          "start": 6.2,
+          "end": 6.441,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "once,",
+          "start": 6.461,
+          "end": 6.842,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 7.043,
+          "end": 7.224,
+          "score": 0.811,
+          "emphasis": true
+        },
+        {
+          "word": "two",
+          "start": 7.304,
+          "end": 7.444,
+          "score": 0.829,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.505,
+      "end": 8.528,
+      "text": "hundred twenty five to",
+      "words": [
+        {
+          "word": "hundred",
+          "start": 7.505,
+          "end": 7.725,
+          "score": 0.851,
+          "emphasis": true
+        },
+        {
+          "word": "twenty",
+          "start": 7.765,
+          "end": 8.006,
+          "score": 0.727,
+          "emphasis": false
+        },
+        {
+          "word": "five",
+          "start": 8.087,
+          "end": 8.388,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 8.408,
+          "end": 8.528,
+          "score": 0.701,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.649,
+      "end": 9.913,
+      "text": "orbit the Sun. On",
+      "words": [
+        {
+          "word": "orbit",
+          "start": 8.649,
+          "end": 8.909,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.93,
+          "end": 9.03,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "Sun.",
+          "start": 9.09,
+          "end": 9.331,
+          "score": 0.952,
+          "emphasis": false
+        },
+        {
+          "word": "On",
+          "start": 9.833,
+          "end": 9.913,
+          "score": 0.847,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.973,
+      "end": 11.338,
+      "text": "Venus, your birthday comes",
+      "words": [
+        {
+          "word": "Venus,",
+          "start": 9.973,
+          "end": 10.314,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 10.455,
+          "end": 10.595,
+          "score": 0.819,
+          "emphasis": false
+        },
+        {
+          "word": "birthday",
+          "start": 10.656,
+          "end": 11.037,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "comes",
+          "start": 11.097,
+          "end": 11.338,
+          "score": 0.763,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.438,
+      "end": 13.064,
+      "text": "before sunset.",
+      "words": [
+        {
+          "word": "before",
+          "start": 11.438,
+          "end": 11.719,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "sunset.",
+          "start": 11.8,
+          "end": 13.064,
+          "score": 0.977,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 34,
+    "captionCount": 9,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 307355,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T02:45:15.659Z",
+  "runId": 48700077641,
+  "release": {
+    "tag": "rk-rk-v9r-08-venusday",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-08-venusday",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/rk-v9r-08-venusday.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/rk-v9r-08-venusday-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/rk-v9r-08-venusday.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/rk-v9r-08-venusday-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-08-venusday/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7103093,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 5.6,
+      "frozenPct": 0.2,
+      "maxStaticRunSec": 0.03,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
