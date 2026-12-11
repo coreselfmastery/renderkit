@@ -1,11 +1,8 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T08:42:16.547Z",
-  "note": "html job",
-  "durationSeconds": 30,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-11T08:42:18.072Z",
+  "note": "Kaggle farm armed: API token KGAT_88ab6…",
+  "seconds": 2
 }
