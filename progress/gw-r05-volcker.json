@@ -1,7 +1,11 @@
 {
   "id": "gw-r05-volcker",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48765204041",
-  "updatedAt": "2026-12-11T10:36:15.752Z"
+  "updatedAt": "2026-12-11T10:37:40.307Z",
+  "note": "html job",
+  "durationSeconds": 45,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
