@@ -60,9 +60,20 @@ async function loadJob(src) {
     if (!res.ok) throw new Error('job URL fetch failed: HTTP ' + res.status);
     return { job: await res.json(), file: null };
   }
-  const p = path.resolve(src);
+  let p = path.resolve(src);
+  if (!fs.existsSync(p)) {
+    const cand = [
+      path.resolve(process.cwd(), src),
+      path.resolve(__dirname, "../", src),
+      path.resolve("/tmp/rk2", src),
+      path.resolve("/tmp/rk2/queue", path.basename(src))
+    ];
+    for (const c of cand) {
+      if (fs.existsSync(c)) { p = c; break; }
+    }
+  }
   if (!fs.existsSync(p)) throw new Error('job file not found: ' + p);
-  return { job: JSON.parse(fs.readFileSync(p, 'utf8')), file: p };
+  return { job: JSON.parse(fs.readFileSync(p, "utf8")), file: p };
 }
 
 function validate(job) {
