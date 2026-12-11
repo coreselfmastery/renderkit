@@ -1,0 +1,1120 @@
+{
+  "id": "rk-v9r-12-saharadust",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 2/20 — DUST HIGHWAY · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "DUST HIGHWAY"
+    }
+  },
+  "duration": 16,
+  "seed": 912,
+  "background": "#120c05",
+  "script": "Every year, winds lift millions of tons of Sahara dust into the sky. It rides the trade winds across the entire Atlantic Ocean, then rains down onto the Amazon — fertilizing the world's largest forest with phosphorus from another continent. One desert feeds another, an ocean away.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "massive sahara dust storm plume sweeping off the west african coast seen from orbit, satellite photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 220
+      },
+      {
+        "id": "broll2",
+        "prompt": "satellite view of a glowing dust river crossing the dark atlantic toward south america, earth science visualization",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 221
+      },
+      {
+        "id": "broll3",
+        "prompt": "lush amazon rainforest canopy glowing emerald at golden hour with river mist, aerial view, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 222
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE SAHARA FEEDS THE AMAZON",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "FEEDS"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#f59e0b",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "MILLIONS OF TONS · ACROSS THE ATLANTIC",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#f59e0b",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ONE DESERT · FEEDS ANOTHER",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/kokoro-kokoro-am-adam-every-year-winds-lift-millions-of-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_adam",
+        "__script": "Every year, winds lift millions of tons of Sahara dust into the sky. It rides the trade winds across the entire Atlantic Ocean, then rains down onto the Amazon — fertilizing the world's largest forest with phosphorus from another continent. One desert feeds another, an ocean away.",
+        "__speechLang": "en",
+        "__duration": 17.676
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-12-saharadust/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#f59e0b"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-12-saharadust.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/massive%20sahara%20dust%20storm%20plume%20sweeping%20off%20the%20west%20african%20coast%20seen%20from%20orbit%2C%20satellite%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=220&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/satellite%20view%20of%20a%20glowing%20dust%20river%20crossing%20the%20dark%20atlantic%20toward%20south%20america%2C%20earth%20science%20visualization?width=1080&height=1920&seed=221&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/lush%20amazon%20rainforest%20canopy%20glowing%20emerald%20at%20golden%20hour%20with%20river%20mist%2C%20aerial%20view%2C%20cinematic?width=1080&height=1920&seed=222&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.5,
+      "end": 0.762,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "year,",
+      "start": 0.822,
+      "end": 1.024,
+      "score": 0.702,
+      "emphasis": false
+    },
+    {
+      "word": "winds",
+      "start": 1.084,
+      "end": 1.609,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "lift",
+      "start": 1.709,
+      "end": 1.931,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "millions",
+      "start": 2.012,
+      "end": 2.354,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.395,
+      "end": 2.455,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "tons",
+      "start": 2.536,
+      "end": 2.818,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.878,
+      "end": 2.919,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "Sahara",
+      "start": 2.979,
+      "end": 3.402,
+      "score": 0.964,
+      "emphasis": false
+    },
+    {
+      "word": "dust",
+      "start": 3.443,
+      "end": 3.765,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 3.805,
+      "end": 3.926,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.967,
+      "end": 4.027,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "sky.",
+      "start": 4.088,
+      "end": 4.813,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 4.793,
+      "end": 5.254,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "rides",
+      "start": 5.315,
+      "end": 5.636,
+      "score": 0.69,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.696,
+      "end": 5.776,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "trade",
+      "start": 5.836,
+      "end": 6.117,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "winds",
+      "start": 6.198,
+      "end": 6.519,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "across",
+      "start": 6.599,
+      "end": 6.88,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.94,
+      "end": 7.04,
+      "score": 0.405,
+      "emphasis": false
+    },
+    {
+      "word": "entire",
+      "start": 7.1,
+      "end": 7.562,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "Atlantic",
+      "start": 7.642,
+      "end": 8.064,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "Ocean,",
+      "start": 8.244,
+      "end": 8.525,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "then",
+      "start": 8.946,
+      "end": 9.087,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "rains",
+      "start": 9.127,
+      "end": 9.528,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "down",
+      "start": 9.608,
+      "end": 9.869,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "onto",
+      "start": 9.93,
+      "end": 10.07,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.11,
+      "end": 10.19,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "Amazon",
+      "start": 10.311,
+      "end": 10.873,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 10.893,
+      "end": 10.933,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "fertilizing",
+      "start": 11.434,
+      "end": 12.036,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.076,
+      "end": 12.157,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "world's",
+      "start": 12.197,
+      "end": 12.538,
+      "score": 0.652,
+      "emphasis": false
+    },
+    {
+      "word": "largest",
+      "start": 12.618,
+      "end": 13.08,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "forest",
+      "start": 13.18,
+      "end": 13.581,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 13.641,
+      "end": 13.762,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "phosphorus",
+      "start": 13.862,
+      "end": 14.504,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 14.544,
+      "end": 14.665,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "another",
+      "start": 14.725,
+      "end": 14.986,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "continent.",
+      "start": 15.046,
+      "end": 15.487,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "One",
+      "start": 15.869,
+      "end": 15.969,
+      "score": 0.651,
+      "emphasis": false
+    },
+    {
+      "word": "desert",
+      "start": 16.049,
+      "end": 16.35,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "feeds",
+      "start": 16.41,
+      "end": 16.671,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "another,",
+      "start": 16.731,
+      "end": 17.012,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 17.293,
+      "end": 17.353,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "ocean",
+      "start": 17.474,
+      "end": 17.735,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "away.",
+      "start": 17.795,
+      "end": 18.196,
+      "score": 0.812,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.931,
+      "text": "Every year, winds lift",
+      "words": [
+        {
+          "word": "Every",
+          "start": 0.5,
+          "end": 0.762,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "year,",
+          "start": 0.822,
+          "end": 1.024,
+          "score": 0.702,
+          "emphasis": false
+        },
+        {
+          "word": "winds",
+          "start": 1.084,
+          "end": 1.609,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "lift",
+          "start": 1.709,
+          "end": 1.931,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.012,
+      "end": 2.919,
+      "text": "millions of tons of",
+      "words": [
+        {
+          "word": "millions",
+          "start": 2.012,
+          "end": 2.354,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.395,
+          "end": 2.455,
+          "score": 0.738,
+          "emphasis": false
+        },
+        {
+          "word": "tons",
+          "start": 2.536,
+          "end": 2.818,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.878,
+          "end": 2.919,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.979,
+      "end": 4.027,
+      "text": "Sahara dust into the",
+      "words": [
+        {
+          "word": "Sahara",
+          "start": 2.979,
+          "end": 3.402,
+          "score": 0.964,
+          "emphasis": false
+        },
+        {
+          "word": "dust",
+          "start": 3.443,
+          "end": 3.765,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 3.805,
+          "end": 3.926,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.967,
+          "end": 4.027,
+          "score": 0.961,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.088,
+      "end": 5.776,
+      "text": "sky. It rides the",
+      "words": [
+        {
+          "word": "sky.",
+          "start": 4.088,
+          "end": 4.813,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 4.793,
+          "end": 5.254,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "rides",
+          "start": 5.315,
+          "end": 5.636,
+          "score": 0.69,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 5.696,
+          "end": 5.776,
+          "score": 0.856,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.836,
+      "end": 7.04,
+      "text": "trade winds across the",
+      "words": [
+        {
+          "word": "trade",
+          "start": 5.836,
+          "end": 6.117,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "winds",
+          "start": 6.198,
+          "end": 6.519,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "across",
+          "start": 6.599,
+          "end": 6.88,
+          "score": 0.78,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.94,
+          "end": 7.04,
+          "score": 0.405,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.1,
+      "end": 9.087,
+      "text": "entire Atlantic Ocean, then",
+      "words": [
+        {
+          "word": "entire",
+          "start": 7.1,
+          "end": 7.562,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "Atlantic",
+          "start": 7.642,
+          "end": 8.064,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "Ocean,",
+          "start": 8.244,
+          "end": 8.525,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "then",
+          "start": 8.946,
+          "end": 9.087,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.127,
+      "end": 10.19,
+      "text": "rains down onto the",
+      "words": [
+        {
+          "word": "rains",
+          "start": 9.127,
+          "end": 9.528,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "down",
+          "start": 9.608,
+          "end": 9.869,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "onto",
+          "start": 9.93,
+          "end": 10.07,
+          "score": 0.959,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.11,
+          "end": 10.19,
+          "score": 0.805,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.311,
+      "end": 12.157,
+      "text": "Amazon — fertilizing the",
+      "words": [
+        {
+          "word": "Amazon",
+          "start": 10.311,
+          "end": 10.873,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 10.893,
+          "end": 10.933,
+          "score": 0.98,
+          "emphasis": false
+        },
+        {
+          "word": "fertilizing",
+          "start": 11.434,
+          "end": 12.036,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.076,
+          "end": 12.157,
+          "score": 0.831,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.197,
+      "end": 13.762,
+      "text": "world's largest forest with",
+      "words": [
+        {
+          "word": "world's",
+          "start": 12.197,
+          "end": 12.538,
+          "score": 0.652,
+          "emphasis": false
+        },
+        {
+          "word": "largest",
+          "start": 12.618,
+          "end": 13.08,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "forest",
+          "start": 13.18,
+          "end": 13.581,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "with",
+          "start": 13.641,
+          "end": 13.762,
+          "score": 0.867,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.862,
+      "end": 15.487,
+      "text": "phosphorus from another continent.",
+      "words": [
+        {
+          "word": "phosphorus",
+          "start": 13.862,
+          "end": 14.504,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 14.544,
+          "end": 14.665,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "another",
+          "start": 14.725,
+          "end": 14.986,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "continent.",
+          "start": 15.046,
+          "end": 15.487,
+          "score": 0.9,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.869,
+      "end": 17.012,
+      "text": "One desert feeds another,",
+      "words": [
+        {
+          "word": "One",
+          "start": 15.869,
+          "end": 15.969,
+          "score": 0.651,
+          "emphasis": false
+        },
+        {
+          "word": "desert",
+          "start": 16.049,
+          "end": 16.35,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "feeds",
+          "start": 16.41,
+          "end": 16.671,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "another,",
+          "start": 16.731,
+          "end": 17.012,
+          "score": 0.728,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.293,
+      "end": 18.196,
+      "text": "an ocean away.",
+      "words": [
+        {
+          "word": "an",
+          "start": 17.293,
+          "end": 17.353,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "ocean",
+          "start": 17.474,
+          "end": 17.735,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "away.",
+          "start": 17.795,
+          "end": 18.196,
+          "score": 0.812,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 47,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 355714,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:44:54.053Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-12-saharadust",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-12-saharadust",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/rk-v9r-12-saharadust.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/rk-v9r-12-saharadust-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/rk-v9r-12-saharadust.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/rk-v9r-12-saharadust-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-12-saharadust/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8359974,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.3,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
