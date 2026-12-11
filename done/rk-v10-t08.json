@@ -1,0 +1,2085 @@
+{
+  "id": "rk-v10-t08",
+  "notes": "v10 batch · HABITS that steal years (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 14,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "HABITS that steal years"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 170,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 171,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 172,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 173,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 174,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "bad habits and recovery, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 175,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "HABITS that steal years",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "HABITS"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/kokoro-kokoro-af-heart-nobody-plans-to-lose-a-decade-it-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Nobody plans to lose a decade. It happens through micro trades that look harmless. Scrolling first thing in the morning sells your best brain state for free. Saying yes to everything sells your focus to other people’s priorities. Eating like it is a special occasion, every day, quietly raises the floor of what normal feels like. The escape is not a dramatic life overhaul. It is swapping the first ten minutes and the last thirty minutes of your day. Morning decides the day, evening decides the year. Guard the two edges and the middle mostly guards itself.",
+        "__speechLang": "en",
+        "__duration": 33.709
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/kokoro-kokoro-af-heart-nobody-plans-to-lose-a-decade-it-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Nobody plans to lose a decade. It happens through micro trades that look harmless. Scrolling first thing in the morning sells your best brain state for free. Saying yes to everything sells your focus to other people’s priorities. Eating like it is a special occasion, every day, quietly raises the floor of what normal feels like. The escape is not a dramatic life overhaul. It is swapping the first ten minutes and the last thirty minutes of your day. Morning decides the day, evening decides the year. Guard the two edges and the middle mostly guards itself.",
+        "__speechLang": "en",
+        "__duration": 33.709
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t08/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t08.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Nobody",
+      "start": 0.2,
+      "end": 0.681,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "plans",
+      "start": 0.782,
+      "end": 1.122,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 1.203,
+      "end": 1.283,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "lose",
+      "start": 1.323,
+      "end": 1.523,
+      "score": 0.423,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 1.564,
+      "end": 1.604,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "decade.",
+      "start": 1.644,
+      "end": 2.045,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 2.606,
+      "end": 2.667,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "happens",
+      "start": 2.727,
+      "end": 3.088,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "through",
+      "start": 3.168,
+      "end": 3.348,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "micro",
+      "start": 3.388,
+      "end": 3.87,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "trades",
+      "start": 3.91,
+      "end": 4.251,
+      "score": 0.711,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 4.351,
+      "end": 4.471,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "look",
+      "start": 4.491,
+      "end": 4.672,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "harmless.",
+      "start": 4.712,
+      "end": 5.173,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "Scrolling",
+      "start": 5.875,
+      "end": 6.316,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "first",
+      "start": 6.356,
+      "end": 6.657,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "thing",
+      "start": 6.697,
+      "end": 6.858,
+      "score": 0.85,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 6.898,
+      "end": 6.938,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.978,
+      "end": 7.038,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "morning",
+      "start": 7.098,
+      "end": 7.379,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "sells",
+      "start": 7.439,
+      "end": 7.74,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 7.8,
+      "end": 7.94,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "best",
+      "start": 8.001,
+      "end": 8.281,
+      "score": 0.801,
+      "emphasis": true
+    },
+    {
+      "word": "brain",
+      "start": 8.362,
+      "end": 8.662,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "state",
+      "start": 8.722,
+      "end": 8.983,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 9.043,
+      "end": 9.164,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "free.",
+      "start": 9.224,
+      "end": 9.705,
+      "score": 0.915,
+      "emphasis": true
+    },
+    {
+      "word": "Saying",
+      "start": 9.685,
+      "end": 10.346,
+      "score": 0.932,
+      "emphasis": false
+    },
+    {
+      "word": "yes",
+      "start": 10.407,
+      "end": 10.627,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 10.687,
+      "end": 10.767,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "everything",
+      "start": 10.908,
+      "end": 11.288,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "sells",
+      "start": 11.369,
+      "end": 11.589,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 11.629,
+      "end": 11.769,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "focus",
+      "start": 11.81,
+      "end": 12.23,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 12.311,
+      "end": 12.391,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "other",
+      "start": 12.511,
+      "end": 12.671,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "people’s",
+      "start": 12.732,
+      "end": 13.072,
+      "score": 0.739,
+      "emphasis": false
+    },
+    {
+      "word": "priorities.",
+      "start": 13.152,
+      "end": 13.794,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "Eating",
+      "start": 14.155,
+      "end": 14.375,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 14.415,
+      "end": 14.575,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 14.636,
+      "end": 14.676,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 14.756,
+      "end": 14.816,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 14.856,
+      "end": 14.896,
+      "score": 0.38,
+      "emphasis": false
+    },
+    {
+      "word": "special",
+      "start": 14.936,
+      "end": 15.317,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "occasion,",
+      "start": 15.397,
+      "end": 15.858,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 16.199,
+      "end": 16.399,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "day,",
+      "start": 16.419,
+      "end": 16.6,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "quietly",
+      "start": 17.081,
+      "end": 17.562,
+      "score": 0.68,
+      "emphasis": false
+    },
+    {
+      "word": "raises",
+      "start": 17.662,
+      "end": 18.083,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 18.123,
+      "end": 18.243,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "floor",
+      "start": 18.303,
+      "end": 18.604,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 18.684,
+      "end": 18.744,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 18.805,
+      "end": 18.945,
+      "score": 0.541,
+      "emphasis": false
+    },
+    {
+      "word": "normal",
+      "start": 19.025,
+      "end": 19.386,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "feels",
+      "start": 19.446,
+      "end": 19.767,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "like.",
+      "start": 19.827,
+      "end": 20.027,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 20.669,
+      "end": 20.769,
+      "score": 0.642,
+      "emphasis": false
+    },
+    {
+      "word": "escape",
+      "start": 20.869,
+      "end": 21.27,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 21.29,
+      "end": 21.49,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 21.571,
+      "end": 21.731,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 21.811,
+      "end": 21.851,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "dramatic",
+      "start": 21.871,
+      "end": 22.352,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "life",
+      "start": 22.432,
+      "end": 22.533,
+      "score": 0.125,
+      "emphasis": false
+    },
+    {
+      "word": "overhaul.",
+      "start": 22.553,
+      "end": 22.753,
+      "score": 0.296,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 22.733,
+      "end": 22.853,
+      "score": 0.597,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 23.636,
+      "end": 23.816,
+      "score": 0.678,
+      "emphasis": false
+    },
+    {
+      "word": "swapping",
+      "start": 23.877,
+      "end": 24.238,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.278,
+      "end": 24.358,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "first",
+      "start": 24.438,
+      "end": 24.699,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "ten",
+      "start": 24.76,
+      "end": 24.98,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "minutes",
+      "start": 25.02,
+      "end": 25.321,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 25.462,
+      "end": 25.542,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 25.562,
+      "end": 25.642,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "last",
+      "start": 25.703,
+      "end": 26.024,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "thirty",
+      "start": 26.104,
+      "end": 26.345,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "minutes",
+      "start": 26.385,
+      "end": 26.605,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 26.646,
+      "end": 26.686,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 26.726,
+      "end": 26.846,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "day.",
+      "start": 26.866,
+      "end": 27.027,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "Morning",
+      "start": 27.087,
+      "end": 28.09,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "decides",
+      "start": 28.15,
+      "end": 28.552,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 28.592,
+      "end": 28.712,
+      "score": 0.593,
+      "emphasis": false
+    },
+    {
+      "word": "day,",
+      "start": 28.752,
+      "end": 28.953,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "evening",
+      "start": 28.973,
+      "end": 29.635,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "decides",
+      "start": 29.675,
+      "end": 30.077,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 30.117,
+      "end": 30.217,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "year.",
+      "start": 30.277,
+      "end": 30.458,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "Guard",
+      "start": 30.799,
+      "end": 31.08,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 31.12,
+      "end": 31.18,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "two",
+      "start": 31.24,
+      "end": 31.381,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "edges",
+      "start": 31.481,
+      "end": 31.782,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 31.802,
+      "end": 32.264,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 32.284,
+      "end": 32.364,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "middle",
+      "start": 32.404,
+      "end": 32.625,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "mostly",
+      "start": 32.685,
+      "end": 33.026,
+      "score": 0.797,
+      "emphasis": false
+    },
+    {
+      "word": "guards",
+      "start": 33.106,
+      "end": 33.387,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "itself.",
+      "start": 33.448,
+      "end": 33.929,
+      "score": 0.795,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.523,
+      "text": "Nobody plans to lose",
+      "words": [
+        {
+          "word": "Nobody",
+          "start": 0.2,
+          "end": 0.681,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "plans",
+          "start": 0.782,
+          "end": 1.122,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 1.203,
+          "end": 1.283,
+          "score": 0.782,
+          "emphasis": false
+        },
+        {
+          "word": "lose",
+          "start": 1.323,
+          "end": 1.523,
+          "score": 0.423,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.564,
+      "end": 3.088,
+      "text": "a decade. It happens",
+      "words": [
+        {
+          "word": "a",
+          "start": 1.564,
+          "end": 1.604,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "decade.",
+          "start": 1.644,
+          "end": 2.045,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 2.606,
+          "end": 2.667,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "happens",
+          "start": 2.727,
+          "end": 3.088,
+          "score": 0.889,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.168,
+      "end": 4.471,
+      "text": "through micro trades that",
+      "words": [
+        {
+          "word": "through",
+          "start": 3.168,
+          "end": 3.348,
+          "score": 0.729,
+          "emphasis": false
+        },
+        {
+          "word": "micro",
+          "start": 3.388,
+          "end": 3.87,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "trades",
+          "start": 3.91,
+          "end": 4.251,
+          "score": 0.711,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 4.351,
+          "end": 4.471,
+          "score": 0.972,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.491,
+      "end": 6.657,
+      "text": "look harmless. Scrolling first",
+      "words": [
+        {
+          "word": "look",
+          "start": 4.491,
+          "end": 4.672,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "harmless.",
+          "start": 4.712,
+          "end": 5.173,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "Scrolling",
+          "start": 5.875,
+          "end": 6.316,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "first",
+          "start": 6.356,
+          "end": 6.657,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.697,
+      "end": 7.379,
+      "text": "thing in the morning",
+      "words": [
+        {
+          "word": "thing",
+          "start": 6.697,
+          "end": 6.858,
+          "score": 0.85,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 6.898,
+          "end": 6.938,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 6.978,
+          "end": 7.038,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "morning",
+          "start": 7.098,
+          "end": 7.379,
+          "score": 0.864,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.439,
+      "end": 8.662,
+      "text": "sells your best brain",
+      "words": [
+        {
+          "word": "sells",
+          "start": 7.439,
+          "end": 7.74,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 7.8,
+          "end": 7.94,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "best",
+          "start": 8.001,
+          "end": 8.281,
+          "score": 0.801,
+          "emphasis": true
+        },
+        {
+          "word": "brain",
+          "start": 8.362,
+          "end": 8.662,
+          "score": 0.864,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.722,
+      "end": 10.346,
+      "text": "state for free. Saying",
+      "words": [
+        {
+          "word": "state",
+          "start": 8.722,
+          "end": 8.983,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 9.043,
+          "end": 9.164,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "free.",
+          "start": 9.224,
+          "end": 9.705,
+          "score": 0.915,
+          "emphasis": true
+        },
+        {
+          "word": "Saying",
+          "start": 9.685,
+          "end": 10.346,
+          "score": 0.932,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.407,
+      "end": 11.589,
+      "text": "yes to everything sells",
+      "words": [
+        {
+          "word": "yes",
+          "start": 10.407,
+          "end": 10.627,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 10.687,
+          "end": 10.767,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "everything",
+          "start": 10.908,
+          "end": 11.288,
+          "score": 0.793,
+          "emphasis": false
+        },
+        {
+          "word": "sells",
+          "start": 11.369,
+          "end": 11.589,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.629,
+      "end": 12.671,
+      "text": "your focus to other",
+      "words": [
+        {
+          "word": "your",
+          "start": 11.629,
+          "end": 11.769,
+          "score": 0.976,
+          "emphasis": false
+        },
+        {
+          "word": "focus",
+          "start": 11.81,
+          "end": 12.23,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 12.311,
+          "end": 12.391,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "other",
+          "start": 12.511,
+          "end": 12.671,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.732,
+      "end": 14.575,
+      "text": "people’s priorities. Eating like",
+      "words": [
+        {
+          "word": "people’s",
+          "start": 12.732,
+          "end": 13.072,
+          "score": 0.739,
+          "emphasis": false
+        },
+        {
+          "word": "priorities.",
+          "start": 13.152,
+          "end": 13.794,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "Eating",
+          "start": 14.155,
+          "end": 14.375,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "like",
+          "start": 14.415,
+          "end": 14.575,
+          "score": 0.91,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.636,
+      "end": 15.317,
+      "text": "it is a special",
+      "words": [
+        {
+          "word": "it",
+          "start": 14.636,
+          "end": 14.676,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 14.756,
+          "end": 14.816,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 14.856,
+          "end": 14.896,
+          "score": 0.38,
+          "emphasis": false
+        },
+        {
+          "word": "special",
+          "start": 14.936,
+          "end": 15.317,
+          "score": 0.823,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.397,
+      "end": 17.562,
+      "text": "occasion, every day, quietly",
+      "words": [
+        {
+          "word": "occasion,",
+          "start": 15.397,
+          "end": 15.858,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 16.199,
+          "end": 16.399,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "day,",
+          "start": 16.419,
+          "end": 16.6,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "quietly",
+          "start": 17.081,
+          "end": 17.562,
+          "score": 0.68,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.662,
+      "end": 18.744,
+      "text": "raises the floor of",
+      "words": [
+        {
+          "word": "raises",
+          "start": 17.662,
+          "end": 18.083,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 18.123,
+          "end": 18.243,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "floor",
+          "start": 18.303,
+          "end": 18.604,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 18.684,
+          "end": 18.744,
+          "score": 0.98,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.805,
+      "end": 20.027,
+      "text": "what normal feels like.",
+      "words": [
+        {
+          "word": "what",
+          "start": 18.805,
+          "end": 18.945,
+          "score": 0.541,
+          "emphasis": false
+        },
+        {
+          "word": "normal",
+          "start": 19.025,
+          "end": 19.386,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "feels",
+          "start": 19.446,
+          "end": 19.767,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "like.",
+          "start": 19.827,
+          "end": 20.027,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.669,
+      "end": 21.731,
+      "text": "The escape is not",
+      "words": [
+        {
+          "word": "The",
+          "start": 20.669,
+          "end": 20.769,
+          "score": 0.642,
+          "emphasis": false
+        },
+        {
+          "word": "escape",
+          "start": 20.869,
+          "end": 21.27,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 21.29,
+          "end": 21.49,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 21.571,
+          "end": 21.731,
+          "score": 0.88,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.811,
+      "end": 22.753,
+      "text": "a dramatic life overhaul.",
+      "words": [
+        {
+          "word": "a",
+          "start": 21.811,
+          "end": 21.851,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "dramatic",
+          "start": 21.871,
+          "end": 22.352,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "life",
+          "start": 22.432,
+          "end": 22.533,
+          "score": 0.125,
+          "emphasis": false
+        },
+        {
+          "word": "overhaul.",
+          "start": 22.553,
+          "end": 22.753,
+          "score": 0.296,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.733,
+      "end": 24.358,
+      "text": "It is swapping the",
+      "words": [
+        {
+          "word": "It",
+          "start": 22.733,
+          "end": 22.853,
+          "score": 0.597,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 23.636,
+          "end": 23.816,
+          "score": 0.678,
+          "emphasis": false
+        },
+        {
+          "word": "swapping",
+          "start": 23.877,
+          "end": 24.238,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 24.278,
+          "end": 24.358,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.438,
+      "end": 25.542,
+      "text": "first ten minutes and",
+      "words": [
+        {
+          "word": "first",
+          "start": 24.438,
+          "end": 24.699,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "ten",
+          "start": 24.76,
+          "end": 24.98,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "minutes",
+          "start": 25.02,
+          "end": 25.321,
+          "score": 0.792,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 25.462,
+          "end": 25.542,
+          "score": 0.784,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.562,
+      "end": 26.605,
+      "text": "the last thirty minutes",
+      "words": [
+        {
+          "word": "the",
+          "start": 25.562,
+          "end": 25.642,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "last",
+          "start": 25.703,
+          "end": 26.024,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "thirty",
+          "start": 26.104,
+          "end": 26.345,
+          "score": 0.857,
+          "emphasis": false
+        },
+        {
+          "word": "minutes",
+          "start": 26.385,
+          "end": 26.605,
+          "score": 0.831,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.646,
+      "end": 28.09,
+      "text": "of your day. Morning",
+      "words": [
+        {
+          "word": "of",
+          "start": 26.646,
+          "end": 26.686,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 26.726,
+          "end": 26.846,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "day.",
+          "start": 26.866,
+          "end": 27.027,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "Morning",
+          "start": 27.087,
+          "end": 28.09,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.15,
+      "end": 29.635,
+      "text": "decides the day, evening",
+      "words": [
+        {
+          "word": "decides",
+          "start": 28.15,
+          "end": 28.552,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 28.592,
+          "end": 28.712,
+          "score": 0.593,
+          "emphasis": false
+        },
+        {
+          "word": "day,",
+          "start": 28.752,
+          "end": 28.953,
+          "score": 0.979,
+          "emphasis": false
+        },
+        {
+          "word": "evening",
+          "start": 28.973,
+          "end": 29.635,
+          "score": 0.855,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.675,
+      "end": 31.08,
+      "text": "decides the year. Guard",
+      "words": [
+        {
+          "word": "decides",
+          "start": 29.675,
+          "end": 30.077,
+          "score": 0.864,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 30.117,
+          "end": 30.217,
+          "score": 0.772,
+          "emphasis": false
+        },
+        {
+          "word": "year.",
+          "start": 30.277,
+          "end": 30.458,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "Guard",
+          "start": 30.799,
+          "end": 31.08,
+          "score": 0.735,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.12,
+      "end": 32.264,
+      "text": "the two edges and",
+      "words": [
+        {
+          "word": "the",
+          "start": 31.12,
+          "end": 31.18,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "two",
+          "start": 31.24,
+          "end": 31.381,
+          "score": 0.897,
+          "emphasis": false
+        },
+        {
+          "word": "edges",
+          "start": 31.481,
+          "end": 31.782,
+          "score": 0.811,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 31.802,
+          "end": 32.264,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.284,
+      "end": 33.387,
+      "text": "the middle mostly guards",
+      "words": [
+        {
+          "word": "the",
+          "start": 32.284,
+          "end": 32.364,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "middle",
+          "start": 32.404,
+          "end": 32.625,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "mostly",
+          "start": 32.685,
+          "end": 33.026,
+          "score": 0.797,
+          "emphasis": false
+        },
+        {
+          "word": "guards",
+          "start": 33.106,
+          "end": 33.387,
+          "score": 0.753,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.448,
+      "end": 33.929,
+      "text": "itself.",
+      "words": [
+        {
+          "word": "itself.",
+          "start": 33.448,
+          "end": 33.929,
+          "score": 0.795,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 97,
+    "captionCount": 25,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 280214,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:27:32.917Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t08",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t08",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/rk-v10-t08.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/rk-v10-t08-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/rk-v10-t08.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t08/rk-v10-t08-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 19704481,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 7.3,
+      "frozenPct": 1.6,
+      "maxStaticRunSec": 0.93,
+      "blackPct": 0.6,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
