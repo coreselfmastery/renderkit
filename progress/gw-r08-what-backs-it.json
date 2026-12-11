@@ -1,11 +1,9 @@
 {
   "id": "gw-r08-what-backs-it",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T11:01:31.657Z",
-  "note": "html job",
-  "durationSeconds": 40,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T11:01:49.247Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 422,
+  "seconds": 18
 }
