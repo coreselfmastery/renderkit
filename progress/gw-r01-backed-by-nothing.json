@@ -1,11 +1,10 @@
 {
   "id": "gw-r01-backed-by-nothing",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:16:39.578Z",
-  "note": "html job",
-  "durationSeconds": 42,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T13:17:10.872Z",
+  "framesTotal": 1260,
+  "note": "Chromium frame capture",
+  "etaSec": 177,
+  "seconds": 31
 }
