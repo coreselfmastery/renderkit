@@ -1,0 +1,65 @@
+{
+  "id": "gw-car-01-03",
+  "createdAt": "2026-12-11T11:10:23.050Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger carousel — v3 (dots/source separation)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "graphic": {
+    "slides": 10
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-car-01-03.json",
+  "htmlOmitted": true,
+  "htmlBytes": 19804,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:12:41.780Z",
+  "runId": 48770582584,
+  "release": {
+    "tag": "rk-gw-car-01-03",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-car-01-03",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-03.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-04.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-05.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-06.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-07.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-08.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-09.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-10.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-03.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-04.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-05.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-06.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-07.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-08.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-09.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-car-01-03/gw-car-01-03-10.png"
+  ]
+}
