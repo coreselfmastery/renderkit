@@ -43,7 +43,11 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    # v12.5.1: the pre-baked runner image ships Chromium + Node + the engine
+    # deps. Without it the render step died with "Cannot find module 'playwright'".
+    container:
+      image: ghcr.io/coreselfmastery/renderkit-v5:main
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
 
@@ -121,6 +125,10 @@ jobs:
           fi
           # GITHUB_TOKEN pushes never trigger on:push workflows — dispatch Pages explicitly
           sleep 5
-          gh workflow run pages.yml
+          curl -s -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' > /dev/null || echo "pages dispatch failed (non-fatal)" 
           echo "preview committed; Pages deploys in ~1 min"
           echo "url=https://$(echo $GITHUB_REPOSITORY | cut -d/ -f1).github.io/$(echo $GITHUB_REPOSITORY | cut -d/ -f2)/previews/${PREVIEW_ID}/"
