@@ -2,8 +2,9 @@
   "id": "rk-v10-1min-masterpiece",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-11T15:25:26.272Z",
-  "note": "Kaggle farm armed: API token (hidden)",
-  "seconds": 2,
+  "updatedAt": "2026-12-11T15:28:45.252Z",
+  "note": "Kaggle kernels: 3/3 done",
+  "etaSec": 3819,
+  "seconds": 201,
   "runId": "48813030241"
 }
