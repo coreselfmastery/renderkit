@@ -1,0 +1,2302 @@
+{
+  "id": "rk-v10-t05",
+  "notes": "v10 batch · AI in 60 seconds (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 11,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "AI in 60 seconds"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 140,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 141,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 142,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 143,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 144,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "artificial intelligence, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 145,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "AI in 60 seconds",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "AI"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/kokoro-kokoro-af-heart-artificial-intelligence-is-not-a-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Artificial intelligence is not a robot uprising. It is autocomplete that got terrifyingly good. Models learn patterns from enormous data, then predict the next piece of the pattern: the next word, the next pixel, the next protein fold. That is all it does, and it is already enough to draft legal arguments, design proteins, and pass medical exams. The machines are not thinking. They are reflecting us, at industrial scale, with industrial speed. Which means the real question is not what the machine can do. The question is what you will ask, and whether you will check the answer. Learn to prompt. Learn to verify. That combination is the new literacy.",
+        "__speechLang": "en",
+        "__duration": 40.92
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/kokoro-kokoro-af-heart-artificial-intelligence-is-not-a-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Artificial intelligence is not a robot uprising. It is autocomplete that got terrifyingly good. Models learn patterns from enormous data, then predict the next piece of the pattern: the next word, the next pixel, the next protein fold. That is all it does, and it is already enough to draft legal arguments, design proteins, and pass medical exams. The machines are not thinking. They are reflecting us, at industrial scale, with industrial speed. Which means the real question is not what the machine can do. The question is what you will ask, and whether you will check the answer. Learn to prompt. Learn to verify. That combination is the new literacy.",
+        "__speechLang": "en",
+        "__duration": 40.92
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t05/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t05.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Artificial",
+      "start": 0.2,
+      "end": 0.845,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "intelligence",
+      "start": 0.905,
+      "end": 1.509,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.67,
+      "end": 1.731,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 1.811,
+      "end": 1.993,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 2.053,
+      "end": 2.093,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "robot",
+      "start": 2.194,
+      "end": 2.637,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "uprising.",
+      "start": 2.718,
+      "end": 3.262,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 3.826,
+      "end": 3.886,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 3.967,
+      "end": 4.027,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "autocomplete",
+      "start": 4.047,
+      "end": 4.873,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 4.953,
+      "end": 5.074,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "got",
+      "start": 5.115,
+      "end": 5.296,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "terrifyingly",
+      "start": 5.376,
+      "end": 6.061,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "good.",
+      "start": 6.081,
+      "end": 6.182,
+      "score": 0.325,
+      "emphasis": false
+    },
+    {
+      "word": "Models",
+      "start": 6.162,
+      "end": 7.448,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "learn",
+      "start": 7.509,
+      "end": 7.75,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "patterns",
+      "start": 7.79,
+      "end": 8.313,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 8.373,
+      "end": 8.494,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "enormous",
+      "start": 8.534,
+      "end": 8.996,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "data,",
+      "start": 9.036,
+      "end": 9.378,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "then",
+      "start": 9.72,
+      "end": 9.881,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "predict",
+      "start": 9.961,
+      "end": 10.283,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.323,
+      "end": 10.444,
+      "score": 0.588,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 10.504,
+      "end": 10.705,
+      "score": 0.665,
+      "emphasis": false
+    },
+    {
+      "word": "piece",
+      "start": 10.785,
+      "end": 11.027,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.067,
+      "end": 11.107,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.147,
+      "end": 11.228,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "pattern:",
+      "start": 11.268,
+      "end": 11.65,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.192,
+      "end": 12.293,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 12.333,
+      "end": 12.534,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "word,",
+      "start": 12.615,
+      "end": 12.856,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 12.896,
+      "end": 13.037,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 13.077,
+      "end": 13.278,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "pixel,",
+      "start": 13.338,
+      "end": 13.74,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.062,
+      "end": 14.142,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 14.182,
+      "end": 14.404,
+      "score": 0.582,
+      "emphasis": false
+    },
+    {
+      "word": "protein",
+      "start": 14.484,
+      "end": 14.785,
+      "score": 0.352,
+      "emphasis": false
+    },
+    {
+      "word": "fold.",
+      "start": 14.806,
+      "end": 14.906,
+      "score": 0.308,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 14.886,
+      "end": 15.809,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 15.889,
+      "end": 15.97,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "all",
+      "start": 15.99,
+      "end": 16.19,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 16.25,
+      "end": 16.291,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "does,",
+      "start": 16.331,
+      "end": 16.551,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 16.973,
+      "end": 17.053,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 17.093,
+      "end": 17.133,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.193,
+      "end": 17.254,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "already",
+      "start": 17.274,
+      "end": 17.655,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "enough",
+      "start": 17.715,
+      "end": 17.956,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 17.996,
+      "end": 18.076,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "draft",
+      "start": 18.137,
+      "end": 18.478,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "legal",
+      "start": 18.598,
+      "end": 18.879,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "arguments,",
+      "start": 19.019,
+      "end": 19.441,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "design",
+      "start": 19.722,
+      "end": 20.103,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "proteins,",
+      "start": 20.143,
+      "end": 20.705,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 20.885,
+      "end": 20.966,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "pass",
+      "start": 21.046,
+      "end": 21.367,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "medical",
+      "start": 21.427,
+      "end": 21.768,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "exams.",
+      "start": 21.849,
+      "end": 22.27,
+      "score": 0.922,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 22.972,
+      "end": 23.032,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "machines",
+      "start": 23.073,
+      "end": 23.534,
+      "score": 0.583,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 23.574,
+      "end": 23.715,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 23.775,
+      "end": 23.935,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "thinking.",
+      "start": 24.036,
+      "end": 24.397,
+      "score": 0.944,
+      "emphasis": false
+    },
+    {
+      "word": "They",
+      "start": 24.939,
+      "end": 25.059,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 25.119,
+      "end": 25.199,
+      "score": 0.92,
+      "emphasis": false
+    },
+    {
+      "word": "reflecting",
+      "start": 25.24,
+      "end": 25.741,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "us,",
+      "start": 25.862,
+      "end": 25.942,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 26.263,
+      "end": 26.343,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "industrial",
+      "start": 26.403,
+      "end": 26.965,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "scale,",
+      "start": 27.025,
+      "end": 27.367,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 27.607,
+      "end": 27.748,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "industrial",
+      "start": 27.808,
+      "end": 28.009,
+      "score": 0.001,
+      "emphasis": false
+    },
+    {
+      "word": "speed.",
+      "start": 28.029,
+      "end": 28.149,
+      "score": 0.168,
+      "emphasis": false
+    },
+    {
+      "word": "Which",
+      "start": 28.129,
+      "end": 29.472,
+      "score": 0.741,
+      "emphasis": false
+    },
+    {
+      "word": "means",
+      "start": 29.552,
+      "end": 29.793,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 29.813,
+      "end": 29.953,
+      "score": 0.554,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 30.034,
+      "end": 30.254,
+      "score": 0.916,
+      "emphasis": true
+    },
+    {
+      "word": "question",
+      "start": 30.334,
+      "end": 30.775,
+      "score": 0.707,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 30.795,
+      "end": 30.996,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 31.076,
+      "end": 31.277,
+      "score": 0.627,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 31.317,
+      "end": 31.417,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 31.437,
+      "end": 31.517,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "machine",
+      "start": 31.557,
+      "end": 31.878,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 31.958,
+      "end": 32.098,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "do.",
+      "start": 32.139,
+      "end": 32.319,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 32.64,
+      "end": 32.72,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "question",
+      "start": 32.76,
+      "end": 33.161,
+      "score": 0.673,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 33.181,
+      "end": 33.301,
+      "score": 0.625,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 33.361,
+      "end": 33.482,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 33.522,
+      "end": 33.602,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 33.642,
+      "end": 33.782,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "ask,",
+      "start": 33.963,
+      "end": 34.203,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 34.444,
+      "end": 34.524,
+      "score": 0.699,
+      "emphasis": false
+    },
+    {
+      "word": "whether",
+      "start": 34.564,
+      "end": 34.785,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 34.825,
+      "end": 34.905,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 34.945,
+      "end": 35.066,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "check",
+      "start": 35.106,
+      "end": 35.326,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 35.346,
+      "end": 35.446,
+      "score": 0.658,
+      "emphasis": false
+    },
+    {
+      "word": "answer.",
+      "start": 35.567,
+      "end": 35.867,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "Learn",
+      "start": 36.469,
+      "end": 36.709,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 36.75,
+      "end": 36.83,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "prompt.",
+      "start": 36.89,
+      "end": 37.251,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "Learn",
+      "start": 37.752,
+      "end": 37.993,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 38.033,
+      "end": 38.113,
+      "score": 0.624,
+      "emphasis": false
+    },
+    {
+      "word": "verify.",
+      "start": 38.153,
+      "end": 38.654,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 38.694,
+      "end": 39.256,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "combination",
+      "start": 39.316,
+      "end": 39.977,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 40.017,
+      "end": 40.198,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 40.218,
+      "end": 40.338,
+      "score": 0.61,
+      "emphasis": false
+    },
+    {
+      "word": "new",
+      "start": 40.398,
+      "end": 40.519,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "literacy.",
+      "start": 40.559,
+      "end": 41.14,
+      "score": 0.932,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.993,
+      "text": "Artificial intelligence is not",
+      "words": [
+        {
+          "word": "Artificial",
+          "start": 0.2,
+          "end": 0.845,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "intelligence",
+          "start": 0.905,
+          "end": 1.509,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 1.67,
+          "end": 1.731,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 1.811,
+          "end": 1.993,
+          "score": 0.755,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.053,
+      "end": 3.886,
+      "text": "a robot uprising. It",
+      "words": [
+        {
+          "word": "a",
+          "start": 2.053,
+          "end": 2.093,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "robot",
+          "start": 2.194,
+          "end": 2.637,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "uprising.",
+          "start": 2.718,
+          "end": 3.262,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 3.826,
+          "end": 3.886,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.967,
+      "end": 5.296,
+      "text": "is autocomplete that got",
+      "words": [
+        {
+          "word": "is",
+          "start": 3.967,
+          "end": 4.027,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "autocomplete",
+          "start": 4.047,
+          "end": 4.873,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 4.953,
+          "end": 5.074,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "got",
+          "start": 5.115,
+          "end": 5.296,
+          "score": 0.972,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.376,
+      "end": 7.75,
+      "text": "terrifyingly good. Models learn",
+      "words": [
+        {
+          "word": "terrifyingly",
+          "start": 5.376,
+          "end": 6.061,
+          "score": 0.777,
+          "emphasis": false
+        },
+        {
+          "word": "good.",
+          "start": 6.081,
+          "end": 6.182,
+          "score": 0.325,
+          "emphasis": false
+        },
+        {
+          "word": "Models",
+          "start": 6.162,
+          "end": 7.448,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "learn",
+          "start": 7.509,
+          "end": 7.75,
+          "score": 0.692,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.79,
+      "end": 9.378,
+      "text": "patterns from enormous data,",
+      "words": [
+        {
+          "word": "patterns",
+          "start": 7.79,
+          "end": 8.313,
+          "score": 0.715,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 8.373,
+          "end": 8.494,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "enormous",
+          "start": 8.534,
+          "end": 8.996,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "data,",
+          "start": 9.036,
+          "end": 9.378,
+          "score": 0.995,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.72,
+      "end": 10.705,
+      "text": "then predict the next",
+      "words": [
+        {
+          "word": "then",
+          "start": 9.72,
+          "end": 9.881,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "predict",
+          "start": 9.961,
+          "end": 10.283,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.323,
+          "end": 10.444,
+          "score": 0.588,
+          "emphasis": false
+        },
+        {
+          "word": "next",
+          "start": 10.504,
+          "end": 10.705,
+          "score": 0.665,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.785,
+      "end": 11.65,
+      "text": "piece of the pattern:",
+      "words": [
+        {
+          "word": "piece",
+          "start": 10.785,
+          "end": 11.027,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 11.067,
+          "end": 11.107,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 11.147,
+          "end": 11.228,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "pattern:",
+          "start": 11.268,
+          "end": 11.65,
+          "score": 0.945,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.192,
+      "end": 13.037,
+      "text": "the next word, the",
+      "words": [
+        {
+          "word": "the",
+          "start": 12.192,
+          "end": 12.293,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "next",
+          "start": 12.333,
+          "end": 12.534,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "word,",
+          "start": 12.615,
+          "end": 12.856,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 12.896,
+          "end": 13.037,
+          "score": 0.692,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.077,
+      "end": 14.404,
+      "text": "next pixel, the next",
+      "words": [
+        {
+          "word": "next",
+          "start": 13.077,
+          "end": 13.278,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "pixel,",
+          "start": 13.338,
+          "end": 13.74,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.062,
+          "end": 14.142,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "next",
+          "start": 14.182,
+          "end": 14.404,
+          "score": 0.582,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.484,
+      "end": 15.97,
+      "text": "protein fold. That is",
+      "words": [
+        {
+          "word": "protein",
+          "start": 14.484,
+          "end": 14.785,
+          "score": 0.352,
+          "emphasis": false
+        },
+        {
+          "word": "fold.",
+          "start": 14.806,
+          "end": 14.906,
+          "score": 0.308,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 14.886,
+          "end": 15.809,
+          "score": 0.787,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 15.889,
+          "end": 15.97,
+          "score": 0.908,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.99,
+      "end": 17.053,
+      "text": "all it does, and",
+      "words": [
+        {
+          "word": "all",
+          "start": 15.99,
+          "end": 16.19,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 16.25,
+          "end": 16.291,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "does,",
+          "start": 16.331,
+          "end": 16.551,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 16.973,
+          "end": 17.053,
+          "score": 0.838,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.093,
+      "end": 17.956,
+      "text": "it is already enough",
+      "words": [
+        {
+          "word": "it",
+          "start": 17.093,
+          "end": 17.133,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 17.193,
+          "end": 17.254,
+          "score": 0.765,
+          "emphasis": false
+        },
+        {
+          "word": "already",
+          "start": 17.274,
+          "end": 17.655,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "enough",
+          "start": 17.715,
+          "end": 17.956,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.996,
+      "end": 19.441,
+      "text": "to draft legal arguments,",
+      "words": [
+        {
+          "word": "to",
+          "start": 17.996,
+          "end": 18.076,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "draft",
+          "start": 18.137,
+          "end": 18.478,
+          "score": 0.927,
+          "emphasis": false
+        },
+        {
+          "word": "legal",
+          "start": 18.598,
+          "end": 18.879,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "arguments,",
+          "start": 19.019,
+          "end": 19.441,
+          "score": 0.924,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.722,
+      "end": 21.367,
+      "text": "design proteins, and pass",
+      "words": [
+        {
+          "word": "design",
+          "start": 19.722,
+          "end": 20.103,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "proteins,",
+          "start": 20.143,
+          "end": 20.705,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 20.885,
+          "end": 20.966,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "pass",
+          "start": 21.046,
+          "end": 21.367,
+          "score": 0.979,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.427,
+      "end": 23.534,
+      "text": "medical exams. The machines",
+      "words": [
+        {
+          "word": "medical",
+          "start": 21.427,
+          "end": 21.768,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "exams.",
+          "start": 21.849,
+          "end": 22.27,
+          "score": 0.922,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 22.972,
+          "end": 23.032,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "machines",
+          "start": 23.073,
+          "end": 23.534,
+          "score": 0.583,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.574,
+      "end": 25.059,
+      "text": "are not thinking. They",
+      "words": [
+        {
+          "word": "are",
+          "start": 23.574,
+          "end": 23.715,
+          "score": 0.718,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 23.775,
+          "end": 23.935,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "thinking.",
+          "start": 24.036,
+          "end": 24.397,
+          "score": 0.944,
+          "emphasis": false
+        },
+        {
+          "word": "They",
+          "start": 24.939,
+          "end": 25.059,
+          "score": 0.87,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.119,
+      "end": 26.343,
+      "text": "are reflecting us, at",
+      "words": [
+        {
+          "word": "are",
+          "start": 25.119,
+          "end": 25.199,
+          "score": 0.92,
+          "emphasis": false
+        },
+        {
+          "word": "reflecting",
+          "start": 25.24,
+          "end": 25.741,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "us,",
+          "start": 25.862,
+          "end": 25.942,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 26.263,
+          "end": 26.343,
+          "score": 0.884,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.403,
+      "end": 28.009,
+      "text": "industrial scale, with industrial",
+      "words": [
+        {
+          "word": "industrial",
+          "start": 26.403,
+          "end": 26.965,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "scale,",
+          "start": 27.025,
+          "end": 27.367,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "with",
+          "start": 27.607,
+          "end": 27.748,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "industrial",
+          "start": 27.808,
+          "end": 28.009,
+          "score": 0.001,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.029,
+      "end": 29.953,
+      "text": "speed. Which means the",
+      "words": [
+        {
+          "word": "speed.",
+          "start": 28.029,
+          "end": 28.149,
+          "score": 0.168,
+          "emphasis": false
+        },
+        {
+          "word": "Which",
+          "start": 28.129,
+          "end": 29.472,
+          "score": 0.741,
+          "emphasis": false
+        },
+        {
+          "word": "means",
+          "start": 29.552,
+          "end": 29.793,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 29.813,
+          "end": 29.953,
+          "score": 0.554,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.034,
+      "end": 31.277,
+      "text": "real question is not",
+      "words": [
+        {
+          "word": "real",
+          "start": 30.034,
+          "end": 30.254,
+          "score": 0.916,
+          "emphasis": true
+        },
+        {
+          "word": "question",
+          "start": 30.334,
+          "end": 30.775,
+          "score": 0.707,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 30.795,
+          "end": 30.996,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 31.076,
+          "end": 31.277,
+          "score": 0.627,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.317,
+      "end": 32.098,
+      "text": "what the machine can",
+      "words": [
+        {
+          "word": "what",
+          "start": 31.317,
+          "end": 31.417,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 31.437,
+          "end": 31.517,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "machine",
+          "start": 31.557,
+          "end": 31.878,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 31.958,
+          "end": 32.098,
+          "score": 0.889,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.139,
+      "end": 33.301,
+      "text": "do. The question is",
+      "words": [
+        {
+          "word": "do.",
+          "start": 32.139,
+          "end": 32.319,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 32.64,
+          "end": 32.72,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "question",
+          "start": 32.76,
+          "end": 33.161,
+          "score": 0.673,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 33.181,
+          "end": 33.301,
+          "score": 0.625,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.361,
+      "end": 34.203,
+      "text": "what you will ask,",
+      "words": [
+        {
+          "word": "what",
+          "start": 33.361,
+          "end": 33.482,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 33.522,
+          "end": 33.602,
+          "score": 0.777,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 33.642,
+          "end": 33.782,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "ask,",
+          "start": 33.963,
+          "end": 34.203,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.444,
+      "end": 35.066,
+      "text": "and whether you will",
+      "words": [
+        {
+          "word": "and",
+          "start": 34.444,
+          "end": 34.524,
+          "score": 0.699,
+          "emphasis": false
+        },
+        {
+          "word": "whether",
+          "start": 34.564,
+          "end": 34.785,
+          "score": 0.919,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 34.825,
+          "end": 34.905,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 34.945,
+          "end": 35.066,
+          "score": 0.794,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.106,
+      "end": 36.709,
+      "text": "check the answer. Learn",
+      "words": [
+        {
+          "word": "check",
+          "start": 35.106,
+          "end": 35.326,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 35.346,
+          "end": 35.446,
+          "score": 0.658,
+          "emphasis": false
+        },
+        {
+          "word": "answer.",
+          "start": 35.567,
+          "end": 35.867,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "Learn",
+          "start": 36.469,
+          "end": 36.709,
+          "score": 0.738,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.75,
+      "end": 38.113,
+      "text": "to prompt. Learn to",
+      "words": [
+        {
+          "word": "to",
+          "start": 36.75,
+          "end": 36.83,
+          "score": 0.716,
+          "emphasis": false
+        },
+        {
+          "word": "prompt.",
+          "start": 36.89,
+          "end": 37.251,
+          "score": 0.817,
+          "emphasis": false
+        },
+        {
+          "word": "Learn",
+          "start": 37.752,
+          "end": 37.993,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 38.033,
+          "end": 38.113,
+          "score": 0.624,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.153,
+      "end": 40.198,
+      "text": "verify. That combination is",
+      "words": [
+        {
+          "word": "verify.",
+          "start": 38.153,
+          "end": 38.654,
+          "score": 0.885,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 38.694,
+          "end": 39.256,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "combination",
+          "start": 39.316,
+          "end": 39.977,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 40.017,
+          "end": 40.198,
+          "score": 0.79,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 40.218,
+      "end": 41.14,
+      "text": "the new literacy.",
+      "words": [
+        {
+          "word": "the",
+          "start": 40.218,
+          "end": 40.338,
+          "score": 0.61,
+          "emphasis": false
+        },
+        {
+          "word": "new",
+          "start": 40.398,
+          "end": 40.519,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "literacy.",
+          "start": 40.559,
+          "end": 41.14,
+          "score": 0.932,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 111,
+    "captionCount": 28,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 484107,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T06:07:25.639Z",
+  "runId": 48723956124,
+  "release": {
+    "tag": "rk-rk-v10-t05",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t05",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/rk-v10-t05.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/rk-v10-t05-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/rk-v10-t05.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t05/rk-v10-t05-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 23688263,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.3,
+      "frozenPct": 1,
+      "maxStaticRunSec": 0.53,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
