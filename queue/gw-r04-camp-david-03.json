@@ -1,0 +1,115 @@
+{
+  "id": "gw-r04-camp-david-03",
+  "createdAt": "2026-12-11T11:30:53.695Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "THE SECRET WEEKEND"
+    }
+  },
+  "duration": 44,
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Ledger R4 — The Secret Weekend</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap\" rel=\"stylesheet\">\n<style>html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#070D18}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}</style>\n</head><body><canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\"use strict\";\nvar W=1080,H=1920,cv=document.getElementById(\"c\"),ctx=cv.getContext(\"2d\");\nvar DUR=(window.renderkit&&window.renderkit.duration)||44;\nvar C={bg:\"#0A1420\",deep:\"#070D18\",panel:\"#0F1B2E\",ink:\"#F2EEE3\",slate:\"#93A1B5\",dim:\"#5E6B80\",green:\"#1F7A5C\",greenB:\"#2FA37C\",gold:\"#D9A441\",goldB:\"#E7BE6A\",crim:\"#C0504A\",grid:\"rgba(242,238,227,0.05)\"};\nvar SERIF='\"Playfair Display\", Georgia, serif',SANS='\"Inter\", Arial, sans-serif',MONO='\"JetBrains Mono\", monospace';\nfunction clamp(v,a,b){return Math.min(b,Math.max(a,v));}\nfunction lerp(a,b,t){return a+(b-a)*t;}\nfunction eo(t){t=clamp(t,0,1);return t>=1?1:1-Math.pow(2,-10*t);}\nfunction back(t){var c1=1.70158,c3=c1+1;t=clamp(t,0,1);return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);}\nfunction eio(t){t=clamp(t,0,1);return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}\nfunction seg(t,a,b){return clamp((t-a)/(b-a),0,1);}\nfunction rr(x,y,w,h,r){var rad=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();}\nfunction T(s,x,y,o){o=o||{};ctx.save();ctx.globalAlpha=(o.alpha==null?1:o.alpha);ctx.font=o.font||(\"600 34px \"+SANS);ctx.fillStyle=o.color||C.ink;ctx.textAlign=o.align||\"left\";ctx.textBaseline=o.baseline||\"alphabetic\";ctx.fillText(s,x,y);ctx.restore();}\nfunction wrap(s,maxW,font){ctx.save();ctx.font=font;var wds=String(s).split(\" \"),lines=[],cur=\"\";for(var i=0;i<wds.length;i++){var t2=cur?cur+\" \"+wds[i]:wds[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=wds[i];}else cur=t2;}if(cur)lines.push(cur);ctx.restore();return lines;}\nfunction chip(x,y,txt,o){o=o||{};ctx.save();ctx.font=o.font||(\"700 26px \"+MONO);var tw=ctx.measureText(txt).width;var hh=o.h||58;rr(x,y,tw+44,hh,hh/2);ctx.fillStyle=o.bg||\"rgba(217,164,65,0.14)\";ctx.fill();ctx.strokeStyle=o.stroke||\"rgba(217,164,65,0.55)\";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=o.color||C.goldB;ctx.textAlign=\"left\";ctx.textBaseline=\"middle\";ctx.fillText(txt,x+22,y+hh/2+2);ctx.restore();}\nfunction panel(x,y,w,h,r,a){ctx.save();ctx.globalAlpha=a==null?1:a;rr(x,y,w,h,r==null?20:r);ctx.fillStyle=o2(x,y,w,h);ctx.fill();ctx.strokeStyle=\"rgba(242,238,227,.10)\";ctx.lineWidth=1.8;ctx.stroke();ctx.restore();}\nfunction o2(x,y,w,h){var g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,\"rgba(15,27,46,0.96)\");g.addColorStop(1,\"rgba(11,18,34,0.96)\");return g;}\nfunction words(str,t0,t,cx,cy,o){o=o||{};var size=o.size||72,lineH=o.lineH||(size*1.12),font=(o.weight||\"800\")+\" \"+size+\"px \"+(o.family||SERIF);ctx.save();ctx.font=font;var lines=wrap(str,o.maxW||920,font),gap=size*0.30,stag=o.stag||0.065,li=0;ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";for(var L=0;L<lines.length;L++){var ws=lines[L].split(\" \");var wds=ws.map(function(w){return ctx.measureText(w).width;});var tot=wds.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ws.length-1);var x0=cx-tot/2,y=cy+(L-(lines.length-1)/2)*lineH;for(var i=0;i<ws.length;i++){var k=eo(seg(t,t0+li*stag,t0+li*stag+0.20));li++;if(k>0){var dy=(1-k)*30,sc=lerp(0.86,1,back(k));ctx.save();ctx.translate(x0+wds[i]/2,y+dy);ctx.scale(sc,sc);ctx.globalAlpha=k*(o.alpha==null?1:o.alpha);ctx.fillStyle=(o.emph&&ws[i].toUpperCase().replace(/[^A-Z]/g,\"\").indexOf(o.emph)>=0)?(o.emphColor||C.goldB):(o.color||C.ink);ctx.shadowColor=\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;ctx.fillText(ws[i],0,0);ctx.restore();}x0+=wds[i]+gap;}}\nctx.restore();}\nfunction counter(val,x,y,o){o=o||{};var s=o.fmt?o.fmt(val):String(Math.round(val));ctx.save();ctx.font=o.font||(\"700 \"+(o.size||110)+\"px \"+MONO);ctx.textAlign=o.align||\"center\";ctx.textBaseline=o.baseline||\"middle\";ctx.globalAlpha=o.alpha==null?1:o.alpha;ctx.fillStyle=o.color||C.goldB;ctx.shadowColor=\"rgba(0,0,0,.55)\";ctx.shadowBlur=22;ctx.fillText(s,x,y);ctx.restore();}\nfunction gridBG(){ctx.save();ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(var x=0;x<=W;x+=92){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(var y=0;y<=H;y+=92){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.restore();}\nfunction vignette(k){k=k==null?0.5:k;ctx.save();var g=ctx.createRadialGradient(W/2,H*0.45,W*0.3,W/2,H*0.45,H*0.62);g.addColorStop(0,\"rgba(0,0,0,0)\");g.addColorStop(1,\"rgba(0,0,0,\"+k+\")\");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();}\nfunction glowDot(x,y,r,col){ctx.save();ctx.fillStyle=col||C.goldB;ctx.shadowColor=col||C.goldB;ctx.shadowBlur=r*3.4;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();}\nfunction arrow(x1,y1,x2,y2,col,w2){ctx.save();ctx.strokeStyle=col||C.gold;ctx.lineWidth=w2||3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var a=Math.atan2(y2-y1,x2-x1),h=10;ctx.fillStyle=col||C.gold;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(a-0.42),y2-h*Math.sin(a-0.42));ctx.lineTo(x2-h*Math.cos(a+0.42),y2-h*Math.sin(a+0.42));ctx.closePath();ctx.fill();ctx.restore();}\nfunction hud(t,tag){ctx.save();var p=clamp(t/DUR,0,1);ctx.fillStyle=\"rgba(242,238,227,.10)\";ctx.fillRect(0,0,W,8);ctx.fillStyle=C.gold;ctx.fillRect(0,0,W*p,8);\nctx.font=\"800 30px \"+SERIF;ctx.fillStyle=C.ink;ctx.globalAlpha=0.95;ctx.textAlign=\"left\";ctx.textBaseline=\"middle\";ctx.fillText(\"THE LEDGER\",52,76);ctx.fillStyle=C.gold;ctx.fillRect(52+ctx.measureText(\"THE LEDGER\").width+16,70,44,4);\nctx.font=\"500 20px \"+MONO;ctx.fillStyle=C.slate;ctx.globalAlpha=0.8;ctx.fillText(tag,52,116);ctx.restore();}\nfunction draw(){var t=(window.renderkit&&typeof window.renderkit.time===\"function\")?window.renderkit.time():0;\nctx.fillStyle=C.deep;ctx.fillRect(0,0,W,H);SCENE(t);hud(t,\"GOLD WINDOW \\u00b7 R4\");requestAnimationFrame(draw);}\nfunction SCENE(t){gridBG();var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,\"rgba(16,32,52,0.5)\");g.addColorStop(1,\"rgba(7,13,24,0)\");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);\nchip(90,170,\"AUG 13–15 · 1971 · CAMP DAVID\",{font:\"700 26px \"+MONO});\nwords(\"The secret weekend that changed your money\",0.5,t,W/2,330,{size:62,color:C.ink,emph:\"SECRET\",emphColor:C.goldB,maxW:940});\nvar st=[[\"FRI · AUG 13\",\"15 men · no press · no State Dept\",2.0],[\"SAT · AUG 14\",\"the decision — 'simply stop'\",4.6],[\"SUN · AUG 15 · 9 PM\",\"Nixon on national television\",7.2]];\nst.forEach(function(s,i){var kk=eo(seg(t,s[2],s[2]+0.8));if(kk<=0)return;ctx.save();ctx.globalAlpha=kk;panel(90,560+i*230,900,190,20,kk);\nT(s[0],W/2,630+i*230,{font:\"800 44px \"+MONO,color:i===2?C.goldB:C.ink,align:\"center\",alpha:kk});\nT(s[1],W/2,695+i*230,{font:\"500 30px \"+SANS,color:C.slate,align:\"center\",alpha:kk*0.95});ctx.restore();\nif(i<2){ctx.save();ctx.globalAlpha=kk;arrow(W/2,760+i*230,W/2,795+i*230,\"rgba(217,164,65,.5)\",2.5);ctx.restore();}});\nvar kq=eo(seg(t,10.2,11.0));if(kq>0){ctx.save();ctx.globalAlpha=kq;panel(70,1080,940,320,22,kq);\nT(\"ONE LINE, BURIED IN THE SPEECH —\",W/2,1140,{font:\"700 26px \"+MONO,color:C.slate,align:\"center\",alpha:kq});\nT(\"''suspend temporarily the convertibility\",W/2,1210,{font:\"italic 600 44px \"+SERIF,color:C.ink,align:\"center\",alpha:kq});\nT(\"of the dollar into gold''\",W/2,1270,{font:\"italic 600 44px \"+SERIF,color:C.goldB,align:\"center\",alpha:kq});\nT(\"— Richard Nixon, Aug 15, 1971 (American Presidency Project)\",W/2,1350,{font:\"500 22px \"+MONO,color:C.dim,align:\"center\",alpha:kq*0.9});ctx.restore();}\nvar k2=eo(seg(t,14.6,15.4));if(k2>0){ctx.save();ctx.globalAlpha=k2;\nchip(90,1430,\"ALSO THAT NIGHT — 90-DAY WAGE & PRICE FREEZE\",{font:\"700 28px \"+MONO,h:62});\nvar k3=eo(seg(t,16.0,16.8));if(k3>0){chip(90,1520,\"AND A 10% IMPORT SURCHARGE\",{font:\"700 28px \"+MONO,h:62});}\nctx.restore();}\nvignette(0.45);}\nwindow.renderkitReady=function(){var fp=[document.fonts.load('900 100px \"Playfair Display\"'),document.fonts.load('italic 600 40px \"Playfair Display\"'),document.fonts.load('700 40px \"Inter\"'),document.fonts.load('500 20px \"JetBrains Mono\"'),document.fonts.load('700 20px \"JetBrains Mono\"')];\nreturn Promise.all(fp).then(function(){draw();});};\n})();\n</script></body></html>",
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "August 13th, 1971. Friday. Fifteen men, one secret weekend at Camp David. No press. No State Department. By Sunday night, Nixon is on national television with the New Economic Policy. One line buried in it — convertibility of the dollar into gold is temporarily suspended. Also announced — wages and prices frozen for ninety days, and a ten percent surcharge on imports. Monday's markets opened to a new world. The most stable monetary system in modern history ended in a weekend — because the U.S. had printed more dollars than it had gold, and a run had begun.",
+  "notes": "Ledger R4 — The Secret Weekend · THE LEDGER (v3 — valid sfx, fresh id)",
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:August 13th, 1971. Friday. Fifteen men, one secret weekend at Camp David. No press. No State Department. By Sunday night, Nixon is on national television with the New Economic Policy. One line buried in it — convertibility of the dollar into gold is temporarily suspended. Also announced — wages and prices frozen for ninety days, and a ten percent surcharge on imports. Monday's markets opened to a new world. The most stable monetary system in modern history ended in a weekend — because the U.S. had printed more dollars than it had gold, and a run had begun.",
+        "start": 0.8,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:tense",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:boom",
+        "at": 0.15,
+        "volume": 0.85
+      },
+      {
+        "src": "sfx:hat",
+        "at": 2.5,
+        "volume": 0.3
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 8,
+        "volume": 0.6
+      },
+      {
+        "src": "sfx:typewriter",
+        "at": 10.8,
+        "volume": 0.45
+      },
+      {
+        "src": "sfx:impact",
+        "at": 14.5,
+        "volume": 0.75
+      },
+      {
+        "src": "sfx:pop",
+        "at": 24,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:downer",
+        "at": 30,
+        "volume": 0.4
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 40,
+        "volume": 0.5
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)",
+    "style": "hormozi-pop"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  }
+}
