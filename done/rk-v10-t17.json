@@ -1,0 +1,2316 @@
+{
+  "id": "rk-v10-t17",
+  "notes": "v10 batch · VOLCANOES: earth’s heartbeat (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 23,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "VOLCANOES: earth’s heartbeat"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 260,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 261,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 262,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 263,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 264,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "volcanoes, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 265,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "VOLCANOES: earth’s heartbeat",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "VOLCANOES:"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/kokoro-kokoro-af-heart-a-volcano-is-a-planet-bleeding-f-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A volcano is a planet bleeding fire through its skin, and without that bleeding you would not exist. Early Earth’s volcanoes steamed out the water and gases that became oceans and air. Their eruptions seeded rock into soil, and their deep vents may have cooked the first life. Today, one eruption can cool the whole planet by a fraction of a degree for a year, dusting sunsets across hemispheres, and the biggest eruptions in history are written in ice cores and extinctions. Volcanoes are not disasters. They are the planet’s pressure valve, keeping the crust alive, recycling the ground under your feet. Respect the heartbeat. It is what lets you stand here.",
+        "__speechLang": "en",
+        "__duration": 39.832
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/kokoro-kokoro-af-heart-a-volcano-is-a-planet-bleeding-f-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A volcano is a planet bleeding fire through its skin, and without that bleeding you would not exist. Early Earth’s volcanoes steamed out the water and gases that became oceans and air. Their eruptions seeded rock into soil, and their deep vents may have cooked the first life. Today, one eruption can cool the whole planet by a fraction of a degree for a year, dusting sunsets across hemispheres, and the biggest eruptions in history are written in ice cores and extinctions. Volcanoes are not disasters. They are the planet’s pressure valve, keeping the crust alive, recycling the ground under your feet. Respect the heartbeat. It is what lets you stand here.",
+        "__speechLang": "en",
+        "__duration": 39.832
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t17/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t17.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "A",
+      "start": 0.2,
+      "end": 0.3,
+      "score": 0.619,
+      "emphasis": false
+    },
+    {
+      "word": "volcano",
+      "start": 0.361,
+      "end": 0.942,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.982,
+      "end": 1.143,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 1.183,
+      "end": 1.223,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 1.283,
+      "end": 1.645,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "bleeding",
+      "start": 1.705,
+      "end": 2.026,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "fire",
+      "start": 2.106,
+      "end": 2.407,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "through",
+      "start": 2.487,
+      "end": 2.708,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 2.768,
+      "end": 2.868,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "skin,",
+      "start": 2.929,
+      "end": 3.23,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.751,
+      "end": 3.831,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "without",
+      "start": 3.872,
+      "end": 4.132,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 4.172,
+      "end": 4.333,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "bleeding",
+      "start": 4.393,
+      "end": 4.734,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 4.774,
+      "end": 5.015,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "would",
+      "start": 5.055,
+      "end": 5.196,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 5.256,
+      "end": 5.416,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "exist.",
+      "start": 5.456,
+      "end": 5.898,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "Early",
+      "start": 6.6,
+      "end": 6.861,
+      "score": 0.605,
+      "emphasis": false
+    },
+    {
+      "word": "Earth’s",
+      "start": 6.961,
+      "end": 7.242,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "volcanoes",
+      "start": 7.342,
+      "end": 7.944,
+      "score": 0.76,
+      "emphasis": false
+    },
+    {
+      "word": "steamed",
+      "start": 7.984,
+      "end": 8.446,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "out",
+      "start": 8.506,
+      "end": 8.606,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.626,
+      "end": 8.707,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "water",
+      "start": 8.767,
+      "end": 9.108,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 9.168,
+      "end": 9.248,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "gases",
+      "start": 9.309,
+      "end": 9.73,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 9.77,
+      "end": 9.951,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "became",
+      "start": 10.011,
+      "end": 10.332,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "oceans",
+      "start": 10.372,
+      "end": 10.873,
+      "score": 0.79,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 10.954,
+      "end": 11.034,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "air.",
+      "start": 11.194,
+      "end": 11.375,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "Their",
+      "start": 11.355,
+      "end": 12.14,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "eruptions",
+      "start": 12.181,
+      "end": 12.704,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "seeded",
+      "start": 12.845,
+      "end": 13.187,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "rock",
+      "start": 13.248,
+      "end": 13.509,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 13.57,
+      "end": 13.731,
+      "score": 0.954,
+      "emphasis": false
+    },
+    {
+      "word": "soil,",
+      "start": 13.791,
+      "end": 14.134,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 14.496,
+      "end": 14.577,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "their",
+      "start": 14.617,
+      "end": 14.778,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "deep",
+      "start": 14.818,
+      "end": 14.999,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "vents",
+      "start": 15.08,
+      "end": 15.342,
+      "score": 0.803,
+      "emphasis": false
+    },
+    {
+      "word": "may",
+      "start": 15.422,
+      "end": 15.523,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 15.543,
+      "end": 15.644,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "cooked",
+      "start": 15.684,
+      "end": 15.906,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 15.926,
+      "end": 16.026,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "first",
+      "start": 16.067,
+      "end": 16.288,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "life.",
+      "start": 16.369,
+      "end": 16.892,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "Today,",
+      "start": 16.872,
+      "end": 17.273,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 17.313,
+      "end": 17.794,
+      "score": 0.625,
+      "emphasis": false
+    },
+    {
+      "word": "eruption",
+      "start": 17.854,
+      "end": 18.275,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 18.355,
+      "end": 18.495,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "cool",
+      "start": 18.576,
+      "end": 18.816,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 18.856,
+      "end": 18.936,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "whole",
+      "start": 18.976,
+      "end": 19.197,
+      "score": 0.704,
+      "emphasis": false
+    },
+    {
+      "word": "planet",
+      "start": 19.277,
+      "end": 19.618,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 19.738,
+      "end": 19.838,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 19.858,
+      "end": 19.918,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "fraction",
+      "start": 19.978,
+      "end": 20.399,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 20.439,
+      "end": 20.48,
+      "score": 0.988,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 20.52,
+      "end": 20.58,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "degree",
+      "start": 20.64,
+      "end": 20.981,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 21.081,
+      "end": 21.221,
+      "score": 0.937,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 21.261,
+      "end": 21.301,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "year,",
+      "start": 21.361,
+      "end": 21.602,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "dusting",
+      "start": 22.123,
+      "end": 22.484,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "sunsets",
+      "start": 22.564,
+      "end": 23.065,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "across",
+      "start": 23.145,
+      "end": 23.426,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "hemispheres,",
+      "start": 23.486,
+      "end": 24.087,
+      "score": 0.797,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 24.568,
+      "end": 24.648,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.688,
+      "end": 24.768,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "biggest",
+      "start": 24.809,
+      "end": 25.109,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "eruptions",
+      "start": 25.189,
+      "end": 25.69,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 25.771,
+      "end": 25.831,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "history",
+      "start": 25.911,
+      "end": 26.312,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 26.332,
+      "end": 26.552,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "written",
+      "start": 26.592,
+      "end": 26.873,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 26.933,
+      "end": 26.993,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "ice",
+      "start": 27.173,
+      "end": 27.334,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "cores",
+      "start": 27.394,
+      "end": 27.755,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 27.835,
+      "end": 27.915,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "extinctions.",
+      "start": 27.975,
+      "end": 28.897,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "Volcanoes",
+      "start": 28.877,
+      "end": 29.96,
+      "score": 0.682,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 30.001,
+      "end": 30.181,
+      "score": 0.64,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 30.241,
+      "end": 30.422,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "disasters.",
+      "start": 30.482,
+      "end": 31.184,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "They",
+      "start": 31.525,
+      "end": 31.666,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 31.706,
+      "end": 31.786,
+      "score": 0.838,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 31.826,
+      "end": 31.886,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "planet’s",
+      "start": 31.927,
+      "end": 32.308,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "pressure",
+      "start": 32.388,
+      "end": 32.709,
+      "score": 0.928,
+      "emphasis": false
+    },
+    {
+      "word": "valve,",
+      "start": 32.749,
+      "end": 33.09,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "keeping",
+      "start": 33.371,
+      "end": 33.632,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 33.672,
+      "end": 33.752,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "crust",
+      "start": 33.792,
+      "end": 34.053,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "alive,",
+      "start": 34.113,
+      "end": 34.475,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "recycling",
+      "start": 34.836,
+      "end": 35.337,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 35.377,
+      "end": 35.458,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "ground",
+      "start": 35.498,
+      "end": 35.799,
+      "score": 0.817,
+      "emphasis": false
+    },
+    {
+      "word": "under",
+      "start": 35.839,
+      "end": 36.039,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 36.08,
+      "end": 36.2,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "feet.",
+      "start": 36.26,
+      "end": 36.481,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "Respect",
+      "start": 37.143,
+      "end": 37.544,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 37.604,
+      "end": 37.685,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "heartbeat.",
+      "start": 37.725,
+      "end": 38.206,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 38.628,
+      "end": 38.688,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 38.748,
+      "end": 38.828,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 38.868,
+      "end": 39.029,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "lets",
+      "start": 39.049,
+      "end": 39.229,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 39.27,
+      "end": 39.35,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "stand",
+      "start": 39.41,
+      "end": 39.691,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "here.",
+      "start": 39.751,
+      "end": 40.052,
+      "score": 0.697,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.223,
+      "text": "A volcano is a",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.2,
+          "end": 0.3,
+          "score": 0.619,
+          "emphasis": false
+        },
+        {
+          "word": "volcano",
+          "start": 0.361,
+          "end": 0.942,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.982,
+          "end": 1.143,
+          "score": 0.74,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 1.183,
+          "end": 1.223,
+          "score": 0.5,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.283,
+      "end": 2.708,
+      "text": "planet bleeding fire through",
+      "words": [
+        {
+          "word": "planet",
+          "start": 1.283,
+          "end": 1.645,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "bleeding",
+          "start": 1.705,
+          "end": 2.026,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "fire",
+          "start": 2.106,
+          "end": 2.407,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "through",
+          "start": 2.487,
+          "end": 2.708,
+          "score": 0.8,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.768,
+      "end": 4.132,
+      "text": "its skin, and without",
+      "words": [
+        {
+          "word": "its",
+          "start": 2.768,
+          "end": 2.868,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "skin,",
+          "start": 2.929,
+          "end": 3.23,
+          "score": 0.955,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.751,
+          "end": 3.831,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "without",
+          "start": 3.872,
+          "end": 4.132,
+          "score": 0.911,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.172,
+      "end": 5.196,
+      "text": "that bleeding you would",
+      "words": [
+        {
+          "word": "that",
+          "start": 4.172,
+          "end": 4.333,
+          "score": 0.875,
+          "emphasis": false
+        },
+        {
+          "word": "bleeding",
+          "start": 4.393,
+          "end": 4.734,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 4.774,
+          "end": 5.015,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "would",
+          "start": 5.055,
+          "end": 5.196,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.256,
+      "end": 7.242,
+      "text": "not exist. Early Earth’s",
+      "words": [
+        {
+          "word": "not",
+          "start": 5.256,
+          "end": 5.416,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "exist.",
+          "start": 5.456,
+          "end": 5.898,
+          "score": 0.788,
+          "emphasis": false
+        },
+        {
+          "word": "Early",
+          "start": 6.6,
+          "end": 6.861,
+          "score": 0.605,
+          "emphasis": false
+        },
+        {
+          "word": "Earth’s",
+          "start": 6.961,
+          "end": 7.242,
+          "score": 0.715,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.342,
+      "end": 8.707,
+      "text": "volcanoes steamed out the",
+      "words": [
+        {
+          "word": "volcanoes",
+          "start": 7.342,
+          "end": 7.944,
+          "score": 0.76,
+          "emphasis": false
+        },
+        {
+          "word": "steamed",
+          "start": 7.984,
+          "end": 8.446,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "out",
+          "start": 8.506,
+          "end": 8.606,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.626,
+          "end": 8.707,
+          "score": 0.829,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.767,
+      "end": 9.951,
+      "text": "water and gases that",
+      "words": [
+        {
+          "word": "water",
+          "start": 8.767,
+          "end": 9.108,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 9.168,
+          "end": 9.248,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "gases",
+          "start": 9.309,
+          "end": 9.73,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 9.77,
+          "end": 9.951,
+          "score": 0.855,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.011,
+      "end": 11.375,
+      "text": "became oceans and air.",
+      "words": [
+        {
+          "word": "became",
+          "start": 10.011,
+          "end": 10.332,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "oceans",
+          "start": 10.372,
+          "end": 10.873,
+          "score": 0.79,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 10.954,
+          "end": 11.034,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "air.",
+          "start": 11.194,
+          "end": 11.375,
+          "score": 0.898,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.355,
+      "end": 13.509,
+      "text": "Their eruptions seeded rock",
+      "words": [
+        {
+          "word": "Their",
+          "start": 11.355,
+          "end": 12.14,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "eruptions",
+          "start": 12.181,
+          "end": 12.704,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "seeded",
+          "start": 12.845,
+          "end": 13.187,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "rock",
+          "start": 13.248,
+          "end": 13.509,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.57,
+      "end": 14.778,
+      "text": "into soil, and their",
+      "words": [
+        {
+          "word": "into",
+          "start": 13.57,
+          "end": 13.731,
+          "score": 0.954,
+          "emphasis": false
+        },
+        {
+          "word": "soil,",
+          "start": 13.791,
+          "end": 14.134,
+          "score": 0.838,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 14.496,
+          "end": 14.577,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "their",
+          "start": 14.617,
+          "end": 14.778,
+          "score": 0.798,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.818,
+      "end": 15.644,
+      "text": "deep vents may have",
+      "words": [
+        {
+          "word": "deep",
+          "start": 14.818,
+          "end": 14.999,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "vents",
+          "start": 15.08,
+          "end": 15.342,
+          "score": 0.803,
+          "emphasis": false
+        },
+        {
+          "word": "may",
+          "start": 15.422,
+          "end": 15.523,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 15.543,
+          "end": 15.644,
+          "score": 0.88,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.684,
+      "end": 16.892,
+      "text": "cooked the first life.",
+      "words": [
+        {
+          "word": "cooked",
+          "start": 15.684,
+          "end": 15.906,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 15.926,
+          "end": 16.026,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "first",
+          "start": 16.067,
+          "end": 16.288,
+          "score": 0.734,
+          "emphasis": false
+        },
+        {
+          "word": "life.",
+          "start": 16.369,
+          "end": 16.892,
+          "score": 0.946,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.872,
+      "end": 18.495,
+      "text": "Today, one eruption can",
+      "words": [
+        {
+          "word": "Today,",
+          "start": 16.872,
+          "end": 17.273,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 17.313,
+          "end": 17.794,
+          "score": 0.625,
+          "emphasis": false
+        },
+        {
+          "word": "eruption",
+          "start": 17.854,
+          "end": 18.275,
+          "score": 0.788,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 18.355,
+          "end": 18.495,
+          "score": 0.96,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.576,
+      "end": 19.618,
+      "text": "cool the whole planet",
+      "words": [
+        {
+          "word": "cool",
+          "start": 18.576,
+          "end": 18.816,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 18.856,
+          "end": 18.936,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "whole",
+          "start": 18.976,
+          "end": 19.197,
+          "score": 0.704,
+          "emphasis": false
+        },
+        {
+          "word": "planet",
+          "start": 19.277,
+          "end": 19.618,
+          "score": 0.779,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.738,
+      "end": 20.48,
+      "text": "by a fraction of",
+      "words": [
+        {
+          "word": "by",
+          "start": 19.738,
+          "end": 19.838,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 19.858,
+          "end": 19.918,
+          "score": 0.333,
+          "emphasis": false
+        },
+        {
+          "word": "fraction",
+          "start": 19.978,
+          "end": 20.399,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 20.439,
+          "end": 20.48,
+          "score": 0.988,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.52,
+      "end": 21.301,
+      "text": "a degree for a",
+      "words": [
+        {
+          "word": "a",
+          "start": 20.52,
+          "end": 20.58,
+          "score": 0.333,
+          "emphasis": false
+        },
+        {
+          "word": "degree",
+          "start": 20.64,
+          "end": 20.981,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 21.081,
+          "end": 21.221,
+          "score": 0.937,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 21.261,
+          "end": 21.301,
+          "score": 0.5,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.361,
+      "end": 23.426,
+      "text": "year, dusting sunsets across",
+      "words": [
+        {
+          "word": "year,",
+          "start": 21.361,
+          "end": 21.602,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "dusting",
+          "start": 22.123,
+          "end": 22.484,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "sunsets",
+          "start": 22.564,
+          "end": 23.065,
+          "score": 0.894,
+          "emphasis": false
+        },
+        {
+          "word": "across",
+          "start": 23.145,
+          "end": 23.426,
+          "score": 0.86,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.486,
+      "end": 25.109,
+      "text": "hemispheres, and the biggest",
+      "words": [
+        {
+          "word": "hemispheres,",
+          "start": 23.486,
+          "end": 24.087,
+          "score": 0.797,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 24.568,
+          "end": 24.648,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 24.688,
+          "end": 24.768,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "biggest",
+          "start": 24.809,
+          "end": 25.109,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.189,
+      "end": 26.552,
+      "text": "eruptions in history are",
+      "words": [
+        {
+          "word": "eruptions",
+          "start": 25.189,
+          "end": 25.69,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 25.771,
+          "end": 25.831,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "history",
+          "start": 25.911,
+          "end": 26.312,
+          "score": 0.845,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 26.332,
+          "end": 26.552,
+          "score": 0.747,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.592,
+      "end": 27.755,
+      "text": "written in ice cores",
+      "words": [
+        {
+          "word": "written",
+          "start": 26.592,
+          "end": 26.873,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 26.933,
+          "end": 26.993,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "ice",
+          "start": 27.173,
+          "end": 27.334,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "cores",
+          "start": 27.394,
+          "end": 27.755,
+          "score": 0.896,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.835,
+      "end": 30.181,
+      "text": "and extinctions. Volcanoes are",
+      "words": [
+        {
+          "word": "and",
+          "start": 27.835,
+          "end": 27.915,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "extinctions.",
+          "start": 27.975,
+          "end": 28.897,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "Volcanoes",
+          "start": 28.877,
+          "end": 29.96,
+          "score": 0.682,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 30.001,
+          "end": 30.181,
+          "score": 0.64,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.241,
+      "end": 31.786,
+      "text": "not disasters. They are",
+      "words": [
+        {
+          "word": "not",
+          "start": 30.241,
+          "end": 30.422,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "disasters.",
+          "start": 30.482,
+          "end": 31.184,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "They",
+          "start": 31.525,
+          "end": 31.666,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 31.706,
+          "end": 31.786,
+          "score": 0.838,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.826,
+      "end": 33.09,
+      "text": "the planet’s pressure valve,",
+      "words": [
+        {
+          "word": "the",
+          "start": 31.826,
+          "end": 31.886,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "planet’s",
+          "start": 31.927,
+          "end": 32.308,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "pressure",
+          "start": 32.388,
+          "end": 32.709,
+          "score": 0.928,
+          "emphasis": false
+        },
+        {
+          "word": "valve,",
+          "start": 32.749,
+          "end": 33.09,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.371,
+      "end": 34.475,
+      "text": "keeping the crust alive,",
+      "words": [
+        {
+          "word": "keeping",
+          "start": 33.371,
+          "end": 33.632,
+          "score": 0.958,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 33.672,
+          "end": 33.752,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "crust",
+          "start": 33.792,
+          "end": 34.053,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "alive,",
+          "start": 34.113,
+          "end": 34.475,
+          "score": 0.906,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.836,
+      "end": 36.039,
+      "text": "recycling the ground under",
+      "words": [
+        {
+          "word": "recycling",
+          "start": 34.836,
+          "end": 35.337,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 35.377,
+          "end": 35.458,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "ground",
+          "start": 35.498,
+          "end": 35.799,
+          "score": 0.817,
+          "emphasis": false
+        },
+        {
+          "word": "under",
+          "start": 35.839,
+          "end": 36.039,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.08,
+      "end": 37.685,
+      "text": "your feet. Respect the",
+      "words": [
+        {
+          "word": "your",
+          "start": 36.08,
+          "end": 36.2,
+          "score": 0.738,
+          "emphasis": false
+        },
+        {
+          "word": "feet.",
+          "start": 36.26,
+          "end": 36.481,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "Respect",
+          "start": 37.143,
+          "end": 37.544,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 37.604,
+          "end": 37.685,
+          "score": 0.999,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.725,
+      "end": 39.029,
+      "text": "heartbeat. It is what",
+      "words": [
+        {
+          "word": "heartbeat.",
+          "start": 37.725,
+          "end": 38.206,
+          "score": 0.788,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 38.628,
+          "end": 38.688,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 38.748,
+          "end": 38.828,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "what",
+          "start": 38.868,
+          "end": 39.029,
+          "score": 0.689,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 39.049,
+      "end": 40.052,
+      "text": "lets you stand here.",
+      "words": [
+        {
+          "word": "lets",
+          "start": 39.049,
+          "end": 39.229,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 39.27,
+          "end": 39.35,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "stand",
+          "start": 39.41,
+          "end": 39.691,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "here.",
+          "start": 39.751,
+          "end": 40.052,
+          "score": 0.697,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 112,
+    "captionCount": 28,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 428294,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:29:14.645Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t17",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t17",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t17/rk-v10-t17-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 22845186,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.6,
+      "frozenPct": 3.4,
+      "maxStaticRunSec": 1.47,
+      "blackPct": 0.2,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
