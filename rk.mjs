@@ -50,8 +50,8 @@ async function main() {
   if (!cmd || cmd === 'help') { say(fs.readFileSync(new URL('./docs/llms.txt', import.meta.url), 'utf8')); return; }
 
   if (cmd === 'validate') {
-    const file = arg('--file') || args[1];
-    if (!file) die(2, 'usage: rk validate job.json');
+    const file = args[1];
+    if (!file || file.startsWith('-')) die(2, 'usage: rk validate job.json');
     let job;
     try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
     catch (e) { die(2, 'bad json: ' + e.message); }
