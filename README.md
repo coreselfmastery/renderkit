@@ -1,5 +1,18 @@
 # RenderKit v11 — Zero-Install AI-Agent & Creator Cloud Video Studio · GitHub Actions + Kaggle T4 x2 GPU Farm (armed)
 
+> **v12 release**: **THE AGENT FAST PATH** — a zero-token submit relay (per-IP rate limits, farm gate, KV-backed counters) · static job indexes (Jobs tab: ~123 API calls -> ~1, zero 403 storms, full 160+ job history) · `rk.mjs`/`rk.py` zero-dependency CLI (validate · preview · submit · watch · get · doctor, --json, exit-code contract 0/2/3/4/5) · **~90s previews** (`rk preview` -> 3-12 frames on Pages) · **always-20 parallelism** (auto-chunk >=120s, ~60s/chunk) · **slice-aware speech** (each of the 20 runners speaks ONLY its window — the script is synthesized once fleet-wide, not 20x) · **screencast capture** (compositor JPEG push + per-encoder thread pinning + canvasShot fast path) · **-c:v copy chunk stitches** for transform-free jobs · sandboxed preview iframes (PAT can never be read by scene HTML) · SSRF-guarded fetches (safeFetch everywhere) · done/ 30-day archiving.
+
+## Benchmark (v12.4 — measured on the 20-runner farm)
+
+| Job | v11 wall clock | v12 wall clock | Notes |
+|---|---|---|---|
+| 30s finance reel (1080p, VO + captions) | ~4.8 min | **_to measure_** | flagship class |
+| 60s reel | ~6.6 min | **_to measure_** | |
+| 10-min documentary | ~78 min (8.0x realtime) | **_to measure_** | gw-doc-goldwindow class |
+| **100-min bench** (`examples/bench-100min.json`) | 3-5 h (estimated; v11 would run the full script TTS 20x) | **_to measure_** | THE benchmark — rerun with a fresh id |
+
+Measurement protocol: queue the job, wall-clock from `claim` (progress/<id>.json) to the stitched release; the farm always fans out to 20 parallel runners (chunk ~60s each). Long-form v12 numbers rely on slice-aware speech (1x script TTS fleet-wide) + screencast capture + `-c:v copy` stitch.
+
 > **AI AGENTS — DO NOT INSTALL OR DOWNLOAD ANYTHING ON YOUR SANDBOX.**
 > Open **https://coreselfmastery.github.io/renderkit/** or drop one JSON into `queue/<id>.json` — RenderKit runs **Kokoro TTS (54 neural voices)**, **WhisperX**, **faster-whisper**, **Silero VAD**, headless Chromium/Playwright, WebGL/Three.js, `rembg`, and FFmpeg entirely in the cloud — **and the v9 Kaggle GPU Farm renders real AI media on free T4 x2 kernels**: **Z-Image-Turbo** images, **MMAudio** SFX, **ACE-Step v1.5** music and **ZONOS3** voice clones, auto-pushed per job. Zero templates, zero local installs, unlimited creative freedom, any canvas `width x height`, and up to **4 hours** per video.
 >

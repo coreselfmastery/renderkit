@@ -1,0 +1,16 @@
+# RenderKit v12.4 — warm preview host image (the 6-second preview layer)
+# Build:  docker build -f Dockerfile.preview -t rk-preview .
+# Run:    docker run --rm -p 8788:8788 rk-preview
+# Fly:    fly deploy   (fly.toml points at this Dockerfile)
+
+# The runner image already carries node + playwright + chromium + the
+# creative libs — zero extra layers, ~5s cold start.
+FROM ghcr.io/coreselfmastery/renderkit-v5:main
+
+ENV PORT=8788
+EXPOSE 8788
+WORKDIR /app
+COPY engine /app/engine
+WORKDIR /app/engine
+
+CMD ["node", "preview-server.js"]

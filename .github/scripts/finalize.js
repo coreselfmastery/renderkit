@@ -267,6 +267,22 @@ async function cleanupOld(dir) {
     if (!ent.name.endsWith('.json')) continue;
     const epoch = epochFromId(ent.name.replace(/\.json$/, ''));
     if (epoch === null || epoch >= cutoff) continue;
+    // v12.4: done/ history is ARCHIVED, not destroyed — one file keeps the
+    // repo lean while the record survives (renderedAt, downloads, runId).
+    if (dir === 'done') {
+      await withRetry(async () => {
+        const cur = await getContents('done/' + ent.name);
+        if (!cur) return;
+        let arch = null;
+        try { arch = await getContents('done-archive.json'); } catch (e) {}
+        const list = (arch && Array.isArray(arch.json.jobs)) ? arch.json.jobs : [];
+        list.push({ name: ent.name.replace(/\.json$/, ''), archivedAt: new Date().toISOString(), job: cur.json });
+        while (list.length > 2000) list.shift(); // bounded archive (~<5MB)
+        const body = { updatedAt: new Date().toISOString(), count: list.length, jobs: list };
+        await putContents('done-archive.json', body, 'renderkit: archive ' + ent.name,
+          arch ? arch.sha : undefined);
+      }, 'archive ' + ent.name);
+    }
     await withRetry(() => deleteContents(dir + '/' + ent.name, ent.sha, 'renderkit: cleanup old ' + dir + '/' + ent.name), 'cleanup ' + ent.name);
     n++;
   }

@@ -43,7 +43,11 @@ jobs:
             const a = fs.readFileSync("engine/src/timeline.js", "utf8");
             const b = fs.readFileSync("docs/timeline.js", "utf8");
             if (a !== b) throw new Error("engine/src/timeline.js !== docs/timeline.js");
-            console.log("Syntax OK:", files.length, "files; timeline synced");
+            // v12.4: the Pages-served CLI is a COPY — drift breaks one-curl install
+            const rk1 = fs.readFileSync("rk.mjs", "utf8");
+            const rk2 = fs.readFileSync("docs/rk.mjs", "utf8");
+            if (rk1 !== rk2) throw new Error("rk.mjs !== docs/rk.mjs — re-copy before Pages serves a stale CLI");
+            console.log("Syntax OK:", files.length, "files; timeline + CLI copies synced");
           '
       - name: Validate queue/ and examples/ JSON against the schema (v11 — L12)
         run: |

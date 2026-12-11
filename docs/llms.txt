@@ -12,6 +12,9 @@ from `curl` + `node` alone.
 - Job examples:   https://github.com/coreselfmastery/renderkit/tree/main/examples
 - Submit relay:   https://renderkit-relay.coreselfmastery.workers.dev  (no token needed)
 - Live job status: https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/<id>
+- MP4 in one call: https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/<id>/result (302 when done)
+- Progress stream: .../v1/jobs/<id>/events (SSE — no polling storm)
+- API contract:   .../v1/openapi.json · .../v1/schema · .../v1/limits
 - Static indexes:  https://coreselfmastery.github.io/renderkit/done-index.json
                   https://coreselfmastery.github.io/renderkit/progress-index.json
 
@@ -27,13 +30,25 @@ Rules: id = [A-Za-z0-9._-]{1,64} · body <= 1.5 MB · html <= 600 KB ·
 10 jobs/hour/IP · anonymous tier may NOT use farm:/gen: assets (GPU quota).
 Same id + same content = same job (idempotent, never re-renders).
 
-## CLI (optional convenience — plain node, zero dependencies)
+## CLI (optional convenience — zero dependencies; python3 rk.py mirrors it)
 node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
-node rk.mjs submit job.json       # POST /submit via the relay
+node rk.mjs preview job.json --at 3,12,27   # 3 preview frames to Pages ~90s (needs PAT)
+node rk.mjs submit job.json       # POST /submit via the relay (no token)
 node rk.mjs watch <id>            # poll /v1/jobs/<id> live: stage, %, ETA
 node rk.mjs get <id>              # print download URL when done
 node rk.mjs doctor                # network + limits check
-Every command accepts --json for machine-readable output.
+Every command accepts --json. Exit codes: 0 ok · 2 invalid job · 3 render
+failed · 4 rate limited · 5 timeout.
+One-curl install: curl -O https://coreselfmastery.github.io/renderkit/rk.mjs
+(same file mirrored for python: curl -O .../rk.py)
+
+## Preview loop (v12.4 — check framing BEFORE burning a render)
+rk preview fires repository_dispatch [renderkit-preview] with your job; one
+Chromium renders 3-12 frames at your timestamps and Pages serves JPEGs at
+https://coreselfmastery.github.io/renderkit/previews/<id>/f-<t>s.jpg
+Fix, re-preview, then submit. Local docker path (6s, no CI):
+  docker run --rm -v $PWD:/w -w /w ghcr.io/coreselfmastery/renderkit-v5:main \
+    node engine/preview-frames.js --job job.json --out /tmp/pv --at 2,10,22
 
 ## Classic path (your own GitHub PAT, works without the relay)
 Commit queue/<id>.json to main — the Render workflow starts INSTANTLY
@@ -68,7 +83,10 @@ good (cuts, sfx recipes, caption density, color systems).
 - Images: stock search (keyless: openverse/picsum/pollinations) or URLs
 - Voiceover: kokoro:<voice> (54+ voices, CPU, keyless) or any audio URL
 - BGM/SFX synthesized keyless: bgm:dark/tense/lofi, sfx:whoosh/riser/impact...
-- Long-form: >=120s auto-chunks to up to 20 parallel runners (~60s/chunk)
+- Long-form: >=120s auto-chunks to up to 20 parallel runners (~60s/chunk);
+  speech is slice-aware (each runner speaks ONLY its window — the script is
+  synthesized once fleet-wide, not 20x), and transform-free stitches copy the
+  video stream (-c:v copy) — 100-minute renders land in ~15-20 min
 - Graphic stills: output.kind=graphic -> PNG/JPG release
 
 ## Before you submit

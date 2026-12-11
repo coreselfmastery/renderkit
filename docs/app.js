@@ -2342,6 +2342,39 @@ if (btnAgentCopy) btnAgentCopy.addEventListener('click', () => {
 });
 const btnGoAg = document.getElementById('btnGoAgentTab');
 if (btnGoAg) btnGoAg.addEventListener('click', () => activateTab('ai'));
+
+/* ---------------- v12.4: ?job=<id> deep link (P3.22) ----------------
+ * The relay returns studio: .../?job=<id> — open it and the GUI loads that
+ * job straight into the form. Sources, in order: queue/<id>.json (live),
+ * raw done/<id>.json (finished; heavy html is stripped in done/ — timeline
+ * jobs still refill completely), and the done-index meta as a last resort. */
+(async function deepLink() {
+  try {
+    const m = /[?&]job=([A-Za-z0-9][A-Za-z0-9._-]{0,63})/.exec(window.location.search);
+    if (!m) return;
+    const id = m[1];
+    const base = 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + (settings.branch || 'main') + '/';
+    let job = null, src = '';
+    for (const [path, label] of [['queue/' + id + '.json', 'queue'], ['done/' + id + '.json', 'done']]) {
+      try {
+        const r = await fetch(base + path, { cache: 'no-store' });
+        if (r.ok) { job = await r.json(); src = label; break; }
+      } catch (e) {}
+    }
+    if (!job) {
+      toast('Deep link: no queue/ or done/ file for "' + id + '" — it may have been cleaned up (30-day retention)', 'err');
+      return;
+    }
+    if (window.RK_GUI_FILL) { try { RK_GUI_FILL(job); } catch (e) { toast('Deep link: form fill failed — ' + e.message, 'err'); } }
+    activateTab('render');
+    toast('Loaded job ' + id + ' from ' + src + ' — check the preview, then ▶ Render or edit freely', 'ok');
+    if (!job.html && (job.htmlBytes || job.htmlOmitted)) {
+      toast('Note: this is a finished html job — done/ files omit the inline html (repo stays lean). Timeline jobs refill completely.', 'err');
+    }
+    const pv = document.getElementById('pvReload');
+    if (pv) setTimeout(() => { try { pv.click(); } catch (e) {} }, 400);
+  } catch (e) { /* deep link is best-effort */ }
+})();
 const btnGoKok = document.getElementById('btnGoKokoroStudio');
 if (btnGoKok) btnGoKok.addEventListener('click', () => {
   activateTab('render');

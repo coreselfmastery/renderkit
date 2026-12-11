@@ -1,0 +1,109 @@
+name: Preview
+
+# v12.4 — the ~90s agent preview loop. `rk preview job.json` (or any agent with
+# a PAT) fires repository_dispatch [renderkit-preview] with the job JSON;
+# this workflow renders 3-12 frames at chosen virtual timestamps (ONE
+# Chromium, ~10s), commits them under docs/previews/<id>/ and dispatches the
+# Pages deploy. Result: CDN JPEGs at
+#   https://<owner>.github.io/renderkit/previews/<id>/f-<t>s.jpg
+# ~60-90s end to end, zero infra beyond the repo itself. workflow_dispatch
+# previews an existing queue/<job_id>.json the same way.
+#
+# Payload caps: repository_dispatch client_payload carries the whole job —
+# html up to ~600KB works fine from the API; `rk preview` warns above 50KB
+# (rare for scene html) and suggests rk submit instead.
+
+on:
+  repository_dispatch:
+    types: [renderkit-preview]
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Preview this queued job (queue/<id>.json)"
+        required: false
+        default: ""
+      at:
+        description: "Timestamps (seconds, comma-separated, max 12)"
+        required: false
+        default: "3,12,27"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rk-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Materialize the preview job + times
+        env:
+          EVENT_PATH: ${{ github.event_path }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_JOB_ID: ${{ inputs.job_id || github.event.client_payload.job_id || '' }}
+          INPUT_AT: ${{ inputs.at || github.event.client_payload.at || '3,12,27' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            let job = null;
+            if (process.env.EVENT_NAME === "repository_dispatch") {
+              const ev = JSON.parse(fs.readFileSync(process.env.EVENT_PATH, "utf8"));
+              const p = (ev.client_payload || {});
+              job = p.job || (p.jobJson ? JSON.parse(p.jobJson) : null);
+              if (!job && p.job_id) {
+                try { job = JSON.parse(fs.readFileSync("queue/" + p.job_id + ".json", "utf8")); } catch (e) {}
+              }
+            } else if (process.env.INPUT_JOB_ID) {
+              job = JSON.parse(fs.readFileSync("queue/" + process.env.INPUT_JOB_ID + ".json", "utf8"));
+            }
+            if (!job || typeof job !== "object" || !(job.html || job.htmlUrl || job.timeline)) {
+              console.error("preview: no job in payload and no job_id — aborting cleanly");
+              process.exit(78); // clean no-op: nothing to preview
+            }
+            if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || ""))) {
+              console.error("preview: bad job id"); process.exit(1);
+            }
+            fs.writeFileSync("/tmp/preview-job.json", JSON.stringify(job));
+            fs.appendFileSync(process.env.GITHUB_ENV, "PREVIEW_ID=" + job.id + "\n");
+          '
+
+      - name: Render preview frames (one warm Chromium)
+        if: env.PREVIEW_ID != ''
+        env:
+          INPUT_AT: ${{ inputs.at || github.event.client_payload.at || '3,12,27' }}
+        run: node engine/preview-frames.js --job /tmp/preview-job.json --out "docs/previews/${PREVIEW_ID}" --at "$INPUT_AT"
+
+      - name: Prune previews older than 14 days (keep the repo small)
+        if: env.PREVIEW_ID != ''
+        run: |
+          find docs/previews -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} + 2>/dev/null || true
+          echo "pruned"
+
+      - name: Commit previews + dispatch the Pages deploy
+        if: env.PREVIEW_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "renderkit-preview"
+          git config user.email "actions@github.com"
+          git add docs/previews
+          if git diff --cached --quiet; then
+            echo "no preview changes to commit"
+          else
+            git commit -m "renderkit: preview ${PREVIEW_ID}"
+            for i in 1 2 3 4 5; do
+              git pull --rebase -q origin main && git push -q origin main && break
+              echo "retry $i (main moved)"; sleep 3
+            done
+          fi
+          # GITHUB_TOKEN pushes never trigger on:push workflows — dispatch Pages explicitly
+          sleep 5
+          gh workflow run pages.yml
+          echo "preview committed; Pages deploys in ~1 min"
+          echo "url=https://$(echo $GITHUB_REPOSITORY | cut -d/ -f1).github.io/$(echo $GITHUB_REPOSITORY | cut -d/ -f2)/previews/${PREVIEW_ID}/"

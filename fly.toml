@@ -1,0 +1,35 @@
+# RenderKit v12.4 — warm preview host on Fly.io (~$3-5/mo, the 6-second layer)
+#   fly launch --no-deploy --copy-config   (first time: pick a name + region)
+#   fly deploy                             (uses Dockerfile.preview)
+# Then: RK_PREVIEW_URL=https://<app>.fly.dev  (rk.mjs previews hit it first)
+#
+# The repo-only path (rk preview -> preview.yml -> Pages, ~90s) stays the
+# zero-infra default; this host just makes it 6s.
+
+app = "rk-preview"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile.preview"
+
+[env]
+  PORT = "8788"
+
+# One always-on shared-cpu-1x 512MB machine — the warm Chromium lives there.
+# Scale-to-zero saves the ~$3/mo but adds ~8s cold starts, defeating the point.
+[[vm]]
+  size = "shared-1x-1x"
+  memory = "512mb"
+
+# Abuse guard (this host is public): 5MB body cap in-app; front it with
+# Fly's rate limiting or put a Worker in front if it ever gets hammered.
+[http_service]
+  internal_port = 8788
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = false
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 4
+    hard_limit = 8
