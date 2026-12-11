@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T16:39:24.225Z",
-  "count": 164,
+  "generatedAt": "2026-12-11T18:07:19.652Z",
+  "count": 165,
   "releases": [
     {
       "tag_name": "rk-rk-v9r-30-exception",
@@ -1079,6 +1079,32 @@
           "name": "viral-2.jpg",
           "size": 307560,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-01-stardust/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-v124-smoke-chunked",
+      "name": "renderkit · v12.4 slice-aware speech smoke — 4 chunks x 60s, kokoro narration + captions, ve",
+      "published_at": "2026-12-11T18:05:12Z",
+      "created_at": "2026-12-11T18:04:27Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v124-smoke-chunked",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 114823,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-v124-smoke-chunked-poster.jpg",
+          "size": 55083,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked-poster.jpg"
+        },
+        {
+          "name": "rk-v124-smoke-chunked.mp4",
+          "size": 266967260,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked.mp4"
         }
       ]
     },
