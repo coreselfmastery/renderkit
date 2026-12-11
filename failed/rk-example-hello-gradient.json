@@ -1,0 +1,52 @@
+{
+  "id": "rk-example-hello-gradient",
+  "createdAt": "2026-12-11T10:28:15.724Z",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "duration": 6,
+  "background": "#05060a",
+  "script": "RenderKit renders any HTML you give it. Six seconds. No templates. Just code.",
+  "notes": "Example 1 — pure HTML/CSS/JS animation (no external assets), with burned-in captions",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.2,
+      "text": "RenderKit renders any HTML you give it."
+    },
+    {
+      "start": 2.4,
+      "end": 4.2,
+      "text": "CSS animations, canvas, WebGL, timers — all virtualized."
+    },
+    {
+      "start": 4.4,
+      "end": 5.9,
+      "text": "Six seconds. No templates. Just code."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-11T14:26:39.117Z",
+  "htmlBytes": 1762,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-11T14:26:39.117Z",
+  "runId": 48790025290,
+  "failure": "render produced no media (see run logs)"
+}
