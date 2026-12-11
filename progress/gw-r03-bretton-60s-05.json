@@ -1,11 +1,9 @@
 {
   "id": "gw-r03-bretton-60s-05",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:16:38.058Z",
-  "note": "html job",
-  "durationSeconds": 45,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:16:54.066Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 384,
+  "seconds": 16
 }
