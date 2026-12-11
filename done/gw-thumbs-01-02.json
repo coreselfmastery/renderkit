@@ -1,0 +1,53 @@
+{
+  "id": "gw-thumbs-01-02",
+  "createdAt": "2026-12-11T11:05:32.016Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 2,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger doc thumbnails — 4 concepts (v2 — fixed positioning/labels)",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "graphic": {
+    "slides": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-thumbs-01-02.json",
+  "htmlOmitted": true,
+  "htmlBytes": 7619,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T11:07:07.407Z",
+  "runId": 48769794458,
+  "release": {
+    "tag": "rk-gw-thumbs-01-02",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-thumbs-01-02",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-03.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-04.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-03.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-thumbs-01-02/gw-thumbs-01-02-04.png"
+  ]
+}
