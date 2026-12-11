@@ -1,7 +1,12 @@
 {
   "id": "rk-v12-finance-reel-30s",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48826429251",
-  "updatedAt": "2026-12-11T16:34:19.095Z"
+  "updatedAt": "2026-12-11T16:35:28.115Z",
+  "note": "html job",
+  "durationSeconds": 30,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48826429251"
 }
