@@ -1,11 +1,11 @@
 {
   "id": "gw-r02-100x-chart-04",
   "stage": "capture",
-  "percent": 43,
-  "updatedAt": "2026-12-11T11:52:19.195Z",
-  "framesDone": 451,
+  "percent": 52,
+  "updatedAt": "2026-12-11T11:52:44.385Z",
+  "framesDone": 605,
   "framesTotal": 1140,
-  "minutesRendered": 0.4,
-  "etaSec": 139,
-  "seconds": 105
+  "minutesRendered": 0.53,
+  "etaSec": 120,
+  "seconds": 130
 }
