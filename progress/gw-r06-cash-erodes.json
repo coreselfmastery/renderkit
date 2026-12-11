@@ -1,11 +1,11 @@
 {
   "id": "gw-r06-cash-erodes",
   "stage": "capture",
-  "percent": 60,
-  "updatedAt": "2026-12-11T13:21:20.361Z",
-  "framesDone": 687,
+  "percent": 70,
+  "updatedAt": "2026-12-11T13:21:55.645Z",
+  "framesDone": 841,
   "framesTotal": 1080,
-  "minutesRendered": 0.64,
-  "etaSec": 131,
-  "seconds": 196
+  "minutesRendered": 0.78,
+  "etaSec": 99,
+  "seconds": 232
 }
