@@ -1,10 +1,11 @@
 {
   "id": "rk-v10-verify-farm",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-11T13:37:30.047Z",
+  "percent": 33,
+  "updatedAt": "2026-12-11T13:37:55.252Z",
+  "framesDone": 132,
   "framesTotal": 507,
-  "note": "Chromium frame capture",
-  "etaSec": 7192,
-  "seconds": 1269
+  "minutesRendered": 0.26,
+  "etaSec": 2628,
+  "seconds": 1294
 }
