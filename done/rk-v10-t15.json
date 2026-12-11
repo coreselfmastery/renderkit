@@ -1,0 +1,2365 @@
+{
+  "id": "rk-v10-t15",
+  "notes": "v10 batch · the SPEED of LIGHT is weird (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 21,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "the SPEED of LIGHT is weird"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 240,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 241,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 242,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 243,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 244,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "relativity and light speed, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 245,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "the SPEED of LIGHT is weird",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "the"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/kokoro-kokoro-af-heart-light-moves-at-three-hundred-tho-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Light moves at three hundred thousand kilometers per second and never gets tired, and here is the part that breaks brains: that speed is the same for everyone, no matter how fast you are moving. Chase a beam of light, and it still recedes from you at full speed. The only way the universe allows that is by bending your time and stretching your length to keep the math honest. That means astronauts age a fraction slower than us, GPS satellites drift out of sync by microseconds a day, and the universe literally reschedules itself to keep one number constant. The speed of light is not a speed limit. It is the universe’s operating system.",
+        "__speechLang": "en",
+        "__duration": 38.381
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/kokoro-kokoro-af-heart-light-moves-at-three-hundred-tho-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Light moves at three hundred thousand kilometers per second and never gets tired, and here is the part that breaks brains: that speed is the same for everyone, no matter how fast you are moving. Chase a beam of light, and it still recedes from you at full speed. The only way the universe allows that is by bending your time and stretching your length to keep the math honest. That means astronauts age a fraction slower than us, GPS satellites drift out of sync by microseconds a day, and the universe literally reschedules itself to keep one number constant. The speed of light is not a speed limit. It is the universe’s operating system.",
+        "__speechLang": "en",
+        "__duration": 38.381
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t15/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t15.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Light",
+      "start": 0.2,
+      "end": 0.521,
+      "score": 0.563,
+      "emphasis": false
+    },
+    {
+      "word": "moves",
+      "start": 0.601,
+      "end": 0.882,
+      "score": 0.558,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 0.962,
+      "end": 1.022,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 1.062,
+      "end": 1.403,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 1.463,
+      "end": 1.724,
+      "score": 0.909,
+      "emphasis": true
+    },
+    {
+      "word": "thousand",
+      "start": 1.804,
+      "end": 2.165,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers",
+      "start": 2.205,
+      "end": 2.766,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "per",
+      "start": 2.847,
+      "end": 2.987,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "second",
+      "start": 3.027,
+      "end": 3.368,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.568,
+      "end": 3.669,
+      "score": 0.703,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 3.729,
+      "end": 3.929,
+      "score": 0.797,
+      "emphasis": true
+    },
+    {
+      "word": "gets",
+      "start": 3.989,
+      "end": 4.19,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "tired,",
+      "start": 4.27,
+      "end": 4.691,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 5.152,
+      "end": 5.253,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "here",
+      "start": 5.313,
+      "end": 5.493,
+      "score": 0.63,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 5.553,
+      "end": 5.613,
+      "score": 0.543,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 5.654,
+      "end": 5.754,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "part",
+      "start": 5.794,
+      "end": 6.014,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 6.075,
+      "end": 6.215,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "breaks",
+      "start": 6.255,
+      "end": 6.516,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "brains:",
+      "start": 6.576,
+      "end": 6.977,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 7.598,
+      "end": 7.759,
+      "score": 0.742,
+      "emphasis": false
+    },
+    {
+      "word": "speed",
+      "start": 7.859,
+      "end": 8.16,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 8.22,
+      "end": 8.28,
+      "score": 0.507,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.32,
+      "end": 8.42,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 8.481,
+      "end": 8.701,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 8.781,
+      "end": 8.882,
+      "score": 0.977,
+      "emphasis": false
+    },
+    {
+      "word": "everyone,",
+      "start": 8.982,
+      "end": 9.403,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "no",
+      "start": 9.764,
+      "end": 9.864,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "matter",
+      "start": 9.904,
+      "end": 10.125,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 10.185,
+      "end": 10.325,
+      "score": 0.581,
+      "emphasis": false
+    },
+    {
+      "word": "fast",
+      "start": 10.425,
+      "end": 10.726,
+      "score": 0.883,
+      "emphasis": true
+    },
+    {
+      "word": "you",
+      "start": 10.766,
+      "end": 10.846,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 10.907,
+      "end": 10.987,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "moving.",
+      "start": 11.027,
+      "end": 11.909,
+      "score": 0.712,
+      "emphasis": false
+    },
+    {
+      "word": "Chase",
+      "start": 11.889,
+      "end": 12.27,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 12.33,
+      "end": 12.37,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "beam",
+      "start": 12.39,
+      "end": 12.571,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 12.631,
+      "end": 12.671,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "light,",
+      "start": 12.691,
+      "end": 12.972,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 13.272,
+      "end": 13.352,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 13.393,
+      "end": 13.433,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 13.493,
+      "end": 13.713,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "recedes",
+      "start": 13.773,
+      "end": 14.194,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 14.255,
+      "end": 14.375,
+      "score": 0.693,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 14.395,
+      "end": 14.535,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 14.575,
+      "end": 14.716,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "full",
+      "start": 14.816,
+      "end": 15.057,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "speed.",
+      "start": 15.137,
+      "end": 15.458,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 15.798,
+      "end": 15.879,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 16.019,
+      "end": 16.219,
+      "score": 0.714,
+      "emphasis": true
+    },
+    {
+      "word": "way",
+      "start": 16.279,
+      "end": 16.44,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 16.5,
+      "end": 16.56,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "universe",
+      "start": 16.66,
+      "end": 17.061,
+      "score": 0.787,
+      "emphasis": false
+    },
+    {
+      "word": "allows",
+      "start": 17.121,
+      "end": 17.482,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 17.502,
+      "end": 17.663,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.723,
+      "end": 17.803,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 17.863,
+      "end": 17.984,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "bending",
+      "start": 18.084,
+      "end": 18.384,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 18.425,
+      "end": 18.565,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "time",
+      "start": 18.605,
+      "end": 18.946,
+      "score": 0.741,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 18.966,
+      "end": 19.427,
+      "score": 0.724,
+      "emphasis": false
+    },
+    {
+      "word": "stretching",
+      "start": 19.507,
+      "end": 19.888,
+      "score": 0.745,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 19.928,
+      "end": 20.048,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "length",
+      "start": 20.089,
+      "end": 20.329,
+      "score": 0.743,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 20.71,
+      "end": 20.79,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 20.83,
+      "end": 20.971,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 20.991,
+      "end": 21.071,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "math",
+      "start": 21.111,
+      "end": 21.352,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "honest.",
+      "start": 21.412,
+      "end": 22.815,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 22.795,
+      "end": 22.915,
+      "score": 0.317,
+      "emphasis": false
+    },
+    {
+      "word": "means",
+      "start": 22.935,
+      "end": 23.036,
+      "score": 0.193,
+      "emphasis": false
+    },
+    {
+      "word": "astronauts",
+      "start": 23.056,
+      "end": 23.256,
+      "score": 0.197,
+      "emphasis": false
+    },
+    {
+      "word": "age",
+      "start": 23.437,
+      "end": 23.617,
+      "score": 0.963,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 23.677,
+      "end": 23.717,
+      "score": 0.11,
+      "emphasis": false
+    },
+    {
+      "word": "fraction",
+      "start": 23.737,
+      "end": 24.198,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "slower",
+      "start": 24.258,
+      "end": 24.559,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 24.619,
+      "end": 24.74,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "us,",
+      "start": 24.86,
+      "end": 24.96,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "GPS",
+      "start": 25.481,
+      "end": 26.143,
+      "score": 0.883,
+      "emphasis": true
+    },
+    {
+      "word": "satellites",
+      "start": 26.203,
+      "end": 26.744,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "drift",
+      "start": 26.865,
+      "end": 27.105,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "out",
+      "start": 27.165,
+      "end": 27.245,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 27.286,
+      "end": 27.326,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "sync",
+      "start": 27.426,
+      "end": 27.687,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 27.767,
+      "end": 27.867,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "microseconds",
+      "start": 27.907,
+      "end": 28.629,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 28.689,
+      "end": 28.729,
+      "score": 0.65,
+      "emphasis": false
+    },
+    {
+      "word": "day,",
+      "start": 28.749,
+      "end": 28.97,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 29.01,
+      "end": 29.531,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 29.571,
+      "end": 29.631,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "universe",
+      "start": 29.731,
+      "end": 30.132,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "literally",
+      "start": 30.253,
+      "end": 30.593,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "reschedules",
+      "start": 30.654,
+      "end": 31.255,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "itself",
+      "start": 31.315,
+      "end": 31.636,
+      "score": 0.932,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 31.836,
+      "end": 31.917,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 31.977,
+      "end": 32.177,
+      "score": 0.932,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 32.358,
+      "end": 32.458,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "number",
+      "start": 32.518,
+      "end": 32.758,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "constant.",
+      "start": 32.819,
+      "end": 33.841,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 33.821,
+      "end": 34.063,
+      "score": 0.795,
+      "emphasis": false
+    },
+    {
+      "word": "speed",
+      "start": 34.144,
+      "end": 34.386,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 34.426,
+      "end": 34.466,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "light",
+      "start": 34.527,
+      "end": 34.749,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 34.93,
+      "end": 35.011,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 35.072,
+      "end": 35.233,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 35.293,
+      "end": 35.333,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "speed",
+      "start": 35.394,
+      "end": 35.697,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "limit.",
+      "start": 35.757,
+      "end": 36.08,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 36.564,
+      "end": 36.625,
+      "score": 0.554,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 36.705,
+      "end": 36.766,
+      "score": 0.976,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 36.826,
+      "end": 36.887,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "universe’s",
+      "start": 37.008,
+      "end": 37.532,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "operating",
+      "start": 37.673,
+      "end": 38.097,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "system.",
+      "start": 38.157,
+      "end": 38.601,
+      "score": 0.802,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.403,
+      "text": "Light moves at three",
+      "words": [
+        {
+          "word": "Light",
+          "start": 0.2,
+          "end": 0.521,
+          "score": 0.563,
+          "emphasis": false
+        },
+        {
+          "word": "moves",
+          "start": 0.601,
+          "end": 0.882,
+          "score": 0.558,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 0.962,
+          "end": 1.022,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 1.062,
+          "end": 1.403,
+          "score": 0.715,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.463,
+      "end": 2.987,
+      "text": "hundred thousand kilometers per",
+      "words": [
+        {
+          "word": "hundred",
+          "start": 1.463,
+          "end": 1.724,
+          "score": 0.909,
+          "emphasis": true
+        },
+        {
+          "word": "thousand",
+          "start": 1.804,
+          "end": 2.165,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers",
+          "start": 2.205,
+          "end": 2.766,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "per",
+          "start": 2.847,
+          "end": 2.987,
+          "score": 0.859,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.027,
+      "end": 4.19,
+      "text": "second and never gets",
+      "words": [
+        {
+          "word": "second",
+          "start": 3.027,
+          "end": 3.368,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.568,
+          "end": 3.669,
+          "score": 0.703,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 3.729,
+          "end": 3.929,
+          "score": 0.797,
+          "emphasis": true
+        },
+        {
+          "word": "gets",
+          "start": 3.989,
+          "end": 4.19,
+          "score": 0.788,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.27,
+      "end": 5.613,
+      "text": "tired, and here is",
+      "words": [
+        {
+          "word": "tired,",
+          "start": 4.27,
+          "end": 4.691,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 5.152,
+          "end": 5.253,
+          "score": 0.761,
+          "emphasis": false
+        },
+        {
+          "word": "here",
+          "start": 5.313,
+          "end": 5.493,
+          "score": 0.63,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 5.553,
+          "end": 5.613,
+          "score": 0.543,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.654,
+      "end": 6.516,
+      "text": "the part that breaks",
+      "words": [
+        {
+          "word": "the",
+          "start": 5.654,
+          "end": 5.754,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "part",
+          "start": 5.794,
+          "end": 6.014,
+          "score": 0.857,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 6.075,
+          "end": 6.215,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "breaks",
+          "start": 6.255,
+          "end": 6.516,
+          "score": 0.815,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.576,
+      "end": 8.28,
+      "text": "brains: that speed is",
+      "words": [
+        {
+          "word": "brains:",
+          "start": 6.576,
+          "end": 6.977,
+          "score": 0.909,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 7.598,
+          "end": 7.759,
+          "score": 0.742,
+          "emphasis": false
+        },
+        {
+          "word": "speed",
+          "start": 7.859,
+          "end": 8.16,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 8.22,
+          "end": 8.28,
+          "score": 0.507,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.32,
+      "end": 9.403,
+      "text": "the same for everyone,",
+      "words": [
+        {
+          "word": "the",
+          "start": 8.32,
+          "end": 8.42,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 8.481,
+          "end": 8.701,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 8.781,
+          "end": 8.882,
+          "score": 0.977,
+          "emphasis": false
+        },
+        {
+          "word": "everyone,",
+          "start": 8.982,
+          "end": 9.403,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.764,
+      "end": 10.726,
+      "text": "no matter how fast",
+      "words": [
+        {
+          "word": "no",
+          "start": 9.764,
+          "end": 9.864,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "matter",
+          "start": 9.904,
+          "end": 10.125,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 10.185,
+          "end": 10.325,
+          "score": 0.581,
+          "emphasis": false
+        },
+        {
+          "word": "fast",
+          "start": 10.425,
+          "end": 10.726,
+          "score": 0.883,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 10.766,
+      "end": 12.27,
+      "text": "you are moving. Chase",
+      "words": [
+        {
+          "word": "you",
+          "start": 10.766,
+          "end": 10.846,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 10.907,
+          "end": 10.987,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "moving.",
+          "start": 11.027,
+          "end": 11.909,
+          "score": 0.712,
+          "emphasis": false
+        },
+        {
+          "word": "Chase",
+          "start": 11.889,
+          "end": 12.27,
+          "score": 0.917,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.33,
+      "end": 12.972,
+      "text": "a beam of light,",
+      "words": [
+        {
+          "word": "a",
+          "start": 12.33,
+          "end": 12.37,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "beam",
+          "start": 12.39,
+          "end": 12.571,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 12.631,
+          "end": 12.671,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "light,",
+          "start": 12.691,
+          "end": 12.972,
+          "score": 0.847,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.272,
+      "end": 14.194,
+      "text": "and it still recedes",
+      "words": [
+        {
+          "word": "and",
+          "start": 13.272,
+          "end": 13.352,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 13.393,
+          "end": 13.433,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 13.493,
+          "end": 13.713,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "recedes",
+          "start": 13.773,
+          "end": 14.194,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.255,
+      "end": 15.057,
+      "text": "from you at full",
+      "words": [
+        {
+          "word": "from",
+          "start": 14.255,
+          "end": 14.375,
+          "score": 0.693,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 14.395,
+          "end": 14.535,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 14.575,
+          "end": 14.716,
+          "score": 0.333,
+          "emphasis": false
+        },
+        {
+          "word": "full",
+          "start": 14.816,
+          "end": 15.057,
+          "score": 0.939,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.137,
+      "end": 16.44,
+      "text": "speed. The only way",
+      "words": [
+        {
+          "word": "speed.",
+          "start": 15.137,
+          "end": 15.458,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 15.798,
+          "end": 15.879,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 16.019,
+          "end": 16.219,
+          "score": 0.714,
+          "emphasis": true
+        },
+        {
+          "word": "way",
+          "start": 16.279,
+          "end": 16.44,
+          "score": 0.829,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.5,
+      "end": 17.663,
+      "text": "the universe allows that",
+      "words": [
+        {
+          "word": "the",
+          "start": 16.5,
+          "end": 16.56,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "universe",
+          "start": 16.66,
+          "end": 17.061,
+          "score": 0.787,
+          "emphasis": false
+        },
+        {
+          "word": "allows",
+          "start": 17.121,
+          "end": 17.482,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 17.502,
+          "end": 17.663,
+          "score": 0.812,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.723,
+      "end": 18.565,
+      "text": "is by bending your",
+      "words": [
+        {
+          "word": "is",
+          "start": 17.723,
+          "end": 17.803,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 17.863,
+          "end": 17.984,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "bending",
+          "start": 18.084,
+          "end": 18.384,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 18.425,
+          "end": 18.565,
+          "score": 0.734,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.605,
+      "end": 20.048,
+      "text": "time and stretching your",
+      "words": [
+        {
+          "word": "time",
+          "start": 18.605,
+          "end": 18.946,
+          "score": 0.741,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 18.966,
+          "end": 19.427,
+          "score": 0.724,
+          "emphasis": false
+        },
+        {
+          "word": "stretching",
+          "start": 19.507,
+          "end": 19.888,
+          "score": 0.745,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 19.928,
+          "end": 20.048,
+          "score": 0.908,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.089,
+      "end": 21.071,
+      "text": "length to keep the",
+      "words": [
+        {
+          "word": "length",
+          "start": 20.089,
+          "end": 20.329,
+          "score": 0.743,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 20.71,
+          "end": 20.79,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "keep",
+          "start": 20.83,
+          "end": 20.971,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 20.991,
+          "end": 21.071,
+          "score": 0.812,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.111,
+      "end": 23.036,
+      "text": "math honest. That means",
+      "words": [
+        {
+          "word": "math",
+          "start": 21.111,
+          "end": 21.352,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "honest.",
+          "start": 21.412,
+          "end": 22.815,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 22.795,
+          "end": 22.915,
+          "score": 0.317,
+          "emphasis": false
+        },
+        {
+          "word": "means",
+          "start": 22.935,
+          "end": 23.036,
+          "score": 0.193,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.056,
+      "end": 24.198,
+      "text": "astronauts age a fraction",
+      "words": [
+        {
+          "word": "astronauts",
+          "start": 23.056,
+          "end": 23.256,
+          "score": 0.197,
+          "emphasis": false
+        },
+        {
+          "word": "age",
+          "start": 23.437,
+          "end": 23.617,
+          "score": 0.963,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 23.677,
+          "end": 23.717,
+          "score": 0.11,
+          "emphasis": false
+        },
+        {
+          "word": "fraction",
+          "start": 23.737,
+          "end": 24.198,
+          "score": 0.958,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.258,
+      "end": 26.143,
+      "text": "slower than us, GPS",
+      "words": [
+        {
+          "word": "slower",
+          "start": 24.258,
+          "end": 24.559,
+          "score": 0.774,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 24.619,
+          "end": 24.74,
+          "score": 0.972,
+          "emphasis": false
+        },
+        {
+          "word": "us,",
+          "start": 24.86,
+          "end": 24.96,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "GPS",
+          "start": 25.481,
+          "end": 26.143,
+          "score": 0.883,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 26.203,
+      "end": 27.326,
+      "text": "satellites drift out of",
+      "words": [
+        {
+          "word": "satellites",
+          "start": 26.203,
+          "end": 26.744,
+          "score": 0.927,
+          "emphasis": false
+        },
+        {
+          "word": "drift",
+          "start": 26.865,
+          "end": 27.105,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "out",
+          "start": 27.165,
+          "end": 27.245,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 27.286,
+          "end": 27.326,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.426,
+      "end": 28.729,
+      "text": "sync by microseconds a",
+      "words": [
+        {
+          "word": "sync",
+          "start": 27.426,
+          "end": 27.687,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 27.767,
+          "end": 27.867,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "microseconds",
+          "start": 27.907,
+          "end": 28.629,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 28.689,
+          "end": 28.729,
+          "score": 0.65,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.749,
+      "end": 30.132,
+      "text": "day, and the universe",
+      "words": [
+        {
+          "word": "day,",
+          "start": 28.749,
+          "end": 28.97,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 29.01,
+          "end": 29.531,
+          "score": 0.962,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 29.571,
+          "end": 29.631,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "universe",
+          "start": 29.731,
+          "end": 30.132,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.253,
+      "end": 31.917,
+      "text": "literally reschedules itself to",
+      "words": [
+        {
+          "word": "literally",
+          "start": 30.253,
+          "end": 30.593,
+          "score": 0.919,
+          "emphasis": false
+        },
+        {
+          "word": "reschedules",
+          "start": 30.654,
+          "end": 31.255,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "itself",
+          "start": 31.315,
+          "end": 31.636,
+          "score": 0.932,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 31.836,
+          "end": 31.917,
+          "score": 0.992,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.977,
+      "end": 33.841,
+      "text": "keep one number constant.",
+      "words": [
+        {
+          "word": "keep",
+          "start": 31.977,
+          "end": 32.177,
+          "score": 0.932,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 32.358,
+          "end": 32.458,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "number",
+          "start": 32.518,
+          "end": 32.758,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "constant.",
+          "start": 32.819,
+          "end": 33.841,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.821,
+      "end": 34.749,
+      "text": "The speed of light",
+      "words": [
+        {
+          "word": "The",
+          "start": 33.821,
+          "end": 34.063,
+          "score": 0.795,
+          "emphasis": false
+        },
+        {
+          "word": "speed",
+          "start": 34.144,
+          "end": 34.386,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 34.426,
+          "end": 34.466,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "light",
+          "start": 34.527,
+          "end": 34.749,
+          "score": 0.773,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.93,
+      "end": 35.697,
+      "text": "is not a speed",
+      "words": [
+        {
+          "word": "is",
+          "start": 34.93,
+          "end": 35.011,
+          "score": 0.959,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 35.072,
+          "end": 35.233,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 35.293,
+          "end": 35.333,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "speed",
+          "start": 35.394,
+          "end": 35.697,
+          "score": 0.74,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.757,
+      "end": 36.887,
+      "text": "limit. It is the",
+      "words": [
+        {
+          "word": "limit.",
+          "start": 35.757,
+          "end": 36.08,
+          "score": 0.911,
+          "emphasis": false
+        },
+        {
+          "word": "It",
+          "start": 36.564,
+          "end": 36.625,
+          "score": 0.554,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 36.705,
+          "end": 36.766,
+          "score": 0.976,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 36.826,
+          "end": 36.887,
+          "score": 0.986,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.008,
+      "end": 38.601,
+      "text": "universe’s operating system.",
+      "words": [
+        {
+          "word": "universe’s",
+          "start": 37.008,
+          "end": 37.532,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "operating",
+          "start": 37.673,
+          "end": 38.097,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "system.",
+          "start": 38.157,
+          "end": 38.601,
+          "score": 0.802,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 115,
+    "captionCount": 29,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 354244,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:28:37.165Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t15",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t15",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/rk-v10-t15.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/rk-v10-t15-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/rk-v10-t15.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t15/rk-v10-t15-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 20301083,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.8,
+      "frozenPct": 2.7,
+      "maxStaticRunSec": 1.5,
+      "blackPct": 0.2,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
