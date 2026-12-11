@@ -1,9 +1,9 @@
 {
   "id": "gw-r03-bretton-60s",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T13:22:19.312Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 38,
-  "seconds": 340
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T13:22:26.545Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 22,
+  "seconds": 347
 }
