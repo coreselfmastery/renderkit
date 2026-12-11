@@ -1,11 +1,9 @@
 {
   "id": "rk-v10-t18",
-  "stage": "capture",
-  "percent": 60,
-  "updatedAt": "2026-12-11T08:26:54.642Z",
-  "framesDone": 1145,
-  "framesTotal": 1800,
-  "minutesRendered": 0.64,
-  "etaSec": 533,
-  "seconds": 799
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T08:30:03.759Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 63,
+  "seconds": 988
 }
