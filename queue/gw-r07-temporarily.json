@@ -116,5 +116,7 @@
     "opacity": 0.4,
     "margin": 0.03,
     "text": "THE LEDGER"
-  }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-11T10:37:46.325Z"
 }
