@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T08:49:09.053Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 46,
-  "seconds": 413
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T08:49:15.237Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 27,
+  "seconds": 419
 }
