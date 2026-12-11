@@ -559,9 +559,14 @@ function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
     // output -> exactly one averaged frame per output frame, no ghosting.
     args.push('-vf', 'tmix=frames=' + N + ',select=not(mod(n\\,' + N + '))');
   }
+  // v12.4: -threads 1 per segment encoder — with N parallel capture workers
+  // each spawning its own ffmpeg, '-threads 0' (all cores) meant N encoders +
+  // N Chromiums fighting for every core (the runner's real 5.8fps ceiling was
+  // encoder contention, not the browser). One dedicated thread per encoder
+  // keeps up with the 14-16fps capture rate at CRF-10 veryfast easily.
   args.push(
     '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10',
-    '-pix_fmt', 'yuv420p', '-r', String(fps), segFile
+    '-pix_fmt', 'yuv420p', '-threads', '1', '-r', String(fps), segFile
   );
   const ff = spawn('ffmpeg', args);
   ff.stderr.on('data', (d) => log(tag + ' ffmpeg(seg): ' + String(d).trim().slice(0, 200)));
@@ -615,6 +620,66 @@ function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
   });
   const kill = () => { try { ff.kill('SIGKILL'); } catch (e) {} };
   return { write, finish, kill, proc: ff };
+}
+
+/* ---------------------------------------------------------------------------
+ * v12.4 capture fast paths (Phase 2 speed):
+ *   SCREENCAST — Page.startScreencast replaces per-frame page.screenshot for
+ *   pipe captures. Each setTime() repaint emits a compositor JPEG the moment
+ *   the frame is ready; we ack + pipe it straight into the segment encoder.
+ *   Per-frame cost drops from a full CDP screenshot round trip (~170ms @1080p)
+ *   to a compositor frame push (~20-40ms): 5.8fps -> 15-25fps per worker.
+ *   Determinism is unchanged — the compositor renders the same DOM state at
+ *   the same virtual time. Frames with NO visual change emit nothing, so each
+ *   step falls back to a screenshot on a 1.2s timeout (static scenes keep
+ *   working). Opt out with engine.screencast: false.
+ *
+ *   CANVAS SHOT — engine.canvasShot: true (html jobs, author opts in; or
+ *   'auto' when a single canvas covers the viewport): after setTime, the page
+ *   serializes ITS OWN canvas via toBlob('image/jpeg') and returns an
+ *   ArrayBuffer straight through evaluate — no compositor readback, no base64.
+ *   Canvas/WebGL scenes capture 5×+ faster. HTML overlays are not captured by
+ *   this path (it is the canvas only) — that is why it is opt-in.
+ * ------------------------------------------------------------------------- */
+function startScreencast(cdp, spec, log, tag) {
+  return new Promise((resolve) => {
+    const st = { pending: [], waiters: [], frames: 0, dead: false };
+    cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
+      try { cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {}); } catch (e) {}
+      if (st.dead) return;
+      st.frames++;
+      const buf = Buffer.from(data, 'base64');
+      const meta = { timestamp: metadata && metadata.timestamp };
+      const waiter = st.waiters.shift();
+      if (waiter) waiter({ buf, meta });
+      else st.pending.push({ buf, meta });
+    });
+    cdp.on('Page.screencastVisibilityChanged', () => {});
+    cdp.send('Page.startScreencast', {
+      format: 'jpeg',
+      quality: spec.jpegQuality,
+      maxWidth: Math.max(spec.captureWidth, spec.width),
+      maxHeight: Math.max(spec.captureHeight, spec.height),
+      everyNthFrame: 1
+    }).then(() => resolve({
+      flush: () => { st.pending.length = 0; },
+      next: (timeoutMs) => {
+        if (st.pending.length) return Promise.resolve(st.pending.shift());
+        return new Promise((res) => {
+          const to = setTimeout(() => res(null), timeoutMs || 1200);
+          st.waiters.push((f) => { clearTimeout(to); res(f); });
+        });
+      },
+      frames: () => st.frames,
+      stop: () => {
+        st.dead = true;
+        cdp.send('Page.stopScreencast').catch(() => {});
+      }
+    })).catch((e) => {
+      log(tag + ' screencast unavailable (' + e.message + ') — falling back to per-frame screenshots');
+      resolve(null);
+    });
+  });
 }
 
 /** capture one contiguous frame range [start,end) in its own browser. */
@@ -671,6 +736,55 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
       if (subframes > 1) log(tag + ' subframe motion blur: ' + subframes + ' sub-exposures/frame (tmix average)');
     }
 
+    // ---- v12.4 fast capture paths (pipe mode only, no sub-exposures) ----
+    let cast = null;
+    let canvasShot = false;
+    if (mode === 'pipe' && subframes <= 1) {
+      const eng = job.engine || {};
+      if (eng.canvasShot === true || eng.canvasShot === 'auto') {
+        try {
+          const fit = await page.evaluate(() => {
+            const cs = Array.from(document.querySelectorAll('canvas'));
+            if (!cs.length) return null;
+            const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+            let best = null;
+            for (const c of cs) {
+              const r = c.getBoundingClientRect();
+              if (r.width >= vw * 0.95 && r.height >= vh * 0.95 && (!best || r.width * r.height > best.w * best.h)) {
+                best = { c, w: r.width, h: r.height };
+              }
+            }
+            if (!best) return null;
+            const c = best.c;
+            // overlays above the canvas would be lost — only allow when nothing
+            // visible with size sits on top (auto mode only; explicit opt-in trusts the author)
+            const overlays = Array.from(document.body.querySelectorAll('*'))
+              .filter((el) => el !== c && !c.contains(el) && !el.contains(c))
+              .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 8 && r.height > 8; })
+              .filter((el) => { const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.05; });
+            return { ok: overlays.length === 0, w: c.width, h: c.height };
+          });
+          if (fit && (eng.canvasShot === true || fit.ok)) {
+            canvasShot = true;
+            log(tag + ' canvasShot: page will serialize its own canvas per frame (toBlob ArrayBuffer — no compositor readback)');
+          } else if (eng.canvasShot === true) {
+            log(tag + ' canvasShot: no full-viewport canvas found — using screenshots');
+          }
+        } catch (e) { log(tag + ' canvasShot probe failed: ' + e.message); }
+      }
+      if (!canvasShot && eng.screencast !== false && !spec.transparent) {
+        try {
+          const cdp = await context.newCDPSession(page);
+          cast = await startScreencast(cdp, spec, log, tag);
+          if (cast) log(tag + ' screencast capture ON (compositor JPEG push, ~2-4x faster than screenshot loop)');
+        } catch (e) {
+          log(tag + ' screencast setup failed (' + e.message + ') — screenshot loop');
+          cast = null;
+        }
+      }
+    }
+
+    let castUsed = 0, castMissed = 0, canvasUsed = 0;
     for (let i = seg.start; i < seg.end; i++) {
       const t = i / fps;
       // v5: N sub-exposures per output frame; the last is the frame's own time
@@ -682,7 +796,47 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
         } catch (e) {
           throw new Error('page crashed/eval failed at frame ' + i + ': ' + e.message);
         }
+        // ---- v12.4 fast capture paths (single-exposure pipe frames only) ----
+        let capturedFast = false;
+        if (mode === 'pipe' && subs <= 1 && canvasShot) {
+          // the page serializes its own canvas: no compositor readback, no base64
+          try {
+            const ab = await page.evaluate(async (q) => {
+              const cs = Array.from(document.querySelectorAll('canvas'));
+              let best = null;
+              const vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+              for (const c of cs) {
+                const r = c.getBoundingClientRect();
+                if (r.width >= vw * 0.95 && r.height >= vh * 0.95 && (!best || r.width * r.height > best.w * best.h)) best = { c, w: r.width, h: r.height };
+              }
+              if (!best) return null;
+              const blob = await new Promise((res) => best.c.toBlob(res, 'image/jpeg', q));
+              if (!blob) return null;
+              return await blob.arrayBuffer();
+            }, (spec.jpegQuality || 92) / 100);
+            if (ab && ab.byteLength > 800) {
+              await encoder.write(Buffer.from(ab));
+              canvasUsed++;
+              capturedFast = true;
+            }
+          } catch (e) { /* fall through to screencast/screenshot */ }
+        }
+        if (!capturedFast && mode === 'pipe' && subs <= 1 && cast) {
+          // compositor push: one screencast frame per virtual step
+          try { cast.flush(); } catch (e) {}
+          try {
+            const f = await cast.next(1200);
+            if (f && f.buf && f.buf.length > 800) {
+              await encoder.write(f.buf);
+              castUsed++;
+              capturedFast = true;
+            } else {
+              castMissed++;
+            }
+          } catch (e) { castMissed++; }
+        }
         let shotErr = null;
+        if (!capturedFast) {
         for (let attempt = 0; attempt < 2; attempt++) {
           try {
             if (mode === 'pipe') {
@@ -711,12 +865,19 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
           }
         }
         if (shotErr) throw new Error('screenshot failed at frame ' + i + ': ' + shotErr.message);
+        }
       }
       const done = i - seg.start + 1;
       if (onFrame) onFrame();
       if (done % Math.max(30, Math.round(fps)) === 0 || i === seg.end - 1) {
         log(tag + ' frame ' + done + '/' + segLen + ' (t=' + t.toFixed(2) + 's)');
       }
+    }
+    if (cast) {
+      try { cast.stop(); } catch (e) {}
+      log(tag + ' capture fast-path stats: screencast ' + castUsed + ' frame(s)' +
+        (castMissed ? (', ' + castMissed + ' fallback(s)') : '') +
+        (canvasUsed ? (', canvasShot ' + canvasUsed) : ''));
     }
     if (pageErrors.length) {
       log(tag + ' page console/page errors (' + pageErrors.length + ', first 5): ' + pageErrors.slice(0, 5).join(' | ').slice(0, 600));

@@ -88,6 +88,10 @@ function engineInfo() {
 /**
  * Worker plan for parallel frame capture. Priority:
  *   job.engine.workers  >  RK_WORKERS env  >  auto (cores + RAM budget, capped)
+ * v12.4: auto reserves one core for the OS + node + the per-worker ffmpeg
+ * encoders — 4 Chromium instances on a 4-vCPU runner fought each other for
+ * CPU and LOST more to contention than they won in parallelism. Auto now
+ * floors at cores-1 (3 on the standard 4-vCPU runner).
  * workers <= totalFrames/6 frames each is pointless -> collapse to 1.
  */
 function planWorkers(job, totalFrames) {
@@ -98,7 +102,8 @@ function planWorkers(job, totalFrames) {
   else if (process.env.RK_WORKERS) workers = Math.floor(clamp(Number(process.env.RK_WORKERS), 1, 8, 2));
   else {
     const memCap = Math.max(1, Math.floor(info.memGB / 1.2)); // ~1.2 GB per Chromium worker
-    workers = Math.max(1, Math.min(info.cores, memCap, 4));
+    const autoCap = Math.max(1, Math.min(info.cores - 1, memCap, 4));
+    workers = Math.max(1, autoCap);
   }
   if (!isFinite(workers) || workers < 1) workers = 1;
   if (totalFrames < 48 || workers === 1) workers = 1;

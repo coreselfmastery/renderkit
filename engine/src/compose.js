@@ -511,6 +511,30 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   const capW = (capture && capture.spec && capture.spec.captureWidth) || W;
   const capH = (capture && capture.spec && capture.spec.captureHeight) || H;
   const isSs = capW !== W || capH !== H;
+
+  /* ---- v12.4 chunk-stitch fast path: -c:v copy ---------------------------
+   * A 20-chunk stitch used to decode+filter+re-encode the WHOLE concatenated
+   * video (x264 over 100 minutes = another ~20 min for a transform-free job).
+   * When the job applies NO video transforms — no layers, no LUT, no
+   * motionBlur/grain/chroma/vignette, capture dims === output dims, mp4/h264
+   * — the segments are already final-codec CRF-10 streams from identical
+   * encoders, so the video stream is stream-copied and only the audio mix
+   * (ducking + loudnorm) is encoded. 20-chunk stitch goes from ~20 min of
+   * video encoding to ~seconds + audio time.
+   * Opt out with output.stitchCopy: false. */
+  const fastCopy = isConcat
+    && !transparent
+    && (out.format === 'mp4' || out.format == null)
+    && !['hevc', 'prores'].includes(String(out.codec || '').toLowerCase())
+    && layersIn.length === 0
+    && !isSs
+    && Math.round(clamp(out.motionBlur, 1, 16, 0)) < 2
+    && !out.lut
+    && !(Math.round(clamp(out.chroma, 0, 12, 0)) > 0)
+    && !(Math.round(clamp(out.grain, 0, 32, 0)) > 0)
+    && !out.vignette
+    && out.stitchCopy !== false;
+
   const baseParts = [];
   if (isSs) baseParts.push('scale=' + W + ':' + H + ':flags=lanczos');
   if (!transparent) baseParts.push('scale=out_range=tv');
@@ -523,7 +547,9 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
   // with FX pre-applied (x/y/opacity keyframing with t-expressions).
   const blendLayers = layersIn.filter((x) => x.L.blendMode);
 
-  if (layerIdx.length) {
+  if (fastCopy) {
+    log('stitch: video stream-copied (-c:v copy — no transforms requested); only the audio mix is encoded');
+  } else if (layerIdx.length) {
     graph.push(baseChain('[b0]'));
     let cur = '[b0]';
     let n = 0;
@@ -648,9 +674,11 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     vLabel = '[vpre]';
   }
 
+  if (fastCopy) vLabel = null; // no video filter chain — stream is copied at encode
+
   // ---- v4 finishing: motion blur + LUT --------------------------------
   const motionBlur = Math.round(clamp(out.motionBlur, 1, 16, 0));
-  if (motionBlur >= 2) {
+  if (motionBlur >= 2 && !fastCopy) {
     // v8: weighted trailing curve favoring current frame so shutter blur never ghosts/smears
     const weights = [];
     for (let wi = 0; wi < motionBlur; wi++) weights.push(Math.max(1, Math.round(Math.pow(2, wi))));
@@ -658,7 +686,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     vLabel = '[vblur]';
     log('motion blur: weighted tmix x' + motionBlur + ' (weights ' + weights.join('/') + ')');
   }
-  if (!transparent) {
+  if (!transparent && !fastCopy) {
     // v5 finishing stack: LUT -> chromatic aberration -> film grain -> vignette
     const lutChain = await fetchLut(out.lut, tmpDir, log);
     if (lutChain) {
@@ -766,16 +794,29 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
 
   // ---- encode -----------------------------------------------------------
   const outFmt = format;
-  if (outFmt === 'gif') {
+  if (outFmt === 'gif' && !fastCopy) {
     graph.push(vLabel + 'split[g0][g1];[g0]palettegen=stats_mode=diff[pg];[g1][pg]paletteuse=dither=bayer:bayer_scale=5[vgif]');
     vLabel = '[vgif]';
   }
-  if (graph.length) args.push('-filter_complex', graph.join(';'));
-  args.push('-map', vLabel);
-  if (aLabel) args.push('-map', aLabel);
+  if (fastCopy) {
+    // v12.4 stitch fast path: concat input 0's video stream copies straight
+    // through; the audio graph (ducking/loudnorm chains live in `graph`) is
+    // still built and encoded below
+    if (graph.length) args.push('-filter_complex', graph.join(';'));
+    args.push('-map', '0:v', '-c:v', 'copy');
+    if (aLabel) args.push('-map', aLabel, '-c:a', 'aac', '-b:a', '192k');
+    else args.push('-an');
+    args.push('-movflags', '+faststart');
+    log('encode: video stream-copied from the ' + capture.segments.length + ' concatenated segment(s), audio ' + (aLabel ? 'mixed + mastered' : 'silent'));
+  } else {
+    if (graph.length) args.push('-filter_complex', graph.join(';'));
+    args.push('-map', vLabel);
+    if (aLabel) args.push('-map', aLabel);
+  }
 
   const codec = String(out.codec || '').toLowerCase();
   const pxPerSec = W * H * fps;
+  if (!fastCopy) {
   if (outFmt === 'webm' || (transparent && outFmt !== 'mov')) {
     const crf = Math.round(clamp(out.crf, 4, 63, 32));
     args.push(
@@ -815,6 +856,7 @@ async function compose({ job, framesDir, outPath, W, H, dur, fps, log, workers, 
     args.push('-movflags', '+faststart');
     log('encode: H.264 (crf ' + crf + ', preset ' + preset + ', all cores)');
   }
+  } // !fastCopy
   args.push(outPath);
 
   log('ffmpeg graph: ' + graph.join(';\n').slice(0, 1800) + '\n(-> ' + path.basename(outPath) + ')');

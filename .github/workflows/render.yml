@@ -175,6 +175,10 @@ jobs:
         with:
           name: renderkit-${{ matrix.job.id }}${{ matrix.job.chunks != null && format('-chunk{0}', matrix.job.chunk) || '' }}
           path: out/${{ matrix.job.id }}
+          # v12.4: media artifacts are near-incompressible CRF-10 mp4 — default
+          # zip -9 burned CPU+wall time on every chunk worker. Store-level
+          # (0) upload: the 20-chunk transfer drops by minutes.
+          compression-level: 0
           retention-days: 7
           if-no-files-found: warn
 
@@ -184,7 +188,9 @@ jobs:
     container:
       image: ghcr.io/coreselfmastery/renderkit-v5:main
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # v12.4: 45min — transform-free stitches now -c:v copy (seconds of video
+    # work, audio mastering remains); 30 was tight for 100-min loudnorm passes
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
