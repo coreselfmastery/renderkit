@@ -1027,7 +1027,31 @@ async function __rkTree() {
     .catch(() => true); // tree unavailable -> fall back below
   return __rkTreePromise;
 }
+let __rkRuns = { at: 0, list: [] };
+// v12: shared 90s TTL cache for /actions/runs — the ONLY api.github.com call
+// left in the Jobs loop. Unauthenticated budget is 60 req/hr/IP; at 9s polls
+// this alone 403'd the tab within a minute (400/hr). Static indexes carry
+// the tables; the runs list simply goes 90s-stale instead of rate-limited.
+async function getRunsList(force) {
+  if (!force && __rkRuns.list.length && Date.now() - __rkRuns.at < 90000) return __rkRuns.list;
+  const runs = await api(repoPath() + '/actions/runs?per_page=15');
+  __rkRuns = { at: Date.now(), list: runs.workflow_runs || [] };
+  return __rkRuns.list;
+}
 async function listDirJson(dir, max) {
+  // v12: static index first — docs/<dir>-index.json off the Pages CDN, zero
+  // api.github.com calls (the 123-requests-per-refresh 403 storm is gone).
+  // Same {name, meta} shape as the API path; falls back to the API when the
+  // index is missing (first deploy) or the fetch fails.
+  try {
+    const r = await fetch(dir + '-index.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) {
+      const idx = await r.json();
+      if (idx && Array.isArray(idx.files) && idx.files.length) {
+        return idx.files.slice(0, max || 30);
+      }
+    }
+  } catch (e) { /* fall through to the API path */ }
   await __rkTree();
   const cached = __rkTreeCache.get(dir);
   let files;
@@ -1082,7 +1106,7 @@ async function refreshJobs() {
       '<td><a href="https://github.com/' + settings.owner + '/' + settings.repo + '/actions/runs/' + (x.meta.runId || '') + '" target="_blank" rel="noopener">#' + esc(x.meta.runId || '?') + '</a></td></tr>').join(''));
   } catch (e) { fill('#failedTable', ''); }
   try {
-    const runs = await api(repoPath() + '/actions/runs?per_page=15');
+    const runs = { workflow_runs: await getRunsList() };
     const list = runs.workflow_runs || [];
     updateLiveActionsBadge(list);
     // Fetch live job/step breakdown for up to 5 active runs in parallel
@@ -1123,14 +1147,32 @@ async function refreshJobs() {
 async function refreshProgressTable() {
   const tb = $('#progressTable tbody');
   if (!tb) return;
+  const rows = [];
+  let list = null;
   try {
-    const list = await api(repoPath() + '/contents/progress?per_page=100');
-    if (!Array.isArray(list) || !list.length) { tb.innerHTML = '<tr><td colspan="8" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
-    const rows = [];
-    for (const f of list.filter((x) => x.name.endsWith('.json')).slice(0, 25)) {
+    const r = await fetch('progress-index.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) {
+      const idx = await r.json();
+      if (idx && Array.isArray(idx.files)) list = idx.files.map((f) => ({ name: f.name + '.json', p: f.meta }));
+    }
+  } catch (e) {}
+  if (!list) {
+    try {
+      const apiList = await api(repoPath() + '/contents/progress?per_page=100');
+      list = await Promise.all((Array.isArray(apiList) ? apiList : []).filter((x) => x.name.endsWith('.json')).slice(0, 25).map(async (f) => {
+        try { const d = await api(repoPath() + '/contents/progress/' + f.name); return { name: f.name, p: JSON.parse(unb64(d.content)) }; }
+        catch (e) { return null; }
+      }));
+      list = list.filter(Boolean);
+    } catch (e) {
+      tb.innerHTML = '<tr><td colspan="8" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
+      return;
+    }
+  }
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="hint">no active renders — progress files appear when a render starts</td></tr>'; return; }
+    for (const f of list.slice(0, 25)) {
       try {
-        const d = await api(repoPath() + '/contents/progress/' + f.name);
-        const p = JSON.parse(unb64(d.content));
+        const p = f.p || {};
         const pct = Math.round(Number(p.percent) || 0);
         const stage = String(p.stage || '?');
         const stageCls = stage === 'done' ? 'ok' : stage === 'failed' ? 'bad' : 'run';
@@ -1147,9 +1189,6 @@ async function refreshProgressTable() {
       } catch (e) { /* skip unreadable */ }
     }
     tb.innerHTML = rows.join('') || '<tr><td colspan="8" class="hint">no active renders</td></tr>';
-  } catch (e) {
-    tb.innerHTML = '<tr><td colspan="8" class="hint">progress/ not readable: ' + esc(e.message.slice(0, 80)) + '</td></tr>';
-  }
 }
 
 function updateLiveActionsBadge(runs) {
@@ -1162,8 +1201,8 @@ function updateLiveActionsBadge(runs) {
 }
 async function refreshLiveActionsBadge() {
   try {
-    const runs = await api(repoPath() + '/actions/runs?per_page=10');
-    updateLiveActionsBadge(runs.workflow_runs || []);
+    const runs = await getRunsList();
+    updateLiveActionsBadge(runs);
   } catch (e) {}
 }
 window.RK_REFRESH_LIVE_ACTIONS = refreshLiveActionsBadge;

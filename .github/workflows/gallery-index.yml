@@ -17,9 +17,17 @@ name: Gallery index
 on:
   release:
     types: [published, deleted]
+  workflow_run:
+    # v12: refresh the job indexes the moment any Render run ends — the
+    # Jobs tab then shows the result straight from Pages, zero API calls.
+    workflows: [Render]
+    types: [completed]
   workflow_dispatch:
   schedule:
-    - cron: "41 */6 * * *"
+    # v12: every 10 min (was 6h) — progress/done indexes stay near-live for
+    # the Jobs tab while anonymous visitors still make ZERO api.github.com
+    # calls. Per-dir skip-if-unchanged keeps the cheap cron honest.
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
@@ -41,8 +49,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node .github/scripts/gallery-index.js
+      - name: Regenerate jobs static indexes (queue/progress/done/failed)
+        id: jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .github/scripts/jobs-index.js
       - name: Redeploy Pages with the fresh index
-        if: steps.gen.outputs.committed == 'true'
+        if: steps.gen.outputs.committed == 'true' || steps.jobs.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
