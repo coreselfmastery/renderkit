@@ -47,6 +47,12 @@ const RAW_BASE = 'https://raw.githubusercontent.com';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // v12.5.4: normalize HEAD -> GET for routing, so `curl -sI` (the
+    // documented one-call result check) sees the same 302 + Location as a
+    // real client. The runtime drops the body on the way out for HEAD.
+    if (request.method === 'HEAD') {
+      request = new Request(request.url, { method: 'GET', headers: request.headers });
+    }
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
