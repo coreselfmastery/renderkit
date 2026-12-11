@@ -1,0 +1,2127 @@
+{
+  "id": "rk-v10-t09",
+  "notes": "v10 batch · ANCIENT ROME daily life (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 15,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "ANCIENT ROME daily life"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 180,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 181,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 182,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 183,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 184,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "ancient Rome, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 185,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "ANCIENT ROME daily life",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "ANCIENT"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/kokoro-kokoro-af-heart-two-thousand-years-ago-romans-wo-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Two thousand years ago, Romans woke up at sunrise in apartment blocks, grabbed fast food from street counters, and complained about traffic. Sound familiar? Rome had shopping malls, heated floors, insurance, newspapers carved in stone, and influencer politicians. They also had a color obsession: purple dye from sea snails cost more than gold, and wearing it wrongly was a crime. The empire ran on concrete that grows stronger in seawater, a recipe we still cannot perfectly copy. The lesson from the ruins: civilizations feel eternal right up until they are not. What survives is what gets built well. Build well.",
+        "__speechLang": "en",
+        "__duration": 39.704
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/kokoro-kokoro-af-heart-two-thousand-years-ago-romans-wo-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Two thousand years ago, Romans woke up at sunrise in apartment blocks, grabbed fast food from street counters, and complained about traffic. Sound familiar? Rome had shopping malls, heated floors, insurance, newspapers carved in stone, and influencer politicians. They also had a color obsession: purple dye from sea snails cost more than gold, and wearing it wrongly was a crime. The empire ran on concrete that grows stronger in seawater, a recipe we still cannot perfectly copy. The lesson from the ruins: civilizations feel eternal right up until they are not. What survives is what gets built well. Build well.",
+        "__speechLang": "en",
+        "__duration": 39.704
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t09/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t09.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Two",
+      "start": 0.2,
+      "end": 0.421,
+      "score": 0.739,
+      "emphasis": false
+    },
+    {
+      "word": "thousand",
+      "start": 0.461,
+      "end": 0.802,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "years",
+      "start": 0.823,
+      "end": 1.003,
+      "score": 0.53,
+      "emphasis": false
+    },
+    {
+      "word": "ago,",
+      "start": 1.043,
+      "end": 1.264,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "Romans",
+      "start": 1.586,
+      "end": 1.907,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "woke",
+      "start": 1.967,
+      "end": 2.148,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "up",
+      "start": 2.208,
+      "end": 2.268,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 2.329,
+      "end": 2.369,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "sunrise",
+      "start": 2.449,
+      "end": 2.951,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 3.031,
+      "end": 3.092,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "apartment",
+      "start": 3.132,
+      "end": 3.513,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "blocks,",
+      "start": 3.554,
+      "end": 3.935,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "grabbed",
+      "start": 4.397,
+      "end": 4.718,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "fast",
+      "start": 4.779,
+      "end": 5.1,
+      "score": 0.819,
+      "emphasis": true
+    },
+    {
+      "word": "food",
+      "start": 5.16,
+      "end": 5.401,
+      "score": 0.905,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 5.461,
+      "end": 5.582,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "street",
+      "start": 5.622,
+      "end": 5.883,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "counters,",
+      "start": 5.943,
+      "end": 6.405,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 6.726,
+      "end": 6.807,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "complained",
+      "start": 6.867,
+      "end": 7.309,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 7.369,
+      "end": 7.55,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "traffic.",
+      "start": 7.59,
+      "end": 8.032,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "Sound",
+      "start": 8.714,
+      "end": 8.996,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "familiar?",
+      "start": 9.036,
+      "end": 10.341,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "Rome",
+      "start": 10.321,
+      "end": 10.442,
+      "score": 0.167,
+      "emphasis": false
+    },
+    {
+      "word": "had",
+      "start": 10.462,
+      "end": 10.582,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "shopping",
+      "start": 10.683,
+      "end": 11.025,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "malls,",
+      "start": 11.045,
+      "end": 11.366,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "heated",
+      "start": 11.628,
+      "end": 11.909,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "floors,",
+      "start": 11.99,
+      "end": 12.352,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "insurance,",
+      "start": 12.613,
+      "end": 13.196,
+      "score": 0.945,
+      "emphasis": false
+    },
+    {
+      "word": "newspapers",
+      "start": 13.538,
+      "end": 14.101,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "carved",
+      "start": 14.221,
+      "end": 14.543,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 14.603,
+      "end": 14.684,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "stone,",
+      "start": 14.764,
+      "end": 15.146,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 15.508,
+      "end": 15.589,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "influencer",
+      "start": 15.709,
+      "end": 16.212,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "politicians.",
+      "start": 16.252,
+      "end": 17.217,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "They",
+      "start": 17.197,
+      "end": 17.377,
+      "score": 0.629,
+      "emphasis": false
+    },
+    {
+      "word": "also",
+      "start": 17.498,
+      "end": 17.779,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "had",
+      "start": 17.859,
+      "end": 17.999,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 18.039,
+      "end": 18.079,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "color",
+      "start": 18.14,
+      "end": 18.461,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "obsession:",
+      "start": 18.521,
+      "end": 18.962,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "purple",
+      "start": 19.543,
+      "end": 19.844,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "dye",
+      "start": 19.904,
+      "end": 20.165,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 20.205,
+      "end": 20.366,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "sea",
+      "start": 20.406,
+      "end": 20.687,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "snails",
+      "start": 20.747,
+      "end": 21.108,
+      "score": 0.778,
+      "emphasis": false
+    },
+    {
+      "word": "cost",
+      "start": 21.208,
+      "end": 21.489,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "more",
+      "start": 21.569,
+      "end": 21.73,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 21.77,
+      "end": 21.87,
+      "score": 0.928,
+      "emphasis": false
+    },
+    {
+      "word": "gold,",
+      "start": 21.91,
+      "end": 22.271,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 22.672,
+      "end": 22.752,
+      "score": 0.733,
+      "emphasis": false
+    },
+    {
+      "word": "wearing",
+      "start": 22.793,
+      "end": 23.073,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 23.133,
+      "end": 23.174,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "wrongly",
+      "start": 23.274,
+      "end": 23.655,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "was",
+      "start": 23.675,
+      "end": 23.835,
+      "score": 0.632,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 23.896,
+      "end": 23.936,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "crime.",
+      "start": 23.996,
+      "end": 24.357,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 25.079,
+      "end": 25.159,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "empire",
+      "start": 25.299,
+      "end": 25.701,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "ran",
+      "start": 25.721,
+      "end": 26.021,
+      "score": 0.789,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 26.122,
+      "end": 26.182,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "concrete",
+      "start": 26.282,
+      "end": 26.804,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 26.864,
+      "end": 26.964,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "grows",
+      "start": 27.024,
+      "end": 27.285,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "stronger",
+      "start": 27.365,
+      "end": 27.786,
+      "score": 0.774,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 27.887,
+      "end": 27.947,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "seawater,",
+      "start": 28.007,
+      "end": 28.468,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 28.97,
+      "end": 29.01,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "recipe",
+      "start": 29.07,
+      "end": 29.531,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "we",
+      "start": 29.591,
+      "end": 29.672,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 29.732,
+      "end": 29.952,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "cannot",
+      "start": 30.053,
+      "end": 30.394,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "perfectly",
+      "start": 30.514,
+      "end": 30.995,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "copy.",
+      "start": 31.055,
+      "end": 31.296,
+      "score": 0.488,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 31.276,
+      "end": 31.798,
+      "score": 0.686,
+      "emphasis": false
+    },
+    {
+      "word": "lesson",
+      "start": 31.838,
+      "end": 32.159,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 32.219,
+      "end": 32.339,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 32.36,
+      "end": 32.46,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "ruins:",
+      "start": 32.48,
+      "end": 32.901,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "civilizations",
+      "start": 33.363,
+      "end": 34.145,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "feel",
+      "start": 34.246,
+      "end": 34.446,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "eternal",
+      "start": 34.506,
+      "end": 34.888,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "right",
+      "start": 35.028,
+      "end": 35.269,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "up",
+      "start": 35.349,
+      "end": 35.429,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "until",
+      "start": 35.49,
+      "end": 35.73,
+      "score": 0.73,
+      "emphasis": false
+    },
+    {
+      "word": "they",
+      "start": 35.771,
+      "end": 35.911,
+      "score": 0.686,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 35.951,
+      "end": 36.031,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "not.",
+      "start": 36.092,
+      "end": 36.332,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "What",
+      "start": 36.914,
+      "end": 37.075,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "survives",
+      "start": 37.135,
+      "end": 37.677,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 37.797,
+      "end": 37.857,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 37.918,
+      "end": 38.038,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "gets",
+      "start": 38.098,
+      "end": 38.299,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "built",
+      "start": 38.359,
+      "end": 38.58,
+      "score": 0.652,
+      "emphasis": false
+    },
+    {
+      "word": "well.",
+      "start": 38.62,
+      "end": 38.861,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "Build",
+      "start": 39.282,
+      "end": 39.523,
+      "score": 0.688,
+      "emphasis": false
+    },
+    {
+      "word": "well.",
+      "start": 39.563,
+      "end": 39.924,
+      "score": 0.902,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.264,
+      "text": "Two thousand years ago,",
+      "words": [
+        {
+          "word": "Two",
+          "start": 0.2,
+          "end": 0.421,
+          "score": 0.739,
+          "emphasis": false
+        },
+        {
+          "word": "thousand",
+          "start": 0.461,
+          "end": 0.802,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "years",
+          "start": 0.823,
+          "end": 1.003,
+          "score": 0.53,
+          "emphasis": false
+        },
+        {
+          "word": "ago,",
+          "start": 1.043,
+          "end": 1.264,
+          "score": 0.914,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.586,
+      "end": 2.369,
+      "text": "Romans woke up at",
+      "words": [
+        {
+          "word": "Romans",
+          "start": 1.586,
+          "end": 1.907,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "woke",
+          "start": 1.967,
+          "end": 2.148,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "up",
+          "start": 2.208,
+          "end": 2.268,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "at",
+          "start": 2.329,
+          "end": 2.369,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.449,
+      "end": 3.935,
+      "text": "sunrise in apartment blocks,",
+      "words": [
+        {
+          "word": "sunrise",
+          "start": 2.449,
+          "end": 2.951,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 3.031,
+          "end": 3.092,
+          "score": 0.94,
+          "emphasis": false
+        },
+        {
+          "word": "apartment",
+          "start": 3.132,
+          "end": 3.513,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "blocks,",
+          "start": 3.554,
+          "end": 3.935,
+          "score": 0.955,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.397,
+      "end": 5.582,
+      "text": "grabbed fast food from",
+      "words": [
+        {
+          "word": "grabbed",
+          "start": 4.397,
+          "end": 4.718,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "fast",
+          "start": 4.779,
+          "end": 5.1,
+          "score": 0.819,
+          "emphasis": true
+        },
+        {
+          "word": "food",
+          "start": 5.16,
+          "end": 5.401,
+          "score": 0.905,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 5.461,
+          "end": 5.582,
+          "score": 0.718,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.622,
+      "end": 7.309,
+      "text": "street counters, and complained",
+      "words": [
+        {
+          "word": "street",
+          "start": 5.622,
+          "end": 5.883,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "counters,",
+          "start": 5.943,
+          "end": 6.405,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 6.726,
+          "end": 6.807,
+          "score": 0.728,
+          "emphasis": false
+        },
+        {
+          "word": "complained",
+          "start": 6.867,
+          "end": 7.309,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.369,
+      "end": 10.341,
+      "text": "about traffic. Sound familiar?",
+      "words": [
+        {
+          "word": "about",
+          "start": 7.369,
+          "end": 7.55,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "traffic.",
+          "start": 7.59,
+          "end": 8.032,
+          "score": 0.938,
+          "emphasis": false
+        },
+        {
+          "word": "Sound",
+          "start": 8.714,
+          "end": 8.996,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "familiar?",
+          "start": 9.036,
+          "end": 10.341,
+          "score": 0.779,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.321,
+      "end": 11.366,
+      "text": "Rome had shopping malls,",
+      "words": [
+        {
+          "word": "Rome",
+          "start": 10.321,
+          "end": 10.442,
+          "score": 0.167,
+          "emphasis": false
+        },
+        {
+          "word": "had",
+          "start": 10.462,
+          "end": 10.582,
+          "score": 0.866,
+          "emphasis": false
+        },
+        {
+          "word": "shopping",
+          "start": 10.683,
+          "end": 11.025,
+          "score": 0.983,
+          "emphasis": false
+        },
+        {
+          "word": "malls,",
+          "start": 11.045,
+          "end": 11.366,
+          "score": 0.902,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.628,
+      "end": 14.101,
+      "text": "heated floors, insurance, newspapers",
+      "words": [
+        {
+          "word": "heated",
+          "start": 11.628,
+          "end": 11.909,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "floors,",
+          "start": 11.99,
+          "end": 12.352,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "insurance,",
+          "start": 12.613,
+          "end": 13.196,
+          "score": 0.945,
+          "emphasis": false
+        },
+        {
+          "word": "newspapers",
+          "start": 13.538,
+          "end": 14.101,
+          "score": 0.878,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.221,
+      "end": 15.589,
+      "text": "carved in stone, and",
+      "words": [
+        {
+          "word": "carved",
+          "start": 14.221,
+          "end": 14.543,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 14.603,
+          "end": 14.684,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "stone,",
+          "start": 14.764,
+          "end": 15.146,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 15.508,
+          "end": 15.589,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.709,
+      "end": 17.779,
+      "text": "influencer politicians. They also",
+      "words": [
+        {
+          "word": "influencer",
+          "start": 15.709,
+          "end": 16.212,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "politicians.",
+          "start": 16.252,
+          "end": 17.217,
+          "score": 0.883,
+          "emphasis": false
+        },
+        {
+          "word": "They",
+          "start": 17.197,
+          "end": 17.377,
+          "score": 0.629,
+          "emphasis": false
+        },
+        {
+          "word": "also",
+          "start": 17.498,
+          "end": 17.779,
+          "score": 0.804,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.859,
+      "end": 18.962,
+      "text": "had a color obsession:",
+      "words": [
+        {
+          "word": "had",
+          "start": 17.859,
+          "end": 17.999,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 18.039,
+          "end": 18.079,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "color",
+          "start": 18.14,
+          "end": 18.461,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "obsession:",
+          "start": 18.521,
+          "end": 18.962,
+          "score": 0.884,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.543,
+      "end": 20.687,
+      "text": "purple dye from sea",
+      "words": [
+        {
+          "word": "purple",
+          "start": 19.543,
+          "end": 19.844,
+          "score": 0.773,
+          "emphasis": false
+        },
+        {
+          "word": "dye",
+          "start": 19.904,
+          "end": 20.165,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 20.205,
+          "end": 20.366,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "sea",
+          "start": 20.406,
+          "end": 20.687,
+          "score": 0.911,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.747,
+      "end": 21.87,
+      "text": "snails cost more than",
+      "words": [
+        {
+          "word": "snails",
+          "start": 20.747,
+          "end": 21.108,
+          "score": 0.778,
+          "emphasis": false
+        },
+        {
+          "word": "cost",
+          "start": 21.208,
+          "end": 21.489,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "more",
+          "start": 21.569,
+          "end": 21.73,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 21.77,
+          "end": 21.87,
+          "score": 0.928,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.91,
+      "end": 23.174,
+      "text": "gold, and wearing it",
+      "words": [
+        {
+          "word": "gold,",
+          "start": 21.91,
+          "end": 22.271,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 22.672,
+          "end": 22.752,
+          "score": 0.733,
+          "emphasis": false
+        },
+        {
+          "word": "wearing",
+          "start": 22.793,
+          "end": 23.073,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 23.133,
+          "end": 23.174,
+          "score": 0.998,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.274,
+      "end": 24.357,
+      "text": "wrongly was a crime.",
+      "words": [
+        {
+          "word": "wrongly",
+          "start": 23.274,
+          "end": 23.655,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "was",
+          "start": 23.675,
+          "end": 23.835,
+          "score": 0.632,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 23.896,
+          "end": 23.936,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "crime.",
+          "start": 23.996,
+          "end": 24.357,
+          "score": 0.921,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.079,
+      "end": 26.182,
+      "text": "The empire ran on",
+      "words": [
+        {
+          "word": "The",
+          "start": 25.079,
+          "end": 25.159,
+          "score": 0.914,
+          "emphasis": false
+        },
+        {
+          "word": "empire",
+          "start": 25.299,
+          "end": 25.701,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "ran",
+          "start": 25.721,
+          "end": 26.021,
+          "score": 0.789,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 26.122,
+          "end": 26.182,
+          "score": 0.835,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.282,
+      "end": 27.786,
+      "text": "concrete that grows stronger",
+      "words": [
+        {
+          "word": "concrete",
+          "start": 26.282,
+          "end": 26.804,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 26.864,
+          "end": 26.964,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "grows",
+          "start": 27.024,
+          "end": 27.285,
+          "score": 0.777,
+          "emphasis": false
+        },
+        {
+          "word": "stronger",
+          "start": 27.365,
+          "end": 27.786,
+          "score": 0.774,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.887,
+      "end": 29.531,
+      "text": "in seawater, a recipe",
+      "words": [
+        {
+          "word": "in",
+          "start": 27.887,
+          "end": 27.947,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "seawater,",
+          "start": 28.007,
+          "end": 28.468,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 28.97,
+          "end": 29.01,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "recipe",
+          "start": 29.07,
+          "end": 29.531,
+          "score": 0.876,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.591,
+      "end": 30.995,
+      "text": "we still cannot perfectly",
+      "words": [
+        {
+          "word": "we",
+          "start": 29.591,
+          "end": 29.672,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 29.732,
+          "end": 29.952,
+          "score": 0.953,
+          "emphasis": false
+        },
+        {
+          "word": "cannot",
+          "start": 30.053,
+          "end": 30.394,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "perfectly",
+          "start": 30.514,
+          "end": 30.995,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.055,
+      "end": 32.339,
+      "text": "copy. The lesson from",
+      "words": [
+        {
+          "word": "copy.",
+          "start": 31.055,
+          "end": 31.296,
+          "score": 0.488,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 31.276,
+          "end": 31.798,
+          "score": 0.686,
+          "emphasis": false
+        },
+        {
+          "word": "lesson",
+          "start": 31.838,
+          "end": 32.159,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 32.219,
+          "end": 32.339,
+          "score": 0.765,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.36,
+      "end": 34.446,
+      "text": "the ruins: civilizations feel",
+      "words": [
+        {
+          "word": "the",
+          "start": 32.36,
+          "end": 32.46,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "ruins:",
+          "start": 32.48,
+          "end": 32.901,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "civilizations",
+          "start": 33.363,
+          "end": 34.145,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "feel",
+          "start": 34.246,
+          "end": 34.446,
+          "score": 0.895,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.506,
+      "end": 35.73,
+      "text": "eternal right up until",
+      "words": [
+        {
+          "word": "eternal",
+          "start": 34.506,
+          "end": 34.888,
+          "score": 0.8,
+          "emphasis": false
+        },
+        {
+          "word": "right",
+          "start": 35.028,
+          "end": 35.269,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "up",
+          "start": 35.349,
+          "end": 35.429,
+          "score": 0.821,
+          "emphasis": false
+        },
+        {
+          "word": "until",
+          "start": 35.49,
+          "end": 35.73,
+          "score": 0.73,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.771,
+      "end": 37.075,
+      "text": "they are not. What",
+      "words": [
+        {
+          "word": "they",
+          "start": 35.771,
+          "end": 35.911,
+          "score": 0.686,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 35.951,
+          "end": 36.031,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "not.",
+          "start": 36.092,
+          "end": 36.332,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "What",
+          "start": 36.914,
+          "end": 37.075,
+          "score": 0.804,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.135,
+      "end": 38.299,
+      "text": "survives is what gets",
+      "words": [
+        {
+          "word": "survives",
+          "start": 37.135,
+          "end": 37.677,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 37.797,
+          "end": 37.857,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "what",
+          "start": 37.918,
+          "end": 38.038,
+          "score": 0.857,
+          "emphasis": false
+        },
+        {
+          "word": "gets",
+          "start": 38.098,
+          "end": 38.299,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.359,
+      "end": 39.924,
+      "text": "built well. Build well.",
+      "words": [
+        {
+          "word": "built",
+          "start": 38.359,
+          "end": 38.58,
+          "score": 0.652,
+          "emphasis": false
+        },
+        {
+          "word": "well.",
+          "start": 38.62,
+          "end": 38.861,
+          "score": 0.921,
+          "emphasis": false
+        },
+        {
+          "word": "Build",
+          "start": 39.282,
+          "end": 39.523,
+          "score": 0.688,
+          "emphasis": false
+        },
+        {
+          "word": "well.",
+          "start": 39.563,
+          "end": 39.924,
+          "score": 0.902,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 100,
+    "captionCount": 25,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 648144,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:35:15.884Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t09",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t09",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/rk-v10-t09.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/rk-v10-t09-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/rk-v10-t09.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t09/rk-v10-t09-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 26293032,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.8,
+      "frozenPct": 2,
+      "maxStaticRunSec": 1.17,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
