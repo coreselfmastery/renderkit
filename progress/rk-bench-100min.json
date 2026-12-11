@@ -1,10 +1,15 @@
 {
   "id": "rk-bench-100min",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T18:47:02.835Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T18:47:10.288Z",
   "note": "publishing stitched release",
   "etaSec": 16,
   "seconds": 504,
-  "runId": "48844505025"
+  "runId": "48844505025",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
 }
