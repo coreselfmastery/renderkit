@@ -2,7 +2,7 @@
   "id": "gw-r05-volcker-03",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T13:18:25.702Z",
+  "updatedAt": "2026-12-11T13:23:44.667Z",
   "note": "preflight: page errors — SyntaxError: Unexpected token ')'",
   "etaSec": 0,
   "seconds": 36
