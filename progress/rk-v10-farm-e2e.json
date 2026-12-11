@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-farm-e2e",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T08:48:45.251Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 53,
-  "seconds": 389
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T08:49:09.053Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 46,
+  "seconds": 413
 }
