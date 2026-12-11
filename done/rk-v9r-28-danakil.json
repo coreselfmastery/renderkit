@@ -1,0 +1,1155 @@
+{
+  "id": "rk-v9r-28-danakil",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 18/20 — ALIEN EARTH · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "ALIEN EARTH"
+    }
+  },
+  "duration": 16,
+  "seed": 928,
+  "background": "#0a0c04",
+  "script": "The Danakil Depression in Ethiopia is the hottest inhabited place on Earth. Neon yellow acid pools, salt plains that stretch to the horizon, and a lake of open lava. Scientists come here to study how life might survive on other planets. Earth hides alien worlds in its own basement.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "danakil depression sulfur springs with neon yellow and green acid pools, otherworldly landscape, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 380
+      },
+      {
+        "id": "broll2",
+        "prompt": "salt and mineral terraces in the ethiopian desert glowing in strange colors, alien landscape photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 381
+      },
+      {
+        "id": "broll3",
+        "prompt": "an open lava lake glowing red at night inside a volcanic crater, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 382
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "EARTH HIDES AN ALIEN WORLD",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "ALIEN"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#84cc16",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "DALLOL · HOTTEST PLACE ON EARTH",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#84cc16",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "LIFE HERE · MEANS LIFE ANYWHERE",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/kokoro-kokoro-am-puck-the-danakil-depression-in-ethiopi-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "am_puck",
+        "__script": "The Danakil Depression in Ethiopia is the hottest inhabited place on Earth. Neon yellow acid pools, salt plains that stretch to the horizon, and a lake of open lava. Scientists come here to study how life might survive on other planets. Earth hides alien worlds in its own basement.",
+        "__speechLang": "en",
+        "__duration": 18.167
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-28-danakil/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#84cc16"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-28-danakil.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/danakil%20depression%20sulfur%20springs%20with%20neon%20yellow%20and%20green%20acid%20pools%2C%20otherworldly%20landscape%2C%20vertical%20composition?width=1080&height=1920&seed=380&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/salt%20and%20mineral%20terraces%20in%20the%20ethiopian%20desert%20glowing%20in%20strange%20colors%2C%20alien%20landscape%20photography?width=1080&height=1920&seed=381&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/an%20open%20lava%20lake%20glowing%20red%20at%20night%20inside%20a%20volcanic%20crater%2C%20cinematic?width=1080&height=1920&seed=382&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "The",
+      "start": 0.5,
+      "end": 0.66,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "Danakil",
+      "start": 0.701,
+      "end": 1.222,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "Depression",
+      "start": 1.262,
+      "end": 1.703,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.783,
+      "end": 1.843,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "Ethiopia",
+      "start": 1.944,
+      "end": 2.605,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.645,
+      "end": 2.806,
+      "score": 0.536,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.866,
+      "end": 2.966,
+      "score": 0.765,
+      "emphasis": false
+    },
+    {
+      "word": "hottest",
+      "start": 3.046,
+      "end": 3.488,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "inhabited",
+      "start": 3.568,
+      "end": 4.089,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 4.149,
+      "end": 4.43,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 4.57,
+      "end": 4.61,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "Earth.",
+      "start": 4.651,
+      "end": 4.951,
+      "score": 0.732,
+      "emphasis": false
+    },
+    {
+      "word": "Neon",
+      "start": 5.453,
+      "end": 5.854,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "yellow",
+      "start": 5.914,
+      "end": 6.235,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "acid",
+      "start": 6.415,
+      "end": 6.696,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "pools,",
+      "start": 6.736,
+      "end": 7.097,
+      "score": 0.921,
+      "emphasis": false
+    },
+    {
+      "word": "salt",
+      "start": 7.357,
+      "end": 7.638,
+      "score": 0.769,
+      "emphasis": false
+    },
+    {
+      "word": "plains",
+      "start": 7.698,
+      "end": 8.079,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 8.159,
+      "end": 8.32,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "stretch",
+      "start": 8.4,
+      "end": 8.721,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 8.761,
+      "end": 8.801,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.861,
+      "end": 8.921,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "horizon,",
+      "start": 8.961,
+      "end": 9.503,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 9.683,
+      "end": 9.763,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 9.804,
+      "end": 9.844,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "lake",
+      "start": 9.884,
+      "end": 10.124,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 10.205,
+      "end": 10.245,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "open",
+      "start": 10.265,
+      "end": 10.726,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "lava.",
+      "start": 10.766,
+      "end": 11.187,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "Scientists",
+      "start": 11.167,
+      "end": 12.092,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "come",
+      "start": 12.172,
+      "end": 12.333,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "here",
+      "start": 12.373,
+      "end": 12.534,
+      "score": 0.62,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 12.595,
+      "end": 12.655,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "study",
+      "start": 12.695,
+      "end": 12.997,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 13.057,
+      "end": 13.178,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "life",
+      "start": 13.238,
+      "end": 13.58,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "might",
+      "start": 13.66,
+      "end": 13.861,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "survive",
+      "start": 13.922,
+      "end": 14.384,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 14.465,
+      "end": 14.525,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "other",
+      "start": 14.565,
+      "end": 14.726,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "planets.",
+      "start": 14.766,
+      "end": 15.188,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 16.234,
+      "end": 16.395,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "hides",
+      "start": 16.435,
+      "end": 16.696,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "alien",
+      "start": 16.737,
+      "end": 17.139,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "worlds",
+      "start": 17.179,
+      "end": 17.481,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 17.541,
+      "end": 17.581,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 17.642,
+      "end": 17.722,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "own",
+      "start": 17.782,
+      "end": 17.903,
+      "score": 0.759,
+      "emphasis": false
+    },
+    {
+      "word": "basement.",
+      "start": 17.963,
+      "end": 18.687,
+      "score": 0.904,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.843,
+      "text": "The Danakil Depression in",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.5,
+          "end": 0.66,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "Danakil",
+          "start": 0.701,
+          "end": 1.222,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "Depression",
+          "start": 1.262,
+          "end": 1.703,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 1.783,
+          "end": 1.843,
+          "score": 0.987,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.944,
+      "end": 3.488,
+      "text": "Ethiopia is the hottest",
+      "words": [
+        {
+          "word": "Ethiopia",
+          "start": 1.944,
+          "end": 2.605,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 2.645,
+          "end": 2.806,
+          "score": 0.536,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 2.866,
+          "end": 2.966,
+          "score": 0.765,
+          "emphasis": false
+        },
+        {
+          "word": "hottest",
+          "start": 3.046,
+          "end": 3.488,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.568,
+      "end": 4.951,
+      "text": "inhabited place on Earth.",
+      "words": [
+        {
+          "word": "inhabited",
+          "start": 3.568,
+          "end": 4.089,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "place",
+          "start": 4.149,
+          "end": 4.43,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 4.57,
+          "end": 4.61,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "Earth.",
+          "start": 4.651,
+          "end": 4.951,
+          "score": 0.732,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.453,
+      "end": 7.097,
+      "text": "Neon yellow acid pools,",
+      "words": [
+        {
+          "word": "Neon",
+          "start": 5.453,
+          "end": 5.854,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "yellow",
+          "start": 5.914,
+          "end": 6.235,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "acid",
+          "start": 6.415,
+          "end": 6.696,
+          "score": 0.927,
+          "emphasis": false
+        },
+        {
+          "word": "pools,",
+          "start": 6.736,
+          "end": 7.097,
+          "score": 0.921,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.357,
+      "end": 8.721,
+      "text": "salt plains that stretch",
+      "words": [
+        {
+          "word": "salt",
+          "start": 7.357,
+          "end": 7.638,
+          "score": 0.769,
+          "emphasis": false
+        },
+        {
+          "word": "plains",
+          "start": 7.698,
+          "end": 8.079,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 8.159,
+          "end": 8.32,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "stretch",
+          "start": 8.4,
+          "end": 8.721,
+          "score": 0.909,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.761,
+      "end": 9.763,
+      "text": "to the horizon, and",
+      "words": [
+        {
+          "word": "to",
+          "start": 8.761,
+          "end": 8.801,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.861,
+          "end": 8.921,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "horizon,",
+          "start": 8.961,
+          "end": 9.503,
+          "score": 0.908,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 9.683,
+          "end": 9.763,
+          "score": 0.873,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.804,
+      "end": 10.726,
+      "text": "a lake of open",
+      "words": [
+        {
+          "word": "a",
+          "start": 9.804,
+          "end": 9.844,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "lake",
+          "start": 9.884,
+          "end": 10.124,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 10.205,
+          "end": 10.245,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "open",
+          "start": 10.265,
+          "end": 10.726,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.766,
+      "end": 12.534,
+      "text": "lava. Scientists come here",
+      "words": [
+        {
+          "word": "lava.",
+          "start": 10.766,
+          "end": 11.187,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "Scientists",
+          "start": 11.167,
+          "end": 12.092,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "come",
+          "start": 12.172,
+          "end": 12.333,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "here",
+          "start": 12.373,
+          "end": 12.534,
+          "score": 0.62,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.595,
+      "end": 13.58,
+      "text": "to study how life",
+      "words": [
+        {
+          "word": "to",
+          "start": 12.595,
+          "end": 12.655,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "study",
+          "start": 12.695,
+          "end": 12.997,
+          "score": 0.906,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 13.057,
+          "end": 13.178,
+          "score": 0.819,
+          "emphasis": false
+        },
+        {
+          "word": "life",
+          "start": 13.238,
+          "end": 13.58,
+          "score": 0.953,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.66,
+      "end": 14.726,
+      "text": "might survive on other",
+      "words": [
+        {
+          "word": "might",
+          "start": 13.66,
+          "end": 13.861,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "survive",
+          "start": 13.922,
+          "end": 14.384,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 14.465,
+          "end": 14.525,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "other",
+          "start": 14.565,
+          "end": 14.726,
+          "score": 0.807,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.766,
+      "end": 17.139,
+      "text": "planets. Earth hides alien",
+      "words": [
+        {
+          "word": "planets.",
+          "start": 14.766,
+          "end": 15.188,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 16.234,
+          "end": 16.395,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "hides",
+          "start": 16.435,
+          "end": 16.696,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "alien",
+          "start": 16.737,
+          "end": 17.139,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.179,
+      "end": 17.903,
+      "text": "worlds in its own",
+      "words": [
+        {
+          "word": "worlds",
+          "start": 17.179,
+          "end": 17.481,
+          "score": 0.82,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 17.541,
+          "end": 17.581,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 17.642,
+          "end": 17.722,
+          "score": 0.955,
+          "emphasis": false
+        },
+        {
+          "word": "own",
+          "start": 17.782,
+          "end": 17.903,
+          "score": 0.759,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.963,
+      "end": 18.687,
+      "text": "basement.",
+      "words": [
+        {
+          "word": "basement.",
+          "start": 17.963,
+          "end": 18.687,
+          "score": 0.904,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 49,
+    "captionCount": 13,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 384076,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:45:26.651Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-28-danakil",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-28-danakil",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 8256213,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.5,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.6,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
