@@ -42,7 +42,7 @@ const IMAGE_MODELS = {
     license: 'CreativeML Open RAIL++-M',
     commercial: true,
     params: '3.5B UNet',
-    vram: '~7 GB fp16 (T4 proven)',
+    vram: '~7 GB fp16 · 16 GB T4 proven',
     defaultSteps: 35,
     defaultGuidance: 6.5,
     minArea: 512 * 512,
@@ -147,7 +147,10 @@ function getModel(modality, id) {
 }
 
 /** Default model ids per modality (used when a task omits `model`). */
-const DEFAULT_MODEL = { image: 'zimage-turbo', sfx: 'mmaudio', bgm: 'acestep', voice: 'zonos3' };
+// v10: SDXL is the farm image default — verified T4-stable at 14.6GB with vae
+// tiling (the 6B Z-Image DiT needs 16-20GB for full-size inference; it stays
+// available as an explicit opt-in where it runs capped-canvas + offload).
+const DEFAULT_MODEL = { image: 'sdxl', sfx: 'mmaudio', bgm: 'acestep', voice: 'zonos3' };
 
 /** Farm behavior when the Kaggle GPU farm is unavailable (no creds / failure). */
 const FALLBACKS = {
