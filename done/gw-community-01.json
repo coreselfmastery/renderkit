@@ -1,0 +1,44 @@
+{
+  "id": "gw-community-01",
+  "createdAt": "2026-12-11T10:54:11.037Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 0.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger community post — poll",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-community-01.json",
+  "htmlOmitted": true,
+  "htmlBytes": 4072,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T10:56:02.475Z",
+  "runId": 48768064506,
+  "release": {
+    "tag": "rk-gw-community-01",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-community-01",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01/gw-community-01.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01/gw-community-01.png"
+  ]
+}
