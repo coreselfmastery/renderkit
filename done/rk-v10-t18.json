@@ -1,0 +1,2428 @@
+{
+  "id": "rk-v10-t18",
+  "notes": "v10 batch · MEMORY palace in 60s (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 24,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "MEMORY palace in 60s"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 270,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 271,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 272,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 273,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 274,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "memory techniques, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 275,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "MEMORY palace in 60s",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MEMORY"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/kokoro-kokoro-af-heart-you-already-have-a-photographic--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "You already have a photographic memory. The camera just needs a place to hang the photos, and that place is a memory palace. Pick a route you know cold, like your home. Walk it in order: door, hall, kitchen, fridge. Now place images you want to remember along the route, and make them absurd: a giant banana guarding your door, a cow cooking in the kitchen. Absurd is not decoration. Absurd is the sticky glue. Recall later by simply walking the route again. This is how memory champions memorize decks of cards and how ancient orators delivered hours of speeches without notes. Your brain remembers places and pictures far better than words. So stop storing lists. Start storing scenes.",
+        "__speechLang": "en",
+        "__duration": 42.883
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/kokoro-kokoro-af-heart-you-already-have-a-photographic--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "You already have a photographic memory. The camera just needs a place to hang the photos, and that place is a memory palace. Pick a route you know cold, like your home. Walk it in order: door, hall, kitchen, fridge. Now place images you want to remember along the route, and make them absurd: a giant banana guarding your door, a cow cooking in the kitchen. Absurd is not decoration. Absurd is the sticky glue. Recall later by simply walking the route again. This is how memory champions memorize decks of cards and how ancient orators delivered hours of speeches without notes. Your brain remembers places and pictures far better than words. So stop storing lists. Start storing scenes.",
+        "__speechLang": "en",
+        "__duration": 42.883
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t18/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t18.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "You",
+      "start": 0.2,
+      "end": 0.36,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "already",
+      "start": 0.421,
+      "end": 0.681,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 0.722,
+      "end": 0.882,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 0.922,
+      "end": 0.962,
+      "score": 0.019,
+      "emphasis": false
+    },
+    {
+      "word": "photographic",
+      "start": 1.022,
+      "end": 1.644,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "memory.",
+      "start": 1.724,
+      "end": 2.085,
+      "score": 0.957,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 2.627,
+      "end": 2.727,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "camera",
+      "start": 2.747,
+      "end": 3.108,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 3.149,
+      "end": 3.329,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "needs",
+      "start": 3.369,
+      "end": 3.55,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 3.61,
+      "end": 3.65,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 3.67,
+      "end": 3.931,
+      "score": 0.637,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 3.991,
+      "end": 4.051,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "hang",
+      "start": 4.111,
+      "end": 4.292,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.312,
+      "end": 4.392,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "photos,",
+      "start": 4.432,
+      "end": 4.914,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 5.154,
+      "end": 5.235,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 5.275,
+      "end": 5.435,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "place",
+      "start": 5.495,
+      "end": 5.776,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 5.796,
+      "end": 5.957,
+      "score": 0.592,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 6.017,
+      "end": 6.057,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "memory",
+      "start": 6.117,
+      "end": 6.458,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "palace.",
+      "start": 6.498,
+      "end": 6.879,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "Pick",
+      "start": 7.461,
+      "end": 7.601,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 7.642,
+      "end": 7.682,
+      "score": 0.631,
+      "emphasis": false
+    },
+    {
+      "word": "route",
+      "start": 7.702,
+      "end": 7.882,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 7.922,
+      "end": 8.023,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "know",
+      "start": 8.063,
+      "end": 8.183,
+      "score": 0.709,
+      "emphasis": false
+    },
+    {
+      "word": "cold,",
+      "start": 8.303,
+      "end": 8.664,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 8.725,
+      "end": 8.845,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 8.865,
+      "end": 9.005,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "home.",
+      "start": 9.026,
+      "end": 9.246,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "Walk",
+      "start": 9.848,
+      "end": 10.028,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 10.069,
+      "end": 10.109,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 10.149,
+      "end": 10.189,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "order:",
+      "start": 10.269,
+      "end": 10.51,
+      "score": 0.907,
+      "emphasis": false
+    },
+    {
+      "word": "door,",
+      "start": 10.891,
+      "end": 11.192,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "hall,",
+      "start": 11.432,
+      "end": 11.733,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "kitchen,",
+      "start": 11.974,
+      "end": 12.355,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "fridge.",
+      "start": 12.536,
+      "end": 13.699,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "Now",
+      "start": 13.679,
+      "end": 13.739,
+      "score": 0,
+      "emphasis": true
+    },
+    {
+      "word": "place",
+      "start": 13.759,
+      "end": 13.86,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "images",
+      "start": 13.88,
+      "end": 14.161,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 14.201,
+      "end": 14.321,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "want",
+      "start": 14.361,
+      "end": 14.502,
+      "score": 0.691,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 14.522,
+      "end": 14.602,
+      "score": 0.502,
+      "emphasis": false
+    },
+    {
+      "word": "remember",
+      "start": 14.642,
+      "end": 15.064,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "along",
+      "start": 15.144,
+      "end": 15.365,
+      "score": 0.973,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 15.405,
+      "end": 15.485,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "route,",
+      "start": 15.526,
+      "end": 15.807,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 16.007,
+      "end": 16.088,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "make",
+      "start": 16.148,
+      "end": 16.308,
+      "score": 0.631,
+      "emphasis": false
+    },
+    {
+      "word": "them",
+      "start": 16.348,
+      "end": 16.489,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "absurd:",
+      "start": 16.589,
+      "end": 17.051,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 17.071,
+      "end": 17.111,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "giant",
+      "start": 17.733,
+      "end": 18.075,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "banana",
+      "start": 18.115,
+      "end": 18.576,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "guarding",
+      "start": 18.596,
+      "end": 18.978,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 19.018,
+      "end": 19.118,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "door,",
+      "start": 19.138,
+      "end": 19.359,
+      "score": 0.894,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 19.74,
+      "end": 19.78,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "cow",
+      "start": 19.841,
+      "end": 20.182,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "cooking",
+      "start": 20.302,
+      "end": 20.624,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 20.684,
+      "end": 20.724,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 20.764,
+      "end": 20.844,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "kitchen.",
+      "start": 20.884,
+      "end": 21.246,
+      "score": 0.928,
+      "emphasis": false
+    },
+    {
+      "word": "Absurd",
+      "start": 21.286,
+      "end": 22.47,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 22.49,
+      "end": 22.651,
+      "score": 0.642,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 22.731,
+      "end": 22.932,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "decoration.",
+      "start": 22.992,
+      "end": 23.614,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "Absurd",
+      "start": 23.654,
+      "end": 24.698,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 24.718,
+      "end": 24.879,
+      "score": 0.556,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.939,
+      "end": 24.999,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "sticky",
+      "start": 25.039,
+      "end": 25.32,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "glue.",
+      "start": 25.36,
+      "end": 25.862,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "Recall",
+      "start": 25.842,
+      "end": 26.484,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "later",
+      "start": 26.524,
+      "end": 26.825,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 26.905,
+      "end": 27.025,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "simply",
+      "start": 27.106,
+      "end": 27.386,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "walking",
+      "start": 27.447,
+      "end": 27.727,
+      "score": 0.919,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 27.768,
+      "end": 27.828,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "route",
+      "start": 27.868,
+      "end": 28.088,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "again.",
+      "start": 28.129,
+      "end": 28.349,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "This",
+      "start": 28.389,
+      "end": 28.871,
+      "score": 0.905,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 28.971,
+      "end": 29.031,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 29.091,
+      "end": 29.212,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "memory",
+      "start": 29.332,
+      "end": 29.673,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "champions",
+      "start": 29.753,
+      "end": 30.295,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "memorize",
+      "start": 30.415,
+      "end": 30.957,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "decks",
+      "start": 31.037,
+      "end": 31.258,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 31.318,
+      "end": 31.358,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "cards",
+      "start": 31.418,
+      "end": 31.779,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 32.16,
+      "end": 32.24,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "how",
+      "start": 32.301,
+      "end": 32.421,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "ancient",
+      "start": 32.601,
+      "end": 32.902,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "orators",
+      "start": 33.043,
+      "end": 33.404,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "delivered",
+      "start": 33.444,
+      "end": 33.785,
+      "score": 0.656,
+      "emphasis": false
+    },
+    {
+      "word": "hours",
+      "start": 33.845,
+      "end": 34.186,
+      "score": 0.769,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 34.246,
+      "end": 34.286,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "speeches",
+      "start": 34.346,
+      "end": 34.768,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "without",
+      "start": 34.848,
+      "end": 35.129,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "notes.",
+      "start": 35.209,
+      "end": 36.332,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "Your",
+      "start": 36.312,
+      "end": 36.433,
+      "score": 0.082,
+      "emphasis": false
+    },
+    {
+      "word": "brain",
+      "start": 36.453,
+      "end": 36.553,
+      "score": 0.2,
+      "emphasis": false
+    },
+    {
+      "word": "remembers",
+      "start": 36.633,
+      "end": 36.995,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "places",
+      "start": 37.075,
+      "end": 37.518,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 37.558,
+      "end": 37.698,
+      "score": 0.706,
+      "emphasis": false
+    },
+    {
+      "word": "pictures",
+      "start": 37.759,
+      "end": 38.221,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "far",
+      "start": 38.241,
+      "end": 38.602,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "better",
+      "start": 38.663,
+      "end": 38.884,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 38.924,
+      "end": 39.024,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "words.",
+      "start": 39.065,
+      "end": 39.989,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "So",
+      "start": 40.009,
+      "end": 40.129,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "stop",
+      "start": 40.19,
+      "end": 40.471,
+      "score": 0.96,
+      "emphasis": true
+    },
+    {
+      "word": "storing",
+      "start": 40.511,
+      "end": 40.873,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "lists.",
+      "start": 40.913,
+      "end": 41.235,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "Start",
+      "start": 41.857,
+      "end": 42.119,
+      "score": 0.925,
+      "emphasis": false
+    },
+    {
+      "word": "storing",
+      "start": 42.159,
+      "end": 42.52,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "scenes.",
+      "start": 42.581,
+      "end": 43.103,
+      "score": 0.808,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 0.962,
+      "text": "You already have a",
+      "words": [
+        {
+          "word": "You",
+          "start": 0.2,
+          "end": 0.36,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "already",
+          "start": 0.421,
+          "end": 0.681,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 0.722,
+          "end": 0.882,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 0.922,
+          "end": 0.962,
+          "score": 0.019,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.022,
+      "end": 3.108,
+      "text": "photographic memory. The camera",
+      "words": [
+        {
+          "word": "photographic",
+          "start": 1.022,
+          "end": 1.644,
+          "score": 0.855,
+          "emphasis": false
+        },
+        {
+          "word": "memory.",
+          "start": 1.724,
+          "end": 2.085,
+          "score": 0.957,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 2.627,
+          "end": 2.727,
+          "score": 0.716,
+          "emphasis": false
+        },
+        {
+          "word": "camera",
+          "start": 2.747,
+          "end": 3.108,
+          "score": 0.846,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.149,
+      "end": 3.931,
+      "text": "just needs a place",
+      "words": [
+        {
+          "word": "just",
+          "start": 3.149,
+          "end": 3.329,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "needs",
+          "start": 3.369,
+          "end": 3.55,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 3.61,
+          "end": 3.65,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "place",
+          "start": 3.67,
+          "end": 3.931,
+          "score": 0.637,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.991,
+      "end": 4.914,
+      "text": "to hang the photos,",
+      "words": [
+        {
+          "word": "to",
+          "start": 3.991,
+          "end": 4.051,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "hang",
+          "start": 4.111,
+          "end": 4.292,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.312,
+          "end": 4.392,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "photos,",
+          "start": 4.432,
+          "end": 4.914,
+          "score": 0.87,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.154,
+      "end": 5.957,
+      "text": "and that place is",
+      "words": [
+        {
+          "word": "and",
+          "start": 5.154,
+          "end": 5.235,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 5.275,
+          "end": 5.435,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "place",
+          "start": 5.495,
+          "end": 5.776,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 5.796,
+          "end": 5.957,
+          "score": 0.592,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.017,
+      "end": 7.601,
+      "text": "a memory palace. Pick",
+      "words": [
+        {
+          "word": "a",
+          "start": 6.017,
+          "end": 6.057,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "memory",
+          "start": 6.117,
+          "end": 6.458,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "palace.",
+          "start": 6.498,
+          "end": 6.879,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "Pick",
+          "start": 7.461,
+          "end": 7.601,
+          "score": 0.919,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.642,
+      "end": 8.183,
+      "text": "a route you know",
+      "words": [
+        {
+          "word": "a",
+          "start": 7.642,
+          "end": 7.682,
+          "score": 0.631,
+          "emphasis": false
+        },
+        {
+          "word": "route",
+          "start": 7.702,
+          "end": 7.882,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 7.922,
+          "end": 8.023,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "know",
+          "start": 8.063,
+          "end": 8.183,
+          "score": 0.709,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.303,
+      "end": 9.246,
+      "text": "cold, like your home.",
+      "words": [
+        {
+          "word": "cold,",
+          "start": 8.303,
+          "end": 8.664,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "like",
+          "start": 8.725,
+          "end": 8.845,
+          "score": 0.907,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 8.865,
+          "end": 9.005,
+          "score": 0.917,
+          "emphasis": false
+        },
+        {
+          "word": "home.",
+          "start": 9.026,
+          "end": 9.246,
+          "score": 0.836,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.848,
+      "end": 10.51,
+      "text": "Walk it in order:",
+      "words": [
+        {
+          "word": "Walk",
+          "start": 9.848,
+          "end": 10.028,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 10.069,
+          "end": 10.109,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 10.149,
+          "end": 10.189,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "order:",
+          "start": 10.269,
+          "end": 10.51,
+          "score": 0.907,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.891,
+      "end": 13.699,
+      "text": "door, hall, kitchen, fridge.",
+      "words": [
+        {
+          "word": "door,",
+          "start": 10.891,
+          "end": 11.192,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "hall,",
+          "start": 11.432,
+          "end": 11.733,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "kitchen,",
+          "start": 11.974,
+          "end": 12.355,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "fridge.",
+          "start": 12.536,
+          "end": 13.699,
+          "score": 0.75,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.679,
+      "end": 14.321,
+      "text": "Now place images you",
+      "words": [
+        {
+          "word": "Now",
+          "start": 13.679,
+          "end": 13.739,
+          "score": 0,
+          "emphasis": true
+        },
+        {
+          "word": "place",
+          "start": 13.759,
+          "end": 13.86,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "images",
+          "start": 13.88,
+          "end": 14.161,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 14.201,
+          "end": 14.321,
+          "score": 0.859,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.361,
+      "end": 15.365,
+      "text": "want to remember along",
+      "words": [
+        {
+          "word": "want",
+          "start": 14.361,
+          "end": 14.502,
+          "score": 0.691,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 14.522,
+          "end": 14.602,
+          "score": 0.502,
+          "emphasis": false
+        },
+        {
+          "word": "remember",
+          "start": 14.642,
+          "end": 15.064,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "along",
+          "start": 15.144,
+          "end": 15.365,
+          "score": 0.973,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.405,
+      "end": 16.308,
+      "text": "the route, and make",
+      "words": [
+        {
+          "word": "the",
+          "start": 15.405,
+          "end": 15.485,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "route,",
+          "start": 15.526,
+          "end": 15.807,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 16.007,
+          "end": 16.088,
+          "score": 0.811,
+          "emphasis": false
+        },
+        {
+          "word": "make",
+          "start": 16.148,
+          "end": 16.308,
+          "score": 0.631,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.348,
+      "end": 18.075,
+      "text": "them absurd: a giant",
+      "words": [
+        {
+          "word": "them",
+          "start": 16.348,
+          "end": 16.489,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "absurd:",
+          "start": 16.589,
+          "end": 17.051,
+          "score": 0.82,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 17.071,
+          "end": 17.111,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "giant",
+          "start": 17.733,
+          "end": 18.075,
+          "score": 0.897,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.115,
+      "end": 19.359,
+      "text": "banana guarding your door,",
+      "words": [
+        {
+          "word": "banana",
+          "start": 18.115,
+          "end": 18.576,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "guarding",
+          "start": 18.596,
+          "end": 18.978,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 19.018,
+          "end": 19.118,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "door,",
+          "start": 19.138,
+          "end": 19.359,
+          "score": 0.894,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.74,
+      "end": 20.724,
+      "text": "a cow cooking in",
+      "words": [
+        {
+          "word": "a",
+          "start": 19.74,
+          "end": 19.78,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "cow",
+          "start": 19.841,
+          "end": 20.182,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "cooking",
+          "start": 20.302,
+          "end": 20.624,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 20.684,
+          "end": 20.724,
+          "score": 0.938,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.764,
+      "end": 22.651,
+      "text": "the kitchen. Absurd is",
+      "words": [
+        {
+          "word": "the",
+          "start": 20.764,
+          "end": 20.844,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "kitchen.",
+          "start": 20.884,
+          "end": 21.246,
+          "score": 0.928,
+          "emphasis": false
+        },
+        {
+          "word": "Absurd",
+          "start": 21.286,
+          "end": 22.47,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 22.49,
+          "end": 22.651,
+          "score": 0.642,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.731,
+      "end": 24.879,
+      "text": "not decoration. Absurd is",
+      "words": [
+        {
+          "word": "not",
+          "start": 22.731,
+          "end": 22.932,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "decoration.",
+          "start": 22.992,
+          "end": 23.614,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "Absurd",
+          "start": 23.654,
+          "end": 24.698,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 24.718,
+          "end": 24.879,
+          "score": 0.556,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.939,
+      "end": 26.484,
+      "text": "the sticky glue. Recall",
+      "words": [
+        {
+          "word": "the",
+          "start": 24.939,
+          "end": 24.999,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "sticky",
+          "start": 25.039,
+          "end": 25.32,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "glue.",
+          "start": 25.36,
+          "end": 25.862,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "Recall",
+          "start": 25.842,
+          "end": 26.484,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.524,
+      "end": 27.727,
+      "text": "later by simply walking",
+      "words": [
+        {
+          "word": "later",
+          "start": 26.524,
+          "end": 26.825,
+          "score": 0.897,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 26.905,
+          "end": 27.025,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "simply",
+          "start": 27.106,
+          "end": 27.386,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "walking",
+          "start": 27.447,
+          "end": 27.727,
+          "score": 0.919,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.768,
+      "end": 28.871,
+      "text": "the route again. This",
+      "words": [
+        {
+          "word": "the",
+          "start": 27.768,
+          "end": 27.828,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "route",
+          "start": 27.868,
+          "end": 28.088,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "again.",
+          "start": 28.129,
+          "end": 28.349,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "This",
+          "start": 28.389,
+          "end": 28.871,
+          "score": 0.905,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.971,
+      "end": 30.295,
+      "text": "is how memory champions",
+      "words": [
+        {
+          "word": "is",
+          "start": 28.971,
+          "end": 29.031,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 29.091,
+          "end": 29.212,
+          "score": 0.987,
+          "emphasis": false
+        },
+        {
+          "word": "memory",
+          "start": 29.332,
+          "end": 29.673,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "champions",
+          "start": 29.753,
+          "end": 30.295,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.415,
+      "end": 31.779,
+      "text": "memorize decks of cards",
+      "words": [
+        {
+          "word": "memorize",
+          "start": 30.415,
+          "end": 30.957,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "decks",
+          "start": 31.037,
+          "end": 31.258,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 31.318,
+          "end": 31.358,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "cards",
+          "start": 31.418,
+          "end": 31.779,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.16,
+      "end": 33.404,
+      "text": "and how ancient orators",
+      "words": [
+        {
+          "word": "and",
+          "start": 32.16,
+          "end": 32.24,
+          "score": 0.841,
+          "emphasis": false
+        },
+        {
+          "word": "how",
+          "start": 32.301,
+          "end": 32.421,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "ancient",
+          "start": 32.601,
+          "end": 32.902,
+          "score": 0.811,
+          "emphasis": false
+        },
+        {
+          "word": "orators",
+          "start": 33.043,
+          "end": 33.404,
+          "score": 0.776,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.444,
+      "end": 34.768,
+      "text": "delivered hours of speeches",
+      "words": [
+        {
+          "word": "delivered",
+          "start": 33.444,
+          "end": 33.785,
+          "score": 0.656,
+          "emphasis": false
+        },
+        {
+          "word": "hours",
+          "start": 33.845,
+          "end": 34.186,
+          "score": 0.769,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 34.246,
+          "end": 34.286,
+          "score": 0.992,
+          "emphasis": false
+        },
+        {
+          "word": "speeches",
+          "start": 34.346,
+          "end": 34.768,
+          "score": 0.824,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.848,
+      "end": 36.553,
+      "text": "without notes. Your brain",
+      "words": [
+        {
+          "word": "without",
+          "start": 34.848,
+          "end": 35.129,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "notes.",
+          "start": 35.209,
+          "end": 36.332,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "Your",
+          "start": 36.312,
+          "end": 36.433,
+          "score": 0.082,
+          "emphasis": false
+        },
+        {
+          "word": "brain",
+          "start": 36.453,
+          "end": 36.553,
+          "score": 0.2,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.633,
+      "end": 38.221,
+      "text": "remembers places and pictures",
+      "words": [
+        {
+          "word": "remembers",
+          "start": 36.633,
+          "end": 36.995,
+          "score": 0.943,
+          "emphasis": false
+        },
+        {
+          "word": "places",
+          "start": 37.075,
+          "end": 37.518,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 37.558,
+          "end": 37.698,
+          "score": 0.706,
+          "emphasis": false
+        },
+        {
+          "word": "pictures",
+          "start": 37.759,
+          "end": 38.221,
+          "score": 0.842,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.241,
+      "end": 39.989,
+      "text": "far better than words.",
+      "words": [
+        {
+          "word": "far",
+          "start": 38.241,
+          "end": 38.602,
+          "score": 0.808,
+          "emphasis": false
+        },
+        {
+          "word": "better",
+          "start": 38.663,
+          "end": 38.884,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 38.924,
+          "end": 39.024,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "words.",
+          "start": 39.065,
+          "end": 39.989,
+          "score": 0.89,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 40.009,
+      "end": 41.235,
+      "text": "So stop storing lists.",
+      "words": [
+        {
+          "word": "So",
+          "start": 40.009,
+          "end": 40.129,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "stop",
+          "start": 40.19,
+          "end": 40.471,
+          "score": 0.96,
+          "emphasis": true
+        },
+        {
+          "word": "storing",
+          "start": 40.511,
+          "end": 40.873,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "lists.",
+          "start": 40.913,
+          "end": 41.235,
+          "score": 0.997,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 41.857,
+      "end": 43.103,
+      "text": "Start storing scenes.",
+      "words": [
+        {
+          "word": "Start",
+          "start": 41.857,
+          "end": 42.119,
+          "score": 0.925,
+          "emphasis": false
+        },
+        {
+          "word": "storing",
+          "start": 42.159,
+          "end": 42.52,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "scenes.",
+          "start": 42.581,
+          "end": 43.103,
+          "score": 0.808,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 119,
+    "captionCount": 30,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 436136,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:30:14.188Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t18",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t18",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/rk-v10-t18.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/rk-v10-t18-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/rk-v10-t18.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t18/rk-v10-t18-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 23520504,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.3,
+      "frozenPct": 1.7,
+      "maxStaticRunSec": 1.03,
+      "blackPct": 0.2,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
