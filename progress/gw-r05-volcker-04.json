@@ -1,11 +1,11 @@
 {
   "id": "gw-r05-volcker-04",
   "stage": "capture",
-  "percent": 50,
-  "updatedAt": "2026-12-11T11:54:07.196Z",
-  "framesDone": 666,
+  "percent": 70,
+  "updatedAt": "2026-12-11T11:55:24.731Z",
+  "framesDone": 1052,
   "framesTotal": 1350,
-  "minutesRendered": 0.49,
-  "etaSec": 170,
-  "seconds": 170
+  "minutesRendered": 0.78,
+  "etaSec": 106,
+  "seconds": 248
 }
