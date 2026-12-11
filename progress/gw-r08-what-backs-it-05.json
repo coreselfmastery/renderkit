@@ -1,11 +1,9 @@
 {
   "id": "gw-r08-what-backs-it-05",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T12:03:07.259Z",
-  "framesDone": 1106,
-  "framesTotal": 1200,
-  "minutesRendered": 0.92,
-  "etaSec": 72,
-  "seconds": 288
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T12:03:28.831Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 42,
+  "seconds": 309
 }
