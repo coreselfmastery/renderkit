@@ -1,9 +1,47 @@
 {
   "id": "gw-r08-what-backs-it-02",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:23:23.890Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:23:34.808Z",
   "note": "publishing public release",
   "etaSec": 10,
-  "seconds": 335
+  "seconds": 335,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/gw-r08-what-backs-it-02.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/gw-r08-what-backs-it-02.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/gw-r08-what-backs-it-02-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r08-what-backs-it-02/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r08-what-backs-it-02",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 40,
+      "expectedSeconds": 40,
+      "durationDrift": 0,
+      "sizeBytes": 2510024,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1200,
+      "expectedFrames": 1200,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 40,
+      "audioDuration": 40,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 82.6,
+      "frozenPct": 19,
+      "maxStaticRunSec": 2.23,
+      "blackPct": 0,
+      "sampledFrames": 1200,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
