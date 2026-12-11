@@ -1,7 +1,8 @@
 {
   "id": "gw-dataviz-01-03",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48772265128",
-  "updatedAt": "2026-12-11T11:21:22.156Z"
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T11:22:56.409Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 1
 }
