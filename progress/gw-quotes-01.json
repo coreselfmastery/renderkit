@@ -1,11 +1,18 @@
 {
   "id": "gw-quotes-01",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T10:55:05.817Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T10:55:17.861Z",
   "note": "html job",
   "durationSeconds": 1.5,
   "fps": 30,
   "workers": null,
-  "seconds": 0
+  "seconds": 0,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-01.png",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-03.png"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-quotes-01"
 }
