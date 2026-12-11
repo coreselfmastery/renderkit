@@ -38,6 +38,7 @@ const { computeAudioDSP } = require('./src/audio-dsp');
 const { publishJob } = require('./src/publish');
 const { runQa } = require('./src/qa');
 const { VO_FX } = require('./src/compose');
+const { applyLook, listTokens } = require('./src/looks');
 
 function parseArgs(argv) {
   const out = {};
@@ -244,7 +245,7 @@ async function main() {
     return;
   }
 
-  const { job, file } = await loadJob(args.job);
+  let { job, file } = await loadJob(args.job);
   job.__file = file;
   // v7: graphic jobs default to a tiny duration (still capture, no video clock needed)
   if ((job.output || {}).kind === 'graphic' && job.duration == null) job.duration = 0.5;
@@ -252,6 +253,10 @@ async function main() {
     job.output.fps = job.output.fps || 30;
   }
   validate(job);
+
+  // v12.4: composable look tokens (recipes pair structures with these).
+  // There is deliberately NO default look — jobs opt in with job.look{...}.
+  if (job.look) job = applyLook(job);
 
   // v11 (C8): normalize string durations ('1:30', '2m 30s', '1.5m') to seconds IMMEDIATELY
   // after validation — v10 kept the raw string on the job object, so window.__RK__.duration

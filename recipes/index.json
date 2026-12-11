@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "note": "STRUCTURE ONLY — no colors, no fonts (looks are separate composable tokens: engine/src/looks.js, 86,400 combos). Each recipe is a skeleton: track roles, z-depth, timing law, and the craft numbers from skills/rules.json. Pair freely: any recipe x any look. Durations are fractions of D (job duration) unless unitless seconds.",
+  "recipes": [
+    {
+      "id": "three-hook-reel",
+      "format": "9:16 shorts",
+      "structure": {
+        "hookBeats": [0, "1.2s", "2.4s"],
+        "slots": [
+          { "role": "hook visual", "type": "text/counter", "z": 40, "window": [0, "2.5s"], "motion": "popIn 0.35" },
+          { "role": "proof b-roll", "type": "image/video", "z": -30, "window": [0, "D"], "motion": "kenburns" },
+          { "role": "payoff stack", "type": "text x3", "z": 40, "window": ["2.5s", "D-1"], "stagger": "0.5s", "motion": "slideL 0.4" },
+          { "role": "cta", "type": "sticker", "z": 50, "window": ["D-2.5s", "D"], "motion": "bounceUp 0.35" }
+        ],
+        "captions": "word-level, 2-5 word chunks, emph on numbers",
+        "sound": "sfx at every hook beat + autoSfx per caption"
+      },
+      "looks": ["goldwindow+hormozi", "ultraviolet+punchy", "brutalist+kinetic"],
+      "craft": { "meanShot": 2.0, "maxStaticHold": 6 }
+    },
+    {
+      "id": "chapter-doc",
+      "format": "16:9 long-form",
+      "structure": {
+        "hookBeats": [0, "4s"],
+        "slots": [
+          { "role": "chapter card", "type": "text", "z": 40, "window": [0, "4s"], "motion": "typewriter" },
+          { "role": "archival base", "type": "image", "z": -50, "window": [0, "D"], "motion": "slow kenburns 0.4x" },
+          { "role": "cutout subject", "type": "image removeBg", "z": 0, "window": "per beat", "motion": "fadeUp 0.5" },
+          { "role": "dataviz", "type": "chart/counter", "z": 30, "window": "mid 60%", "motion": "smooth" },
+          { "role": "lower-third", "type": "sticker preset:lower-third", "z": 45, "window": "each chapter head", "motion": "slideL 0.4" }
+        ],
+        "captions": "center or bottom, 4-5 word chunks",
+        "sound": "camera-shutter on chapter cards, swell into reveals, paper-slide on cutouts"
+      },
+      "looks": ["papercut+editorial", "goldwindow+documentary"],
+      "craft": { "meanShot": 4.5, "zPlanes": 3 }
+    },
+    {
+      "id": "data-escalation",
+      "format": "any",
+      "structure": {
+        "hookBeats": [0, "2s", "4s"],
+        "slots": [
+          { "role": "number hook", "type": "counter", "z": 40, "window": [0, "2s"], "from": 0, "format": "smart" },
+          { "role": "comparison chart", "type": "chart bars", "z": 20, "window": ["2s", "D-2"], "animate": "growLeft" },
+          { "role": "annotation callouts", "type": "sticker preset:callout", "z": 45, "window": "on chart milestones" },
+          { "role": "verdict", "type": "text", "z": 40, "window": ["D-2", "D"], "motion": "popIn" }
+        ],
+        "captions": "numbers ALWAYS emphasized",
+        "sound": "tick on counter growth, impact on milestone, coin on verdict"
+      },
+      "looks": ["moneymoon+ticker", "coldsteel+monowave", "terminalgreen+kinetic"],
+      "craft": { "meanShot": 3.0 }
+    },
+    {
+      "id": "explainer-step",
+      "format": "any",
+      "structure": {
+        "hookBeats": [0, "2s", "4s"],
+        "slots": [
+          { "role": "premise", "type": "text", "z": 40, "window": [0, "2s"], "motion": "fadeUp" },
+          { "role": "step cards xN", "type": "text+shape pill", "z": 30, "window": "even D/N slices", "stagger": "even", "motion": "slideL 0.4" },
+          { "role": "icon b-roll", "type": "image search", "z": -30, "window": "per step", "motion": "kenburns" },
+          { "role": "recap", "type": "text", "z": 40, "window": ["D-2s", "D"] }
+        ],
+        "captions": "3-4 word chunks, karaoke fill",
+        "sound": "click-thock on each step, ui-confirm on recap"
+      },
+      "looks": ["morningshow+broadcast", "papercut+handcut"],
+      "craft": { "meanShot": 3.0 }
+    },
+    {
+      "id": "versus-split",
+      "format": "16:9",
+      "structure": {
+        "hookBeats": [0],
+        "slots": [
+          { "role": "split frame", "type": "two image columns", "z": -30, "window": [0, "D"], "layout": "split(0.5)" },
+          { "role": "left label", "type": "text", "z": 40, "window": "left half", "caps": true },
+          { "role": "right label", "type": "text", "z": 40, "window": "right half", "caps": true },
+          { "role": "judge scales", "type": "counter x2", "z": 30, "window": "mid 50%", "grow": "parallel" },
+          { "role": "winner reveal", "type": "text + arrow-right sticker", "z": 45, "window": ["D-3s", "D"], "motion": "glitch 0.25" }
+        ],
+        "sound": "whoosh on split, tick-tense during scales, impact + ding on winner"
+      },
+      "looks": ["brutalist+stencil", "risograph+punchy"],
+      "craft": { "meanShot": 3.2 }
+    },
+    {
+      "id": "countdown-banger",
+      "format": "9:16",
+      "structure": {
+        "hookBeats": [0, "0.8s", "1.6s"],
+        "slots": [
+          { "role": "big number 5->1", "type": "counter", "z": 40, "window": [0, "5x1s"], "perNumber": "1s + impact sfx" },
+          { "role": "escalating b-roll", "type": "image/video", "z": -30, "window": [0, "D"], "cutEvery": "1.4s" },
+          { "role": "reveal", "type": "text", "z": 40, "window": ["5s", "D"], "motion": "glitch 0.2" }
+        ],
+        "captions": "1-2 word chunks only",
+        "sound": "riser-5s under the countdown, sub-boom on reveal"
+      },
+      "looks": ["bloodsimple+glitchcut", "ultraviolet+kinetic"],
+      "craft": { "meanShot": 1.4 }
+    },
+    {
+      "id": "story-arc",
+      "format": "16:9 long-form",
+      "structure": {
+        "hookBeats": [0, "4s"],
+        "slots": [
+          { "role": "cold open line", "type": "text", "z": 40, "window": [0, "4s"], "motion": "typewriter" },
+          { "role": "status quo", "type": "image", "z": -30, "window": "[4s, D*0.3]", "motion": "slow drift" },
+          { "role": "rupture", "type": "image + glitch transition", "z": -30, "window": "[D*0.3, D*0.5]", "cutEvery": "2s" },
+          { "role": "struggle montage", "type": "image x5", "z": -30, "window": "[D*0.5, D*0.8]", "cutEvery": "1.8s" },
+          { "role": "resolution + thesis", "type": "text", "z": 40, "window": ["D*0.8", "D"] }
+        ],
+        "sound": "swell-deep at rupture, tense ticks through struggle, swell-bright at resolution"
+      },
+      "looks": ["goldwindow+cinematic", "coldsteel+documentary"],
+      "craft": { "meanShot": 4.0, "zPlanes": 2 }
+    },
+    {
+      "id": "myth-buster",
+      "format": "any",
+      "structure": {
+        "hookBeats": [0, "1.5s"],
+        "slots": [
+          { "role": "the myth", "type": "text + quote marks", "z": 40, "window": [0, "1.5s"], "motion": "popIn" },
+          { "role": "buzzer", "type": "sticker preset:arrow-right + sfx:beep-warning", "z": 45, "window": "1.5s" },
+          { "role": "the facts x3", "type": "text + chart", "z": 30, "window": "even slices after 2s", "motion": "slideL" },
+          { "role": "correction", "type": "text", "z": 40, "window": ["D-2.5s", "D"] }
+        ],
+        "captions": "myth words get emphColor strikethrough vibe, facts get fills",
+        "sound": "beep-warning on the myth, click-thock per fact, ding-soft on correction"
+      },
+      "looks": ["risograph+editorial", "moneymoon+ticker"],
+      "craft": { "meanShot": 2.8 }
+    },
+    {
+      "id": "kinetic-monologue",
+      "format": "9:16",
+      "structure": {
+        "hookBeats": [0],
+        "slots": [
+          { "role": "full-frame type stage", "type": "text", "z": 40, "window": [0, "D"], "kinetic": "hormozi", "chunks": "2-4 words" },
+          { "role": "accent word pops", "type": "text emph", "z": 41, "window": "on numbers/adjectives" },
+          { "role": "texture backdrop", "type": "image blurred 3", "z": -50, "window": [0, "D"], "motion": "kenburns" },
+          { "role": "retention bar", "type": "sticker preset:progress-bar", "z": 50, "window": [0, "D"] }
+        ],
+        "captions": "the type IS the video — captions=words",
+        "sound": "autoSfx per word, heartbeat under stakes"
+      },
+      "looks": ["brutalist+hormozi", "bloodsimple+hormozi"],
+      "craft": { "meanShot": 2.2 }
+    },
+    {
+      "id": "product-drop",
+      "format": "1:1 / 4:5 feed",
+      "structure": {
+        "hookBeats": [0, "1.2s"],
+        "slots": [
+          { "role": "logo sting", "type": "graphic/counter", "z": 40, "window": [0, "1.2s"], "motion": "bounceUp" },
+          { "role": "hero product", "type": "image removeBg", "z": 0, "window": [0, "D"], "motion": "slow rotate 4deg" },
+          { "role": "feature pills x3", "type": "sticker preset:pill-tag", "z": 45, "window": "staggered 0.6s", "motion": "popIn" },
+          { "role": "price counter", "type": "counter", "z": 40, "window": ["D-3s", "D"] }
+        ],
+        "sound": "powerup on sting, pop-bubble per pill, cash-ding on price"
+      },
+      "looks": ["ultraviolet+smooth", "sandstorm+stencil"],
+      "craft": { "meanShot": 3.0 }
+    },
+    {
+      "id": "tutorial-loop",
+      "format": "any",
+      "structure": {
+        "hookBeats": [0, "2s"],
+        "slots": [
+          { "role": "end-state first", "type": "text 'after'", "z": 40, "window": [0, "2s"], "motion": "fadeUp" },
+          { "role": "step overlays xN", "type": "text + arrow sticker", "z": 45, "window": "even slices", "stagger": "even" },
+          { "role": "screen capture", "type": "video/image", "z": -20, "window": [0, "D"], "zoomPunch": "on each step" },
+          { "role": "result", "type": "image", "z": 10, "window": ["D-2s", "D"], "motion": "zoomPunch" }
+        ],
+        "sound": "ui-hover swipes per step, ui-confirm at result"
+      },
+      "looks": ["morningshow+broadcast", "terminalgreen+monowave"],
+      "craft": { "meanShot": 3.4 }
+    },
+    {
+      "id": "quote-card",
+      "format": "4:5 / 1:1",
+      "structure": {
+        "hookBeats": [0],
+        "slots": [
+          { "role": "the quote", "type": "text serif italic", "z": 40, "window": [0, "D"], "motion": "typewriter 0.04" },
+          { "role": "attribution", "type": "text small caps", "z": 40, "window": ["D*0.7", "D"] },
+          { "role": "portrait", "type": "image", "z": -30, "window": [0, "D"], "fit": "cover", "motion": "slow kenburns" },
+          { "role": "grain + letterbox", "type": "texture", "z": 60 }
+        ],
+        "sound": "one swell-deep, one ding at attribution — near-silence otherwise"
+      },
+      "looks": ["botanical+documentary", "goldwindow+editorial"],
+      "craft": { "meanShot": 6.0, "note": "the ONE recipe where a long static hold is the point" }
+    },
+    {
+      "id": "trend-teardown",
+      "format": "16:9",
+      "structure": {
+        "hookBeats": [0, "1.5s", "3s"],
+        "slots": [
+          { "role": "chart of the moment", "type": "chart line", "z": 20, "window": [0, "D"], "drawOn": "full D" },
+          { "role": "callout flags", "type": "sticker preset:callout", "z": 45, "window": "on inflection points" },
+          { "role": "headline takes x2", "type": "text", "z": 40, "window": "split D into halves", "motion": "slideL/R" },
+          { "role": "counter evidence", "type": "counter", "z": 30, "window": "second half" }
+        ],
+        "sound": "tick-tense with the line draw, beep at flags, sub-boom at the take"
+      },
+      "looks": ["terminalgreen+monowave", "moneymoon+ticker"],
+      "craft": { "meanShot": 3.0 }
+    },
+    {
+      "id": "calm-asmr-loop",
+      "format": "9:16 / 1:1",
+      "structure": {
+        "hookBeats": [0],
+        "slots": [
+          { "role": "macro subject", "type": "image", "z": -20, "window": [0, "D"], "motion": "slow kenburns 0.2x" },
+          { "role": "minimal word", "type": "text 2 words", "z": 40, "window": "thirds of D", "motion": "blur-reveal" },
+          { "role": "ambient texture", "type": "texture grain 4", "z": 60 }
+        ],
+        "captions": "optional — words ARE the captions",
+        "sound": "swell-warm bed, water-drop + ding-soft only at word changes"
+      },
+      "looks": ["botanical+smooth", "sandstorm+documentary"],
+      "craft": { "meanShot": 5.0, "note": "slow on purpose — cut rhythm rule does not apply" }
+    }
+  ]
+}

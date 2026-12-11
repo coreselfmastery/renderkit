@@ -172,6 +172,187 @@ def cmd_preview():
             return
 
 
+def vo_text(job) -> str:
+    parts = []
+    for t in ((job.get("audio") or {}).get("vo") or []):
+        parts.append(str(t.get("src") or t.get("script") or ""))
+    for t in ((job.get("timeline") or {}).get("tracks") or []):
+        if t and t.get("type") == "vo":
+            parts.append(str(t.get("src") or t.get("script") or ""))
+    import re as _re
+    return _re.sub(r"^(kokoro[:@0-9a-z_.+\s]*:|tts(-[a-z-]+)?:|clone:)", " ", " ".join(parts), flags=_re.I).strip()
+
+
+LOOK_TOKENS = {
+    "palette": ["goldwindow", "bloodsimple", "terminalgreen", "papercut", "ultraviolet", "morningshow", "moneymoon", "brutalist", "botanical", "sandstorm", "coldsteel", "risograph"],
+    "type": ["broadcast", "editorial", "monowave", "hormozi", "documentary", "stencil", "handcut", "ticker"],
+    "motion": ["punchy", "smooth", "kinetic", "cinematic", "typewriter", "glitchcut"],
+    "texture": ["cinema", "clean", "analog", "broadcast", "print", "hologram"],
+    "rhythm": ["reel", "documentary", "explainer", "trailer", "lecture"],
+    "sound": ["documentary", "hype", "tense", "playful", "minimal"],
+}
+VISUAL_TYPES = ("image", "video", "text", "shape", "counter", "sticker", "graphic")
+
+
+def lint_job(job, with_taste=False):
+    E, W = [], []
+    stats = {"tracks": 0, "visual": 0, "words": 0, "sfx": 0, "sfxDistinct": 0, "cuts": 0, "z": 0}
+    tracks = [t for t in ((job.get("timeline") or {}).get("tracks") or []) if t]
+    dur = None if job.get("duration") == "auto" else (float(job.get("duration") or 0) or None) or (float(job.get("duration") or 0) if job.get("duration") else None)
+    dur = float(job["duration"]) if isinstance(job.get("duration"), (int, float)) else None
+    vo = vo_text(job)
+    stats["words"] = len(vo.split()) if vo else 0
+    sfx = list((job.get("audio") or {}).get("sfx") or []) + [t for t in tracks if t.get("type") == "audio"]
+    stats["sfx"] = len(sfx)
+    stats["sfxDistinct"] = len({str(t.get("src") or "").split(":", 1)[-1] for t in sfx})
+    bgm = list((job.get("audio") or {}).get("bgm") or []) + [t for t in tracks if t.get("type") == "bgm"]
+    stats["tracks"] = len(tracks)
+
+    err = lambda i, m: E.append({"id": i, "msg": m})  # noqa: E731
+    warn = lambda i, m: W.append({"id": i, "msg": m})  # noqa: E731
+
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$", str(job.get("id") or "")):
+        err("id-hygiene", "id must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ (and never reuse a finished id)")
+    if not (job.get("html") or job.get("htmlUrl") or job.get("timeline")):
+        err("one-source", "needs exactly one of timeline | html | htmlUrl")
+    if dur is not None and not (0.5 <= dur <= 14400):
+        err("duration-bounds", "duration must be 0.5..14400s")
+    for t in tracks:
+        if t.get("end") is not None and t.get("start") is not None and float(t["end"]) <= float(t["start"]):
+            err("duration-bounds", 'track "%s" at %ss ends (%ss) before it starts' % (t.get("type"), t.get("start"), t.get("end")))
+        elif t.get("end") is not None and dur and float(t["end"]) > dur + 0.05:
+            err("duration-bounds", 'track "%s" ends at %ss > duration %ss' % (t.get("type"), t.get("end"), dur))
+    if job.get("look"):
+        for axis, val in job["look"].items():
+            if axis not in LOOK_TOKENS:
+                err("look-tokens", 'look axis "%s" unknown — palette/type/motion/texture/rhythm/sound' % axis)
+            elif val not in LOOK_TOKENS[axis]:
+                err("look-tokens", "look.%s '%s' unknown — valid: %s" % (axis, val, ", ".join(LOOK_TOKENS[axis])))
+
+    visuals = [t for t in tracks if t.get("type") in VISUAL_TYPES]
+    stats["visual"] = len(visuals)
+    if tracks:
+        if not any((float(t.get("start") or 0)) <= 0.5 for t in visuals):
+            err("hook-three-seconds", "no visual track starts in the first 0.5s — the hook law needs your strongest visual at the top")
+        if not any(float(t.get("at") if t.get("at") is not None else t.get("start") or 0) <= 3 for t in sfx) and not (job.get("audio") or {}).get("autoSfx"):
+            err("hook-three-seconds", "no sfx lands in the first 3s — pair the hook with a hit (sfx:impact/riser)")
+    for t in visuals:
+        st, en = float(t.get("start") or 0), float(t.get("end") or dur or 0)
+        if en - st > 6 and not t.get("kenburns") and not t.get("camera") and not t.get("keyframes") and not (t.get("style") or {}).get("kinetic"):
+            err("static-holds", 'track "%s" (%ss-%ss) holds static for %ds > 6s — add kenburns / camera / kinetic text' % (t.get("type"), st, en, en - st))
+    if vo and dur and dur >= 10 and not (job.get("captions") or []) and not (job.get("words") or []) and not ((job.get("speech") or {}).get("align")):
+        err("captions-present", "VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills §1)")
+    for c in job.get("captions") or []:
+        if dur and float(c.get("end") or 0) > dur + 0.05:
+            err("caption-window", 'caption "%s" ends at %ss > duration %ss' % (str(c.get("text"))[:28], c.get("end"), dur))
+        n = len(str(c.get("text") or "").split())
+        if n > 7:
+            warn("captions-present", 'caption "%s…" chunks %d words — 2-5 reads at speed' % (str(c.get("text"))[:24], n))
+    if stats["words"] and dur:
+        need = stats["words"] / 2.6 + 0.6
+        if need > dur * 1.1:
+            err("vo-fit", "VO needs ~%ds (%d words @2.6w/s) but duration is %ds — use 'auto' or extend" % (need, stats["words"], dur))
+    if tracks and not job.get("html"):
+        if not bgm:
+            err("audio-floor", "no bgm — the preflight checklist wants bgm + 2-3 sfx minimum")
+        if len(sfx) < 2 and not (job.get("audio") or {}).get("autoSfx"):
+            err("audio-floor", "only %d sfx — the checklist wants at least 2 (whoosh/riser/impact)" % len(sfx))
+    for tr in ((job.get("timeline") or {}).get("transitions") or []):
+        if tr.get("at") is None or not tr.get("type"):
+            err("transitions-well-formed", "transition needs at + type")
+        elif dur and float(tr["at"]) > dur:
+            err("transitions-well-formed", "transition at %ss > duration" % tr["at"])
+        elif tr.get("dur") is not None and not (0.3 <= float(tr["dur"]) <= 0.45):
+            warn("transition-length", "transition at %ss is %ss — 0.3-0.45s reads best (skills §13)" % (tr.get("at"), tr.get("dur")))
+    for t in [x for x in tracks if x.get("type") in ("text", "counter")]:
+        size = float((t.get("style") or {}).get("size") or t.get("size") or 0)
+        if size and size < 2.5:
+            err("text-legibility", "text track at %ss size %srem < 2.5rem floor (28px @1080p)" % (t.get("start"), size))
+    for t in tracks:
+        if t.get("type") == "video" and t.get("src") and not re.match(r"^(https?:|data:)", str(t.get("src"))) and not re.match(r"^(sfx|bgm|gen|farm|ai):", str(t.get("src") or ""), re.I):
+            err("relative-video-src", 'video track src "%s" is not an https URL' % str(t.get("src"))[:40])
+        if t.get("type") == "image" and not (t.get("src") or t.get("search") or t.get("gen")):
+            err("track-completeness", "image track at %ss has no src/search/gen" % t.get("start"))
+        if t.get("type") == "text" and not str(t.get("text") or "").strip():
+            err("track-completeness", "text track at %ss is empty" % t.get("start"))
+        if t.get("type") == "counter" and t.get("to") is None:
+            err("track-completeness", "counter at %ss needs 'to'" % t.get("start"))
+    starts = sorted(float(t.get("start") or 0) for t in visuals)
+    stats["cuts"] = len([s for i, s in enumerate(starts) if i == 0 or s - starts[i - 1] > 0.25])
+    stats["z"] = len({float(t.get("z") or 0) for t in visuals})
+    if with_taste:
+        if len(visuals) >= 3 and stats["z"] < 2:
+            warn("z-depth", "all visuals share one z plane — 2-3 depth layers separate slideshow from cinema (skills §8)")
+        if tracks and not (job.get("vars") or (job.get("timeline") or {}).get("style") or job.get("captionsStyle") or job.get("look")):
+            warn("look-authored", "no authored look — pick tokens (job.look) or a recipe from recipes/")
+        for t in [x for x in tracks if x.get("type") == "image" and x.get("search")]:
+            q = str((t.get("search") or {}).get("query") or "")
+            if q and len(q.split()) < 4:
+                warn("b-roll-literal", 'image query "%s" is too thin — literal subject + setting + lighting (skills §14)' % q)
+        if stats["sfxDistinct"] < 3:
+            warn("sfx-variety", "only %d distinct sfx — 3+ keeps the sound design from repeating" % stats["sfxDistinct"])
+        if stats["cuts"] >= 3 and dur:
+            mean = dur / stats["cuts"]
+            if mean > 3.5:
+                warn("cut-rhythm", "mean shot length %.1fs — cuts want 1.5-3.5s (skills §2)" % mean)
+        if (job.get("output") or {}).get("format") == "gif" and dur and dur > 10:
+            warn("export-fit", "gif > 10s explodes in size — use webm")
+    return {"errors": E, "warnings": W, "stats": stats}
+
+
+def cmd_lint():
+    f = positional(0)
+    with_taste = "--taste" in ARGV
+    if not f:
+        die(2, "usage: rk lint job.json [--craft|--taste]")
+    job = load_job_file(f)
+    r = lint_job(job, with_taste)
+    if JSON_OUT:
+        say({"id": job.get("id"), "ok": not r["errors"], "errors": r["errors"], "warnings": r["warnings"], "stats": r["stats"]})
+        sys.exit(2 if r["errors"] else 0)
+    s = r["stats"]
+    lines = ["rk lint %s · %s" % ("(craft + taste)" if with_taste else "(craft — blocking)", job.get("id"))]
+    lines.append("  stats: %(tracks)d tracks · %(visual)d visual · %(cuts)d cuts · %(words)d VO words · %(sfx)d sfx (%(sfxDistinct)d distinct) · %(z)d z-planes" % s)
+    for e in r["errors"]:
+        lines.append("  x [craft] %s: %s" % (e["id"], e["msg"]))
+    for w in r["warnings"]:
+        lines.append("  ! [taste] %s: %s" % (w["id"], w["msg"]))
+    lines.append("  FAIL — %d craft violation(s)" % len(r["errors"]) if r["errors"] else "  PASS — craft clean" + (" (%d taste note(s))" % len(r["warnings"]) if r["warnings"] else ""))
+    say("\n".join(lines))
+    sys.exit(2 if r["errors"] else 0)
+
+
+def cmd_review():
+    f = positional(0)
+    if not f:
+        die(2, "usage: rk review job.json")
+    job = load_job_file(f)
+    r = lint_job(job, True)
+    s = r["stats"]
+    dur = float(job["duration"]) if isinstance(job.get("duration"), (int, float)) else None
+    score = 100 - len(r["errors"]) * 15 - min(20, len(r["warnings"]) * 5)
+    if dur and s["cuts"]:
+        mean = dur / s["cuts"]
+        score += 4 if 1.5 <= mean <= 3.5 else -4
+    if s["sfxDistinct"] >= 3:
+        score += 3
+    if s["z"] >= 2:
+        score += 3
+    if s["words"] and dur and (s["words"] / 2.6 + 0.6) <= dur:
+        score += 2
+    score = max(0, min(100, score))
+    verdict = ("fix the craft gate first" if r["errors"] else "strong" if score >= 85 else "solid — tighten taste notes" if score >= 70 else "thin — more cuts, sound, depth")
+    say({
+        "id": job.get("id"), "score": score, "verdict": verdict, "ok": not r["errors"],
+        "craft": r["errors"], "taste": r["warnings"],
+        "pacing": {"durationSeconds": dur, "cuts": s["cuts"], "meanShotSeconds": round(dur / s["cuts"], 2) if s["cuts"] and dur else None, "voWords": s["words"]},
+        "sound": {"sfx": s["sfx"], "distinct": s["sfxDistinct"], "bgm": bool((job.get("audio") or {}).get("bgm") or [t for t in ((job.get("timeline") or {}).get("tracks") or []) if t.get("type") == "bgm"])},
+        "depth": {"zPlanes": s["z"]},
+        "note": "scores gate at 70 for publish; taste notes are advisory (rk review never auto-picks)",
+    })
+    sys.exit(2 if r["errors"] else 0)
+
+
 def cmd_submit():
     f = positional(0)
     if not f:
@@ -248,6 +429,8 @@ def main():
         return
     table = {
         "validate": cmd_validate,
+        "lint": cmd_lint,
+        "review": cmd_review,
         "preview": cmd_preview,
         "submit": cmd_submit,
         "watch": cmd_watch_get,
@@ -256,7 +439,7 @@ def main():
     }
     fn = table.get(cmd)
     if not fn:
-        die(2, "unknown command: %s (validate|preview|submit|watch|get|doctor)" % cmd)
+        die(2, "unknown command: %s (validate|lint|review|preview|submit|watch|get|doctor)" % cmd)
     fn()
 
 

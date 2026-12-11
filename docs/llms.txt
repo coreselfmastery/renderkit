@@ -32,6 +32,8 @@ Same id + same content = same job (idempotent, never re-renders).
 
 ## CLI (optional convenience — zero dependencies; python3 rk.py mirrors it)
 node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
+node rk.mjs lint job.json --taste  # craft gate (blocking) + taste notes — rules as data: skills/rules.json
+node rk.mjs review job.json        # pacing + sound + depth + score (gates at 70, never auto-picks)
 node rk.mjs preview job.json --at 3,12,27   # 3 preview frames to Pages ~90s (needs PAT)
 node rk.mjs submit job.json       # POST /submit via the relay (no token)
 node rk.mjs watch <id>            # poll /v1/jobs/<id> live: stage, %, ETA
@@ -76,7 +78,11 @@ milestone; results publish as GitHub Releases (rk-<id> tags).
   "seed": 7
 }
 Read skills.html before styling decisions — it encodes what actually looks
-good (cuts, sfx recipes, caption density, color systems).
+good (cuts, sfx recipes, caption density, color systems). v12.4 creative layer:
+LOOKS are composable tokens (palette x type x motion x texture x rhythm x sound
+= 86,400 combos, NO default) — set "look": {...} in the job; RECIPES
+(recipes/index.json, 14) are structure-only skeletons (hook beats, z-depth,
+timing laws) that pair freely with any look.
 
 ## What renders well (v12 engine)
 - Text/kinetic captions, karaoke word-highlights, counters, charts

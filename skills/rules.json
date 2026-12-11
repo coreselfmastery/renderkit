@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "source": "docs/skills.html (§0-§14) — rules are data; rk lint --craft enforces the craft set, --taste adds the advisory set",
+  "craft": [
+    { "id": "id-hygiene", "rule": "id matches ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ and is fresh (never reuse a finished id with new content)", "section": 10 },
+    { "id": "one-source", "rule": "exactly ONE of: timeline | html | htmlUrl", "section": 10 },
+    { "id": "duration-bounds", "rule": "duration 0.5..14400s; every track end > start; track ends within duration (or duration:auto with a VO)", "section": 10 },
+    { "id": "track-completeness", "rule": "every image track has src | search | gen; every text track has text; counters have to", "section": 10 },
+    { "id": "hook-three-seconds", "rule": "the first 3 seconds contain your strongest visual AND an sfx (the 3-second hook law)", "section": 3 },
+    { "id": "static-holds", "rule": "no static visual hold > 6s without motion (kenburns / camera / kinetic text)", "section": 14 },
+    { "id": "captions-present", "rule": "narration jobs carry captions (they drive autoSfx + preview marks); caption chunks are 2-5 words", "section": 1 },
+    { "id": "caption-window", "rule": "every caption ends within the job duration", "section": 1 },
+    { "id": "vo-fit", "rule": "voiceover fits the duration at ~2.6 words/sec (+0.6s tail) — or use duration:'auto'", "section": 1 },
+    { "id": "audio-floor", "rule": "audio present: bgm + at least 2 sfx; ducking on when VO + BGM coexist", "section": 10 },
+    { "id": "transitions-well-formed", "rule": "every transition has at + type", "section": 10 },
+    { "id": "transition-length", "rule": "scene transitions are 0.3-0.45s and pair with an sfx at the same timestamp", "section": 13 },
+    { "id": "text-legibility", "rule": "text sizes >= 28px-equivalent at 1080p and one headline per Y band (never overlapping)", "section": 14 },
+    { "id": "relative-video-src", "rule": "video layers use https URLs (relative paths never resolve on runners)", "section": 10 },
+    { "id": "farm-anonymous", "rule": "anonymous tier never uses farm:/gen:/ai: sources (GPU quota is keyed)", "section": 12 }
+  ],
+  "taste": [
+    { "id": "z-depth", "rule": "cinematic styles use at least 2 different z values (slideshow -> depth)", "section": 8 },
+    { "id": "look-authored", "rule": "the look is authored (palette/type chosen), not engine defaults", "section": 7 },
+    { "id": "b-roll-literal", "rule": "every image prompt/query is a literal photographable subject+setting+lighting matching the active narration sentence — no generic 'cinematic neon moody' filler", "section": 14 },
+    { "id": "sfx-variety", "rule": "at least 3 distinct sfx names across the job", "section": 6 },
+    { "id": "word-timing", "rule": "VO emphasis lands on numbers and stakes; captions chunk at 2-5 words", "section": 1 },
+    { "id": "cut-rhythm", "rule": "cuts every 1.5-3.5s on average (word-level timing), not uniform", "section": 2 },
+    { "id": "sound-grammar", "rule": "whoosh on movement, riser into reveals, impact on numbers — see the sound design table", "section": 6 },
+    { "id": "export-fit", "rule": "Shorts get 9:16 + hooks in 3s; YouTube long gets 16:9 30fps; gif only under 10s", "section": 9 }
+  ],
+  "numbers": {
+    "wordsPerSecond": 2.6,
+    "voTailSeconds": 0.6,
+    "maxStaticHoldSeconds": 6,
+    "transitionSeconds": [0.3, 0.45],
+    "captionChunkWords": [2, 5],
+    "cutIntervalSeconds": [1.5, 3.5],
+    "minTextPx1080p": 28
+  }
+}

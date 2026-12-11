@@ -59,6 +59,126 @@ function validateJob(job) {
   return errs;
 }
 
+/* ---------------------------------------------------------------------------
+ * rk lint — v12.4 craft gate + taste advisor. Rules live in skills/rules.json
+ * (extracted from skills.html); the engine implements the statically
+ * checkable subset. --craft is BLOCKING (exit 2 on violations), --taste adds
+ * the advisory set (off by default).
+ * ------------------------------------------------------------------------- */
+function voText(job) {
+  const srcs = (job.audio && job.audio.vo) || [];
+  const tl = ((job.timeline || {}).tracks || []).filter((t) => t && t.type === 'vo');
+  return srcs.concat(tl).map((t) => String(t.src || t.script || '')).join(' ')
+    .replace(/^(kokoro(?:[:@0-9a-z_.+]*)?:|tts(-[a-z-]+)?:|clone:)/ig, ' ');
+}
+function lintJob(job, withTaste) {
+  const E = [], W = [], stats = { tracks: 0, visual: 0, words: 0, sfx: 0, sfxDistinct: 0, cuts: 0, z: 0 };
+  const tracks = ((job.timeline || {}).tracks || []).filter(Boolean);
+  const dur = job.duration === 'auto' ? null : Number(job.duration) || 0;
+  const vo = voText(job).trim();
+  stats.words = vo ? vo.split(/\s+/).length : 0;
+  const sfx = ((job.audio && job.audio.sfx) || []).concat(tracks.filter((t) => t.type === 'audio'));
+  stats.sfx = sfx.length;
+  stats.sfxDistinct = new Set(sfx.map((t) => String(t.src || '').replace(/^[a-z]+:/i, ''))).size;
+  const bgm = ((job.audio && job.audio.bgm) || []).concat(tracks.filter((t) => t.type === 'bgm'));
+  stats.tracks = tracks.length;
+
+  const err = (id, msg) => E.push({ id, msg });
+  const warn = (id, msg) => W.push({ id, msg });
+
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || ''))) err('id-hygiene', 'id must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ (and never reuse a finished id)');
+  const srcs = [job.html && 'html', job.htmlUrl && 'htmlUrl', job.timeline && 'timeline'].filter(Boolean);
+  if (!srcs.length) err('one-source', 'needs exactly one of timeline | html | htmlUrl');
+  if (dur != null && (dur < 0.5 || dur > 14400)) err('duration-bounds', 'duration must be 0.5..14400s');
+  for (const t of tracks) {
+    if (t.end != null && t.start != null && Number(t.end) <= Number(t.start)) err('duration-bounds', `track "${t.type}" at ${t.start}s ends (${t.end}s) before it starts`);
+    else if (t.end != null && dur && Number(t.end) > dur + 0.05) err('duration-bounds', `track "${t.type}" ends at ${t.end}s > duration ${dur}s`);
+  }
+
+  // look tokens must exist (structure/recipes pair with engine/src/looks.js)
+  if (job.look) {
+    const LOOKS = { palette: ['goldwindow','bloodsimple','terminalgreen','papercut','ultraviolet','morningshow','moneymoon','brutalist','botanical','sandstorm','coldsteel','risograph'], type: ['broadcast','editorial','monowave','hormozi','documentary','stencil','handcut','ticker'], motion: ['punchy','smooth','kinetic','cinematic','typewriter','glitchcut'], texture: ['cinema','clean','analog','broadcast','print','hologram'], rhythm: ['reel','documentary','explainer','trailer','lecture'], sound: ['documentary','hype','tense','playful','minimal'] };
+    for (const [axis, val] of Object.entries(job.look)) {
+      if (!LOOKS[axis]) err('look-tokens', 'look axis "' + axis + '" unknown — palette/type/motion/texture/rhythm/sound (engine/src/looks.js)');
+      else if (!LOOKS[axis].includes(val)) err('look-tokens', 'look.' + axis + ' "' + val + '" unknown — valid: ' + LOOKS[axis].join(', '));
+    }
+  }
+  // C4 hook: a visual at ~0 and a sound before 3s
+  const visuals = tracks.filter((t) => ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic'].includes(t.type));
+  stats.visual = visuals.length;
+  if (tracks.length) {
+    if (!visuals.some((t) => (Number(t.start) || 0) <= 0.5)) err('hook-three-seconds', 'no visual track starts in the first 0.5s — the hook law needs your strongest visual at the top');
+    if (!sfx.some((t) => Number(t.at != null ? t.at : t.start) <= 3) && !(job.audio && job.audio.autoSfx)) err('hook-three-seconds', 'no sfx lands in the first 3s — pair the hook with a hit (sfx:impact/riser)');
+  }
+  // C6 static holds
+  for (const t of visuals) {
+    const st = Number(t.start) || 0, en = Number(t.end) || dur || st;
+    if (en - st > 6 && !t.kenburns && !t.camera && !t.keyframes && !(t.style && t.style.kinetic)) {
+      err('static-holds', `track "${t.type}" (${st}s-${en}s) holds static for ${Math.round(en - st)}s > 6s — add kenburns / camera / kinetic text`);
+    }
+  }
+  // C7 captions
+  if (vo && dur && dur >= 10 && !(job.captions || []).length && !((job.words || []).length) && !(job.speech && job.speech.align !== false)) {
+    err('captions-present', 'VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills §1)');
+  }
+  const caps = job.captions || [];
+  for (const c of caps) {
+    if (dur && Number(c.end) > dur + 0.05) err('caption-window', `caption "${String(c.text || '').slice(0, 28)}" ends at ${c.end}s > duration ${dur}s`);
+    const n = String(c.text || '').trim().split(/\s+/).length;
+    if (n > 7) warn('captions-present', `caption "${String(c.text || '').slice(0, 24)}…" chunks ${n} words — 2-5 reads at speed`);
+  }
+  // C9 vo fit (2.6 w/s + tail)
+  if (stats.words && dur) {
+    const need = stats.words / 2.6 + 0.6;
+    if (need > dur * 1.1) err('vo-fit', `VO needs ~${need.toFixed(0)}s (${stats.words} words @2.6w/s) but duration is ${dur}s — use "auto" or extend`);
+  }
+  // C10 audio floor
+  if (tracks.length && !job.html) {
+    if (!bgm.length) err('audio-floor', 'no bgm — the preflight checklist wants bgm + 2-3 sfx minimum');
+    if (sfx.length < 2 && !(job.audio && job.audio.autoSfx)) err('audio-floor', `only ${sfx.length} sfx — the checklist wants at least 2 (whoosh/riser/impact)`);
+  }
+  // C11/12 transitions
+  for (const tr of ((job.timeline || {}).transitions) || []) {
+    if (tr.at == null || !tr.type) err('transitions-well-formed', 'transition needs at + type');
+    else if (dur && tr.at > dur) err('transitions-well-formed', `transition at ${tr.at}s > duration`);
+    else if (tr.dur != null && (tr.dur < 0.3 || tr.dur > 0.45)) warn('transition-length', `transition at ${tr.at}s is ${tr.dur}s — 0.3-0.45s reads best (skills §13)`);
+  }
+  // C13 text legibility (timeline rem sizes; ~2.5rem floor at 1080p)
+  for (const t of tracks.filter((x) => x.type === 'text' || x.type === 'counter')) {
+    const size = Number((t.style && t.style.size) || t.size) || 0;
+    if (size && size < 2.5) err('text-legibility', `text track at ${(Number(t.start) || 0)}s size ${size}rem < 2.5rem floor (28px @1080p)`);
+  }
+  // C14 relative video src (covered by validate, kept for lint parity)
+  for (const t of tracks) {
+    if (t.type === 'video' && t.src && !/^(https?:|data:)/i.test(String(t.src)) && !/^(sfx|bgm|gen|farm|ai):/i.test(String(t.src || ''))) {
+      err('relative-video-src', `video track src "${String(t.src).slice(0, 40)}" is not an https URL`);
+    }
+    if (t.type === 'image' && !(t.src || t.search || t.gen)) err('track-completeness', `image track at ${(Number(t.start) || 0)}s has no src/search/gen`);
+    if (t.type === 'text' && !String(t.text || '').trim()) err('track-completeness', `text track at ${(Number(t.start) || 0)}s is empty`);
+    if (t.type === 'counter' && t.to == null) err('track-completeness', `counter at ${(Number(t.start) || 0)}s needs "to"`);
+  }
+  // cut stats
+  const starts = visuals.map((t) => Number(t.start) || 0).sort((a, b) => a - b);
+  stats.cuts = starts.filter((s, i) => i === 0 || s - starts[i - 1] > 0.25).length;
+  stats.z = new Set(visuals.map((t) => Number(t.z) || 0)).size;
+
+  if (withTaste) {
+    if (visuals.length >= 3 && stats.z < 2) warn('z-depth', 'all visuals share one z plane — 2-3 depth layers separate slideshow from cinema (skills §8)');
+    if (tracks.length && !(job.vars || (job.timeline && job.timeline.style) || job.captionsStyle)) warn('look-authored', 'no authored look (palette/type/kinetic style) — token recipes in recipes/ + looks');
+    for (const t of tracks.filter((x) => x.type === 'image' && x.search)) {
+      const q = String(t.search.query || '');
+      if (q && q.split(/\s+/).length < 4) warn('b-roll-literal', `image query "${q}" is too thin — literal subject + setting + lighting (skills §14)`);
+    }
+    if (stats.sfxDistinct < 3) warn('sfx-variety', `only ${stats.sfxDistinct} distinct sfx — 3+ keeps the sound design from repeating`);
+    if (stats.cuts >= 3 && dur) {
+      const mean = dur / stats.cuts;
+      if (mean > 3.5) warn('cut-rhythm', `mean shot length ${mean.toFixed(1)}s — cuts want 1.5-3.5s (skills §2)`);
+    }
+    if ((job.output || {}).format === 'gif' && dur && dur > 10) warn('export-fit', 'gif > 10s explodes in size — use webm');
+  }
+  return { errors: E, warnings: W, stats };
+}
+
 function ghToken() {
   return process.env.RK_GH_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 }
@@ -76,6 +196,66 @@ async function main() {
     if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
     say({ ok: true, id: job.id, duration: job.duration, tracks: job.timeline?.tracks?.length || 0 });
     return;
+  }
+
+  if (cmd === 'lint') {
+    const file = positional(0);
+    const withTaste = args.includes('--taste');
+    const craftOnly = args.includes('--craft');
+    if (!file) die(2, 'usage: rk lint job.json [--craft|--taste]');
+    let job;
+    try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
+    catch (e) { die(2, 'bad json: ' + e.message); }
+    if (jsonOut) {
+      const r = lintJob(job, withTaste);
+      say({ id: job.id, ok: r.errors.length === 0, errors: r.errors, warnings: r.warnings, stats: r.stats });
+      process.exit(r.errors.length ? 2 : 0);
+    }
+    const r = lintJob(job, withTaste);
+    const lines = [];
+    lines.push('rk lint ' + (withTaste ? '(craft + taste)' : '(craft — blocking)') + ' · ' + job.id);
+    lines.push('  stats: ' + r.stats.tracks + ' tracks · ' + r.stats.visual + ' visual · ' + r.stats.cuts + ' cuts · ' +
+      r.stats.words + ' VO words · ' + r.stats.sfx + ' sfx (' + r.stats.sfxDistinct + ' distinct) · ' + r.stats.z + ' z-planes');
+    for (const e of r.errors) lines.push('  ✗ [craft] ' + e.id + ': ' + e.msg);
+    for (const w of r.warnings) lines.push('  ⚠ [taste] ' + w.id + ': ' + w.msg);
+    lines.push(r.errors.length ? '  FAIL — ' + r.errors.length + ' craft violation(s)' : '  PASS — craft clean' + (r.warnings.length ? ' (' + r.warnings.length + ' taste note(s))' : ''));
+    say(lines.join('\n'));
+    process.exit(r.errors.length ? 2 : 0);
+  }
+
+  if (cmd === 'review') {
+    // structural review: craft + taste + pacing + a scored verdict, no render.
+    // add --preview for 9 frames through the preview loop (PAT required).
+    const file = positional(0);
+    if (!file) die(2, 'usage: rk review job.json [--taste]');
+    let job;
+    try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
+    catch (e) { die(2, 'bad json: ' + e.message); }
+    const r = lintJob(job, true);
+    const dur = job.duration === 'auto' ? null : Number(job.duration) || 0;
+    const s = r.stats;
+    // score: craft gate dominates; pacing + sound + coverage fill the rest.
+    let score = 100;
+    score -= r.errors.length * 15;
+    score -= Math.min(20, r.warnings.length * 5);
+    if (dur && s.cuts) {
+      const mean = dur / s.cuts;
+      if (mean >= 1.5 && mean <= 3.5) score += 4; else score -= 4;
+    }
+    if (s.sfxDistinct >= 3) score += 3;
+    if (s.z >= 2) score += 3;
+    if (s.words && dur && (s.words / 2.6 + 0.6) <= dur) score += 2;
+    score = Math.max(0, Math.min(100, score));
+    const verdict = r.errors.length ? 'fix the craft gate first' : score >= 85 ? 'strong' : score >= 70 ? 'solid — tighten taste notes' : 'thin — more cuts, sound, depth';
+    say({
+      id: job.id, score, verdict, ok: r.errors.length === 0,
+      craft: r.errors, taste: r.warnings,
+      pacing: { durationSeconds: dur, cuts: s.cuts, meanShotSeconds: s.cuts && dur ? +(dur / s.cuts).toFixed(2) : null, voWords: s.words },
+      sound: { sfx: s.sfx, distinct: s.sfxDistinct, bgm: !!(((job.audio || {}).bgm) || []).length || (((job.timeline || {}).tracks) || []).some((t) => t.type === 'bgm') },
+      depth: { zPlanes: s.z },
+      note: 'scores gate at 70 for publish; taste notes are advisory (rk review never auto-picks)'
+    });
+    process.exit(r.errors.length ? 2 : 0);
   }
 
   if (cmd === 'preview') {
