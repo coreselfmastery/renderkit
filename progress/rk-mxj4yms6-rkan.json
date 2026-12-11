@@ -1,10 +1,49 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T15:28:34.017Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T15:28:42.390Z",
   "note": "publishing public release",
   "etaSec": 6,
   "seconds": 178,
-  "runId": "48813030241"
+  "runId": "48813030241",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-mxj4yms6-rkan/rk-mxj4yms6-rkan.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-mxj4yms6-rkan/rk-mxj4yms6-rkan.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-mxj4yms6-rkan/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-mxj4yms6-rkan/rk-mxj4yms6-rkan-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-mxj4yms6-rkan",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 30,
+      "expectedSeconds": 30,
+      "durationDrift": 0,
+      "sizeBytes": 3809004,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 900,
+      "expectedFrames": 900,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 30,
+      "audioDuration": 30,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 22.6,
+      "frozenPct": 2.4,
+      "maxStaticRunSec": 0.27,
+      "sceneStaticPct": 11,
+      "maxSceneStaticRunSec": 0.9,
+      "blackPct": 4.1,
+      "sampledFrames": 900,
+      "audioPeakDb": -1.394205,
+      "audioClipped": 0,
+      "audioLufsI": -14.8,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
