@@ -1,9 +1,10 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T15:25:38.085Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "seconds": 2,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T15:25:40.134Z",
+  "framesTotal": 900,
+  "note": "Chromium frame capture",
+  "seconds": 4,
   "runId": "48813030241"
 }
