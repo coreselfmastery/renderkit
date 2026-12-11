@@ -2,15 +2,9 @@
   "id": "gw-logo-01-02",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T11:07:25.559Z",
-  "note": "html job",
-  "durationSeconds": 0.5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "updatedAt": "2026-12-11T11:07:26.731Z",
+  "note": "1 image(s) rendered",
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01-02/gw-logo-01-02.png",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-logo-01-02/gw-logo-01-02.png"
-  ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-logo-01-02"
+  "etaSec": 0,
+  "seconds": 12
 }
