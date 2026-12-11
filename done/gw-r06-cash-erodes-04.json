@@ -1,0 +1,1647 @@
+{
+  "id": "gw-r06-cash-erodes-04",
+  "createdAt": "2026-12-11T12:46:57.710Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "THE $100 THAT BECAME $833"
+    }
+  },
+  "duration": 36,
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "If you'd put one hundred dollars in a drawer in 1971, what's it worth now? Nominal answer — one hundred dollars. Real answer — about twelve dollars of 1971 buying power. To feel the same as one hundred dollars in 1971, you'd need eight hundred thirty-three dollars today. That's 733 percent of cumulative inflation — the quiet tax of holding cash for decades. Cash is a tool for spending and short-term saving — not a time machine. Inflation compounds. So should your knowledge. Follow The Ledger.",
+  "notes": "Ledger R6 — The $100 That Became $833 · THE LEDGER (v4 — fixed line widths)",
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/kokoro-kokoro-af-heart-if-you-d-put-one-hundred-dollars-0.wav",
+        "start": 0.8,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "If you'd put one hundred dollars in a drawer in 1971, what's it worth now? Nominal answer — one hundred dollars. Real answer — about twelve dollars of 1971 buying power. To feel the same as one hundred dollars in 1971, you'd need eight hundred thirty-three dollars today. That's 733 percent of cumulative inflation — the quiet tax of holding cash for decades. Cash is a tool for spending and short-term saving — not a time machine. Inflation compounds. So should your knowledge. Follow The Ledger.",
+        "__speechLang": "en",
+        "__duration": 34.935
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-bgm-lofi.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5,
+        "__synth": "lofi"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-pop.wav",
+        "at": 0.15,
+        "volume": 0.7,
+        "__synth": "pop"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-coin.wav",
+        "at": 6.5,
+        "volume": 0.5,
+        "__synth": "coin"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-downer.wav",
+        "at": 12,
+        "volume": 0.4,
+        "__synth": "downer"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-riser.wav",
+        "at": 18.5,
+        "volume": 0.4,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-ding.wav",
+        "at": 21,
+        "volume": 0.55,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-sparkle.wav",
+        "at": 26,
+        "volume": 0.45,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-ding.wav",
+        "at": 32,
+        "volume": 0.55,
+        "__synth": "ding"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/gw-r06-cash-erodes-04/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.036,
+    "background": "rgba(7,13,24,0.72)",
+    "color": "#F2EEE3"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-r06-cash-erodes-04.json",
+  "words": [
+    {
+      "word": "If",
+      "start": 0.8,
+      "end": 0.92,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "you'd",
+      "start": 0.94,
+      "end": 1.101,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "put",
+      "start": 1.141,
+      "end": 1.261,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 1.361,
+      "end": 1.441,
+      "score": 0.688,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 1.502,
+      "end": 1.742,
+      "score": 0.764,
+      "emphasis": true
+    },
+    {
+      "word": "dollars",
+      "start": 1.802,
+      "end": 2.203,
+      "score": 0.77,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 2.223,
+      "end": 2.323,
+      "score": 0.651,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 2.364,
+      "end": 2.404,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "drawer",
+      "start": 2.464,
+      "end": 2.784,
+      "score": 0.788,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 2.865,
+      "end": 2.925,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "1971,",
+      "start": 2.945,
+      "end": 3.306,
+      "score": 0.758,
+      "emphasis": true
+    },
+    {
+      "word": "what's",
+      "start": 4.148,
+      "end": 4.729,
+      "score": 0.9,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 4.789,
+      "end": 4.829,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "worth",
+      "start": 4.869,
+      "end": 5.09,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "now?",
+      "start": 5.15,
+      "end": 5.31,
+      "score": 0.991,
+      "emphasis": true
+    },
+    {
+      "word": "Nominal",
+      "start": 5.992,
+      "end": 6.373,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "answer",
+      "start": 6.533,
+      "end": 6.854,
+      "score": 0.797,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 6.874,
+      "end": 6.914,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 7.335,
+      "end": 7.415,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 7.475,
+      "end": 7.736,
+      "score": 0.776,
+      "emphasis": true
+    },
+    {
+      "word": "dollars.",
+      "start": 7.776,
+      "end": 8.177,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "Real",
+      "start": 8.818,
+      "end": 9.079,
+      "score": 0.924,
+      "emphasis": true
+    },
+    {
+      "word": "answer",
+      "start": 9.199,
+      "end": 9.52,
+      "score": 0.799,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 9.54,
+      "end": 9.58,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "about",
+      "start": 10.041,
+      "end": 10.241,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "twelve",
+      "start": 10.322,
+      "end": 10.622,
+      "score": 0.718,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 10.682,
+      "end": 11.023,
+      "score": 0.821,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 11.063,
+      "end": 11.143,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "1971",
+      "start": 11.163,
+      "end": 11.564,
+      "score": 0.799,
+      "emphasis": true
+    },
+    {
+      "word": "buying",
+      "start": 11.625,
+      "end": 11.845,
+      "score": 0.371,
+      "emphasis": false
+    },
+    {
+      "word": "power.",
+      "start": 11.925,
+      "end": 12.747,
+      "score": 0.375,
+      "emphasis": false
+    },
+    {
+      "word": "To",
+      "start": 12.727,
+      "end": 13.289,
+      "score": 0.474,
+      "emphasis": false
+    },
+    {
+      "word": "feel",
+      "start": 14.131,
+      "end": 14.312,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.352,
+      "end": 14.472,
+      "score": 0.503,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 14.512,
+      "end": 14.773,
+      "score": 0.761,
+      "emphasis": false
+    },
+    {
+      "word": "as",
+      "start": 14.813,
+      "end": 14.974,
+      "score": 0.574,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 15.094,
+      "end": 15.174,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 15.234,
+      "end": 15.495,
+      "score": 0.775,
+      "emphasis": true
+    },
+    {
+      "word": "dollars",
+      "start": 15.575,
+      "end": 15.977,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 16.077,
+      "end": 16.137,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "1971,",
+      "start": 16.157,
+      "end": 16.498,
+      "score": 0.845,
+      "emphasis": true
+    },
+    {
+      "word": "you'd",
+      "start": 17.822,
+      "end": 17.982,
+      "score": 0.952,
+      "emphasis": false
+    },
+    {
+      "word": "need",
+      "start": 18.022,
+      "end": 18.183,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "eight",
+      "start": 18.223,
+      "end": 18.484,
+      "score": 0.702,
+      "emphasis": false
+    },
+    {
+      "word": "hundred",
+      "start": 18.564,
+      "end": 18.825,
+      "score": 0.711,
+      "emphasis": true
+    },
+    {
+      "word": "thirty-three",
+      "start": 18.845,
+      "end": 19.427,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "dollars",
+      "start": 19.487,
+      "end": 19.848,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "today.",
+      "start": 19.868,
+      "end": 20.209,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "That's",
+      "start": 20.249,
+      "end": 20.75,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "733",
+      "start": 20.771,
+      "end": 21.372,
+      "score": 0.755,
+      "emphasis": true
+    },
+    {
+      "word": "percent",
+      "start": 22.054,
+      "end": 22.375,
+      "score": 0.712,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 22.415,
+      "end": 22.455,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "cumulative",
+      "start": 22.476,
+      "end": 23.097,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "inflation",
+      "start": 23.137,
+      "end": 23.659,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 23.679,
+      "end": 23.719,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 24.14,
+      "end": 24.221,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "quiet",
+      "start": 24.261,
+      "end": 24.582,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "tax",
+      "start": 24.622,
+      "end": 24.923,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 24.983,
+      "end": 25.023,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "holding",
+      "start": 25.083,
+      "end": 25.384,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "cash",
+      "start": 25.444,
+      "end": 25.765,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 25.825,
+      "end": 25.906,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "decades.",
+      "start": 25.926,
+      "end": 26.086,
+      "score": 0.113,
+      "emphasis": false
+    },
+    {
+      "word": "Cash",
+      "start": 26.066,
+      "end": 27.47,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 27.55,
+      "end": 27.611,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 27.691,
+      "end": 27.731,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "tool",
+      "start": 27.751,
+      "end": 28.072,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 28.132,
+      "end": 28.253,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "spending",
+      "start": 28.313,
+      "end": 28.774,
+      "score": 0.911,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 28.794,
+      "end": 28.915,
+      "score": 0.682,
+      "emphasis": false
+    },
+    {
+      "word": "short-term",
+      "start": 29.015,
+      "end": 29.577,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "saving",
+      "start": 29.597,
+      "end": 29.958,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 29.978,
+      "end": 30.018,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 30.319,
+      "end": 30.479,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 30.539,
+      "end": 30.579,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "time",
+      "start": 30.6,
+      "end": 30.86,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "machine.",
+      "start": 30.901,
+      "end": 31.262,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "Inflation",
+      "start": 31.302,
+      "end": 32.385,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "compounds.",
+      "start": 32.445,
+      "end": 33.027,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "So",
+      "start": 33.468,
+      "end": 33.589,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "should",
+      "start": 33.609,
+      "end": 33.769,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 33.789,
+      "end": 33.91,
+      "score": 0.988,
+      "emphasis": false
+    },
+    {
+      "word": "knowledge.",
+      "start": 33.95,
+      "end": 34.411,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "Follow",
+      "start": 34.892,
+      "end": 35.153,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 35.173,
+      "end": 35.274,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "Ledger.",
+      "start": 35.294,
+      "end": 35.755,
+      "score": 0.811,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 1.261,
+      "text": "If you'd put",
+      "words": [
+        {
+          "word": "If",
+          "start": 0.8,
+          "end": 0.92,
+          "score": 0.808,
+          "emphasis": false
+        },
+        {
+          "word": "you'd",
+          "start": 0.94,
+          "end": 1.101,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "put",
+          "start": 1.141,
+          "end": 1.261,
+          "score": 0.839,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.361,
+      "end": 2.203,
+      "text": "one hundred dollars",
+      "words": [
+        {
+          "word": "one",
+          "start": 1.361,
+          "end": 1.441,
+          "score": 0.688,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 1.502,
+          "end": 1.742,
+          "score": 0.764,
+          "emphasis": true
+        },
+        {
+          "word": "dollars",
+          "start": 1.802,
+          "end": 2.203,
+          "score": 0.77,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.223,
+      "end": 2.784,
+      "text": "in a drawer",
+      "words": [
+        {
+          "word": "in",
+          "start": 2.223,
+          "end": 2.323,
+          "score": 0.651,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 2.364,
+          "end": 2.404,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "drawer",
+          "start": 2.464,
+          "end": 2.784,
+          "score": 0.788,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.865,
+      "end": 3.306,
+      "text": "in 1971,",
+      "words": [
+        {
+          "word": "in",
+          "start": 2.865,
+          "end": 2.925,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "1971,",
+          "start": 2.945,
+          "end": 3.306,
+          "score": 0.758,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 4.148,
+      "end": 5.09,
+      "text": "what's it worth",
+      "words": [
+        {
+          "word": "what's",
+          "start": 4.148,
+          "end": 4.729,
+          "score": 0.9,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 4.789,
+          "end": 4.829,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "worth",
+          "start": 4.869,
+          "end": 5.09,
+          "score": 0.858,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.15,
+      "end": 5.31,
+      "text": "now?",
+      "words": [
+        {
+          "word": "now?",
+          "start": 5.15,
+          "end": 5.31,
+          "score": 0.991,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 5.992,
+      "end": 6.914,
+      "text": "Nominal answer —",
+      "words": [
+        {
+          "word": "Nominal",
+          "start": 5.992,
+          "end": 6.373,
+          "score": 0.958,
+          "emphasis": false
+        },
+        {
+          "word": "answer",
+          "start": 6.533,
+          "end": 6.854,
+          "score": 0.797,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 6.874,
+          "end": 6.914,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.335,
+      "end": 8.177,
+      "text": "one hundred dollars.",
+      "words": [
+        {
+          "word": "one",
+          "start": 7.335,
+          "end": 7.415,
+          "score": 0.718,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 7.475,
+          "end": 7.736,
+          "score": 0.776,
+          "emphasis": true
+        },
+        {
+          "word": "dollars.",
+          "start": 7.776,
+          "end": 8.177,
+          "score": 0.796,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.818,
+      "end": 9.58,
+      "text": "Real answer —",
+      "words": [
+        {
+          "word": "Real",
+          "start": 8.818,
+          "end": 9.079,
+          "score": 0.924,
+          "emphasis": true
+        },
+        {
+          "word": "answer",
+          "start": 9.199,
+          "end": 9.52,
+          "score": 0.799,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 9.54,
+          "end": 9.58,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.041,
+      "end": 11.023,
+      "text": "about twelve dollars",
+      "words": [
+        {
+          "word": "about",
+          "start": 10.041,
+          "end": 10.241,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "twelve",
+          "start": 10.322,
+          "end": 10.622,
+          "score": 0.718,
+          "emphasis": false
+        },
+        {
+          "word": "dollars",
+          "start": 10.682,
+          "end": 11.023,
+          "score": 0.821,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.063,
+      "end": 11.845,
+      "text": "of 1971 buying",
+      "words": [
+        {
+          "word": "of",
+          "start": 11.063,
+          "end": 11.143,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "1971",
+          "start": 11.163,
+          "end": 11.564,
+          "score": 0.799,
+          "emphasis": true
+        },
+        {
+          "word": "buying",
+          "start": 11.625,
+          "end": 11.845,
+          "score": 0.371,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.925,
+      "end": 12.747,
+      "text": "power.",
+      "words": [
+        {
+          "word": "power.",
+          "start": 11.925,
+          "end": 12.747,
+          "score": 0.375,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.727,
+      "end": 13.289,
+      "text": "To",
+      "words": [
+        {
+          "word": "To",
+          "start": 12.727,
+          "end": 13.289,
+          "score": 0.474,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.131,
+      "end": 14.773,
+      "text": "feel the same",
+      "words": [
+        {
+          "word": "feel",
+          "start": 14.131,
+          "end": 14.312,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.352,
+          "end": 14.472,
+          "score": 0.503,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 14.512,
+          "end": 14.773,
+          "score": 0.761,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.813,
+      "end": 15.495,
+      "text": "as one hundred",
+      "words": [
+        {
+          "word": "as",
+          "start": 14.813,
+          "end": 14.974,
+          "score": 0.574,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 15.094,
+          "end": 15.174,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "hundred",
+          "start": 15.234,
+          "end": 15.495,
+          "score": 0.775,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 15.575,
+      "end": 16.498,
+      "text": "dollars in 1971,",
+      "words": [
+        {
+          "word": "dollars",
+          "start": 15.575,
+          "end": 15.977,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 16.077,
+          "end": 16.137,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "1971,",
+          "start": 16.157,
+          "end": 16.498,
+          "score": 0.845,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 17.822,
+      "end": 18.484,
+      "text": "you'd need eight",
+      "words": [
+        {
+          "word": "you'd",
+          "start": 17.822,
+          "end": 17.982,
+          "score": 0.952,
+          "emphasis": false
+        },
+        {
+          "word": "need",
+          "start": 18.022,
+          "end": 18.183,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "eight",
+          "start": 18.223,
+          "end": 18.484,
+          "score": 0.702,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.564,
+      "end": 19.848,
+      "text": "hundred thirty-three dollars",
+      "words": [
+        {
+          "word": "hundred",
+          "start": 18.564,
+          "end": 18.825,
+          "score": 0.711,
+          "emphasis": true
+        },
+        {
+          "word": "thirty-three",
+          "start": 18.845,
+          "end": 19.427,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "dollars",
+          "start": 19.487,
+          "end": 19.848,
+          "score": 0.807,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.868,
+      "end": 20.209,
+      "text": "today.",
+      "words": [
+        {
+          "word": "today.",
+          "start": 19.868,
+          "end": 20.209,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.249,
+      "end": 21.372,
+      "text": "That's 733",
+      "words": [
+        {
+          "word": "That's",
+          "start": 20.249,
+          "end": 20.75,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "733",
+          "start": 20.771,
+          "end": 21.372,
+          "score": 0.755,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 22.054,
+      "end": 23.097,
+      "text": "percent of cumulative",
+      "words": [
+        {
+          "word": "percent",
+          "start": 22.054,
+          "end": 22.375,
+          "score": 0.712,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 22.415,
+          "end": 22.455,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "cumulative",
+          "start": 22.476,
+          "end": 23.097,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.137,
+      "end": 23.719,
+      "text": "inflation —",
+      "words": [
+        {
+          "word": "inflation",
+          "start": 23.137,
+          "end": 23.659,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 23.679,
+          "end": 23.719,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.14,
+      "end": 24.923,
+      "text": "the quiet tax",
+      "words": [
+        {
+          "word": "the",
+          "start": 24.14,
+          "end": 24.221,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "quiet",
+          "start": 24.261,
+          "end": 24.582,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "tax",
+          "start": 24.622,
+          "end": 24.923,
+          "score": 0.936,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.983,
+      "end": 25.765,
+      "text": "of holding cash",
+      "words": [
+        {
+          "word": "of",
+          "start": 24.983,
+          "end": 25.023,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "holding",
+          "start": 25.083,
+          "end": 25.384,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "cash",
+          "start": 25.444,
+          "end": 25.765,
+          "score": 0.916,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.825,
+      "end": 26.086,
+      "text": "for decades.",
+      "words": [
+        {
+          "word": "for",
+          "start": 25.825,
+          "end": 25.906,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "decades.",
+          "start": 25.926,
+          "end": 26.086,
+          "score": 0.113,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.066,
+      "end": 27.731,
+      "text": "Cash is a",
+      "words": [
+        {
+          "word": "Cash",
+          "start": 26.066,
+          "end": 27.47,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 27.55,
+          "end": 27.611,
+          "score": 0.721,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 27.691,
+          "end": 27.731,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.751,
+      "end": 28.774,
+      "text": "tool for spending",
+      "words": [
+        {
+          "word": "tool",
+          "start": 27.751,
+          "end": 28.072,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 28.132,
+          "end": 28.253,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "spending",
+          "start": 28.313,
+          "end": 28.774,
+          "score": 0.911,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.794,
+      "end": 29.958,
+      "text": "and short-term saving",
+      "words": [
+        {
+          "word": "and",
+          "start": 28.794,
+          "end": 28.915,
+          "score": 0.682,
+          "emphasis": false
+        },
+        {
+          "word": "short-term",
+          "start": 29.015,
+          "end": 29.577,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "saving",
+          "start": 29.597,
+          "end": 29.958,
+          "score": 0.768,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.978,
+      "end": 30.128,
+      "text": "—",
+      "words": [
+        {
+          "word": "—",
+          "start": 29.978,
+          "end": 30.018,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.319,
+      "end": 30.86,
+      "text": "not a time",
+      "words": [
+        {
+          "word": "not",
+          "start": 30.319,
+          "end": 30.479,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 30.539,
+          "end": 30.579,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "time",
+          "start": 30.6,
+          "end": 30.86,
+          "score": 0.95,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.901,
+      "end": 31.262,
+      "text": "machine.",
+      "words": [
+        {
+          "word": "machine.",
+          "start": 30.901,
+          "end": 31.262,
+          "score": 0.897,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.302,
+      "end": 33.027,
+      "text": "Inflation compounds.",
+      "words": [
+        {
+          "word": "Inflation",
+          "start": 31.302,
+          "end": 32.385,
+          "score": 0.848,
+          "emphasis": false
+        },
+        {
+          "word": "compounds.",
+          "start": 32.445,
+          "end": 33.027,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.468,
+      "end": 33.91,
+      "text": "So should your",
+      "words": [
+        {
+          "word": "So",
+          "start": 33.468,
+          "end": 33.589,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "should",
+          "start": 33.609,
+          "end": 33.769,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 33.789,
+          "end": 33.91,
+          "score": 0.988,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.95,
+      "end": 34.411,
+      "text": "knowledge.",
+      "words": [
+        {
+          "word": "knowledge.",
+          "start": 33.95,
+          "end": 34.411,
+          "score": 0.806,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.892,
+      "end": 35.755,
+      "text": "Follow The Ledger.",
+      "words": [
+        {
+          "word": "Follow",
+          "start": 34.892,
+          "end": 35.153,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 35.173,
+          "end": 35.274,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "Ledger.",
+          "start": 35.294,
+          "end": 35.755,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 86,
+    "captionCount": 35,
+    "voEnd": 35.755,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 8690,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T13:21:36.752Z",
+  "runId": 48790025290,
+  "release": {
+    "tag": "rk-gw-r06-cash-erodes-04",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r06-cash-erodes-04",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/gw-r06-cash-erodes-04.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/gw-r06-cash-erodes-04-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/gw-r06-cash-erodes-04.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/gw-r06-cash-erodes-04-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r06-cash-erodes-04/neon-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 36,
+      "expectedSeconds": 36,
+      "durationDrift": 0,
+      "sizeBytes": 1891949,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1080,
+      "expectedFrames": 1080,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 36,
+      "audioDuration": 36,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 79.8,
+      "frozenPct": 10.5,
+      "maxStaticRunSec": 0.9,
+      "sceneStaticPct": 42.2,
+      "maxSceneStaticRunSec": 0.4,
+      "blackPct": 0,
+      "sampledFrames": 1080,
+      "audioPeakDb": -1.475116,
+      "audioClipped": 0,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
