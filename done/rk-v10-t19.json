@@ -1,0 +1,2428 @@
+{
+  "id": "rk-v10-t19",
+  "notes": "v10 batch · WHY cities never sleep (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 25,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "WHY cities never sleep"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 280,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 281,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 282,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 283,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 284,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cities and systems, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 285,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "WHY cities never sleep",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "WHY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/kokoro-kokoro-af-heart-a-city-is-the-biggest-machine-hu-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A city is the biggest machine humans ever built, and it runs on trust nobody can see. Millions of strangers who will never meet, cooperating every second through invisible systems: prices, traffic lights, water pressure, the exact voltage in your socket. No one is in charge, and yet bread appears every morning. Cities concentrate talent into collisions, and collisions are where ideas have children. That is why cities keep growing while towns shrink, and why the most valuable real estate is not land, it is density. You do not need to love cities. You just need to notice that civilization is a group project running on rails none of us built, and it still arrives, every day, on time.",
+        "__speechLang": "en",
+        "__duration": 43.139
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/kokoro-kokoro-af-heart-a-city-is-the-biggest-machine-hu-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "A city is the biggest machine humans ever built, and it runs on trust nobody can see. Millions of strangers who will never meet, cooperating every second through invisible systems: prices, traffic lights, water pressure, the exact voltage in your socket. No one is in charge, and yet bread appears every morning. Cities concentrate talent into collisions, and collisions are where ideas have children. That is why cities keep growing while towns shrink, and why the most valuable real estate is not land, it is density. You do not need to love cities. You just need to notice that civilization is a group project running on rails none of us built, and it still arrives, every day, on time.",
+        "__speechLang": "en",
+        "__duration": 43.139
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t19/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t19.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "A",
+      "start": 0.2,
+      "end": 0.381,
+      "score": 0.592,
+      "emphasis": false
+    },
+    {
+      "word": "city",
+      "start": 0.401,
+      "end": 0.683,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.784,
+      "end": 0.844,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 0.904,
+      "end": 0.985,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "biggest",
+      "start": 1.045,
+      "end": 1.387,
+      "score": 0.711,
+      "emphasis": false
+    },
+    {
+      "word": "machine",
+      "start": 1.468,
+      "end": 1.81,
+      "score": 0.746,
+      "emphasis": false
+    },
+    {
+      "word": "humans",
+      "start": 1.89,
+      "end": 2.253,
+      "score": 0.877,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 2.373,
+      "end": 2.514,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "built,",
+      "start": 2.575,
+      "end": 2.836,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.259,
+      "end": 3.339,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 3.38,
+      "end": 3.42,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "runs",
+      "start": 3.5,
+      "end": 3.782,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 3.883,
+      "end": 3.963,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "trust",
+      "start": 4.044,
+      "end": 4.366,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "nobody",
+      "start": 4.507,
+      "end": 4.889,
+      "score": 0.952,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 4.929,
+      "end": 5.09,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "see.",
+      "start": 5.151,
+      "end": 5.573,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "Millions",
+      "start": 5.553,
+      "end": 6.537,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 6.597,
+      "end": 6.637,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "strangers",
+      "start": 6.697,
+      "end": 7.259,
+      "score": 0.728,
+      "emphasis": false
+    },
+    {
+      "word": "who",
+      "start": 7.36,
+      "end": 7.44,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 7.48,
+      "end": 7.621,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 7.661,
+      "end": 7.862,
+      "score": 0.655,
+      "emphasis": true
+    },
+    {
+      "word": "meet,",
+      "start": 7.902,
+      "end": 8.143,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "cooperating",
+      "start": 8.584,
+      "end": 9.227,
+      "score": 0.849,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 9.247,
+      "end": 9.568,
+      "score": 0.87,
+      "emphasis": false
+    },
+    {
+      "word": "second",
+      "start": 9.648,
+      "end": 9.97,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "through",
+      "start": 9.99,
+      "end": 10.271,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "invisible",
+      "start": 10.291,
+      "end": 10.833,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "systems:",
+      "start": 10.893,
+      "end": 11.315,
+      "score": 0.938,
+      "emphasis": false
+    },
+    {
+      "word": "prices,",
+      "start": 11.937,
+      "end": 12.379,
+      "score": 0.957,
+      "emphasis": false
+    },
+    {
+      "word": "traffic",
+      "start": 12.76,
+      "end": 13.102,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "lights,",
+      "start": 13.162,
+      "end": 13.423,
+      "score": 0.835,
+      "emphasis": false
+    },
+    {
+      "word": "water",
+      "start": 13.724,
+      "end": 13.985,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "pressure,",
+      "start": 14.025,
+      "end": 14.366,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 14.728,
+      "end": 14.828,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "exact",
+      "start": 14.888,
+      "end": 15.31,
+      "score": 0.675,
+      "emphasis": false
+    },
+    {
+      "word": "voltage",
+      "start": 15.39,
+      "end": 15.812,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 15.852,
+      "end": 15.892,
+      "score": 0.594,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 15.912,
+      "end": 15.992,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "socket.",
+      "start": 16.013,
+      "end": 16.153,
+      "score": 0.142,
+      "emphasis": false
+    },
+    {
+      "word": "No",
+      "start": 16.133,
+      "end": 16.434,
+      "score": 0.543,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 16.916,
+      "end": 17.197,
+      "score": 0.776,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 17.277,
+      "end": 17.358,
+      "score": 0.794,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 17.418,
+      "end": 17.478,
+      "score": 0.647,
+      "emphasis": false
+    },
+    {
+      "word": "charge,",
+      "start": 17.558,
+      "end": 17.98,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 18.321,
+      "end": 18.401,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "yet",
+      "start": 18.462,
+      "end": 18.602,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "bread",
+      "start": 18.703,
+      "end": 18.943,
+      "score": 0.709,
+      "emphasis": false
+    },
+    {
+      "word": "appears",
+      "start": 19.024,
+      "end": 19.385,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 19.405,
+      "end": 19.746,
+      "score": 0.852,
+      "emphasis": false
+    },
+    {
+      "word": "morning.",
+      "start": 19.807,
+      "end": 20.148,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "Cities",
+      "start": 20.85,
+      "end": 21.192,
+      "score": 0.82,
+      "emphasis": false
+    },
+    {
+      "word": "concentrate",
+      "start": 21.272,
+      "end": 21.814,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "talent",
+      "start": 21.894,
+      "end": 22.276,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 22.336,
+      "end": 22.476,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "collisions,",
+      "start": 22.517,
+      "end": 23.018,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 23.42,
+      "end": 23.5,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "collisions",
+      "start": 23.56,
+      "end": 24.062,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 24.102,
+      "end": 24.263,
+      "score": 0.76,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 24.303,
+      "end": 24.464,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "ideas",
+      "start": 24.604,
+      "end": 25.026,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 25.046,
+      "end": 25.126,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "children.",
+      "start": 25.146,
+      "end": 25.347,
+      "score": 0.081,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 25.327,
+      "end": 25.709,
+      "score": 0.258,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 25.749,
+      "end": 26.714,
+      "score": 0.661,
+      "emphasis": false
+    },
+    {
+      "word": "why",
+      "start": 26.774,
+      "end": 26.935,
+      "score": 0.737,
+      "emphasis": true
+    },
+    {
+      "word": "cities",
+      "start": 26.975,
+      "end": 27.397,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 27.457,
+      "end": 27.618,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "growing",
+      "start": 27.698,
+      "end": 28.02,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "while",
+      "start": 28.06,
+      "end": 28.221,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "towns",
+      "start": 28.281,
+      "end": 28.643,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "shrink,",
+      "start": 28.723,
+      "end": 29.024,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 29.466,
+      "end": 29.547,
+      "score": 0.973,
+      "emphasis": false
+    },
+    {
+      "word": "why",
+      "start": 29.607,
+      "end": 29.728,
+      "score": 0.944,
+      "emphasis": true
+    },
+    {
+      "word": "the",
+      "start": 29.748,
+      "end": 29.848,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "most",
+      "start": 29.888,
+      "end": 30.049,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "valuable",
+      "start": 30.15,
+      "end": 30.632,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 30.712,
+      "end": 30.953,
+      "score": 0.764,
+      "emphasis": true
+    },
+    {
+      "word": "estate",
+      "start": 31.054,
+      "end": 31.436,
+      "score": 0.716,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 31.536,
+      "end": 31.616,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 31.657,
+      "end": 31.838,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "land,",
+      "start": 31.898,
+      "end": 32.199,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 32.641,
+      "end": 32.702,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 32.762,
+      "end": 32.842,
+      "score": 0.972,
+      "emphasis": false
+    },
+    {
+      "word": "density.",
+      "start": 32.862,
+      "end": 33.365,
+      "score": 0.935,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 33.666,
+      "end": 33.767,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "do",
+      "start": 33.807,
+      "end": 33.887,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 33.927,
+      "end": 34.108,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "need",
+      "start": 34.168,
+      "end": 34.369,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 34.43,
+      "end": 34.47,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "love",
+      "start": 34.49,
+      "end": 34.57,
+      "score": 0.154,
+      "emphasis": false
+    },
+    {
+      "word": "cities.",
+      "start": 34.59,
+      "end": 34.731,
+      "score": 0.145,
+      "emphasis": false
+    },
+    {
+      "word": "You",
+      "start": 34.711,
+      "end": 35.815,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 35.855,
+      "end": 36.035,
+      "score": 0.703,
+      "emphasis": false
+    },
+    {
+      "word": "need",
+      "start": 36.075,
+      "end": 36.216,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 36.256,
+      "end": 36.316,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "notice",
+      "start": 36.376,
+      "end": 36.697,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 36.758,
+      "end": 36.878,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "civilization",
+      "start": 36.958,
+      "end": 37.741,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 37.781,
+      "end": 37.921,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 37.982,
+      "end": 38.022,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "group",
+      "start": 38.062,
+      "end": 38.303,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "project",
+      "start": 38.363,
+      "end": 38.804,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "running",
+      "start": 38.905,
+      "end": 39.165,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 39.226,
+      "end": 39.286,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "rails",
+      "start": 39.346,
+      "end": 39.647,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "none",
+      "start": 39.727,
+      "end": 39.868,
+      "score": 0.564,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 39.908,
+      "end": 39.948,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "us",
+      "start": 40.008,
+      "end": 40.068,
+      "score": 0.64,
+      "emphasis": false
+    },
+    {
+      "word": "built,",
+      "start": 40.129,
+      "end": 40.389,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 40.851,
+      "end": 40.931,
+      "score": 0.854,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 40.971,
+      "end": 41.011,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 41.072,
+      "end": 41.312,
+      "score": 0.766,
+      "emphasis": false
+    },
+    {
+      "word": "arrives,",
+      "start": 41.373,
+      "end": 41.894,
+      "score": 0.904,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 42.195,
+      "end": 42.396,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "day,",
+      "start": 42.436,
+      "end": 42.657,
+      "score": 0.926,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 42.817,
+      "end": 42.898,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "time.",
+      "start": 42.958,
+      "end": 43.359,
+      "score": 0.808,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 0.985,
+      "text": "A city is the",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.2,
+          "end": 0.381,
+          "score": 0.592,
+          "emphasis": false
+        },
+        {
+          "word": "city",
+          "start": 0.401,
+          "end": 0.683,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.784,
+          "end": 0.844,
+          "score": 0.81,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 0.904,
+          "end": 0.985,
+          "score": 0.753,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.045,
+      "end": 2.514,
+      "text": "biggest machine humans ever",
+      "words": [
+        {
+          "word": "biggest",
+          "start": 1.045,
+          "end": 1.387,
+          "score": 0.711,
+          "emphasis": false
+        },
+        {
+          "word": "machine",
+          "start": 1.468,
+          "end": 1.81,
+          "score": 0.746,
+          "emphasis": false
+        },
+        {
+          "word": "humans",
+          "start": 1.89,
+          "end": 2.253,
+          "score": 0.877,
+          "emphasis": false
+        },
+        {
+          "word": "ever",
+          "start": 2.373,
+          "end": 2.514,
+          "score": 0.81,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.575,
+      "end": 3.782,
+      "text": "built, and it runs",
+      "words": [
+        {
+          "word": "built,",
+          "start": 2.575,
+          "end": 2.836,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.259,
+          "end": 3.339,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 3.38,
+          "end": 3.42,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "runs",
+          "start": 3.5,
+          "end": 3.782,
+          "score": 0.768,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.883,
+      "end": 5.09,
+      "text": "on trust nobody can",
+      "words": [
+        {
+          "word": "on",
+          "start": 3.883,
+          "end": 3.963,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "trust",
+          "start": 4.044,
+          "end": 4.366,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "nobody",
+          "start": 4.507,
+          "end": 4.889,
+          "score": 0.952,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 4.929,
+          "end": 5.09,
+          "score": 0.927,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.151,
+      "end": 7.259,
+      "text": "see. Millions of strangers",
+      "words": [
+        {
+          "word": "see.",
+          "start": 5.151,
+          "end": 5.573,
+          "score": 0.927,
+          "emphasis": false
+        },
+        {
+          "word": "Millions",
+          "start": 5.553,
+          "end": 6.537,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 6.597,
+          "end": 6.637,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "strangers",
+          "start": 6.697,
+          "end": 7.259,
+          "score": 0.728,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.36,
+      "end": 8.143,
+      "text": "who will never meet,",
+      "words": [
+        {
+          "word": "who",
+          "start": 7.36,
+          "end": 7.44,
+          "score": 0.956,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 7.48,
+          "end": 7.621,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "never",
+          "start": 7.661,
+          "end": 7.862,
+          "score": 0.655,
+          "emphasis": true
+        },
+        {
+          "word": "meet,",
+          "start": 7.902,
+          "end": 8.143,
+          "score": 0.861,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.584,
+      "end": 10.271,
+      "text": "cooperating every second through",
+      "words": [
+        {
+          "word": "cooperating",
+          "start": 8.584,
+          "end": 9.227,
+          "score": 0.849,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 9.247,
+          "end": 9.568,
+          "score": 0.87,
+          "emphasis": false
+        },
+        {
+          "word": "second",
+          "start": 9.648,
+          "end": 9.97,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "through",
+          "start": 9.99,
+          "end": 10.271,
+          "score": 0.586,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.291,
+      "end": 13.102,
+      "text": "invisible systems: prices, traffic",
+      "words": [
+        {
+          "word": "invisible",
+          "start": 10.291,
+          "end": 10.833,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "systems:",
+          "start": 10.893,
+          "end": 11.315,
+          "score": 0.938,
+          "emphasis": false
+        },
+        {
+          "word": "prices,",
+          "start": 11.937,
+          "end": 12.379,
+          "score": 0.957,
+          "emphasis": false
+        },
+        {
+          "word": "traffic",
+          "start": 12.76,
+          "end": 13.102,
+          "score": 0.903,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.162,
+      "end": 14.828,
+      "text": "lights, water pressure, the",
+      "words": [
+        {
+          "word": "lights,",
+          "start": 13.162,
+          "end": 13.423,
+          "score": 0.835,
+          "emphasis": false
+        },
+        {
+          "word": "water",
+          "start": 13.724,
+          "end": 13.985,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "pressure,",
+          "start": 14.025,
+          "end": 14.366,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 14.728,
+          "end": 14.828,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.888,
+      "end": 15.992,
+      "text": "exact voltage in your",
+      "words": [
+        {
+          "word": "exact",
+          "start": 14.888,
+          "end": 15.31,
+          "score": 0.675,
+          "emphasis": false
+        },
+        {
+          "word": "voltage",
+          "start": 15.39,
+          "end": 15.812,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 15.852,
+          "end": 15.892,
+          "score": 0.594,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 15.912,
+          "end": 15.992,
+          "score": 0,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.013,
+      "end": 17.358,
+      "text": "socket. No one is",
+      "words": [
+        {
+          "word": "socket.",
+          "start": 16.013,
+          "end": 16.153,
+          "score": 0.142,
+          "emphasis": false
+        },
+        {
+          "word": "No",
+          "start": 16.133,
+          "end": 16.434,
+          "score": 0.543,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 16.916,
+          "end": 17.197,
+          "score": 0.776,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 17.277,
+          "end": 17.358,
+          "score": 0.794,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.418,
+      "end": 18.602,
+      "text": "in charge, and yet",
+      "words": [
+        {
+          "word": "in",
+          "start": 17.418,
+          "end": 17.478,
+          "score": 0.647,
+          "emphasis": false
+        },
+        {
+          "word": "charge,",
+          "start": 17.558,
+          "end": 17.98,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 18.321,
+          "end": 18.401,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "yet",
+          "start": 18.462,
+          "end": 18.602,
+          "score": 0.822,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.703,
+      "end": 20.148,
+      "text": "bread appears every morning.",
+      "words": [
+        {
+          "word": "bread",
+          "start": 18.703,
+          "end": 18.943,
+          "score": 0.709,
+          "emphasis": false
+        },
+        {
+          "word": "appears",
+          "start": 19.024,
+          "end": 19.385,
+          "score": 0.823,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 19.405,
+          "end": 19.746,
+          "score": 0.852,
+          "emphasis": false
+        },
+        {
+          "word": "morning.",
+          "start": 19.807,
+          "end": 20.148,
+          "score": 0.916,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.85,
+      "end": 22.476,
+      "text": "Cities concentrate talent into",
+      "words": [
+        {
+          "word": "Cities",
+          "start": 20.85,
+          "end": 21.192,
+          "score": 0.82,
+          "emphasis": false
+        },
+        {
+          "word": "concentrate",
+          "start": 21.272,
+          "end": 21.814,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "talent",
+          "start": 21.894,
+          "end": 22.276,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 22.336,
+          "end": 22.476,
+          "score": 0.97,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.517,
+      "end": 24.263,
+      "text": "collisions, and collisions are",
+      "words": [
+        {
+          "word": "collisions,",
+          "start": 22.517,
+          "end": 23.018,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 23.42,
+          "end": 23.5,
+          "score": 0.979,
+          "emphasis": false
+        },
+        {
+          "word": "collisions",
+          "start": 23.56,
+          "end": 24.062,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 24.102,
+          "end": 24.263,
+          "score": 0.76,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.303,
+      "end": 25.347,
+      "text": "where ideas have children.",
+      "words": [
+        {
+          "word": "where",
+          "start": 24.303,
+          "end": 24.464,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "ideas",
+          "start": 24.604,
+          "end": 25.026,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 25.046,
+          "end": 25.126,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "children.",
+          "start": 25.146,
+          "end": 25.347,
+          "score": 0.081,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.327,
+      "end": 27.397,
+      "text": "That is why cities",
+      "words": [
+        {
+          "word": "That",
+          "start": 25.327,
+          "end": 25.709,
+          "score": 0.258,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 25.749,
+          "end": 26.714,
+          "score": 0.661,
+          "emphasis": false
+        },
+        {
+          "word": "why",
+          "start": 26.774,
+          "end": 26.935,
+          "score": 0.737,
+          "emphasis": true
+        },
+        {
+          "word": "cities",
+          "start": 26.975,
+          "end": 27.397,
+          "score": 0.864,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.457,
+      "end": 28.643,
+      "text": "keep growing while towns",
+      "words": [
+        {
+          "word": "keep",
+          "start": 27.457,
+          "end": 27.618,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "growing",
+          "start": 27.698,
+          "end": 28.02,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "while",
+          "start": 28.06,
+          "end": 28.221,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "towns",
+          "start": 28.281,
+          "end": 28.643,
+          "score": 0.826,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.723,
+      "end": 29.848,
+      "text": "shrink, and why the",
+      "words": [
+        {
+          "word": "shrink,",
+          "start": 28.723,
+          "end": 29.024,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 29.466,
+          "end": 29.547,
+          "score": 0.973,
+          "emphasis": false
+        },
+        {
+          "word": "why",
+          "start": 29.607,
+          "end": 29.728,
+          "score": 0.944,
+          "emphasis": true
+        },
+        {
+          "word": "the",
+          "start": 29.748,
+          "end": 29.848,
+          "score": 0.777,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.888,
+      "end": 31.436,
+      "text": "most valuable real estate",
+      "words": [
+        {
+          "word": "most",
+          "start": 29.888,
+          "end": 30.049,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "valuable",
+          "start": 30.15,
+          "end": 30.632,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "real",
+          "start": 30.712,
+          "end": 30.953,
+          "score": 0.764,
+          "emphasis": true
+        },
+        {
+          "word": "estate",
+          "start": 31.054,
+          "end": 31.436,
+          "score": 0.716,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.536,
+      "end": 32.702,
+      "text": "is not land, it",
+      "words": [
+        {
+          "word": "is",
+          "start": 31.536,
+          "end": 31.616,
+          "score": 0.857,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 31.657,
+          "end": 31.838,
+          "score": 0.74,
+          "emphasis": false
+        },
+        {
+          "word": "land,",
+          "start": 31.898,
+          "end": 32.199,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 32.641,
+          "end": 32.702,
+          "score": 0.996,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.762,
+      "end": 33.887,
+      "text": "is density. You do",
+      "words": [
+        {
+          "word": "is",
+          "start": 32.762,
+          "end": 32.842,
+          "score": 0.972,
+          "emphasis": false
+        },
+        {
+          "word": "density.",
+          "start": 32.862,
+          "end": 33.365,
+          "score": 0.935,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 33.666,
+          "end": 33.767,
+          "score": 0.985,
+          "emphasis": false
+        },
+        {
+          "word": "do",
+          "start": 33.807,
+          "end": 33.887,
+          "score": 0.982,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.927,
+      "end": 34.57,
+      "text": "not need to love",
+      "words": [
+        {
+          "word": "not",
+          "start": 33.927,
+          "end": 34.108,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "need",
+          "start": 34.168,
+          "end": 34.369,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 34.43,
+          "end": 34.47,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "love",
+          "start": 34.49,
+          "end": 34.57,
+          "score": 0.154,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.59,
+      "end": 36.216,
+      "text": "cities. You just need",
+      "words": [
+        {
+          "word": "cities.",
+          "start": 34.59,
+          "end": 34.731,
+          "score": 0.145,
+          "emphasis": false
+        },
+        {
+          "word": "You",
+          "start": 34.711,
+          "end": 35.815,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "just",
+          "start": 35.855,
+          "end": 36.035,
+          "score": 0.703,
+          "emphasis": false
+        },
+        {
+          "word": "need",
+          "start": 36.075,
+          "end": 36.216,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.256,
+      "end": 37.741,
+      "text": "to notice that civilization",
+      "words": [
+        {
+          "word": "to",
+          "start": 36.256,
+          "end": 36.316,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "notice",
+          "start": 36.376,
+          "end": 36.697,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 36.758,
+          "end": 36.878,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "civilization",
+          "start": 36.958,
+          "end": 37.741,
+          "score": 0.854,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.781,
+      "end": 38.804,
+      "text": "is a group project",
+      "words": [
+        {
+          "word": "is",
+          "start": 37.781,
+          "end": 37.921,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 37.982,
+          "end": 38.022,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "group",
+          "start": 38.062,
+          "end": 38.303,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "project",
+          "start": 38.363,
+          "end": 38.804,
+          "score": 0.891,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.905,
+      "end": 39.868,
+      "text": "running on rails none",
+      "words": [
+        {
+          "word": "running",
+          "start": 38.905,
+          "end": 39.165,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 39.226,
+          "end": 39.286,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "rails",
+          "start": 39.346,
+          "end": 39.647,
+          "score": 0.854,
+          "emphasis": false
+        },
+        {
+          "word": "none",
+          "start": 39.727,
+          "end": 39.868,
+          "score": 0.564,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 39.908,
+      "end": 40.931,
+      "text": "of us built, and",
+      "words": [
+        {
+          "word": "of",
+          "start": 39.908,
+          "end": 39.948,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "us",
+          "start": 40.008,
+          "end": 40.068,
+          "score": 0.64,
+          "emphasis": false
+        },
+        {
+          "word": "built,",
+          "start": 40.129,
+          "end": 40.389,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 40.851,
+          "end": 40.931,
+          "score": 0.854,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 40.971,
+      "end": 42.396,
+      "text": "it still arrives, every",
+      "words": [
+        {
+          "word": "it",
+          "start": 40.971,
+          "end": 41.011,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 41.072,
+          "end": 41.312,
+          "score": 0.766,
+          "emphasis": false
+        },
+        {
+          "word": "arrives,",
+          "start": 41.373,
+          "end": 41.894,
+          "score": 0.904,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 42.195,
+          "end": 42.396,
+          "score": 0.816,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 42.436,
+      "end": 43.359,
+      "text": "day, on time.",
+      "words": [
+        {
+          "word": "day,",
+          "start": 42.436,
+          "end": 42.657,
+          "score": 0.926,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 42.817,
+          "end": 42.898,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "time.",
+          "start": 42.958,
+          "end": 43.359,
+          "score": 0.808,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 119,
+    "captionCount": 30,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 543960,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:25:40.676Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t19",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t19",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/rk-v10-t19.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/rk-v10-t19-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/rk-v10-t19.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t19/rk-v10-t19-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 25560182,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.4,
+      "frozenPct": 1.8,
+      "maxStaticRunSec": 1.03,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
