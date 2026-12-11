@@ -1,11 +1,8 @@
 {
   "id": "gw-car-01",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:16:26.248Z",
-  "note": "html job",
-  "durationSeconds": 5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:16:27.723Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "seconds": 1
 }
