@@ -1,0 +1,1043 @@
+{
+  "id": "rk-v9r-24-everest",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 14/20 — GROWING PEAK · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "GROWING PEAK"
+    }
+  },
+  "duration": 16,
+  "seed": 924,
+  "background": "#080a0d",
+  "script": "Mount Everest is still under construction. Every year, India rams into Asia a little harder, pushing the Himalayas up by a few millimeters — and the roof of the world rises with them. The maps keep getting older. The mountain does not.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "majestic mount everest summit at dawn with a snow plume blowing off the peak, vertical composition, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 340
+      },
+      {
+        "id": "broll2",
+        "prompt": "the endless himalayan range seen above a sea of clouds at sunrise, aerial photography",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 341
+      },
+      {
+        "id": "broll3",
+        "prompt": "tectonic plates colliding beneath glowing rising mountains, scientific concept art, dramatic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 342
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "EVEREST IS STILL GROWING",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "GROWING"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#e2e8f0",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "A FEW MILLIMETERS · EVERY YEAR",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#e2e8f0",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE ROOF IS UNDER CONSTRUCTION",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/kokoro-kokoro-af-nova-mount-everest-is-still-under-cons-0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_nova",
+        "__script": "Mount Everest is still under construction. Every year, India rams into Asia a little harder, pushing the Himalayas up by a few millimeters — and the roof of the world rises with them. The maps keep getting older. The mountain does not.",
+        "__speechLang": "en",
+        "__duration": 12.608
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-bgm-tense.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "tense"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-24-everest/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#e2e8f0"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-24-everest.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/majestic%20mount%20everest%20summit%20at%20dawn%20with%20a%20snow%20plume%20blowing%20off%20the%20peak%2C%20vertical%20composition%2C%20cinematic?width=1080&height=1920&seed=340&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/the%20endless%20himalayan%20range%20seen%20above%20a%20sea%20of%20clouds%20at%20sunrise%2C%20aerial%20photography?width=1080&height=1920&seed=341&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/tectonic%20plates%20colliding%20beneath%20glowing%20rising%20mountains%2C%20scientific%20concept%20art%2C%20dramatic?width=1080&height=1920&seed=342&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:tense"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Mount",
+      "start": 0.5,
+      "end": 0.781,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "Everest",
+      "start": 0.861,
+      "end": 1.162,
+      "score": 0.69,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 1.223,
+      "end": 1.283,
+      "score": 0.587,
+      "emphasis": false
+    },
+    {
+      "word": "still",
+      "start": 1.323,
+      "end": 1.544,
+      "score": 0.819,
+      "emphasis": false
+    },
+    {
+      "word": "under",
+      "start": 1.584,
+      "end": 1.745,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "construction.",
+      "start": 1.805,
+      "end": 2.387,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 2.969,
+      "end": 3.15,
+      "score": 0.617,
+      "emphasis": false
+    },
+    {
+      "word": "year,",
+      "start": 3.19,
+      "end": 3.371,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "India",
+      "start": 3.431,
+      "end": 3.853,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "rams",
+      "start": 3.933,
+      "end": 4.254,
+      "score": 0.781,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 4.314,
+      "end": 4.475,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "Asia",
+      "start": 4.595,
+      "end": 4.876,
+      "score": 0.955,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 4.917,
+      "end": 4.957,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "little",
+      "start": 4.977,
+      "end": 5.137,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "harder,",
+      "start": 5.178,
+      "end": 5.479,
+      "score": 0.929,
+      "emphasis": false
+    },
+    {
+      "word": "pushing",
+      "start": 5.659,
+      "end": 5.961,
+      "score": 0.811,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 6.001,
+      "end": 6.061,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "Himalayas",
+      "start": 6.101,
+      "end": 6.603,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "up",
+      "start": 6.723,
+      "end": 6.804,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 6.864,
+      "end": 6.964,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 6.984,
+      "end": 7.024,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "few",
+      "start": 7.105,
+      "end": 7.265,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "millimeters",
+      "start": 7.286,
+      "end": 7.767,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "—",
+      "start": 7.787,
+      "end": 7.827,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 7.948,
+      "end": 8.028,
+      "score": 0.979,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.068,
+      "end": 8.129,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "roof",
+      "start": 8.169,
+      "end": 8.37,
+      "score": 0.719,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 8.41,
+      "end": 8.45,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 8.49,
+      "end": 8.57,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "world",
+      "start": 8.631,
+      "end": 8.851,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "rises",
+      "start": 8.952,
+      "end": 9.313,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 9.373,
+      "end": 9.494,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "them.",
+      "start": 9.554,
+      "end": 9.715,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 10.217,
+      "end": 10.297,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "maps",
+      "start": 10.337,
+      "end": 10.578,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 10.638,
+      "end": 10.859,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "getting",
+      "start": 10.899,
+      "end": 11.12,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "older.",
+      "start": 11.24,
+      "end": 11.943,
+      "score": 0.771,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 11.923,
+      "end": 12.046,
+      "score": 0.12,
+      "emphasis": false
+    },
+    {
+      "word": "mountain",
+      "start": 12.066,
+      "end": 12.25,
+      "score": 0.126,
+      "emphasis": false
+    },
+    {
+      "word": "does",
+      "start": 12.27,
+      "end": 12.393,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "not.",
+      "start": 12.454,
+      "end": 13.128,
+      "score": 0.886,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.544,
+      "text": "Mount Everest is still",
+      "words": [
+        {
+          "word": "Mount",
+          "start": 0.5,
+          "end": 0.781,
+          "score": 0.752,
+          "emphasis": false
+        },
+        {
+          "word": "Everest",
+          "start": 0.861,
+          "end": 1.162,
+          "score": 0.69,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 1.223,
+          "end": 1.283,
+          "score": 0.587,
+          "emphasis": false
+        },
+        {
+          "word": "still",
+          "start": 1.323,
+          "end": 1.544,
+          "score": 0.819,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.584,
+      "end": 3.371,
+      "text": "under construction. Every year,",
+      "words": [
+        {
+          "word": "under",
+          "start": 1.584,
+          "end": 1.745,
+          "score": 0.899,
+          "emphasis": false
+        },
+        {
+          "word": "construction.",
+          "start": 1.805,
+          "end": 2.387,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 2.969,
+          "end": 3.15,
+          "score": 0.617,
+          "emphasis": false
+        },
+        {
+          "word": "year,",
+          "start": 3.19,
+          "end": 3.371,
+          "score": 0.873,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.431,
+      "end": 4.876,
+      "text": "India rams into Asia",
+      "words": [
+        {
+          "word": "India",
+          "start": 3.431,
+          "end": 3.853,
+          "score": 0.962,
+          "emphasis": false
+        },
+        {
+          "word": "rams",
+          "start": 3.933,
+          "end": 4.254,
+          "score": 0.781,
+          "emphasis": false
+        },
+        {
+          "word": "into",
+          "start": 4.314,
+          "end": 4.475,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "Asia",
+          "start": 4.595,
+          "end": 4.876,
+          "score": 0.955,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.917,
+      "end": 5.961,
+      "text": "a little harder, pushing",
+      "words": [
+        {
+          "word": "a",
+          "start": 4.917,
+          "end": 4.957,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "little",
+          "start": 4.977,
+          "end": 5.137,
+          "score": 0.987,
+          "emphasis": false
+        },
+        {
+          "word": "harder,",
+          "start": 5.178,
+          "end": 5.479,
+          "score": 0.929,
+          "emphasis": false
+        },
+        {
+          "word": "pushing",
+          "start": 5.659,
+          "end": 5.961,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.001,
+      "end": 6.964,
+      "text": "the Himalayas up by",
+      "words": [
+        {
+          "word": "the",
+          "start": 6.001,
+          "end": 6.061,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "Himalayas",
+          "start": 6.101,
+          "end": 6.603,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "up",
+          "start": 6.723,
+          "end": 6.804,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 6.864,
+          "end": 6.964,
+          "score": 0.985,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.984,
+      "end": 7.827,
+      "text": "a few millimeters —",
+      "words": [
+        {
+          "word": "a",
+          "start": 6.984,
+          "end": 7.024,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "few",
+          "start": 7.105,
+          "end": 7.265,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "millimeters",
+          "start": 7.286,
+          "end": 7.767,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "—",
+          "start": 7.787,
+          "end": 7.827,
+          "score": 0.867,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.948,
+      "end": 8.45,
+      "text": "and the roof of",
+      "words": [
+        {
+          "word": "and",
+          "start": 7.948,
+          "end": 8.028,
+          "score": 0.979,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 8.068,
+          "end": 8.129,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "roof",
+          "start": 8.169,
+          "end": 8.37,
+          "score": 0.719,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 8.41,
+          "end": 8.45,
+          "score": 0.986,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.49,
+      "end": 9.494,
+      "text": "the world rises with",
+      "words": [
+        {
+          "word": "the",
+          "start": 8.49,
+          "end": 8.57,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "world",
+          "start": 8.631,
+          "end": 8.851,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "rises",
+          "start": 8.952,
+          "end": 9.313,
+          "score": 0.985,
+          "emphasis": false
+        },
+        {
+          "word": "with",
+          "start": 9.373,
+          "end": 9.494,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.554,
+      "end": 10.859,
+      "text": "them. The maps keep",
+      "words": [
+        {
+          "word": "them.",
+          "start": 9.554,
+          "end": 9.715,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 10.217,
+          "end": 10.297,
+          "score": 0.94,
+          "emphasis": false
+        },
+        {
+          "word": "maps",
+          "start": 10.337,
+          "end": 10.578,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "keep",
+          "start": 10.638,
+          "end": 10.859,
+          "score": 0.946,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.899,
+      "end": 12.25,
+      "text": "getting older. The mountain",
+      "words": [
+        {
+          "word": "getting",
+          "start": 10.899,
+          "end": 11.12,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "older.",
+          "start": 11.24,
+          "end": 11.943,
+          "score": 0.771,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 11.923,
+          "end": 12.046,
+          "score": 0.12,
+          "emphasis": false
+        },
+        {
+          "word": "mountain",
+          "start": 12.066,
+          "end": 12.25,
+          "score": 0.126,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.27,
+      "end": 13.128,
+      "text": "does not.",
+      "words": [
+        {
+          "word": "does",
+          "start": 12.27,
+          "end": 12.393,
+          "score": 0.734,
+          "emphasis": false
+        },
+        {
+          "word": "not.",
+          "start": 12.454,
+          "end": 13.128,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 42,
+    "captionCount": 11,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 328332,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:47:40.973Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-24-everest",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-24-everest",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7793188,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.5,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
