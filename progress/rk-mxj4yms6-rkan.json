@@ -1,7 +1,12 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48813030241",
-  "updatedAt": "2026-12-11T15:23:54.446Z"
+  "updatedAt": "2026-12-11T15:25:35.876Z",
+  "note": "html job",
+  "durationSeconds": 30,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48813030241"
 }
