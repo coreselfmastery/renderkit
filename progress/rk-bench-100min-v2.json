@@ -1,13 +1,9 @@
 {
   "id": "rk-bench-100min-v2",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T20:55:32.817Z",
-  "framesDone": 8293,
-  "framesTotal": 9000,
-  "note": "chunk 1/20",
-  "progressFraction": 0.921,
-  "etaSec": 313,
-  "seconds": 1253,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T20:59:54.903Z",
+  "note": "stitching 20 chunks + audio mastering",
+  "seconds": 0,
   "runId": "48869749768"
 }
