@@ -1,9 +1,9 @@
 {
   "id": "gw-r01-backed-by-nothing-04",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:58:08.619Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 28,
-  "seconds": 439
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:58:11.892Z",
+  "note": "publishing public release",
+  "etaSec": 14,
+  "seconds": 442
 }
