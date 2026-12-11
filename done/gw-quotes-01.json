@@ -1,0 +1,51 @@
+{
+  "id": "gw-quotes-01",
+  "createdAt": "2026-12-11T10:53:54.755Z",
+  "output": {
+    "kind": "graphic",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "png"
+  },
+  "duration": 1.5,
+  "background": "#0A1420",
+  "settleMs": 400,
+  "notes": "Ledger quote cards — 3",
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05,
+    "color": "#ffffff",
+    "background": "rgba(0,0,0,0.55)",
+    "style": "hormozi-pop"
+  },
+  "graphic": {
+    "slides": 3
+  },
+  "__file": "/__w/renderkit/renderkit/queue/gw-quotes-01.json",
+  "htmlOmitted": true,
+  "htmlBytes": 5969,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T10:55:15.274Z",
+  "runId": 48768024636,
+  "release": {
+    "tag": "rk-gw-quotes-01",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-quotes-01",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-01.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-02.png",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-03.png"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-01.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-02.png",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-quotes-01/gw-quotes-01-03.png"
+  ]
+}
