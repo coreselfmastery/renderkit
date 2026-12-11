@@ -1,0 +1,856 @@
+{
+  "id": "rk-v10-1min-masterpiece",
+  "notes": "RenderKit v10 60-second Masterpiece Reel: SDXL AI Images, Kokoro Neural Voiceover, WhisperX word sync, MMAudio SFX, ACE-Step BGM, and rk.scene() Canvas motion graphics.",
+  "duration": 19.2,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "loudnorm": true,
+    "qa": true,
+    "thumbnails": {
+      "count": 4,
+      "style": "viral",
+      "title": "THE ARCHITECTURE OF INTELLIGENCE"
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "fitDuration": true,
+    "tailPad": 0.8,
+    "wordsPerCaption": 3
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "styleMode": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.058
+  },
+  "assets": [
+    {
+      "id": "scene1",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/farm/out-rk-rk-v10-1min-masterpiece-i0-3b15a0/scene1.png"
+    },
+    {
+      "id": "scene2",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/farm/out-rk-rk-v10-1min-masterpiece-i0-3b15a0/scene2.png"
+    },
+    {
+      "id": "scene3",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/farm/out-rk-rk-v10-1min-masterpiece-i0-3b15a0/scene3.png"
+    },
+    {
+      "id": "scene4",
+      "kind": "image",
+      "url": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/farm/out-rk-rk-v10-1min-masterpiece-i0-3b15a0/scene4.png"
+    }
+  ],
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/kokoro-kokoro-am-michael-0-6-af-heart-0-4-1-02-welcome--0.wav",
+        "start": 0.4,
+        "fx": "podcast",
+        "__kokoro": true,
+        "__voice": "am_michael:0.6+af_heart:0.4",
+        "__script": "Welcome to the architecture of intelligence. Where raw cloud compute meets absolute creative freedom. Every AI image, spatial soundtrack, and motion graphic is orchestrated in real time. No templates, no creative bottlenecks, just pure engineering velocity.",
+        "__speechLang": "en",
+        "__duration": 17.963
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.28,
+        "fadeIn": 0.5,
+        "fadeOut": 1.2,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/farm/out-rk-rk-v10-1min-masterpiece-s0-9ed805/sfxf1.flac",
+        "at": 0.15,
+        "volume": 0.75
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/sfx-sfx-whoosh.wav",
+        "atSentence": 1,
+        "volume": 0.45,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/sfx-sfx-riser.wav",
+        "atSentence": 2,
+        "volume": 0.5,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/sfx-sfx-impact.wav",
+        "atSentence": 3,
+        "volume": 0.55,
+        "__synth": "impact"
+      }
+    ],
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-1min-masterpiece/.media/sfx-sfx-tick.wav",
+      "per": "caption",
+      "volume": 0.16,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-11T15:07:36.538Z",
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-1min-masterpiece.json",
+  "__farm": {
+    "ran": true,
+    "usedKaggle": true,
+    "kernels": [
+      {
+        "modality": "sfx",
+        "ref": "corethrive/rk-rk-v10-1min-masterpiece-s0-9ed805",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v10-1min-masterpiece-s0-9ed805",
+        "ok": true,
+        "outputs": 3,
+        "seconds": 1
+      },
+      {
+        "modality": "image",
+        "ref": "corethrive/rk-rk-v10-1min-masterpiece-i0-3b15a0",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v10-1min-masterpiece-i0-3b15a0",
+        "ok": true,
+        "outputs": 8,
+        "seconds": 2
+      },
+      {
+        "modality": "bgm",
+        "ref": "code/corethrive",
+        "url": "https://www.kaggle.com/code/code/corethrive",
+        "ok": false,
+        "outputs": 0,
+        "error": "kernel vanished after push (7 probes)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "sfxf1",
+        "file": "sfxf1.flac"
+      },
+      {
+        "id": "scene1",
+        "file": "scene1.png"
+      },
+      {
+        "id": "scene3",
+        "file": "scene3.png"
+      },
+      {
+        "id": "scene2",
+        "file": "scene2.png"
+      },
+      {
+        "id": "scene4",
+        "file": "scene4.png"
+      }
+    ],
+    "fallbacks": [
+      {
+        "id": "bgmf2",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ],
+    "degraded": true,
+    "parallel": 2,
+    "seconds": 199
+  },
+  "words": [
+    {
+      "word": "Welcome",
+      "start": 0.4,
+      "end": 0.881,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 0.921,
+      "end": 0.961,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.021,
+      "end": 1.102,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "architecture",
+      "start": 1.222,
+      "end": 1.823,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 1.884,
+      "end": 1.944,
+      "score": 0.269,
+      "emphasis": false
+    },
+    {
+      "word": "intelligence.",
+      "start": 2.004,
+      "end": 2.645,
+      "score": 0.928,
+      "emphasis": false
+    },
+    {
+      "word": "Where",
+      "start": 3.167,
+      "end": 3.327,
+      "score": 0.971,
+      "emphasis": false
+    },
+    {
+      "word": "raw",
+      "start": 3.407,
+      "end": 3.628,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "cloud",
+      "start": 3.708,
+      "end": 4.049,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "compute",
+      "start": 4.109,
+      "end": 4.55,
+      "score": 0.946,
+      "emphasis": false
+    },
+    {
+      "word": "meets",
+      "start": 4.65,
+      "end": 4.871,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "absolute",
+      "start": 4.911,
+      "end": 5.552,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "creative",
+      "start": 5.632,
+      "end": 6.073,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "freedom.",
+      "start": 6.154,
+      "end": 6.515,
+      "score": 0.948,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 7.156,
+      "end": 7.377,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "AI",
+      "start": 7.517,
+      "end": 7.878,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "image,",
+      "start": 7.898,
+      "end": 8.299,
+      "score": 0.773,
+      "emphasis": false
+    },
+    {
+      "word": "spatial",
+      "start": 8.66,
+      "end": 9.061,
+      "score": 0.827,
+      "emphasis": false
+    },
+    {
+      "word": "soundtrack,",
+      "start": 9.141,
+      "end": 9.762,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 9.883,
+      "end": 9.963,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "motion",
+      "start": 10.023,
+      "end": 10.404,
+      "score": 0.924,
+      "emphasis": false
+    },
+    {
+      "word": "graphic",
+      "start": 10.444,
+      "end": 10.885,
+      "score": 0.949,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 10.965,
+      "end": 11.025,
+      "score": 0.752,
+      "emphasis": false
+    },
+    {
+      "word": "orchestrated",
+      "start": 11.045,
+      "end": 11.767,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 11.887,
+      "end": 11.947,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 12.048,
+      "end": 12.348,
+      "score": 0.835,
+      "emphasis": true
+    },
+    {
+      "word": "time.",
+      "start": 12.429,
+      "end": 13.471,
+      "score": 0.866,
+      "emphasis": false
+    },
+    {
+      "word": "No",
+      "start": 13.451,
+      "end": 13.592,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "templates,",
+      "start": 13.693,
+      "end": 14.216,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "no",
+      "start": 14.639,
+      "end": 14.78,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "creative",
+      "start": 14.88,
+      "end": 15.343,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "bottlenecks,",
+      "start": 15.424,
+      "end": 16.31,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 16.33,
+      "end": 16.531,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "pure",
+      "start": 16.652,
+      "end": 16.934,
+      "score": 0.706,
+      "emphasis": false
+    },
+    {
+      "word": "engineering",
+      "start": 17.054,
+      "end": 17.598,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "velocity.",
+      "start": 17.679,
+      "end": 18.383,
+      "score": 0.931,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 1.102,
+      "text": "Welcome to the",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0.4,
+          "end": 0.881,
+          "score": 0.897,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 0.921,
+          "end": 0.961,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.021,
+          "end": 1.102,
+          "score": 0.833,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.222,
+      "end": 2.645,
+      "text": "architecture of intelligence.",
+      "words": [
+        {
+          "word": "architecture",
+          "start": 1.222,
+          "end": 1.823,
+          "score": 0.779,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 1.884,
+          "end": 1.944,
+          "score": 0.269,
+          "emphasis": false
+        },
+        {
+          "word": "intelligence.",
+          "start": 2.004,
+          "end": 2.645,
+          "score": 0.928,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.167,
+      "end": 4.049,
+      "text": "Where raw cloud",
+      "words": [
+        {
+          "word": "Where",
+          "start": 3.167,
+          "end": 3.327,
+          "score": 0.971,
+          "emphasis": false
+        },
+        {
+          "word": "raw",
+          "start": 3.407,
+          "end": 3.628,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "cloud",
+          "start": 3.708,
+          "end": 4.049,
+          "score": 0.97,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.109,
+      "end": 5.552,
+      "text": "compute meets absolute",
+      "words": [
+        {
+          "word": "compute",
+          "start": 4.109,
+          "end": 4.55,
+          "score": 0.946,
+          "emphasis": false
+        },
+        {
+          "word": "meets",
+          "start": 4.65,
+          "end": 4.871,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "absolute",
+          "start": 4.911,
+          "end": 5.552,
+          "score": 0.885,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.632,
+      "end": 6.515,
+      "text": "creative freedom.",
+      "words": [
+        {
+          "word": "creative",
+          "start": 5.632,
+          "end": 6.073,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "freedom.",
+          "start": 6.154,
+          "end": 6.515,
+          "score": 0.948,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.156,
+      "end": 8.299,
+      "text": "Every AI image,",
+      "words": [
+        {
+          "word": "Every",
+          "start": 7.156,
+          "end": 7.377,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "AI",
+          "start": 7.517,
+          "end": 7.878,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "image,",
+          "start": 7.898,
+          "end": 8.299,
+          "score": 0.773,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 8.66,
+      "end": 9.963,
+      "text": "spatial soundtrack, and",
+      "words": [
+        {
+          "word": "spatial",
+          "start": 8.66,
+          "end": 9.061,
+          "score": 0.827,
+          "emphasis": false
+        },
+        {
+          "word": "soundtrack,",
+          "start": 9.141,
+          "end": 9.762,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 9.883,
+          "end": 9.963,
+          "score": 0.823,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.023,
+      "end": 11.025,
+      "text": "motion graphic is",
+      "words": [
+        {
+          "word": "motion",
+          "start": 10.023,
+          "end": 10.404,
+          "score": 0.924,
+          "emphasis": false
+        },
+        {
+          "word": "graphic",
+          "start": 10.444,
+          "end": 10.885,
+          "score": 0.949,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 10.965,
+          "end": 11.025,
+          "score": 0.752,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.045,
+      "end": 12.348,
+      "text": "orchestrated in real",
+      "words": [
+        {
+          "word": "orchestrated",
+          "start": 11.045,
+          "end": 11.767,
+          "score": 0.802,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 11.887,
+          "end": 11.947,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "real",
+          "start": 12.048,
+          "end": 12.348,
+          "score": 0.835,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 12.429,
+      "end": 13.471,
+      "text": "time.",
+      "words": [
+        {
+          "word": "time.",
+          "start": 12.429,
+          "end": 13.471,
+          "score": 0.866,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.451,
+      "end": 14.216,
+      "text": "No templates,",
+      "words": [
+        {
+          "word": "No",
+          "start": 13.451,
+          "end": 13.592,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "templates,",
+          "start": 13.693,
+          "end": 14.216,
+          "score": 0.855,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.639,
+      "end": 16.31,
+      "text": "no creative bottlenecks,",
+      "words": [
+        {
+          "word": "no",
+          "start": 14.639,
+          "end": 14.78,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "creative",
+          "start": 14.88,
+          "end": 15.343,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "bottlenecks,",
+          "start": 15.424,
+          "end": 16.31,
+          "score": 0.868,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.33,
+      "end": 17.598,
+      "text": "just pure engineering",
+      "words": [
+        {
+          "word": "just",
+          "start": 16.33,
+          "end": 16.531,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "pure",
+          "start": 16.652,
+          "end": 16.934,
+          "score": 0.706,
+          "emphasis": false
+        },
+        {
+          "word": "engineering",
+          "start": 17.054,
+          "end": 17.598,
+          "score": 0.869,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 17.679,
+      "end": 18.383,
+      "text": "velocity.",
+      "words": [
+        {
+          "word": "velocity.",
+          "start": 17.679,
+          "end": 18.383,
+          "score": 0.931,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 36,
+    "captionCount": 14,
+    "voEnd": 18.383,
+    "speechSegments": [],
+    "silences": []
+  },
+  "htmlOmitted": true,
+  "htmlBytes": 6191,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T15:30:33.037Z",
+  "runId": 48813030241,
+  "release": {
+    "tag": "rk-rk-v10-1min-masterpiece",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-1min-masterpiece",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-3.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-4.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/rk-v10-1min-masterpiece-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-1min-masterpiece/viral-4.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 19.2,
+      "expectedSeconds": 19.2,
+      "durationDrift": 0,
+      "sizeBytes": 2681869,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 576,
+      "expectedFrames": 576,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 19.2,
+      "audioDuration": 19.2,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 576,
+      "audioPeakDb": -1.522408,
+      "audioClipped": 0,
+      "audioLufsI": -15.2,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
