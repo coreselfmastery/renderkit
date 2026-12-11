@@ -1,0 +1,115 @@
+{
+  "id": "gw-r08-what-backs-it-02",
+  "createdAt": "2026-12-11T11:13:20.026Z",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 4,
+      "style": "neon",
+      "title": "FULL FAITH & CREDIT"
+    }
+  },
+  "duration": 40,
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Ledger R8 — Full Faith & Credit</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap\" rel=\"stylesheet\">\n<style>html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#070D18}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}</style>\n</head><body><canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\"use strict\";\nvar W=1080,H=1920,cv=document.getElementById(\"c\"),ctx=cv.getContext(\"2d\");\nvar DUR=(window.renderkit&&window.renderkit.duration)||40;\nvar C={bg:\"#0A1420\",deep:\"#070D18\",panel:\"#0F1B2E\",ink:\"#F2EEE3\",slate:\"#93A1B5\",dim:\"#5E6B80\",green:\"#1F7A5C\",greenB:\"#2FA37C\",gold:\"#D9A441\",goldB:\"#E7BE6A\",crim:\"#C0504A\",grid:\"rgba(242,238,227,0.05)\"};\nvar SERIF='\"Playfair Display\", Georgia, serif',SANS='\"Inter\", Arial, sans-serif',MONO='\"JetBrains Mono\", monospace';\nfunction clamp(v,a,b){return Math.min(b,Math.max(a,v));}\nfunction lerp(a,b,t){return a+(b-a)*t;}\nfunction eo(t){t=clamp(t,0,1);return t>=1?1:1-Math.pow(2,-10*t);}\nfunction back(t){var c1=1.70158,c3=c1+1;t=clamp(t,0,1);return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);}\nfunction eio(t){t=clamp(t,0,1);return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}\nfunction seg(t,a,b){return clamp((t-a)/(b-a),0,1);}\nfunction rr(x,y,w,h,r){var rad=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();}\nfunction T(s,x,y,o){o=o||{};ctx.save();ctx.globalAlpha=(o.alpha==null?1:o.alpha);ctx.font=o.font||(\"600 34px \"+SANS);ctx.fillStyle=o.color||C.ink;ctx.textAlign=o.align||\"left\";ctx.textBaseline=o.baseline||\"alphabetic\";ctx.fillText(s,x,y);ctx.restore();}\nfunction wrap(s,maxW,font){ctx.save();ctx.font=font;var wds=String(s).split(\" \"),lines=[],cur=\"\";for(var i=0;i<wds.length;i++){var t2=cur?cur+\" \"+wds[i]:wds[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=wds[i];}else cur=t2;}if(cur)lines.push(cur);ctx.restore();return lines;}\nfunction chip(x,y,txt,o){o=o||{};ctx.save();ctx.font=o.font||(\"700 26px \"+MONO);var tw=ctx.measureText(txt).width;var hh=o.h||58;rr(x,y,tw+44,hh,hh/2);ctx.fillStyle=o.bg||\"rgba(217,164,65,0.14)\";ctx.fill();ctx.strokeStyle=o.stroke||\"rgba(217,164,65,0.55)\";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=o.color||C.goldB;ctx.textAlign=\"left\";ctx.textBaseline=\"middle\";ctx.fillText(txt,x+22,y+hh/2+2);ctx.restore();}\nfunction panel(x,y,w,h,r,a){ctx.save();ctx.globalAlpha=a==null?1:a;rr(x,y,w,h,r==null?20:r);ctx.fillStyle=o2(x,y,w,h);ctx.fill();ctx.strokeStyle=\"rgba(242,238,227,.10)\";ctx.lineWidth=1.8;ctx.stroke();ctx.restore();}\nfunction o2(x,y,w,h){var g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,\"rgba(15,27,46,0.96)\");g.addColorStop(1,\"rgba(11,18,34,0.96)\");return g;}\nfunction words(str,t0,t,cx,cy,o){o=o||{};var size=o.size||72,lineH=o.lineH||(size*1.12),font=(o.weight||\"800\")+\" \"+size+\"px \"+(o.family||SERIF);ctx.save();ctx.font=font;var lines=wrap(str,o.maxW||920,font),gap=size*0.30,stag=o.stag||0.065,li=0;ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";for(var L=0;L<lines.length;L++){var ws=lines[L].split(\" \");var wds=ws.map(function(w){return ctx.measureText(w).width;});var tot=wds.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ws.length-1);var x0=cx-tot/2,y=cy+(L-(lines.length-1)/2)*lineH;for(var i=0;i<ws.length;i++){var k=eo(seg(t,t0+li*stag,t0+li*stag+0.20));li++;if(k>0){var dy=(1-k)*30,sc=lerp(0.86,1,back(k));ctx.save();ctx.translate(x0+wds[i]/2,y+dy);ctx.scale(sc,sc);ctx.globalAlpha=k*(o.alpha==null?1:o.alpha);ctx.fillStyle=(o.emph&&ws[i].toUpperCase().replace(/[^A-Z]/g,\"\").indexOf(o.emph)>=0)?(o.emphColor||C.goldB):(o.color||C.ink);ctx.shadowColor=\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;ctx.fillText(ws[i],0,0);ctx.restore();}x0+=wds[i]+gap;}}\nctx.restore();}\nfunction counter(val,x,y,o){o=o||{};var s=o.fmt?o.fmt(val):String(Math.round(val));ctx.save();ctx.font=o.font||(\"700 \"+(o.size||110)+\"px \"+MONO);ctx.textAlign=o.align||\"center\";ctx.textBaseline=o.baseline||\"middle\";ctx.globalAlpha=o.alpha==null?1:o.alpha;ctx.fillStyle=o.color||C.goldB;ctx.shadowColor=\"rgba(0,0,0,.55)\";ctx.shadowBlur=22;ctx.fillText(s,x,y);ctx.restore();}\nfunction gridBG(){ctx.save();ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(var x=0;x<=W;x+=92){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(var y=0;y<=H;y+=92){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.restore();}\nfunction vignette(k){k=k==null?0.5:k;ctx.save();var g=ctx.createRadialGradient(W/2,H*0.45,W*0.3,W/2,H*0.45,H*0.62);g.addColorStop(0,\"rgba(0,0,0,0)\");g.addColorStop(1,\"rgba(0,0,0,\"+k+\")\");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();}\nfunction glowDot(x,y,r,col){ctx.save();ctx.fillStyle=col||C.goldB;ctx.shadowColor=col||C.goldB;ctx.shadowBlur=r*3.4;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();}\nfunction arrow(x1,y1,x2,y2,col,w2){ctx.save();ctx.strokeStyle=col||C.gold;ctx.lineWidth=w2||3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var a=Math.atan2(y2-y1,x2-x1),h=10;ctx.fillStyle=col||C.gold;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(a-0.42),y2-h*Math.sin(a-0.42));ctx.lineTo(x2-h*Math.cos(a+0.42),y2-h*Math.sin(a+0.42));ctx.closePath();ctx.fill();ctx.restore();}\nfunction hud(t,tag){ctx.save();var p=clamp(t/DUR,0,1);ctx.fillStyle=\"rgba(242,238,227,.10)\";ctx.fillRect(0,0,W,8);ctx.fillStyle=C.gold;ctx.fillRect(0,0,W*p,8);\nctx.font=\"800 30px \"+SERIF;ctx.fillStyle=C.ink;ctx.globalAlpha=0.95;ctx.textAlign=\"left\";ctx.textBaseline=\"middle\";ctx.fillText(\"THE LEDGER\",52,76);ctx.fillStyle=C.gold;ctx.fillRect(52+ctx.measureText(\"THE LEDGER\").width+16,70,44,4);\nctx.font=\"500 20px \"+MONO;ctx.fillStyle=C.slate;ctx.globalAlpha=0.8;ctx.fillText(tag,52,116);ctx.restore();}\nfunction draw(){var t=(window.renderkit&&typeof window.renderkit.time===\"function\")?window.renderkit.time():0;\nctx.fillStyle=C.deep;ctx.fillRect(0,0,W,H);SCENE(t);hud(t,\"GOLD WINDOW \\u00b7 R8\");requestAnimationFrame(draw);}\nfunction SCENE(t){gridBG();\nchip(90,170,\"READ YOUR DOLLAR BILL\",{font:\"700 26px \"+MONO});\nwords(\"What's it actually backed by?\",0.5,t,W/2,330,{size:78,color:C.ink,emph:\"BACKED\",emphColor:C.goldB,maxW:940});\nvar bk=eo(seg(t,1.8,3.0));if(bk>0){ctx.save();ctx.globalAlpha=Math.min(1,bk*1.2);ctx.translate(W/2,760);ctx.rotate(-0.03);ctx.scale(lerp(0.88,1,back(bk)),lerp(0.88,1,back(bk)));\nrr(-250,-125,500,250,16);ctx.fillStyle=\"#12233C\";ctx.fill();ctx.strokeStyle=\"rgba(242,238,227,.3)\";ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle=\"rgba(242,238,227,.12)\";ctx.lineWidth=1.5;rr(-232,-107,464,214,10);ctx.stroke();\nctx.beginPath();ctx.arc(0,0,80,0,Math.PI*2);ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.stroke();ctx.font=\"900 82px \"+SERIF;ctx.fillStyle=C.goldB;ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";ctx.fillText(\"L\",0,6);\nctx.font=\"600 24px \"+MONO;ctx.fillStyle=C.slate;ctx.fillText(\"THIS NOTE IS LEGAL TENDER\",0,-96);ctx.restore();}\nvar c1=eo(seg(t,4.0,4.8)),c2=eo(seg(t,5.6,6.4)),c3=eo(seg(t,7.2,8.0));\nif(c1>0){ctx.save();ctx.globalAlpha=c1;arrow(W/2-180,760,W/2-330,640,C.gold,3);T(\"NOT GOLD — ended 1971\",W/2-360,610,{font:\"700 28px \"+MONO,color:\"#E0908A\",align:\"left\",alpha:c1});ctx.restore();}\nif(c2>0){ctx.save();ctx.globalAlpha=c2;arrow(W/2+180,760,W/2+330,640,C.gold,3);T(\"NOT SILVER — ended in the 1960s\",W/2+230,610,{font:\"700 28px \"+MONO,color:\"#E0908A\",align:\"left\",alpha:c2});ctx.restore();}\nif(c3>0){ctx.save();ctx.globalAlpha=c3;arrow(W/2+90,880,W/2+240,980,C.gold,3);T(\"FULL FAITH & CREDIT — printed right there\",W/2-350,1010,{font:\"700 28px \"+MONO,color:C.goldB,align:\"left\",alpha:c3});ctx.restore();}\nvar k=eo(seg(t,9.4,10.2));if(k>0){ctx.save();ctx.globalAlpha=k;panel(90,1150,900,250,22,k);\nT(\"TAXES · COURTS · INSTITUTIONS · THE FED\",W/2,1220,{font:\"700 32px \"+MONO,color:C.ink,align:\"center\",alpha:k});\nT(\"That's the collateral. It's intangible — and it's real.\",W/2,1290,{font:\"italic 600 36px \"+SERIF,color:C.slate,align:\"center\",alpha:k*0.95});ctx.restore();}\nvar k2=eo(seg(t,12.4,13.2));if(k2>0){ctx.save();ctx.globalAlpha=k2;panel(90,1140,900,210,22,k2);\nT(\"AND THE TWIST — IT WORKS\",W/2,1200,{font:\"700 26px \"+MONO,color:C.slate,align:\"center\",alpha:k2});\nctx.save();ctx.translate(330,1290);ctx.beginPath();ctx.arc(0,0,56,0,Math.PI*2);ctx.strokeStyle=\"rgba(147,161,181,.25)\";ctx.lineWidth=18;ctx.stroke();ctx.beginPath();ctx.arc(0,0,56,-Math.PI/2,-Math.PI/2+Math.PI*2*0.567);ctx.strokeStyle=C.greenB;ctx.lineWidth=18;ctx.stroke();ctx.restore();\ncounter(56.7,620,1290,{size:52,color:C.greenB,font:\"700 52px \"+MONO,fmt:function(v){return v.toFixed(1)+\"%\";}});\nT(\"of world FX reserves are still dollars (IMF COFER · 2026 Q2)\",W/2,1320,{font:\"500 24px \"+MONO,color:C.dim,align:\"center\",alpha:k2*0.9});ctx.restore();}\nvignette(0.42);}\nwindow.renderkitReady=function(){var fp=[document.fonts.load('900 100px \"Playfair Display\"'),document.fonts.load('italic 600 40px \"Playfair Display\"'),document.fonts.load('700 40px \"Inter\"'),document.fonts.load('500 20px \"JetBrains Mono\"'),document.fonts.load('700 20px \"JetBrains Mono\"')];\nreturn Promise.all(fp).then(function(){draw();});};\n})();\n</script></body></html>",
+  "background": "#070D18",
+  "engine": {
+    "workers": 2
+  },
+  "settleMs": 500,
+  "script": "Turn a dollar bill over. What's it actually backed by? Not gold — that ended in 1971. Not silver — that ended in the 1960s. The answer is printed right there — full faith and credit. That means taxes, courts, institutions, and the Fed managing supply. Is that weak? Here's the twist — it's also what lets a currency survive wars, panics, and a pandemic without collapsing. The dollar still holds about fifty-seven percent of world reserves. Trust is the asset. Which is exactly why you should watch it.",
+  "notes": "Ledger R8 — Full Faith & Credit · THE LEDGER (v2 — lifted layout clear of captions)",
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:Turn a dollar bill over. What's it actually backed by? Not gold — that ended in 1971. Not silver — that ended in the 1960s. The answer is printed right there — full faith and credit. That means taxes, courts, institutions, and the Fed managing supply. Is that weak? Here's the twist — it's also what lets a currency survive wars, panics, and a pandemic without collapsing. The dollar still holds about fifty-seven percent of world reserves. Trust is the asset. Which is exactly why you should watch it.",
+        "start": 0.8,
+        "volume": 1
+      }
+    ],
+    "bgm": [
+      {
+        "src": "bgm:lofi",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.4,
+        "fadeOut": 1.5
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:pop",
+        "at": 0.15,
+        "volume": 0.7
+      },
+      {
+        "src": "sfx:whoosh",
+        "at": 4.2,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ding",
+        "at": 8.5,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 13.5,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ui-confirm",
+        "at": 18,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:riser",
+        "at": 24,
+        "volume": 0.4
+      },
+      {
+        "src": "sfx:ding",
+        "at": 28.8,
+        "volume": 0.5
+      },
+      {
+        "src": "sfx:ui-confirm",
+        "at": 35,
+        "volume": 0.55
+      }
+    ],
+    "autoSfx": {
+      "src": "sfx:tick",
+      "per": "word",
+      "volume": 0.3
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    }
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop"
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.048,
+    "color": "#F2EEE3",
+    "background": "rgba(7,13,24,0.72)",
+    "style": "hormozi-pop"
+  },
+  "watermark": {
+    "position": "top-right",
+    "w": 0.09,
+    "opacity": 0.4,
+    "margin": 0.03,
+    "text": "THE LEDGER"
+  }
+}
