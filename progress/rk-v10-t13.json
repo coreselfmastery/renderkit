@@ -1,11 +1,9 @@
 {
   "id": "rk-v10-t13",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T08:27:20.806Z",
-  "framesDone": 1659,
-  "framesTotal": 1800,
-  "minutesRendered": 0.92,
-  "etaSec": 226,
-  "seconds": 905
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T08:27:55.191Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 128,
+  "seconds": 939
 }
