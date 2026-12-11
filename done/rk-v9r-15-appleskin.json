@@ -1,0 +1,1092 @@
+{
+  "id": "rk-v9r-15-appleskin",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 5/20 — THIN BLUE LINE · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "THIN BLUE LINE"
+    }
+  },
+  "duration": 16,
+  "seed": 915,
+  "background": "#05080c",
+  "script": "Shrink the Earth down to the size of an apple, and the atmosphere would be thinner than its skin. About eighty percent of the air sits in the first twelve kilometers. Every breath you have ever taken happened inside a film, wrapped around a rock.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "earth limb from orbit showing the razor thin glowing blue atmosphere line against black space, nasa photography, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 250
+      },
+      {
+        "id": "broll2",
+        "prompt": "an apple floating in dark space wrapped in a delicate glowing film of air, concept art, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 251
+      },
+      {
+        "id": "broll3",
+        "prompt": "airplane wing above an ocean of clouds at sunset inside a thin glowing atmosphere band, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 252
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "HOME IS THINNER THAN AN APPLE SKIN",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "APPLE SKIN"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#7dd3fc",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "80% OF THE AIR · FIRST 12 KM",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#7dd3fc",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "EVERY BREATH · THIS THIN",
+        "kinetic": "glitchText",
+        "start": 11,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/kokoro-kokoro-af-sky-shrink-the-earth-down-to-the-size--0.wav",
+        "start": 0.5,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_sky",
+        "__script": "Shrink the Earth down to the size of an apple, and the atmosphere would be thinner than its skin. About eighty percent of the air sits in the first twelve kilometers. Every breath you have ever taken happened inside a film, wrapped around a rock.",
+        "__speechLang": "en",
+        "__duration": 13.227
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-boom.wav",
+        "at": 0.15,
+        "volume": 0.85,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-whoosh.wav",
+        "at": 5.3,
+        "volume": 0.7,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-sparkle.wav",
+        "at": 7.4,
+        "volume": 0.5,
+        "__synth": "sparkle"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-glitch.wav",
+        "at": 10.7,
+        "volume": 0.65,
+        "__synth": "glitch"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v9r-15-appleskin/.media/sfx-sfx-impact.wav",
+        "at": 15.55,
+        "volume": 0.9,
+        "__synth": "impact"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#7dd3fc"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v9r-15-appleskin.json",
+  "assets": [
+    {
+      "id": "broll1",
+      "url": "https://image.pollinations.ai/prompt/earth%20limb%20from%20orbit%20showing%20the%20razor%20thin%20glowing%20blue%20atmosphere%20line%20against%20black%20space%2C%20nasa%20photography%2C%20vertical%20composition?width=1080&height=1920&seed=250&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll2",
+      "url": "https://image.pollinations.ai/prompt/an%20apple%20floating%20in%20dark%20space%20wrapped%20in%20a%20delicate%20glowing%20film%20of%20air%2C%20concept%20art%2C%20cinematic?width=1080&height=1920&seed=251&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    },
+    {
+      "id": "broll3",
+      "url": "https://image.pollinations.ai/prompt/airplane%20wing%20above%20an%20ocean%20of%20clouds%20at%20sunset%20inside%20a%20thin%20glowing%20atmosphere%20band%2C%20cinematic?width=1080&height=1920&seed=252&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": false,
+    "reason": "no credentials",
+    "fallbacks": [
+      {
+        "id": "sfxf1",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf2",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:sparkle"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.3",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf5",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Shrink",
+      "start": 0.5,
+      "end": 0.862,
+      "score": 0.822,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 0.882,
+      "end": 0.982,
+      "score": 0.355,
+      "emphasis": false
+    },
+    {
+      "word": "Earth",
+      "start": 1.063,
+      "end": 1.243,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "down",
+      "start": 1.304,
+      "end": 1.525,
+      "score": 0.883,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 1.585,
+      "end": 1.645,
+      "score": 0.726,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 1.686,
+      "end": 1.766,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "size",
+      "start": 1.826,
+      "end": 2.108,
+      "score": 0.753,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 2.168,
+      "end": 2.208,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 2.248,
+      "end": 2.288,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "apple,",
+      "start": 2.449,
+      "end": 2.73,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.173,
+      "end": 3.253,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.273,
+      "end": 3.353,
+      "score": 0.646,
+      "emphasis": false
+    },
+    {
+      "word": "atmosphere",
+      "start": 3.474,
+      "end": 3.956,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "would",
+      "start": 3.996,
+      "end": 4.117,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "be",
+      "start": 4.137,
+      "end": 4.197,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "thinner",
+      "start": 4.278,
+      "end": 4.539,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 4.559,
+      "end": 4.72,
+      "score": 0.738,
+      "emphasis": false
+    },
+    {
+      "word": "its",
+      "start": 4.8,
+      "end": 4.921,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "skin.",
+      "start": 4.981,
+      "end": 5.262,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "About",
+      "start": 6.026,
+      "end": 6.207,
+      "score": 0.841,
+      "emphasis": false
+    },
+    {
+      "word": "eighty",
+      "start": 6.227,
+      "end": 6.548,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "percent",
+      "start": 6.609,
+      "end": 6.95,
+      "score": 0.726,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 6.97,
+      "end": 7.031,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 7.051,
+      "end": 7.131,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "air",
+      "start": 7.252,
+      "end": 7.392,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "sits",
+      "start": 7.473,
+      "end": 7.694,
+      "score": 0.947,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 7.774,
+      "end": 7.834,
+      "score": 0.996,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 7.854,
+      "end": 7.935,
+      "score": 0.522,
+      "emphasis": false
+    },
+    {
+      "word": "first",
+      "start": 7.995,
+      "end": 8.236,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "twelve",
+      "start": 8.276,
+      "end": 8.538,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "kilometers.",
+      "start": 8.598,
+      "end": 9.482,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 9.462,
+      "end": 9.967,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "breath",
+      "start": 10.028,
+      "end": 10.23,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 10.25,
+      "end": 10.351,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "have",
+      "start": 10.392,
+      "end": 10.473,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 10.533,
+      "end": 10.675,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "taken",
+      "start": 10.735,
+      "end": 11.018,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "happened",
+      "start": 11.099,
+      "end": 11.443,
+      "score": 0.891,
+      "emphasis": false
+    },
+    {
+      "word": "inside",
+      "start": 11.483,
+      "end": 11.847,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 11.888,
+      "end": 11.928,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "film,",
+      "start": 11.968,
+      "end": 12.251,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "wrapped",
+      "start": 12.676,
+      "end": 12.939,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "around",
+      "start": 12.979,
+      "end": 13.201,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 13.242,
+      "end": 13.282,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "rock.",
+      "start": 13.323,
+      "end": 13.747,
+      "score": 0.836,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 1.525,
+      "text": "Shrink the Earth down",
+      "words": [
+        {
+          "word": "Shrink",
+          "start": 0.5,
+          "end": 0.862,
+          "score": 0.822,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 0.882,
+          "end": 0.982,
+          "score": 0.355,
+          "emphasis": false
+        },
+        {
+          "word": "Earth",
+          "start": 1.063,
+          "end": 1.243,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "down",
+          "start": 1.304,
+          "end": 1.525,
+          "score": 0.883,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.585,
+      "end": 2.208,
+      "text": "to the size of",
+      "words": [
+        {
+          "word": "to",
+          "start": 1.585,
+          "end": 1.645,
+          "score": 0.726,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 1.686,
+          "end": 1.766,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "size",
+          "start": 1.826,
+          "end": 2.108,
+          "score": 0.753,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 2.168,
+          "end": 2.208,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.248,
+      "end": 3.353,
+      "text": "an apple, and the",
+      "words": [
+        {
+          "word": "an",
+          "start": 2.248,
+          "end": 2.288,
+          "score": 0.998,
+          "emphasis": false
+        },
+        {
+          "word": "apple,",
+          "start": 2.449,
+          "end": 2.73,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.173,
+          "end": 3.253,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.273,
+          "end": 3.353,
+          "score": 0.646,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.474,
+      "end": 4.539,
+      "text": "atmosphere would be thinner",
+      "words": [
+        {
+          "word": "atmosphere",
+          "start": 3.474,
+          "end": 3.956,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "would",
+          "start": 3.996,
+          "end": 4.117,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "be",
+          "start": 4.137,
+          "end": 4.197,
+          "score": 0.902,
+          "emphasis": false
+        },
+        {
+          "word": "thinner",
+          "start": 4.278,
+          "end": 4.539,
+          "score": 0.88,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.559,
+      "end": 6.207,
+      "text": "than its skin. About",
+      "words": [
+        {
+          "word": "than",
+          "start": 4.559,
+          "end": 4.72,
+          "score": 0.738,
+          "emphasis": false
+        },
+        {
+          "word": "its",
+          "start": 4.8,
+          "end": 4.921,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "skin.",
+          "start": 4.981,
+          "end": 5.262,
+          "score": 0.953,
+          "emphasis": false
+        },
+        {
+          "word": "About",
+          "start": 6.026,
+          "end": 6.207,
+          "score": 0.841,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.227,
+      "end": 7.131,
+      "text": "eighty percent of the",
+      "words": [
+        {
+          "word": "eighty",
+          "start": 6.227,
+          "end": 6.548,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "percent",
+          "start": 6.609,
+          "end": 6.95,
+          "score": 0.726,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 6.97,
+          "end": 7.031,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 7.051,
+          "end": 7.131,
+          "score": 0.5,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.252,
+      "end": 7.935,
+      "text": "air sits in the",
+      "words": [
+        {
+          "word": "air",
+          "start": 7.252,
+          "end": 7.392,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "sits",
+          "start": 7.473,
+          "end": 7.694,
+          "score": 0.947,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 7.774,
+          "end": 7.834,
+          "score": 0.996,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 7.854,
+          "end": 7.935,
+          "score": 0.522,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.995,
+      "end": 9.967,
+      "text": "first twelve kilometers. Every",
+      "words": [
+        {
+          "word": "first",
+          "start": 7.995,
+          "end": 8.236,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "twelve",
+          "start": 8.276,
+          "end": 8.538,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "kilometers.",
+          "start": 8.598,
+          "end": 9.482,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 9.462,
+          "end": 9.967,
+          "score": 0.859,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.028,
+      "end": 10.675,
+      "text": "breath you have ever",
+      "words": [
+        {
+          "word": "breath",
+          "start": 10.028,
+          "end": 10.23,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 10.25,
+          "end": 10.351,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "have",
+          "start": 10.392,
+          "end": 10.473,
+          "score": 0.779,
+          "emphasis": false
+        },
+        {
+          "word": "ever",
+          "start": 10.533,
+          "end": 10.675,
+          "score": 0.823,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.735,
+      "end": 11.928,
+      "text": "taken happened inside a",
+      "words": [
+        {
+          "word": "taken",
+          "start": 10.735,
+          "end": 11.018,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "happened",
+          "start": 11.099,
+          "end": 11.443,
+          "score": 0.891,
+          "emphasis": false
+        },
+        {
+          "word": "inside",
+          "start": 11.483,
+          "end": 11.847,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 11.888,
+          "end": 11.928,
+          "score": 0.791,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.968,
+      "end": 13.282,
+      "text": "film, wrapped around a",
+      "words": [
+        {
+          "word": "film,",
+          "start": 11.968,
+          "end": 12.251,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "wrapped",
+          "start": 12.676,
+          "end": 12.939,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "around",
+          "start": 12.979,
+          "end": 13.201,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 13.242,
+          "end": 13.282,
+          "score": 0.95,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.323,
+      "end": 13.747,
+      "text": "rock.",
+      "words": [
+        {
+          "word": "rock.",
+          "start": 13.323,
+          "end": 13.747,
+          "score": 0.836,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 45,
+    "captionCount": 12,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 266385,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T04:44:39.689Z",
+  "runId": 48714888756,
+  "release": {
+    "tag": "rk-rk-v9r-15-appleskin",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-15-appleskin",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/rk-v9r-15-appleskin.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/rk-v9r-15-appleskin-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/rk-v9r-15-appleskin.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/rk-v9r-15-appleskin-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-15-appleskin/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 7039060,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 4.2,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "blackPct": 0.4,
+      "sampledFrames": 480,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
