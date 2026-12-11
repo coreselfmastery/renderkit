@@ -23,17 +23,21 @@ a:hover { text-decoration: underline; }
 code, pre, textarea.code { font-family: var(--mono); font-size: 13px; }
 
 header {
-  display: flex; align-items: center; gap: 20px; padding: 14px 22px;
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px;
   border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(11,14,20,.92);
   backdrop-filter: blur(8px); z-index: 50; flex-wrap: wrap;
 }
 .brand { font-size: 19px; font-weight: 800; letter-spacing: .3px; display: flex; align-items: center; gap: 9px; }
 .brand .dot { width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: inline-block; }
 .brand .v { color: var(--muted); font-weight: 600; font-size: 12px; border: 1px solid var(--border2); padding: 1px 7px; border-radius: 99px; }
-nav { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+/* v12: nav NEVER wraps at desktop widths — Settings/Gallery used to fall onto
+   a second row at ≤1440px. One row always; on genuinely narrow screens the row
+   scrolls horizontally instead of stacking the header. */
+nav { display: flex; gap: 5px; flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+nav::-webkit-scrollbar { display: none; }
 nav button {
-  background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 14px;
-  border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;
+  background: transparent; border: 1px solid transparent; color: var(--muted); padding: 6px 11px;
+  border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; white-space: nowrap; flex: 0 0 auto;
 }
 nav button:hover { color: var(--text); background: var(--panel2); }
 nav button.active { color: var(--text); background: var(--panel2); border-color: var(--border2); }

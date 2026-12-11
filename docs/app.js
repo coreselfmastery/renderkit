@@ -12,6 +12,11 @@ const LS_KEY = 'renderkit.settings.v2';
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+// v12: fill() hoisted to module scope — 395b2a6d deleted the local helper from
+// refreshJobs() but kept all 8 call sites, killing the entire Jobs tab with
+// `ReferenceError: fill is not defined` on every 9s poll. Module scope makes it
+// impossible to orphan the call sites again.
+const fill = (sel, html) => { const tb = $(sel + ' tbody'); if (tb) tb.innerHTML = html || '<tr><td colspan="5" class="hint">empty</td></tr>'; };
 
 /* ---------------- utils ---------------- */
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -1287,19 +1292,26 @@ $('#genGo') && $('#genGo').addEventListener('click', () => {
   });
 });
 
-/* bgm quick links */
+/* bgm quick links — v12: never silently no-op. If WebAudio is unavailable we
+   still SHOW the user what would have been previewed instead of a dead link. */
 ['tryBgmDark', 'tryBgmTense', 'tryBgmLofi'].forEach((id) => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('click', (e) => {
+  if (!el) return;
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!window.RKSfx) return;
+    const name = id.replace('tryBgm', '').toLowerCase();
+    if (!window.RKSfx || !window.RKSfx.startBgm) {
+      toast('bgm:' + name + ' — synthesized bed; audio preview unavailable in this browser, but the engine renders it at render time', 'ok');
+      return;
+    }
     window.RKSfx.stopAll();
-    window.RKSfx.startBgm(id.replace('tryBgm', '').toLowerCase(), 0.3);
-    toast('Previewing ' + id.replace('tryBgm', 'bgm:') + ' — synthesized in your browser; the engine synthesizes the same bed at render time', 'ok');
+    window.RKSfx.startBgm(name, 0.3);
+    toast('Previewing bgm:' + name + ' — synthesized in your browser; the engine synthesizes the same bed at render time', 'ok');
   });
 });
 const osb = document.getElementById('openSfxBank');
-if (osb) osb.addEventListener('click', (e) => { e.preventDefault(); activateTab('assets'); });
+if (osb) osb.addEventListener('click', (e) => { e.preventDefault(); activateTab('assets'); const bank = $('#sfxBank'); if (bank) bank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 
 /* ---------------- guide ---------------- */
 let guideLoaded = false;
