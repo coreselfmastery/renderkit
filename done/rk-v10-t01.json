@@ -1,0 +1,2322 @@
+{
+  "id": "rk-v10-t01",
+  "notes": "v10 batch · DISCIPLINE over motivation (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM + ZONOS3 clone VO)",
+  "duration": 60,
+  "seed": 7,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "DISCIPLINE over motivation"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 100,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 101,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 102,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, moody dark atmosphere, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 103,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 104,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "discipline and daily habits, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 105,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "DISCIPLINE over motivation",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "DISCIPLINE"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/kokoro-kokoro-af-heart-discipline-beats-motivation-ever-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Discipline beats motivation every single time. Motivation is a feeling, and feelings fade by Tuesday. Discipline is a system, and systems run whether you feel like it or not. In the next sixty seconds, you will learn the three moves that separate people who compound from people who restart every January. Move one: shrink the promise. Make the daily promise so small you cannot fail it. Move two: same time, same place. Context is the trigger, not willpower. Move three: never miss twice. One miss is an accident, two misses is a new habit forming. That is it. Stop waiting to feel ready. Build the machine, and let the machine carry you.",
+        "__speechLang": "en",
+        "__duration": 40.365
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/kokoro-kokoro-af-heart-discipline-beats-motivation-ever-0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Discipline beats motivation every single time. Motivation is a feeling, and feelings fade by Tuesday. Discipline is a system, and systems run whether you feel like it or not. In the next sixty seconds, you will learn the three moves that separate people who compound from people who restart every January. Move one: shrink the promise. Make the daily promise so small you cannot fail it. Move two: same time, same place. Context is the trigger, not willpower. Move three: never miss twice. One miss is an accident, two misses is a new habit forming. That is it. Stop waiting to feel ready. Build the machine, and let the machine carry you.",
+        "__speechLang": "en",
+        "__duration": 40.365
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t01/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t01.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "vof9",
+        "modality": "voice",
+        "kind": "timeline",
+        "fallback": "kokoro:af_heart"
+      },
+      {
+        "id": "bgmfa",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Discipline",
+      "start": 0.2,
+      "end": 0.722,
+      "score": 0.588,
+      "emphasis": false
+    },
+    {
+      "word": "beats",
+      "start": 0.822,
+      "end": 1.063,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "motivation",
+      "start": 1.124,
+      "end": 1.706,
+      "score": 0.892,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 1.746,
+      "end": 2.128,
+      "score": 0.793,
+      "emphasis": false
+    },
+    {
+      "word": "single",
+      "start": 2.208,
+      "end": 2.529,
+      "score": 0.744,
+      "emphasis": false
+    },
+    {
+      "word": "time.",
+      "start": 2.589,
+      "end": 2.87,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "Motivation",
+      "start": 2.911,
+      "end": 4.115,
+      "score": 0.939,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 4.135,
+      "end": 4.276,
+      "score": 0.755,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 4.296,
+      "end": 4.336,
+      "score": 0.857,
+      "emphasis": false
+    },
+    {
+      "word": "feeling,",
+      "start": 4.416,
+      "end": 4.778,
+      "score": 0.828,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 5.039,
+      "end": 5.119,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "feelings",
+      "start": 5.199,
+      "end": 5.601,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "fade",
+      "start": 5.701,
+      "end": 5.983,
+      "score": 0.836,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 6.043,
+      "end": 6.183,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "Tuesday.",
+      "start": 6.203,
+      "end": 6.766,
+      "score": 0.792,
+      "emphasis": false
+    },
+    {
+      "word": "Discipline",
+      "start": 7.408,
+      "end": 7.89,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 7.97,
+      "end": 8.03,
+      "score": 0.655,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 8.071,
+      "end": 8.111,
+      "score": 0.347,
+      "emphasis": false
+    },
+    {
+      "word": "system,",
+      "start": 8.191,
+      "end": 8.553,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 8.954,
+      "end": 9.034,
+      "score": 0.962,
+      "emphasis": false
+    },
+    {
+      "word": "systems",
+      "start": 9.095,
+      "end": 9.476,
+      "score": 0.861,
+      "emphasis": false
+    },
+    {
+      "word": "run",
+      "start": 9.597,
+      "end": 9.797,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "whether",
+      "start": 9.878,
+      "end": 10.099,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 10.159,
+      "end": 10.279,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "feel",
+      "start": 10.319,
+      "end": 10.52,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "like",
+      "start": 10.58,
+      "end": 10.761,
+      "score": 0.804,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 10.841,
+      "end": 10.882,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "or",
+      "start": 10.902,
+      "end": 11.102,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "not.",
+      "start": 11.143,
+      "end": 11.263,
+      "score": 0.3,
+      "emphasis": false
+    },
+    {
+      "word": "In",
+      "start": 11.243,
+      "end": 11.784,
+      "score": 0.538,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.825,
+      "end": 11.885,
+      "score": 0.667,
+      "emphasis": false
+    },
+    {
+      "word": "next",
+      "start": 11.945,
+      "end": 12.125,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "sixty",
+      "start": 12.185,
+      "end": 12.506,
+      "score": 0.816,
+      "emphasis": false
+    },
+    {
+      "word": "seconds,",
+      "start": 12.566,
+      "end": 12.967,
+      "score": 0.808,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 13.208,
+      "end": 13.288,
+      "score": 0.918,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 13.328,
+      "end": 13.449,
+      "score": 0.971,
+      "emphasis": false
+    },
+    {
+      "word": "learn",
+      "start": 13.489,
+      "end": 13.669,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 13.709,
+      "end": 13.79,
+      "score": 0.824,
+      "emphasis": false
+    },
+    {
+      "word": "three",
+      "start": 13.85,
+      "end": 14.09,
+      "score": 0.7,
+      "emphasis": false
+    },
+    {
+      "word": "moves",
+      "start": 14.151,
+      "end": 14.451,
+      "score": 0.64,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 14.512,
+      "end": 14.632,
+      "score": 0.903,
+      "emphasis": false
+    },
+    {
+      "word": "separate",
+      "start": 14.672,
+      "end": 15.053,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 15.093,
+      "end": 15.394,
+      "score": 0.588,
+      "emphasis": false
+    },
+    {
+      "word": "who",
+      "start": 15.434,
+      "end": 15.534,
+      "score": 0.959,
+      "emphasis": false
+    },
+    {
+      "word": "compound",
+      "start": 15.594,
+      "end": 16.156,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 16.196,
+      "end": 16.316,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 16.376,
+      "end": 16.657,
+      "score": 0.737,
+      "emphasis": false
+    },
+    {
+      "word": "who",
+      "start": 16.697,
+      "end": 16.797,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "restart",
+      "start": 16.858,
+      "end": 17.279,
+      "score": 0.933,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 17.419,
+      "end": 17.6,
+      "score": 0.785,
+      "emphasis": false
+    },
+    {
+      "word": "January.",
+      "start": 17.66,
+      "end": 18.201,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "Move",
+      "start": 18.883,
+      "end": 19.103,
+      "score": 0.638,
+      "emphasis": false
+    },
+    {
+      "word": "one:",
+      "start": 19.264,
+      "end": 19.364,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "shrink",
+      "start": 19.805,
+      "end": 20.046,
+      "score": 0.806,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 20.086,
+      "end": 20.166,
+      "score": 0.988,
+      "emphasis": false
+    },
+    {
+      "word": "promise.",
+      "start": 20.206,
+      "end": 20.627,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "Make",
+      "start": 21.209,
+      "end": 21.369,
+      "score": 0.833,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 21.389,
+      "end": 21.47,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "daily",
+      "start": 21.51,
+      "end": 21.77,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "promise",
+      "start": 21.831,
+      "end": 22.232,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "so",
+      "start": 22.292,
+      "end": 22.452,
+      "score": 0.966,
+      "emphasis": false
+    },
+    {
+      "word": "small",
+      "start": 22.572,
+      "end": 22.893,
+      "score": 0.847,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 22.953,
+      "end": 23.054,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "cannot",
+      "start": 23.094,
+      "end": 23.415,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "fail",
+      "start": 23.495,
+      "end": 23.715,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 23.776,
+      "end": 24.718,
+      "score": 0.908,
+      "emphasis": false
+    },
+    {
+      "word": "Move",
+      "start": 24.698,
+      "end": 24.919,
+      "score": 0.46,
+      "emphasis": false
+    },
+    {
+      "word": "two:",
+      "start": 24.979,
+      "end": 25.38,
+      "score": 0.235,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 25.4,
+      "end": 25.641,
+      "score": 0.91,
+      "emphasis": false
+    },
+    {
+      "word": "time,",
+      "start": 25.701,
+      "end": 25.982,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "same",
+      "start": 26.182,
+      "end": 26.403,
+      "score": 0.814,
+      "emphasis": false
+    },
+    {
+      "word": "place.",
+      "start": 26.443,
+      "end": 26.724,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "Context",
+      "start": 27.085,
+      "end": 27.626,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 27.727,
+      "end": 27.787,
+      "score": 0.616,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 27.847,
+      "end": 27.927,
+      "score": 0.951,
+      "emphasis": false
+    },
+    {
+      "word": "trigger,",
+      "start": 27.988,
+      "end": 28.329,
+      "score": 0.958,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 28.509,
+      "end": 28.71,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "willpower.",
+      "start": 28.77,
+      "end": 29.251,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "Move",
+      "start": 29.873,
+      "end": 30.074,
+      "score": 0.812,
+      "emphasis": false
+    },
+    {
+      "word": "three:",
+      "start": 30.134,
+      "end": 30.374,
+      "score": 0.727,
+      "emphasis": false
+    },
+    {
+      "word": "never",
+      "start": 30.435,
+      "end": 30.976,
+      "score": 0.792,
+      "emphasis": true
+    },
+    {
+      "word": "miss",
+      "start": 31.036,
+      "end": 31.217,
+      "score": 0.902,
+      "emphasis": false
+    },
+    {
+      "word": "twice.",
+      "start": 31.257,
+      "end": 31.598,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "One",
+      "start": 32.3,
+      "end": 32.42,
+      "score": 0.78,
+      "emphasis": false
+    },
+    {
+      "word": "miss",
+      "start": 32.461,
+      "end": 32.661,
+      "score": 0.837,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 32.701,
+      "end": 32.781,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "an",
+      "start": 32.822,
+      "end": 32.862,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "accident,",
+      "start": 32.982,
+      "end": 33.383,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "two",
+      "start": 33.544,
+      "end": 33.684,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "misses",
+      "start": 33.744,
+      "end": 34.045,
+      "score": 0.887,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 34.145,
+      "end": 34.206,
+      "score": 0.978,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 34.246,
+      "end": 34.286,
+      "score": 0.992,
+      "emphasis": false
+    },
+    {
+      "word": "new",
+      "start": 34.326,
+      "end": 34.426,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "habit",
+      "start": 34.486,
+      "end": 34.767,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "forming.",
+      "start": 34.807,
+      "end": 35.168,
+      "score": 0.843,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 35.529,
+      "end": 35.71,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 35.77,
+      "end": 35.85,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "it.",
+      "start": 35.951,
+      "end": 36.011,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "Stop",
+      "start": 36.592,
+      "end": 36.893,
+      "score": 0.934,
+      "emphasis": true
+    },
+    {
+      "word": "waiting",
+      "start": 36.954,
+      "end": 37.174,
+      "score": 0.734,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 37.194,
+      "end": 37.234,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "feel",
+      "start": 37.254,
+      "end": 37.335,
+      "score": 0.25,
+      "emphasis": false
+    },
+    {
+      "word": "ready.",
+      "start": 37.355,
+      "end": 37.475,
+      "score": 0.112,
+      "emphasis": false
+    },
+    {
+      "word": "Build",
+      "start": 37.455,
+      "end": 38.525,
+      "score": 0.54,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 38.546,
+      "end": 38.646,
+      "score": 0.775,
+      "emphasis": false
+    },
+    {
+      "word": "machine,",
+      "start": 38.667,
+      "end": 39.03,
+      "score": 0.798,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 39.091,
+      "end": 39.313,
+      "score": 0.768,
+      "emphasis": false
+    },
+    {
+      "word": "let",
+      "start": 39.353,
+      "end": 39.454,
+      "score": 0.669,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 39.495,
+      "end": 39.575,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "machine",
+      "start": 39.616,
+      "end": 39.919,
+      "score": 0.862,
+      "emphasis": false
+    },
+    {
+      "word": "carry",
+      "start": 40.02,
+      "end": 40.282,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "you.",
+      "start": 40.323,
+      "end": 40.585,
+      "score": 0.852,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 2.128,
+      "text": "Discipline beats motivation every",
+      "words": [
+        {
+          "word": "Discipline",
+          "start": 0.2,
+          "end": 0.722,
+          "score": 0.588,
+          "emphasis": false
+        },
+        {
+          "word": "beats",
+          "start": 0.822,
+          "end": 1.063,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "motivation",
+          "start": 1.124,
+          "end": 1.706,
+          "score": 0.892,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 1.746,
+          "end": 2.128,
+          "score": 0.793,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.208,
+      "end": 4.276,
+      "text": "single time. Motivation is",
+      "words": [
+        {
+          "word": "single",
+          "start": 2.208,
+          "end": 2.529,
+          "score": 0.744,
+          "emphasis": false
+        },
+        {
+          "word": "time.",
+          "start": 2.589,
+          "end": 2.87,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "Motivation",
+          "start": 2.911,
+          "end": 4.115,
+          "score": 0.939,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 4.135,
+          "end": 4.276,
+          "score": 0.755,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.296,
+      "end": 5.601,
+      "text": "a feeling, and feelings",
+      "words": [
+        {
+          "word": "a",
+          "start": 4.296,
+          "end": 4.336,
+          "score": 0.857,
+          "emphasis": false
+        },
+        {
+          "word": "feeling,",
+          "start": 4.416,
+          "end": 4.778,
+          "score": 0.828,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 5.039,
+          "end": 5.119,
+          "score": 0.959,
+          "emphasis": false
+        },
+        {
+          "word": "feelings",
+          "start": 5.199,
+          "end": 5.601,
+          "score": 0.886,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 5.701,
+      "end": 7.89,
+      "text": "fade by Tuesday. Discipline",
+      "words": [
+        {
+          "word": "fade",
+          "start": 5.701,
+          "end": 5.983,
+          "score": 0.836,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 6.043,
+          "end": 6.183,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "Tuesday.",
+          "start": 6.203,
+          "end": 6.766,
+          "score": 0.792,
+          "emphasis": false
+        },
+        {
+          "word": "Discipline",
+          "start": 7.408,
+          "end": 7.89,
+          "score": 0.804,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.97,
+      "end": 9.034,
+      "text": "is a system, and",
+      "words": [
+        {
+          "word": "is",
+          "start": 7.97,
+          "end": 8.03,
+          "score": 0.655,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 8.071,
+          "end": 8.111,
+          "score": 0.347,
+          "emphasis": false
+        },
+        {
+          "word": "system,",
+          "start": 8.191,
+          "end": 8.553,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 8.954,
+          "end": 9.034,
+          "score": 0.962,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.095,
+      "end": 10.279,
+      "text": "systems run whether you",
+      "words": [
+        {
+          "word": "systems",
+          "start": 9.095,
+          "end": 9.476,
+          "score": 0.861,
+          "emphasis": false
+        },
+        {
+          "word": "run",
+          "start": 9.597,
+          "end": 9.797,
+          "score": 0.864,
+          "emphasis": false
+        },
+        {
+          "word": "whether",
+          "start": 9.878,
+          "end": 10.099,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 10.159,
+          "end": 10.279,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.319,
+      "end": 11.102,
+      "text": "feel like it or",
+      "words": [
+        {
+          "word": "feel",
+          "start": 10.319,
+          "end": 10.52,
+          "score": 0.885,
+          "emphasis": false
+        },
+        {
+          "word": "like",
+          "start": 10.58,
+          "end": 10.761,
+          "score": 0.804,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 10.841,
+          "end": 10.882,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "or",
+          "start": 10.902,
+          "end": 11.102,
+          "score": 0.81,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.143,
+      "end": 12.125,
+      "text": "not. In the next",
+      "words": [
+        {
+          "word": "not.",
+          "start": 11.143,
+          "end": 11.263,
+          "score": 0.3,
+          "emphasis": false
+        },
+        {
+          "word": "In",
+          "start": 11.243,
+          "end": 11.784,
+          "score": 0.538,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 11.825,
+          "end": 11.885,
+          "score": 0.667,
+          "emphasis": false
+        },
+        {
+          "word": "next",
+          "start": 11.945,
+          "end": 12.125,
+          "score": 0.749,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.185,
+      "end": 13.449,
+      "text": "sixty seconds, you will",
+      "words": [
+        {
+          "word": "sixty",
+          "start": 12.185,
+          "end": 12.506,
+          "score": 0.816,
+          "emphasis": false
+        },
+        {
+          "word": "seconds,",
+          "start": 12.566,
+          "end": 12.967,
+          "score": 0.808,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 13.208,
+          "end": 13.288,
+          "score": 0.918,
+          "emphasis": false
+        },
+        {
+          "word": "will",
+          "start": 13.328,
+          "end": 13.449,
+          "score": 0.971,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.489,
+      "end": 14.451,
+      "text": "learn the three moves",
+      "words": [
+        {
+          "word": "learn",
+          "start": 13.489,
+          "end": 13.669,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 13.709,
+          "end": 13.79,
+          "score": 0.824,
+          "emphasis": false
+        },
+        {
+          "word": "three",
+          "start": 13.85,
+          "end": 14.09,
+          "score": 0.7,
+          "emphasis": false
+        },
+        {
+          "word": "moves",
+          "start": 14.151,
+          "end": 14.451,
+          "score": 0.64,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.512,
+      "end": 15.534,
+      "text": "that separate people who",
+      "words": [
+        {
+          "word": "that",
+          "start": 14.512,
+          "end": 14.632,
+          "score": 0.903,
+          "emphasis": false
+        },
+        {
+          "word": "separate",
+          "start": 14.672,
+          "end": 15.053,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 15.093,
+          "end": 15.394,
+          "score": 0.588,
+          "emphasis": false
+        },
+        {
+          "word": "who",
+          "start": 15.434,
+          "end": 15.534,
+          "score": 0.959,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.594,
+      "end": 16.797,
+      "text": "compound from people who",
+      "words": [
+        {
+          "word": "compound",
+          "start": 15.594,
+          "end": 16.156,
+          "score": 0.967,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 16.196,
+          "end": 16.316,
+          "score": 0.735,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 16.376,
+          "end": 16.657,
+          "score": 0.737,
+          "emphasis": false
+        },
+        {
+          "word": "who",
+          "start": 16.697,
+          "end": 16.797,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.858,
+      "end": 19.103,
+      "text": "restart every January. Move",
+      "words": [
+        {
+          "word": "restart",
+          "start": 16.858,
+          "end": 17.279,
+          "score": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "every",
+          "start": 17.419,
+          "end": 17.6,
+          "score": 0.785,
+          "emphasis": false
+        },
+        {
+          "word": "January.",
+          "start": 17.66,
+          "end": 18.201,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "Move",
+          "start": 18.883,
+          "end": 19.103,
+          "score": 0.638,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.264,
+      "end": 20.627,
+      "text": "one: shrink the promise.",
+      "words": [
+        {
+          "word": "one:",
+          "start": 19.264,
+          "end": 19.364,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "shrink",
+          "start": 19.805,
+          "end": 20.046,
+          "score": 0.806,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 20.086,
+          "end": 20.166,
+          "score": 0.988,
+          "emphasis": false
+        },
+        {
+          "word": "promise.",
+          "start": 20.206,
+          "end": 20.627,
+          "score": 0.864,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.209,
+      "end": 22.232,
+      "text": "Make the daily promise",
+      "words": [
+        {
+          "word": "Make",
+          "start": 21.209,
+          "end": 21.369,
+          "score": 0.833,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 21.389,
+          "end": 21.47,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "daily",
+          "start": 21.51,
+          "end": 21.77,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "promise",
+          "start": 21.831,
+          "end": 22.232,
+          "score": 0.729,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.292,
+      "end": 23.415,
+      "text": "so small you cannot",
+      "words": [
+        {
+          "word": "so",
+          "start": 22.292,
+          "end": 22.452,
+          "score": 0.966,
+          "emphasis": false
+        },
+        {
+          "word": "small",
+          "start": 22.572,
+          "end": 22.893,
+          "score": 0.847,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 22.953,
+          "end": 23.054,
+          "score": 0.749,
+          "emphasis": false
+        },
+        {
+          "word": "cannot",
+          "start": 23.094,
+          "end": 23.415,
+          "score": 0.869,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.495,
+      "end": 25.38,
+      "text": "fail it. Move two:",
+      "words": [
+        {
+          "word": "fail",
+          "start": 23.495,
+          "end": 23.715,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 23.776,
+          "end": 24.718,
+          "score": 0.908,
+          "emphasis": false
+        },
+        {
+          "word": "Move",
+          "start": 24.698,
+          "end": 24.919,
+          "score": 0.46,
+          "emphasis": false
+        },
+        {
+          "word": "two:",
+          "start": 24.979,
+          "end": 25.38,
+          "score": 0.235,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.4,
+      "end": 26.724,
+      "text": "same time, same place.",
+      "words": [
+        {
+          "word": "same",
+          "start": 25.4,
+          "end": 25.641,
+          "score": 0.91,
+          "emphasis": false
+        },
+        {
+          "word": "time,",
+          "start": 25.701,
+          "end": 25.982,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "same",
+          "start": 26.182,
+          "end": 26.403,
+          "score": 0.814,
+          "emphasis": false
+        },
+        {
+          "word": "place.",
+          "start": 26.443,
+          "end": 26.724,
+          "score": 0.874,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.085,
+      "end": 28.329,
+      "text": "Context is the trigger,",
+      "words": [
+        {
+          "word": "Context",
+          "start": 27.085,
+          "end": 27.626,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 27.727,
+          "end": 27.787,
+          "score": 0.616,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 27.847,
+          "end": 27.927,
+          "score": 0.951,
+          "emphasis": false
+        },
+        {
+          "word": "trigger,",
+          "start": 27.988,
+          "end": 28.329,
+          "score": 0.958,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 28.509,
+      "end": 30.374,
+      "text": "not willpower. Move three:",
+      "words": [
+        {
+          "word": "not",
+          "start": 28.509,
+          "end": 28.71,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "willpower.",
+          "start": 28.77,
+          "end": 29.251,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "Move",
+          "start": 29.873,
+          "end": 30.074,
+          "score": 0.812,
+          "emphasis": false
+        },
+        {
+          "word": "three:",
+          "start": 30.134,
+          "end": 30.374,
+          "score": 0.727,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.435,
+      "end": 32.42,
+      "text": "never miss twice. One",
+      "words": [
+        {
+          "word": "never",
+          "start": 30.435,
+          "end": 30.976,
+          "score": 0.792,
+          "emphasis": true
+        },
+        {
+          "word": "miss",
+          "start": 31.036,
+          "end": 31.217,
+          "score": 0.902,
+          "emphasis": false
+        },
+        {
+          "word": "twice.",
+          "start": 31.257,
+          "end": 31.598,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "One",
+          "start": 32.3,
+          "end": 32.42,
+          "score": 0.78,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.461,
+      "end": 33.383,
+      "text": "miss is an accident,",
+      "words": [
+        {
+          "word": "miss",
+          "start": 32.461,
+          "end": 32.661,
+          "score": 0.837,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 32.701,
+          "end": 32.781,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "an",
+          "start": 32.822,
+          "end": 32.862,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "accident,",
+          "start": 32.982,
+          "end": 33.383,
+          "score": 0.898,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 33.544,
+      "end": 34.286,
+      "text": "two misses is a",
+      "words": [
+        {
+          "word": "two",
+          "start": 33.544,
+          "end": 33.684,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "misses",
+          "start": 33.744,
+          "end": 34.045,
+          "score": 0.887,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 34.145,
+          "end": 34.206,
+          "score": 0.978,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 34.246,
+          "end": 34.286,
+          "score": 0.992,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.326,
+      "end": 35.71,
+      "text": "new habit forming. That",
+      "words": [
+        {
+          "word": "new",
+          "start": 34.326,
+          "end": 34.426,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "habit",
+          "start": 34.486,
+          "end": 34.767,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "forming.",
+          "start": 34.807,
+          "end": 35.168,
+          "score": 0.843,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 35.529,
+          "end": 35.71,
+          "score": 0.736,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 35.77,
+      "end": 37.174,
+      "text": "is it. Stop waiting",
+      "words": [
+        {
+          "word": "is",
+          "start": 35.77,
+          "end": 35.85,
+          "score": 0.89,
+          "emphasis": false
+        },
+        {
+          "word": "it.",
+          "start": 35.951,
+          "end": 36.011,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "Stop",
+          "start": 36.592,
+          "end": 36.893,
+          "score": 0.934,
+          "emphasis": true
+        },
+        {
+          "word": "waiting",
+          "start": 36.954,
+          "end": 37.174,
+          "score": 0.734,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.194,
+      "end": 38.525,
+      "text": "to feel ready. Build",
+      "words": [
+        {
+          "word": "to",
+          "start": 37.194,
+          "end": 37.234,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "feel",
+          "start": 37.254,
+          "end": 37.335,
+          "score": 0.25,
+          "emphasis": false
+        },
+        {
+          "word": "ready.",
+          "start": 37.355,
+          "end": 37.475,
+          "score": 0.112,
+          "emphasis": false
+        },
+        {
+          "word": "Build",
+          "start": 37.455,
+          "end": 38.525,
+          "score": 0.54,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.546,
+      "end": 39.454,
+      "text": "the machine, and let",
+      "words": [
+        {
+          "word": "the",
+          "start": 38.546,
+          "end": 38.646,
+          "score": 0.775,
+          "emphasis": false
+        },
+        {
+          "word": "machine,",
+          "start": 38.667,
+          "end": 39.03,
+          "score": 0.798,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 39.091,
+          "end": 39.313,
+          "score": 0.768,
+          "emphasis": false
+        },
+        {
+          "word": "let",
+          "start": 39.353,
+          "end": 39.454,
+          "score": 0.669,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 39.495,
+      "end": 40.585,
+      "text": "the machine carry you.",
+      "words": [
+        {
+          "word": "the",
+          "start": 39.495,
+          "end": 39.575,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "machine",
+          "start": 39.616,
+          "end": 39.919,
+          "score": 0.862,
+          "emphasis": false
+        },
+        {
+          "word": "carry",
+          "start": 40.02,
+          "end": 40.282,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "you.",
+          "start": 40.323,
+          "end": 40.585,
+          "score": 0.852,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 112,
+    "captionCount": 28,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 456911,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T06:13:09.557Z",
+  "runId": 48723956124,
+  "release": {
+    "tag": "rk-rk-v10-t01",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t01",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/rk-v10-t01.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/rk-v10-t01-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/rk-v10-t01.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t01/rk-v10-t01-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 23045252,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 2.3,
+      "frozenPct": 2.1,
+      "maxStaticRunSec": 0.87,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
