@@ -1,0 +1,19 @@
+{
+  "id": "x-test-farm",
+  "duration": 5,
+  "farm": {
+    "images": [
+      {
+        "id": "a",
+        "prompt": "x"
+      }
+    ]
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-11T16:56:55.932Z",
+  "htmlBytes": 8,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-11T16:56:55.940Z",
+  "runId": 48830373356
+}
