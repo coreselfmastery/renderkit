@@ -1,7 +1,7 @@
 {
   "id": "rk-v9r-03-timedilation",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "failed",
+  "percent": 100,
   "runId": "48699180095",
-  "updatedAt": "2026-12-11T02:34:34.176Z"
+  "updatedAt": "2026-12-11T02:37:04.900Z"
 }
