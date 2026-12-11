@@ -1,11 +1,11 @@
 {
   "id": "gw-r07-temporarily-04",
   "stage": "capture",
-  "percent": 39,
-  "updatedAt": "2026-12-11T11:51:57.963Z",
-  "framesDone": 345,
+  "percent": 52,
+  "updatedAt": "2026-12-11T11:52:22.979Z",
+  "framesDone": 538,
   "framesTotal": 1020,
-  "minutesRendered": 0.34,
-  "etaSec": 116,
-  "seconds": 74
+  "minutesRendered": 0.53,
+  "etaSec": 92,
+  "seconds": 99
 }
