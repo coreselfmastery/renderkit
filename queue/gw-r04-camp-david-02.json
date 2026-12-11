@@ -1,6 +1,6 @@
 {
   "id": "gw-r04-camp-david-02",
-  "createdAt": "2026-12-11T11:13:07.760Z",
+  "createdAt": "2026-12-11T11:30:37.071Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -20,7 +20,7 @@
   },
   "settleMs": 500,
   "script": "August 13th, 1971. Friday. Fifteen men, one secret weekend at Camp David. No press. No State Department. By Sunday night, Nixon is on national television with the New Economic Policy. One line buried in it — convertibility of the dollar into gold is temporarily suspended. Also announced — wages and prices frozen for ninety days, and a ten percent surcharge on imports. Monday's markets opened to a new world. The most stable monetary system in modern history ended in a weekend — because the U.S. had printed more dollars than it had gold, and a run had begun.",
-  "notes": "Ledger R4 — The Secret Weekend · THE LEDGER (v2 — lifted layout clear of captions)",
+  "notes": "Ledger R4 — The Secret Weekend · THE LEDGER (v2 — lifted layout + valid sfx)",
   "audio": {
     "vo": [
       {
@@ -41,12 +41,12 @@
     ],
     "sfx": [
       {
-        "src": "sfx:sub-boom",
+        "src": "sfx:boom",
         "at": 0.15,
         "volume": 0.85
       },
       {
-        "src": "sfx:tape-hiss",
+        "src": "sfx:hat",
         "at": 2.5,
         "volume": 0.3
       },
@@ -61,7 +61,7 @@
         "volume": 0.45
       },
       {
-        "src": "sfx:impact-slam",
+        "src": "sfx:impact",
         "at": 14.5,
         "volume": 0.75
       },
@@ -111,7 +111,5 @@
     "opacity": 0.4,
     "margin": 0.03,
     "text": "THE LEDGER"
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-11T11:15:21.940Z"
+  }
 }
