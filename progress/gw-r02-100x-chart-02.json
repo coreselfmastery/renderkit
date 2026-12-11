@@ -1,9 +1,10 @@
 {
   "id": "gw-r02-100x-chart-02",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T11:14:22.152Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 288,
-  "seconds": 12
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T11:14:32.277Z",
+  "framesTotal": 1140,
+  "note": "Chromium frame capture",
+  "etaSec": 125,
+  "seconds": 22
 }
