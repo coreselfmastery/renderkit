@@ -1,7 +1,8 @@
 {
   "id": "rk-v10-t10",
-  "stage": "claimed",
-  "percent": 2,
-  "runId": "48742411861",
-  "updatedAt": "2026-12-11T08:10:20.571Z"
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-11T08:11:52.047Z",
+  "note": "Kaggle farm armed: API token KGAT_88ab6…",
+  "seconds": 1
 }
