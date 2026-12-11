@@ -1,9 +1,9 @@
 {
   "id": "gw-r08-what-backs-it",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-11T11:05:31.977Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 27,
-  "seconds": 240
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-11T11:05:38.260Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 16,
+  "seconds": 247
 }
