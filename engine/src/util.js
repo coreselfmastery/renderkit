@@ -155,8 +155,48 @@ function autoSfxTriggers(captions, opts) {
   return out.map((t) => t + offset);
 }
 
+/* ---------------------------------------------------------------------------
+ * fetchWithRetry — v9.0.2 throttle-proof fetch.
+ * Keyless CDNs (image.pollinations.ai et al.) rate-limit parallel farm bursts
+ * with HTTP 429/402/5xx. Retries ONLY those (plus network timeouts) with
+ * exponential backoff + per-attempt jitter; 404/403/… still fail fast.
+ * Optional firstAttemptJitterMs staggers the initial request of a fresh
+ * burst (e.g. 10 parallel kernels x 3 images).
+ * Returns the last Response when attempts are exhausted (caller checks .ok),
+ * or rethrows the last network error if no response was ever received.
+ * ------------------------------------------------------------------------- */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchWithRetry(url, opts = {}) {
+  const attempts = Math.max(1, Number(opts.attempts) || 5);
+  const method = opts.method || 'GET';
+  const base = Math.max(250, Number(opts.baseDelayMs) || 4000);
+  const timeoutMs = Number(opts.timeoutMs) || 120000;
+  const jitter0 = Math.max(0, Number(opts.firstAttemptJitterMs) || 0);
+  let res = null, lastErr = null;
+  for (let i = 0; i < attempts; i++) {
+    if (i === 0 && jitter0) await sleep(Math.random() * jitter0);
+    else if (i > 0) await sleep(base * Math.pow(2, i - 1) + Math.random() * base);
+    try {
+      res = await fetch(url, { method, redirect: opts.redirect || 'follow', signal: AbortSignal.timeout(timeoutMs) });
+      if (res.ok) return res;
+      const sc = res.status;
+      if (sc === 429 || sc === 402 || (sc >= 500 && sc <= 504)) { lastErr = new Error('HTTP ' + sc); continue; }
+      return res; // 404/403/…: retrying is pointless — hand back for the caller to report
+    } catch (e) {
+      lastErr = e; // network error / timeout — retry
+    }
+  }
+  if (res) return res;
+  throw lastErr || new Error('fetch failed: ' + String(url).slice(0, 140));
+}
+
+const POLLINATIONS_RE = /^https?:\/\/image\.pollinations\.ai\//i;
+function isPollinationsUrl(u) { return POLLINATIONS_RE.test(String(u || '')); }
+
 module.exports = {
   MIN_DURATION, MAX_DURATION,
   parseDuration, fmtDuration, clamp,
+  fetchWithRetry, isPollinationsUrl, sleep,
   engineInfo, planWorkers, splitFrames, autoSfxTriggers
 };

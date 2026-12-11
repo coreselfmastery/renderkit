@@ -23,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { downloadAsset, probe } = require('./assets');
+const { fetchWithRetry, isPollinationsUrl } = require('./util');
 const { applyImageEdit } = require('./media');
 const { compileTimeline } = require('./timeline');
 const { transcribeAndAlign, runVad, groupWordsToCaptions } = require('./speech');
@@ -129,7 +130,15 @@ async function genImage(gen) {
 }
 
 async function downloadTo(url, dest) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(120000), redirect: 'follow' });
+  // v9.0.2: pollinations burst-throttle retries (429/402/5xx) — 10 parallel
+  // farm jobs x 3 gen images no longer abort a whole reel.
+  const isPoll = isPollinationsUrl(url);
+  const res = await fetchWithRetry(url, {
+    timeoutMs: 120000,
+    attempts: isPoll ? 6 : 3,
+    baseDelayMs: isPoll ? 5000 : 2000,
+    firstAttemptJitterMs: isPoll ? 6000 : 0,
+  });
   if (!res.ok) throw new Error('image download HTTP ' + res.status + ' — ' + String(url).slice(0, 140));
   const buf = Buffer.from(await res.arrayBuffer());
   if (!buf || buf.length < 500) throw new Error('image download empty: ' + String(url).slice(0, 140));

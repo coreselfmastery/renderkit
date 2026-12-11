@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { fetchWithRetry, isPollinationsUrl } = require('./util');
 
 const MAX_ASSET_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
 const RK_SFX_DIR = fs.existsSync('/opt/rk-sfx') ? '/opt/rk-sfx' : path.resolve(__dirname, '../../sfx-pack');
@@ -72,7 +73,15 @@ async function downloadAsset(src, tmpDir, jobDir, job) {
     return file;
   }
   if (/^https?:\/\//i.test(url)) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(600000), redirect: 'follow' });
+    // v9.0.2: throttle-proof download — keyless CDNs (pollinations) burst-limit
+    // parallel farm jobs with 429/402/5xx; retry with exp backoff + jitter.
+    const isPoll = isPollinationsUrl(url);
+    const res = await fetchWithRetry(url, {
+      timeoutMs: 600000,
+      attempts: isPoll ? 6 : 3,
+      baseDelayMs: isPoll ? 5000 : 2000,
+      firstAttemptJitterMs: isPoll ? 6000 : 0,
+    });
     if (!res.ok) throw new Error('asset download failed HTTP ' + res.status + ': ' + url.slice(0, 200));
     const len = parseInt(res.headers.get('content-length') || '0', 10);
     if (len > MAX_ASSET_BYTES) throw new Error('asset too large: ' + url.slice(0, 200));

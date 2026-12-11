@@ -34,7 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { VIRTUAL_RUNTIME, RK_HELPERS, bootstrapScript } = require('./runtime');
-const { parseDuration, clamp, planWorkers, splitFrames, engineInfo } = require('./util');
+const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl } = require('./util');
 
 const VIEWPORTS = {
   '16:9': { w: 1920, h: 1080 },
@@ -665,9 +665,19 @@ async function preflight({ job, spec, html, duration, fps, extra, log }) {
     (a.sfx || []).forEach((x) => pushUrl(x.src));
     const uniq = remote.filter((u, i) => remote.indexOf(u) === i).slice(0, 12);
     for (const u of uniq) {
+      // v9.0.2: retry throttled CDNs; a pollinations 429/402 after retries is
+      // NON-fatal — the media stage has already downloaded (with retries), so a
+      // throttled HEAD must not kill an otherwise-renderable job.
+      const isPoll = isPollinationsUrl(u);
       try {
-        const res = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(3000) });
-        if (!res.ok) diag.push('asset HTTP ' + res.status + ': ' + u.slice(0, 90));
+        const res = await fetchWithRetry(u, {
+          method: 'HEAD', timeoutMs: 8000,
+          attempts: isPoll ? 3 : 1, baseDelayMs: 3000,
+        });
+        if (!res.ok) {
+          if (isPoll && (res.status === 429 || res.status === 402)) continue; // download layer owns this URL
+          diag.push('asset HTTP ' + res.status + ': ' + u.slice(0, 90));
+        }
       } catch (e) { /* HEAD not allowed on some CDNs — ignore */ }
     }
     if (diag.some((d) => /^asset HTTP/.test(d))) {
