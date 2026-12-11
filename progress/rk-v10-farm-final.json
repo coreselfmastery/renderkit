@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-farm-final",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-11T11:18:48.923Z",
-  "note": "Kaggle kernels: 4/4 done",
-  "etaSec": 29691,
-  "seconds": 1563
+  "stage": "media",
+  "percent": 12,
+  "updatedAt": "2026-12-11T11:19:10.258Z",
+  "note": "timeline compiled",
+  "etaSec": 11616,
+  "seconds": 1584
 }
