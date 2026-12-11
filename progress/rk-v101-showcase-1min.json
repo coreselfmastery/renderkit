@@ -1,11 +1,11 @@
 {
   "id": "rk-v101-showcase-1min",
   "stage": "capture",
-  "percent": 27,
-  "updatedAt": "2026-12-11T13:03:31.022Z",
-  "framesDone": 372,
+  "percent": 34,
+  "updatedAt": "2026-12-11T13:03:56.145Z",
+  "framesDone": 576,
   "framesTotal": 2178,
-  "minutesRendered": 0.17,
-  "etaSec": 2556,
-  "seconds": 945
+  "minutesRendered": 0.26,
+  "etaSec": 1884,
+  "seconds": 971
 }
