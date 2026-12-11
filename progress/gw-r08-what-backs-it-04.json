@@ -1,7 +1,11 @@
 {
   "id": "gw-r08-what-backs-it-04",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48776678230",
-  "updatedAt": "2026-12-11T11:49:47.885Z"
+  "updatedAt": "2026-12-11T11:50:49.762Z",
+  "note": "html job",
+  "durationSeconds": 40,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
