@@ -1,0 +1,2190 @@
+{
+  "id": "rk-v10-t13",
+  "notes": "v10 batch · MONEY vs WEALTH (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 19,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "MONEY vs WEALTH"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0.05
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, golden hour warmth, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 220,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 221,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 222,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 223,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 224,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "money versus wealth, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1920,
+          "h": 1080,
+          "seed": 225,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "MONEY vs WEALTH",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "MONEY"
+        ],
+        "style": {
+          "size": 9,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 12,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/kokoro-kokoro-af-heart-money-is-the-coins-in-your-hand--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Money is the coins in your hand. Wealth is the machine that fills the hand while you sleep. Confusing them keeps people poor on high salaries. The surgeon with the sports car and the landlord with the old bicycle both look successful, but only one of them can stop working tomorrow and keep earning. Wealth is what you own that produces while you are not looking: businesses, code, content, rentals, assets that pay you to wait. Money buys feelings. Wealth buys time. Every purchase is a vote for which one you are building. Spend on things that produce. Skip the ones that only announce.",
+        "__speechLang": "en",
+        "__duration": 35.279
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/kokoro-kokoro-af-heart-money-is-the-coins-in-your-hand--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Money is the coins in your hand. Wealth is the machine that fills the hand while you sleep. Confusing them keeps people poor on high salaries. The surgeon with the sports car and the landlord with the old bicycle both look successful, but only one of them can stop working tomorrow and keep earning. Wealth is what you own that produces while you are not looking: businesses, code, content, rentals, assets that pay you to wait. Money buys feelings. Wealth buys time. Every purchase is a vote for which one you are building. Spend on things that produce. Skip the ones that only announce.",
+        "__speechLang": "en",
+        "__duration": 35.279
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t13/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t13.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Money",
+      "start": 0.2,
+      "end": 0.562,
+      "score": 0.576,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.602,
+      "end": 0.823,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 0.843,
+      "end": 0.964,
+      "score": 0.756,
+      "emphasis": false
+    },
+    {
+      "word": "coins",
+      "start": 1.024,
+      "end": 1.386,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 1.426,
+      "end": 1.466,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 1.507,
+      "end": 1.627,
+      "score": 0.878,
+      "emphasis": false
+    },
+    {
+      "word": "hand.",
+      "start": 1.647,
+      "end": 1.909,
+      "score": 0.81,
+      "emphasis": false
+    },
+    {
+      "word": "Wealth",
+      "start": 2.512,
+      "end": 2.793,
+      "score": 0.631,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.914,
+      "end": 2.974,
+      "score": 0.748,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 3.014,
+      "end": 3.115,
+      "score": 0.646,
+      "emphasis": false
+    },
+    {
+      "word": "machine",
+      "start": 3.175,
+      "end": 3.577,
+      "score": 0.818,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 3.617,
+      "end": 3.778,
+      "score": 0.848,
+      "emphasis": false
+    },
+    {
+      "word": "fills",
+      "start": 3.878,
+      "end": 4.12,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 4.18,
+      "end": 4.28,
+      "score": 0.679,
+      "emphasis": false
+    },
+    {
+      "word": "hand",
+      "start": 4.321,
+      "end": 4.602,
+      "score": 0.829,
+      "emphasis": false
+    },
+    {
+      "word": "while",
+      "start": 4.703,
+      "end": 4.863,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 4.904,
+      "end": 5.004,
+      "score": 0.986,
+      "emphasis": false
+    },
+    {
+      "word": "sleep.",
+      "start": 5.064,
+      "end": 5.366,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "Confusing",
+      "start": 5.889,
+      "end": 6.431,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "them",
+      "start": 6.471,
+      "end": 6.612,
+      "score": 0.875,
+      "emphasis": false
+    },
+    {
+      "word": "keeps",
+      "start": 6.733,
+      "end": 6.974,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "people",
+      "start": 7.034,
+      "end": 7.316,
+      "score": 0.767,
+      "emphasis": false
+    },
+    {
+      "word": "poor",
+      "start": 7.376,
+      "end": 7.577,
+      "score": 0.624,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 7.637,
+      "end": 7.698,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "high",
+      "start": 7.778,
+      "end": 7.999,
+      "score": 0.644,
+      "emphasis": false
+    },
+    {
+      "word": "salaries.",
+      "start": 8.08,
+      "end": 8.783,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 8.763,
+      "end": 8.984,
+      "score": 0.723,
+      "emphasis": false
+    },
+    {
+      "word": "surgeon",
+      "start": 9.044,
+      "end": 9.425,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 9.465,
+      "end": 9.565,
+      "score": 0.879,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 9.606,
+      "end": 9.686,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "sports",
+      "start": 9.726,
+      "end": 10.047,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "car",
+      "start": 10.107,
+      "end": 10.368,
+      "score": 0.721,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 10.548,
+      "end": 10.608,
+      "score": 0.685,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 10.649,
+      "end": 10.729,
+      "score": 0.807,
+      "emphasis": false
+    },
+    {
+      "word": "landlord",
+      "start": 10.749,
+      "end": 11.23,
+      "score": 0.725,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 11.25,
+      "end": 11.411,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 11.451,
+      "end": 11.531,
+      "score": 0.95,
+      "emphasis": false
+    },
+    {
+      "word": "old",
+      "start": 11.652,
+      "end": 11.772,
+      "score": 0.541,
+      "emphasis": false
+    },
+    {
+      "word": "bicycle",
+      "start": 11.852,
+      "end": 12.294,
+      "score": 0.934,
+      "emphasis": false
+    },
+    {
+      "word": "both",
+      "start": 12.334,
+      "end": 12.935,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "look",
+      "start": 12.976,
+      "end": 13.216,
+      "score": 0.809,
+      "emphasis": false
+    },
+    {
+      "word": "successful,",
+      "start": 13.256,
+      "end": 13.818,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "but",
+      "start": 14.38,
+      "end": 14.48,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 14.6,
+      "end": 14.801,
+      "score": 0.887,
+      "emphasis": true
+    },
+    {
+      "word": "one",
+      "start": 14.901,
+      "end": 14.982,
+      "score": 0.701,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 15.002,
+      "end": 15.042,
+      "score": 0.975,
+      "emphasis": false
+    },
+    {
+      "word": "them",
+      "start": 15.082,
+      "end": 15.202,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "can",
+      "start": 15.262,
+      "end": 15.403,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "stop",
+      "start": 15.443,
+      "end": 15.724,
+      "score": 0.763,
+      "emphasis": true
+    },
+    {
+      "word": "working",
+      "start": 15.744,
+      "end": 16.105,
+      "score": 0.851,
+      "emphasis": false
+    },
+    {
+      "word": "tomorrow",
+      "start": 16.165,
+      "end": 16.586,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 16.606,
+      "end": 16.887,
+      "score": 0.772,
+      "emphasis": false
+    },
+    {
+      "word": "keep",
+      "start": 16.927,
+      "end": 17.108,
+      "score": 0.931,
+      "emphasis": false
+    },
+    {
+      "word": "earning.",
+      "start": 17.128,
+      "end": 18.191,
+      "score": 0.647,
+      "emphasis": false
+    },
+    {
+      "word": "Wealth",
+      "start": 18.171,
+      "end": 18.331,
+      "score": 0.203,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 18.352,
+      "end": 18.392,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "what",
+      "start": 18.412,
+      "end": 18.492,
+      "score": 0.25,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 18.512,
+      "end": 18.572,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "own",
+      "start": 18.592,
+      "end": 18.733,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 18.773,
+      "end": 18.913,
+      "score": 0.637,
+      "emphasis": false
+    },
+    {
+      "word": "produces",
+      "start": 18.994,
+      "end": 19.455,
+      "score": 0.858,
+      "emphasis": false
+    },
+    {
+      "word": "while",
+      "start": 19.535,
+      "end": 19.676,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 19.716,
+      "end": 19.796,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 19.836,
+      "end": 19.936,
+      "score": 0.697,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 19.977,
+      "end": 20.097,
+      "score": 0.515,
+      "emphasis": false
+    },
+    {
+      "word": "looking:",
+      "start": 20.137,
+      "end": 20.478,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "businesses,",
+      "start": 20.98,
+      "end": 21.541,
+      "score": 0.96,
+      "emphasis": false
+    },
+    {
+      "word": "code,",
+      "start": 21.802,
+      "end": 22.223,
+      "score": 0.901,
+      "emphasis": false
+    },
+    {
+      "word": "content,",
+      "start": 22.464,
+      "end": 22.966,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "rentals,",
+      "start": 23.146,
+      "end": 23.568,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "assets",
+      "start": 23.929,
+      "end": 24.27,
+      "score": 0.909,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 24.33,
+      "end": 24.45,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "pay",
+      "start": 24.49,
+      "end": 24.671,
+      "score": 0.915,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 24.731,
+      "end": 24.832,
+      "score": 0.7,
+      "emphasis": false
+    },
+    {
+      "word": "to",
+      "start": 24.872,
+      "end": 24.952,
+      "score": 0.997,
+      "emphasis": false
+    },
+    {
+      "word": "wait.",
+      "start": 24.992,
+      "end": 25.253,
+      "score": 0.983,
+      "emphasis": false
+    },
+    {
+      "word": "Money",
+      "start": 25.835,
+      "end": 26.075,
+      "score": 0.615,
+      "emphasis": false
+    },
+    {
+      "word": "buys",
+      "start": 26.136,
+      "end": 26.457,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "feelings.",
+      "start": 26.517,
+      "end": 26.958,
+      "score": 0.936,
+      "emphasis": false
+    },
+    {
+      "word": "Wealth",
+      "start": 27.54,
+      "end": 27.781,
+      "score": 0.802,
+      "emphasis": false
+    },
+    {
+      "word": "buys",
+      "start": 27.841,
+      "end": 28.142,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "time.",
+      "start": 28.162,
+      "end": 28.262,
+      "score": 0.2,
+      "emphasis": false
+    },
+    {
+      "word": "Every",
+      "start": 28.242,
+      "end": 29.267,
+      "score": 0.66,
+      "emphasis": false
+    },
+    {
+      "word": "purchase",
+      "start": 29.328,
+      "end": 29.77,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 29.85,
+      "end": 29.911,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 29.951,
+      "end": 29.991,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "vote",
+      "start": 30.031,
+      "end": 30.232,
+      "score": 0.98,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 30.272,
+      "end": 30.373,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "which",
+      "start": 30.413,
+      "end": 30.554,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 30.695,
+      "end": 30.775,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 30.815,
+      "end": 30.896,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "are",
+      "start": 30.956,
+      "end": 31.036,
+      "score": 0.715,
+      "emphasis": false
+    },
+    {
+      "word": "building.",
+      "start": 31.076,
+      "end": 31.418,
+      "score": 0.779,
+      "emphasis": false
+    },
+    {
+      "word": "Spend",
+      "start": 32.082,
+      "end": 32.323,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 32.403,
+      "end": 32.464,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "things",
+      "start": 32.544,
+      "end": 32.785,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 32.805,
+      "end": 32.966,
+      "score": 0.692,
+      "emphasis": false
+    },
+    {
+      "word": "produce.",
+      "start": 33.026,
+      "end": 33.368,
+      "score": 0.888,
+      "emphasis": false
+    },
+    {
+      "word": "Skip",
+      "start": 33.81,
+      "end": 34.072,
+      "score": 0.912,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 34.112,
+      "end": 34.172,
+      "score": 0.668,
+      "emphasis": false
+    },
+    {
+      "word": "ones",
+      "start": 34.273,
+      "end": 34.434,
+      "score": 0.663,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 34.454,
+      "end": 34.635,
+      "score": 0.815,
+      "emphasis": false
+    },
+    {
+      "word": "only",
+      "start": 34.735,
+      "end": 34.916,
+      "score": 0.917,
+      "emphasis": true
+    },
+    {
+      "word": "announce.",
+      "start": 34.936,
+      "end": 35.499,
+      "score": 0.811,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.386,
+      "text": "Money is the coins",
+      "words": [
+        {
+          "word": "Money",
+          "start": 0.2,
+          "end": 0.562,
+          "score": 0.576,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.602,
+          "end": 0.823,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 0.843,
+          "end": 0.964,
+          "score": 0.756,
+          "emphasis": false
+        },
+        {
+          "word": "coins",
+          "start": 1.024,
+          "end": 1.386,
+          "score": 0.786,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 1.426,
+      "end": 2.793,
+      "text": "in your hand. Wealth",
+      "words": [
+        {
+          "word": "in",
+          "start": 1.426,
+          "end": 1.466,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 1.507,
+          "end": 1.627,
+          "score": 0.878,
+          "emphasis": false
+        },
+        {
+          "word": "hand.",
+          "start": 1.647,
+          "end": 1.909,
+          "score": 0.81,
+          "emphasis": false
+        },
+        {
+          "word": "Wealth",
+          "start": 2.512,
+          "end": 2.793,
+          "score": 0.631,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.914,
+      "end": 3.778,
+      "text": "is the machine that",
+      "words": [
+        {
+          "word": "is",
+          "start": 2.914,
+          "end": 2.974,
+          "score": 0.748,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 3.014,
+          "end": 3.115,
+          "score": 0.646,
+          "emphasis": false
+        },
+        {
+          "word": "machine",
+          "start": 3.175,
+          "end": 3.577,
+          "score": 0.818,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 3.617,
+          "end": 3.778,
+          "score": 0.848,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.878,
+      "end": 4.863,
+      "text": "fills the hand while",
+      "words": [
+        {
+          "word": "fills",
+          "start": 3.878,
+          "end": 4.12,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 4.18,
+          "end": 4.28,
+          "score": 0.679,
+          "emphasis": false
+        },
+        {
+          "word": "hand",
+          "start": 4.321,
+          "end": 4.602,
+          "score": 0.829,
+          "emphasis": false
+        },
+        {
+          "word": "while",
+          "start": 4.703,
+          "end": 4.863,
+          "score": 0.956,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.904,
+      "end": 6.612,
+      "text": "you sleep. Confusing them",
+      "words": [
+        {
+          "word": "you",
+          "start": 4.904,
+          "end": 5.004,
+          "score": 0.986,
+          "emphasis": false
+        },
+        {
+          "word": "sleep.",
+          "start": 5.064,
+          "end": 5.366,
+          "score": 0.97,
+          "emphasis": false
+        },
+        {
+          "word": "Confusing",
+          "start": 5.889,
+          "end": 6.431,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "them",
+          "start": 6.471,
+          "end": 6.612,
+          "score": 0.875,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.733,
+      "end": 7.698,
+      "text": "keeps people poor on",
+      "words": [
+        {
+          "word": "keeps",
+          "start": 6.733,
+          "end": 6.974,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "people",
+          "start": 7.034,
+          "end": 7.316,
+          "score": 0.767,
+          "emphasis": false
+        },
+        {
+          "word": "poor",
+          "start": 7.376,
+          "end": 7.577,
+          "score": 0.624,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 7.637,
+          "end": 7.698,
+          "score": 0.715,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.778,
+      "end": 9.425,
+      "text": "high salaries. The surgeon",
+      "words": [
+        {
+          "word": "high",
+          "start": 7.778,
+          "end": 7.999,
+          "score": 0.644,
+          "emphasis": false
+        },
+        {
+          "word": "salaries.",
+          "start": 8.08,
+          "end": 8.783,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "The",
+          "start": 8.763,
+          "end": 8.984,
+          "score": 0.723,
+          "emphasis": false
+        },
+        {
+          "word": "surgeon",
+          "start": 9.044,
+          "end": 9.425,
+          "score": 0.823,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.465,
+      "end": 10.368,
+      "text": "with the sports car",
+      "words": [
+        {
+          "word": "with",
+          "start": 9.465,
+          "end": 9.565,
+          "score": 0.879,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 9.606,
+          "end": 9.686,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "sports",
+          "start": 9.726,
+          "end": 10.047,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "car",
+          "start": 10.107,
+          "end": 10.368,
+          "score": 0.721,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.548,
+      "end": 11.411,
+      "text": "and the landlord with",
+      "words": [
+        {
+          "word": "and",
+          "start": 10.548,
+          "end": 10.608,
+          "score": 0.685,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 10.649,
+          "end": 10.729,
+          "score": 0.807,
+          "emphasis": false
+        },
+        {
+          "word": "landlord",
+          "start": 10.749,
+          "end": 11.23,
+          "score": 0.725,
+          "emphasis": false
+        },
+        {
+          "word": "with",
+          "start": 11.25,
+          "end": 11.411,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 11.451,
+      "end": 12.935,
+      "text": "the old bicycle both",
+      "words": [
+        {
+          "word": "the",
+          "start": 11.451,
+          "end": 11.531,
+          "score": 0.95,
+          "emphasis": false
+        },
+        {
+          "word": "old",
+          "start": 11.652,
+          "end": 11.772,
+          "score": 0.541,
+          "emphasis": false
+        },
+        {
+          "word": "bicycle",
+          "start": 11.852,
+          "end": 12.294,
+          "score": 0.934,
+          "emphasis": false
+        },
+        {
+          "word": "both",
+          "start": 12.334,
+          "end": 12.935,
+          "score": 0.882,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.976,
+      "end": 14.801,
+      "text": "look successful, but only",
+      "words": [
+        {
+          "word": "look",
+          "start": 12.976,
+          "end": 13.216,
+          "score": 0.809,
+          "emphasis": false
+        },
+        {
+          "word": "successful,",
+          "start": 13.256,
+          "end": 13.818,
+          "score": 0.909,
+          "emphasis": false
+        },
+        {
+          "word": "but",
+          "start": 14.38,
+          "end": 14.48,
+          "score": 0.846,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 14.6,
+          "end": 14.801,
+          "score": 0.887,
+          "emphasis": true
+        }
+      ]
+    },
+    {
+      "start": 14.901,
+      "end": 15.403,
+      "text": "one of them can",
+      "words": [
+        {
+          "word": "one",
+          "start": 14.901,
+          "end": 14.982,
+          "score": 0.701,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 15.002,
+          "end": 15.042,
+          "score": 0.975,
+          "emphasis": false
+        },
+        {
+          "word": "them",
+          "start": 15.082,
+          "end": 15.202,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "can",
+          "start": 15.262,
+          "end": 15.403,
+          "score": 0.987,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.443,
+      "end": 16.887,
+      "text": "stop working tomorrow and",
+      "words": [
+        {
+          "word": "stop",
+          "start": 15.443,
+          "end": 15.724,
+          "score": 0.763,
+          "emphasis": true
+        },
+        {
+          "word": "working",
+          "start": 15.744,
+          "end": 16.105,
+          "score": 0.851,
+          "emphasis": false
+        },
+        {
+          "word": "tomorrow",
+          "start": 16.165,
+          "end": 16.586,
+          "score": 0.754,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 16.606,
+          "end": 16.887,
+          "score": 0.772,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.927,
+      "end": 18.392,
+      "text": "keep earning. Wealth is",
+      "words": [
+        {
+          "word": "keep",
+          "start": 16.927,
+          "end": 17.108,
+          "score": 0.931,
+          "emphasis": false
+        },
+        {
+          "word": "earning.",
+          "start": 17.128,
+          "end": 18.191,
+          "score": 0.647,
+          "emphasis": false
+        },
+        {
+          "word": "Wealth",
+          "start": 18.171,
+          "end": 18.331,
+          "score": 0.203,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 18.352,
+          "end": 18.392,
+          "score": 0,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.412,
+      "end": 18.913,
+      "text": "what you own that",
+      "words": [
+        {
+          "word": "what",
+          "start": 18.412,
+          "end": 18.492,
+          "score": 0.25,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 18.512,
+          "end": 18.572,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "own",
+          "start": 18.592,
+          "end": 18.733,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 18.773,
+          "end": 18.913,
+          "score": 0.637,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.994,
+      "end": 19.936,
+      "text": "produces while you are",
+      "words": [
+        {
+          "word": "produces",
+          "start": 18.994,
+          "end": 19.455,
+          "score": 0.858,
+          "emphasis": false
+        },
+        {
+          "word": "while",
+          "start": 19.535,
+          "end": 19.676,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 19.716,
+          "end": 19.796,
+          "score": 0.901,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 19.836,
+          "end": 19.936,
+          "score": 0.697,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 19.977,
+      "end": 22.223,
+      "text": "not looking: businesses, code,",
+      "words": [
+        {
+          "word": "not",
+          "start": 19.977,
+          "end": 20.097,
+          "score": 0.515,
+          "emphasis": false
+        },
+        {
+          "word": "looking:",
+          "start": 20.137,
+          "end": 20.478,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "businesses,",
+          "start": 20.98,
+          "end": 21.541,
+          "score": 0.96,
+          "emphasis": false
+        },
+        {
+          "word": "code,",
+          "start": 21.802,
+          "end": 22.223,
+          "score": 0.901,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 22.464,
+      "end": 24.45,
+      "text": "content, rentals, assets that",
+      "words": [
+        {
+          "word": "content,",
+          "start": 22.464,
+          "end": 22.966,
+          "score": 0.898,
+          "emphasis": false
+        },
+        {
+          "word": "rentals,",
+          "start": 23.146,
+          "end": 23.568,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "assets",
+          "start": 23.929,
+          "end": 24.27,
+          "score": 0.909,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 24.33,
+          "end": 24.45,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 24.49,
+      "end": 25.253,
+      "text": "pay you to wait.",
+      "words": [
+        {
+          "word": "pay",
+          "start": 24.49,
+          "end": 24.671,
+          "score": 0.915,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 24.731,
+          "end": 24.832,
+          "score": 0.7,
+          "emphasis": false
+        },
+        {
+          "word": "to",
+          "start": 24.872,
+          "end": 24.952,
+          "score": 0.997,
+          "emphasis": false
+        },
+        {
+          "word": "wait.",
+          "start": 24.992,
+          "end": 25.253,
+          "score": 0.983,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.835,
+      "end": 27.781,
+      "text": "Money buys feelings. Wealth",
+      "words": [
+        {
+          "word": "Money",
+          "start": 25.835,
+          "end": 26.075,
+          "score": 0.615,
+          "emphasis": false
+        },
+        {
+          "word": "buys",
+          "start": 26.136,
+          "end": 26.457,
+          "score": 0.893,
+          "emphasis": false
+        },
+        {
+          "word": "feelings.",
+          "start": 26.517,
+          "end": 26.958,
+          "score": 0.936,
+          "emphasis": false
+        },
+        {
+          "word": "Wealth",
+          "start": 27.54,
+          "end": 27.781,
+          "score": 0.802,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.841,
+      "end": 29.77,
+      "text": "buys time. Every purchase",
+      "words": [
+        {
+          "word": "buys",
+          "start": 27.841,
+          "end": 28.142,
+          "score": 0.83,
+          "emphasis": false
+        },
+        {
+          "word": "time.",
+          "start": 28.162,
+          "end": 28.262,
+          "score": 0.2,
+          "emphasis": false
+        },
+        {
+          "word": "Every",
+          "start": 28.242,
+          "end": 29.267,
+          "score": 0.66,
+          "emphasis": false
+        },
+        {
+          "word": "purchase",
+          "start": 29.328,
+          "end": 29.77,
+          "score": 0.881,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.85,
+      "end": 30.373,
+      "text": "is a vote for",
+      "words": [
+        {
+          "word": "is",
+          "start": 29.85,
+          "end": 29.911,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 29.951,
+          "end": 29.991,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "vote",
+          "start": 30.031,
+          "end": 30.232,
+          "score": 0.98,
+          "emphasis": false
+        },
+        {
+          "word": "for",
+          "start": 30.272,
+          "end": 30.373,
+          "score": 0.994,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.413,
+      "end": 31.036,
+      "text": "which one you are",
+      "words": [
+        {
+          "word": "which",
+          "start": 30.413,
+          "end": 30.554,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 30.695,
+          "end": 30.775,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 30.815,
+          "end": 30.896,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "are",
+          "start": 30.956,
+          "end": 31.036,
+          "score": 0.715,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.076,
+      "end": 32.785,
+      "text": "building. Spend on things",
+      "words": [
+        {
+          "word": "building.",
+          "start": 31.076,
+          "end": 31.418,
+          "score": 0.779,
+          "emphasis": false
+        },
+        {
+          "word": "Spend",
+          "start": 32.082,
+          "end": 32.323,
+          "score": 0.856,
+          "emphasis": false
+        },
+        {
+          "word": "on",
+          "start": 32.403,
+          "end": 32.464,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "things",
+          "start": 32.544,
+          "end": 32.785,
+          "score": 0.912,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.805,
+      "end": 34.172,
+      "text": "that produce. Skip the",
+      "words": [
+        {
+          "word": "that",
+          "start": 32.805,
+          "end": 32.966,
+          "score": 0.692,
+          "emphasis": false
+        },
+        {
+          "word": "produce.",
+          "start": 33.026,
+          "end": 33.368,
+          "score": 0.888,
+          "emphasis": false
+        },
+        {
+          "word": "Skip",
+          "start": 33.81,
+          "end": 34.072,
+          "score": 0.912,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 34.112,
+          "end": 34.172,
+          "score": 0.668,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.273,
+      "end": 35.499,
+      "text": "ones that only announce.",
+      "words": [
+        {
+          "word": "ones",
+          "start": 34.273,
+          "end": 34.434,
+          "score": 0.663,
+          "emphasis": false
+        },
+        {
+          "word": "that",
+          "start": 34.454,
+          "end": 34.635,
+          "score": 0.815,
+          "emphasis": false
+        },
+        {
+          "word": "only",
+          "start": 34.735,
+          "end": 34.916,
+          "score": 0.917,
+          "emphasis": true
+        },
+        {
+          "word": "announce.",
+          "start": 34.936,
+          "end": 35.499,
+          "score": 0.811,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 104,
+    "captionCount": 26,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 558566,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:29:06.430Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t13",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t13",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/rk-v10-t13.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/rk-v10-t13-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/rk-v10-t13.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t13/rk-v10-t13-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 24055733,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.4,
+      "frozenPct": 0.9,
+      "maxStaticRunSec": 0.53,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
