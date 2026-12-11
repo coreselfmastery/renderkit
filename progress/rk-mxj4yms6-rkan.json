@@ -1,10 +1,10 @@
 {
   "id": "rk-mxj4yms6-rkan",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T15:28:16.335Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 22,
-  "seconds": 160,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T15:28:28.466Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 19,
+  "seconds": 173,
   "runId": "48813030241"
 }
