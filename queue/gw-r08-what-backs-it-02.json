@@ -1,6 +1,6 @@
 {
   "id": "gw-r08-what-backs-it-02",
-  "createdAt": "2026-12-11T11:13:20.026Z",
+  "createdAt": "2026-12-11T11:16:21.064Z",
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
@@ -20,7 +20,7 @@
   },
   "settleMs": 500,
   "script": "Turn a dollar bill over. What's it actually backed by? Not gold — that ended in 1971. Not silver — that ended in the 1960s. The answer is printed right there — full faith and credit. That means taxes, courts, institutions, and the Fed managing supply. Is that weak? Here's the twist — it's also what lets a currency survive wars, panics, and a pandemic without collapsing. The dollar still holds about fifty-seven percent of world reserves. Trust is the asset. Which is exactly why you should watch it.",
-  "notes": "Ledger R8 — Full Faith & Credit · THE LEDGER (v2 — lifted layout clear of captions)",
+  "notes": "Ledger R8 — Full Faith & Credit · THE LEDGER (v2 — lifted layout + valid sfx)",
   "audio": {
     "vo": [
       {
@@ -61,7 +61,7 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 18,
         "volume": 0.55
       },
@@ -76,7 +76,7 @@
         "volume": 0.5
       },
       {
-        "src": "sfx:ui-confirm",
+        "src": "sfx:ding",
         "at": 35,
         "volume": 0.55
       }
@@ -111,7 +111,5 @@
     "opacity": 0.4,
     "margin": 0.03,
     "text": "THE LEDGER"
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-11T11:15:03.909Z"
+  }
 }
