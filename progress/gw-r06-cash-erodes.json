@@ -1,11 +1,9 @@
 {
   "id": "gw-r06-cash-erodes",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-11T13:18:04.049Z",
-  "note": "html job",
-  "durationSeconds": 36,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-11T13:18:24.153Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 482,
+  "seconds": 20
 }
