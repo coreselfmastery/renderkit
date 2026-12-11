@@ -1,7 +1,11 @@
 {
   "id": "gw-r02-100x-chart",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48765071354",
-  "updatedAt": "2026-12-11T10:35:30.937Z"
+  "updatedAt": "2026-12-11T10:36:33.449Z",
+  "note": "html job",
+  "durationSeconds": 38,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0
 }
