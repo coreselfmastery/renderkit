@@ -1,11 +1,11 @@
 {
   "id": "rk-v10-farm-e2e",
   "stage": "capture",
-  "percent": 32,
-  "updatedAt": "2026-12-11T08:46:35.563Z",
-  "framesDone": 215,
+  "percent": 44,
+  "updatedAt": "2026-12-11T08:47:00.588Z",
+  "framesDone": 378,
   "framesTotal": 900,
-  "minutesRendered": 0.24,
-  "etaSec": 550,
-  "seconds": 259
+  "minutesRendered": 0.42,
+  "etaSec": 362,
+  "seconds": 284
 }
