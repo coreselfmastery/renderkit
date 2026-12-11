@@ -2,7 +2,7 @@
   "id": "gw-r01-backed-by-nothing-03",
   "stage": "failed",
   "percent": 100,
-  "updatedAt": "2026-12-11T15:00:50.402Z",
+  "updatedAt": "2026-12-11T15:01:05.776Z",
   "note": "preflight: page errors — ctx.lineWidth is not a function",
   "etaSec": 0,
   "seconds": 26
