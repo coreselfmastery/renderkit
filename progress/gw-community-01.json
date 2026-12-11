@@ -2,12 +2,9 @@
   "id": "gw-community-01",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T10:56:05.635Z",
-  "note": "graphic still capture (PNG/JPG)",
-  "seconds": 3,
+  "updatedAt": "2026-12-11T10:56:07.389Z",
+  "note": "1 image(s) rendered",
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01/gw-community-01.png",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-community-01/gw-community-01.png"
-  ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-community-01"
+  "etaSec": 0,
+  "seconds": 13
 }
