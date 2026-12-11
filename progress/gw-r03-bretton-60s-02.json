@@ -2,46 +2,9 @@
   "id": "gw-r03-bretton-60s-02",
   "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-11T11:23:18.658Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 18,
-  "seconds": 285,
+  "updatedAt": "2026-12-11T11:23:19.923Z",
+  "note": "rendered OK",
+  "seconds": 303,
   "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02.mp4",
-  "downloads": [
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02.mp4",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/contact-sheet.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/gw-r03-bretton-60s-02-poster.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-1.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-2.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-3.jpg",
-    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r03-bretton-60s-02/neon-4.jpg"
-  ],
-  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r03-bretton-60s-02",
-  "qa": {
-    "ok": true,
-    "checks": {
-      "durationSeconds": 45,
-      "expectedSeconds": 45,
-      "durationDrift": 0,
-      "sizeBytes": 3003358,
-      "codec": "h264",
-      "width": 1080,
-      "height": 1920,
-      "decodeErrors": 0,
-      "videoFrames": 1350,
-      "expectedFrames": 1350,
-      "ptsGaps": 0,
-      "ptsDiscontinuities": 0,
-      "maxPtsGapMs": 33.3,
-      "videoDuration": 45,
-      "audioDuration": 45,
-      "avSyncDrift": 0,
-      "identicalFramesPct": 80.8,
-      "frozenPct": 24.1,
-      "maxStaticRunSec": 5.43,
-      "blackPct": 0,
-      "sampledFrames": 1350,
-      "contactSheet": "contact-sheet.jpg"
-    }
-  }
+  "etaSec": 0
 }
