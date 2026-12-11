@@ -1,9 +1,47 @@
 {
   "id": "gw-r05-volcker",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-11T11:06:36.302Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-11T11:06:53.390Z",
   "note": "publishing public release",
   "etaSec": 10,
-  "seconds": 322
+  "seconds": 322,
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/gw-r05-volcker-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-3.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-gw-r05-volcker/neon-4.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-gw-r05-volcker",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 45,
+      "expectedSeconds": 45,
+      "durationDrift": 0,
+      "sizeBytes": 5738756,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1350,
+      "expectedFrames": 1350,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 45,
+      "audioDuration": 45,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 66.3,
+      "frozenPct": 16.9,
+      "maxStaticRunSec": 0.43,
+      "blackPct": 0,
+      "sampledFrames": 1350,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
