@@ -1,0 +1,246 @@
+{
+  "id": "rk-v9r-16-coreheat",
+  "createdAt": "2026-12-11T04:39:28.000Z",
+  "notes": "TERRA 6/20 — HIDDEN FURNACE · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO + WhisperX word-pop captions",
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "HIDDEN FURNACE"
+    }
+  },
+  "duration": 16,
+  "seed": 916,
+  "background": "#0d0603",
+  "script": "Four thousand kilometers beneath your feet, Earth's inner core burns at about the same temperature as the surface of the Sun. A ball of solid iron, five thousand degrees hot, wrapped inside the planet you are standing on. You live on the roof of a furnace.",
+  "farm": {
+    "enabled": true,
+    "engine": "kaggle",
+    "parallel": 3,
+    "images": [
+      {
+        "id": "broll1",
+        "prompt": "dramatic cutaway of planet earth revealing a glowing molten core, scientific visualization, vertical composition",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 260
+      },
+      {
+        "id": "broll2",
+        "prompt": "blinding glowing iron sphere deep inside dark rocky layers of the planet, cinematic scientific render",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 261
+      },
+      {
+        "id": "broll3",
+        "prompt": "erupting lava lake glowing orange at night with swirling crust plates, cinematic",
+        "w": 1080,
+        "h": 1920,
+        "count": 1,
+        "seed": 262
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "src": "broll1",
+        "start": 0,
+        "end": 5.3,
+        "kenburns": {
+          "from": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "to": {
+            "zoom": 1.14,
+            "x": 0.02,
+            "y": -0.015
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll2",
+        "start": 5.3,
+        "end": 10.7,
+        "kenburns": {
+          "from": {
+            "zoom": 1.16,
+            "x": 0.02,
+            "y": -0.01
+          },
+          "to": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "broll3",
+        "start": 10.7,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "to": {
+            "zoom": 1.11,
+            "x": -0.02,
+            "y": 0.01
+          }
+        },
+        "fit": "cover",
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "A SUN BURIED INSIDE THE EARTH",
+        "kinetic": "hormozi",
+        "start": 0.4,
+        "end": 4.8,
+        "stagger": 0.05,
+        "hold": 0.2,
+        "emphasis": [
+          "SUN",
+          "BURIED"
+        ],
+        "style": {
+          "size": 8.6,
+          "y": 0.3,
+          "w": 0.88,
+          "color": "#ffffff",
+          "emphColor": "#f97316",
+          "caps": true,
+          "tracking": 0.01,
+          "shadow": "0 0.7rem 2.6rem rgba(0,0,0,0.75)"
+        }
+      },
+      {
+        "type": "text",
+        "text": "5,400°C · THE HEART OF THE PLANET",
+        "kinetic": "popWords",
+        "start": 5.7,
+        "end": 10.1,
+        "stagger": 0.07,
+        "style": {
+          "size": 3.1,
+          "y": 0.7,
+          "w": 0.86,
+          "color": "#f97316",
+          "caps": true,
+          "tracking": 0.14,
+          "bg": "rgba(4,6,10,0.55)",
+          "weight": 800,
+          "family": "Inter, Arial, sans-serif"
+        }
+      },
+      {
+        "type": "text",
+        "text": "YOU LIVE ON A FURNACE",
+        "kinetic": "glitchText",
+        "start": 11.0,
+        "end": 15.4,
+        "stagger": 0.06,
+        "style": {
+          "size": 4.3,
+          "y": 0.71,
+          "w": 0.86,
+          "color": "#ffffff",
+          "caps": true,
+          "tracking": 0.06
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_onyx:Four thousand kilometers beneath your feet, Earth's inner core burns at about the same temperature as the surface of the Sun. A ball of solid iron, five thousand degrees hot, wrapped inside the planet you are standing on. You live on the roof of a furnace.",
+        "start": 0.5,
+        "fx": "studio"
+      }
+    ],
+    "bgm": [
+      {
+        "src": "gen:heavy dark molten drone, deep sub heat, ominous industrial pulse",
+        "start": 0,
+        "volume": 0.3,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.5,
+        "seconds": 60
+      }
+    ],
+    "sfx": [
+      {
+        "src": "gen:deep cinematic boom impact with sub rumble",
+        "at": 0.15,
+        "volume": 0.85
+      },
+      {
+        "src": "gen:futuristic whoosh transition",
+        "at": 5.3,
+        "volume": 0.7
+      },
+      {
+        "src": "gen:magic sparkle shimmer",
+        "at": 7.4,
+        "volume": 0.5
+      },
+      {
+        "src": "gen:electric glitch zap",
+        "at": 10.7,
+        "volume": 0.65
+      },
+      {
+        "src": "sfx:riser",
+        "at": 13.6,
+        "volume": 0.55
+      },
+      {
+        "src": "sfx:impact",
+        "at": 15.55,
+        "volume": 0.9
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "speech": {
+    "wordsPerCaption": 4
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.052,
+    "words": true,
+    "styleMode": "hormozi-pop",
+    "emphasisColor": "#f97316"
+  },
+  "watermark": {
+    "text": "TERRA · RenderKit v9",
+    "position": "bottom-left"
+  },
+  "engine": {
+    "workers": 2
+  }
+}
