@@ -1,11 +1,9 @@
 {
   "id": "rk-v10-farm-final",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-11T10:15:09.011Z",
-  "framesDone": 830,
-  "framesTotal": 900,
-  "minutesRendered": 0.92,
-  "etaSec": 63,
-  "seconds": 250
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-11T10:15:28.869Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 37,
+  "seconds": 270
 }
