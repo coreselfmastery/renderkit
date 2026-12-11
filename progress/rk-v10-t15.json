@@ -1,9 +1,9 @@
 {
   "id": "rk-v10-t15",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-11T08:12:15.400Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "etaSec": 360,
-  "seconds": 23
+  "percent": 12,
+  "updatedAt": "2026-12-11T08:21:32.545Z",
+  "note": "timeline compiled",
+  "etaSec": 4254,
+  "seconds": 580
 }
