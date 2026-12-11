@@ -1,9 +1,9 @@
 {
   "id": "gw-r04-camp-david",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-11T13:20:57.264Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 39,
-  "seconds": 290
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-11T13:21:10.216Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 34,
+  "seconds": 303
 }
