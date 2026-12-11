@@ -1,13 +1,13 @@
 {
   "id": "rk-mxj4yms6-rkan",
   "stage": "capture",
-  "percent": 34,
-  "updatedAt": "2026-12-11T15:26:30.827Z",
-  "framesDone": 250,
+  "percent": 47,
+  "updatedAt": "2026-12-11T15:26:56.189Z",
+  "framesDone": 408,
   "framesTotal": 900,
-  "minutesRendered": 8.3,
-  "progressFraction": 0.278,
-  "etaSec": 107,
-  "seconds": 55,
+  "minutesRendered": 13.6,
+  "progressFraction": 0.453,
+  "etaSec": 91,
+  "seconds": 80,
   "runId": "48813030241"
 }
