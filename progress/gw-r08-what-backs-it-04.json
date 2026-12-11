@@ -1,9 +1,9 @@
 {
   "id": "gw-r08-what-backs-it-04",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-11T11:54:27.224Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 14,
-  "seconds": 217
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-11T11:54:29.990Z",
+  "note": "publishing public release",
+  "etaSec": 7,
+  "seconds": 220
 }
