@@ -1,9 +1,10 @@
 {
   "id": "gw-r06-cash-erodes-04",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-11T13:16:57.599Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 390,
-  "seconds": 16
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-11T13:17:11.697Z",
+  "framesTotal": 1080,
+  "note": "Chromium frame capture",
+  "etaSec": 172,
+  "seconds": 30
 }
