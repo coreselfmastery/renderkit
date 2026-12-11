@@ -1,0 +1,2365 @@
+{
+  "id": "rk-v10-t06",
+  "notes": "v10 batch · SLEEP is a superpower (1 min, farm: Z-Image b-roll + MMAudio SFX + ACE-Step BGM)",
+  "duration": 60,
+  "seed": 12,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "bold",
+      "title": "SLEEP is a superpower"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 60,
+          "zoom": 1.09,
+          "x": 0.04,
+          "y": -0.02
+        }
+      ]
+    },
+    "parallax": 1.3,
+    "fx": {
+      "grain": 0.05,
+      "vignette": 0.45,
+      "letterbox": 0
+    },
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, neon futuristic glow, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 150,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 10,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, minimalist wide shot, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 151,
+          "engine": "pollinations"
+        },
+        "start": 10,
+        "end": 20,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, epic scale wide angle, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 152,
+          "engine": "pollinations"
+        },
+        "start": 20,
+        "end": 30,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, cinematic dramatic lighting, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 153,
+          "engine": "pollinations"
+        },
+        "start": 30,
+        "end": 40,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, aerial sweeping view, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 154,
+          "engine": "pollinations"
+        },
+        "start": 40,
+        "end": 50,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "sleep science, macro close-up detail, ultra detailed, professional cinematic b-roll",
+          "w": 1080,
+          "h": 1920,
+          "seed": 155,
+          "engine": "pollinations"
+        },
+        "start": 50,
+        "end": 60,
+        "z": -30,
+        "w": 1,
+        "fit": "cover",
+        "kenburns": true
+      },
+      {
+        "type": "text",
+        "text": "SLEEP is a superpower",
+        "start": 0.2,
+        "end": 9.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#fff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WHAT NOBODY TELLS YOU",
+        "start": 10.2,
+        "end": 19.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE REAL MECHANISM",
+        "start": 20.2,
+        "end": 29.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "WATCH THIS PART",
+        "start": 30.2,
+        "end": 39.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE TWIST",
+        "start": 40.2,
+        "end": 49.85,
+        "kinetic": "popWords",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE FINAL SHIFT",
+        "start": 50.2,
+        "end": 59.85,
+        "kinetic": "focus",
+        "stagger": 0.07,
+        "emphasis": [
+          "SLEEP"
+        ],
+        "style": {
+          "size": 7,
+          "color": "#7df9ff",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "caps": true
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1000000,
+        "start": 0.5,
+        "end": 20,
+        "prefix": "$",
+        "style": {
+          "size": 10,
+          "color": "#7df9ff",
+          "y": 0.63
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "text": "SUBSCRIBE",
+        "start": 42,
+        "end": 46,
+        "style": {
+          "x": 0.5,
+          "y": 0.82,
+          "w": 0.34
+        }
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85,
+        "seconds": 4,
+        "__synth": "boom"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4,
+        "__synth": "tick"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8,
+        "__synth": "boom"
+      },
+      {
+        "type": "vo",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/kokoro-kokoro-af-heart-sleep-is-not-downtime-it-is-the--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Sleep is not downtime. It is the maintenance window where your brain files memories, clears waste and rewires itself, and skipping it is borrowing energy from a bank that charges brutal interest. One bad night drops your focus by a third. A week of short sleep reshapes your hormones toward hunger, mood crashes and weak immunity. The fix is boring and free. Same bedtime every night, dark and cool room, no screens in the last hour, morning light within thirty minutes of waking. That last one resets your body clock harder than any supplement. Protect sleep tonight and tomorrow you get a sharper brain for free. It is the cheapest upgrade you will ever make.",
+        "__speechLang": "en",
+        "__duration": 40.152
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 10,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 20,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 30,
+        "type": "ink",
+        "dur": 0.4
+      },
+      {
+        "at": 40,
+        "type": "whip",
+        "dur": 0.4
+      },
+      {
+        "at": 50,
+        "type": "ink",
+        "dur": 0.4
+      }
+    ]
+  },
+  "audio": {
+    "autoSfx": {
+      "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-tick.wav",
+      "per": "word",
+      "volume": 0.3,
+      "__synth": "tick"
+    },
+    "duck": {
+      "enabled": true,
+      "ratio": 8,
+      "threshold": 0.02
+    },
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-whoosh.wav",
+        "at": 30,
+        "volume": 0.7
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-tick.wav",
+        "at": 55,
+        "volume": 0.4
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-sfx-boom.wav",
+        "at": 59.4,
+        "volume": 0.8
+      }
+    ],
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/kokoro-kokoro-af-heart-sleep-is-not-downtime-it-is-the--0.wav",
+        "start": 0.2,
+        "volume": 1,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Sleep is not downtime. It is the maintenance window where your brain files memories, clears waste and rewires itself, and skipping it is borrowing energy from a bank that charges brutal interest. One bad night drops your focus by a third. A week of short sleep reshapes your hormones toward hunger, mood crashes and weak immunity. The fix is boring and free. Same bedtime every night, dark and cool room, no screens in the last hour, morning light within thirty minutes of waking. That last one resets your body clock harder than any supplement. Protect sleep tonight and tomorrow you get a sharper brain for free. It is the cheapest upgrade you will ever make.",
+        "__speechLang": "en",
+        "__duration": 40.152
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v10-t06/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.26,
+        "loop": true,
+        "fadeIn": 0.3,
+        "fadeOut": 1.2
+      }
+    ]
+  },
+  "speech": {
+    "align": true,
+    "vad": true,
+    "autoCaptions": true,
+    "captionStyle": "hormozi-pop",
+    "wordsPerCaption": 4
+  },
+  "engine": {
+    "workers": 4
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v10-t06.json",
+  "__farm": {
+    "ran": false,
+    "reason": "kaggle CLI unavailable",
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf3",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf4",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf5",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf6",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf7",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf8",
+        "modality": "sfx",
+        "kind": "timeline",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "bgmf9",
+        "modality": "bgm",
+        "kind": "timeline",
+        "fallback": "bgm:dark"
+      }
+    ]
+  },
+  "words": [
+    {
+      "word": "Sleep",
+      "start": 0.2,
+      "end": 0.601,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 0.621,
+      "end": 0.762,
+      "score": 0.586,
+      "emphasis": false
+    },
+    {
+      "word": "not",
+      "start": 0.822,
+      "end": 1.023,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "downtime.",
+      "start": 1.083,
+      "end": 1.645,
+      "score": 0.943,
+      "emphasis": false
+    },
+    {
+      "word": "It",
+      "start": 2.227,
+      "end": 2.267,
+      "score": 0.941,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 2.327,
+      "end": 2.387,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 2.447,
+      "end": 2.528,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "maintenance",
+      "start": 2.568,
+      "end": 2.989,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "window",
+      "start": 3.029,
+      "end": 3.35,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "where",
+      "start": 3.39,
+      "end": 3.591,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 3.631,
+      "end": 3.752,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "brain",
+      "start": 3.792,
+      "end": 4.073,
+      "score": 0.922,
+      "emphasis": false
+    },
+    {
+      "word": "files",
+      "start": 4.173,
+      "end": 4.514,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "memories,",
+      "start": 4.554,
+      "end": 5.036,
+      "score": 0.86,
+      "emphasis": false
+    },
+    {
+      "word": "clears",
+      "start": 5.437,
+      "end": 5.758,
+      "score": 0.751,
+      "emphasis": false
+    },
+    {
+      "word": "waste",
+      "start": 5.798,
+      "end": 6.2,
+      "score": 0.754,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 6.32,
+      "end": 6.4,
+      "score": 0.965,
+      "emphasis": false
+    },
+    {
+      "word": "rewires",
+      "start": 6.461,
+      "end": 6.922,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "itself,",
+      "start": 7.002,
+      "end": 7.363,
+      "score": 0.874,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 7.845,
+      "end": 7.925,
+      "score": 0.83,
+      "emphasis": false
+    },
+    {
+      "word": "skipping",
+      "start": 7.986,
+      "end": 8.367,
+      "score": 0.853,
+      "emphasis": false
+    },
+    {
+      "word": "it",
+      "start": 8.427,
+      "end": 8.487,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 8.507,
+      "end": 8.668,
+      "score": 0.545,
+      "emphasis": false
+    },
+    {
+      "word": "borrowing",
+      "start": 8.688,
+      "end": 9.189,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "energy",
+      "start": 9.21,
+      "end": 9.631,
+      "score": 0.758,
+      "emphasis": false
+    },
+    {
+      "word": "from",
+      "start": 9.651,
+      "end": 9.791,
+      "score": 0.713,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 9.852,
+      "end": 9.892,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "bank",
+      "start": 9.932,
+      "end": 10.153,
+      "score": 0.914,
+      "emphasis": false
+    },
+    {
+      "word": "that",
+      "start": 10.213,
+      "end": 10.333,
+      "score": 0.889,
+      "emphasis": false
+    },
+    {
+      "word": "charges",
+      "start": 10.434,
+      "end": 10.895,
+      "score": 0.842,
+      "emphasis": false
+    },
+    {
+      "word": "brutal",
+      "start": 10.935,
+      "end": 11.296,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "interest.",
+      "start": 11.377,
+      "end": 12.119,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "One",
+      "start": 12.099,
+      "end": 12.721,
+      "score": 0.689,
+      "emphasis": false
+    },
+    {
+      "word": "bad",
+      "start": 12.801,
+      "end": 13.021,
+      "score": 0.868,
+      "emphasis": false
+    },
+    {
+      "word": "night",
+      "start": 13.082,
+      "end": 13.262,
+      "score": 0.736,
+      "emphasis": false
+    },
+    {
+      "word": "drops",
+      "start": 13.342,
+      "end": 13.603,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 13.643,
+      "end": 13.763,
+      "score": 0.881,
+      "emphasis": false
+    },
+    {
+      "word": "focus",
+      "start": 13.803,
+      "end": 14.164,
+      "score": 0.886,
+      "emphasis": false
+    },
+    {
+      "word": "by",
+      "start": 14.225,
+      "end": 14.345,
+      "score": 0.99,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 14.425,
+      "end": 14.465,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "third.",
+      "start": 14.505,
+      "end": 14.786,
+      "score": 0.882,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 15.147,
+      "end": 15.187,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "week",
+      "start": 15.227,
+      "end": 15.428,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 15.468,
+      "end": 15.508,
+      "score": 1,
+      "emphasis": false
+    },
+    {
+      "word": "short",
+      "start": 15.588,
+      "end": 15.849,
+      "score": 0.712,
+      "emphasis": false
+    },
+    {
+      "word": "sleep",
+      "start": 15.909,
+      "end": 16.17,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "reshapes",
+      "start": 16.25,
+      "end": 16.631,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 16.671,
+      "end": 16.771,
+      "score": 0.871,
+      "emphasis": false
+    },
+    {
+      "word": "hormones",
+      "start": 16.811,
+      "end": 17.293,
+      "score": 0.695,
+      "emphasis": false
+    },
+    {
+      "word": "toward",
+      "start": 17.353,
+      "end": 17.614,
+      "score": 0.832,
+      "emphasis": false
+    },
+    {
+      "word": "hunger,",
+      "start": 17.694,
+      "end": 18.015,
+      "score": 0.826,
+      "emphasis": false
+    },
+    {
+      "word": "mood",
+      "start": 18.396,
+      "end": 18.616,
+      "score": 0.956,
+      "emphasis": false
+    },
+    {
+      "word": "crashes",
+      "start": 18.656,
+      "end": 19.097,
+      "score": 0.944,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 19.117,
+      "end": 19.338,
+      "score": 0.709,
+      "emphasis": false
+    },
+    {
+      "word": "weak",
+      "start": 19.398,
+      "end": 19.559,
+      "score": 0.791,
+      "emphasis": false
+    },
+    {
+      "word": "immunity.",
+      "start": 19.619,
+      "end": 20.04,
+      "score": 0.953,
+      "emphasis": false
+    },
+    {
+      "word": "The",
+      "start": 20.682,
+      "end": 20.762,
+      "score": 0.872,
+      "emphasis": false
+    },
+    {
+      "word": "fix",
+      "start": 20.842,
+      "end": 21.123,
+      "score": 0.987,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 21.203,
+      "end": 21.283,
+      "score": 0.592,
+      "emphasis": false
+    },
+    {
+      "word": "boring",
+      "start": 21.383,
+      "end": 21.784,
+      "score": 0.735,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 21.825,
+      "end": 21.885,
+      "score": 0,
+      "emphasis": false
+    },
+    {
+      "word": "free.",
+      "start": 21.905,
+      "end": 22.005,
+      "score": 0.2,
+      "emphasis": true
+    },
+    {
+      "word": "Same",
+      "start": 21.985,
+      "end": 23.168,
+      "score": 0.757,
+      "emphasis": false
+    },
+    {
+      "word": "bedtime",
+      "start": 23.248,
+      "end": 23.69,
+      "score": 0.916,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 23.71,
+      "end": 24.01,
+      "score": 0.732,
+      "emphasis": false
+    },
+    {
+      "word": "night,",
+      "start": 24.071,
+      "end": 24.271,
+      "score": 0.62,
+      "emphasis": false
+    },
+    {
+      "word": "dark",
+      "start": 24.632,
+      "end": 24.913,
+      "score": 0.93,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 24.993,
+      "end": 25.073,
+      "score": 0.74,
+      "emphasis": false
+    },
+    {
+      "word": "cool",
+      "start": 25.153,
+      "end": 25.394,
+      "score": 0.834,
+      "emphasis": false
+    },
+    {
+      "word": "room,",
+      "start": 25.414,
+      "end": 25.635,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "no",
+      "start": 26.056,
+      "end": 26.216,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "screens",
+      "start": 26.296,
+      "end": 26.677,
+      "score": 0.789,
+      "emphasis": false
+    },
+    {
+      "word": "in",
+      "start": 26.718,
+      "end": 26.778,
+      "score": 0.995,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 26.818,
+      "end": 26.878,
+      "score": 0.975,
+      "emphasis": false
+    },
+    {
+      "word": "last",
+      "start": 26.918,
+      "end": 27.199,
+      "score": 0.844,
+      "emphasis": false
+    },
+    {
+      "word": "hour,",
+      "start": 27.239,
+      "end": 27.48,
+      "score": 0.893,
+      "emphasis": false
+    },
+    {
+      "word": "morning",
+      "start": 27.8,
+      "end": 28.141,
+      "score": 0.764,
+      "emphasis": false
+    },
+    {
+      "word": "light",
+      "start": 28.201,
+      "end": 28.402,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "within",
+      "start": 28.462,
+      "end": 28.683,
+      "score": 0.831,
+      "emphasis": false
+    },
+    {
+      "word": "thirty",
+      "start": 28.723,
+      "end": 29.024,
+      "score": 0.782,
+      "emphasis": false
+    },
+    {
+      "word": "minutes",
+      "start": 29.064,
+      "end": 29.304,
+      "score": 0.796,
+      "emphasis": false
+    },
+    {
+      "word": "of",
+      "start": 29.344,
+      "end": 29.385,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "waking.",
+      "start": 29.445,
+      "end": 29.806,
+      "score": 0.97,
+      "emphasis": false
+    },
+    {
+      "word": "That",
+      "start": 30.127,
+      "end": 30.267,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "last",
+      "start": 30.327,
+      "end": 30.608,
+      "score": 0.896,
+      "emphasis": false
+    },
+    {
+      "word": "one",
+      "start": 30.708,
+      "end": 30.808,
+      "score": 0.651,
+      "emphasis": false
+    },
+    {
+      "word": "resets",
+      "start": 30.868,
+      "end": 31.229,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "your",
+      "start": 31.27,
+      "end": 31.39,
+      "score": 0.869,
+      "emphasis": false
+    },
+    {
+      "word": "body",
+      "start": 31.43,
+      "end": 31.651,
+      "score": 0.942,
+      "emphasis": false
+    },
+    {
+      "word": "clock",
+      "start": 31.711,
+      "end": 31.991,
+      "score": 0.859,
+      "emphasis": false
+    },
+    {
+      "word": "harder",
+      "start": 32.132,
+      "end": 32.453,
+      "score": 0.732,
+      "emphasis": false
+    },
+    {
+      "word": "than",
+      "start": 32.493,
+      "end": 32.613,
+      "score": 0.994,
+      "emphasis": false
+    },
+    {
+      "word": "any",
+      "start": 32.633,
+      "end": 32.854,
+      "score": 0.825,
+      "emphasis": false
+    },
+    {
+      "word": "supplement.",
+      "start": 32.914,
+      "end": 33.355,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "Protect",
+      "start": 33.335,
+      "end": 34.3,
+      "score": 0.895,
+      "emphasis": false
+    },
+    {
+      "word": "sleep",
+      "start": 34.381,
+      "end": 34.642,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "tonight",
+      "start": 34.682,
+      "end": 35.024,
+      "score": 0.591,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 35.245,
+      "end": 35.346,
+      "score": 0.839,
+      "emphasis": false
+    },
+    {
+      "word": "tomorrow",
+      "start": 35.386,
+      "end": 35.848,
+      "score": 0.897,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 35.888,
+      "end": 36.049,
+      "score": 0.762,
+      "emphasis": false
+    },
+    {
+      "word": "get",
+      "start": 36.09,
+      "end": 36.17,
+      "score": 0.984,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 36.21,
+      "end": 36.25,
+      "score": 0.5,
+      "emphasis": false
+    },
+    {
+      "word": "sharper",
+      "start": 36.331,
+      "end": 36.673,
+      "score": 0.88,
+      "emphasis": false
+    },
+    {
+      "word": "brain",
+      "start": 36.733,
+      "end": 36.994,
+      "score": 0.906,
+      "emphasis": false
+    },
+    {
+      "word": "for",
+      "start": 37.055,
+      "end": 37.175,
+      "score": 0.981,
+      "emphasis": false
+    },
+    {
+      "word": "free.",
+      "start": 37.236,
+      "end": 37.497,
+      "score": 0.831,
+      "emphasis": true
+    },
+    {
+      "word": "It",
+      "start": 38.1,
+      "end": 38.16,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "is",
+      "start": 38.221,
+      "end": 38.281,
+      "score": 0.749,
+      "emphasis": false
+    },
+    {
+      "word": "the",
+      "start": 38.321,
+      "end": 38.442,
+      "score": 0.747,
+      "emphasis": false
+    },
+    {
+      "word": "cheapest",
+      "start": 38.522,
+      "end": 38.924,
+      "score": 0.84,
+      "emphasis": false
+    },
+    {
+      "word": "upgrade",
+      "start": 39.025,
+      "end": 39.407,
+      "score": 0.876,
+      "emphasis": false
+    },
+    {
+      "word": "you",
+      "start": 39.447,
+      "end": 39.548,
+      "score": 0.985,
+      "emphasis": false
+    },
+    {
+      "word": "will",
+      "start": 39.568,
+      "end": 39.729,
+      "score": 0.786,
+      "emphasis": false
+    },
+    {
+      "word": "ever",
+      "start": 39.809,
+      "end": 39.95,
+      "score": 0.663,
+      "emphasis": false
+    },
+    {
+      "word": "make.",
+      "start": 40.01,
+      "end": 40.372,
+      "score": 0.87,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 1.645,
+      "text": "Sleep is not downtime.",
+      "words": [
+        {
+          "word": "Sleep",
+          "start": 0.2,
+          "end": 0.601,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 0.621,
+          "end": 0.762,
+          "score": 0.586,
+          "emphasis": false
+        },
+        {
+          "word": "not",
+          "start": 0.822,
+          "end": 1.023,
+          "score": 0.897,
+          "emphasis": false
+        },
+        {
+          "word": "downtime.",
+          "start": 1.083,
+          "end": 1.645,
+          "score": 0.943,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.227,
+      "end": 2.989,
+      "text": "It is the maintenance",
+      "words": [
+        {
+          "word": "It",
+          "start": 2.227,
+          "end": 2.267,
+          "score": 0.941,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 2.327,
+          "end": 2.387,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 2.447,
+          "end": 2.528,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "maintenance",
+          "start": 2.568,
+          "end": 2.989,
+          "score": 0.853,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.029,
+      "end": 4.073,
+      "text": "window where your brain",
+      "words": [
+        {
+          "word": "window",
+          "start": 3.029,
+          "end": 3.35,
+          "score": 0.865,
+          "emphasis": false
+        },
+        {
+          "word": "where",
+          "start": 3.39,
+          "end": 3.591,
+          "score": 0.916,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 3.631,
+          "end": 3.752,
+          "score": 0.994,
+          "emphasis": false
+        },
+        {
+          "word": "brain",
+          "start": 3.792,
+          "end": 4.073,
+          "score": 0.922,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 4.173,
+      "end": 6.2,
+      "text": "files memories, clears waste",
+      "words": [
+        {
+          "word": "files",
+          "start": 4.173,
+          "end": 4.514,
+          "score": 0.871,
+          "emphasis": false
+        },
+        {
+          "word": "memories,",
+          "start": 4.554,
+          "end": 5.036,
+          "score": 0.86,
+          "emphasis": false
+        },
+        {
+          "word": "clears",
+          "start": 5.437,
+          "end": 5.758,
+          "score": 0.751,
+          "emphasis": false
+        },
+        {
+          "word": "waste",
+          "start": 5.798,
+          "end": 6.2,
+          "score": 0.754,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 6.32,
+      "end": 7.925,
+      "text": "and rewires itself, and",
+      "words": [
+        {
+          "word": "and",
+          "start": 6.32,
+          "end": 6.4,
+          "score": 0.965,
+          "emphasis": false
+        },
+        {
+          "word": "rewires",
+          "start": 6.461,
+          "end": 6.922,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "itself,",
+          "start": 7.002,
+          "end": 7.363,
+          "score": 0.874,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 7.845,
+          "end": 7.925,
+          "score": 0.83,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 7.986,
+      "end": 9.189,
+      "text": "skipping it is borrowing",
+      "words": [
+        {
+          "word": "skipping",
+          "start": 7.986,
+          "end": 8.367,
+          "score": 0.853,
+          "emphasis": false
+        },
+        {
+          "word": "it",
+          "start": 8.427,
+          "end": 8.487,
+          "score": 1,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 8.507,
+          "end": 8.668,
+          "score": 0.545,
+          "emphasis": false
+        },
+        {
+          "word": "borrowing",
+          "start": 8.688,
+          "end": 9.189,
+          "score": 0.846,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 9.21,
+      "end": 10.153,
+      "text": "energy from a bank",
+      "words": [
+        {
+          "word": "energy",
+          "start": 9.21,
+          "end": 9.631,
+          "score": 0.758,
+          "emphasis": false
+        },
+        {
+          "word": "from",
+          "start": 9.651,
+          "end": 9.791,
+          "score": 0.713,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 9.852,
+          "end": 9.892,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "bank",
+          "start": 9.932,
+          "end": 10.153,
+          "score": 0.914,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 10.213,
+      "end": 12.119,
+      "text": "that charges brutal interest.",
+      "words": [
+        {
+          "word": "that",
+          "start": 10.213,
+          "end": 10.333,
+          "score": 0.889,
+          "emphasis": false
+        },
+        {
+          "word": "charges",
+          "start": 10.434,
+          "end": 10.895,
+          "score": 0.842,
+          "emphasis": false
+        },
+        {
+          "word": "brutal",
+          "start": 10.935,
+          "end": 11.296,
+          "score": 0.784,
+          "emphasis": false
+        },
+        {
+          "word": "interest.",
+          "start": 11.377,
+          "end": 12.119,
+          "score": 0.942,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 12.099,
+      "end": 13.603,
+      "text": "One bad night drops",
+      "words": [
+        {
+          "word": "One",
+          "start": 12.099,
+          "end": 12.721,
+          "score": 0.689,
+          "emphasis": false
+        },
+        {
+          "word": "bad",
+          "start": 12.801,
+          "end": 13.021,
+          "score": 0.868,
+          "emphasis": false
+        },
+        {
+          "word": "night",
+          "start": 13.082,
+          "end": 13.262,
+          "score": 0.736,
+          "emphasis": false
+        },
+        {
+          "word": "drops",
+          "start": 13.342,
+          "end": 13.603,
+          "score": 0.896,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 13.643,
+      "end": 14.465,
+      "text": "your focus by a",
+      "words": [
+        {
+          "word": "your",
+          "start": 13.643,
+          "end": 13.763,
+          "score": 0.881,
+          "emphasis": false
+        },
+        {
+          "word": "focus",
+          "start": 13.803,
+          "end": 14.164,
+          "score": 0.886,
+          "emphasis": false
+        },
+        {
+          "word": "by",
+          "start": 14.225,
+          "end": 14.345,
+          "score": 0.99,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 14.425,
+          "end": 14.465,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 14.505,
+      "end": 15.508,
+      "text": "third. A week of",
+      "words": [
+        {
+          "word": "third.",
+          "start": 14.505,
+          "end": 14.786,
+          "score": 0.882,
+          "emphasis": false
+        },
+        {
+          "word": "A",
+          "start": 15.147,
+          "end": 15.187,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "week",
+          "start": 15.227,
+          "end": 15.428,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 15.468,
+          "end": 15.508,
+          "score": 1,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 15.588,
+      "end": 16.771,
+      "text": "short sleep reshapes your",
+      "words": [
+        {
+          "word": "short",
+          "start": 15.588,
+          "end": 15.849,
+          "score": 0.712,
+          "emphasis": false
+        },
+        {
+          "word": "sleep",
+          "start": 15.909,
+          "end": 16.17,
+          "score": 0.982,
+          "emphasis": false
+        },
+        {
+          "word": "reshapes",
+          "start": 16.25,
+          "end": 16.631,
+          "score": 0.869,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 16.671,
+          "end": 16.771,
+          "score": 0.871,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 16.811,
+      "end": 18.616,
+      "text": "hormones toward hunger, mood",
+      "words": [
+        {
+          "word": "hormones",
+          "start": 16.811,
+          "end": 17.293,
+          "score": 0.695,
+          "emphasis": false
+        },
+        {
+          "word": "toward",
+          "start": 17.353,
+          "end": 17.614,
+          "score": 0.832,
+          "emphasis": false
+        },
+        {
+          "word": "hunger,",
+          "start": 17.694,
+          "end": 18.015,
+          "score": 0.826,
+          "emphasis": false
+        },
+        {
+          "word": "mood",
+          "start": 18.396,
+          "end": 18.616,
+          "score": 0.956,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 18.656,
+      "end": 20.04,
+      "text": "crashes and weak immunity.",
+      "words": [
+        {
+          "word": "crashes",
+          "start": 18.656,
+          "end": 19.097,
+          "score": 0.944,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 19.117,
+          "end": 19.338,
+          "score": 0.709,
+          "emphasis": false
+        },
+        {
+          "word": "weak",
+          "start": 19.398,
+          "end": 19.559,
+          "score": 0.791,
+          "emphasis": false
+        },
+        {
+          "word": "immunity.",
+          "start": 19.619,
+          "end": 20.04,
+          "score": 0.953,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 20.682,
+      "end": 21.784,
+      "text": "The fix is boring",
+      "words": [
+        {
+          "word": "The",
+          "start": 20.682,
+          "end": 20.762,
+          "score": 0.872,
+          "emphasis": false
+        },
+        {
+          "word": "fix",
+          "start": 20.842,
+          "end": 21.123,
+          "score": 0.987,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 21.203,
+          "end": 21.283,
+          "score": 0.592,
+          "emphasis": false
+        },
+        {
+          "word": "boring",
+          "start": 21.383,
+          "end": 21.784,
+          "score": 0.735,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 21.825,
+      "end": 23.69,
+      "text": "and free. Same bedtime",
+      "words": [
+        {
+          "word": "and",
+          "start": 21.825,
+          "end": 21.885,
+          "score": 0,
+          "emphasis": false
+        },
+        {
+          "word": "free.",
+          "start": 21.905,
+          "end": 22.005,
+          "score": 0.2,
+          "emphasis": true
+        },
+        {
+          "word": "Same",
+          "start": 21.985,
+          "end": 23.168,
+          "score": 0.757,
+          "emphasis": false
+        },
+        {
+          "word": "bedtime",
+          "start": 23.248,
+          "end": 23.69,
+          "score": 0.916,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 23.71,
+      "end": 25.073,
+      "text": "every night, dark and",
+      "words": [
+        {
+          "word": "every",
+          "start": 23.71,
+          "end": 24.01,
+          "score": 0.732,
+          "emphasis": false
+        },
+        {
+          "word": "night,",
+          "start": 24.071,
+          "end": 24.271,
+          "score": 0.62,
+          "emphasis": false
+        },
+        {
+          "word": "dark",
+          "start": 24.632,
+          "end": 24.913,
+          "score": 0.93,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 24.993,
+          "end": 25.073,
+          "score": 0.74,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 25.153,
+      "end": 26.677,
+      "text": "cool room, no screens",
+      "words": [
+        {
+          "word": "cool",
+          "start": 25.153,
+          "end": 25.394,
+          "score": 0.834,
+          "emphasis": false
+        },
+        {
+          "word": "room,",
+          "start": 25.414,
+          "end": 25.635,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "no",
+          "start": 26.056,
+          "end": 26.216,
+          "score": 0.75,
+          "emphasis": false
+        },
+        {
+          "word": "screens",
+          "start": 26.296,
+          "end": 26.677,
+          "score": 0.789,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 26.718,
+      "end": 27.48,
+      "text": "in the last hour,",
+      "words": [
+        {
+          "word": "in",
+          "start": 26.718,
+          "end": 26.778,
+          "score": 0.995,
+          "emphasis": false
+        },
+        {
+          "word": "the",
+          "start": 26.818,
+          "end": 26.878,
+          "score": 0.975,
+          "emphasis": false
+        },
+        {
+          "word": "last",
+          "start": 26.918,
+          "end": 27.199,
+          "score": 0.844,
+          "emphasis": false
+        },
+        {
+          "word": "hour,",
+          "start": 27.239,
+          "end": 27.48,
+          "score": 0.893,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 27.8,
+      "end": 29.024,
+      "text": "morning light within thirty",
+      "words": [
+        {
+          "word": "morning",
+          "start": 27.8,
+          "end": 28.141,
+          "score": 0.764,
+          "emphasis": false
+        },
+        {
+          "word": "light",
+          "start": 28.201,
+          "end": 28.402,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "within",
+          "start": 28.462,
+          "end": 28.683,
+          "score": 0.831,
+          "emphasis": false
+        },
+        {
+          "word": "thirty",
+          "start": 28.723,
+          "end": 29.024,
+          "score": 0.782,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 29.064,
+      "end": 30.267,
+      "text": "minutes of waking. That",
+      "words": [
+        {
+          "word": "minutes",
+          "start": 29.064,
+          "end": 29.304,
+          "score": 0.796,
+          "emphasis": false
+        },
+        {
+          "word": "of",
+          "start": 29.344,
+          "end": 29.385,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "waking.",
+          "start": 29.445,
+          "end": 29.806,
+          "score": 0.97,
+          "emphasis": false
+        },
+        {
+          "word": "That",
+          "start": 30.127,
+          "end": 30.267,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 30.327,
+      "end": 31.39,
+      "text": "last one resets your",
+      "words": [
+        {
+          "word": "last",
+          "start": 30.327,
+          "end": 30.608,
+          "score": 0.896,
+          "emphasis": false
+        },
+        {
+          "word": "one",
+          "start": 30.708,
+          "end": 30.808,
+          "score": 0.651,
+          "emphasis": false
+        },
+        {
+          "word": "resets",
+          "start": 30.868,
+          "end": 31.229,
+          "score": 0.884,
+          "emphasis": false
+        },
+        {
+          "word": "your",
+          "start": 31.27,
+          "end": 31.39,
+          "score": 0.869,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 31.43,
+      "end": 32.613,
+      "text": "body clock harder than",
+      "words": [
+        {
+          "word": "body",
+          "start": 31.43,
+          "end": 31.651,
+          "score": 0.942,
+          "emphasis": false
+        },
+        {
+          "word": "clock",
+          "start": 31.711,
+          "end": 31.991,
+          "score": 0.859,
+          "emphasis": false
+        },
+        {
+          "word": "harder",
+          "start": 32.132,
+          "end": 32.453,
+          "score": 0.732,
+          "emphasis": false
+        },
+        {
+          "word": "than",
+          "start": 32.493,
+          "end": 32.613,
+          "score": 0.994,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 32.633,
+      "end": 34.642,
+      "text": "any supplement. Protect sleep",
+      "words": [
+        {
+          "word": "any",
+          "start": 32.633,
+          "end": 32.854,
+          "score": 0.825,
+          "emphasis": false
+        },
+        {
+          "word": "supplement.",
+          "start": 32.914,
+          "end": 33.355,
+          "score": 0.762,
+          "emphasis": false
+        },
+        {
+          "word": "Protect",
+          "start": 33.335,
+          "end": 34.3,
+          "score": 0.895,
+          "emphasis": false
+        },
+        {
+          "word": "sleep",
+          "start": 34.381,
+          "end": 34.642,
+          "score": 0.867,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 34.682,
+      "end": 36.049,
+      "text": "tonight and tomorrow you",
+      "words": [
+        {
+          "word": "tonight",
+          "start": 34.682,
+          "end": 35.024,
+          "score": 0.591,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 35.245,
+          "end": 35.346,
+          "score": 0.839,
+          "emphasis": false
+        },
+        {
+          "word": "tomorrow",
+          "start": 35.386,
+          "end": 35.848,
+          "score": 0.897,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 35.888,
+          "end": 36.049,
+          "score": 0.762,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 36.09,
+      "end": 36.994,
+      "text": "get a sharper brain",
+      "words": [
+        {
+          "word": "get",
+          "start": 36.09,
+          "end": 36.17,
+          "score": 0.984,
+          "emphasis": false
+        },
+        {
+          "word": "a",
+          "start": 36.21,
+          "end": 36.25,
+          "score": 0.5,
+          "emphasis": false
+        },
+        {
+          "word": "sharper",
+          "start": 36.331,
+          "end": 36.673,
+          "score": 0.88,
+          "emphasis": false
+        },
+        {
+          "word": "brain",
+          "start": 36.733,
+          "end": 36.994,
+          "score": 0.906,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 37.055,
+      "end": 38.281,
+      "text": "for free. It is",
+      "words": [
+        {
+          "word": "for",
+          "start": 37.055,
+          "end": 37.175,
+          "score": 0.981,
+          "emphasis": false
+        },
+        {
+          "word": "free.",
+          "start": 37.236,
+          "end": 37.497,
+          "score": 0.831,
+          "emphasis": true
+        },
+        {
+          "word": "It",
+          "start": 38.1,
+          "end": 38.16,
+          "score": 0.999,
+          "emphasis": false
+        },
+        {
+          "word": "is",
+          "start": 38.221,
+          "end": 38.281,
+          "score": 0.749,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 38.321,
+      "end": 39.548,
+      "text": "the cheapest upgrade you",
+      "words": [
+        {
+          "word": "the",
+          "start": 38.321,
+          "end": 38.442,
+          "score": 0.747,
+          "emphasis": false
+        },
+        {
+          "word": "cheapest",
+          "start": 38.522,
+          "end": 38.924,
+          "score": 0.84,
+          "emphasis": false
+        },
+        {
+          "word": "upgrade",
+          "start": 39.025,
+          "end": 39.407,
+          "score": 0.876,
+          "emphasis": false
+        },
+        {
+          "word": "you",
+          "start": 39.447,
+          "end": 39.548,
+          "score": 0.985,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 39.568,
+      "end": 40.372,
+      "text": "will ever make.",
+      "words": [
+        {
+          "word": "will",
+          "start": 39.568,
+          "end": 39.729,
+          "score": 0.786,
+          "emphasis": false
+        },
+        {
+          "word": "ever",
+          "start": 39.809,
+          "end": 39.95,
+          "score": 0.663,
+          "emphasis": false
+        },
+        {
+          "word": "make.",
+          "start": 40.01,
+          "end": 40.372,
+          "score": 0.87,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "captionsStyle": {
+    "style": "hormozi-pop"
+  },
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 115,
+    "captionCount": 29,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 341035,
+  "status": "rendered",
+  "renderedAt": "2026-12-11T08:35:13.804Z",
+  "runId": 48742411861,
+  "release": {
+    "tag": "rk-rk-v10-t06",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v10-t06",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/rk-v10-t06.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/bold-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/bold-2.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/rk-v10-t06-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/rk-v10-t06.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/bold-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/bold-2.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v10-t06/rk-v10-t06-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 21213749,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.5,
+      "frozenPct": 4.6,
+      "maxStaticRunSec": 2.73,
+      "blackPct": 0.3,
+      "sampledFrames": 1800,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
+}
