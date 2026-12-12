@@ -1,0 +1,118 @@
+{
+  "id": "rk3d-strata",
+  "duration": 60,
+  "seed": 1097,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#04050a",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-bgm-lofi.wav",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true,
+        "__synth": "lofi"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-sfx-whoosh.wav",
+        "at": 0.4,
+        "volume": 0.42,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-sfx-tick.wav",
+        "at": 9.4,
+        "volume": 0.42,
+        "__synth": "tick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-sfx-ding.wav",
+        "at": 17,
+        "volume": 0.42,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-sfx-whooshlong.wav",
+        "at": 35.4,
+        "volume": 0.42,
+        "__synth": "whooshlong"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-strata/.media/sfx-sfx-sparkle.wav",
+        "at": 52,
+        "volume": 0.42,
+        "__synth": "sparkle"
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk3d-strata.json",
+  "htmlOmitted": true,
+  "htmlBytes": 4706,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T09:39:39.339Z",
+  "runId": 48957619123,
+  "release": {
+    "tag": "rk-rk3d-strata",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-strata",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 78800205,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 6.4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.475,
+      "audioPeakDb": -1.393053,
+      "audioClipped": 0,
+      "audioLufsI": -15.4,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 814,
+  "durationSec": 60,
+  "realtimeX": 0.07
+}
