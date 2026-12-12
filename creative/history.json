@@ -3,19 +3,6 @@
   "note": "rolling 50 fingerprints — consumed by engine/src/score.js novelty gate",
   "recent": [
     {
-      "id": "rk-cf-kaggle-e2e-3",
-      "at": "2026-12-12T07:49:20.876Z",
-      "look": null,
-      "recipe": null,
-      "devices": {
-        "image": 3,
-        "text": 3
-      },
-      "palette": null,
-      "duration": 16,
-      "fingerprint": "p:|t:|m:|x:|r:|s:|d:image,image,image,text,text,text|k:hormozi,popWords,glitchText|e:"
-    },
-    {
       "id": "rk-v127-tour-v2b",
       "at": "2026-12-12T07:27:56.668Z",
       "look": null,
@@ -550,6 +537,19 @@
     {
       "id": "rk-genprobe-4",
       "at": "2026-12-12T12:35:43.984Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 1,
+        "text": 1
+      },
+      "palette": "#05070f",
+      "duration": 5,
+      "fingerprint": "p:#05070f|t:|m:|x:|r:|s:|d:image,text|k:|e:"
+    },
+    {
+      "id": "rk-genprobe-6",
+      "at": "2026-12-12T13:31:56.607Z",
       "look": null,
       "recipe": null,
       "devices": {
