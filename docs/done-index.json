@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T05:07:17.583Z",
-  "count": 167,
+  "generatedAt": "2026-12-12T06:07:32.146Z",
+  "count": 168,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56531,6 +56531,36 @@
         "downloads": [
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk-cf-kaggle-e2e-1",
+      "sha": "b49d2e06ee973f653cdfd501cc358514b84c9330",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-1",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T06:06:52.585Z",
+        "runId": 48939233551,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-1",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+        ],
+        "duration": 16,
+        "renderSec": 361,
+        "realtimeX": 0.04
       }
     },
     {

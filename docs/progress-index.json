@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T05:07:17.163Z",
-  "count": 171,
+  "generatedAt": "2026-12-12T06:07:31.347Z",
+  "count": 172,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2202,6 +2202,66 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
+      }
+    },
+    {
+      "name": "rk-cf-kaggle-e2e-1",
+      "sha": "4a0fe037410afc55deefc008c44285348b0b3cc5",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-1",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T06:06:55.130Z",
+        "note": "publishing public release",
+        "etaSec": 9,
+        "seconds": 294,
+        "runId": "48939233551",
+        "claimedAt": "2026-12-12T06:00:51.150Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-1",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 16,
+            "expectedSeconds": 16,
+            "durationDrift": 0,
+            "sizeBytes": 6443750,
+            "codec": "h264",
+            "width": 1920,
+            "height": 1080,
+            "decodeErrors": 0,
+            "videoFrames": 480,
+            "expectedFrames": 480,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 16,
+            "audioDuration": 16,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 3.8,
+            "frozenPct": 0,
+            "maxStaticRunSec": 0,
+            "sceneStaticPct": 0,
+            "maxSceneStaticRunSec": 0,
+            "blackPct": 1,
+            "sampledFrames": 480,
+            "distinctiveness": 1,
+            "audioPeakDb": -1.50396,
+            "audioClipped": 0,
+            "audioLufsI": -14.8,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 361,
+        "realtimeX": 0.04,
+        "phaseSec": 295.3
       }
     },
     {
