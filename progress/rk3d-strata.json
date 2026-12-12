@@ -1,11 +1,11 @@
 {
   "id": "rk3d-strata",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T09:39:15.519Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 99,
-  "seconds": 725,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T09:39:19.263Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 81,
+  "seconds": 729,
   "runId": "48957619123",
   "claimedAt": "2026-12-12T09:26:05.168Z"
 }
