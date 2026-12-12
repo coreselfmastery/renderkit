@@ -1,11 +1,11 @@
 {
   "id": "rk-v128-cache-hit",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T08:39:53.169Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 5,
-  "seconds": 35,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T08:39:54.974Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 4,
+  "seconds": 37,
   "runId": "48953281115",
   "claimedAt": "2026-12-12T08:38:06.223Z"
 }
