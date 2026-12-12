@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:40:38.691Z",
-  "count": 180,
+  "generatedAt": "2026-12-12T09:26:31.168Z",
+  "count": 185,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -6564,6 +6564,66 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "rk3d-lattice",
+      "sha": "70558b0b50be5383eb7427e20fd48505c81df8ae",
+      "meta": {
+        "id": "rk3d-lattice",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48957603752",
+        "claimedAt": "2026-12-12T09:25:51.168Z",
+        "updatedAt": "2026-12-12T09:25:51.222Z"
+      }
+    },
+    {
+      "name": "rk3d-orbit",
+      "sha": "2f2868df443591c5258054b781141ef5d99c7c35",
+      "meta": {
+        "id": "rk3d-orbit",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48957608529",
+        "claimedAt": "2026-12-12T09:25:55.014Z",
+        "updatedAt": "2026-12-12T09:25:55.020Z"
+      }
+    },
+    {
+      "name": "rk3d-particles",
+      "sha": "8c0b0f712553fd240a56a0f325d3486719ac5014",
+      "meta": {
+        "id": "rk3d-particles",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48957619123",
+        "claimedAt": "2026-12-12T09:26:03.474Z",
+        "updatedAt": "2026-12-12T09:26:03.478Z"
+      }
+    },
+    {
+      "name": "rk3d-strata",
+      "sha": "f05dee62780e632a5ba64dc958fbe35a0b75e5e9",
+      "meta": {
+        "id": "rk3d-strata",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48957619123",
+        "claimedAt": "2026-12-12T09:26:05.168Z",
+        "updatedAt": "2026-12-12T09:26:05.168Z"
+      }
+    },
+    {
+      "name": "rk3d-wave",
+      "sha": "43bf920ff62a022a2478cae642ac99efbbd5badd",
+      "meta": {
+        "id": "rk3d-wave",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48957624402",
+        "claimedAt": "2026-12-12T09:26:07.508Z",
+        "updatedAt": "2026-12-12T09:26:07.516Z"
       }
     }
   ]

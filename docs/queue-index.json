@@ -1,5 +1,76 @@
 {
-  "generatedAt": "2026-12-12T08:37:09.752Z",
-  "count": 0,
-  "files": []
+  "generatedAt": "2026-12-12T09:26:29.627Z",
+  "count": 5,
+  "files": [
+    {
+      "name": "rk3d-lattice",
+      "sha": "ea1259bcf52bbc5ff3e527b0ac16bdc402f8ee0a",
+      "meta": {
+        "id": "rk3d-lattice",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rk3d-orbit",
+      "sha": "ab35ea53671c7faa2c2547701afaf49b5b3db130",
+      "meta": {
+        "id": "rk3d-orbit",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rk3d-particles",
+      "sha": "506635172ddfe022dded1b7b68ff6b7d373355ef",
+      "meta": {
+        "id": "rk3d-particles",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rk3d-strata",
+      "sha": "e220bfd5b1459eb8ecdce1ca1cd6fd28eb1350d7",
+      "meta": {
+        "id": "rk3d-strata",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rk3d-wave",
+      "sha": "3368a741e89899305f2e86096b6f9bf844e647d5",
+      "meta": {
+        "id": "rk3d-wave",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    }
+  ]
 }
