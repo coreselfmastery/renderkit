@@ -2,10 +2,10 @@
   "id": "rk-cf-kaggle-e2e-4",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-12T08:11:58.365Z",
-  "note": "Kaggle kernels: 1/3 done",
-  "etaSec": 15495,
-  "seconds": 816,
+  "updatedAt": "2026-12-12T08:15:35.913Z",
+  "note": "Kaggle kernels: 2/3 done",
+  "etaSec": 19629,
+  "seconds": 1033,
   "runId": "48949601546",
   "claimedAt": "2026-12-12T07:56:44.540Z"
 }
