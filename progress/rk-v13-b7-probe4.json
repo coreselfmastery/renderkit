@@ -1,14 +1,11 @@
 {
   "id": "rk-v13-b7-probe4",
-  "stage": "capture",
-  "percent": 74,
-  "updatedAt": "2026-12-12T12:04:48.633Z",
-  "framesDone": 203,
-  "framesTotal": 240,
-  "minutesRendered": 6.8,
-  "progressFraction": 0.846,
-  "etaSec": 28,
-  "seconds": 81,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T12:05:13.535Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 14,
+  "seconds": 106,
   "runId": "48971858664",
   "claimedAt": "2026-12-12T12:02:35.963Z"
 }
