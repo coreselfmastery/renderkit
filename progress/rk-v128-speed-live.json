@@ -1,13 +1,10 @@
 {
   "id": "rk-v128-speed-live",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T08:20:14.715Z",
-  "note": "timeline job",
-  "durationSeconds": 8,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-12T08:20:16.367Z",
+  "note": "Kaggle farm armed: API token (hidden)",
+  "seconds": 2,
   "runId": "48951521038",
   "claimedAt": "2026-12-12T08:18:48.566Z"
 }
