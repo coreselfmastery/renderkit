@@ -23,6 +23,22 @@ const IMAGE_MODELS = {
     maxArea: 2048 * 2048,
     why: "Fast 8-step distilled Apache-2.0 image model with strong prompt adherence and text-in-image."
   },
+  "sdxl-fast": {
+    modality: "image",
+    name: "SDXL Base 1.0 (Fast 14-step)",
+    vendor: "Stability AI",
+    repo: "stabilityai/stable-diffusion-xl-base-1.0",
+    license: "CreativeML Open RAIL++-M",
+    commercial: true,
+    params: "3.5B UNet",
+    vram: "~7 GB fp16 · 16 GB T4 proven",
+    scheduler: "dpmpp_2m_karras",
+    defaultSteps: 14,
+    defaultGuidance: 5.5,
+    minArea: 512 * 512,
+    maxArea: 1024 * 2048,
+    why: "Fast 14-step DPMSolver++ Karras preset on Kaggle-mounted SDXL (~40% faster inference than 24-step)."
+  },
   sdxl: {
     modality: "image",
     name: "SDXL Base 1.0",

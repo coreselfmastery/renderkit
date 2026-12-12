@@ -132,7 +132,8 @@ def main():
     h = None
     for attempt in range(9):
         try:
-            with u.urlopen(host + '/health', timeout=30) as resp:
+            req_h = u.Request(host + '/health', headers={'User-Agent': 'renderkit-deploy/1.0'})
+            with u.urlopen(req_h, timeout=30) as resp:
                 h = json.loads(resp.read())
             break
         except urllib.error.HTTPError as e:

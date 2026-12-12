@@ -514,8 +514,9 @@ function kernelUrl(ref) {
  * hours) and (b) by scripts/kaggle-cleanup via workflow_dispatch. */
 async function cancelKernel(creds, ref) {
   const noop = JSON.stringify({
-    cells: [{ cell_type: 'code', source: ['pass'], outputs: [], execution_count: null, metadata: {} }],
-    metadata: {}, nbformat: 4, nbformat_minor: 5
+    cells: [{ id: 'cancel', cell_type: 'code', source: ['pass'], outputs: [], execution_count: null, metadata: {} }],
+    metadata: { kernelspec: { display_name: 'Python 3', language: 'python', name: 'python3' }, language_info: { name: 'python' } },
+    nbformat: 4, nbformat_minor: 5
   });
   const parts = String(ref).split('/');
   const body = {

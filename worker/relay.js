@@ -497,7 +497,7 @@ function openapi(env) {
   const base = 'https://' + (env.OWNER ? 'renderkit-relay.' + (env.SUBDOMAIN || 'coreselfmastery') + '.workers.dev' : 'localhost');
   return {
     openapi: '3.1.0',
-    info: { title: 'RenderKit Agent API', version: '12.4.0', description: 'Zero-install video render farm for AI agents. Submit a job JSON, watch progress, get the MP4. Full agent docs: https://coreselfmastery.github.io/renderkit/llms.txt' },
+    info: { title: 'RenderKit Agent API', version: '12.8.0', description: 'Zero-install video render farm for AI agents. Submit a job JSON, watch progress, get the MP4. Full agent docs: https://coreselfmastery.github.io/renderkit/llms.txt' },
     servers: [{ url: base }],
     paths: {
       '/submit': {
@@ -536,10 +536,11 @@ function openapi(env) {
       },
       '/v1/preview': {
         post: {
-          summary: 'Tokenless preview — 3-12 frames in ~90s, no PAT, no browser',
+          summary: 'Tokenless preview — 3-12 frames in ~3s inline via warm host (90s Actions fallback)',
           requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { job: { type: 'object' }, at: { type: 'array', items: { type: 'number' }, description: 'timestamps in seconds (max 12)' } }, required: ['job'] } } } },
           responses: {
-            '202': { description: 'queued — poll /v1/preview/{id} (etaSec 90)' },
+            '200': { description: 'ready inline from warm host ({state:"ready", mode:"warm-host", frames:[{t,jpgB64}]})' },
+            '202': { description: 'queued on Actions fallback — poll /v1/preview/{id} (etaSec 90)' },
             '413': { description: 'preview job > 500KB — use htmlUrl' },
             '422': { description: 'invalid job' },
             '429': { description: 'rate limited: 10 previews/hour/IP' }

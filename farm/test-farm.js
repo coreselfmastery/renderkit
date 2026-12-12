@@ -17,6 +17,7 @@ const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef, nor
 const {
   buildKernel, buildImageRunnerSource, buildSfxRunnerSource, buildBgmRunnerSource, taskHash
 } = require('./notebooks');
+const { taskCacheKey, lookupLocalCache, saveLocalCache } = require('./cache');
 const {
   scanFarmTasks, applyFallbacks, applyFarmOutputs, parseCloneSrc, pollinationsUrl, synthSfxFor, synthBgmFor, SHARD_SIZE
 } = require('./run-farm');
@@ -24,9 +25,16 @@ const {
 let passed = 0;
 const failures = [];
 
+const asyncTests = [];
 function t(name, fn) {
-  try { fn(); passed++; console.log('  ok - ' + name); }
-  catch (e) { failures.push({ name, error: e }); console.error('  FAIL - ' + name + '\n    ' + (e && e.message)); }
+  try {
+    const r = fn();
+    if (r && typeof r.then === 'function') {
+      asyncTests.push(r.then(() => { passed++; console.log('  ok - ' + name); }, (e) => { failures.push({ name, error: e }); console.error('  FAIL - ' + name + '\n    ' + (e && e.message)); }));
+      return;
+    }
+    passed++; console.log('  ok - ' + name);
+  } catch (e) { failures.push({ name, error: e }); console.error('  FAIL - ' + name + '\n    ' + (e && e.message)); }
 }
 
 function pyOk(code, label) {
@@ -399,9 +407,83 @@ t('buildImageRunnerSource: valid Python AST, Karras 24-step SDXL, parent cache, 
   assert.ok(nb.cells[1].source.includes('farm-manifest.json'), 'farm-manifest write missing');
 });
 
-console.log('\n[farm tests] ' + passed + ' passed, ' + failures.length + ' failed');
-if (failures.length) {
-  failures.forEach((f) => console.error('FAILED: ' + f.name + ' -> ' + f.error.message));
-  process.exit(1);
-}
-console.log('[farm tests] ALL PASS — farm ready');
+
+t('v12.8 cache: taskCacheKey is jobId-independent and round-trips local cache', () => {
+  const t1 = { id: 'a', prompt: 'neon city', model: 'sdxl', w: 1920, h: 1080, seed: 7 };
+  const t2 = { id: 'b', prompt: 'neon city', model: 'sdxl', w: 1920, h: 1080, seed: 7 };
+  const t3 = { id: 'a', prompt: 'neon city', model: 'sdxl-fast', w: 1920, h: 1080, seed: 7 };
+  const k1 = taskCacheKey('image', t1);
+  const k2 = taskCacheKey('image', t2);
+  const k3 = taskCacheKey('image', t3);
+  assert.strictEqual(k1, k2, 'same task params -> identical cache key regardless of task id');
+  assert.notStrictEqual(k1, k3, 'different model -> different cache key');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-cache-'));
+  const src = path.join(dir, 'src.png');
+  fs.writeFileSync(src, Buffer.alloc(512, 7));
+  const saved = saveLocalCache(dir, k1, src);
+  assert.ok(saved && fs.existsSync(saved), 'saved to local cache');
+  assert.strictEqual(lookupLocalCache(dir, k1, 'image'), saved, 'lookupLocalCache hits');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+t('v12.8 notebooks: Kaggle model_sources attached, local-first load, no upfront attention slicing', () => {
+  const kSdxl = buildKernel({ jobId: 'm1', modality: 'image', shard: 0, tasks: [{ id: 'i1', prompt: 'x' }], username: 'u' });
+  const meta1 = JSON.parse(kSdxl.files['kernel-metadata.json']);
+  assert.deepStrictEqual(meta1.model_sources, ['stabilityai/stable-diffusion-xl/pyTorch/base-1-0/1']);
+  const kZ = buildKernel({ jobId: 'm2', modality: 'image', shard: 0, tasks: [{ id: 'i1', prompt: 'x', model: 'zimage-turbo' }], username: 'u' });
+  const meta2 = JSON.parse(kZ.files['kernel-metadata.json']);
+  assert.deepStrictEqual(meta2.model_sources, ['corethrive/z-image-turbo-aio/pyTorch/v1/1']);
+  const nb = JSON.parse(kSdxl.files['renderkit-farm.ipynb']);
+  assert.ok(nb.cells[0].id && nb.cells[1].id, 'nbformat cell ids set');
+  assert.ok(nb.cells[1].source.includes('find_mounted'), 'parent checks /kaggle/input mounts before snapshot_download');
+  assert.ok(nb.cells[1].source.includes('HF_HUB_ENABLE_HF_TRANSFER'), 'hf_transfer enabled for HF fallbacks');
+  const runner = buildImageRunnerSource();
+  assert.ok(runner.includes('find_local_model'), 'runner checks mounted weights first');
+  assert.ok(runner.includes('allow_tf32 = True'), 'TF32 enabled');
+  const primaryBranch = runner.split('if offload:')[1].split('else:')[1].split('for opt in')[0];
+  assert.ok(!primaryBranch.includes('enable_attention_slicing'), 'attention slicing disabled on primary T4 path');
+});
+
+t('v12.8 runFarm: cache hit skips Kaggle kernel push (<1s)', async () => {
+  const { runFarm } = require('./run-farm');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-farm-hit-'));
+  const cacheDir = path.join(dir, 'cache');
+  const tmpDir = path.join(dir, 'tmp');
+  const savedEnv = { ...process.env };
+  process.env.RK_FARM_CACHE_DIR = cacheDir;
+  process.env.RK_REMOTE_CACHE = '0';
+  process.env.RK_KAGGLE_USERNAME = 'dummy-user';
+  process.env.RK_KAGGLE_KEY = 'dummy-key';
+  try {
+    const task = { id: 'hero', prompt: 'cached test scene', w: 1920, h: 1080, seed: 42 };
+    const ck = taskCacheKey('image', task);
+    const fakePng = path.join(dir, 'fake.png');
+    fs.writeFileSync(fakePng, Buffer.alloc(512, 9));
+    saveLocalCache(cacheDir, ck, fakePng);
+    const job = {
+      id: 'cache-hit-job',
+      output: { aspect: '16:9', resolution: '1080p', fps: 30 },
+      assets: [{ id: 'hero', url: 'ai:cached test scene' }]
+    };
+    const res = await runFarm({ job, tmpDir, log: () => {} });
+    assert.strictEqual(res.ran, true);
+    assert.strictEqual(res.usedKaggle, false, 'cache hit must NOT push Kaggle kernel');
+    assert.strictEqual(res.cacheHits, 1, 'recorded 1 cache hit');
+    assert.ok(fs.existsSync(job.assets[0].url), 'asset url resolved to cached file');
+  } finally {
+    Object.assign(process.env, savedEnv);
+    if (!savedEnv.RK_FARM_CACHE_DIR) delete process.env.RK_FARM_CACHE_DIR;
+    if (!savedEnv.RK_KAGGLE_USERNAME) delete process.env.RK_KAGGLE_USERNAME;
+    if (!savedEnv.RK_KAGGLE_KEY) delete process.env.RK_KAGGLE_KEY;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+Promise.all(asyncTests).then(() => {
+  console.log('\n[farm tests] ' + passed + ' passed, ' + failures.length + ' failed');
+  if (failures.length) {
+    failures.forEach((f) => console.error('FAILED: ' + f.name + ' -> ' + f.error.message));
+    process.exit(1);
+  }
+  console.log('[farm tests] ALL PASS — farm ready');
+});

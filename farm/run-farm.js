@@ -19,7 +19,13 @@ const { farmAvailable, ensureKaggle, kaggleConfig, resolveUsername, buildSlug, k
 const { buildKernel } = require('./notebooks');
 const { DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
 
-const POLL_INTERVAL_MS = 10000;
+const { taskCacheKey, defaultCacheDir, lookupLocalCache, saveLocalCache, lookupReleaseCache, publishFarmCacheAssets } = require('./cache');
+
+const POLL_INTERVAL_MS = 5000;
+const SESSION_BACKOFF_MS = [15000, 30000, 45000, 60000, 90000, 120000];
+const CANCEL_BACKOFF_MS = [20000, 40000, 60000, 90000];
+const NF_PROBE_INTERVAL_MS = 12000;
+const NF_PROBE_MAX = 8;
 const SHARD_SIZE = { image: 6, sfx: 8, bgm: 1 };
 const TIMEOUT_MINUTES = { image: 60, sfx: 45, bgm: 90 };
 
@@ -422,8 +428,10 @@ async function pushWithSessionRetry(kdir, ref, timeoutMs, log, token) {
     } catch (e) {
       const msg = String(e.message || e);
       if (/quota|exceed|limit|session|concurrent/i.test(msg) && Date.now() < deadline && attempt < 40) {
-        log('farm: Kaggle session limit hit — waiting 120s before retry (attempt ' + attempt + ')');
-        await sleep(120000);
+        const baseWait = SESSION_BACKOFF_MS[Math.min(attempt - 1, SESSION_BACKOFF_MS.length - 1)];
+        const waitMs = Math.min(Math.max(1000, deadline - Date.now()), baseWait + Math.floor(Math.random() * 4000));
+        log('farm: Kaggle session limit hit — waiting ' + Math.round(waitMs / 1000) + 's before retry (attempt ' + attempt + ')');
+        await sleep(waitMs);
         continue;
       }
       throw e;
@@ -435,16 +443,14 @@ async function runKernel(k, log) {
   const t0 = Date.now();
   const kOpts = k.token ? { token: k.token } : {};
   let ref = k.ref;
-  let st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
-  if (st.status === 'notfound') {
-    await sleep(6000);
-    st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
-  }
   let pushed = false;
   let retried = false;
   let cancels = 0;
-  let nfProbes = 0; // v11 (H19): bounded notfound re-probe counter
+  let nfProbes = 0;
   const deadline = Date.now() + k.timeoutMs;
+  let st = k.reuseExisting
+    ? await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }))
+    : { status: 'notfound' };
   while (Date.now() < deadline) {
     if (st.status === 'complete') {
       const files = await pullOutput(ref, k.outDir, kOpts);
@@ -468,20 +474,18 @@ async function runKernel(k, log) {
     } else if (st.status === 'cancel') {
       cancels = (cancels || 0) + 1;
       if (cancels > 4 || Date.now() > deadline) return { ok: false, error: 'kernel canceled repeatedly (GPU session contention)', ref };
-      log('farm: kernel ' + ref + ' canceled (GPU session contention) — waiting 90s, then re-push (' + cancels + '/4)');
-      await sleep(90000);
+      const cWait = CANCEL_BACKOFF_MS[Math.min(cancels - 1, CANCEL_BACKOFF_MS.length - 1)];
+      log('farm: kernel ' + ref + ' canceled (GPU session contention) — waiting ' + Math.round(cWait / 1000) + 's, then re-push (' + cancels + '/4)');
+      await sleep(cWait);
       const push3 = await pushWithSessionRetry(k.dir, ref, Math.max(deadline - Date.now(), 20 * 60000), log, k.token);
       if (push3 && push3.actualRef && push3.actualRef !== ref) { ref = push3.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
       pushed = true;
     } else if (st.status === 'notfound') {
       if (pushed) {
-        // v11 (H19): Kaggle's status API can lag a just-created version. v10
-        // declared 'kernel vanished' TERMINALLY on the first notfound after a
-        // push. Now: bounded re-probe window (max 6 x 30s) before giving up.
         nfProbes = (nfProbes || 0) + 1;
-        if (nfProbes <= 6 && Date.now() < deadline) {
-          log('farm: kernel not found right after push (status API lag) — re-probe ' + nfProbes + '/6 in 30s');
-          await sleep(30000);
+        if (nfProbes <= NF_PROBE_MAX && Date.now() < deadline) {
+          log('farm: kernel not found right after push (status API lag) — re-probe ' + nfProbes + '/' + NF_PROBE_MAX + ' in ' + Math.round(NF_PROBE_INTERVAL_MS / 1000) + 's');
+          await sleep(NF_PROBE_INTERVAL_MS);
           st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
           continue;
         }
@@ -644,11 +648,58 @@ async function runFarm(opts) {
   const parallel = Math.max(1, Math.min(16, Number(farmCfg.parallel) || 2));
   const timeoutOverride = Number(farmCfg.timeoutMinutes);
   const farmRoot = path.join(tmpDir, 'farm');
+  const cacheDir = defaultCacheDir(tmpDir);
+  const cacheOutDir = path.join(farmRoot, 'cached');
+  const cacheRepo = process.env.RK_PUBLISH_REPO || process.env.GITHUB_REPOSITORY || 'coreselfmastery/renderkit';
   fs.mkdirSync(farmRoot, { recursive: true });
+
+  // v12.8: content-addressed cross-job cache lookup (local .rk-cache + rk-farm-cache release)
+  const idToFile = new Map();
+  const taskKeys = new Map();
+  let cacheHits = 0;
+  const uncachedByModality = { image: [], sfx: [], bgm: [] };
+  for (const modality of ['image', 'sfx', 'bgm']) {
+    for (const task of plan[modality]) {
+      const count = modality === 'image' ? Math.max(1, Number(task.count) || 1) : 1;
+      const baseKey = taskCacheKey(modality, task);
+      if (count === 1) {
+        taskKeys.set(task.id, baseKey);
+        let hit = lookupLocalCache(cacheDir, baseKey, modality);
+        if (!hit) hit = await lookupReleaseCache(cacheRepo, baseKey, modality, cacheOutDir, cacheDir);
+        if (hit) {
+          idToFile.set(task.id, hit);
+          cacheHits++;
+          continue;
+        }
+      } else {
+        const hits = [];
+        let allOk = true;
+        for (let vi = 0; vi < count; vi++) {
+          const outId = vi === 0 ? task.id : task.id + '-' + vi;
+          const vKey = taskCacheKey(modality, Object.assign({}, task, { count: 1, seed: (Number(task.seed) || 42) + vi }));
+          taskKeys.set(outId, vKey);
+          let hit = lookupLocalCache(cacheDir, vKey, modality);
+          if (!hit) hit = await lookupReleaseCache(cacheRepo, vKey, modality, cacheOutDir, cacheDir);
+          if (hit) hits.push({ outId, hit });
+          else { allOk = false; break; }
+        }
+        if (allOk && hits.length === count) {
+          for (const h of hits) idToFile.set(h.outId, h.hit);
+          cacheHits += count;
+          continue;
+        }
+      }
+      uncachedByModality[modality].push(task);
+    }
+  }
+  if (cacheHits > 0) {
+    log('farm: cache HIT for ' + cacheHits + ' asset(s) (0s GPU wait)');
+    report('farm cache hit: ' + cacheHits + ' asset(s)');
+  }
 
   const kernels = [];
   for (const modality of ['image', 'sfx', 'bgm']) {
-    const tasks = plan[modality];
+    const tasks = uncachedByModality[modality];
     if (!tasks.length) continue;
     const size = SHARD_SIZE[modality];
     const shards = [];
@@ -668,41 +719,42 @@ async function runFarm(opts) {
     });
   }
 
-  log('farm: ' + kernels.length + ' notebook(s) queued (image/sfx/bgm) — ' + parallel + ' concurrent sessions max, shards: image≤' +
-    SHARD_SIZE.image + ' sfx≤' + SHARD_SIZE.sfx + ' bgm≤' + SHARD_SIZE.bgm);
-  report('pushing ' + kernels.length + ' Kaggle notebook(s) — T4 x2');
-
   const results = [];
-  let done = 0;
-  const queue = kernels.slice();
-  const active = new Set();
-  const tFarm = Date.now();
-  await new Promise((resolveAll) => {
-    const launch = () => {
-      while (active.size < parallel && queue.length) {
-        const k = queue.shift();
-        active.add(k);
-        report('Kaggle kernels: ' + done + ' done, ' + active.size + ' running, ' + queue.length + ' queued');
-        runKernel(k, log)
-          .then((r) => { results.push(Object.assign({ modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(r.ref || k.ref) }, r)); })
-          .catch((e) => { results.push({ ok: false, modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(k.ref), error: String(e && e.message || e).slice(0, 300) }); })
-          .finally(() => {
-            active.delete(k); done++;
-            log('farm: kernel ' + k.ref + ' ' + (results[results.length - 1].ok ? 'COMPLETE' : 'FAILED') + ' (' + done + '/' + kernels.length + ')');
-            report('Kaggle kernels: ' + done + '/' + kernels.length + ' done');
-            if (!queue.length && !active.size) resolveAll();
-            else launch();
-          });
-      }
-    };
-    launch();
-  });
+  let farmSeconds = 0;
+  if (kernels.length > 0) {
+    log('farm: ' + kernels.length + ' notebook(s) queued (image/sfx/bgm) — ' + parallel + ' concurrent sessions max, shards: image≤' +
+      SHARD_SIZE.image + ' sfx≤' + SHARD_SIZE.sfx + ' bgm≤' + SHARD_SIZE.bgm);
+    report('pushing ' + kernels.length + ' Kaggle notebook(s) — T4 x2');
+    let done = 0;
+    const queue = kernels.slice();
+    const active = new Set();
+    const tFarm = Date.now();
+    await new Promise((resolveAll) => {
+      const launch = () => {
+        while (active.size < parallel && queue.length) {
+          const k = queue.shift();
+          active.add(k);
+          report('Kaggle kernels: ' + done + ' done, ' + active.size + ' running, ' + queue.length + ' queued');
+          runKernel(k, log)
+            .then((r) => { results.push(Object.assign({ modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(r.ref || k.ref) }, r)); })
+            .catch((e) => { results.push({ ok: false, modality: k.modality, shard: k.shard, ref: k.ref, url: kernelUrl(k.ref), error: String(e && e.message || e).slice(0, 300) }); })
+            .finally(() => {
+              active.delete(k); done++;
+              log('farm: kernel ' + k.ref + ' ' + (results[results.length - 1].ok ? 'COMPLETE' : 'FAILED') + ' (' + done + '/' + kernels.length + ')');
+              report('Kaggle kernels: ' + done + '/' + kernels.length + ' done');
+              if (!queue.length && !active.size) resolveAll();
+              else launch();
+            });
+        }
+      };
+      launch();
+    });
+    farmSeconds = Math.round((Date.now() - tFarm) / 1000);
+    log('farm: all kernels settled in ' + farmSeconds + 's — ' + results.filter((r) => r.ok).length + '/' + results.length + ' ok');
+  }
 
-  const farmSeconds = Math.round((Date.now() - tFarm) / 1000);
-  log('farm: all kernels settled in ' + farmSeconds + 's — ' + results.filter((r) => r.ok).length + '/' + results.length + ' ok');
-
-  const idToFile = new Map();
   const kernelNotes = [];
+  const freshCacheFiles = [];
   for (const r of results) {
     kernelNotes.push({
       modality: r.modality, ref: r.ref, url: r.url, ok: !!r.ok,
@@ -720,6 +772,11 @@ async function runFarm(opts) {
         const f = (r.files || []).find((x) => path.basename(x) === out.file);
         if (f && fs.existsSync(f) && fs.statSync(f).size > 0) {
           idToFile.set(out.id, f);
+          const ck = taskKeys.get(out.id);
+          if (ck) {
+            saveLocalCache(cacheDir, ck, f);
+            freshCacheFiles.push({ key: ck, file: f });
+          }
           if (!r.ok) salvaged++;
         }
       }
@@ -729,7 +786,6 @@ async function runFarm(opts) {
       log('farm: manifest parse failed for ' + r.ref + ' — ' + e.message);
     }
   }
-
   const { appliedCount, missing } = applyFarmOutputs(job, plan, idToFile, log);
   const totalRefs = plan.targets.filter((t) => t.obj && !t.bad).length + (plan.registryRefs || []).length;
   let fallbacks = [];
@@ -756,9 +812,13 @@ async function runFarm(opts) {
     try { report('QUALITY CLIFF: ' + fallbacks.length + ' asset(s) degraded to keyless quality (' + mods + ')'); } catch (e) {}
   }
 
+  if (freshCacheFiles.length && process.env.GITHUB_TOKEN && cacheRepo) {
+    await publishFarmCacheAssets({ token: process.env.GITHUB_TOKEN, repo: cacheRepo, files: freshCacheFiles, log }).catch(() => 0);
+  }
   return {
     ran: true,
     usedKaggle: okKernels > 0,
+    cacheHits,
     kernels: kernelNotes,
     outputs: Array.from(idToFile.entries()).map(([id, f]) => ({ id, file: path.basename(f) })),
     fallbacks,
