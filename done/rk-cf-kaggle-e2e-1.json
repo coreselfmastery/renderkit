@@ -1,0 +1,569 @@
+{
+  "id": "rk-cf-kaggle-e2e-1",
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "notes": "v12.7 e2e: AI agent submits a Kaggle GPU farm job through the CF relay keyed tier (x-relay-key) — verifies the whole chain: relay -> queue -> Actions render -> fresh Kaggle notebook -> T4 x2 SDXL images -> mastered MP4",
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "FARM V9"
+    }
+  },
+  "duration": 16,
+  "seed": 9,
+  "background": "#05060a",
+  "script": "The v9 farm showcase: every gen: / ai: / clone: source below renders on real Kaggle T4 x2 kernels when KAGGLE_USERNAME + KAGGLE_KEY secrets are set (auto-generated notebooks, pushed, polled, outputs mapped back into this render). Without credentials every line still renders via the keyless fallbacks — pollinations images, synth SFX/BGM, Kokoro voice — so this example ALWAYS works.",
+  "farm": {
+    "engine": "kaggle",
+    "images": [
+      {
+        "id": "farmhero",
+        "prompt": "ultra-photorealistic AI GPU farm data center, rows of glowing T4 GPU servers, teal and violet neon light trails, cinematic wide shot, volumetric fog, 8k detail",
+        "w": 1920,
+        "h": 1080,
+        "count": 1,
+        "seed": 11
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "cinematic aerial night flyover of a neon mega-city, rain-slick streets, holographic billboards, moody teal and magenta grade",
+          "w": 1920,
+          "h": 1080,
+          "engine": "pollinations"
+        },
+        "start": 0,
+        "end": 5.2,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.12,
+            "x": 0.02,
+            "y": -0.01
+          }
+        },
+        "z": 0
+      },
+      {
+        "type": "image",
+        "src": "farmhero",
+        "start": 5.2,
+        "end": 10.4,
+        "kenburns": {
+          "from": {
+            "zoom": 1.14,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1,
+            "x": 0.02,
+            "y": -0.01
+          }
+        },
+        "z": 0
+      },
+      {
+        "type": "image",
+        "gen": {
+          "prompt": "macro close-up of a graphics card GPU die with glowing circuits, bokeh light particles, dark background, product photography",
+          "w": 1920,
+          "h": 1080,
+          "engine": "pollinations"
+        },
+        "start": 10.4,
+        "end": 16,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.08,
+            "x": 0.02,
+            "y": -0.01
+          }
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "THE FARM IS LIVE",
+        "kinetic": "hormozi",
+        "start": 0.5,
+        "end": 4.6,
+        "style": {
+          "size": 11,
+          "y": 0.42,
+          "color": "#ffffff",
+          "stroke": "#000000",
+          "caps": true,
+          "emphasis": [
+            "FARM"
+          ]
+        }
+      },
+      {
+        "type": "text",
+        "text": "Z-Image-Turbo · MMAudio · ACE-Step · ZONOS3",
+        "kinetic": "popWords",
+        "start": 5.6,
+        "end": 10,
+        "stagger": 0.07,
+        "style": {
+          "size": 4.6,
+          "y": 0.8,
+          "color": "#22d3a7",
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "KAGGLE T4 x2 · BOTH GPUs · FULL SPEED",
+        "kinetic": "glitchText",
+        "start": 10.8,
+        "end": 15.4,
+        "style": {
+          "size": 5.6,
+          "y": 0.78,
+          "color": "#7c5cff",
+          "caps": true
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-cf-kaggle-e2e-1/.media/kokoro-kokoro-af-heart-renderkit-nine-just-turned-every-0.wav",
+        "start": 0.6,
+        "fx": "studio",
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "RenderKit nine just turned every prompt into a real G P U render. Images, sound effects, and music, generated on twin T four GPUs, at full speed.",
+        "__speechLang": "en",
+        "__duration": 10.965
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-cf-kaggle-e2e-1/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.32,
+        "loop": true,
+        "fadeIn": 0.8,
+        "fadeOut": 2.4,
+        "seconds": 60,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-cf-kaggle-e2e-1/.media/sfx-sfx-boom.wav",
+        "at": 0.1,
+        "volume": 0.8,
+        "seconds": 5,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-cf-kaggle-e2e-1/.media/sfx-sfx-whoosh.wav",
+        "at": 5.2,
+        "volume": 0.7,
+        "seconds": 3,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-cf-kaggle-e2e-1/.media/sfx-sfx-glitch.wav",
+        "at": 10.4,
+        "volume": 0.65,
+        "seconds": 3,
+        "__synth": "glitch"
+      }
+    ],
+    "duck": {
+      "enabled": true,
+      "ratio": 6
+    }
+  },
+  "captions": [
+    {
+      "start": 0.7,
+      "end": 4.4,
+      "text": "Every prompt becomes a real GPU render."
+    },
+    {
+      "start": 5.5,
+      "end": 9.9,
+      "text": "Z-Image-Turbo images. MMAudio SFX. ACE-Step music."
+    },
+    {
+      "start": 10.6,
+      "end": 15,
+      "text": "Kaggle T4 x2. Both GPUs. Full speed. Full quality."
+    }
+  ],
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.05
+  },
+  "watermark": {
+    "text": "RenderKit v9 Farm",
+    "position": "bottom-left"
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-cf-kaggle-e2e-1.json",
+  "assets": [
+    {
+      "id": "farmhero",
+      "url": "https://image.pollinations.ai/prompt/ultra-photorealistic%20AI%20GPU%20farm%20data%20center%2C%20rows%20of%20glowing%20T4%20GPU%20servers%2C%20teal%20and%20violet%20neon%20light%20trails%2C%20cinematic%20wide%20shot%2C%20volumetric%20fog%2C%208k%20detail?width=1920&height=1080&seed=11&nologo=true&model=flux",
+      "kind": "image",
+      "__farmFallback": true
+    }
+  ],
+  "__farm": {
+    "ran": true,
+    "usedKaggle": false,
+    "kernels": [
+      {
+        "modality": "sfx",
+        "ref": "code/corethrive",
+        "url": "https://www.kaggle.com/code/code/corethrive",
+        "ok": false,
+        "outputs": 0,
+        "error": "kernel vanished after push (7 probes)"
+      },
+      {
+        "modality": "image",
+        "ref": "code/corethrive",
+        "url": "https://www.kaggle.com/code/code/corethrive",
+        "ok": false,
+        "outputs": 0,
+        "error": "kernel vanished after push (7 probes)"
+      },
+      {
+        "modality": "bgm",
+        "ref": "corethrive/rk-rk-cf-kaggle-e2e-1-b0-d9f939",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-cf-kaggle-e2e-1-b0-d9f939",
+        "ok": false,
+        "outputs": 0,
+        "error": "kaggle push failed: /usr/bin/python3: No module named kaggle"
+      }
+    ],
+    "outputs": [],
+    "fallbacks": [
+      {
+        "id": "imgf1",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "imgf2",
+        "modality": "image",
+        "kind": "timeline",
+        "fallback": "pollinations keyless AI"
+      },
+      {
+        "id": "sfxf3",
+        "modality": "sfx",
+        "kind": "audio.sfx.0",
+        "fallback": "sfx:boom"
+      },
+      {
+        "id": "sfxf4",
+        "modality": "sfx",
+        "kind": "audio.sfx.1",
+        "fallback": "sfx:whoosh"
+      },
+      {
+        "id": "sfxf5",
+        "modality": "sfx",
+        "kind": "audio.sfx.2",
+        "fallback": "sfx:glitch"
+      },
+      {
+        "id": "bgmf6",
+        "modality": "bgm",
+        "kind": "audio.bgm.0",
+        "fallback": "bgm:dark"
+      }
+    ],
+    "degraded": true,
+    "parallel": 2,
+    "seconds": 205
+  },
+  "words": [
+    {
+      "word": "RenderKit",
+      "start": 0.6,
+      "end": 1.181,
+      "score": 0.805,
+      "emphasis": false
+    },
+    {
+      "word": "nine",
+      "start": 1.201,
+      "end": 1.482,
+      "score": 0.855,
+      "emphasis": false
+    },
+    {
+      "word": "just",
+      "start": 1.823,
+      "end": 2.043,
+      "score": 0.75,
+      "emphasis": false
+    },
+    {
+      "word": "turned",
+      "start": 2.103,
+      "end": 2.384,
+      "score": 0.856,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 2.424,
+      "end": 2.745,
+      "score": 0.783,
+      "emphasis": false
+    },
+    {
+      "word": "prompt",
+      "start": 2.785,
+      "end": 3.106,
+      "score": 0.729,
+      "emphasis": false
+    },
+    {
+      "word": "into",
+      "start": 3.166,
+      "end": 3.326,
+      "score": 0.982,
+      "emphasis": false
+    },
+    {
+      "word": "a",
+      "start": 3.366,
+      "end": 3.426,
+      "score": 0.333,
+      "emphasis": false
+    },
+    {
+      "word": "real",
+      "start": 3.547,
+      "end": 3.847,
+      "score": 0.925,
+      "emphasis": true
+    },
+    {
+      "word": "G",
+      "start": 3.928,
+      "end": 4.128,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "P",
+      "start": 4.188,
+      "end": 4.369,
+      "score": 0.967,
+      "emphasis": false
+    },
+    {
+      "word": "U",
+      "start": 4.489,
+      "end": 4.529,
+      "score": 0.33,
+      "emphasis": false
+    },
+    {
+      "word": "render.",
+      "start": 4.589,
+      "end": 4.89,
+      "score": 0.885,
+      "emphasis": false
+    },
+    {
+      "word": "Images,",
+      "start": 5.672,
+      "end": 6.113,
+      "score": 0.89,
+      "emphasis": false
+    },
+    {
+      "word": "sound",
+      "start": 6.473,
+      "end": 6.734,
+      "score": 0.823,
+      "emphasis": false
+    },
+    {
+      "word": "effects,",
+      "start": 6.774,
+      "end": 7.115,
+      "score": 0.899,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 7.215,
+      "end": 7.295,
+      "score": 0.777,
+      "emphasis": false
+    },
+    {
+      "word": "music,",
+      "start": 7.355,
+      "end": 7.736,
+      "score": 0.898,
+      "emphasis": false
+    },
+    {
+      "word": "generated",
+      "start": 8.137,
+      "end": 8.618,
+      "score": 0.884,
+      "emphasis": false
+    },
+    {
+      "word": "on",
+      "start": 8.739,
+      "end": 8.799,
+      "score": 0.999,
+      "emphasis": false
+    },
+    {
+      "word": "twin",
+      "start": 8.899,
+      "end": 9.18,
+      "score": 0.712,
+      "emphasis": false
+    },
+    {
+      "word": "T",
+      "start": 9.26,
+      "end": 9.46,
+      "score": 0.998,
+      "emphasis": false
+    },
+    {
+      "word": "four",
+      "start": 9.54,
+      "end": 9.741,
+      "score": 0.73,
+      "emphasis": false
+    },
+    {
+      "word": "GPUs,",
+      "start": 9.781,
+      "end": 10.402,
+      "score": 0.846,
+      "emphasis": false
+    },
+    {
+      "word": "at",
+      "start": 10.663,
+      "end": 10.723,
+      "score": 0.845,
+      "emphasis": false
+    },
+    {
+      "word": "full",
+      "start": 10.803,
+      "end": 11.044,
+      "score": 0.864,
+      "emphasis": false
+    },
+    {
+      "word": "speed.",
+      "start": 11.104,
+      "end": 11.585,
+      "score": 0.87,
+      "emphasis": false
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 27,
+    "captionCount": 3,
+    "voEnd": 11.585,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__tlAudioExtracted": true,
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 304991,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T06:06:52.585Z",
+  "runId": 48939233551,
+  "release": {
+    "tag": "rk-rk-cf-kaggle-e2e-1",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-1",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1-poster.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-1.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/rk-cf-kaggle-e2e-1-poster.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-1.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 16,
+      "expectedSeconds": 16,
+      "durationDrift": 0,
+      "sizeBytes": 6443750,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 480,
+      "expectedFrames": 480,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 16,
+      "audioDuration": 16,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 3.8,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 1,
+      "sampledFrames": 480,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.50396,
+      "audioClipped": 0,
+      "audioLufsI": -14.8,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 361,
+  "durationSec": 16,
+  "realtimeX": 0.04
+}
