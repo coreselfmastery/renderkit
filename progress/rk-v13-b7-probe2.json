@@ -1,13 +1,10 @@
 {
   "id": "rk-v13-b7-probe2",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T11:57:05.686Z",
-  "note": "timeline job",
-  "durationSeconds": 8,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-12T11:57:06.958Z",
+  "note": "sfx synth failed (dark): Error: spawnSync ffmpeg ENOENT",
+  "seconds": 1,
   "runId": "48971317444",
   "claimedAt": "2026-12-12T11:56:47.536Z"
 }
