@@ -332,8 +332,9 @@ const VIRTUAL_RUNTIME = String.raw`
  *   TIME & CHAOS      rk.time · rk.frame() · rk.rand · rk.noise2d · rk.spring ·
  *                     rk.seq · rk.keyframes · rk.timeMap · rk.ease.* · rk.useCurrentFrame
  *   AUDIO-REACTIVE    rk.energy(t) rk.bass(t) rk.mid(t) rk.high(t) rk.beat(t)
- *                     rk.beatPulse(t) rk.spectrum(t[, band]) rk.bpm rk.beats
- *                     rk.downbeats rk.silences rk.silenceAt(t) (renderkit.audio bridge)
+ *                     rk.beatPulse(t) rk.spectrum(t[, band]) rk.centroid(t)
+ *                     rk.bpm rk.beats rk.downbeats rk.silences rk.silenceAt(t)
+ *                     (renderkit.audio bridge)
  *   CAMERA RIG        rk.camera.shake(t,o) handheld(t,seed) zoomPunch(t,at,o)
  *                     panTo(t,from,to,s,e) letterbox(t,from,to)
  *   SHADERS           rk.shader(frag, opts) — one-line WebGL2 GLSL background/
@@ -537,6 +538,7 @@ const RK_HELPERS = String.raw`
     high: function (t) { return callA('high', t); },
     beat: function (t) { return callA('beat', t); },
     beatPulse: function (t) { return callA('beatPulse', t); },
+    centroid: function (t) { return callA('centroid', t); }, // v13 (C11): spectral centroid 0..1 (250 Hz..8 kHz)
     spectrum: function (t, band) {
       var a = A();
       if (!a || typeof a.spectrum !== 'function') return band == null ? null : 0;
@@ -1571,7 +1573,7 @@ function bootstrapScript(job, extra) {
   // the array and every lookup returned 0.)
   let audioInit = '';
   if (audio && audio.frames) {
-    const seriesFields = ['energy', 'bass', 'mid', 'high', 'beat', 'beatPulse'];
+    const seriesFields = ['energy', 'bass', 'mid', 'high', 'beat', 'beatPulse', 'centroid']; // v13 (C11): centroid joins the bridge
     const present = seriesFields.filter((f) => Array.isArray(audio[f]) && audio[f].length);
     const lookup = (field) =>
       'function(t){var f=Math.max(0,Math.round((t)*this.fps));' +
@@ -1607,6 +1609,9 @@ function bootstrapScript(job, extra) {
     }
     if (Array.isArray(audio.speechSegments) && audio.speechSegments.length) {
       parts.push('speechSegments:' + JSON.stringify(audio.speechSegments));
+    }
+    if (audio.summary && typeof audio.summary === 'object') {
+      parts.push('summary:' + JSON.stringify(audio.summary)); // v13 (C11): loudness/silence/onset/centroid summary for agents
     }
     audioInit = 'window.renderkit.audio={' + parts.join(',') + '};' +
       (audio.spectrum ? 'window.renderkit.audio.__spec=' + JSON.stringify(audio.spectrum.map((row) => roundArr(row, 2))) + ';' : '') + ';';

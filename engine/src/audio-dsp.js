@@ -260,6 +260,29 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
     }
   }
 
+  // ---- v13 (C11): spectral centroid per frame — the timbre axis agents never
+  // saw. Weighted mean of the 16 log-spaced band centers (Hz), normalized to
+  // 0..1 (250 Hz..8 kHz band). Falls back to a bass/mid/high proxy when the
+  // decimated spectrum is off (long jobs).
+  const centroid = new Array(totalFrames).fill(0);
+  {
+    const bandHz = [];
+    for (let b = 0; b < 16; b++) bandHz.push(250 * Math.pow(8000 / 250, b / 15)); // log-spaced 250 Hz .. 8 kHz
+    for (let f = 0; f < totalFrames; f++) {
+      if (spectrum && specStride === 1) {
+        const row = spectrum[f] || [];
+        let num = 0, den = 0;
+        for (let b = 0; b < 16; b++) { num += bandHz[b] * row[b]; den += row[b]; }
+        centroid[f] = den > 0.001 ? Math.min(1.2, Math.max(0, Math.log(num / den / 250) / Math.log(8000 / 250))) : 0;
+      } else {
+        centroid[f] = Math.min(1.2, (mid[f] * 0.45 + high[f] * 0.75 + 0.2) / 1.2);
+      }
+    }
+  }
+  let centroidMean = 0;
+  for (let f = 0; f < totalFrames; f++) centroidMean += centroid[f];
+  centroidMean = totalFrames ? Number((centroidMean / totalFrames).toFixed(3)) : 0;
+
   // ---- beat detection: onset flux vs local mean + refractory --------------
   // v11 (M42): flux is computed on the BASS band only (kick-drum energy).
   // v10 used energy+bass, so VO plosives counted as beats and beat-synced
@@ -332,9 +355,37 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   }
 
   const beatsCount = beat.reduce((a, b) => a + b, 0);
+  // ---- v13 (C11): agent-facing audio analysis summary -------------------
+  // loudness: mean RMS energy -> an integrated-LUFS estimate (no K-weighting:
+  // calibrated within ~1 LU of ffmpeg's loudnorm read on the synth beds — the
+  // authoritative number stays qa.checks.audioLufsI, this is the zero-cost one).
+  let energySum = 0, energySq = 0, peakE = 0;
+  for (let f = 0; f < totalFrames; f++) {
+    energySum += energy[f];
+    energySq += energy[f] * energy[f];
+    if (energy[f] > peakE) peakE = energy[f];
+  }
+  const meanRms = totalFrames ? energySum / totalFrames : 0;
+  const rmsDb = meanRms > 0 ? 20 * Math.log10(meanRms) : -90; // dBFS-ish (pre-master)
+  // ITU-R BS.1770 without K-weighting: L = -0.691 + 20*log10(meanRMS). The
+  // authoritative measurement remains qa.checks.audioLufsI (ffmpeg loudnorm).
+  const loudnessLufs = meanRms > 0 ? Number((rmsDb - 0.691).toFixed(1)) : -99;
+  let silenceSec = 0;
+  for (const s of silences) silenceSec += Math.max(0, (s.end || 0) - (s.start || 0));
+  const summary = {
+    onsets: beatsCount,
+    bpm,
+    silences: silences.length,
+    silenceSec: Number(silenceSec.toFixed(2)),
+    loudnessLufs: loudnessLufs > -90 ? loudnessLufs : null,
+    peakDbfs: peakE > 0 ? Number((20 * Math.log10(peakE)).toFixed(1)) : null,
+    centroidMean,
+    voicedSec: Number(Math.max(0, (totalFrames / fps) - silenceSec).toFixed(2))
+  };
   log('audioDSP: bridge armed — ' + totalFrames + ' frames · ' + beatsCount + ' beat(s) · ' +
     (bpm ? bpm + ' bpm · ' + downbeats.length + ' downbeat(s) · ' : '') +
-    silences.length + ' silence(s)' + (spectrum ? ' · 16-band spectrum' : ''));
+    silences.length + ' silence(s) · ~' + (loudnessLufs > -90 ? loudnessLufs + ' LUFS (est) · ' : '') +
+    'centroid ' + centroidMean + (spectrum ? ' · 16-band spectrum' : ''));
 
   const sp = job && job.__speech;
   const speechSegments = (sp && Array.isArray(sp.speechSegments) && sp.speechSegments.length)
@@ -346,6 +397,8 @@ async function computeAudioDSP({ job, dur, fps, jobDir, log }) {
   return {
     fps, frames: totalFrames,
     energy, bass, mid, high, beat, beatPulse,
+    centroid, // v13 (C11): spectral centroid 0..1 per frame (250 Hz..8 kHz log scale)
+    summary, // v13 (C11): loudness/silence/onsets/centroid — agent-facing
     spectrum: spectrum || null,
     spectrumStride: specStride, // v11 (M28): video frames per spectrum row (1 = per-frame)
     beats, downbeats, bpm,

@@ -1,0 +1,564 @@
+{
+  "v": 1,
+  "note": "rolling 50 fingerprints — consumed by engine/src/score.js novelty gate (D5 anti-sameness); appended by publish.js after every render",
+  "recent": [
+    {
+      "id": "rk-v128-cache-hit",
+      "at": "2026-12-12T08:40:02.850Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 2,
+        "text": 2
+      },
+      "palette": "#0a0d14",
+      "duration": 8,
+      "fingerprint": "p:#0a0d14|t:|m:|x:|r:|s:|d:image,image,text,text|k:|e:"
+    },
+    {
+      "id": "rk-v128-speed-live",
+      "at": "2026-12-12T08:36:38.779Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 2,
+        "text": 2
+      },
+      "palette": "#0a0d14",
+      "duration": 8,
+      "fingerprint": "p:#0a0d14|t:|m:|x:|r:|s:|d:image,image,text,text|k:|e:"
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-4",
+      "at": "2026-12-12T08:21:07.002Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 3,
+        "text": 3
+      },
+      "palette": null,
+      "duration": 16,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:image,image,image,text,text,text|k:hormozi,popWords,glitchText|e:"
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-3",
+      "at": "2026-12-12T07:49:20.876Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 3,
+        "text": 3
+      },
+      "palette": null,
+      "duration": 16,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:image,image,image,text,text,text|k:hormozi,popWords,glitchText|e:"
+    },
+    {
+      "id": "rk-v127-tour-v2b",
+      "at": "2026-12-12T07:27:56.668Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "bgm": 1,
+        "audio": 9,
+        "text": 19,
+        "counter": 2,
+        "sticker": 1,
+        "shape": 10
+      },
+      "palette": "linear-gradient(160deg,#05060a 0%,#0a0f1c 45%,#0d1428 100%)",
+      "duration": 60,
+      "fingerprint": "p:linear-gradient(160deg,#|t:|m:|x:|r:|s:|d:bgm,audio,audio,audio,audio,audio,audio,audio,audio,audio,text,text,text,text,text,text,counter,text,text,text,text,counter,text,text,text,text,text,text,text,text,sticker,text,shape,shape,shape,shape|k:charSlide,popWords,focus,typewriter,fade,hormozi|e:"
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-2",
+      "at": "2026-12-12T06:56:50.223Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 3,
+        "text": 3
+      },
+      "palette": null,
+      "duration": 16,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:image,image,image,text,text,text|k:hormozi,popWords,glitchText|e:"
+    },
+    {
+      "id": "rk-v127-tour",
+      "at": "2026-12-12T06:40:23.823Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "bg": 1,
+        "bgm": 1,
+        "audio": 9,
+        "text": 19,
+        "counter": 2,
+        "sticker": 1,
+        "shape": 16
+      },
+      "palette": "#05060a",
+      "duration": 60,
+      "fingerprint": "p:#05060a|t:|m:|x:|r:|s:|d:bg,bgm,audio,audio,audio,audio,audio,audio,audio,audio,audio,text,text,text,text,text,text,counter,text,text,text,text,counter,text,text,text,text,text,text,text,text,sticker,text,shape,shape,shape,sh|k:charSlide,popWords,focus,typewriter,fade,hormozi|e:"
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-1",
+      "at": "2026-12-12T06:06:52.585Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 3,
+        "text": 3
+      },
+      "palette": null,
+      "duration": 16,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:image,image,image,text,text,text|k:hormozi,popWords,glitchText|e:"
+    },
+    {
+      "id": "rk-e2e-v126-reel2",
+      "at": "2026-12-12T04:48:14.507Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "text": 6,
+        "counter": 1,
+        "sticker": 2,
+        "bgm": 1,
+        "audio": 6
+      },
+      "palette": null,
+      "duration": 180,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:text,text,counter,text,sticker,text,text,text,sticker,bgm,audio,audio,audio,audio,audio,audio|k:popWords,hormozi,karaoke,shake,focus,bounce|e:popIn"
+    },
+    {
+      "id": "rk-e2e-v126-reel",
+      "at": "2026-12-12T04:35:08.441Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "text": 6,
+        "counter": 1,
+        "sticker": 2,
+        "bgm": 1,
+        "audio": 6
+      },
+      "palette": null,
+      "duration": 180,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:text,text,counter,text,sticker,text,text,text,sticker,bgm,audio,audio,audio,audio,audio,audio|k:popWords,hormozi,karaoke,shake,focus,bounce|e:popIn"
+    },
+    {
+      "id": "rk-bench-100min-v3",
+      "at": "2026-12-12T04:27:45.223Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 6000,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "five-dollars-a-day",
+      "at": "2026-12-12T03:29:34.190Z",
+      "look": {
+        "palette": "moneymoon",
+        "type": "broadcast",
+        "motion": "punchy",
+        "texture": "cinema",
+        "rhythm": "reel",
+        "sound": "hype"
+      },
+      "recipe": null,
+      "devices": {
+        "text": 23,
+        "counter": 2,
+        "sticker": 1,
+        "bgm": 1,
+        "audio": 10
+      },
+      "palette": "moneymoon",
+      "duration": 60,
+      "fingerprint": "p:moneymoon|t:broadcast|m:punchy|x:cinema|r:reel|s:hype|d:text,text,counter,text,text,text,text,counter,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,sticker,bgm,audio,audio,audio,audio,audio,audio,audio,audio,audio,aud|k:popWords,hormozi,focus,shake,bounce|e:popIn"
+    },
+    {
+      "id": "rk-bench-100min-v2",
+      "at": "2026-12-11T21:25:42.778Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 6000,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-bench-100min",
+      "at": "2026-12-11T18:47:07.293Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 6000,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v124-smoke-chunked",
+      "at": "2026-12-11T18:05:23.419Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 240,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v12-finance-reel-30s",
+      "at": "2026-12-11T16:38:36.091Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 30,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v10-1min-masterpiece",
+      "at": "2026-12-11T15:30:33.037Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 19.2,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-mxj4yms6-rkan",
+      "at": "2026-12-11T15:28:39.371Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 30,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v11-finance-reel-30s",
+      "at": "2026-12-11T15:07:02.192Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 30,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-doc-goldwindow",
+      "at": "2026-12-11T14:26:07.013Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 582,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v10-verify-farm",
+      "at": "2026-12-11T13:39:13.911Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 16.9,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r06-cash-erodes",
+      "at": "2026-12-11T13:23:24.696Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 36,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r03-bretton-60s",
+      "at": "2026-12-11T13:22:37.517Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 45,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r03-bretton-60s-05",
+      "at": "2026-12-11T13:22:22.381Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 45,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r02-100x-chart-03",
+      "at": "2026-12-11T13:22:15.908Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 38,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r01-backed-by-nothing",
+      "at": "2026-12-11T13:22:10.825Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 42,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r06-cash-erodes-04",
+      "at": "2026-12-11T13:21:36.752Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 36,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r04-camp-david",
+      "at": "2026-12-11T13:21:25.602Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 44,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r04-camp-david-04",
+      "at": "2026-12-11T13:21:09.868Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 44,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-infographic-01-03",
+      "at": "2026-12-11T13:17:31.355Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-car-01",
+      "at": "2026-12-11T13:16:41.781Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-story-01-02",
+      "at": "2026-12-11T13:16:35.073Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-summary-01",
+      "at": "2026-12-11T13:16:34.492Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-logo-01",
+      "at": "2026-12-11T13:16:22.985Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-quotes-01-02",
+      "at": "2026-12-11T13:16:16.635Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 1.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-v101-showcase-1min",
+      "at": "2026-12-11T13:07:53.651Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 72.6,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r03-bretton-60s-04",
+      "at": "2026-12-11T12:52:23.239Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 45,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-car-01-04",
+      "at": "2026-12-11T12:49:13.015Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-community-01-02",
+      "at": "2026-12-11T12:48:57.967Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-xpost-01-02",
+      "at": "2026-12-11T12:48:52.049Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-infographic-01-02",
+      "at": "2026-12-11T12:48:44.840Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 0.5,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r08-what-backs-it-05",
+      "at": "2026-12-11T12:04:03.027Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 40,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r01-backed-by-nothing-04",
+      "at": "2026-12-11T11:58:19.691Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 42,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r05-volcker-04",
+      "at": "2026-12-11T11:57:00.549Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 45,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r02-100x-chart-04",
+      "at": "2026-12-11T11:54:39.319Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 38,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r08-what-backs-it-04",
+      "at": "2026-12-11T11:54:38.218Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 40,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r07-temporarily-04",
+      "at": "2026-12-11T11:53:52.794Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 34,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r07-temporarily-03",
+      "at": "2026-12-11T11:48:36.132Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 34,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r04-camp-david-03",
+      "at": "2026-12-11T11:37:32.830Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 44,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "gw-r04-camp-david-02",
+      "at": "2026-12-11T11:37:10.689Z",
+      "look": null,
+      "recipe": null,
+      "devices": {},
+      "palette": null,
+      "duration": 44,
+      "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    }
+  ]
+}
