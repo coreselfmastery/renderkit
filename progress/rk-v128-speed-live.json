@@ -1,11 +1,54 @@
 {
   "id": "rk-v128-speed-live",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T08:36:34.766Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T08:36:41.473Z",
   "note": "publishing public release",
   "etaSec": 30,
   "seconds": 980,
   "runId": "48951521038",
-  "claimedAt": "2026-12-12T08:18:48.566Z"
+  "claimedAt": "2026-12-12T08:18:48.566Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-speed-live",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 8,
+      "expectedSeconds": 8,
+      "durationDrift": 0,
+      "sizeBytes": 15016296,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 240,
+      "expectedFrames": 240,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 8,
+      "audioDuration": 8,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.7,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 240,
+      "distinctiveness": 0.813,
+      "audioPeakDb": -1.576277,
+      "audioClipped": 0,
+      "audioLufsI": -15.2,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 1070,
+  "realtimeX": 0.01,
+  "phaseSec": 981.2
 }
