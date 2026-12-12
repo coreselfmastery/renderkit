@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T12:00:49.524Z",
-  "count": 199,
+  "generatedAt": "2026-12-12T12:05:50.328Z",
+  "count": 200,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -233,6 +233,27 @@
           "name": "rk3d-lattice.mp4",
           "size": 52003841,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-v13-b7-probe4",
+      "name": "renderkit · rk-v13-b7-probe4",
+      "published_at": "2026-12-12T12:05:30Z",
+      "created_at": "2026-12-12T12:05:18Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v13-b7-probe4",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 16469,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-v13-b7-probe4.mp4",
+          "size": 254977,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4"
         }
       ]
     },
