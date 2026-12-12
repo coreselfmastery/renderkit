@@ -1,14 +1,14 @@
 {
   "id": "rk3d-particles",
   "stage": "capture",
-  "percent": 39,
-  "updatedAt": "2026-12-12T09:28:46.747Z",
-  "framesDone": 615,
+  "percent": 47,
+  "updatedAt": "2026-12-12T09:29:11.925Z",
+  "framesDone": 822,
   "framesTotal": 1800,
-  "minutesRendered": 20.5,
-  "progressFraction": 0.342,
-  "etaSec": 121,
-  "seconds": 78,
+  "minutesRendered": 27.4,
+  "progressFraction": 0.457,
+  "etaSec": 116,
+  "seconds": 103,
   "runId": "48957619123",
   "claimedAt": "2026-12-12T09:26:03.474Z"
 }
