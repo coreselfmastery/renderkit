@@ -1,0 +1,33 @@
+{
+  "id": "rk-warm-test-4",
+  "generatedAt": "2026-12-12T05:44:13.298Z",
+  "durationSeconds": 6,
+  "aspect": "16:9",
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "times": [
+    1,
+    3,
+    5
+  ],
+  "frames": [
+    {
+      "t": 1,
+      "file": "f-1s.jpg",
+      "bytes": 43531
+    },
+    {
+      "t": 3,
+      "file": "f-3s.jpg",
+      "bytes": 43439
+    },
+    {
+      "t": 5,
+      "file": "f-5s.jpg",
+      "bytes": 43015
+    }
+  ],
+  "errors": []
+}
