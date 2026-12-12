@@ -3,8 +3,11 @@
  *
  * Deploy: wrangler deploy   (or via the CF API — see scripts/deploy-relay.py)
  *   secrets: RK_TOKEN  (a GitHub PAT with contents:write on this repo)
- *            RELAY_KEY (optional — required from browsers/anonymous submitters;
- *                       agents with no key go through the abuse-limited tier)
+ *            RELAY_KEY (optional — the keyed tier. v12.6: a MISSING key is
+ *                       the anonymous tier (rate-limited, no farm) — the
+ *                       tokenless golden path NEVER breaks when RELAY_KEY is
+ *                       configured; only a key that is PRESENT and WRONG is a
+ *                       401. Key holders get the full tier incl. farm jobs)
  *   vars:    OWNER, REPO, BRANCH
  *   KV:      RATE_LIMIT namespace (optional but recommended — the durable
  *            per-IP counter; without it the limit degrades to per-isolate)
@@ -65,7 +68,7 @@ export default {
 
     if (request.method === 'GET' && url.pathname === '/v1/limits') {
       return Response.json({
-        submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'relay-key OR anonymous tier' : 'anonymous tier only (no RELAY_KEY configured)' },
+        submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'keyed tier (x-relay-key: farm + full limits) OR anonymous tier (rate-limited, no farm)' : 'anonymous tier only (no RELAY_KEY configured)' },
         anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
         jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
         preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? 'warm-host (frames returned inline)' : 'actions+pages', auth: 'none' },
@@ -224,6 +227,7 @@ export default {
         state: d.stage === 'done' ? 'done' : d.stage === 'failed' ? 'failed' : 'running',
         stage: d.stage || 'queued', percent: d.percent || 0,
         framesDone: d.framesDone, etaSec: d.etaSec, note: d.note, download: d.download,
+        renderSec: d.renderSec != null ? d.renderSec : d.seconds, // v12.6: wall-clock render time when the farm reports it
         result: '/v1/jobs/' + id + '/result', events: '/v1/jobs/' + id + '/events'
       }), { headers: Object.assign({ 'Cache-Control': 'public, max-age=5' }, cors) });
     }
@@ -245,8 +249,15 @@ export default {
       if (JSON.stringify(body).length > BODY_CAP) {
         return Response.json({ error: 'body too large (>1.5MB)' }, { status: 413, headers: cors });
       }
-      const anon = !env.RELAY_KEY || String(body.key || request.headers.get('x-relay-key') || '') !== env.RELAY_KEY;
-      if (env.RELAY_KEY && anon) {
+      // v12.6: three tiers, no lockout —
+      //   key matches (or no RELAY_KEY configured)  -> full tier
+      //   no key provided                           -> anonymous tier (rate
+      //       limited, farm blocked) — the tokenless golden path stays open
+      //   key provided but WRONG                    -> 401 (they tried auth)
+      const givenKey = String(body.key || request.headers.get('x-relay-key') || '');
+      const keyed = !!env.RELAY_KEY && givenKey === env.RELAY_KEY;
+      const anon = !keyed;
+      if (env.RELAY_KEY && givenKey && !keyed) {
         return Response.json({ error: 'bad relay key' }, { status: 401, headers: cors });
       }
       // 2) job must look like a renderkit job — ONLY queue/*.json writes allowed

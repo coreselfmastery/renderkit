@@ -38,7 +38,9 @@ const PICK = {
     id: m.id, status: m.status, renderedAt: m.renderedAt, runId: m.runId,
     release: m.release ? { url: m.release.url, downloads: m.release.downloads } : undefined,
     artifact: m.artifact ? { sizeBytes: m.artifact.sizeBytes } : undefined,
-    downloads: m.downloads
+    downloads: m.downloads,
+    // v12.6: videos count time — duration + wall-clock + realtime factor
+    duration: m.duration, renderSec: m.renderSec, realtimeX: m.realtimeX
   }),
   failed: (m) => ({ id: m.id, attempts: m.attempts, runId: m.runId, failedAt: m.failedAt }),
   progress: (m) => m // progress files are small — keep everything the live table uses

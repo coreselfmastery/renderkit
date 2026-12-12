@@ -48,9 +48,13 @@ No PAT? Steps 3-4 work tokenless via the relay. Python mirror: `rk.py`
 4. **GITHUB_TOKEN pushes never trigger workflows** — any automation that
    commits and needs a follow-up run must dispatch explicitly
    (see gallery-index.yml / preview.yml for the pattern).
-5. **20 runners always**: auto-chunk >=120s jobs (~60s/chunk, cap 20).
-   Long-form speech is slice-aware — do NOT reintroduce full-script TTS
-   per chunk worker (it was the 8x-realtime killer).
+5. **20 runners always**: v12.6 plan.js fans EVERY >=120s job out to the
+   full 20-runner farm (a 3-min reel = 20 x 9s chunks); `engine.chunked:1`
+   opts out, explicit `engine.chunked:2..20` pins the width. Long-form speech
+   is slice-aware — do NOT reintroduce full-script TTS per chunk worker (it
+   was the 8x-realtime killer). Relay key tier (v12.6): missing key =
+   anonymous tier, WRONG key = 401, matching key = farm access — the
+   tokenless path never breaks.
 6. **safeFetch() for every user-supplied URL** (htmlUrl, --job <url>,
    assets, webhooks, LUTs, stock search). Plain `fetch()` on user data is
    an SSRF regression.

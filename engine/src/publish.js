@@ -390,7 +390,17 @@ async function publishJob({ job, outDir, result, log, qa }) {
   } catch (e) { log('publish: WARNING mirror pass failed: ' + e.message.slice(0, 160)); }
 
   // done/<id>.json (html stripped, downloads populated — v3 bugfix)
-  const done = slimDone(job, {
+  // v12.6: videos COUNT TIME — wall-clock renderSec + realtimeX (video
+  // seconds rendered per wall second) land in done/ AND progress/ so the
+  // Jobs tab, Gallery and `rk watch` can all show them.
+  const renderSec = Number(result && result.seconds) || 0;
+  const durationSec = Number(result && result.durationSec) || 0;
+  const timing = renderSec > 0 ? {
+    renderSec,
+    durationSec: durationSec || undefined,
+    realtimeX: durationSec > 0 ? Number((durationSec / renderSec).toFixed(2)) : undefined
+  } : {};
+  const done = slimDone(job, Object.assign({
     status: 'rendered',
     renderedAt: new Date().toISOString(),
     runId: runId ? Number(runId) : undefined,
@@ -398,7 +408,7 @@ async function publishJob({ job, outDir, result, log, qa }) {
     downloads: release.downloads,
     mirrors: mirrors.length ? mirrors : undefined,
     qa: qa || undefined
-  });
+  }, timing));
   const q = await getContents(token, repo, 'queue/' + job.id + '.json');
   // v5.1: done/<id>.json may already exist (re-render of the same id) — fetch
   // its sha so the contents PUT updates instead of 422ing.
@@ -416,7 +426,9 @@ async function publishJob({ job, outDir, result, log, qa }) {
     downloads: release.downloads,
     releaseUrl: release.releaseUrl,
     mirrors: mirrors.length ? mirrors.map((m) => m.url) : undefined,
-    qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined
+    qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined,
+    renderSec: timing.renderSec, // v12.6: wall-clock + realtime factor
+    realtimeX: timing.realtimeX
   });
   await withRetry(() => putContents(token, repo, 'progress/' + job.id + '.json', finalState, 'renderkit: progress done ' + job.id, pp && pp.sha), 'progress done ' + job.id, log);
 

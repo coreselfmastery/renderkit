@@ -92,13 +92,23 @@
             <select id="fFormat"><option value="mp4">MP4 (H.264+AAC)</option><option value="webm">WebM (VP9)</option><option value="gif">GIF (loop)</option><option value="mov">MOV (ProRes 4444 alpha)</option></select></div>
         </div>
         <div class="row">
-          <div class="field"><label>Duration — minutes</label><input id="fDurMin" type="number" min="0" max="60" step="1" value="0" style="width:86px"></div>
-          <div class="field"><label>Seconds</label><input id="fDurSec" type="number" min="0" max="59.9" step="0.1" value="6" style="width:86px"></div>
-          <div class="field"><label>…or raw</label><input id="fDurRaw" class="mono" placeholder="90 / 1:30 / 1m30s / 2m" style="width:150px" title="Type any duration spelling; the min/sec fields sync"></div>
-          <div class="field" id="fDurEchoWrap"><label>Total</label><span id="fDurEcho" class="mono" style="padding:8px 0">6s</span></div>
+          <div class="field"><label>Duration — minutes</label><input id="fDurMin" type="number" min="0" max="60" step="1" value="1" style="width:86px"></div>
+          <div class="field"><label>Seconds</label><input id="fDurSec" type="number" min="0" max="59.9" step="0.1" value="0" style="width:86px"></div>
+          <div class="field"><label>…or raw</label><input id="fDurRaw" class="mono" placeholder="60 / 1:00 / 1m / 90s" style="width:150px" title="Type any duration spelling; the min/sec fields sync"></div>
+          <div class="field" id="fDurEchoWrap"><label>Total</label><span id="fDurEcho" class="mono" style="padding:8px 0">60s</span></div>
+          <div class="field"><label>Reel length</label>
+            <span>
+              <button class="btn small" data-dur="15">15s</button>
+              <button class="btn small" data-dur="30">30s</button>
+              <button class="btn small primary" data-dur="60">60s</button>
+              <button class="btn small" data-dur="90">90s</button>
+              <button class="btn small" data-dur="180">3m</button>
+              <button class="btn small" data-dur="300">5m</button>
+            </span></div>
           <div class="field"><label>Parallel workers <span style="text-transform:none">(all cores)</span></label>
             <select id="fWorkers"><option value="">auto (cores×RAM)</option><option>1</option><option>2</option><option>4</option><option>6</option><option>8</option></select></div>
         </div>
+        <p class="hint" style="margin:2px 0 10px">Default <b>60s</b> — reel length. 30–90s reels are plenty; anything ≥ 2:00 auto-fans-out to the <b>full 20-runner farm</b>. Long-form still works up to 4 h — but you do <b>not</b> need 100-minute renders; that size is a benchmark, not a reel.</p>
         <div class="row">
           <div class="field"><label>Presets</label>
             <span>
@@ -386,10 +396,11 @@
         <h2>Submit</h2>
         <div class="row">
           <button class="btn" id="btnPreview">Validate &amp; preview JSON</button>
+          <button class="btn" id="btnCloudFrames" title="Tokenless: 3-12 real frames rendered by the farm in ~90s via the relay">☁ cloud frames (~90s)</button>
           <button class="btn primary" id="btnSubmit">▶ Render</button>
           <button class="btn" id="btnBatch">Batch…</button>
         </div>
-        <p class="hint" id="submitHint">Submits to <span class="mono" id="hintRepo"></span> (queue/), dispatches the render workflow, then tracks the run — <b>the preset key does it all automatically</b>. Rendered videos auto-publish as public releases and appear in the <a href="gallery.html" target="_blank" rel="noopener">Gallery</a>.</p>
+        <p class="hint" id="submitHint">Submits through the <b>zero-token relay</b> first (no key, no PAT — keyless tier), then your Settings token, then the manual keyless flow — target repo: <span class="mono" id="hintRepo"></span>. Rendered videos auto-publish as public releases and appear in the <a href="gallery.html" target="_blank" rel="noopener">Gallery</a>.</p>
         <ul class="steps" id="stepsList">
           <li><span class="st">commit</span><span id="stCommit">—</span></li>
           <li><span class="st">dispatch</span><span id="stDispatch">—</span></li>
@@ -689,7 +700,7 @@
     <div class="col">
       <div class="card">
         <h2>Done <span class="tagv3">public downloads — no token</span></h2>
-        <table id="doneTable"><thead><tr><th>id</th><th>rendered</th><th>size</th><th>download</th></tr></thead><tbody></tbody></table>
+        <table id="doneTable"><thead><tr><th>id</th><th>rendered</th><th>duration</th><th>render time</th><th>size</th><th>download</th></tr></thead><tbody></tbody></table>
         <p class="hint">Every finished video is published as a GitHub Release asset — a permanent CDN URL anyone (or any agent) can fetch: <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/releases/download/rk-&lt;id&gt;/&lt;id&gt;.mp4</code></p>
       </div>
       <div class="card">
@@ -752,6 +763,18 @@
           <button class="btn danger" id="btnWipe">Wipe local data</button>
         </div>
         <p class="hint">The token is stored in this browser's <code>localStorage</code> only and is sent exclusively to <code>api.github.com</code>. With <b>no token</b> the GUI runs keyless: public-repo reads via unauthenticated API, keyless submit via web links. Required scopes — classic PAT: <code>repo</code> + <code>workflow</code>; fine-grained PAT: <b>Contents: Read&amp;Write</b>, <b>Actions: Read&amp;Write</b>, <b>Metadata: Read</b>.</p>
+      </div>
+      <div class="card">
+        <h2>RenderKit relay <span style="font-weight:400;color:var(--muted);font-size:12.5px">(the zero-token Cloudflare tier)</span></h2>
+        <div class="row">
+          <div class="field"><label>Relay URL</label><input id="sRelayUrl" style="width:300px" class="mono"></div>
+          <div class="field"><label>Relay key <span style="text-transform:none">(optional — keyed tier)</span></label><input id="sRelayKey" type="password" style="width:260px" placeholder="empty = anonymous tier (rate-limited, no farm)"></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnSaveRelay">Save relay settings</button>
+          <button class="btn" id="btnCheckRelay">Check live tier</button>
+        </div>
+        <p class="hint" id="relayTierInfo">Submits, cloud frames and SSE watch go through the Cloudflare Worker. <b>No key needed</b> — the anonymous tier renders 10 jobs/hour/IP (farm jobs need a key or a PAT). The key is your shared secret from the Worker's <code>RELAY_KEY</code> secret; it never leaves this browser.</p>
       </div>
     </div>
     <div class="col">

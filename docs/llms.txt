@@ -26,10 +26,19 @@ from `curl` + `node` alone.
      -H 'Content-Type: application/json' \
      -d '{"job":{ "id":"my-reel-01", "duration":30, "timeline":{...} }}'
 3. Watch it:  curl https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/my-reel-01
-4. When state=done, the response carries the release download URL.
+   (or stream it: curl -N .../v1/jobs/my-reel-01/events — SSE, zero polling)
+4. When state=done, the response carries the release download URL plus
+   renderSec (wall-clock) and realtimeX (video-seconds per wall-second).
 Rules: id = [A-Za-z0-9._-]{1,64} · body <= 1.5 MB · html <= 600 KB ·
 10 jobs/hour/IP · anonymous tier may NOT use farm:/gen: assets (GPU quota).
 Same id + same content = same job (idempotent, never re-renders).
+
+## Keyed tier (optional — farm GPU + full limits)
+Set x-relay-key (header) or body {"key": ...} to the Worker's RELAY_KEY
+secret. A MISSING key is still fine (anonymous tier above); only a WRONG
+key is a 401. Key holders may submit farm:/gen:/ai: jobs and the Kaggle
+GPU farm. Agents: RK_RELAY_KEY env var does this automatically in rk.mjs.
+Your own PAT path (below) stays exactly as it was — nothing was removed.
 
 ## CLI (optional convenience — zero dependencies; python3 rk.py mirrors it)
 node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
@@ -101,10 +110,13 @@ timing laws) that pair freely with any look.
 - Images: stock search (keyless: openverse/picsum/pollinations) or URLs
 - Voiceover: kokoro:<voice> (54+ voices, CPU, keyless) or any audio URL
 - BGM/SFX synthesized keyless: bgm:dark/tense/lofi, sfx:whoosh/riser/impact...
-- Long-form: >=120s auto-chunks to up to 20 parallel runners (~60s/chunk);
+- Long-form: >=120s auto-chunks to the FULL 20-runner farm — every job,
+    every time (a 3-min reel = 20 x 9s chunks; reels render in minutes);
+    engine.chunked:1 opts out, engine.chunked:2..20 pins the fan-out width
   speech is slice-aware (each runner speaks ONLY its window — the script is
   synthesized once fleet-wide, not 20x), and transform-free stitches copy the
   video stream (-c:v copy) — 100-minute renders land in ~15-20 min
+  (100 min is a BENCHMARK size; real reels are 30-90s)
 - Graphic stills: output.kind=graphic -> PNG/JPG release
 
 ## Before you submit

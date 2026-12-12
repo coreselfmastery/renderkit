@@ -656,9 +656,70 @@ $('#fHtml').addEventListener('input', () => debouncedRefreshPreview(900));
 $('#btnPreview').addEventListener('click', () => {
   const job = collectJob();
   const errs = validateJob(job);
-  openModal('Job JSON' + (errs.length ? ' — ' + errs.length + ' problem(s)' : ' — valid'), JSON.stringify(job, null, 2), errs);
+  openModal('Job JSON' + (errs ? ' — ' + errs.length + ' problem(s)' : ' — valid'), JSON.stringify(job, null, 2), errs);
+});
+/* v12.6: tokenless CLOUD FRAMES — the relay's /v1/preview renders 3-12 real
+ * frames on the farm (~90s, no PAT, no browser). The one integration the
+ * panel previously didn't touch — now wired. */
+$('#btnCloudFrames').addEventListener('click', async () => {
+  const relay = relayUrlEffective().replace(/\/$/, '');
+  const job = collectJob();
+  const errs = validateJob(job);
+  if (errs && errs.length) { openModal('Job JSON — fix these first', JSON.stringify(job, null, 2), errs); return; }
+  if (!relay) { toast('No relay configured — cloud frames need worker/relay.js', 'err'); return; }
+  const dur = parseDur(job.duration) || 10;
+  const at = [Math.min(2, dur * 0.25), Math.max(3, Math.round(dur / 2)), Math.max(4, dur - 1)].map((n) => Number(n.toFixed(1))).slice(0, 3);
+  const btn = $('#btnCloudFrames');
+  btn.disabled = true; btn.textContent = '☁ requesting…';
+  try {
+    const res = await fetch(relay + '/v1/preview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ job, at })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    btn.textContent = '☁ rendering… ~90s';
+    const poll = setInterval(async () => {
+      try {
+        const r = await fetch(relay + '/v1/preview/' + encodeURIComponent(job.id), { cache: 'no-store' });
+        if (!r.ok) return;
+        const st = await r.json();
+        if (st.state === 'ready') {
+          clearInterval(poll);
+          btn.disabled = false; btn.textContent = '☁ cloud frames (~90s)';
+          openModal('Cloud frames — ' + job.id,
+            st.frames.map((f) => 't=' + f.t + 's -> ' + f.url).join('\n'), null);
+          const root = $('#modalRoot');
+          const body = root.querySelector('.m-body');
+          if (body) {
+            body.innerHTML = '<p class="hint">Rendered by the farm via the zero-token relay — timestamps ' + at.join('s, ') + 's</p>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">' +
+              st.frames.map((f) => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" title="t=' + esc(f.t) + 's"><img src="' + esc(f.url) + '" style="width:100%;border-radius:8px;border:1px solid var(--border2)" loading="lazy"></a>').join('') +
+              '</div>';
+          }
+          toast('Cloud frames ready — ' + st.frames.length + ' frame(s)', 'ok');
+        }
+      } catch (e) { /* keep polling */ }
+    }, 6000);
+    setTimeout(() => { clearInterval(poll); if (btn.disabled) { btn.disabled = false; btn.textContent = '☁ cloud frames (~90s)'; toast('Cloud frames timed out — check Actions / previews/', 'err'); } }, 300000);
+  } catch (e) {
+    toast('Cloud frames failed: ' + e.message, 'err');
+    btn.disabled = false; btn.textContent = '☁ cloud frames (~90s)';
+  }
 });
 $('#btnRegen').addEventListener('click', () => { $('#fId').value = uid(); });
+/* v12.6: reel-length quick chips — reels stay reel-sized (60s default);
+ * 100-minute monsters are benchmarks, not content. */
+$$('button[data-dur]').forEach((b) => b.addEventListener('click', () => {
+  const sec = Number(b.dataset.dur) || 60;
+  $('#fDurMin').value = Math.floor(sec / 60);
+  $('#fDurSec').value = Math.round((sec % 60) * 10) / 10;
+  if ($('#fDurRaw')) { $('#fDurRaw').value = ''; $('#fDurRaw').classList.remove('bad-input'); }
+  const d = durFromInputs();
+  try { RKPreview.updateDuration(d); } catch (e) {}
+  toast('Duration set to ' + fmtDur(d), 'ok');
+}));
 $$('button[data-preset]').forEach((b) => b.addEventListener('click', () => {
   const [a, r, f] = b.dataset.preset.split(',');
   $('#fAspect').value = a; $('#fRes').value = r; $('#fFps').value = f;
@@ -722,13 +783,13 @@ function openKeylessFlow(job) {
 
 /* ---------------- v5 relay submit (zero-token, Worker-held PAT) ---------------- */
 async function submitViaRelay(job) {
-  const cfg = window.RK_CONFIG || {};
-  if (!cfg.relayUrl) return null; // no relay configured — direct API path
+  const relay = relayUrlEffective().replace(/\/$/, '');
+  if (!relay) return null; // no relay configured — direct API path
   try {
     // v11 (M39): the relay key is read from config.js (RK_CONFIG.relayKey —
     // set it when you deploy worker/relay.js) or the browser's localStorage.
     const key = (cfg.relayKey || '') || localStorage.getItem('renderkit.relayKey') || '';
-    const res = await fetch(cfg.relayUrl.replace(/\/$/, '') + '/submit', {
+    const res = await fetch(relay + '/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key, job })
@@ -880,38 +941,67 @@ function setStep(id, cls, html) {
   el.className = cls === 'ok' ? 'ok' : cls === 'bad' ? 'bad' : cls;
   el.innerHTML = html;
 }
-/* v5: poll the relay submission via progress/<id>.json (raw GitHub, tokenless). */
+/* v12.6: watch via the relay SSE stream (/v1/jobs/{id}/events — one
+ * connection, zero polling storms) when the relay is configured, with the
+ * raw-GitHub polling path kept as an automatic fallback. */
 function startRelayPolling(job, relayed) {
   resetStatusUI();
   setStep('stCommit', 'ok', 'queued via relay — <span class="mono">queue/' + esc(job.id) + '.json</span>');
   setStep('stDispatch', 'ok', 'the 30-min sweep (or a push to queue/) triggers the render farm automatically');
-  const raw = 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + settings.branch + '/progress/' + encodeURIComponent(job.id) + '.json';
-  let last = 0;
+  const relay = relayUrlEffective().replace(/\/$/, '');
+  const paint = (p) => {
+    if (!p || !p.percent) return;
+    $('#pipelineSummary').innerHTML =
+      '<p style="margin:4px 0"><span class="badge running"><span class="b-led"></span>' +
+      esc(p.stage || 'rendering') + ' — ' + Math.round(p.percent) + '%</span></p>' +
+      '<p class="hint">' + esc(p.note || '') + '</p>';
+  };
+  const finish = async (p) => {
+    clearInterval(pollState.timer); pollState.timer = null;
+    // one final /v1/jobs read for the complete state (downloads list, wall time)
+    let full = p || {};
+    if (relay) {
+      try { const r = await fetch(relay + '/v1/jobs/' + encodeURIComponent(job.id)); if (r.ok) full = await r.json(); } catch (e) {}
+    }
+    setStep('stRun', 'ok', 'rendered — <a href="' + esc(full.releaseUrl || full.download || (relayed.progress || '')) + '" target="_blank" rel="noopener">release ↗</a>' +
+      (full.renderSec ? ' <span class="hint">(rendered in ' + fmtDur(full.renderSec) + (full.realtimeX ? ' · ' + Number(full.realtimeX).toFixed(1) + '× realtime' : '') + ')</span>' : ''));
+    toast('Rendered! ' + (full.download ? 'Downloading…' : 'Check the Gallery'), 'ok');
+    if (full.download) window.open(full.download, '_blank', 'noopener');
+    refreshJobs();
+  };
+  const fail = (note) => {
+    clearInterval(pollState.timer); pollState.timer = null;
+    setStep('stRun', 'bad', 'failed — ' + esc(note || ''));
+    toast('Render failed — see failed/<id>.json', 'err');
+  };
+  // SSE first — it is the documented no-polling path
+  if (relay && window.EventSource) {
+    try {
+      const es = new EventSource(relay + '/v1/jobs/' + encodeURIComponent(job.id) + '/events');
+      let seen = 0;
+      es.addEventListener('progress', (ev) => { try { paint(JSON.parse(ev.data)); } catch (e) {} });
+      es.addEventListener('done', () => { es.close(); finish(); });
+      es.addEventListener('failed', () => { es.close(); fail(); });
+      es.addEventListener('bye', () => { es.close(); startRawPolling(job.id, paint, finish, fail); }); // 30-min cap handed back
+      es.onerror = () => { if (++seen > 4) { es.close(); startRawPolling(job.id, paint, finish, fail); } }; // relay hiccup -> poll
+      pollState.timer = 'sse'; // marker: no interval to clear twice
+      return;
+    } catch (e) { /* SSE blocked -> poll */ }
+  }
+  startRawPolling(job.id, paint, finish, fail);
+}
+function startRawPolling(jobId, paint, finish, fail) {
+  const raw = 'https://raw.githubusercontent.com/' + settings.owner + '/' + settings.repo + '/' + settings.branch + '/progress/' + encodeURIComponent(jobId) + '.json';
+  let last = -1;
   pollState.timer = setInterval(async () => {
     try {
       const res = await fetch(raw + '?t=' + Date.now());
       if (!res.ok) return;
       const p = await res.json();
       if (!p || !p.percent) return;
-      if (p.percent !== last) {
-        last = p.percent;
-        $('#pipelineSummary').innerHTML =
-          '<p style="margin:4px 0"><span class="badge running"><span class="b-led"></span>' +
-          esc(p.stage || 'rendering') + ' — ' + Math.round(p.percent) + '%</span></p>' +
-          '<p class="hint">' + esc(p.note || '') + '</p>';
-      }
-      if (p.stage === 'done' || p.percent >= 100) {
-        clearInterval(pollState.timer); pollState.timer = null;
-        setStep('stRun', 'ok', 'rendered — <a href="' + esc(p.releaseUrl || (relayed.progress || '')) + '" target="_blank" rel="noopener">release ↗</a>');
-        toast('Rendered! ' + (p.download ? 'Downloading…' : 'Check the Gallery'), 'ok');
-        if (p.download) window.open(p.download, '_blank', 'noopener');
-        refreshJobs();
-      }
-      if (p.stage === 'failed') {
-        clearInterval(pollState.timer); pollState.timer = null;
-        setStep('stRun', 'bad', 'failed — ' + esc(p.note || ''));
-        toast('Render failed — see failed/<id>.json', 'err');
-      }
+      if (p.percent !== last) { last = p.percent; paint(p); }
+      if (p.stage === 'done' || p.percent >= 100) { clearInterval(pollState.timer); pollState.timer = null; finish(p); return; }
+      if (p.stage === 'failed') { clearInterval(pollState.timer); pollState.timer = null; fail(p.note); return; }
     } catch (e) { /* transient raw fetch failure — keep polling */ }
   }, 4000);
 }
@@ -1092,7 +1182,16 @@ async function refreshJobs() {
     fill('#doneTable', d.map((x) => {
       const dl = (x.meta.release && x.meta.release.downloads) || [];
       const rel = x.meta.release;
+      // v12.6: videos count time — duration + wall-clock + realtime factor
+      const durSec = parseDur(x.meta.duration) || 0;
+      const rSec = Number(x.meta.renderSec) || 0;
+      const rtX = Number(x.meta.realtimeX) || 0;
+      const timeCell = rSec
+        ? fmtDur(rSec) + (rtX ? ' <span class="hint">(' + rtX.toFixed(1) + '× rt)</span>' : '')
+        : '<span class="hint">—</span>';
       return '<tr><td class="mono">' + esc(x.name) + '</td><td>' + esc(fmtDate(x.meta.renderedAt)) + '</td>' +
+        '<td>' + (durSec ? esc(fmtDur(durSec)) : '<span class="hint">—</span>') + '</td>' +
+        '<td>' + timeCell + '</td>' +
         '<td>' + fmtBytes((x.meta.artifact || {}).sizeBytes) + '</td>' +
         '<td>' + (dl.length
           ? '<a class="btn tiny good" href="' + esc(dl[0]) + '" download>⬇ video</a> ' + (rel ? '<a href="' + esc(rel.url) + '" target="_blank" rel="noopener">release ↗</a>' : '')
@@ -1250,10 +1349,12 @@ async function checkApiStatus() {
   // v6: the API hub owns the table
   if (window.RK_APIS) {
     const rows = await RK_APIS.status();
-    const live = (v) => v === true ? '<span class="badge success"><span class="b-led"></span>live · keyless</span>'
+    // v12.6: 'unreachable' for down services (the relay), 'set key' only for
+    // services that genuinely need a key.
+    const live = (v, hint) => v === true ? '<span class="badge success"><span class="b-led"></span>live · keyless</span>'
       : v ? '<span class="badge success"><span class="b-led"></span>live</span>'
-      : '<span class="badge queued">set key</span>';
-    tb.innerHTML = rows.map((r) => '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td class="hint">' + live(r[2]) + (r[3] ? ' <span class="hint">' + esc(r[3]) + '</span>' : '') + '</td></tr>').join('');
+      : (hint && !/Settings/.test(hint) ? '<span class="badge failure">unreachable</span>' : '<span class="badge queued">set key</span>');
+    tb.innerHTML = rows.map((r) => '<tr><td class="mono">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hint">' + live(r[2], r[3]) + (r[3] ? ' <span class="hint">' + esc(r[3]) + '</span>' : '') + '</td></tr>').join('');
     return;
   }
   const rows = [
@@ -2089,6 +2190,46 @@ $('#btnSaveAi').addEventListener('click', () => {
 $('#btnShowToken').addEventListener('click', () => {
   const i = $('#sToken'); i.type = i.type === 'password' ? 'text' : 'password';
 });
+/* v12.6: relay settings — URL override + keyed-tier secret. The key lives in
+ * localStorage 'renderkit.relayKey' (exactly what submitViaRelay reads); the
+ * URL override lets a fork point at its own Worker without editing config.js. */
+function relayUrlEffective() {
+  return String(localStorage.getItem('renderkit.relayUrl') || CFG.relayUrl || '');
+}
+(function () {
+  const sUrl = $('#sRelayUrl'), sKey = $('#sRelayKey');
+  sUrl.value = relayUrlEffective();
+  sKey.value = localStorage.getItem('renderkit.relayKey') || '';
+  $('#btnSaveRelay').addEventListener('click', () => {
+    const u = sUrl.value.trim();
+    if (u) { localStorage.setItem('renderkit.relayUrl', u); window.RK_CONFIG.relayUrl = u; }
+    else { localStorage.removeItem('renderkit.relayUrl'); window.RK_CONFIG.relayUrl = CFG.relayUrl || ''; }
+    const k = sKey.value;
+    if (k) localStorage.setItem('renderkit.relayKey', k); else localStorage.removeItem('renderkit.relayKey');
+    toast('Relay settings saved — ' + (window.RK_CONFIG.relayUrl ? window.RK_CONFIG.relayUrl.replace(/^https?:\/\//, '').slice(0, 40) : 'none'), 'ok');
+  });
+  $('#btnCheckRelay').addEventListener('click', async () => {
+    const base = relayUrlEffective().replace(/\/$/, '');
+    const info = $('#relayTierInfo');
+    if (!base) { info.textContent = 'No relay URL configured.'; return; }
+    info.textContent = 'checking ' + base + ' …';
+    try {
+      const [h, l] = await Promise.all([
+        fetch(base + '/health', { signal: AbortSignal.timeout(10000) }).then((r) => r.json()),
+        fetch(base + '/v1/limits', { signal: AbortSignal.timeout(10000) }).then((r) => r.json())
+      ]);
+      const keyed = !!(sKey.value || '').trim();
+      info.innerHTML = '<b>' + (h.ok ? 'LIVE' : 'unhealthy') + '</b> · repo ' + esc(h.repo || '') +
+        ' · rate limit ' + ((h.rateLimit || {}).perIpPerHour || '?') + '/hour/IP (' + ((h.rateLimit || {}).backend === 'kv' ? 'durable KV' : 'isolate') + ')' +
+        ' · your tier: <b>' + (keyed ? 'keyed (farm + full limits)' : 'anonymous (10/h, no farm)') + '</b>' +
+        ' · body cap ' + Math.round((((l || {}).submit || {}).bodyBytes || 0) / 1000) + 'KB · previews ' + (((l || {}).preview || {}).etaSec || 90) + 's';
+      toast('Relay is live', 'ok');
+    } catch (e) {
+      info.textContent = 'relay unreachable: ' + e.message + ' — PAT submission still works';
+      toast('Relay unreachable — PAT path unaffected', 'err');
+    }
+  });
+})();
 $('#btnWipe').addEventListener('click', () => {
   localStorage.removeItem(LS_KEY);
   settings = loadSettings(); syncSettingsUI(); updateRepoHints();
@@ -2125,7 +2266,8 @@ function setConn(ok, text) {
   $('#connText').textContent = text;
 }
 function updateRepoHints() {
-  $('#hintRepo').textContent = settings.owner + '/' + settings.repo + ' @ ' + settings.branch;
+  const hr = $('#hintRepo'); // v12.6: guard — the span now lives in the cloud-preview hint only
+  if (hr) hr.textContent = settings.owner + '/' + settings.repo + ' @ ' + settings.branch;
   $('#footRepo').href = 'https://github.com/' + settings.owner + '/' + settings.repo;
   $('#footActions').href = 'https://github.com/' + settings.owner + '/' + settings.repo + '/actions';
   $('#footSchema').href = 'https://github.com/' + settings.owner + '/' + settings.repo + '/blob/' + settings.branch + '/schema/renderkit-job.schema.json';

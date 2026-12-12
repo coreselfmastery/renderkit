@@ -458,7 +458,7 @@ async function main() {
       if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
         await prog.report('publish', { percent: 97, note: 'publishing graphic release' });
         try {
-          release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log, qa: null });
+          release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1), durationSec: Number(job.duration) || 0 }, log, qa: null });
         } catch (e) {
           log('publish: failed (finalize will fall back) — ' + e.message);
         }
@@ -730,7 +730,7 @@ async function main() {
     if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
       await prog.report('publish', { percent: 97, note: 'publishing public release' });
       try {
-        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log, qa: (outputs[0] && outputs[0].qa) || null });
+        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1), durationSec: Number(job.duration) || 0 }, log, qa: (outputs[0] && outputs[0].qa) || null });
       } catch (e) {
         log('publish: failed (finalize will fall back) — ' + e.message);
       }

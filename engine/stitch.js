@@ -346,7 +346,7 @@ async function main() {
     if (process.env.RK_PUBLISH_REPO && process.env.GITHUB_TOKEN && job.publish !== false) {
       await prog.report('publish', { percent: 97, note: 'publishing stitched release' });
       try {
-        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1) }, log, qa });
+        release = await publishJob({ job, outDir, result: { seconds: ((Date.now() - t0) / 1000).toFixed(1), durationSec: Number(job.duration) || 0 }, log, qa });
       } catch (e) {
         log('publish failed: ' + e.message);
       }
@@ -364,7 +364,7 @@ async function main() {
         format: spec.format,
         thumbnails: thumbs.map((t) => path.basename(t.file))
       },
-      render: { seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), chunks: chunks.length },
+      render: { seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), chunks: chunks.length, realtimeX: Number(job.duration) > 0 ? Number((Number(job.duration) / ((Date.now() - t0) / 1000)).toFixed(2)) : undefined },
       jobTitle: job.notes || job.id
     }, null, 2));
     log('DONE ' + job.id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + chunks.length + ' chunks stitched, ' +

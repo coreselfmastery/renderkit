@@ -15,9 +15,13 @@ window.RK_CONFIG = {
   repo: "renderkit",
   branch: "main",
   version: "11",
-  // v11: zero-token relay submit path (see worker/relay.js). Empty = not
-  // configured; the GUI falls back to Settings-token submission.
-  relayUrl: "",
+  // v12.6: zero-token relay submit path (see worker/relay.js). LIVE and wired
+  // into the panel: submit, cloud preview, SSE watch, /v1/limits. Empty would
+  // fall back to Settings-token submission.
+  relayUrl: "https://renderkit-relay.coreselfmastery.workers.dev",
+  // The relay key is NEVER shipped on this public site — paste it once in
+  // Settings -> relay key (stays in YOUR browser localStorage) to unlock the
+  // keyed tier (farm jobs + full limits).
   relayKey: "",
   galleryView: "shelves",
   galleryHoverPlay: true

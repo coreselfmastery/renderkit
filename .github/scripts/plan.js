@@ -245,11 +245,14 @@ async function claimJob(id) {
     const claimed = await claimJob(id);
     if (!claimed) continue;
 
-    // Chunked long-form fan-out (v12): ALWAYS drive the full 20-runner farm.
-    // v11 auto-capped at 6 chunks (10 explicit) while the workflow's
-    // max-parallel is 20 — 14 runners sat idle on every long-form job.
-    // v12: cap raised to 20 (= GitHub public-repo concurrency default),
-    // auto-chunk anything >= 120s, ~60s of video per chunk.
+    // Chunked long-form fan-out (v12.6): EVERY job >= 120s drives the FULL
+    // 20-runner farm — always. v12.4 auto-chunked at ~60s of video per chunk,
+    // so a 6-minute reel only ever woke 6 of 20 runners and a 100-min bench
+    // hogged 20 runners x 5 sequential chunks. v12.6 fans every eligible job
+    // out to the GitHub public-repo concurrency cap (20) so the farm runs
+    // at full width on reel-sized work (a 3-min reel = 20 x 9s chunks) and
+    // long-form alike. Explicit engine.chunked (2..20) still wins;
+    // engine.chunked: 1 = single-runner opt-out.
     const eng = (job && job.engine) || {};
     const wantChunks = Number(eng.chunked) || 0;
     const dur = parseDur(job && job.duration);
@@ -257,7 +260,7 @@ async function claimJob(id) {
     const autoChunk = dur >= 120 && wantChunks !== 1;
     const chunks = wantChunks >= 2
       ? Math.min(MAX_CHUNKS, wantChunks)
-      : (autoChunk ? Math.min(MAX_CHUNKS, Math.max(2, Math.ceil(dur / 60))) : 0);
+      : (autoChunk ? MAX_CHUNKS : 0);
     if (chunks >= 2) {
       console.error('[plan] chunked fan-out: ' + id + ' -> ' + chunks + ' runner(s) (' + dur + 's)');
       for (let c = 0; c < chunks; c++) {

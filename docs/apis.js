@@ -203,7 +203,20 @@ async function removeBgBrowser(file) {
 
 /* =================== status table =================== */
 async function status() {
+  // v12.6: the Cloudflare relay is the first-class zero-token path — ping it
+  // LIVE so the API hub always tells the truth about the CF integration
+  // (submit, cloud preview, SSE watch, /v1/limits all hang off it).
+  let relayOk = false, relayHint = 'not configured';
+  const relay = String(((window.RK_CONFIG || {}).relayUrl) || '');
+  if (relay) {
+    try {
+      const h = await jfetch(relay.replace(/\/$/, '') + '/health', {}, 8000);
+      relayOk = !!(h && h.ok);
+      relayHint = relayOk ? ('live · ' + (((h.rateLimit || {}).backend === 'kv') ? 'kv rate-limit tier' : 'isolate rate-limit tier')) : 'unreachable';
+    } catch (e) { relayHint = 'unreachable'; }
+  }
   const rows = [
+    ['renderkit-relay', 'zero-token submit · SSE watch · cloud preview · /v1 (Cloudflare Worker)', relayOk, relayHint],
     ['openverse', 'CC stock images (default)', true, ''],
     ['wikimedia', 'CC images + VIDEO footage', true, ''],
     ['openverse-audio', 'CC music & sfx search', true, ''],

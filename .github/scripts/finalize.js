@@ -289,6 +289,19 @@ async function cleanupOld(dir) {
   return n;
 }
 
+/* v12.6: duration seconds for the realtime factor ("1:30"/"90"/"2m" all OK) */
+function parseDurNum(v) {
+  if (typeof v === 'number' && isFinite(v)) return v;
+  if (typeof v !== 'string') return 0;
+  const s = v.trim().toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(?:(\d+)h)?\s*(?:(\d+)m)?\s*(?:(\d+(?:\.\d+)?)s)?$/);
+  if (m) return (Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0);
+  const mm = s.match(/^(\d+):(\d+(?:\.\d+)?)$/);
+  if (mm) return Number(mm[1]) * 60 + parseFloat(mm[2]);
+  return 0;
+}
+
 async function main() {
   const jobs = JSON.parse(process.env.MATRIX || '[]');
   if (!jobs.length) {
@@ -387,10 +400,19 @@ async function main() {
         continue;
       }
 
+      // v12.6: videos COUNT TIME — the runner already reports `seconds` into
+      // progress/ on completion; fall back to createdAt->now wall time.
+      const ppPrev = await getContents('progress/' + id + '.json');
+      const renderSec = (ppPrev && ppPrev.json && Number(ppPrev.json.seconds)) ||
+        (cur.json.createdAt ? Math.max(1, Math.round((Date.now() - Date.parse(cur.json.createdAt)) / 1000)) : undefined);
+      const durationSecFallback = parseDurNum(cur.json.duration);
       const done = slimDone(cur.json, {
         status: 'rendered',
         renderedAt: new Date().toISOString(),
         runId: Number(RUN_ID),
+        renderSec,
+        durationSec: durationSecFallback || undefined,
+        realtimeX: renderSec && durationSecFallback ? Number((durationSecFallback / renderSec).toFixed(2)) : undefined,
         artifact: { id: art.id, name: art.name, sizeBytes: art.size_in_bytes, url: art.archive_download_url },
         release: release ? { tag: release.tag, url: release.releaseUrl, downloads: release.downloads } : undefined,
         downloads: release ? release.downloads : []
@@ -415,7 +437,9 @@ async function main() {
           stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
           download: release ? (release.download || release.downloads[0]) : undefined,
           downloads: release ? release.downloads : [],
-          releaseUrl: release ? release.releaseUrl : undefined
+          releaseUrl: release ? release.releaseUrl : undefined,
+          renderSec: done.renderSec, // v12.6: count time — same numbers the done file carries
+          realtimeX: done.realtimeX
         });
         await withRetry(() => putContents('progress/' + id + '.json', finalState, 'renderkit: progress done ' + id, pp && pp.sha), 'progress done ' + id);
       } catch (e) { /* best-effort */ }
