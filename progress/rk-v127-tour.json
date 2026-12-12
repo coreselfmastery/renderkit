@@ -1,11 +1,11 @@
 {
   "id": "rk-v127-tour",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T06:31:27.971Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 60,
-  "seconds": 537,
+  "stage": "thumbs",
+  "percent": 94,
+  "updatedAt": "2026-12-12T06:31:45.174Z",
+  "note": "generating thumbnail candidates",
+  "etaSec": 35,
+  "seconds": 554,
   "runId": "48941057864",
   "claimedAt": "2026-12-12T06:21:05.823Z"
 }
