@@ -1,7 +1,12 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48923369498",
-  "updatedAt": "2026-12-12T03:08:50.516Z"
+  "updatedAt": "2026-12-12T03:09:51.501Z",
+  "note": "timeline job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48923369498"
 }
