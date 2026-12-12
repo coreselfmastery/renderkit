@@ -1411,6 +1411,16 @@
     "webhookSecret": {
       "type": "string",
       "description": "HMAC-SHA256 secret for the webhook (X-RK-Signature header)."
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Engine-managed: render attempt counter written to queue/<id>.json by the retry machinery (finalize.js). Not authored; stripped on relay resubmit."
+    },
+    "lastTriedAt": {
+      "type": "string",
+      "description": "Engine-managed: ISO timestamp of the last render attempt (retry bookkeeping)."
     }
   },
   "definitions": {
