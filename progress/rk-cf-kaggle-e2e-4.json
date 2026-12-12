@@ -1,11 +1,11 @@
 {
   "id": "rk-cf-kaggle-e2e-4",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-12T08:19:30.333Z",
-  "note": "Kaggle kernels: 3/3 done",
-  "etaSec": 24083,
-  "seconds": 1268,
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-12T08:19:41.946Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 30699,
+  "seconds": 1279,
   "runId": "48949601546",
   "claimedAt": "2026-12-12T07:56:44.540Z"
 }
