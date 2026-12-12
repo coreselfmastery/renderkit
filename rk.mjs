@@ -1,4 +1,12 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module';
+
+// sfx names are checked against the synth registry: an unknown name aborts the
+// render ("not a synthable name"), so catch it at lint time instead.
+let SFX_NAMES = null;
+for (const rel of ['./engine/src/sfx.js', '../engine/src/sfx.js']) {
+  try { SFX_NAMES = new Set(Object.keys(createRequire(import.meta.url)(rel).SFX_ONE_SHOTS)); break; } catch (e) {}
+}
 /* RenderKit v12 CLI — zero dependencies, plain node (>=16).
  *   node rk.mjs validate job.json     # <1s: schema sanity + JS syntax + asset URLs
  *   node rk.mjs preview job.json      # 3 frames @ t=3,12,27s to Pages (~90s, needs a PAT)
@@ -136,6 +144,14 @@ function lintJob(job, withTaste) {
   if (tracks.length && !job.html) {
     if (!bgm.length) err('audio-floor', 'no bgm — the preflight checklist wants bgm + 2-3 sfx minimum');
     if (sfx.length < 2 && !(job.audio && job.audio.autoSfx)) err('audio-floor', `only ${sfx.length} sfx — the checklist wants at least 2 (whoosh/riser/impact)`);
+  }
+  if (SFX_NAMES) {
+    for (const t of tracks) {
+      const src = String(t.src || '');
+      if (/^sfx:/.test(src) && !SFX_NAMES.has(src.slice(4))) {
+        err('sfx-unknown', `sfx "${src}" is not synthable — use one of: ${[...SFX_NAMES].join(', ')}`);
+      }
+    }
   }
   // C11/12 transitions
   for (const tr of ((job.timeline || {}).transitions) || []) {
