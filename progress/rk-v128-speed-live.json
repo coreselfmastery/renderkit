@@ -1,11 +1,11 @@
 {
   "id": "rk-v128-speed-live",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T08:36:28.208Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 133,
-  "seconds": 973,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T08:36:30.179Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 108,
+  "seconds": 975,
   "runId": "48951521038",
   "claimedAt": "2026-12-12T08:18:48.566Z"
 }
