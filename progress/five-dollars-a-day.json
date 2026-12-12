@@ -1,10 +1,10 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T03:26:56.430Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 95,
-  "seconds": 696,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T03:29:27.618Z",
+  "note": "publishing public release",
+  "etaSec": 26,
+  "seconds": 847,
   "runId": "48923691863"
 }
