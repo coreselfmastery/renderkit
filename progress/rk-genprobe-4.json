@@ -1,11 +1,11 @@
 {
   "id": "rk-genprobe-4",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T12:35:35.029Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 44,
-  "seconds": 323,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T12:35:36.749Z",
+  "note": "publishing public release",
+  "etaSec": 10,
+  "seconds": 325,
   "runId": "48974306129",
   "claimedAt": "2026-12-12T12:29:24.199Z"
 }
