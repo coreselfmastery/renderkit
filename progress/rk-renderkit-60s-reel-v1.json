@@ -1,11 +1,11 @@
 {
   "id": "rk-renderkit-60s-reel-v1",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-12T10:02:18.101Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 48,
-  "seconds": 752,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T10:02:20.777Z",
+  "note": "publishing public release",
+  "etaSec": 23,
+  "seconds": 755,
   "runId": "48959653487",
   "claimedAt": "2026-12-12T09:48:10.315Z"
 }
