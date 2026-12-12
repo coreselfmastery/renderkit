@@ -1,7 +1,12 @@
 {
   "id": "rk-e2e-v126-reel",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
-  "runId": "48930624357",
-  "updatedAt": "2026-12-12T04:25:28.912Z"
+  "updatedAt": "2026-12-12T04:28:03.519Z",
+  "note": "timeline job",
+  "durationSeconds": 180,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
+  "runId": "48930624357"
 }
