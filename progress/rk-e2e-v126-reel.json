@@ -1,9 +1,10 @@
 {
   "id": "rk-e2e-v126-reel",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T04:34:37.706Z",
-  "note": "stitching 20 chunks + audio mastering",
-  "seconds": 0,
+  "stage": "qa",
+  "percent": 91,
+  "updatedAt": "2026-12-12T04:34:47.106Z",
+  "note": "QA gate on stitched video",
+  "etaSec": 1,
+  "seconds": 9,
   "runId": "48930624357"
 }
