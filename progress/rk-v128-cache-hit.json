@@ -1,11 +1,11 @@
 {
   "id": "rk-v128-cache-hit",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T08:39:28.591Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "etaSec": 162,
-  "seconds": 10,
+  "percent": 12,
+  "updatedAt": "2026-12-12T08:39:30.162Z",
+  "note": "timeline compiled",
+  "etaSec": 87,
+  "seconds": 12,
   "runId": "48953281115",
   "claimedAt": "2026-12-12T08:38:06.223Z"
 }
