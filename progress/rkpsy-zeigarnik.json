@@ -1,11 +1,14 @@
 {
   "id": "rkpsy-zeigarnik",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T09:56:38.068Z",
+  "percent": 18,
+  "updatedAt": "2026-12-12T09:57:03.214Z",
+  "framesDone": 79,
   "framesTotal": 1800,
-  "note": "Chromium frame capture",
-  "seconds": 3,
+  "minutesRendered": 2.6,
+  "progressFraction": 0.044,
+  "etaSec": 126,
+  "seconds": 28,
   "runId": "48960282829",
   "claimedAt": "2026-12-12T09:55:14.924Z"
 }
