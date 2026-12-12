@@ -1,11 +1,11 @@
 {
   "id": "rkpsy-zeigarnik",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T10:03:34.866Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 57,
-  "seconds": 419,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T10:03:41.053Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 47,
+  "seconds": 426,
   "runId": "48960282829",
   "claimedAt": "2026-12-12T09:55:14.924Z"
 }
