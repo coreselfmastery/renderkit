@@ -1,0 +1,118 @@
+{
+  "id": "rk3d-orbit",
+  "duration": 60,
+  "seed": 1000,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#04050a",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-sfx-whoosh.wav",
+        "at": 0.4,
+        "volume": 0.42,
+        "__synth": "whoosh"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-sfx-impact.wav",
+        "at": 3.5,
+        "volume": 0.42,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-sfx-riser.wav",
+        "at": 13.6,
+        "volume": 0.42,
+        "__synth": "riser"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-sfx-boom.wav",
+        "at": 32,
+        "volume": 0.42,
+        "__synth": "boom"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-orbit/.media/sfx-sfx-sparkle.wav",
+        "at": 52,
+        "volume": 0.42,
+        "__synth": "sparkle"
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk3d-orbit.json",
+  "htmlOmitted": true,
+  "htmlBytes": 5320,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T09:32:57.277Z",
+  "runId": 48957608529,
+  "release": {
+    "tag": "rk-rk3d-orbit",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-orbit",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 95283689,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.495812,
+      "audioClipped": 0,
+      "audioLufsI": -15.9,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 422,
+  "durationSec": 60,
+  "realtimeX": 0.14
+}
