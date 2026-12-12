@@ -2,9 +2,10 @@
   "id": "rk-cf-kaggle-e2e-2",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-12T06:14:18.789Z",
-  "note": "Kaggle farm armed: API token (hidden)",
-  "seconds": 2,
+  "updatedAt": "2026-12-12T06:34:33.935Z",
+  "note": "Kaggle kernels: 1/3 done",
+  "etaSec": 23123,
+  "seconds": 1217,
   "runId": "48940334462",
   "claimedAt": "2026-12-12T06:12:54.593Z"
 }
