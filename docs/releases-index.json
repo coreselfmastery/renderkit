@@ -1,7 +1,59 @@
 {
-  "generatedAt": "2026-12-12T10:02:54.225Z",
-  "count": 187,
+  "generatedAt": "2026-12-12T10:04:14.307Z",
+  "count": 190,
   "releases": [
+    {
+      "tag_name": "rk-rkpsy-zeigarnik",
+      "name": "renderkit · rkpsy-zeigarnik",
+      "published_at": "2026-12-12T10:04:04Z",
+      "created_at": "2026-12-12T10:04:02Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-zeigarnik",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 260243,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/contact-sheet.jpg"
+        },
+        {
+          "name": "rkpsy-zeigarnik-poster.jpg",
+          "size": 82218,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik-poster.jpg"
+        },
+        {
+          "name": "rkpsy-zeigarnik.mp4",
+          "size": 145397973,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rkpsy-spotlight",
+      "name": "renderkit · rkpsy-spotlight",
+      "published_at": "2026-12-12T10:03:34Z",
+      "created_at": "2026-12-12T10:03:32Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-spotlight",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 341133,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg"
+        },
+        {
+          "name": "rkpsy-spotlight-poster.jpg",
+          "size": 21257,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+        },
+        {
+          "name": "rkpsy-spotlight.mp4",
+          "size": 175214001,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4"
+        }
+      ]
+    },
     {
       "tag_name": "rk-rkpsy-loss",
       "name": "renderkit · rkpsy-loss",
@@ -25,6 +77,32 @@
           "name": "rkpsy-loss.mp4",
           "size": 143442624,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rkpsy-dopamine",
+      "name": "renderkit · rkpsy-dopamine",
+      "published_at": "2026-12-12T10:03:38Z",
+      "created_at": "2026-12-12T10:03:36Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-dopamine",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 306931,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/contact-sheet.jpg"
+        },
+        {
+          "name": "rkpsy-dopamine-poster.jpg",
+          "size": 32431,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine-poster.jpg"
+        },
+        {
+          "name": "rkpsy-dopamine.mp4",
+          "size": 164020072,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine.mp4"
         }
       ]
     },
