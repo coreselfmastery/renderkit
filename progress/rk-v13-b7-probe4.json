@@ -1,10 +1,10 @@
 {
   "id": "rk-v13-b7-probe4",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T12:03:29.776Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "seconds": 2,
+  "percent": 12,
+  "updatedAt": "2026-12-12T12:03:30.990Z",
+  "note": "timeline compiled",
+  "seconds": 3,
   "runId": "48971858664",
   "claimedAt": "2026-12-12T12:02:35.963Z"
 }
