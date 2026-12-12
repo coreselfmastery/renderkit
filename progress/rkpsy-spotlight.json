@@ -1,11 +1,11 @@
 {
   "id": "rkpsy-spotlight",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T10:03:01.057Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 50,
-  "seconds": 365,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T10:03:31.965Z",
+  "note": "publishing public release",
+  "etaSec": 12,
+  "seconds": 396,
   "runId": "48960270499",
   "claimedAt": "2026-12-12T09:55:07.870Z"
 }
