@@ -1,14 +1,14 @@
 {
   "id": "rk-e2e-v126-reel2",
   "stage": "capture",
-  "percent": 29,
-  "updatedAt": "2026-12-12T04:41:14.906Z",
-  "framesDone": 53,
+  "percent": 34,
+  "updatedAt": "2026-12-12T04:41:41.082Z",
+  "framesDone": 74,
   "framesTotal": 270,
   "note": "chunk 1/20",
-  "progressFraction": 0.196,
-  "etaSec": 138,
-  "seconds": 56,
+  "progressFraction": 0.274,
+  "etaSec": 160,
+  "seconds": 83,
   "runId": "48931826591",
   "claimedAt": "2026-12-12T04:38:38.502Z"
 }
