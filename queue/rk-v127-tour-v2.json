@@ -672,5 +672,7 @@
   },
   "speech": {
     "align": true
-  }
+  },
+  "attempts": 1,
+  "lastTriedAt": "2026-12-12T06:52:19.579Z"
 }
