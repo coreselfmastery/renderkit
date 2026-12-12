@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:30:16.612Z",
+  "generatedAt": "2026-12-12T04:35:50.761Z",
   "count": 500,
   "files": [
     {
@@ -56493,6 +56493,28 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "eb2cfbd9695e193a929c5e810470253b270a2eb2",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:27:45.223Z",
+        "runId": 48927445003,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "duration": 6000
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "92c7b904dd63076664b35388349a10a416aeab95",
       "meta": {
@@ -56509,6 +56531,32 @@
         "downloads": [
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "4ae0039cb6825c504238c37b7546ddcd81471bb0",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:35:08.441Z",
+        "runId": 48930624357,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "duration": 180,
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -115541,6 +115589,28 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "eb2cfbd9695e193a929c5e810470253b270a2eb2",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:27:45.223Z",
+        "runId": 48927445003,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "duration": 6000
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "92c7b904dd63076664b35388349a10a416aeab95",
       "meta": {
@@ -115557,6 +115627,32 @@
         "downloads": [
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "4ae0039cb6825c504238c37b7546ddcd81471bb0",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:35:08.441Z",
+        "runId": 48930624357,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "duration": 180,
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -174589,6 +174685,28 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "eb2cfbd9695e193a929c5e810470253b270a2eb2",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:27:45.223Z",
+        "runId": 48927445003,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "duration": 6000
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "92c7b904dd63076664b35388349a10a416aeab95",
       "meta": {
@@ -174605,6 +174723,32 @@
         "downloads": [
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "4ae0039cb6825c504238c37b7546ddcd81471bb0",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T04:35:08.441Z",
+        "runId": 48930624357,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "duration": 180,
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -177314,502 +177458,6 @@
             "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v-poster.jpg",
             "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-1.jpg",
             "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-03-inflation-thief-mxh5k41v",
-      "sha": "74df997c28969bc6e1ddc66b6fce750db76abe27",
-      "meta": {
-        "id": "fin-03-inflation-thief-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #03"
-          }
-        },
-        "duration": 16,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Inflation Erosion</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#0B0709}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#F43F5E\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#F43F5E\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#F43F5E\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"$100,000 sitting in checking looks safe on paper.\"],[4.5,10.5,\"At 3.2% annual inflation, half its buying power vanishes.\"],[10.5,16,\"Idle cash is a guaranteed slow loss.\"]];\n      function render(t){\n        ctx.fillStyle=\"#0B0709\";ctx.fillRect(0,0,W,H);\n        var g=ctx.createRadialGradient(W/2,H*0.36,40,W/2,H*0.42,W*0.9);\n        g.addColorStop(0,\"rgba(244,63,94,0.18)\");g.addColorStop(1,\"rgba(11,7,9,0)\");\n        ctx.fillStyle=g;ctx.fillRect(0,0,W,H);\n        grid(t,\"rgba(244,63,94,0.06)\");\n        words([{t:\"WHY\"},{t:\"CASH\",a:true},{t:\"SILENTLY\"},{t:\"SHRINKS\",a:true}],t,0.09,W/2,295,108,92,2);\n        var p=easeIO(clamp((t-1.4)/10.0,0,1));\n        var yrs=Math.round(p*20);\n        var realVal=Math.round(100000/Math.pow(1.032,yrs));\n        var lost=100000-realVal;\n        ctx.fillStyle=\"#140D11\";rr(86,520,908,420,28);ctx.fill();\n        ctx.strokeStyle=\"rgba(244,63,94,0.45)\";ctx.lineWidth=2.5;ctx.stroke();\n        ctx.textAlign=\"center\";ctx.font=\"600 26px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FDA4AF\";\n        ctx.fillText(\"REAL PURCHASING POWER · YEAR \"+String(yrs).padStart(2,\"0\"),W/2,595);\n        ctx.font=\"800 124px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#F43F5E\";\n        ctx.fillText(\"$\"+realVal.toLocaleString(\"en-US\"),W/2,730);\n        ctx.font=\"600 30px \\\"Plus Jakarta Sans\\\", sans-serif\";ctx.fillStyle=\"#E2E8F0\";\n        ctx.fillText(\"Hidden inflation loss: -$\"+lost.toLocaleString(\"en-US\"),W/2,845);\n        ctx.fillStyle=\"rgba(255,255,255,0.08)\";rr(120,1010,840,120,24);ctx.fill();\n        var fillW=Math.max(40,840*(realVal/100000));\n        ctx.fillStyle=\"#F43F5E\";rr(120,1010,fillW,120,24);ctx.fill();\n        ctx.textAlign=\"center\";ctx.font=\"700 34px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(Math.round(realVal/1000)+\"% BUYING POWER LEFT\",W/2,1070);\n        if(t>10.5){\n          ctx.fillStyle=\"#161015\";rr(86,1210,908,190,22);ctx.fill();\n          ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n          ctx.font=\"700 36px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#FFFFFF\";\n          ctx.fillText(\"OWN ASSETS THAT OUTPACE CPI.\",W/2,1305);\n        }\n        hud(t,16,\"03 · INFLATION DRAIN\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:dark",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:impact",
-              "at": 0.1,
-              "volume": 0.9
-            },
-            {
-              "src": "sfx:downer",
-              "at": 3.5,
-              "volume": 0.55
-            },
-            {
-              "src": "sfx:tick",
-              "at": 6,
-              "volume": 0.5
-            },
-            {
-              "src": "sfx:tick",
-              "at": 8,
-              "volume": 0.5
-            },
-            {
-              "src": "sfx:alarm",
-              "at": 10.5,
-              "volume": 0.35
-            },
-            {
-              "src": "sfx:boom",
-              "at": 13,
-              "volume": 0.7
-            }
-          ]
-        },
-        "notes": "Finance #03: Why Cash Silently Shrinks Under Inflation",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:07:28.533Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16372830362,
-          "name": "renderkit-fin-03-inflation-thief-mxh5k41v",
-          "sizeBytes": 2520373,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16372830362/zip"
-        },
-        "release": {
-          "tag": "rk-fin-03-inflation-thief-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-03-inflation-thief-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/fin-03-inflation-thief-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-03-inflation-thief-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-04-index-vs-pros-mxh5k41v",
-      "sha": "a061a81f968dbb308c1286ef09544725f5bbd1c4",
-      "meta": {
-        "id": "fin-04-index-vs-pros-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #04"
-          }
-        },
-        "duration": 16,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fees vs Index</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#060B10}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#06B6D4\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#06B6D4\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#06B6D4\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"A 1.2% management fee sounds tiny on a brochure.\"],[4.5,10.5,\"Over 30 years, that tiny fee eats 28% of your final portfolio.\"],[10.5,16,\"Low-cost index funds beat ~90% of active managers.\"]];\n      function render(t){\n        ctx.fillStyle=\"#060B10\";ctx.fillRect(0,0,W,H);\n        grid(t);\n        words([{t:\"THE\"},{t:\"1.2%\",a:true},{t:\"FEE\"},{t:\"TRAP\",a:true}],t,0.08,W/2,285,108,96,2);\n        var p=easeIO(clamp((t-1.2)/10.0,0,1));\n        var yrs=Math.round(30*p);\n        var idxVal=Math.round(100000*Math.pow(1.09,yrs));\n        var feeVal=Math.round(100000*Math.pow(1.078,yrs));\n        var diff=idxVal-feeVal;\n        ctx.fillStyle=\"#0D141D\";rr(86,510,908,760,28);ctx.fill();\n        ctx.strokeStyle=\"rgba(6,182,212,0.35)\";ctx.lineWidth=2;ctx.stroke();\n        ctx.textAlign=\"center\";ctx.font=\"600 26px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#94A3B8\";\n        ctx.fillText(\"$100K INVESTED · YEAR \"+String(yrs).padStart(2,\"0\")+\" OF 30\",W/2,585);\n        var maxV=1350000, bw=250, maxH=440, baseY=1160;\n        var h1=Math.max(30,(idxVal/maxV)*maxH), h2=Math.max(30,(feeVal/maxV)*maxH);\n        ctx.fillStyle=\"#06B6D4\";rr(210,baseY-h1,bw,h1,18);ctx.fill();\n        ctx.fillStyle=\"#64748B\";rr(620,baseY-h2,bw,h2,18);ctx.fill();\n        ctx.font=\"800 38px \\\"JetBrains Mono\\\", monospace\";\n        ctx.fillStyle=\"#06B6D4\";ctx.fillText(\"$\"+Math.round(idxVal/1000)+\"K\",335,baseY-h1-36);\n        ctx.fillStyle=\"#CBD5E1\";ctx.fillText(\"$\"+Math.round(feeVal/1000)+\"K\",745,baseY-h2-36);\n        ctx.font=\"600 26px \\\"Plus Jakarta Sans\\\", sans-serif\";\n        ctx.fillStyle=\"#FFFFFF\";ctx.fillText(\"0.03% Index\",335,baseY+44);\n        ctx.fillStyle=\"#94A3B8\";ctx.fillText(\"1.20% Fund Fee\",745,baseY+44);\n        ctx.fillStyle=\"#111C28\";rr(86,1315,908,135,20);ctx.fill();\n        ctx.font=\"700 36px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#22D3A7\";\n        ctx.fillText(\"LOST TO FEES: $\"+diff.toLocaleString(\"en-US\"),W/2,1382);\n        hud(t,16,\"04 · INDEX VS FEES\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:tense",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:impact",
-              "at": 0.1,
-              "volume": 0.85
-            },
-            {
-              "src": "sfx:whoosh",
-              "at": 3,
-              "volume": 0.7
-            },
-            {
-              "src": "sfx:tick",
-              "at": 6.5,
-              "volume": 0.6
-            },
-            {
-              "src": "sfx:tick",
-              "at": 9,
-              "volume": 0.6
-            },
-            {
-              "src": "sfx:cash",
-              "at": 12,
-              "volume": 0.85
-            }
-          ]
-        },
-        "notes": "Finance #04: Index Funds vs 1.2% Active Management Fees",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:07:37.936Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16371018566,
-          "name": "renderkit-fin-04-index-vs-pros-mxh5k41v",
-          "sizeBytes": 1588082,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16371018566/zip"
-        },
-        "release": {
-          "tag": "rk-fin-04-index-vs-pros-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-04-index-vs-pros-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/fin-04-index-vs-pros-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-04-index-vs-pros-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-05-car-payment-cost-mxh5k41v",
-      "sha": "e195b64de5642ae3510d80223352edd0e29fe381",
-      "meta": {
-        "id": "fin-05-car-payment-cost-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #05"
-          }
-        },
-        "duration": 16,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Car Payment Cost</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#0A0906}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#FBBF24\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#FBBF24\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#FBBF24\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"The average new car note is $735 every single month.\"],[4.5,10.5,\"Invested from age 25 to 55 at 9%, that payment equals $1.34M.\"],[10.5,16,\"Drive reliable. Invest the spread.\"]];\n      function render(t){\n        ctx.fillStyle=\"#0A0906\";ctx.fillRect(0,0,W,H);\n        grid(t);\n        words([{t:\"YOUR\"},{t:\"$735\",a:true},{t:\"CAR\"},{t:\"COSTS\"},{t:\"$1.34M\",a:true}],t,0.08,W/2,310,104,88,2);\n        var steps=[\n          {lbl:\"Sticker + 6yr Loan\",val:\"$52,920\",sub:\"Asset worth ~$14K after 6 yrs\",c:\"#94A3B8\",at:2.0},\n          {lbl:\"10 Years Invested\",val:\"$142,200\",sub:\"At 9% annual index return\",c:\"#FBBF24\",at:5.0},\n          {lbl:\"30 Years Invested\",val:\"$1,345,600\",sub:\"True retirement opportunity cost\",c:\"#22D3A7\",at:8.0}\n        ];\n        steps.forEach(function(st,i){\n          var a=easeOut(clamp((t-st.at)/0.7,0,1));\n          var y=580+i*270;\n          ctx.save();ctx.globalAlpha=0.2+0.8*a;\n          ctx.fillStyle=\"#14120C\";rr(86,y,908,220,26);ctx.fill();\n          ctx.strokeStyle=a>0.5?st.c:\"rgba(255,255,255,0.1)\";ctx.lineWidth=2.5;ctx.stroke();\n          ctx.textAlign=\"left\";ctx.font=\"600 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#CBD5E1\";\n          ctx.fillText(st.lbl,130,y+64);\n          ctx.font=\"800 76px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=st.c;\n          ctx.fillText(st.val,130,y+138);\n          ctx.font=\"500 26px \\\"Plus Jakarta Sans\\\", sans-serif\";ctx.fillStyle=\"#94A3B8\";\n          ctx.fillText(st.sub,130,y+188);\n          ctx.restore();\n        });\n        hud(t,16,\"05 · OPPORTUNITY COST\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:dark",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:impact",
-              "at": 0.1,
-              "volume": 0.9
-            },
-            {
-              "src": "sfx:pop",
-              "at": 2.5,
-              "volume": 0.7
-            },
-            {
-              "src": "sfx:riser",
-              "at": 5,
-              "volume": 0.45
-            },
-            {
-              "src": "sfx:cash",
-              "at": 10.5,
-              "volume": 0.85
-            },
-            {
-              "src": "sfx:boom",
-              "at": 13,
-              "volume": 0.75
-            }
-          ]
-        },
-        "notes": "Finance #05: True Opportunity Cost of a $735/mo Car Payment",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:07:47.263Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16371594494,
-          "name": "renderkit-fin-05-car-payment-cost-mxh5k41v",
-          "sizeBytes": 2098375,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16371594494/zip"
-        },
-        "release": {
-          "tag": "rk-fin-05-car-payment-cost-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-05-car-payment-cost-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/fin-05-car-payment-cost-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-05-car-payment-cost-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-06-dividend-snowball-mxh5k41v",
-      "sha": "df45b36c9a114968d3f1f23b1f4f03b875296ba1",
-      "meta": {
-        "id": "fin-06-dividend-snowball-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #06"
-          }
-        },
-        "duration": 16,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Dividend Snowball</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#060D0B}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#10B981\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#10B981\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#10B981\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"Year 1 dividends feel tiny — maybe enough for coffee.\"],[4.5,10.5,\"When payouts buy more shares, your shares buy more shares.\"],[10.5,16,\"By Year 25, your portfolio pays your monthly bills.\"]];\n      function render(t){\n        ctx.fillStyle=\"#060D0B\";ctx.fillRect(0,0,W,H);\n        grid(t);\n        words([{t:\"THE\"},{t:\"DIVIDEND\"},{t:\"SNOWBALL\",a:true}],t,0.09,W/2,285,112,92,2);\n        var p=easeIO(clamp((t-1.0)/11.0,0,1));\n        var yr=1+Math.round(p*24);\n        var annualDiv=Math.round(420*Math.pow(1.16,yr-1));\n        var cx=W/2, cy=830;\n        for(var r=1;r<=5;r++){\n          var rad=(55+r*52)*(0.45+0.65*p);\n          ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);\n          ctx.strokeStyle=\"rgba(16,185,129,\"+(0.12+0.12*r)+\")\";ctx.lineWidth=4;ctx.stroke();\n          var ang=t*(0.6+r*0.22)+r;\n          ctx.beginPath();ctx.arc(cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,10,0,Math.PI*2);\n          ctx.fillStyle=\"#34D399\";ctx.fill();\n        }\n        ctx.beginPath();ctx.arc(cx,cy,80+85*p,0,Math.PI*2);\n        ctx.fillStyle=\"rgba(16,185,129,0.22)\";ctx.fill();\n        ctx.strokeStyle=\"#10B981\";ctx.lineWidth=5;ctx.stroke();\n        ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n        ctx.font=\"700 30px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#A7F3D0\";\n        ctx.fillText(\"YEAR \"+yr,cx,cy-42);\n        ctx.font=\"800 66px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"$\"+annualDiv.toLocaleString(\"en-US\")+\"/yr\",cx,cy+24);\n        ctx.fillStyle=\"#0C1714\";rr(86,1220,908,195,24);ctx.fill();\n        ctx.strokeStyle=\"rgba(16,185,129,0.4)\";ctx.lineWidth=2;ctx.stroke();\n        ctx.font=\"600 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#34D399\";\n        ctx.fillText(\"MONTHLY PASSIVE CASHFLOW\",W/2,1282);\n        ctx.font=\"800 64px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"$\"+Math.round(annualDiv/12).toLocaleString(\"en-US\")+\" / mo\",W/2,1352);\n        hud(t,16,\"06 · DIVIDEND SNOWBALL\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:lofi",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:pop",
-              "at": 0.15,
-              "volume": 0.8
-            },
-            {
-              "src": "sfx:coin",
-              "at": 3.5,
-              "volume": 0.7
-            },
-            {
-              "src": "sfx:coin",
-              "at": 6.5,
-              "volume": 0.7
-            },
-            {
-              "src": "sfx:ding",
-              "at": 9.5,
-              "volume": 0.75
-            },
-            {
-              "src": "sfx:sparkle",
-              "at": 12.2,
-              "volume": 0.75
-            }
-          ]
-        },
-        "notes": "Finance #06: How Dividend Reinvestment Snowballs Exponentially",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:07:56.301Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16371023703,
-          "name": "renderkit-fin-06-dividend-snowball-mxh5k41v",
-          "sizeBytes": 3398784,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16371023703/zip"
-        },
-        "release": {
-          "tag": "rk-fin-06-dividend-snowball-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-06-dividend-snowball-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/fin-06-dividend-snowball-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-06-dividend-snowball-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-07-credit-card-apr-mxh5k41v",
-      "sha": "bbcd780f1ec7e55c279555315f5d298155deb94c",
-      "meta": {
-        "id": "fin-07-credit-card-apr-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #07"
-          }
-        },
-        "duration": 15,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>24% APR Trap</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#0B0608}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#EF4444\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#EF4444\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#EF4444\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"$5,000 on a 24% APR card paying minimums only...\"],[4.5,10,\"Takes 18 years to pay off and costs $6,420 in pure interest.\"],[10,15,\"Kill high-APR debt before anything else.\"]];\n      function render(t){\n        ctx.fillStyle=\"#0B0608\";ctx.fillRect(0,0,W,H);\n        grid(t,\"rgba(239,68,68,0.06)\");\n        words([{t:\"THE\"},{t:\"24% APR\",a:true},{t:\"DEBT\"},{t:\"TRAP\",a:true}],t,0.08,W/2,295,108,92,2);\n        var p=easeOut(clamp((t-1.2)/8.5,0,1));\n        var yrs=(18.2*p).toFixed(1);\n        var interest=Math.round(6420*p);\n        ctx.fillStyle=\"#160B0E\";rr(86,520,908,350,28);ctx.fill();\n        ctx.strokeStyle=\"rgba(239,68,68,0.5)\";ctx.lineWidth=2.5;ctx.stroke();\n        ctx.textAlign=\"center\";ctx.font=\"600 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FCA5A5\";\n        ctx.fillText(\"$5,000 BALANCE · MINIMUM PAYMENTS ONLY\",W/2,592);\n        ctx.font=\"800 118px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#EF4444\";\n        ctx.fillText(yrs+\" YRS\",W/2,718);\n        ctx.font=\"600 32px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"TOTAL INTEREST PAID: $\"+interest.toLocaleString(\"en-US\"),W/2,818);\n        var c2=easeOut(clamp((t-8.5)/0.8,0,1));\n        ctx.save();ctx.globalAlpha=c2;\n        ctx.fillStyle=\"#0F1714\";rr(86,940,908,360,28);ctx.fill();\n        ctx.strokeStyle=\"#22D3A7\";ctx.lineWidth=2.5;ctx.stroke();\n        ctx.font=\"600 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#22D3A7\";\n        ctx.fillText(\"PAY $300/MO FIXED INSTEAD\",W/2,1020);\n        ctx.font=\"800 94px \\\"Bricolage Grotesque\\\", sans-serif\";ctx.fillStyle=\"#FFFFFF\";\n        ctx.fillText(\"21 MONTHS\",W/2,1138);\n        ctx.font=\"600 30px \\\"Plus Jakarta Sans\\\", sans-serif\";ctx.fillStyle=\"#A7F3D0\";\n        ctx.fillText(\"You save $5,220 & 16 years of payments\",W/2,1235);\n        ctx.restore();\n        hud(t,15,\"07 · CREDIT APR TRAP\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:tense",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:impact",
-              "at": 0.1,
-              "volume": 0.9
-            },
-            {
-              "src": "sfx:glitch",
-              "at": 3.5,
-              "volume": 0.65
-            },
-            {
-              "src": "sfx:tick",
-              "at": 6,
-              "volume": 0.55
-            },
-            {
-              "src": "sfx:tick",
-              "at": 8.5,
-              "volume": 0.55
-            },
-            {
-              "src": "sfx:boom",
-              "at": 11.5,
-              "volume": 0.8
-            }
-          ]
-        },
-        "notes": "Finance #07: The 24% APR Minimum Payment Debt Trap",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:08:05.409Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16371599240,
-          "name": "renderkit-fin-07-credit-card-apr-mxh5k41v",
-          "sizeBytes": 2063878,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16371599240/zip"
-        },
-        "release": {
-          "tag": "rk-fin-07-credit-card-apr-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-07-credit-card-apr-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/fin-07-credit-card-apr-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-07-credit-card-apr-mxh5k41v/neon-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "name": "fin-08-first-100k-mxh5k41v",
-      "sha": "3bda70a8d0ef5c18e1f93279639d2bb3e04685bc",
-      "meta": {
-        "id": "fin-08-first-100k-mxh5k41v",
-        "createdAt": "2026-12-10T06:04:49.406Z",
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4",
-          "crf": 18,
-          "thumbnails": {
-            "count": 2,
-            "style": "neon",
-            "title": "Finance #08"
-          }
-        },
-        "duration": 16,
-        "background": "#07080C",
-        "settleMs": 400,
-        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>First $100K</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  *{margin:0;padding:0;box-sizing:border-box}\n  html,body{width:100vw;height:100vh;overflow:hidden;background:#08080D}\n  canvas{width:100vw;height:100vh;display:block;object-fit:contain}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"1080\" height=\"1920\"></canvas>\n<script>\n(function(){\n  var canvas = document.getElementById(\"c\");\n  var ctx = canvas.getContext(\"2d\");\n  var W = 1080, H = 1920;\n  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}\n  function easeOut(x){x=clamp(x,0,1);return x>=1?1:1-Math.pow(2,-10*x);}\n  function easeBack(x){var c1=1.70158,c3=c1+1;x=clamp(x,0,1);return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}\n  function easeIO(x){x=clamp(x,0,1);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}\n  function rr(x,y,w,h,r){\n    var rad=Math.min(r,w/2,h/2);ctx.beginPath();\n    ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);\n    ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);\n    ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();\n  }\n  function grid(t, col){\n    ctx.save();ctx.strokeStyle=col||\"rgba(255,255,255,0.045)\";ctx.lineWidth=1;\n    var sp=90, oy=(t*24)%sp;\n    for(var x=0;x<=W;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}\n    for(var y=-sp+oy;y<=H;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}\n    ctx.restore();\n  }\n  function hud(t, dur, tag){\n    ctx.save();\n    ctx.fillStyle=\"rgba(255,255,255,0.12)\";rr(56,48,W-112,6,3);ctx.fill();\n    ctx.fillStyle=\"#EAB308\";rr(56,48,Math.max(8,(W-112)*clamp(t/dur,0,1)),6,3);ctx.fill();\n    ctx.font=\"600 24px \\\"JetBrains Mono\\\", monospace\";\n    ctx.textBaseline=\"middle\";ctx.textAlign=\"left\";ctx.fillStyle=\"#EAB308\";\n    ctx.fillText(tag, 56, 94);\n    ctx.textAlign=\"right\";ctx.fillStyle=\"rgba(255,255,255,0.65)\";\n    ctx.fillText(t.toFixed(1)+\"s / \"+dur.toFixed(1)+\"s\", W-56, 94);\n    ctx.restore();\n  }\n  function words(list, tLocal, stag, cx, cy, lh, size, perLine){\n    ctx.save();ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    ctx.font=\"800 \"+size+\"px \\\"Bricolage Grotesque\\\", sans-serif\";\n    var lines=[], idx=0;\n    for(var i=0;i<list.length;i+=perLine){lines.push(list.slice(i,i+perLine).map(function(w){return {t:w.t,a:w.a,i:idx++};}));}\n    lines.forEach(function(ln, li){\n      var ws=ln.map(function(w){return ctx.measureText(w.t).width;});\n      var gap=size*0.28, tot=ws.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,ln.length-1);\n      var x=cx-tot/2, y=cy+(li-(lines.length-1)/2)*lh;\n      ln.forEach(function(w,j){\n        var p=clamp((tLocal-w.i*stag)/0.22,0,1);\n        if(p>0){\n          var sc=0.72+0.28*easeBack(p), dy=(1-easeOut(p))*24;\n          ctx.save();ctx.translate(x+ws[j]/2,y+dy);ctx.scale(sc,sc);\n          ctx.globalAlpha=clamp(p*1.5,0,1);\n          ctx.fillStyle=w.a?\"#EAB308\":\"#F4F4F5\";\n          ctx.shadowColor=w.a?\"rgba(0,0,0,0.4)\":\"rgba(0,0,0,0.55)\";ctx.shadowBlur=16;\n          ctx.fillText(w.t,0,0);ctx.restore();\n        }\n        x+=ws[j]+gap;\n      });\n    });\n    ctx.restore();\n  }\n  function caption(t, cues){\n    var c=null;for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){c=cues[i];break;}}\n    if(!c)return;\n    var fade=clamp((t-c[0])/0.16,0,1)*clamp((c[1]-t)/0.16,0,1);\n    ctx.save();ctx.globalAlpha=fade;\n    ctx.font=\"600 31px \\\"Plus Jakarta Sans\\\", sans-serif\";\n    var maxW=W-140, ws=c[2].split(\" \"), lines=[], cur=\"\";\n    for(var i=0;i<ws.length;i++){var test=cur?(cur+\" \"+ws[i]):ws[i];if(ctx.measureText(test).width>maxW-60){if(cur)lines.push(cur);cur=ws[i];}else cur=test;}\n    if(cur)lines.push(cur);\n    var lh=43, bh=lines.length*lh+32, bw=Math.min(maxW,Math.max.apply(null,lines.map(function(l){return ctx.measureText(l).width;}))+68);\n    var bx=(W-bw)/2, by=H-180-bh/2;\n    ctx.fillStyle=\"rgba(6,8,12,0.84)\";rr(bx,by,bw,bh,18);ctx.fill();\n    ctx.strokeStyle=\"rgba(255,255,255,0.14)\";ctx.lineWidth=2;ctx.stroke();\n    ctx.fillStyle=\"#FFFFFF\";ctx.textAlign=\"center\";ctx.textBaseline=\"middle\";\n    lines.forEach(function(l,k){ctx.fillText(l,W/2,by+16+(k+0.5)*lh);});\n    ctx.restore();\n  }\n  function getTime(){\n    if(window.renderkit&&typeof window.renderkit.time===\"function\")return window.renderkit.time();\n    if(window.__RK__)return window.__RK__.time||0;\n    return 0;\n  }\n  \n      var cues=[[0,4.5,\"Going from $0 to $100K is mostly your own sweat and saving.\"],[4.5,10.5,\"Every $100K milestone after that gets dramatically shorter.\"],[10.5,16,\"Because compound returns start working harder than your paycheck.\"]];\n      function render(t){\n        ctx.fillStyle=\"#08080D\";ctx.fillRect(0,0,W,H);\n        grid(t);\n        words([{t:\"THE\"},{t:\"FIRST\"},{t:\"$100K\",a:true},{t:\"IS\"},{t:\"HARDEST\",a:true}],t,0.08,W/2,290,104,88,2);\n        var milestones=[\n          {lbl:\"$0 → $100K\",yrs:7.8,w:0.9,c:\"#EAB308\",at:1.5},\n          {lbl:\"$100K → $200K\",yrs:5.1,w:0.62,c:\"#FACC15\",at:3.8},\n          {lbl:\"$200K → $300K\",yrs:3.8,w:0.46,c:\"#22D3A7\",at:6.0},\n          {lbl:\"$400K → $500K\",yrs:2.5,w:0.31,c:\"#22D3A7\",at:8.2},\n          {lbl:\"$900K → $1.0M\",yrs:1.3,w:0.17,c:\"#38BDF8\",at:10.4}\n        ];\n        milestones.forEach(function(m,i){\n          var p=easeOut(clamp((t-m.at)/0.8,0,1));\n          var y=510+i*172;\n          ctx.fillStyle=\"#11121B\";rr(86,y,908,142,20);ctx.fill();\n          ctx.strokeStyle=\"rgba(255,255,255,0.09)\";ctx.lineWidth=2;ctx.stroke();\n          ctx.textAlign=\"left\";ctx.font=\"700 28px \\\"JetBrains Mono\\\", monospace\";ctx.fillStyle=\"#F4F4F5\";\n          ctx.fillText(m.lbl,120,y+46);\n          ctx.textAlign=\"right\";ctx.fillStyle=m.c;\n          ctx.fillText((m.yrs*p).toFixed(1)+\" yrs\",960,y+46);\n          ctx.fillStyle=\"rgba(255,255,255,0.08)\";rr(120,y+82,840,26,13);ctx.fill();\n          ctx.fillStyle=m.c;rr(120,y+82,Math.max(16,840*m.w*p),26,13);ctx.fill();\n        });\n        hud(t,16,\"08 · FIRST $100K\");caption(t,cues);\n      }\n    \n  function draw(){ render(getTime()); }\n  window.renderkitReady=function(){return(document.fonts&&document.fonts.ready)?document.fonts.ready.then(draw):Promise.resolve(draw());};\n  function loop(){draw();requestAnimationFrame(loop);}\n  draw();requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
-        "audio": {
-          "bgm": [
-            {
-              "src": "bgm:dark",
-              "start": 0,
-              "volume": 0.28,
-              "loop": true
-            }
-          ],
-          "sfx": [
-            {
-              "src": "sfx:impact",
-              "at": 0.1,
-              "volume": 0.85
-            },
-            {
-              "src": "sfx:tick",
-              "at": 3,
-              "volume": 0.55
-            },
-            {
-              "src": "sfx:tick",
-              "at": 5.5,
-              "volume": 0.55
-            },
-            {
-              "src": "sfx:ding",
-              "at": 7.5,
-              "volume": 0.8
-            },
-            {
-              "src": "sfx:riser",
-              "at": 8.5,
-              "volume": 0.5
-            },
-            {
-              "src": "sfx:cash",
-              "at": 12,
-              "volume": 0.85
-            }
-          ]
-        },
-        "notes": "Finance #08: Why The First $100K Takes Forever — Then Explodes",
-        "status": "rendered",
-        "renderedAt": "2026-12-10T06:08:14.726Z",
-        "runId": 48484461964,
-        "artifact": {
-          "id": 16371741985,
-          "name": "renderkit-fin-08-first-100k-mxh5k41v",
-          "sizeBytes": 1752970,
-          "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16371741985/zip"
-        },
-        "release": {
-          "tag": "rk-fin-08-first-100k-mxh5k41v",
-          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-08-first-100k-mxh5k41v",
-          "downloads": [
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v.mp4",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/fin-08-first-100k-mxh5k41v-poster.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-1.jpg",
-            "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-08-first-100k-mxh5k41v/neon-2.jpg"
           ]
         }
       }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:22:59.882Z",
+  "generatedAt": "2026-12-12T04:35:48.548Z",
   "count": 500,
   "files": [
     {
@@ -2167,15 +2167,22 @@
     },
     {
       "name": "rk-bench-100min-v3",
-      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "sha": "07e7048cb20092c766d8a59a08e1058641b3472f",
       "meta": {
         "id": "rk-bench-100min-v3",
-        "stage": "compose",
-        "percent": 88,
-        "updatedAt": "2026-12-12T04:21:40.768Z",
-        "note": "stitching 20 chunks + audio mastering",
-        "seconds": 0,
-        "runId": "48927445003"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:27:47.866Z",
+        "note": "publishing stitched release",
+        "etaSec": 9,
+        "seconds": 293,
+        "runId": "48927445003",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3"
       }
     },
     {
@@ -2195,6 +2202,62 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "06dbad3638a6a8d2decd85ddea3ceb13dd43c8c8",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:35:11.407Z",
+        "note": "publishing stitched release",
+        "etaSec": 1,
+        "seconds": 26,
+        "runId": "48930624357",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 180,
+            "expectedSeconds": 180,
+            "durationDrift": 0,
+            "sizeBytes": 11597497,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 5400,
+            "expectedFrames": 5400,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 180,
+            "audioDuration": 180,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 79.9,
+            "frozenPct": 73.4,
+            "maxStaticRunSec": 8.47,
+            "sceneStaticPct": 51.8,
+            "maxSceneStaticRunSec": 8.47,
+            "blackPct": 2.1,
+            "sampledFrames": 5400,
+            "distinctiveness": 0.197,
+            "audioPeakDb": -1.328614,
+            "audioClipped": 0,
+            "audioLufsI": -15.6,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -8117,15 +8180,22 @@
     },
     {
       "name": "rk-bench-100min-v3",
-      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "sha": "07e7048cb20092c766d8a59a08e1058641b3472f",
       "meta": {
         "id": "rk-bench-100min-v3",
-        "stage": "compose",
-        "percent": 88,
-        "updatedAt": "2026-12-12T04:21:40.768Z",
-        "note": "stitching 20 chunks + audio mastering",
-        "seconds": 0,
-        "runId": "48927445003"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:27:47.866Z",
+        "note": "publishing stitched release",
+        "etaSec": 9,
+        "seconds": 293,
+        "runId": "48927445003",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3"
       }
     },
     {
@@ -8145,6 +8215,62 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "06dbad3638a6a8d2decd85ddea3ceb13dd43c8c8",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:35:11.407Z",
+        "note": "publishing stitched release",
+        "etaSec": 1,
+        "seconds": 26,
+        "runId": "48930624357",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 180,
+            "expectedSeconds": 180,
+            "durationDrift": 0,
+            "sizeBytes": 11597497,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 5400,
+            "expectedFrames": 5400,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 180,
+            "audioDuration": 180,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 79.9,
+            "frozenPct": 73.4,
+            "maxStaticRunSec": 8.47,
+            "sceneStaticPct": 51.8,
+            "maxSceneStaticRunSec": 8.47,
+            "blackPct": 2.1,
+            "sampledFrames": 5400,
+            "distinctiveness": 0.197,
+            "audioPeakDb": -1.328614,
+            "audioClipped": 0,
+            "audioLufsI": -15.6,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -14067,15 +14193,22 @@
     },
     {
       "name": "rk-bench-100min-v3",
-      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "sha": "07e7048cb20092c766d8a59a08e1058641b3472f",
       "meta": {
         "id": "rk-bench-100min-v3",
-        "stage": "compose",
-        "percent": 88,
-        "updatedAt": "2026-12-12T04:21:40.768Z",
-        "note": "stitching 20 chunks + audio mastering",
-        "seconds": 0,
-        "runId": "48927445003"
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:27:47.866Z",
+        "note": "publishing stitched release",
+        "etaSec": 9,
+        "seconds": 293,
+        "runId": "48927445003",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3"
       }
     },
     {
@@ -14095,6 +14228,62 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
+      }
+    },
+    {
+      "name": "rk-e2e-v126-reel",
+      "sha": "06dbad3638a6a8d2decd85ddea3ceb13dd43c8c8",
+      "meta": {
+        "id": "rk-e2e-v126-reel",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T04:35:11.407Z",
+        "note": "publishing stitched release",
+        "etaSec": 1,
+        "seconds": 26,
+        "runId": "48930624357",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 180,
+            "expectedSeconds": 180,
+            "durationDrift": 0,
+            "sizeBytes": 11597497,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 5400,
+            "expectedFrames": 5400,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 180,
+            "audioDuration": 180,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 79.9,
+            "frozenPct": 73.4,
+            "maxStaticRunSec": 8.47,
+            "sceneStaticPct": 51.8,
+            "maxSceneStaticRunSec": 8.47,
+            "blackPct": 2.1,
+            "sampledFrames": 5400,
+            "distinctiveness": 0.197,
+            "audioPeakDb": -1.328614,
+            "audioClipped": 0,
+            "audioLufsI": -15.6,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 27.9,
+        "realtimeX": 6.45
       }
     },
     {
@@ -17373,147 +17562,6 @@
             "audioDuration": 16,
             "avSyncDrift": 0,
             "identicalFramesPct": 2.7,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-21-pando",
-      "sha": "a98bbec4eda0b6f5f415c7602a61443180af55ae",
-      "meta": {
-        "id": "rk-v9r-21-pando",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:47:43.380Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/rk-v9r-21-pando-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-21-pando/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-21-pando",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 8683582,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 4,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-22-baikal",
-      "sha": "debc8ef7d941cff1da1f9fea7f06a15ad7907f42",
-      "meta": {
-        "id": "rk-v9r-22-baikal",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:45:17.837Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/rk-v9r-22-baikal-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-22-baikal/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-22-baikal",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 7965702,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 2.7,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-23-reef",
-      "sha": "733b16f588288dd6bba1f885f4500732ae3b0ac9",
-      "meta": {
-        "id": "rk-v9r-23-reef",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:46:47.625Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/rk-v9r-23-reef-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-23-reef/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-23-reef",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 8679882,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 3.1,
             "frozenPct": 0,
             "maxStaticRunSec": 0,
             "blackPct": 0.4,
