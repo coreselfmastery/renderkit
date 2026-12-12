@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:04:14.307Z",
-  "count": 190,
+  "generatedAt": "2026-12-12T10:17:11.868Z",
+  "count": 191,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -377,6 +377,47 @@
           "name": "viral-2.jpg",
           "size": 144780,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-renderkit-60s-reel-v2",
+      "name": "renderkit · RenderKit in 60 seconds — AI-agent video studio. 9:16 reel.",
+      "published_at": "2026-12-12T10:16:42Z",
+      "created_at": "2026-12-12T10:16:40Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v2",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 228379,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/contact-sheet.jpg"
+        },
+        {
+          "name": "neon-1.jpg",
+          "size": 205933,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-1.jpg"
+        },
+        {
+          "name": "neon-2.jpg",
+          "size": 78808,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-2.jpg"
+        },
+        {
+          "name": "neon-3.jpg",
+          "size": 204353,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-3.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v2-poster.jpg",
+          "size": 12461,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2-poster.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v2.mp4",
+          "size": 14578190,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2.mp4"
         }
       ]
     },
