@@ -19,7 +19,7 @@
     }
   },
   "timeline": {
-    "background": "#05060a",
+    "background": "linear-gradient(160deg,#05060a 0%,#0a0f1c 45%,#0d1428 100%)",
     "fx": {
       "grain": 0.04,
       "vignette": 0.45
@@ -57,10 +57,6 @@
       ]
     },
     "tracks": [
-      {
-        "type": "bg",
-        "src": "linear-gradient(160deg,#05060a 0%,#0a0f1c 45%,#0d1428 100%)"
-      },
       {
         "type": "bgm",
         "src": "bgm:dark",
