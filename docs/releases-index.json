@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:46:46.416Z",
-  "count": 195,
+  "generatedAt": "2026-12-12T11:18:26.063Z",
+  "count": 197,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -377,6 +377,88 @@
           "name": "viral-2.jpg",
           "size": 144780,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-renderkit-60s-reel-v5",
+      "name": "renderkit · RenderKit in 60 seconds — AI-agent video studio. 9:16 reel.",
+      "published_at": "2026-12-12T11:09:47Z",
+      "created_at": "2026-12-12T11:09:45Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v5",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 257565,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/contact-sheet.jpg"
+        },
+        {
+          "name": "neon-1.jpg",
+          "size": 212062,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/neon-1.jpg"
+        },
+        {
+          "name": "neon-2.jpg",
+          "size": 80310,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/neon-2.jpg"
+        },
+        {
+          "name": "neon-3.jpg",
+          "size": 208913,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/neon-3.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v5-poster.jpg",
+          "size": 12461,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/rk-renderkit-60s-reel-v5-poster.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v5.mp4",
+          "size": 14889229,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v5/rk-renderkit-60s-reel-v5.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-renderkit-60s-reel-v4",
+      "name": "renderkit · RenderKit in 60 seconds — AI-agent video studio. 9:16 reel.",
+      "published_at": "2026-12-12T11:17:58Z",
+      "created_at": "2026-12-12T11:17:57Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v4",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 257969,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/contact-sheet.jpg"
+        },
+        {
+          "name": "neon-1.jpg",
+          "size": 212014,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/neon-1.jpg"
+        },
+        {
+          "name": "neon-2.jpg",
+          "size": 80166,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/neon-2.jpg"
+        },
+        {
+          "name": "neon-3.jpg",
+          "size": 209239,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/neon-3.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v4-poster.jpg",
+          "size": 12461,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/rk-renderkit-60s-reel-v4-poster.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v4.mp4",
+          "size": 14556117,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v4/rk-renderkit-60s-reel-v4.mp4"
         }
       ]
     },
