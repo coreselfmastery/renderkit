@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T21:27:16.148Z",
+  "generatedAt": "2026-12-12T03:07:26.113Z",
   "count": 500,
   "files": [
     {
@@ -213,6 +213,17 @@
       }
     },
     {
+      "name": "five-dollars-a-day",
+      "sha": "aaa97a44f54bf45e96fa2885a9d7db69ea74bd4a",
+      "meta": {
+        "id": "five-dollars-a-day",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48923133087",
+        "updatedAt": "2026-12-12T03:06:30.696Z"
+      }
+    },
+    {
       "name": "gw-car-01-02",
       "sha": "455f1d66c05e473599e302d5ad718950de357f01",
       "meta": {
@@ -6085,6 +6096,17 @@
       }
     },
     {
+      "name": "five-dollars-a-day",
+      "sha": "aaa97a44f54bf45e96fa2885a9d7db69ea74bd4a",
+      "meta": {
+        "id": "five-dollars-a-day",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48923133087",
+        "updatedAt": "2026-12-12T03:06:30.696Z"
+      }
+    },
+    {
       "name": "gw-car-01-02",
       "sha": "455f1d66c05e473599e302d5ad718950de357f01",
       "meta": {
@@ -11957,6 +11979,17 @@
       }
     },
     {
+      "name": "five-dollars-a-day",
+      "sha": "aaa97a44f54bf45e96fa2885a9d7db69ea74bd4a",
+      "meta": {
+        "id": "five-dollars-a-day",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48923133087",
+        "updatedAt": "2026-12-12T03:06:30.696Z"
+      }
+    },
+    {
       "name": "gw-car-01-02",
       "sha": "455f1d66c05e473599e302d5ad718950de357f01",
       "meta": {
@@ -17569,95 +17602,6 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
-      }
-    },
-    {
-      "name": "rk-v9r-30-exception",
-      "sha": "b594779b0ab546d62ebf8fec103b8cec1ea0dea7",
-      "meta": {
-        "id": "rk-v9r-30-exception",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:45:30.572Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/rk-v9r-30-exception-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-30-exception",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 6687710,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 6.7,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.6,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "fin-01-compound-trap-mxh5k41v",
-      "sha": "f5d322e4f3257acc7692d6fcd795f7b3541d817d",
-      "meta": {
-        "id": "fin-01-compound-trap-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:12.576Z",
-        "framesDone": 134,
-        "framesTotal": 480,
-        "minutesRendered": 4.5,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/fin-01-compound-trap-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-01-compound-trap-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-01-compound-trap-mxh5k41v"
-      }
-    },
-    {
-      "name": "fin-02-rule-of-72-mxh5k41v",
-      "sha": "2fa21c7a66eb2a6b83690d2964f7602b3b9d3848",
-      "meta": {
-        "id": "fin-02-rule-of-72-mxh5k41v",
-        "stage": "done",
-        "percent": 100,
-        "updatedAt": "2026-12-10T06:07:21.807Z",
-        "framesDone": 29,
-        "framesTotal": 450,
-        "minutesRendered": 1,
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/fin-02-rule-of-72-mxh5k41v-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-fin-02-rule-of-72-mxh5k41v/neon-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-fin-02-rule-of-72-mxh5k41v"
       }
     }
   ]
