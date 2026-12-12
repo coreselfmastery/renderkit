@@ -1,11 +1,11 @@
 {
   "id": "rkpsy-loss",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T10:02:00.686Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 42,
-  "seconds": 310,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T10:02:05.229Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 35,
+  "seconds": 314,
   "runId": "48960276313",
   "claimedAt": "2026-12-12T09:55:12.473Z"
 }
