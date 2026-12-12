@@ -2,9 +2,10 @@
   "id": "rk-genprobe-4",
   "stage": "farm",
   "percent": 5,
-  "updatedAt": "2026-12-12T12:30:13.380Z",
-  "note": "Kaggle farm armed: API token (hidden)",
-  "seconds": 1,
+  "updatedAt": "2026-12-12T12:35:18.413Z",
+  "note": "Kaggle kernels: 1/1 done",
+  "etaSec": 5821,
+  "seconds": 306,
   "runId": "48974306129",
   "claimedAt": "2026-12-12T12:29:24.199Z"
 }
