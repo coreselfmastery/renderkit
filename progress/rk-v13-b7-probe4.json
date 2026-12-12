@@ -1,11 +1,11 @@
 {
   "id": "rk-v13-b7-probe4",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T12:05:15.912Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 12,
-  "seconds": 108,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-12T12:05:18.517Z",
+  "note": "QA gate blocked publish: identical consecutive frames 89.1% > 85%; black-frame 100% > 35%",
+  "etaSec": 0,
+  "seconds": 111,
   "runId": "48971858664",
   "claimedAt": "2026-12-12T12:02:35.963Z"
 }
