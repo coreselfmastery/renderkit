@@ -1,21 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:57:38.117Z",
-  "count": 1,
-  "files": [
-    {
-      "name": "rk-v13-b7-probe2",
-      "sha": "992e04c6aa37eaa54d78a73fadbc2729b2654659",
-      "meta": {
-        "id": "rk-v13-b7-probe2",
-        "duration": 8,
-        "attempts": 1,
-        "output": {
-          "aspect": "16:9",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    }
-  ]
+  "generatedAt": "2026-12-12T11:58:28.527Z",
+  "count": 0,
+  "files": []
 }

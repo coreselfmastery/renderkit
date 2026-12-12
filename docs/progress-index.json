@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:57:39.124Z",
+  "generatedAt": "2026-12-12T11:58:29.491Z",
   "count": 199,
   "files": [
     {
@@ -4570,14 +4570,16 @@
     },
     {
       "name": "rk-v13-b7-probe2",
-      "sha": "33373270a14a35c3a33a609082ddc4dc8f88645a",
+      "sha": "8a7933022436bc48b7db974933cdfdcbae390fd3",
       "meta": {
         "id": "rk-v13-b7-probe2",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "failed",
+        "percent": 100,
+        "updatedAt": "2026-12-12T11:58:03.782Z",
+        "note": "sfx synth failed (dark): Error: spawnSync ffmpeg ENOENT",
+        "seconds": 1,
         "runId": "48971380061",
-        "claimedAt": "2026-12-12T11:57:30.033Z",
-        "updatedAt": "2026-12-12T11:57:30.039Z"
+        "claimedAt": "2026-12-12T11:57:30.033Z"
       }
     },
     {

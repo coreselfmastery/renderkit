@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:44:05.584Z",
-  "count": 9,
+  "generatedAt": "2026-12-12T11:58:30.389Z",
+  "count": 10,
   "files": [
     {
       "name": "gw-r01-backed-by-nothing-03",
@@ -711,6 +711,16 @@
         "attempts": 2,
         "runId": 48943887051,
         "failedAt": "2026-12-12T07:03:38.612Z"
+      }
+    },
+    {
+      "name": "rk-v13-b7-probe2",
+      "sha": "4b0710d423d007e8098f5eeb5352b9f4ef3a6ade",
+      "meta": {
+        "id": "rk-v13-b7-probe2",
+        "attempts": 2,
+        "runId": 48971380061,
+        "failedAt": "2026-12-12T11:58:01.518Z"
       }
     }
   ]
