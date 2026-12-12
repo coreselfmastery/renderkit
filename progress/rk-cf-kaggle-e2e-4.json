@@ -1,12 +1,14 @@
 {
   "id": "rk-cf-kaggle-e2e-4",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T08:19:54.124Z",
+  "percent": 51,
+  "updatedAt": "2026-12-12T08:20:19.190Z",
+  "framesDone": 247,
   "framesTotal": 480,
-  "note": "Chromium frame capture",
-  "etaSec": 7317,
-  "seconds": 1291,
+  "minutesRendered": 8.2,
+  "progressFraction": 0.515,
+  "etaSec": 1265,
+  "seconds": 1316,
   "runId": "48949601546",
   "claimedAt": "2026-12-12T07:56:44.540Z"
 }
