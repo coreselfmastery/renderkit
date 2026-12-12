@@ -1,13 +1,10 @@
 {
   "id": "rk-v128-cache-hit",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T08:39:18.242Z",
-  "note": "timeline job",
-  "durationSeconds": 8,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-12T08:39:19.657Z",
+  "note": "Kaggle farm armed: API token (hidden)",
+  "seconds": 1,
   "runId": "48953281115",
   "claimedAt": "2026-12-12T08:38:06.223Z"
 }
