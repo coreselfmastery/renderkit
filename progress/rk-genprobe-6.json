@@ -1,11 +1,12 @@
 {
   "id": "rk-genprobe-6",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-12T13:31:37.625Z",
-  "note": "timeline compiled",
-  "etaSec": 13298,
-  "seconds": 1813,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T13:31:38.803Z",
+  "framesTotal": 120,
+  "note": "Chromium frame capture",
+  "etaSec": 10283,
+  "seconds": 1815,
   "runId": "48977180303",
   "claimedAt": "2026-12-12T13:00:16.028Z"
 }
