@@ -390,11 +390,17 @@ async function publishJob({ job, outDir, result, log, qa }) {
   } catch (e) { log('publish: WARNING mirror pass failed: ' + e.message.slice(0, 160)); }
 
   // done/<id>.json (html stripped, downloads populated — v3 bugfix)
-  // v12.6: videos COUNT TIME — wall-clock renderSec + realtimeX (video
-  // seconds rendered per wall second) land in done/ AND progress/ so the
-  // Jobs tab, Gallery and `rk watch` can all show them.
-  const renderSec = Number(result && result.seconds) || 0;
+  // v12.6: videos COUNT TIME — renderSec is the HONEST wall clock: measured
+  // from the farm's claim line (progress/<id>.json claimedAt, written by
+  // plan.js and preserved through every chunk update) so chunked 20-runner
+  // jobs report the full render, not just the stitch phase. phaseSec keeps
+  // the publishing runner's own time (stitch / single-runner capture).
+  const pp = await getContents(token, repo, 'progress/' + job.id + '.json');
+  const claimedAtMs = (pp && pp.json && pp.json.claimedAt) ? Date.parse(pp.json.claimedAt) : 0;
+  const phaseSec = Number(result && result.seconds) || 0;
   const durationSec = Number(result && result.durationSec) || 0;
+  const wallSec = claimedAtMs > 0 ? Math.max(1, Math.round((Date.now() - claimedAtMs) / 1000)) : 0;
+  const renderSec = wallSec || phaseSec;
   const timing = renderSec > 0 ? {
     renderSec,
     durationSec: durationSec || undefined,
@@ -419,7 +425,7 @@ async function publishJob({ job, outDir, result, log, qa }) {
   }, 'done ' + job.id, log);
 
   // final progress state (agents poll this file for the download URL)
-  const pp = await getContents(token, repo, 'progress/' + job.id + '.json');
+  // (pp already read above for the claim line — reuse it)
   const finalState = Object.assign({}, (pp && pp.json) || {}, {
     stage: 'done', percent: 100, updatedAt: new Date().toISOString(),
     download: release.downloads[0] || (mirrors[0] && mirrors[0].url),
@@ -427,8 +433,9 @@ async function publishJob({ job, outDir, result, log, qa }) {
     releaseUrl: release.releaseUrl,
     mirrors: mirrors.length ? mirrors.map((m) => m.url) : undefined,
     qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined,
-    renderSec: timing.renderSec, // v12.6: wall-clock + realtime factor
-    realtimeX: timing.realtimeX
+    renderSec: timing.renderSec, // v12.6: full wall clock + realtime factor
+    realtimeX: timing.realtimeX,
+    phaseSec: phaseSec || undefined // the publishing runner's own time (stitch / single-runner capture)
   });
   await withRetry(() => putContents(token, repo, 'progress/' + job.id + '.json', finalState, 'renderkit: progress done ' + job.id, pp && pp.sha), 'progress done ' + job.id, log);
 
@@ -443,7 +450,8 @@ async function publishJob({ job, outDir, result, log, qa }) {
       srtUrl: release.downloads.find((u) => /\.srt$/i.test(u)) || null,
       releaseUrl: release.releaseUrl,
       qa: qa ? { ok: qa.ok, checks: qa.checks } : undefined,
-      renderSeconds: result && result.seconds
+      renderSeconds: timing.renderSec || (result && result.seconds), // v12.6: honest wall clock
+      realtimeX: timing.realtimeX
     }, log, secret);
   }
   if (!okDone) log('publish: WARNING done/ bookkeeping incomplete — finalize may re-finalize');

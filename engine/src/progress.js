@@ -38,6 +38,7 @@ function createProgress({ jobId, outDir, upload, log }) {
   let lastRemoteAt = 0;
   let sha = null;
   let claimedRunId = null; // v11 (H8): plan.js's claim runId must survive every PUT
+  let claimedAt = null;    // v12.6: the claim timestamp survives too — done.renderSec is measured from it
   const filePath = path.join(outDir, 'progress.json');
 
   async function putRemote(state) {
@@ -67,6 +68,7 @@ function createProgress({ jobId, outDir, upload, log }) {
           try {
             const prev = JSON.parse(Buffer.from(jg.content || '', 'base64').toString('utf8'));
             if (prev && prev.runId) claimedRunId = prev.runId;
+            if (prev && prev.claimedAt) claimedAt = prev.claimedAt; // v12.6
           } catch (e) {}
         }
       } catch (e) { /* network — try the sha-less PUT (file may not exist yet) */ }
@@ -74,6 +76,7 @@ function createProgress({ jobId, outDir, upload, log }) {
     // preserve the plan.js claim (or the env-provided run id) on every write
     const payload = Object.assign({}, state);
     if (!payload.runId) payload.runId = claimedRunId || (upload && upload.runId) || undefined;
+    if (!payload.claimedAt && claimedAt) payload.claimedAt = claimedAt; // v12.6: render wall-clock start line
     const body = { message: 'renderkit: progress ' + jobId + ' — ' + state.stage + ' ' + Math.round(state.percent) + '%', content: Buffer.from(JSON.stringify(payload, null, 2)).toString('base64') };
     if (sha) body.sha = sha;
     try {

@@ -400,10 +400,13 @@ async function main() {
         continue;
       }
 
-      // v12.6: videos COUNT TIME — the runner already reports `seconds` into
-      // progress/ on completion; fall back to createdAt->now wall time.
+      // v12.6: videos COUNT TIME — renderSec is the honest wall clock from
+      // the claim line (claimedAt) when available; else the runner-reported
+      // seconds; else createdAt->now.
       const ppPrev = await getContents('progress/' + id + '.json');
-      const renderSec = (ppPrev && ppPrev.json && Number(ppPrev.json.seconds)) ||
+      const claimedAtMs = (ppPrev && ppPrev.json && ppPrev.json.claimedAt) ? Date.parse(ppPrev.json.claimedAt) : 0;
+      const renderSec = (claimedAtMs > 0 && Math.max(1, Math.round((Date.now() - claimedAtMs) / 1000))) ||
+        (ppPrev && ppPrev.json && Number(ppPrev.json.seconds)) ||
         (cur.json.createdAt ? Math.max(1, Math.round((Date.now() - Date.parse(cur.json.createdAt)) / 1000)) : undefined);
       const durationSecFallback = parseDurNum(cur.json.duration);
       const done = slimDone(cur.json, {

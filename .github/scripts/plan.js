@@ -171,6 +171,9 @@ async function claimJob(id) {
     stage: 'claimed',
     percent: 2,
     runId: RUN_ID || null,
+    // v12.6: videos count time — the render wall clock starts HERE (the
+    // claim is the farm's real start line; done.renderSec is measured from it)
+    claimedAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };
   // v11 (H7): the claim is only real when the PUT returns 200/201 — v10 never
