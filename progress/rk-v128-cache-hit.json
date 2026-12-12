@@ -1,12 +1,11 @@
 {
   "id": "rk-v128-cache-hit",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T08:39:31.398Z",
-  "framesTotal": 240,
-  "note": "Chromium frame capture",
-  "etaSec": 75,
-  "seconds": 13,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T08:39:53.169Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 5,
+  "seconds": 35,
   "runId": "48953281115",
   "claimedAt": "2026-12-12T08:38:06.223Z"
 }
