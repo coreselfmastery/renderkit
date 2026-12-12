@@ -1,6 +1,6 @@
 {
   "id": "five-dollars-a-day",
-  "generatedAt": "2026-12-12T02:59:05.301Z",
+  "generatedAt": "2026-12-12T03:04:06.624Z",
   "durationSeconds": 60,
   "aspect": "9:16",
   "viewport": {
@@ -8,55 +8,19 @@
     "h": 1920
   },
   "times": [
-    1,
-    3,
-    6,
     12,
-    20,
-    30,
-    45,
-    56
+    48
   ],
   "frames": [
     {
-      "t": 1,
-      "file": "f-1s.jpg",
-      "bytes": 59489
-    },
-    {
-      "t": 3,
-      "file": "f-3s.jpg",
-      "bytes": 22645
-    },
-    {
-      "t": 6,
-      "file": "f-6s.jpg",
-      "bytes": 53794
-    },
-    {
       "t": 12,
       "file": "f-12s.jpg",
-      "bytes": 75542
+      "bytes": 68876
     },
     {
-      "t": 20,
-      "file": "f-20s.jpg",
-      "bytes": 51773
-    },
-    {
-      "t": 30,
-      "file": "f-30s.jpg",
-      "bytes": 50022
-    },
-    {
-      "t": 45,
-      "file": "f-45s.jpg",
-      "bytes": 49795
-    },
-    {
-      "t": 56,
-      "file": "f-56s.jpg",
-      "bytes": 81077
+      "t": 48,
+      "file": "f-48s.jpg",
+      "bytes": 46580
     }
   ],
   "errors": []
