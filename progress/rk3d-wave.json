@@ -1,14 +1,11 @@
 {
   "id": "rk3d-wave",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-12T09:36:40.277Z",
-  "framesDone": 1659,
-  "framesTotal": 1800,
-  "minutesRendered": 55.3,
-  "progressFraction": 0.922,
-  "etaSec": 132,
-  "seconds": 529,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T09:37:25.320Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 78,
+  "seconds": 574,
   "runId": "48957624402",
   "claimedAt": "2026-12-12T09:26:07.508Z"
 }
