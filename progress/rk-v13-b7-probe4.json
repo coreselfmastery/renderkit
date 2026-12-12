@@ -1,10 +1,11 @@
 {
   "id": "rk-v13-b7-probe4",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-12T12:03:30.990Z",
-  "note": "timeline compiled",
-  "seconds": 3,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T12:03:32.469Z",
+  "framesTotal": 240,
+  "note": "Chromium frame capture",
+  "seconds": 5,
   "runId": "48971858664",
   "claimedAt": "2026-12-12T12:02:35.963Z"
 }
