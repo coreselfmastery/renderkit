@@ -1,11 +1,54 @@
 {
   "id": "rk3d-wave",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T09:37:57.408Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T09:38:09.441Z",
   "note": "publishing public release",
   "etaSec": 19,
   "seconds": 606,
   "runId": "48957624402",
-  "claimedAt": "2026-12-12T09:26:07.508Z"
+  "claimedAt": "2026-12-12T09:26:07.508Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-wave",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 168548689,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.2,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.251792,
+      "audioClipped": 0,
+      "audioLufsI": -15.7,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 719,
+  "realtimeX": 0.08,
+  "phaseSec": 607.3
 }
