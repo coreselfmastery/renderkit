@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:27:32.986Z",
+  "generatedAt": "2026-12-12T12:28:58.062Z",
   "count": 201,
   "releases": [
     {
@@ -642,7 +642,7 @@
         },
         {
           "name": "rk-genprobe-3.mp4",
-          "size": 5965659,
+          "size": 5982903,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3.mp4"
         }
       ]
