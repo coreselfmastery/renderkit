@@ -161,9 +161,19 @@ export default {
         };
 
         let d = await tryWarm(quickTimeout);
+        console.log('[warm] quick probe:', d ? 'HIT' : 'miss');
         if (!d && env.INSTABOX_KEY && env.INSTABOX_MACHINE) {
-          await wakeInstaBox(env);           // paused -> wake, stopped -> start
-          d = await tryWarm(fullTimeout);
+          const woke = await wakeInstaBox(env);   // paused -> resume, stopped -> boot
+          console.log('[warm] wake result:', woke);
+          if (woke) {
+            // the public port proxy converges a few seconds after the machine
+            // flips to running — retry, don't single-shot
+            for (let i = 0; i < 8 && !d; i++) {
+              d = await tryWarm(15000);
+              console.log('[warm] post-wake try', i + 1, ':', d ? 'HIT' : 'miss');
+              if (!d) await new Promise((res) => setTimeout(res, 3000));
+            }
+          }
         } else if (!d) {
           d = await tryWarm(fullTimeout);    // no key: one patient retry
         }
@@ -356,9 +366,12 @@ function farmField(job) {
 
 /* ---- v12.7 wake-on-demand: the free-tier InstaBox machine pauses after 30
  * idle minutes and stops at the run cap. Before giving up on the warm host
- * (and paying the ~90s Actions fallback), the relay wakes it: /wake resumes
- * an idle-paused machine; /start covers a stopped one. Then it polls until the
- * state is running again (typically 3-10s) and the preview retry proceeds.
+ * (and paying the ~90s Actions fallback), the relay starts it. POST /start is
+ * universal: a stopped machine boots fresh (the --restart unless-stopped
+ * container comes back), a paused/suspended one resumes with its programs
+ * (docker + preview host already inside). /wake only covers idle-suspends
+ * that are still queued — a manual or completed suspend answers 409 — so the
+ * relay calls /start and treats 409 as "already starting/running".
  * The key is a Worker SECRET (INSTABOX_KEY); the machine id is INSTABOX_MACHINE. */
 async function wakeInstaBox(env) {
   const key = String(env.INSTABOX_KEY || '');
@@ -366,20 +379,26 @@ async function wakeInstaBox(env) {
   if (!key || !machine) return false;
   const base = 'https://api.instabox.sh/v1/machines/' + encodeURIComponent(machine);
   const headers = { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' };
-  const post = (p) => fetch(base + p, { method: 'POST', headers, body: '{}', signal: AbortSignal.timeout(15000) }).catch(() => null);
-  let r = await post('/wake');
-  if (!r || (r.status >= 400 && r.status !== 409 && r.status !== 429)) {
-    r = await post('/start'); // stopped (run cap) rather than paused
+  // InstaBox POST operations REQUIRE a 1-200 char Idempotency-Key header
+  // (400 bad_request without it — the v12.7 wake silently failed until this).
+  const idem = 'rk-relay-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const post = (p) => fetch(base + p, { method: 'POST', headers: Object.assign({ 'Idempotency-Key': idem }, headers), body: '{}', signal: AbortSignal.timeout(p === '/wake' ? 45000 : 15000) }).catch(() => null);
+  const r = await post('/start');
+  // 202 = start/resume queued · 409 = already running (or starting) · others = try /wake as a last resort
+  if (!r || (r.status >= 400 && r.status !== 409 && r.status !== 425)) {
+    await post('/wake');
   }
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 20; i++) {
     const m = await fetch(base, { headers: { 'Authorization': 'Bearer ' + key }, signal: AbortSignal.timeout(8000) })
       .then((x) => (x.ok ? x.json() : null)).catch(() => null);
-    const ready = m && (/running|starting|resuming/i.test(String(m.state || '')) || (m.runtime && m.runtime.ready));
-    if (/running/i.test(String((m && m.state) || '')) || (m && m.runtime && m.runtime.ready)) return true;
-    if (!ready && m && /stopped|deleted/i.test(String(m.state || ''))) return false;
-    await new Promise((res) => setTimeout(res, 2000));
+    if (!m) { await new Promise((res) => setTimeout(res, 2000)); continue; }
+    if (/running/i.test(String(m.state || '')) || (m.runtime && m.runtime.ready)) return true;
+    if (/stopped|deleted|failed/i.test(String(m.state || '')) && i > 2) {
+      await post('/start');
+    }
+    await new Promise((res) => setTimeout(res, 3000));
   }
-  return true; // waited ~24s — let the caller's retry timeout decide
+  return false; // waited ~60s — caller's retry timeout decides the fallback
 }
 
 /* ---- rate limit: KV-backed when available, isolate fallback ---- */
