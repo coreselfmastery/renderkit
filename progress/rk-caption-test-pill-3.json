@@ -1,11 +1,20 @@
 {
   "id": "rk-caption-test-pill-3",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T10:46:16.505Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T10:46:22.015Z",
   "note": "publishing public release",
   "etaSec": 0,
   "seconds": 15,
   "runId": "48964789210",
-  "claimedAt": "2026-12-12T10:44:57.069Z"
+  "claimedAt": "2026-12-12T10:44:57.069Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-pill-3",
+  "renderSec": 83,
+  "realtimeX": 0.06,
+  "phaseSec": 16.3
 }
