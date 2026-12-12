@@ -1,21 +1,7 @@
 {
-  "generatedAt": "2026-12-12T09:26:29.627Z",
-  "count": 5,
+  "generatedAt": "2026-12-12T09:31:06.661Z",
+  "count": 4,
   "files": [
-    {
-      "name": "rk3d-lattice",
-      "sha": "ea1259bcf52bbc5ff3e527b0ac16bdc402f8ee0a",
-      "meta": {
-        "id": "rk3d-lattice",
-        "duration": 60,
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    },
     {
       "name": "rk3d-orbit",
       "sha": "ab35ea53671c7faa2c2547701afaf49b5b3db130",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:26:31.168Z",
+  "generatedAt": "2026-12-12T09:31:09.331Z",
   "count": 185,
   "files": [
     {
@@ -6568,62 +6568,132 @@
     },
     {
       "name": "rk3d-lattice",
-      "sha": "70558b0b50be5383eb7427e20fd48505c81df8ae",
+      "sha": "28df29010f50e20e7988202e443f0a5e3bc25ca2",
       "meta": {
         "id": "rk3d-lattice",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T09:30:35.876Z",
+        "note": "publishing public release",
+        "etaSec": 6,
+        "seconds": 182,
         "runId": "48957603752",
         "claimedAt": "2026-12-12T09:25:51.168Z",
-        "updatedAt": "2026-12-12T09:25:51.222Z"
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-lattice",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 60,
+            "expectedSeconds": 60,
+            "durationDrift": 0,
+            "sizeBytes": 52003841,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1800,
+            "expectedFrames": 1800,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 60,
+            "audioDuration": 60,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 0.1,
+            "frozenPct": 0,
+            "maxStaticRunSec": 0,
+            "sceneStaticPct": 0,
+            "maxSceneStaticRunSec": 0,
+            "blackPct": 0,
+            "sampledFrames": 1800,
+            "distinctiveness": 0.983,
+            "audioPeakDb": -0.551522,
+            "audioClipped": 0,
+            "audioLufsI": -15.9,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 282,
+        "realtimeX": 0.21,
+        "phaseSec": 183.4
       }
     },
     {
       "name": "rk3d-orbit",
-      "sha": "2f2868df443591c5258054b781141ef5d99c7c35",
+      "sha": "1695d7372643b70c6f369a821a53e9250899a691",
       "meta": {
         "id": "rk3d-orbit",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "capture",
+        "percent": 60,
+        "updatedAt": "2026-12-12T09:30:46.061Z",
+        "framesDone": 1145,
+        "framesTotal": 1800,
+        "minutesRendered": 38.2,
+        "progressFraction": 0.636,
+        "etaSec": 120,
+        "seconds": 180,
         "runId": "48957608529",
-        "claimedAt": "2026-12-12T09:25:55.014Z",
-        "updatedAt": "2026-12-12T09:25:55.020Z"
+        "claimedAt": "2026-12-12T09:25:55.014Z"
       }
     },
     {
       "name": "rk3d-particles",
-      "sha": "8c0b0f712553fd240a56a0f325d3486719ac5014",
+      "sha": "d3d718f6567994483fc055bbfa8e8ff03a255d15",
       "meta": {
         "id": "rk3d-particles",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "capture",
+        "percent": 80,
+        "updatedAt": "2026-12-12T09:30:52.054Z",
+        "framesDone": 1674,
+        "framesTotal": 1800,
+        "minutesRendered": 55.8,
+        "progressFraction": 0.93,
+        "etaSec": 51,
+        "seconds": 203,
         "runId": "48957619123",
-        "claimedAt": "2026-12-12T09:26:03.474Z",
-        "updatedAt": "2026-12-12T09:26:03.478Z"
+        "claimedAt": "2026-12-12T09:26:03.474Z"
       }
     },
     {
       "name": "rk3d-strata",
-      "sha": "f05dee62780e632a5ba64dc958fbe35a0b75e5e9",
+      "sha": "8fd7282a9c8f7e15a042c6f38ddf2b02850b26bb",
       "meta": {
         "id": "rk3d-strata",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "capture",
+        "percent": 30,
+        "updatedAt": "2026-12-12T09:29:43.868Z",
+        "framesDone": 373,
+        "framesTotal": 1800,
+        "minutesRendered": 12.4,
+        "progressFraction": 0.207,
+        "etaSec": 358,
+        "seconds": 153,
         "runId": "48957619123",
-        "claimedAt": "2026-12-12T09:26:05.168Z",
-        "updatedAt": "2026-12-12T09:26:05.168Z"
+        "claimedAt": "2026-12-12T09:26:05.168Z"
       }
     },
     {
       "name": "rk3d-wave",
-      "sha": "43bf920ff62a022a2478cae642ac99efbbd5badd",
+      "sha": "05d47d78402e22a663429b142c5cf63e4be79606",
       "meta": {
         "id": "rk3d-wave",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "capture",
+        "percent": 30,
+        "updatedAt": "2026-12-12T09:29:57.996Z",
+        "framesDone": 373,
+        "framesTotal": 1800,
+        "minutesRendered": 12.4,
+        "progressFraction": 0.207,
+        "etaSec": 296,
+        "seconds": 127,
         "runId": "48957624402",
-        "claimedAt": "2026-12-12T09:26:07.508Z",
-        "updatedAt": "2026-12-12T09:26:07.516Z"
+        "claimedAt": "2026-12-12T09:26:07.508Z"
       }
     }
   ]

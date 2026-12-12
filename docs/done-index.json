@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:40:39.411Z",
-  "count": 175,
+  "generatedAt": "2026-12-12T09:31:10.734Z",
+  "count": 176,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -59358,6 +59358,32 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-1.jpg",
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-30-exception/viral-2.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk3d-lattice",
+      "sha": "f22a054aa308f03e37df4e0b4974e3065504134b",
+      "meta": {
+        "id": "rk3d-lattice",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T09:30:33.441Z",
+        "runId": 48957603752,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-lattice",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 282,
+        "realtimeX": 0.21
       }
     }
   ]
