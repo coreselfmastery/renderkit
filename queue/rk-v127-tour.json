@@ -1,6 +1,6 @@
 {
   "id": "rk-v127-tour",
-  "notes": "v12.7 release tour — the complete RenderKit stack in 60s: zero-install agent path, 3s warm previews (InstaBox + wake-on-demand), the 20-runner farm, the Kaggle T4 AI media farm, Kokoro/Whisper/QA, self-publishing releases. Rendered BY RenderKit as its own proof.",
+  "notes": "v12.7 release tour \u2014 the complete RenderKit stack in 60s: zero-install agent path, 3s warm previews (InstaBox + wake-on-demand), the 20-runner farm, the Kaggle T4 AI media farm, Kokoro/Whisper/QA, self-publishing releases. Rendered BY RenderKit as its own proof.",
   "duration": 60,
   "seed": 127,
   "output": {
@@ -31,28 +31,28 @@
           "zoom": 1,
           "x": 0,
           "y": 0,
-          "ease": "outCubic"
+          "ease": "out"
         },
         {
           "t": 15,
           "zoom": 1.04,
           "x": -0.01,
           "y": 0.004,
-          "ease": "inOutQuad"
+          "ease": "inout"
         },
         {
           "t": 33,
           "zoom": 1.02,
           "x": 0.01,
           "y": -0.004,
-          "ease": "inOutQuad"
+          "ease": "inout"
         },
         {
           "t": 51,
           "zoom": 1.06,
           "x": 0,
           "y": 0,
-          "ease": "outCubic"
+          "ease": "out"
         }
       ]
     },
@@ -173,7 +173,7 @@
       },
       {
         "type": "text",
-        "text": "ZERO INSTALLS · ZERO TOKENS",
+        "text": "ZERO INSTALLS \u00b7 ZERO TOKENS",
         "start": 7.2,
         "end": 14.4,
         "kinetic": "focus",
@@ -254,7 +254,7 @@
       },
       {
         "type": "text",
-        "text": "paused machines resume in 10s · stopped machines boot in 15s",
+        "text": "paused machines resume in 10s \u00b7 stopped machines boot in 15s",
         "start": 20.8,
         "end": 23.8,
         "kinetic": "fade",
@@ -333,7 +333,7 @@
       },
       {
         "type": "text",
-        "text": "REAL AI MEDIA · FREE T4 GPUS",
+        "text": "REAL AI MEDIA \u00b7 FREE T4 GPUS",
         "start": 33,
         "end": 41.6,
         "kinetic": "hormozi",
@@ -349,7 +349,7 @@
       },
       {
         "type": "text",
-        "text": "SDXL IMAGES · MMAUDIO SFX · ACE-STEP MUSIC",
+        "text": "SDXL IMAGES \u00b7 MMAUDIO SFX \u00b7 ACE-STEP MUSIC",
         "start": 36.4,
         "end": 41.6,
         "kinetic": "focus",
@@ -380,7 +380,7 @@
       },
       {
         "type": "text",
-        "text": "KOKORO VO · WHISPER CAPTIONS · QA GATES",
+        "text": "KOKORO VO \u00b7 WHISPER CAPTIONS \u00b7 QA GATES",
         "start": 42.2,
         "end": 49.4,
         "kinetic": "popWords",
