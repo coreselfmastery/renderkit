@@ -1,11 +1,11 @@
 {
   "id": "rk-v128-speed-live",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-12T08:35:33.130Z",
-  "note": "Kaggle kernels: 2/3 done",
-  "etaSec": 17450,
-  "seconds": 918,
+  "stage": "speech",
+  "percent": 4,
+  "updatedAt": "2026-12-12T08:35:47.758Z",
+  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
+  "etaSec": 22393,
+  "seconds": 933,
   "runId": "48951521038",
   "claimedAt": "2026-12-12T08:18:48.566Z"
 }
