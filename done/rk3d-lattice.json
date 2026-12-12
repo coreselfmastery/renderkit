@@ -1,0 +1,118 @@
+{
+  "id": "rk3d-lattice",
+  "duration": 60,
+  "seed": 1388,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#04050a",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-bgm-lofi.wav",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true,
+        "__synth": "lofi"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-sfx-pop.wav",
+        "at": 0.4,
+        "volume": 0.42,
+        "__synth": "pop"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-sfx-snap.wav",
+        "at": 3.6,
+        "volume": 0.42,
+        "__synth": "snap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-sfx-click.wav",
+        "at": 8.6,
+        "volume": 0.42,
+        "__synth": "click"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-sfx-ding.wav",
+        "at": 23.4,
+        "volume": 0.42,
+        "__synth": "ding"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk3d-lattice/.media/sfx-sfx-glitch.wav",
+        "at": 41.8,
+        "volume": 0.42,
+        "__synth": "glitch"
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk3d-lattice.json",
+  "htmlOmitted": true,
+  "htmlBytes": 4946,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T09:30:33.441Z",
+  "runId": 48957603752,
+  "release": {
+    "tag": "rk-rk3d-lattice",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-lattice",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 52003841,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.983,
+      "audioPeakDb": -0.551522,
+      "audioClipped": 0,
+      "audioLufsI": -15.9,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 282,
+  "durationSec": 60,
+  "realtimeX": 0.21
+}
