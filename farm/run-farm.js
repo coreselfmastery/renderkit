@@ -25,6 +25,7 @@ const POLL_INTERVAL_MS = 6000;
 const SESSION_BACKOFF_MS = [12000, 20000, 30000, 45000, 60000];
 const CANCEL_BACKOFF_MS = [15000, 30000, 45000, 60000];
 const MAX_SESSION_WAIT_MS = 4 * 60000;
+const MAX_QUEUED_MS = 6 * 60000;
 const NF_PROBE_INTERVAL_MS = 12000;
 const NF_PROBE_MAX = 8;
 const SHARD_SIZE = { image: 6, sfx: 8, bgm: 1 };
@@ -539,6 +540,8 @@ async function runKernel(k, log) {
   let retried = false;
   let cancels = 0;
   let nfProbes = 0;
+  let queuedSince = null;
+  let queuedRetries = 0;
   const deadline = Date.now() + k.timeoutMs;
   let st = k.reuseExisting
     ? await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }))
@@ -594,6 +597,21 @@ async function runKernel(k, log) {
         const push1 = await pushWithSessionRetry(k.dir, ref, Math.min(Math.max(0, deadline - Date.now()), MAX_SESSION_WAIT_MS), log, k.token, k.timeoutMs, k.onSessionLimit);
         if (push1 && push1.actualRef && push1.actualRef !== ref) { ref = push1.actualRef; log('farm: kernel re-titled — polling actual ref ' + ref); }
         pushed = true;
+      }
+      if (st.status === 'running' && st.state === 'QUEUED') {
+        if (!queuedSince) queuedSince = Date.now();
+        else if ((Date.now() - queuedSince) >= MAX_QUEUED_MS && queuedRetries < 1 && Date.now() < deadline) {
+          queuedRetries++;
+          queuedSince = null;
+          log('farm: kernel ' + ref + ' stuck in QUEUED > ' + Math.round(MAX_QUEUED_MS / 60000) + 'm — deleting & re-pushing');
+          const creds = k.creds || (k.token ? { token: k.token } : kaggleConfig());
+          if (creds) { try { await cancelKernel(creds, ref); } catch (e) {} }
+          pushed = false;
+          st = { status: 'notfound' };
+          continue;
+        }
+      } else if (st.state && st.state !== 'QUEUED') {
+        queuedSince = null;
       }
       await sleep(POLL_INTERVAL_MS + Math.floor(Math.random() * 1500));
       st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'transient' }));
@@ -942,4 +960,4 @@ async function runFarm(opts) {
   };
 }
 
-module.exports = { runFarm, scanFarmTasks, applyFallbacks, applyFarmOutputs, registerImageAssets, pollinationsUrl, synthSfxFor, synthBgmFor, parseCloneSrc, reapOrphanFarmKernels, SHARD_SIZE, TIMEOUT_MINUTES, MAX_SESSION_WAIT_MS };
+module.exports = { runFarm, scanFarmTasks, applyFallbacks, applyFarmOutputs, registerImageAssets, pollinationsUrl, synthSfxFor, synthBgmFor, parseCloneSrc, reapOrphanFarmKernels, SHARD_SIZE, TIMEOUT_MINUTES, MAX_SESSION_WAIT_MS, MAX_QUEUED_MS };
