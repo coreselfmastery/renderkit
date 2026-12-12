@@ -125,6 +125,7 @@ function validateTimeline(job, opts) {
     }
     if (strict) {
       for (const k of Object.keys(tr)) {
+        if (k.startsWith('__')) continue; // engine-internal markers (__synth, __chunkSkip...) — never author typos; the relay strips them on ingest
         if (!KNOWN_TRACK_KEYS.includes(k)) errors.push(at + '."' + k + '" is not a known track key' + didYouMean(k, KNOWN_TRACK_KEYS));
       }
     }
