@@ -1,10 +1,16 @@
 {
   "id": "rk-bench-100min-v3",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T04:26:33.856Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T04:27:47.866Z",
   "note": "publishing stitched release",
   "etaSec": 9,
   "seconds": 293,
-  "runId": "48927445003"
+  "runId": "48927445003",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min-v3/rk-bench-100min-v3-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min-v3"
 }
