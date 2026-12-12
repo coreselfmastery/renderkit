@@ -1,0 +1,391 @@
+{
+  "id": "rk-v128-speed-live",
+  "notes": "v12.8 live speed verification: Kaggle-mounted sdxl-fast, MMAudio fast-pip, ACE-Step uv-tuned, Kokoro CPU voice",
+  "seed": 128,
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "farm": {
+    "parallel": 2,
+    "style": "cinematic photography, ultra sharp, clean lighting"
+  },
+  "assets": [
+    {
+      "id": "hero1",
+      "url": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/farm/out-rk-rk-v128-speed-live-i0-8a4039/hero1.png",
+      "model": "sdxl-fast",
+      "seed": 128
+    },
+    {
+      "id": "hero2",
+      "url": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/farm/out-rk-rk-v128-speed-live-i0-8a4039/hero2.png",
+      "model": "sdxl-fast",
+      "seed": 129
+    }
+  ],
+  "timeline": {
+    "background": "#0a0d14",
+    "tracks": [
+      {
+        "type": "image",
+        "src": "hero1",
+        "start": 0,
+        "end": 4,
+        "kenburns": {
+          "from": 1,
+          "to": 1.08
+        }
+      },
+      {
+        "type": "image",
+        "src": "hero2",
+        "start": 4,
+        "end": 8,
+        "kenburns": {
+          "from": 1,
+          "to": 1.08
+        }
+      },
+      {
+        "type": "text",
+        "text": "RENDERKIT v12.8",
+        "start": 0.3,
+        "end": 3.8,
+        "style": {
+          "size": 5.2,
+          "weight": 900,
+          "color": "#f8fafc",
+          "y": 82
+        }
+      },
+      {
+        "type": "text",
+        "text": "KAGGLE T4 x2 · FAST PIPELINE",
+        "start": 4.2,
+        "end": 7.8,
+        "style": {
+          "size": 4.2,
+          "weight": 800,
+          "color": "#38bdf8",
+          "y": 82
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/kokoro-kokoro-af-heart-speed-stack-verified-across-imag-0.wav",
+        "start": 0.4,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Speed stack verified across image, sound effects, and music.",
+        "__speechLang": "en",
+        "__duration": 3.776
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/farm/out-rk-rk-v128-speed-live-s0-afbf07/sfxf1.flac",
+        "at": 0.2,
+        "seconds": 3,
+        "volume": 0.65
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/farm/out-rk-rk-v128-speed-live-s0-afbf07/sfxf2.flac",
+        "at": 3.8,
+        "seconds": 3,
+        "volume": 0.65
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-speed-live/.media/farm/out-rk-rk-v128-speed-live-b0-055b3b/bgmf3.flac",
+        "start": 0,
+        "seconds": 12,
+        "volume": 0.28,
+        "loop": true
+      }
+    ]
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v128-speed-live.json",
+  "__farm": {
+    "ran": true,
+    "usedKaggle": true,
+    "cacheHits": 0,
+    "kernels": [
+      {
+        "modality": "image",
+        "ref": "corethrive/rk-rk-v128-speed-live-i0-8a4039",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v128-speed-live-i0-8a4039",
+        "ok": true,
+        "outputs": 6,
+        "seconds": 638
+      },
+      {
+        "modality": "sfx",
+        "ref": "corethrive/rk-rk-v128-speed-live-s0-afbf07",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v128-speed-live-s0-afbf07",
+        "ok": true,
+        "outputs": 4,
+        "seconds": 916
+      },
+      {
+        "modality": "bgm",
+        "ref": "corethrive/rk-rk-v128-speed-live-b0-055b3b",
+        "url": "https://www.kaggle.com/code/corethrive/rk-rk-v128-speed-live-b0-055b3b",
+        "ok": true,
+        "outputs": 4,
+        "seconds": 285
+      }
+    ],
+    "outputs": [
+      {
+        "id": "hero1",
+        "file": "hero1.png"
+      },
+      {
+        "id": "hero2",
+        "file": "hero2.png"
+      },
+      {
+        "id": "sfxf1",
+        "file": "sfxf1.flac"
+      },
+      {
+        "id": "sfxf2",
+        "file": "sfxf2.flac"
+      },
+      {
+        "id": "bgmf3",
+        "file": "bgmf3.flac"
+      }
+    ],
+    "fallbacks": [],
+    "degraded": false,
+    "parallel": 2,
+    "seconds": 928
+  },
+  "words": [
+    {
+      "word": "Speed",
+      "start": 0.4,
+      "end": 0.844,
+      "score": 0.769,
+      "emphasis": false
+    },
+    {
+      "word": "stack",
+      "start": 0.885,
+      "end": 1.167,
+      "score": 0.873,
+      "emphasis": false
+    },
+    {
+      "word": "verified",
+      "start": 1.208,
+      "end": 1.692,
+      "score": 0.867,
+      "emphasis": false
+    },
+    {
+      "word": "across",
+      "start": 1.753,
+      "end": 2.036,
+      "score": 0.784,
+      "emphasis": false
+    },
+    {
+      "word": "image,",
+      "start": 2.137,
+      "end": 2.419,
+      "score": 0.865,
+      "emphasis": false
+    },
+    {
+      "word": "sound",
+      "start": 2.843,
+      "end": 3.106,
+      "score": 0.813,
+      "emphasis": false
+    },
+    {
+      "word": "effects,",
+      "start": 3.146,
+      "end": 3.489,
+      "score": 0.927,
+      "emphasis": false
+    },
+    {
+      "word": "and",
+      "start": 3.59,
+      "end": 3.651,
+      "score": 0.94,
+      "emphasis": false
+    },
+    {
+      "word": "music.",
+      "start": 3.712,
+      "end": 4.196,
+      "score": 0.82,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.036,
+      "text": "Speed stack verified across",
+      "words": [
+        {
+          "word": "Speed",
+          "start": 0.4,
+          "end": 0.844,
+          "score": 0.769,
+          "emphasis": false
+        },
+        {
+          "word": "stack",
+          "start": 0.885,
+          "end": 1.167,
+          "score": 0.873,
+          "emphasis": false
+        },
+        {
+          "word": "verified",
+          "start": 1.208,
+          "end": 1.692,
+          "score": 0.867,
+          "emphasis": false
+        },
+        {
+          "word": "across",
+          "start": 1.753,
+          "end": 2.036,
+          "score": 0.784,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.137,
+      "end": 2.419,
+      "text": "image,",
+      "words": [
+        {
+          "word": "image,",
+          "start": 2.137,
+          "end": 2.419,
+          "score": 0.865,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.843,
+      "end": 4.196,
+      "text": "sound effects, and music.",
+      "words": [
+        {
+          "word": "sound",
+          "start": 2.843,
+          "end": 3.106,
+          "score": 0.813,
+          "emphasis": false
+        },
+        {
+          "word": "effects,",
+          "start": 3.146,
+          "end": 3.489,
+          "score": 0.927,
+          "emphasis": false
+        },
+        {
+          "word": "and",
+          "start": 3.59,
+          "end": 3.651,
+          "score": 0.94,
+          "emphasis": false
+        },
+        {
+          "word": "music.",
+          "start": 3.712,
+          "end": 4.196,
+          "score": 0.82,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 9,
+    "captionCount": 3,
+    "voEnd": 4.196,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__tlAudioExtracted": true,
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 594609,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T08:36:38.779Z",
+  "runId": 48951521038,
+  "release": {
+    "tag": "rk-rk-v128-speed-live",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-speed-live",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 8,
+      "expectedSeconds": 8,
+      "durationDrift": 0,
+      "sizeBytes": 15016296,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 240,
+      "expectedFrames": 240,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 8,
+      "audioDuration": 8,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.7,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 240,
+      "distinctiveness": 0.813,
+      "audioPeakDb": -1.576277,
+      "audioClipped": 0,
+      "audioLufsI": -15.2,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 1070,
+  "durationSec": 8,
+  "realtimeX": 0.01
+}
