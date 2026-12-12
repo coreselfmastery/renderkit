@@ -1,0 +1,51 @@
+{
+  "id": "rk3d-wave",
+  "duration": 60,
+  "seed": 1291,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#04050a",
+  "html": "<!doctype html><html><head><meta charset=\"utf-8\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;800&display=swap\">\n<style>\nhtml,body{margin:0;height:100%;overflow:hidden;background:#04050a}\n#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:10}\n#line{font-family:\"Archivo Black\",Impact,\"Arial Black\",sans-serif;font-weight:400;color:#fff;text-align:center;\n font-size:104px;line-height:.92;letter-spacing:-.025em;padding:0 7%;opacity:0;\n text-shadow:0 8px 34px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.95)}\n#sub{position:fixed;left:0;right:0;bottom:13%;text-align:center;font-family:Inter,Helvetica,Arial,sans-serif;\n font-weight:600;font-size:27px;letter-spacing:.30em;color:#b9bfcc;text-transform:uppercase;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.95)}\n#vig{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}\n#bar{position:fixed;left:0;right:0;top:0;height:64px;background:#000;z-index:6}\n#barb{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;z-index:6}</style></head><body>\n<div id=\"vig\"></div><div id=\"bar\"></div><div id=\"barb\"></div>\n<div id=\"wrap\"><div id=\"line\"></div></div><div id=\"sub\"></div>\n<script src=\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js\"></script>\n<script>\n\nvar W=1080,H=1920;\nvar scene=new THREE.Scene();\nvar cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);\nvar rnd=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});\nrnd.setSize(W,H); rnd.setPixelRatio(1);\ndocument.body.appendChild(rnd.domElement);\nvar beats=[{\"t\":0,\"d\":3.6,\"k\":\"WHAT DOES 60 SECONDS SOUND LIKE\",\"sub\":\"like this\"},{\"t\":3.8,\"d\":5.2,\"k\":\"A SURFACE\",\"sub\":\"that never settles\"},{\"t\":9.2,\"d\":6.8,\"k\":\"NOISE IS THE MATERIAL\",\"sub\":\"you only choose the frequency\"},{\"t\":16.2,\"d\":8.2,\"k\":\"PUSH IT\",\"sub\":\"it pushes back\"},{\"t\":24.6,\"d\":9,\"k\":\"EVERY FRAME\",\"sub\":\"is a different ocean\"},{\"t\":33.8,\"d\":9.2,\"k\":\"NO CUTS\",\"sub\":\"one continuous breath\"},{\"t\":43.2,\"d\":8,\"k\":\"RIDE IT\",\"sub\":\"renderkit\"},{\"t\":51.4,\"d\":8.6,\"k\":\"WAVE\",\"sub\":\"60 seconds · one surface\"}];\nvar el=document.getElementById('line'), sub=document.getElementById('sub');\nfunction ease(p){return p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2}\nfunction show(b,t){\n  if(!b){el.style.opacity=0;sub.style.opacity=0;return}\n  var p=(t-b.t)/b.d, a=Math.min(1,p/0.18), o=Math.min(1,(1-p)/0.18);\n  var op=Math.max(0,Math.min(a,o));\n  el.textContent=b.k; el.style.opacity=op;\n  el.style.transform='translateY('+((1-ease(Math.min(1,p/0.18)))*34)+'px) scale('+(0.965+0.035*ease(Math.min(1,p/0.18)))+')';\n  sub.textContent=b.sub||''; sub.style.opacity=op*0.9;\n}\nfunction TT(){\n  try{ if(window.renderkit&&typeof window.renderkit.time==='function') return window.renderkit.time(); }catch(e){}\n  if(window.__RK__&&typeof window.__RK__.time==='number') return window.__RK__.time;\n  if(window.renderkit&&typeof window.renderkit.time==='number') return window.renderkit.time;\n  return 0;\n}\nfunction beatAt(t){for(var i=0;i<beats.length;i++){if(t>=beats[i].t&&t<beats[i].t+beats[i].d)return beats[i]}return null}\nfunction loop(){\n  var t=TT();\n  STEP(t);\n  show(beatAt(t),t);\n  rnd.render(scene,cam);\n  requestAnimationFrame(loop);\n}\nwindow.__rkStart=loop;\n</script>\n<script>\nscene.fog=new THREE.Fog(0x02060d,10,46);\ncam.position.set(0,5.5,13);\ncam.lookAt(0,0,0);\nscene.add(new THREE.AmbientLight(0x88bbff,0.55));\nvar d1=new THREE.DirectionalLight(0x9fd8ff,1.5); d1.position.set(6,12,8); scene.add(d1);\nvar d2=new THREE.DirectionalLight(0xff7a4d,0.9); d2.position.set(-8,4,-6); scene.add(d2);\nvar geo=new THREE.PlaneGeometry(46,46,140,140);\ngeo.rotateX(-Math.PI/2.35);\nvar mat=new THREE.MeshStandardMaterial({color:0x0e2b4a,metalness:.72,roughness:.30,\n  wireframe:false,flatShading:true,emissive:0x031a2e,emissiveIntensity:.7});\nvar mesh=new THREE.Mesh(geo,mat); scene.add(mesh);\nvar wgeo=new THREE.PlaneGeometry(46,46,70,70); wgeo.rotateX(-Math.PI/2.35);\nvar wire=new THREE.Mesh(wgeo,new THREE.MeshBasicMaterial({color:0x36c9ff,wireframe:true,transparent:true,opacity:.16}));\nscene.add(wire);\nvar base=geo.attributes.position.array.slice(0);\nfunction STEP(t){\n  var a=geo.attributes.position.array;\n  for(var i=0;i<a.length;i+=3){\n    var x=base[i], z=base[i+2];\n    var h=Math.sin(x*0.42+t*1.25)*0.95+Math.cos(z*0.36-t*0.95)*0.85\n         +Math.sin((x+z)*0.22+t*0.6)*0.55+Math.sin(x*0.9-t*2.1)*0.18;\n    a[i+1]=h;\n  }\n  geo.attributes.position.needsUpdate=true; geo.computeVertexNormals();\n  var wb=wgeo.attributes.position.array;\n  for(var i=0;i<wb.length;i+=3){\n    var x=wb[i], z=wb[i+2];\n    wb[i+1]=Math.sin(x*0.42+t*1.25)*0.95+Math.cos(z*0.36-t*0.95)*0.85+Math.sin((x+z)*0.22+t*0.6)*0.55;\n  }\n  wgeo.attributes.position.needsUpdate=true;\n  cam.position.x=Math.sin(t*0.11)*3.4;\n  cam.position.y=5.4+Math.sin(t*0.15)*1.3;\n  cam.position.z=13.2+Math.cos(t*0.09)*2.0;\n  cam.lookAt(0,0,0);\n}\n\nwindow.__rkStart&&window.__rkStart();\n</script></body></html>",
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:swoosh",
+        "at": 0.5,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:subdrop",
+        "at": 16.2,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:boom",
+        "at": 33.8,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:whooshlong",
+        "at": 43.2,
+        "volume": 0.42
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  }
+}
