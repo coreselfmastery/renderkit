@@ -1,0 +1,8 @@
+{
+  "id": "rk-tier-probe-farm",
+  "duration": 12,
+  "html": "<b>tier probe</b>",
+  "farm": {
+    "enabled": false
+  }
+}
