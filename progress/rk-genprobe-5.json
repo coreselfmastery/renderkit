@@ -1,8 +1,8 @@
 {
   "id": "rk-genprobe-5",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "failed",
+  "percent": 100,
   "runId": "48976934411",
   "claimedAt": "2026-12-12T12:57:27.532Z",
-  "updatedAt": "2026-12-12T12:57:27.536Z"
+  "updatedAt": "2026-12-12T12:58:44.409Z"
 }
