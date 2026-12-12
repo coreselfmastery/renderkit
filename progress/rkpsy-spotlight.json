@@ -1,11 +1,14 @@
 {
   "id": "rkpsy-spotlight",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T09:56:58.444Z",
+  "percent": 19,
+  "updatedAt": "2026-12-12T09:57:23.466Z",
+  "framesDone": 111,
   "framesTotal": 1800,
-  "note": "Chromium frame capture",
-  "seconds": 3,
+  "minutesRendered": 3.7,
+  "progressFraction": 0.062,
+  "etaSec": 118,
+  "seconds": 28,
   "runId": "48960270499",
   "claimedAt": "2026-12-12T09:55:07.870Z"
 }
