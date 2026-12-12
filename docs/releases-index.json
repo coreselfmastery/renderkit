@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:37:08.183Z",
-  "count": 179,
+  "generatedAt": "2026-12-12T08:40:36.138Z",
+  "count": 180,
   "releases": [
     {
       "tag_name": "rk-rk-v128-speed-live",
@@ -25,6 +25,32 @@
           "name": "rk-v128-speed-live.mp4",
           "size": 15016296,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-v128-cache-hit",
+      "name": "renderkit · v12.8 cross-job rk-farm-cache verification (0s GPU wait, schema compliant)",
+      "published_at": "2026-12-12T08:40:00Z",
+      "created_at": "2026-12-12T08:39:58Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-cache-hit",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 198567,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-v128-cache-hit-poster.jpg",
+          "size": 12463,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit-poster.jpg"
+        },
+        {
+          "name": "rk-v128-cache-hit.mp4",
+          "size": 15047302,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit.mp4"
         }
       ]
     },
