@@ -40,7 +40,12 @@ const PICK = {
     artifact: m.artifact ? { sizeBytes: m.artifact.sizeBytes } : undefined,
     downloads: m.downloads,
     // v12.6: videos count time — duration + wall-clock + realtime factor
-    duration: m.duration, renderSec: m.renderSec, realtimeX: m.realtimeX
+    duration: m.duration, renderSec: m.renderSec, realtimeX: m.realtimeX,
+    // v13 (C4): __look finally has a consumer — the gallery card + the creative
+    // history read the look tokens (palette/type/motion/...) + recipe off the index
+    look: m.__look ? { tokens: m.__look.tokens || null, names: m.__look.names || null } : (m.look || null),
+    recipe: m.recipe || null,
+    audio: m.__audioSummary || null
   }),
   failed: (m) => ({ id: m.id, attempts: m.attempts, runId: m.runId, failedAt: m.failedAt }),
   progress: (m) => m // progress files are small — keep everything the live table uses

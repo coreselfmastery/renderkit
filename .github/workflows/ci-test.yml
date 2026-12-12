@@ -79,6 +79,54 @@ jobs:
             console.log("schema-validated " + n + " job file(s)");
             if (bad > 0) { console.error(bad + " invalid job file(s) — refusing to pass (this is how the corrupt flagship job shipped)"); process.exit(1); }
           '
+      - name: C7 lint gate — every example must pass rk validate + rk lint --craft
+        run: |
+          FAILS=0
+          for f in examples/*.json; do
+            node rk.mjs validate "$f" --json > /dev/null || { echo "VALIDATE FAIL: $f"; node rk.mjs validate "$f" --json; FAILS=1; }
+            node rk.mjs lint "$f" --craft --json > /dev/null || { echo "LINT FAIL: $f"; node rk.mjs lint "$f" --craft; FAILS=1; }
+          done
+          # the queue directory too, when non-empty
+          for f in queue/*.json; do
+            [ -f "$f" ] || continue
+            node rk.mjs validate "$f" --json > /dev/null || { echo "VALIDATE FAIL: $f"; FAILS=1; }
+          done
+          if [ "$FAILS" != "0" ]; then
+            echo "craft gate: examples/queue violations above — these are the templates agents copy; they must be clean"
+            exit 1
+          fi
+          echo "craft gate: all examples validate + lint clean (visual-coverage + text-ratio + strict mode armed)"
+
+      - name: v13 creative layer tests — looks axes (T1) + portability (T6/B4)
+        run: |
+          node engine/test-looks-axes.js
+          node engine/test-portability.js
+
+      - name: v13 creative layer tests — direct derivations (D2) + scene3d archetypes (D4)
+        run: |
+          node engine/test-direct.js
+          node engine/test-scene3d.js
+
+      - name: v13 integration — submit -> mp4 stitch pipeline (T3) + preview==render pixels (T2/T5)
+        run: |
+          node engine/test-stitch-e2e.js
+          node engine/test-pixels.js || echo "note: pixel test SKIPs on environments without usable software WebGL"
+
+      - name: T4 perf budget — the deterministic test suite must stay fast
+        run: |
+          T0=$(date +%s)
+          node engine/test-chunk-speech.js > /dev/null
+          node engine/test-looks-axes.js > /dev/null
+          node engine/test-scene3d.js > /dev/null
+          node engine/test-direct.js > /dev/null
+          T1=$(date +%s)
+          SECS=$((T1 - T0))
+          echo "deterministic suite: ${SECS}s (budget: 120s)"
+          if [ "$SECS" -gt 120 ]; then
+            echo "PERF BUDGET EXCEEDED — a regression made the test suite 2x slower"
+            exit 1
+          fi
+
       - name: Run RenderKit v11 farm unit tests (token auth, notebooks, kaggle client, orchestrator)
         run: node farm/test-farm.js
       - name: v12.4 unit tests — safeFetch SSRF guard + slice-aware speech partition

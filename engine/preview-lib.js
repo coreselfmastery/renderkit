@@ -21,12 +21,9 @@ function createPool() {
     if (launching) return launching;
     launching = (async () => {
       const { chromium } = require('playwright');
-      browser = await chromium.launch({
-        args: [
-          '--force-color-profile=srgb', '--hide-scrollbars', '--mute-audio',
-          '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'
-        ]
-      });
+      const rkArgs = ['--force-color-profile=srgb', '--hide-scrollbars', '--mute-audio', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'];
+      if (typeof process.getuid === 'function' && process.getuid() === 0) rkArgs.push('--no-sandbox');
+      browser = await chromium.launch({ args: rkArgs });
       return browser;
     })();
     const b = await launching;
@@ -34,10 +31,15 @@ function createPool() {
     return b;
   }
 
-  /** Render frames for one job. Returns { frames: [{t, buf}], errors }. */
+  /** Render frames for one job. Returns { frames: [{t, buf}], errors, report }. */
   async function render(job, atIn, maxW) {
     if (!job || typeof job !== 'object' || !(job.html || job.htmlUrl || job.timeline)) {
       throw new Error('job needs html, htmlUrl or timeline');
+    }
+    // v13 (B6): the warm host must apply the look, same as preview-frames.js —
+    // applyLook was render-only, so warm previews lied about colors/type/motion.
+    if (job.look) {
+      try { const { applyLook } = require('./src/looks'); job = applyLook(job); } catch (e) {}
     }
     if (job.timeline && !job.html) {
       const { compileTimeline } = require('./src/timeline');
@@ -92,7 +94,34 @@ function createPool() {
       await context.close().catch(() => {});
     }
     jobs++;
-    return { frames, errors: errors.slice(0, 5) };
+    // v13 (C10): same visual report the Actions preview writes — inline here.
+    let report = null;
+    try {
+      const durations = duration;
+      const VIS = ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d'];
+      const tracks = ((job.timeline || {}).tracks || []).filter(Boolean);
+      const visuals = tracks.filter((t) => VIS.includes(t.type));
+      const imagery = visuals.filter((t) => ['image', 'video', 'graphic', 'scene3d'].includes(t.type));
+      const spans = imagery.map((t) => [Math.max(0, Number(t.start) || 0), Math.min(durations, t.end != null ? Number(t.end) : durations)]).filter(([s, e]) => e > s).sort((a, b) => a[0] - b[0]);
+      let covered = 0, curS = null, curE = null;
+      for (const [s, e] of spans) {
+        if (curS == null) { curS = s; curE = e; }
+        else if (s <= curE) { curE = Math.max(curE, e); }
+        else { covered += curE - curS; curS = s; curE = e; }
+      }
+      if (curS != null) covered += curE - curS;
+      const textish = visuals.filter((t) => ['text', 'counter', 'sticker'].includes(t.type)).length;
+      report = {
+        coverage: durations > 0 ? Number((covered / durations).toFixed(3)) : 0,
+        textRatio: visuals.length ? Number((textish / visuals.length).toFixed(3)) : 0,
+        zPlanes: new Set(visuals.map((t) => Number(t.z) || 0)).size,
+        visualTracks: visuals.length,
+        imageryTracks: imagery.length,
+        look: (job.__look && job.__look.tokens) || job.look || null,
+        errors: errors.slice(0, 5)
+      };
+    } catch (e) {}
+    return { frames, errors: errors.slice(0, 5), report };
   }
 
   return {

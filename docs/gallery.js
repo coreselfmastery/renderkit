@@ -258,6 +258,8 @@ function cardHtml(v, idx) {
     '<span>' + fmtDate(v.dateIso) + '</span>' +
     (v.bytes ? '<span>· ' + fmtBytes(v.bytes) + '</span>' : '') +
     (v.aspect ? '<span>· ' + esc(v.aspect) + (v.fps && !graphic ? ' ' + v.fps + 'fps' : '') + '</span>' : '') +
+    (v.look ? '<span class="vcard-look" title="look tokens (engine/src/looks.js)">· ' + esc(v.look) + '</span>' : '') +
+    (v.recipe ? '<span class="vcard-recipe" title="structure recipe (recipes/index.json)">· ' + esc(v.recipe) + '</span>' : '') +
     '</div>' +
     '<div class="vcard-actions">' +
     '<button class="mini primary" data-play="' + idx + '">' + (graphic ? '▶ View' : '▶ Play') + '</button>' +
@@ -850,6 +852,11 @@ async function loadAll(refresh) {
         v.duration = Number(o.durationSeconds) || parseDurLike(meta.duration) || 0;
         v.fps = o.fps ? String(o.fps) : '';
         v.notes = meta.notes || meta.jobTitle || '';
+        // v13 (C4): __look finally surfaces — palette/type/motion chips on the
+        // gallery card (tokens from done/<id>.json, written by applyLook)
+        const lk = meta.__look && meta.__look.tokens;
+        if (lk) v.look = [lk.palette, lk.type, lk.motion].filter(Boolean).join('/');
+        if (meta.recipe) v.recipe = meta.recipe;
       }));
     }
     VIDEOS.forEach((v) => { v.cls = classify(v); });

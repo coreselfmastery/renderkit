@@ -1,0 +1,46 @@
+name: SLO index
+
+# F9 — regenerates docs/slo-index.json (render wall-clock SLOs bucketed by
+# requested duration) for the static docs/slo.html dashboard. Every 6h is
+# plenty: the SLO view is a trend, not a live monitor, and done-index.json
+# itself only refreshes on the */10 gallery cron.
+#
+# Push mechanism is the IDENTICAL git-commit + pushWithRetry rebase-retry as
+# gallery-index.yml/jobs-index.js (v12.7 — bare pushes lost the race with the
+# render bots' commits twice in one day). And like gallery-index.yml: the
+# GITHUB_TOKEN commit never triggers on:push workflows (GitHub's recursion
+# guard), so pages.yml is dispatched explicitly right after a real commit.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # gh workflow run pages.yml after the commit
+
+concurrency:
+  group: rk-slo-index
+  cancel-in-progress: false # never stack a rebase-retry run on another
+
+jobs:
+  slo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate docs/slo-index.json
+        id: slo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .github/scripts/slo-index.js
+      - name: Redeploy Pages with the fresh index
+        if: steps.slo.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 5
+          gh workflow run pages.yml
+          echo "pages.yml dispatched — the SLO dashboard goes live in ~1 min"

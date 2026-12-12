@@ -1,0 +1,49 @@
+name: Release retention
+
+# C12 — bounded release retention. Every render publishes a Release (rk-*) and
+# GitHub stores those media assets forever (180 releases ~= 4.8 GB today).
+# release-retention.js deletes releases that are BOTH older than
+# RELEASE_TTL_DAYS (90) AND outside the newest KEEP_MIN (50), after appending
+# their metadata to docs/releases-archive.json — and never touches a release
+# whose tag is still referenced by done/ or done-archive.json.
+#
+# Token note: the render bots and the index scripts all authenticate with the
+# built-in github.token + permissions.contents:write (see render.yml /
+# gallery-index.yml), and Release create/delete IS a contents operation — so
+# the built-in token is sufficient here. Only if org/repo policy ever blocks
+# release deletion for Actions tokens, create a PAT with the classic 'repo'
+# scope (or fine-grained 'Contents: read and write') and swap the env below to
+# that secret.
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily at 03:17 UTC (off-peak, never colliding with the */10 gallery cron)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only (no archive PUT, no deletions)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write # releases + tag refs + docs/releases-archive.json PUT
+
+concurrency:
+  group: rk-retention
+  cancel-in-progress: false # two retention runs must never interleave deletes
+
+jobs:
+  retention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prune old rk-* releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RK_REPO: ${{ github.repository }}
+          RELEASE_TTL_DAYS: "90"
+          KEEP_MIN: "50"
+          DRY_RUN: ${{ (inputs.dry_run && '1') || '0' }}
+        run: node .github/scripts/release-retention.js

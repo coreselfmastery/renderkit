@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenderKit SLO</title>
+<style>
+/* palette mirrors docs/g.css :root */
+:root { --bg:#0a0c12; --panel:#12141d; --panel2:#181b26; --border:#232733; --text:#e8eaf2; --muted:#8b91a3; --accent:#7c5cff; --accent2:#22d3a7; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(1200px 700px at 80% -10%, #1a1440 0%, transparent 60%), var(--bg); color:var(--text); font:13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height:100vh; }
+main { max-width:980px; margin:0 auto; padding:28px 20px 60px; }
+h1 { font-size:19px; margin:0 0 4px; letter-spacing:-.3px; } h1 .v { color:var(--accent2); }
+.sub { color:var(--muted); margin:0 0 22px; font-size:12px; }
+h2 { font-size:13px; margin:26px 0 10px; color:var(--accent); letter-spacing:.5px; text-transform:uppercase; }
+table { border-collapse:collapse; width:100%; background:var(--panel); border:1px solid var(--border); }
+th, td { padding:8px 12px; border:1px solid var(--border); text-align:right; white-space:nowrap; }
+th { color:var(--muted); font-weight:600; background:var(--panel2); }
+td.l, th.l { text-align:left; }
+.stats { display:flex; gap:12px; flex-wrap:wrap; }
+.stat { background:var(--panel); border:1px solid var(--border); padding:10px 16px; min-width:112px; text-align:center; }
+.stat b { display:block; font-size:19px; color:var(--accent2); }
+.stat span { color:var(--muted); font-size:11px; }
+.null { color:var(--muted); }
+a { color:var(--accent2); }
+.err { color:#ff6b7d; padding:14px 16px; border:1px solid #ff6b7d; }
+</style>
+</head>
+<body>
+<main>
+<h1>RenderKit <span class="v">SLO</span></h1>
+<p class="sub">render wall-clock SLOs by requested duration — static snapshot of <a href="slo-index.json">slo-index.json</a>, regenerated every 6h by .github/scripts/slo-index.js</p>
+<div class="stats" id="stats"></div>
+<h2>Buckets (by durationSec)</h2>
+<table>
+<thead><tr><th class="l">bucket</th><th>count</th><th>timed</th><th>p50 render (s)</th><th>p95 render (s)</th><th>p50 realtimeX</th><th>mean capture (s)</th></tr></thead>
+<tbody id="buckets"></tbody>
+</table>
+<h2>Slowest renders (top 5)</h2>
+<table>
+<thead><tr><th class="l">job</th><th>render (s)</th><th>duration (s)</th><th>realtimeX</th><th class="l">rendered at</th></tr></thead>
+<tbody id="slowest"></tbody>
+</table>
+<p class="sub" id="meta"></p>
+<div class="err" id="err" hidden></div>
+</main>
+<script>
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f = (v, d) => (v == null || !isFinite(v)) ? '<span class="null">-</span>'
+  : (typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(d == null ? 2 : d) : esc(v));
+fetch('slo-index.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((d) => {
+  const s = d.summary || {};
+  document.getElementById('stats').innerHTML = [
+    ['done jobs', s.done], ['failed', s.failed],
+    ['done rate', s.doneRate == null ? '-' : (s.doneRate * 100).toFixed(1) + '%'],
+    ['p50 wall', f(s.p50WallSec, 0) + 's'], ['p95 wall', f(s.p95WallSec, 0) + 's']
+  ].map((kv) => '<div class="stat"><b>' + esc(kv[1]) + '</b><span>' + kv[0] + '</span></div>').join('');
+  document.getElementById('buckets').innerHTML = (d.buckets || []).map((b) =>
+    '<tr><td class="l">' + esc(b.label) + '</td><td>' + esc(b.count) + '</td><td>' + esc(b.timedCount || 0) +
+    '</td><td>' + f(b.p50RenderSec, 1) + '</td><td>' + f(b.p95RenderSec, 1) +
+    '</td><td>' + f(b.p50RealtimeX) + '</td><td>' + f(b.meanCaptureSec, 1) + '</td></tr>').join('');
+  document.getElementById('slowest').innerHTML = (d.slowest || []).map((j) =>
+    '<tr><td class="l">' + esc(j.id) + '</td><td>' + f(j.renderSec, 0) + '</td><td>' + f(j.durationSec, 1) +
+    '</td><td>' + f(j.realtimeX) + '</td><td class="l">' + esc(j.renderedAt || '-') + '</td></tr>').join('')
+    || '<tr><td colspan="5" class="l"><span class="null">no timed jobs yet</span></td></tr>';
+  document.getElementById('meta').textContent = 'generated ' + (d.generatedAt || '?') + ' UTC';
+}).catch((e) => {
+  const el = document.getElementById('err');
+  el.hidden = false;
+  el.textContent = 'could not load slo-index.json (' + e.message + ') — fetch it directly: ' + location.href.replace(/[^\/]*$/, 'slo-index.json');
+});
+</script>
+</body>
+</html>

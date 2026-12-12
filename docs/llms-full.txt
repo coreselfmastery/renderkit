@@ -1,0 +1,356 @@
+# RenderKit v13 -- Full Agent Reference (docs/llms-full.txt)
+Short guide (read first): docs/llms.txt. Pre-authoring brief: docs/agent-brief.md.
+Everything here is current v13 behavior. Sources: schema/renderkit-job.schema.json,
+engine/src/timeline.js, engine/src/looks.js, engine/src/sfx.js, engine/src/speech.js,
+recipes/index.json, skills/rules.json, worker/relay.js. ASCII only.
+
+## 1. Strict mode + validation (rk validate)
+- Enforces the REAL JSON Schema (schema/renderkit-job.schema.json) via a
+  built-in mini-validator. Canonical schema URL (served by the relay, which
+  proxies the repo copy -- do NOT expect raw.githubusercontent/Pages to serve
+  it): https://renderkit-relay.coreselfmastery.workers.dev/v1/schema
+- Friendly durations accepted everywhere a duration goes: 30, "8s", "1:30",
+  "2m 30s", "1h 5m", "auto" (auto = size to VO speech + tail). Bounds 0.5..14400s.
+- Strict errors, hard fails: unknown job key, unknown track type, unknown
+  kinetic mode, unknown enter/exit/style key, unknown look token, unknown sfx
+  name, unknown recipe id -- each with a did-you-mean suggestion.
+- Track completeness: an image track needs src | search | gen; a text track
+  needs text; a counter needs from/to.
+- publish must be an OBJECT (e.g. publish:{gdrive:{...}}) or omitted;
+  publish:true FAILS the CI gate. Omit it for the default public release.
+- Video srcs must be https URLs; relative paths never resolve on runners.
+
+## 2. Job top-level fields
+- id (required): ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$; never reuse a finished id
+  with different content (done/ idempotency skips it).
+- output (required): { kind: video|graphic (graphic = still -> PNG/JPG
+  release), aspect: 16:9|9:16|1:1|4:5|3:4|21:9|2:1|custom, resolution:
+  1080p|4k, fps, format: mp4|webm|gif|mov|png|jpg, crf, jpegQuality,
+  thumbnails: {count, style, title}, qa, qaAllowFail, width, height, codec,
+  transparent }.
+- duration (required): number | "auto" | friendly string (see S1).
+- Source: exactly ONE of timeline | html | htmlUrl.
+- timeline: see S3. html: inline HTML doc. htmlUrl: URL fetched via safeFetch.
+- look: {palette, type, motion, texture, rhythm, sound} -- one token per axis
+  (S7). No default look; a job that wants one says so.
+- recipe: one of the 14 recipe ids (S10); validated by schema + lint.
+- audio: {vo[], bgm[], sfx[], autoSfx, duck} -- see S9.
+- captions: [{start, end, text}] (word-level timing drives autoSfx + marks).
+- captionsStyle: {position: bottom|top|center, size (fraction of frame
+  height, default 0.05, max 0.3), inset 0.09, color #ffffff, background
+  rgba(0,0,0,0.55), family, weight 700}.
+- fonts: [{family, gfont: true}] (Google Fonts).
+- engine: {workers, chunked} -- chunked:1 opts OUT of long-form fan-out;
+  chunked:2..20 pins the width.
+- seed: integer (deterministic re-renders).
+- watermark: {text | src, position}. speech: {transcribe...} (faster-whisper,
+  WhisperX, Silero VAD). assets, layers, script, notes, settleMs, baseUrl:
+  legacy/auxiliary. publish, farm: advanced (see S13 for farm rules).
+
+## 3. timeline object
+- background: any CSS color/gradient (default #05060a).
+- parallax: strength (1 = default; combines with track z for 2.5D).
+- camera: {keyframes: [{t, zoom, x, y, rot, ease: inout|linear|in|out}]} --
+  the 2.5D virtual camera (MagnatesMedia-style pushes).
+- fx: {grain 0..1, vignette 0..1, letterbox 0..0.45, scanlines bool,
+  scanOpacity 0..1 (default 0.18)}.
+- transitions: [{at, type, dur (default 0.5), color (default #000), accent,
+  dir: left|right|up|down}] -- type: cut|fade|dip|flash|wipe|zoom|ink|paper|
+  slide|glitch|burn|whip|rgbSplit|blur|circleOpen. ink = growing black blot;
+  paper = cutout card sweep; glitch = RGB slice tears.
+- tracks: see S4.
+
+## 4. Track types (complete; every property per type)
+COMMON to all types: id, start (default 0), end, z (parallax depth; negative
+= far background, positive = foreground), x/y (center fractions, default
+0.5), w/h (size fractions), fit: cover|contain, opacity (default 1), blur,
+rounded, enter {type, dur (default 0.45)}, exit {type, dur (default 0.3)},
+keyframes: [{t (local seconds from track.start; required), x, y, scale,
+rotate, opacity, ease: linear|easeIn|easeOut|easeInOut|spring}], edit (image
+pipeline). Enter types: none|fade|slideL|slideR|slideUp|slideDown|zoomIn|
+zoomOut|popIn|bounceUp|spinIn. Exit types: fade|slideL|slideR|slideUp|
+slideDown|zoomIn|zoomOut. Unknown type/kinetic/enter/style key = hard error.
+- image: src (URL / repo path / asset id / gen:<prompt>) OR search {query
+  (required), source: openverse|picsum|pollinations|pixabay|unsplash|pexels
+  (default openverse; the last three need repo secrets), pick (0-based),
+  orientation: wide|square|tall} OR gen {prompt (required), w 1920, h 1080,
+  seed 42, model flux, engine: kaggle|auto|pollinations}; kenburns: true |
+  {from,to} zoom scalars | {from:{zoom,x,y},to:{zoom,x,y}}; edit (below).
+- video: src (https URLs only), trim [startSec, endSec], speed (also
+  retrims audio), muted, volume, transcribe: true (faster-whisper +
+  WhisperX auto-captions), fit, w/h/x/y, keyframes.
+- text: text (required), kinetic, stagger (default 0.05s), hold (focus mode),
+  perWord, emphasis [words], style (below).
+  kinetic: none|fade|popWords|charSlide|typewriter|wobble|focus|shake|hormozi|
+  karaoke|bounce|glitchText (focus = word-by-word spotlight).
+- shape: shape: rect|bar|circle|underline|stripe|block|pill|ring|glow;
+  style {color, x, y, w, h, opacity}.
+- counter: from, to, format ("smart" -> 2.5B / 1.2M / 340K, or "#,###", or
+  printf like "%1.2fB"), prefix, suffix, decimals, pop (scale-pop on hit,
+  default true), style (same object as text).
+- sticker: preset: subscribe|like-bell|badge-live|arrow-up|arrow-right|
+  arrow-curve|lower-third|callout|progress-bar|check-badge|star-burst|
+  sparkle-frame|pill-tag|glass-card|flame|crown|emoji; sub (secondary copy
+  for lower-third/callout); html, svg (custom markup); style; keyframes.
+- graphic: html, svg (raw markup stills; use output.kind=graphic to publish
+  PNG/JPG).
+- audio: src (URL | sfx:<name> | gen:<prompt>), at (exact fire time; "1:20"
+  mm:ss also accepted), volume, loop.
+- bgm: src (bgm:dark | bgm:tense | bgm:lofi | URL), start, volume, loop.
+- vo: src (kokoro:... | tts:... | clone:... (deprecated, auto-converts to
+  Kokoro) | URL), start, volume, fadeIn, fadeOut, fx ("podcast" | "studio").
+- scene3d (v13): scene (one of the 24 archetypes in S6), params
+  {intensity, speed, density, warp, colors: [hex, ...]}, plus the common
+  geometry set (start, end, z, x, y, w, h, opacity). Full-frame or inset.
+style object (text/counter): family, size (vh-rem; 8 = 8% of frame height;
+  default 8), weight (default 900), color, emphColor (default #ffd54a),
+  stroke, strokeWidth, shadow, align left|center|right, valign
+  top|middle|bottom, x 0.5, y 0.5, w 0.86, lineHeight 1.06, caps (default
+  true), tracking, bg (CSS background block).
+edit pipeline (image): removeBg: true | {model: u2net|isnet-general-use|
+  silueta, chroma} (rembg, auto-installed on CI -- THE layered-cutout tool:
+  cut subjects out, stack at different z for parallax); chroma "#00ff00";
+  similarity 0.18; blend 0.1; im [ImageMagick ops: "blur 6", "grayscale",
+  "sepia 80", "rotate 90", "resize 800x600", "crop WxH+X+Y", ...]; imArgs.
+
+## 5. Craft numbers every job is held to
+- 3-second hook: strongest visual + first sfx inside the first 3 seconds.
+- Static holds: no static visual hold > 6s without motion (kenburns / camera /
+  kinetic text).
+- VO fit: ~2.6 words/sec + 0.6s tail (or duration:"auto").
+- Captions: 2-5 word chunks; every caption ends within the job duration.
+- Cuts: 1.5-3.5s average (word-timed, not uniform). Scene transitions
+  0.3-0.45s, paired with an sfx at the same timestamp.
+- Text legibility: >= 2.5rem, one headline per Y band (never overlapping).
+- Audio floor: bgm + >= 2 sfx; ducking on when VO + BGM coexist.
+- SFX variety: >= 3 distinct sfx names across the job (taste, scored).
+
+## 6. scene3d archetypes (24)
+orb | strata | flow | lattice | waveform | particles | tunnel | nebula |
+rings | terrain | grid | helix | vortex | bloom | starfield | plasma |
+crystal | smoke | ocean | fireflies | ribbons | kaleido | monolith |
+tunnelRings
+params: {intensity, speed, density, warp, colors: [hex, ...]}
+Example track (2 lines):
+  {"type":"scene3d","scene":"waveform","start":0,"end":8,"z":-30,
+   "params":{"intensity":0.8,"speed":0.6,"density":0.5,"warp":0.3,"colors":["#22d3ee","#8b5cf6"]}}
+
+## 7. Look tokens (6 axes; 12 x 8 x 6 x 6 x 5 x 5 = 86,400 combos; NO default)
+Every axis changes pixels in v13: type sets display/body font + weight +
+caps + size scale; motion sets real enter/exit animations; texture applies
+grain/vignette/letterbox/scanlines/halftone/scrim; rhythm spaces sfx hits
+and suggests cut cadence; sound suggests bgm/sfx when unset. Explicit job
+styling always wins over tokens (applyLook fills only missing fields).
+- palette (12): goldwindow (dark navy + gold leaf) | bloodsimple (noir red +
+  amber) | terminalgreen (matrix green on black) | papercut (warm paper +
+  burnt orange) | ultraviolet (violet neon + cyan) | morningshow (bright
+  broadcast blue) | moneymoon (liquidity cyan + gold) | brutalist (black +
+  hazard yellow) | botanical (deep green + chartreuse) | sandstorm (desert
+  amber + clay) | coldsteel (gunmetal + signal blue) | risograph (two-ink
+  riso print).
+- type (8): broadcast (big caps + tight tracking) | editorial (serif magazine
+  headline) | monowave (terminal mono) | hormozi (fat stacked caps, viral) |
+  documentary (quiet lower-case doc) | stencil (condensed poster) | handcut
+  (marker annotation) | ticker (caps + data mono mix).
+- motion (6): punchy (fast pops, no exits) | smooth (gentle drift) | kinetic
+  (directional slam) | cinematic (2.5D parallax push) | typewriter (typed
+  reveals) | glitchcut (hard glitch cuts).
+- texture (6): cinema (film grain + letterbox) | clean (nothing, pure vector)
+  | analog (heavy grain + warm CA) | broadcast (scrim behind type only) |
+  print (riso halftone) | hologram (RGB-split scanlines).
+- rhythm (5): reel (shorts hook cadence) | documentary (slow burn chapters) |
+  explainer (steady step reveals) | trailer (rapid escalation) | lecture
+  (one idea per slide).
+- sound (5): documentary (archival + low pulse) | hype (hits + risers) |
+  tense (clock + drones) | playful (pops + coins) | minimal (almost silent,
+  clicks).
+
+## 8. Sound names (keyless synth; unknown name = hard error + did-you-mean)
+SFX one-shots (31): tick, click, pop, snap, blip, typewriter, hat, whoosh,
+whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit,
+punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser,
+heartbeat, airhorn, bass.
+BGM loops (3): bgm:dark (120 BPM dark trap-lite), bgm:tense (100 BPM cinematic
+pulse), bgm:lofi (85 BPM lofi). 8s loops, engine loops them to any duration.
+Sound grammar: whoosh on movement, riser into reveals, impact on numbers;
+autoSfx: {src, per: word|caption, volume 0.5, offset 0.005, minGap 0.08
+(word) / 0.5 (caption)} fires a tick on every word or caption.
+
+## 9. Audio token grammar (src prefixes) + audio object
+- kokoro:<voice>[@speed]:<text> -- premade Kokoro-82M neural voice, 54+
+  voices across 8 languages, CPU, keyless, default voice af_heart. Blends:
+  kokoro:af_heart:0.6+am_michael:0.4:... Multi-voice: kokoro:multi:@1.1:
+  "[af_heart]Line one. [am_michael]Line two."
+- tts:<text> -- generic text-to-speech fallback.
+- clone:<voice>:<text> -- DEPRECATED; auto-converts to Kokoro.
+- bgm:dark | bgm:tense | bgm:lofi -- synthesized loopable bed.
+- sfx:<name> -- one of the 31 names in S8.
+- gen:<prompt> -- MMAudio (MIT) sound effect, runs on the Kaggle GPU farm
+  (budget/keyed; the baked sfx: pack stays keyless).
+- ai: -- farm asset sources (Kaggle GPU farm; keyed tier or gen budget).
+- audio object: vo: [{src, start, volume, fadeIn, fadeOut}], bgm: [{src,
+  start, volume (default 0.25), loop (default true), fadeIn 0.3, fadeOut
+  1.5}], sfx: [{src, at, volume (default 0.8)}], autoSfx (above), duck:
+  {enabled (auto when vo + bgm), threshold (dB e.g. -28; default 0.02
+  linear), ratio 1-30 (default 8), attack, release}. BGM auto-ducks under VO.
+
+## 10. Recipes (14; recipes/index.json -- structure-only skeletons, pair with
+any look; "recipe": "<id>" on the job is validated by schema + lint)
+- three-hook-reel: 9:16 shorts; hook beats 0/1.2/2.4s, proof b-roll under a
+  staggered payoff stack, CTA sticker at the end.
+- chapter-doc: 16:9 long-form; typewriter chapter cards over slow-kenburns
+  archival base, cutout subjects, dataviz, lower-thirds.
+- data-escalation: counter number hook, growing comparison bars, callout
+  stickers on milestones, verdict text.
+- explainer-step: premise text, even step cards + icon b-roll per step, recap.
+- versus-split: 16:9 two-column split, caps labels, parallel counters as
+  judge scales, glitch winner reveal.
+- countdown-banger: 9:16 counter 5->1 with per-number impacts, escalating
+  b-roll cut every 1.4s, glitch reveal.
+- story-arc: cold-open line, status quo, rupture, struggle montage,
+  resolution + thesis.
+- myth-buster: the myth + buzzer sticker, facts x3 with a chart, correction.
+- kinetic-monologue: 9:16 full-frame kinetic type over a blurred backdrop,
+  accent word pops, retention bar (keep it short -- all-type diet).
+- product-drop: 1:1/4:5 logo sting, hero product cutout, feature pills,
+  price counter.
+- tutorial-loop: end-state-first hook, step overlays over a screen capture,
+  result frame.
+- quote-card: 4:5/1:1 serif quote typewritten, attribution, portrait
+  kenburns, grain + letterbox (the one recipe where a long static hold is
+  the point).
+- trend-teardown: 16:9 chart drawing on, callout flags at inflection
+  points, two headline takes, counter evidence.
+- calm-asmr-loop: 9:16/1:1 macro subject, slow kenburns, minimal 2-word
+  reveals, ambient texture (slow on purpose; cut-rhythm rule waived).
+
+## 11. Lint rules (rk lint; craft = blocking, taste = advisory)
+CRAFT (exit 2 on any violation):
+- id-hygiene: id matches ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ and is fresh.
+- one-source: exactly ONE of timeline | html | htmlUrl.
+- duration-bounds: duration 0.5..14400s; every track end > start; track
+  ends within duration (or duration:"auto" with a VO).
+- hook-three-seconds: first 3s contain your strongest visual AND an sfx.
+- static-holds: no static visual hold > 6s without motion.
+- captions-present: narration jobs carry captions (2-5 word chunks).
+- vo-fit: VO fits the duration at ~2.6 words/sec (+0.6s tail) or use "auto".
+- audio-floor: bgm + at least 2 sfx; ducking on when VO + BGM coexist.
+- sfx-unknown: unknown sfx name is an error with a did-you-mean.
+- transitions: every transition has at + type; scene transitions 0.3-0.45s
+  and pair with an sfx at the same timestamp.
+- text-legibility: text >= 2.5rem and one headline per Y band (no overlap).
+- relative-video-src: video layers use https URLs.
+- look-tokens: every set look token exists in looks.js.
+- visual-coverage: timeline jobs >=15s with >=4 visual tracks must have
+  >=30% of duration covered by image/video/graphic tracks.
+- text-ratio: with >=4 visual tracks, text+counter+sticker tracks must be
+  <=70% of visual tracks. A 26-text-track job FAILS.
+- farm-anonymous: anonymous tier never burns farm:/gen:/ai: GPU quota
+  (keyed tier or the 2 farm jobs/day/IP gen budget; cache hits unlimited).
+TASTE (advisory): z-depth (>= 2 different z values), look-authored,
+b-roll-literal (photographable subject + setting + lighting per sentence,
+no generic "cinematic neon moody" filler), sfx-variety (>= 3 distinct),
+word-timing (emphasis on numbers and stakes), cut-rhythm (1.5-3.5s), 
+sound-grammar, export-fit (Shorts 9:16 + hook in 3s, YouTube long 16:9
+30fps, gif only under 10s).
+
+## 12. CLI (rk.mjs; python3 rk.py mirrors every command; every command takes
+--json; one-curl install: curl -O https://coreselfmastery.github.io/renderkit/rk.mjs)
+node rk.mjs validate job.json       real JSON Schema check + friendly
+                                   durations + strict unknown-key/type/
+                                   kinetic errors with did-you-mean (<1s)
+node rk.mjs lint job.json --craft   blocking craft gate (--taste adds notes)
+node rk.mjs review job.json         score + pacing/sound/depth verdict
+                                   (scores gate at 70; never auto-picks)
+node rk.mjs variants job.json --n 4 four real candidates; content preserved,
+                                   form re-scored
+node rk.mjs create "<brief>" --n 4  brief -> thesis + look + job skeleton
+                                   (engine/src/direct.js: 8 candidates x
+                                   mutations x 3 generations, scored by
+                                   engine/src/score.js; writes ranked
+                                   candidates + scorecard)
+node rk.mjs recipe --list | --show <id> | --apply <id>
+node rk.mjs critique <done-or-job.json>  plain-text critique from the visual
+                                   report + scorecard, <= 40 lines
+node rk.mjs preview job.json --at 3,12,27  frames + visual-report.json
+node rk.mjs submit job.json        POST /submit via the relay (no token)
+node rk.mjs watch <id>              live stage / percent / ETA
+node rk.mjs get <id>                prints the download URL when done
+node rk.mjs doctor                  relay health + REMAINING per-IP quota +
+                                   farm armed/unarmed + preview host auth mode
+Exit codes: 0 ok | 2 invalid job | 3 render failed | 4 rate limited | 5 timeout.
+
+## 13. Relay API + rate limits (worker/relay.js)
+Base: https://renderkit-relay.coreselfmastery.workers.dev
+POST /submit               body {key?, job} -> {ok, id, watch}; no token
+                           needed; idempotent (same id + content = same job)
+GET  /v1/jobs/<id>         {state, stage, percent, etaSec, download}
+GET  /v1/jobs/<id>/result   302 to the MP4 when done | 202 | 404
+GET  /v1/jobs/<id>/events   SSE progress stream (no polling storm)
+POST /v1/preview           {job, at: [t, ...]} (max 12 frames; payload
+                           <= 500 KB) -> warm-host frames inline or 202
+GET  /v1/preview/<id>      202 {state:"rendering"} | 200 {state:"ready",
+                           frames: [{t, url | jpgB64}]}
+GET  /v1/schema            renderkit-job.schema.json (canonical schema URL)
+GET  /v1/openapi.json      OpenAPI 3.1 contract
+GET  /v1/limits            live rate-limit numbers
+GET  /health               {ok, repo, queue, rateLimit, previewHost}
+Limits: 10 jobs/hour/IP (KV-backed) | 10 previews/hour/IP | body <= 1.5 MB
+| html <= 600 KB | max duration 14400s. Anonymous tier: farm jobs are
+blocked EXCEPT cache-first farm access with a per-IP daily gen budget -- 2
+farm jobs/day/IP, cache hits unlimited, cold GPU only when budget remains.
+Keyed tier: x-relay-key header or body {"key":...} = the Worker's RELAY_KEY;
+MISSING key = anonymous (fine); WRONG key = 401; matching key = farm + full
+limits. RK_RELAY_KEY env var authenticates rk.mjs automatically.
+
+## 14. Preview flow + visual report
+- Warm host: a persistent Chromium (RK_PREVIEW_URL) renders 3-12 frames in
+  ~1-3s and returns them inline (jpgB64); results KV-cached for 1h. The
+  relay auto-wakes a paused/stopped free-tier host (paused ~10s, stopped
+  ~15s) before falling back to the ~90s Actions path -- the warm host is an
+  accelerator, never a dependency.
+- When RK_PREVIEW_SECRET is configured the warm host requires the shared
+  secret header: the relay sends it automatically; direct curl callers need
+  x-rk-preview-secret.
+- visual-report.json (written with every preview run): per-frame coverage %,
+  text-ratio, z-planes, look tokens applied, page errors, plus an audio
+  summary when audio analysis ran -- loudness LUFS estimate, silence count,
+  onset/beat count, spectral centroid hint.
+- rk critique <done-or-job.json> prints that report + scorecard as <= 40
+  lines of plain text.
+- Actions/Pages fallback serves JPEGs at
+  https://coreselfmastery.github.io/renderkit/previews/<id>/f-<t>s.jpg
+- Local docker path (~6s, no CI): docker run --rm -v $PWD:/w -w /w
+  ghcr.io/coreselfmastery/renderkit-v5:main node engine/preview-frames.js
+  --job job.json --out /tmp/pv --at 2,10,22
+
+## 15. Strict-mode errors (quick list -- all hard fails)
+unknown job key | unknown track type | unknown kinetic mode | unknown
+enter/exit/style key | unknown look token | unknown sfx name (did-you-mean)
+| unknown recipe id | image without src/search/gen | text without text |
+counter without from/to | relative video src | track end > job duration |
+track end <= start | publish:true (must be an object) | anonymous job using
+farm:/gen:/ai: beyond the 2 farm jobs/day/IP gen budget.
+
+## 16. Long-form, stills, and the classic PAT path
+- Long-form: >= 120s auto-chunks to the FULL 20-runner farm (a 3-min reel =
+  20 x 9s chunks; a 100-min benchmark renders in ~15-20 min). Speech is
+  slice-aware: each runner speaks ONLY its window (the script is
+  synthesized once fleet-wide); transform-free stitches copy the video
+  stream. engine.chunked:1 opts out; engine.chunked:2..20 pins the width.
+- Graphic stills: output.kind=graphic -> PNG/JPG release assets
+  (thumbnails, banners, logos, carousels, posts).
+- Classic path (no relay): commit queue/<id>.json to main -- the Render
+  workflow starts INSTANTLY (on.push queue/**, max-parallel 20). Progress
+  commits to progress/<id>.json at every milestone; results publish as
+  GitHub Releases (rk-<id> tags); done/failed keep 30-day retention, then
+  done-archive.json. Static copies: docs/done-index.json,
+  docs/progress-index.json (served on Pages).
+
+## 17. skills.html section map (taste reference, sections 0-14)
+0 the one rule that matters most | 1 word-level timing | 2 pacing + rhythm |
+3 structure (the 3-second hook law) | 4 B-roll rules | 5 kinetic typography
+patterns | 6 sound design table | 7 color + look | 8 camera + parallax (2.5D
+depth) | 9 export decisions | 10 pre-flight checklist | 11 verified external
+skill repos | 12 RenderKit power moves | 13 stickers, keyframes + Hormozi
+captions | 14 code-to-motion, visual alignment + premade neural voices.

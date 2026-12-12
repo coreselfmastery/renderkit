@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-12T09:32:09.011Z",
+  "buckets": [
+    {
+      "label": "0-14s",
+      "from": 0,
+      "to": 15,
+      "count": 51,
+      "timedCount": 2,
+      "p50RenderSec": 1070,
+      "p95RenderSec": 1070,
+      "p50RealtimeX": 0.07,
+      "meanCaptureSec": null
+    },
+    {
+      "label": "15-59s",
+      "from": 15,
+      "to": 60,
+      "count": 91,
+      "timedCount": 4,
+      "p50RenderSec": 2627,
+      "p95RenderSec": 2636,
+      "p50RealtimeX": 0.01,
+      "meanCaptureSec": null
+    },
+    {
+      "label": "60-179s",
+      "from": 60,
+      "to": 180,
+      "count": 26,
+      "timedCount": 2,
+      "p50RenderSec": 1220,
+      "p95RenderSec": 1220,
+      "p50RealtimeX": 0.05,
+      "meanCaptureSec": null
+    },
+    {
+      "label": "180-599s",
+      "from": 180,
+      "to": 600,
+      "count": 4,
+      "timedCount": 2,
+      "p50RenderSec": 576,
+      "p95RenderSec": 576,
+      "p50RealtimeX": 6.45,
+      "meanCaptureSec": null
+    },
+    {
+      "label": "600s+",
+      "from": 600,
+      "to": null,
+      "count": 3,
+      "timedCount": 0,
+      "p50RenderSec": null,
+      "p95RenderSec": null,
+      "p50RealtimeX": null,
+      "meanCaptureSec": null
+    }
+  ],
+  "summary": {
+    "done": 175,
+    "failed": 8,
+    "doneRate": 0.9563,
+    "p50WallSec": 1158,
+    "p95WallSec": 2636,
+    "jobsWithWall": 10,
+    "jobsWithDuration": 175
+  },
+  "slowest": [
+    {
+      "id": "rk-cf-kaggle-e2e-2",
+      "renderedAt": "2026-12-12T06:56:50.223Z",
+      "durationSec": 16,
+      "renderSec": 2636,
+      "realtimeX": 0.01
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-3",
+      "renderedAt": "2026-12-12T07:49:20.876Z",
+      "durationSec": 16,
+      "renderSec": 2627,
+      "realtimeX": 0.01
+    },
+    {
+      "id": "rk-cf-kaggle-e2e-4",
+      "renderedAt": "2026-12-12T08:21:07.002Z",
+      "durationSec": 16,
+      "renderSec": 1462,
+      "realtimeX": 0.01
+    },
+    {
+      "id": "rk-v127-tour-v2b",
+      "renderedAt": "2026-12-12T07:27:56.668Z",
+      "durationSec": 60,
+      "renderSec": 1220,
+      "realtimeX": 0.05
+    },
+    {
+      "id": "rk-v127-tour",
+      "renderedAt": "2026-12-12T06:40:23.823Z",
+      "durationSec": 60,
+      "renderSec": 1158,
+      "realtimeX": 0.05
+    }
+  ]
+}

@@ -264,17 +264,27 @@ async function claimJob(id) {
     const chunks = wantChunks >= 2
       ? Math.min(MAX_CHUNKS, wantChunks)
       : (autoChunk ? MAX_CHUNKS : 0);
+    // v13 (F3): short-form lane — jobs <= 60s render on a WARM bare runner
+    // (cached playwright browsers, no container pull): ~4min setup -> ~2min.
+    const short = chunks === 0 && dur > 0 && dur <= 60 && eng.shortForm !== false;
     if (chunks >= 2) {
       console.error('[plan] chunked fan-out: ' + id + ' -> ' + chunks + ' runner(s) (' + dur + 's)');
       for (let c = 0; c < chunks; c++) {
         out.push({ id, chunk: c, chunks });
         if (out.length >= limit) break;
       }
+    } else if (short) {
+      console.error('[plan] short-form lane: ' + id + ' (' + dur + 's -> warm runner, no container)');
+      out.push({ id, short: true });
     } else {
       out.push({ id });
     }
     if (out.length >= limit) break;
   }
 
+  // v13 (F3): one combined matrix on stdout (the workflow splits by .short so
+  // the container lane never spins up for jobs the warm lane renders in ~2min)
+  const shortCount = out.filter((x) => x.short).length;
+  console.error('[plan] lanes: ' + (out.length - shortCount) + ' container job(s), ' + shortCount + ' short-form job(s)');
   console.log(JSON.stringify(out));
 })();

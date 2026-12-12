@@ -1,0 +1,35 @@
+name: Farm pre-warm (F7)
+on:
+  schedule:
+    - cron: "23 */6 * * *" # every 6h — keeps the Kaggle lanes warm (18.4 min cold start -> ~2.4 min)
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run (push nothing)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: rk-farm-warm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warm the kernel lanes (image/sfx/bgm) — noop push + DeleteKernel
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] && [ -z "$KAGGLE_KEY" ]; then
+            echo "no farm credentials in secrets — nothing to warm (keyless tier)"
+            exit 0
+          fi
+          node farm/warm.js ${{ inputs.dry == true && '--dry' || '' }}

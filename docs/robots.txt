@@ -1,0 +1,8 @@
+# RenderKit crawler policy (docs/ -- the GitHub Pages site)
+# Everything on this site is public and crawlable EXCEPT preview frame
+# dumps (per-job JPEG sets under /previews/ -- thousands of throwaway files).
+
+User-agent: *
+Disallow: /previews/
+
+# Sitemap: https://coreselfmastery.github.io/renderkit/gallery.html

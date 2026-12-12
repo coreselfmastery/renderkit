@@ -54,6 +54,13 @@ async function main() {
   if (!job || typeof job !== 'object' || !(job.html || job.htmlUrl || job.timeline)) {
     throw new Error('job needs html, htmlUrl or timeline');
   }
+  // v13 (B6): preview must SEE the look — applyLook (palette/type/motion/texture
+  // axes) ran only in run-job.js, so previewed jobs rendered without their
+  // tokens and the agent iterated against frames that lied about the render.
+  if (job.look) {
+    const { applyLook } = require('./src/looks');
+    job = applyLook(job);
+  }
   if (job.timeline && !job.html) {
     // timeline jobs: compile exactly like the render does
     const { compileTimeline } = require('./src/timeline');
@@ -146,8 +153,78 @@ async function main() {
     errors: errors.slice(0, 5)
   };
   fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+
+  // ---- v13 (C10): visual-report.json — the compact report agents act on ----
+  const report = visualReport(job, { duration, times, frames, errors, vw, vh });
+  fs.writeFileSync(path.join(outDir, 'visual-report.json'), JSON.stringify(report, null, 2) + '\n');
+  console.log('visual report -> visual-report.json (coverage ' + (report.coverage * 100).toFixed(0) +
+    '%, text-ratio ' + (report.textRatio * 100).toFixed(0) + '%, ' + report.zPlanes + ' z-planes)');
   console.log('preview done: ' + frames.length + ' frame(s) in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's' +
     (errors.length ? ' — ' + errors.length + ' page error(s) (first: ' + String(errors[0]).slice(0, 120) + ')' : ''));
+}
+
+/**
+ * v13 (C10) — the preview's verdict, same numbers the craft gate uses:
+ * coverage, text-ratio, z-planes, look tokens, device mix, audio summary.
+ * Written next to the frames so `rk critique` can judge without a re-render.
+ */
+function visualReport(job, info) {
+  const tracks = ((job.timeline || {}).tracks || []).filter(Boolean);
+  const VIS = ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d'];
+  const IMG = ['image', 'video', 'graphic', 'scene3d'];
+  const visuals = tracks.filter((t) => VIS.includes(t.type));
+  const imagery = visuals.filter((t) => IMG.includes(t.type));
+  const dur = info.duration || 0;
+  // imagery union across [0, dur] — classic interval merge, not naive overlap math
+  const spans = imagery
+    .map((t) => [Math.max(0, Number(t.start) || 0), Math.min(dur, t.end != null ? Number(t.end) : dur)])
+    .filter(([s, e]) => e > s)
+    .sort((a, b) => a[0] - b[0]);
+  let covered = 0;
+  let curS = null, curE = null;
+  for (const [s, e] of spans) {
+    if (curS == null) { curS = s; curE = e; }
+    else if (s <= curE) { curE = Math.max(curE, e); }
+    else { covered += curE - curS; curS = s; curE = e; }
+  }
+  if (curS != null) covered += curE - curS;
+  const coverage = dur > 0 ? Math.max(0, Math.min(1, covered / dur)) : 0;
+  const textish = visuals.filter((t) => ['text', 'counter', 'sticker'].includes(t.type)).length;
+  const textRatio = visuals.length ? Number((textish / visuals.length).toFixed(3)) : 0;
+  const sfx = ((job.audio && job.audio.sfx) || []).concat(tracks.filter((t) => t.type === 'audio'));
+  const vo = ((job.audio && job.audio.vo) || []).concat(tracks.filter((t) => t.type === 'vo'));
+  const deviceMix = visuals.reduce((acc, t) => { acc[t.type] = (acc[t.type] || 0) + 1; return acc; }, {});
+  return {
+    id: job.id || null,
+    generatedAt: new Date().toISOString(),
+    viewport: { w: info.vw || null, h: info.vh || null, durationSeconds: dur },
+    look: (job.__look && job.__look.tokens) || job.look || null,
+    lookNames: (job.__look && job.__look.names) || null,
+    recipe: job.recipe || null,
+    durationSeconds: dur,
+    sampledTimes: info.times,
+    frames: (info.frames || []).map((f) => ({ t: f.t, bytes: f.bytes })),
+    coverage, // imagery-covered share of duration (B2 rule: >= 0.30 for >=15s jobs)
+    textRatio, // text/counter/sticker share of visuals (B2 rule: <= 0.70)
+    zPlanes: new Set(visuals.map((t) => Number(t.z) || 0)).size,
+    deviceMix,
+    imageryTracks: imagery.length,
+    visualTracks: visuals.length,
+    audio: {
+      bgm: !!(((job.audio || {}).bgm || []).length || tracks.some((t) => t.type === 'bgm')),
+      sfxCount: sfx.length,
+      distinctSfx: new Set(sfx.map((t) => String(t.src || '').replace(/^[a-z]+:/i, ''))).size,
+      firstSfxAt: sfx.length ? Math.min(...sfx.map((t) => Number(t.at != null ? t.at : t.start) || 0)) : null,
+      voWords: vo.map((t) => String(t.src || t.script || '')).join(' ').split(/\s+/).filter(Boolean).length,
+      note: 'loudness LUFS / silences / onsets / centroid are analyzed at RENDER time (engine/src/audio-dsp.js) and land in done/<id>.json qa.checks + audio fields'
+    },
+    errors: (info.errors || []).slice(0, 5),
+    gates: [
+      ...(dur >= 15 && visuals.length >= 4 && coverage < 0.3 ? ['visual-coverage: ' + (coverage * 100).toFixed(0) + '% < 30% (image/video/scene3d/graphic must cover at least a third of a >=15s job)'] : []),
+      ...(visuals.length >= 4 && textRatio > 0.7 ? ['text-ratio: ' + (textRatio * 100).toFixed(0) + '% of visuals are text/counter/sticker (max 70%)'] : []),
+      ...(imagery.length === 0 && dur >= 15 ? ['imagery: zero image/video/scene3d/graphic tracks — add b-roll or a WebGL archetype'] : [])
+    ]
+  };
 }
 
 main().catch((e) => {

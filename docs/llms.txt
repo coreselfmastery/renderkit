@@ -1,130 +1,95 @@
-# RenderKit v12.8 — Agent Guide (fast path first)
-
-RenderKit renders creative videos (MP4/WebM/PNG) in GitHub Actions.
-No install, no account, no browser needed. Everything below is callable
-from `curl` + `node` alone.
+# RenderKit v13 -- Agent Guide (fast path first, imagery first)
+Best reels pair imagery (image/scene3d/video b-roll) with sparse kinetic text --
+a job of 26 text tracks will fail the craft gate. RenderKit renders creative
+video (MP4/WebM/PNG) in GitHub Actions: no install, no token, no browser.
 
 ## Live URLs
-- Studio UI:      https://coreselfmastery.github.io/renderkit/
-- Gallery:        https://coreselfmastery.github.io/renderkit/gallery.html
-- Skill cookbook:  https://coreselfmastery.github.io/renderkit/skills.html
-- Job schema:     https://coreselfmastery.github.io/renderkit/schema/renderkit-job.schema.json
-- Job examples:   https://github.com/coreselfmastery/renderkit/tree/main/examples
-- Submit relay:   https://renderkit-relay.coreselfmastery.workers.dev  (no token needed)
-- Live job status: https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/<id>
-- MP4 in one call: https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/<id>/result (302 when done)
-- Preview frames (no token): POST .../v1/preview then GET .../v1/preview/<id>
-- Progress stream: .../v1/jobs/<id>/events (SSE — no polling storm)
-- API contract:   .../v1/openapi.json · .../v1/schema · .../v1/limits
-- Static indexes:  https://coreselfmastery.github.io/renderkit/done-index.json
-                  https://coreselfmastery.github.io/renderkit/progress-index.json
+- Pages:     https://coreselfmastery.github.io/renderkit/ (studio, gallery.html, skills.html)
+- Relay:     https://renderkit-relay.coreselfmastery.workers.dev  (no token needed)
+- Job schema: https://renderkit-relay.coreselfmastery.workers.dev/v1/schema (repo: schema/renderkit-job.schema.json)
+- Examples:  https://github.com/coreselfmastery/renderkit/tree/main/examples
+- Watch: .../v1/jobs/<id> | SSE .../v1/jobs/<id>/events | MP4 .../v1/jobs/<id>/result (302 when done)
+- Preview: POST .../v1/preview then GET .../v1/preview/<id> | API .../v1/openapi.json + .../v1/limits
+- Indexes: https://coreselfmastery.github.io/renderkit/done-index.json + progress-index.json
+
+## What renders well (READ FIRST -- the #1 failure mode is text-only video)
+- IMAGES + VIDEO: keyless stock search (openverse/picsum/pollinations), direct
+  URLs, or gen:<prompt>; stack at different z depths + kenburns for 2.5D
+  parallax; video srcs must be https (relative paths never resolve).
+- 3D: scene3d tracks -- 24 keyless WebGL archetypes (orb, waveform, nebula, particles ...).
+- Kinetic text, counters, charts, captions: the payoff layer, not the diet.
+- VO: kokoro:<voice> (54+ neural voices, keyless, CPU); beds bgm:dark |
+  bgm:tense | bgm:lofi + 31 synth sfx (sfx:whoosh, sfx:riser, sfx:impact).
+Craft gate (rk lint --craft, blocking) exact thresholds:
+- visual-coverage: timeline jobs >=15s with >=4 visual tracks must have >=30%
+  of duration covered by image/video/graphic tracks. text-ratio: with >=4
+  visual tracks, text+counter+sticker must be <=70% of visuals (26 text tracks FAILS).
+- hook: first 3s carries the strongest visual + first sfx; static holds <=6s; vo 2.6 w/s; bgm + >=2 sfx; text >=2.5rem.
+- Long-form: >=120s auto-chunks to the 20-runner farm (slice-aware speech;
+  engine.chunked:1 opts out). Graphic stills: output.kind=graphic.
 
 ## Fast path (no token, ~1 request)
-1. Write a job JSON (see examples/finance-reel-30s.json for a complete reel).
-2. POST it:
-   curl -X POST https://renderkit-relay.coreselfmastery.workers.dev/submit \
+1. Fill docs/agent-brief.md (the 7-decision prompt) BEFORE writing job JSON.
+2. curl -X POST https://renderkit-relay.coreselfmastery.workers.dev/submit \
      -H 'Content-Type: application/json' \
      -d '{"job":{ "id":"my-reel-01", "duration":30, "timeline":{...} }}'
-3. Watch it:  curl https://renderkit-relay.coreselfmastery.workers.dev/v1/jobs/my-reel-01
-   (or stream it: curl -N .../v1/jobs/my-reel-01/events — SSE, zero polling)
-4. When state=done, the response carries the release download URL plus
-   renderSec (wall-clock) and realtimeX (video-seconds per wall-second).
-Rules: id = [A-Za-z0-9._-]{1,64} · body <= 1.5 MB · html <= 600 KB ·
-10 jobs/hour/IP · anonymous tier may NOT use farm:/gen: assets (GPU quota).
-Same id + same content = same job (idempotent, never re-renders).
+3. curl .../v1/jobs/my-reel-01 (or curl -N .../events); state=done -> release URL + renderSec + realtimeX.
+Rules: id [A-Za-z0-9._-]{1,64}; body <=1.5 MB; html <=600 KB; 10 jobs/hour/IP;
+anonymous farm access is cache-first (per-IP daily gen budget: 2 farm
+jobs/day/IP, cache hits unlimited, cold GPU only when budget remains);
+same id + same content = same job (idempotent, never re-renders).
 
-## Keyed tier (optional — farm GPU + full limits)
-Set x-relay-key (header) or body {"key": ...} to the Worker's RELAY_KEY
-secret. A MISSING key is still fine (anonymous tier above); only a WRONG
-key is a 401. Key holders may submit farm:/gen:/ai: jobs and the Kaggle GPU farm
-(v12.8: Kaggle-mounted SDXL weights, sdxl-fast 14-step preset, and
-content-addressed rk-farm-cache for <1s repeat hits). Agents: RK_RELAY_KEY env var does this automatically in rk.mjs.
-Your own PAT path (below) stays exactly as it was — nothing was removed.
-
-## CLI (optional convenience — zero dependencies; python3 rk.py mirrors it)
-node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
-node rk.mjs lint job.json --taste  # craft gate (blocking) + taste notes — rules as data: skills/rules.json
-node rk.mjs review job.json        # pacing + sound + depth + score (gates at 70, never auto-picks)
-node rk.mjs variants job.json --n 4 # four real candidates: content preserved, form re-scored
-node rk.mjs preview job.json --at 3,12,27   # ~1-3s inline (warm host) / ~90s Pages fallback (no token)
-node rk.mjs submit job.json       # POST /submit via the relay (no token)
-node rk.mjs watch <id>            # poll /v1/jobs/<id> live: stage, %, ETA
-node rk.mjs get <id>              # print download URL when done
-node rk.mjs doctor                # network + limits check
-Every command accepts --json. Exit codes: 0 ok · 2 invalid job · 3 render
-failed · 4 rate limited · 5 timeout.
-One-curl install: curl -O https://coreselfmastery.github.io/renderkit/rk.mjs
-(same file mirrored for python: curl -O .../rk.py)
-
-## Preview loop (v12.5 — check framing BEFORE burning a render)
-No token, no browser. One POST, then poll:
-  curl -X POST https://renderkit-relay.coreselfmastery.workers.dev/v1/preview \
-    -H 'Content-Type: application/json' \
+## Preview loop (check framing BEFORE burning a render)
+  curl -X POST .../v1/preview -H 'Content-Type: application/json' \
     -d '{"job": <your job>, "at": [3,12,27]}'
-  # -> warm host ON: 200 {state:'ready', mode:'warm-host', frames:[{t,jpgB64}] inline}
-  #   (the deployed relay runs a persistent-Chromium warm host with
-  #    auto-wake: even from paused it answers in ~10s — never the 90s path)
-  # -> else: 202 {id, etaSec: 90, index: .../previews/<id>/index.json}
-  curl https://renderkit-relay.coreselfmastery.workers.dev/v1/preview/<id>
-  # -> 202 {state:"rendering"} | 200 {state:"ready", frames:[{t,url} or {t,jpgB64}]}
-One Chromium renders 3-12 frames at your timestamps; Pages serves JPEGs at
-https://coreselfmastery.github.io/renderkit/previews/<id>/f-<t>s.jpg
-When RK_PREVIEW_URL is configured (it is — the live relay answers inline in
-~1-3s), frames come back in the same response — no Actions run — and are
-KV-cached for polling. The warm host auto-wakes when paused (free-tier
-machine), so agents always get the fast path.
-`rk preview job.json` does the same thing for you. Fix, re-preview, then submit.
-Local docker path (6s, no CI):
-  docker run --rm -v $PWD:/w -w /w ghcr.io/coreselfmastery/renderkit-v5:main \
-    node engine/preview-frames.js --job job.json --out /tmp/pv --at 2,10,22
+  -> 200 {state:'ready', mode:'warm-host', frames:[{t,jpgB64}]} in ~1-3s
+  -> 202 {id, etaSec:90, index:.../previews/<id>/index.json} (Actions path; poll .../v1/preview/<id>)
+Previews also write visual-report.json: per-frame coverage %, text-ratio,
+z-planes, look tokens applied, page errors; audio summary when analysis ran
+(loudness LUFS estimate, silence count, onset/beat count, spectral centroid
+hint). If RK_PREVIEW_SECRET is set, direct curl callers need x-rk-preview-secret
+(the relay sends it). rk critique prints a <=40-line critique. Fix, re-preview, submit.
 
-## Classic path (your own GitHub PAT, works without the relay)
-Commit queue/<id>.json to main — the Render workflow starts INSTANTLY
-(on.push queue/**, max-parallel 20, auto-chunked long-form fanned out to
-up to 20 runners). Progress is committed to progress/<id>.json at every
-milestone; results publish as GitHub Releases (rk-<id> tags).
+## Keyed tier (optional -- farm GPU + full limits)
+x-relay-key header or body {"key":...} = the Worker's RELAY_KEY. MISSING key =
+anonymous tier (fine); WRONG key = 401. Key holders submit farm:/gen:/ai:
+jobs to the Kaggle GPU farm (mounted SDXL, rk-farm-cache). RK_RELAY_KEY
+env var does this in rk.mjs. PAT classic path: commit queue/<id>.json to
+main; Render starts instantly (20 runners).
 
-## Job format (30-second finance reel skeleton)
-{
-  "id": "fin-reel-compound",            // unique
-  "duration": 30,                        // seconds; "auto" fits narration
-  "aspect": "9:16",                      // 9:16 1:1 16:9 4:5
-  "fps": 30,
-  "timeline": {
-    "background": "linear-gradient(135deg,#0b0e14,#111a2c)",   // any CSS color/gradient
-    "tracks": [
-      { "type": "text", "text": "$1,000 at 8% = $10,062 in 30y", "start": 0, "end": 6,
-        "style": {"size": 6.4, "weight": 900, "color": "#22d3a7"} }
-    ]
-  },
-  "audio": { "vo": [{"src": "kokoro:af_heart:Compound interest turns time into money.", "start": 0.4}],
-             "bgm": [{"src": "bgm:dark", "volume": 0.28, "loop": true}],
-             "sfx": [{"src": "sfx:riser", "at": 5.5}] },
-  "captionsStyle": { "position": "bottom", "karaoke": true },
-  "seed": 7
-}
-Read skills.html before styling decisions — it encodes what actually looks
-good (cuts, sfx recipes, caption density, color systems). v12.4 creative layer:
-LOOKS are composable tokens (palette x type x motion x texture x rhythm x sound
-= 86,400 combos, NO default) — set "look": {...} in the job; RECIPES
-(recipes/index.json, 14) are structure-only skeletons (hook beats, z-depth,
-timing laws) that pair freely with any look.
+## CLI (zero dependencies; rk.py mirrors every command)
+node rk.mjs validate job.json      # REAL schema check, friendly durations
+                                  # ("8s","1:30"), strict unknown-key/type/kinetic errors + did-you-mean
+node rk.mjs lint job.json --craft  # blocking craft gate; --taste advisory
+node rk.mjs review job.json        # score + pacing/sound/depth (gates at 70)
+node rk.mjs create "<brief>" --n 4 # brief -> thesis + look + job skeleton:
+                                  # 8 candidates x mutations x 3 generations, scored + scorecard
+node rk.mjs recipe --list | --show <id> | --apply <id>  # 14 skeletons
+node rk.mjs critique <job-or-done.json>  # <=40-line plain-text critique
+node rk.mjs preview job.json --at 3,12,27 | submit | watch <id> | get <id>
+node rk.mjs doctor  # relay health + REMAINING per-IP quota + farm armed + preview auth
+Exit codes: 0 ok | 2 invalid | 3 render failed | 4 rate limited | 5 timeout.
 
-## What renders well (v12 engine)
-- Text/kinetic captions, karaoke word-highlights, counters, charts
-- Images: stock search (keyless: openverse/picsum/pollinations) or URLs
-- Voiceover: kokoro:<voice> (54+ voices, CPU, keyless) or any audio URL
-- BGM/SFX synthesized keyless: bgm:dark/tense/lofi, sfx:whoosh/riser/impact...
-- Long-form: >=120s auto-chunks to the FULL 20-runner farm — every job,
-    every time (a 3-min reel = 20 x 9s chunks; reels render in minutes);
-    engine.chunked:1 opts out, engine.chunked:2..20 pins the fan-out width
-  speech is slice-aware (each runner speaks ONLY its window — the script is
-  synthesized once fleet-wide, not 20x), and transform-free stitches copy the
-  video stream (-c:v copy) — 100-minute renders land in ~15-20 min
-  (100 min is a BENCHMARK size; real reels are 30-90s)
-- Graphic stills: output.kind=graphic -> PNG/JPG release
+## Job format (30s reel skeleton)
+{ "id":"fin-01","duration":30,"recipe":"three-hook-reel","output":{"aspect":"9:16","fps":30},
+  "look":{"palette":"goldwindow","type":"hormozi","motion":"punchy","texture":"cinema","rhythm":"reel","sound":"hype"},
+  "timeline":{"background":"#0a0c12","tracks":[
+    {"type":"scene3d","scene":"orb","start":0,"end":30,"z":-30,
+     "params":{"intensity":0.7,"speed":0.5,"density":0.6,"warp":0.2,"colors":["#d4af37","#7ef0c9"]}},
+    {"type":"text","text":"$1,000 at 8% = $10,062 in 30y","start":0,"end":6,
+     "kinetic":"hormozi","style":{"size":6.4,"weight":900,"color":"#22d3a7"}}]},
+  "audio":{"vo":[{"src":"kokoro:af_heart:Compound interest turns time into money.","start":0.4}],
+           "bgm":[{"src":"bgm:dark","volume":0.28,"loop":true}],"sfx":[{"src":"sfx:riser","at":5.5}]}}
+Looks = 6 token axes (palette x type x motion x texture x rhythm x sound;
+12 x 8 x 6 x 6 x 5 x 5 = 86,400 combos, NO default) and v13 makes EVERY axis
+change pixels: type = display/body font + weight + caps + size scale; motion =
+real enter/exit animations; texture = grain/vignette/letterbox/scanlines/
+halftone/scrim; rhythm = sfx spacing + cut cadence; sound = suggests bgm/sfx
+when unset. "recipe" = one of the 14 ids (schema + lint). Unknown type/kinetic/
+enter/style key = hard error. Full reference: docs/llms-full.txt.
 
 ## Before you submit
-- node rk.mjs validate job.json   (catches 90% of failures in <1s)
-- durations: every track end <= duration; VO should fit (use "auto")
-- ids: lowercase-with-dashes, never reuse a finished id with new content
+- node rk.mjs validate job.json      (schema + did-you-mean, <1s)
+- node rk.mjs lint job.json --craft  (visual-coverage + text-ratio must PASS)
+- node rk.mjs preview job.json --at 3,12,27  (look at the coverage % first)
+- ids: lowercase-with-dashes; never reuse a finished id with new content

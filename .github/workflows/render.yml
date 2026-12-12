@@ -51,6 +51,8 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      longMatrix: ${{ steps.plan.outputs.longMatrix }}
+      shortMatrix: ${{ steps.plan.outputs.shortMatrix }}
       chunked: ${{ steps.plan.outputs.chunked }}
     steps:
       - uses: actions/checkout@v4
@@ -69,20 +71,99 @@ jobs:
         run: |
           MATRIX=$(node .github/scripts/plan.js)
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          # v13 (F3): split the matrix into the container lane and the warm
+          # short-form lane (jobs <= 60s render without pulling the container)
+          LONG=$(node -e "const m=JSON.parse(process.argv[1]); console.log(JSON.stringify(m.filter(x=>!x.short)))" "$MATRIX")
+          SHORT=$(node -e "const m=JSON.parse(process.argv[1]); console.log(JSON.stringify(m.filter(x=>!!x.short)))" "$MATRIX")
+          echo "longMatrix=$LONG" >> "$GITHUB_OUTPUT"
+          echo "shortMatrix=$SHORT" >> "$GITHUB_OUTPUT"
           CHUNKED=$(node -e "const m=JSON.parse(process.argv[1]); console.log(m.some(x=>x.chunks)?'yes':'no')" "$MATRIX")
           echo "chunked=$CHUNKED" >> "$GITHUB_OUTPUT"
           echo "planned: $MATRIX"
 
+  render-short:
+    # v13 (F3): the warm short-form lane. Jobs <= 60s used to pay ~4 minutes of
+    # runner + container provisioning to render 9 seconds of video; this lane
+    # runs on the bare runner with a CACHED playwright browser + npm ci
+    # (ffmpeg/imagemagick are preinstalled on ubuntu-24.04) -> ~2 min total.
+    needs: plan
+    if: needs.plan.outputs.shortMatrix != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.shortMatrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Engine deps cache (node_modules)
+        uses: actions/cache@v4
+        with:
+          path: engine/node_modules
+          key: rk-engine-nm-${{ runner.os }}-${{ hashFiles('engine/package-lock.json') }}
+
+      - name: Playwright browser cache (the warm part)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: rk-pw-${{ runner.os }}-${{ hashFiles('engine/package-lock.json') }}
+
+      - name: Shared asset cache (stock/fonts/LUTs across parallel workers)
+        uses: actions/cache@v4
+        with:
+          path: .rk-cache
+          key: rk-assets-${{ runner.os }}-v5
+          restore-keys: rk-assets-
+
+      - name: Arm the warm lane
+        run: |
+          cd engine && npm ci --no-audit --no-fund --silent
+          npx playwright install chromium 2>/dev/null | tail -1 || npx playwright install chromium
+          ffmpeg -version | head -1
+
+      - name: Render job (warm lane)
+        env:
+          JOB_ID: ${{ matrix.job.id }}
+          RK_PROGRESS_REPO: ${{ github.repository }}
+          RK_RUN_ID: ${{ github.run_id }}
+          RK_PUBLISH_REPO: ${{ github.repository }}
+          RK_PUBLISH: "1"
+          GITHUB_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          RK_R2_ENDPOINT: ${{ secrets.RK_R2_ENDPOINT }}
+          RK_R2_ACCESS_KEY: ${{ secrets.RK_R2_ACCESS_KEY }}
+          RK_R2_SECRET_KEY: ${{ secrets.RK_R2_SECRET_KEY }}
+          RK_R2_BUCKET: ${{ secrets.RK_R2_BUCKET }}
+          RK_WEBHOOK_SECRET: ${{ secrets.RK_WEBHOOK_SECRET }}
+        run: |
+          mkdir -p "out/${JOB_ID}"
+          node engine/run-job.js --job "queue/${JOB_ID}.json" --out "out/${JOB_ID}"
+
+      - name: Upload rendered media artifact (short lane)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderkit-${{ matrix.job.id }}
+          path: out/${{ matrix.job.id }}
+          if-no-files-found: warn
+
   render:
     needs: plan
-    if: needs.plan.outputs.matrix != '[]'
+    if: needs.plan.outputs.longMatrix != '[]'
     strategy:
       fail-fast: false
       # 20 parallel runners (GitHub public-repo default cap); excess jobs stay
       # QUEUED, never cancelled. Raise to 64 with a self-hosted runner pool.
       max-parallel: 20
       matrix:
-        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+        job: ${{ fromJSON(needs.plan.outputs.longMatrix) }}
     # v5: the pre-baked runner image — Chromium + Node + ffmpeg + ImageMagick +
     # engine deps + top fonts (incl. Arabic/Devanagari) + the /opt/rk-libs
     # creative arsenal + /opt/rk-sfx foley pack. Startup ~5s.
@@ -243,7 +324,7 @@ jobs:
           if-no-files-found: warn
 
   finalize:
-    needs: [plan, render, stitch]
+    needs: [plan, render, render-short, stitch]
     if: always() && needs.plan.outputs.matrix != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
