@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:17:11.868Z",
-  "count": 191,
+  "generatedAt": "2026-12-12T10:21:43.378Z",
+  "count": 192,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -655,6 +655,27 @@
           "name": "viral-2.jpg",
           "size": 172223,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-1/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-caption-test-hormozi-1",
+      "name": "renderkit · rk-caption-test-hormozi-1",
+      "published_at": "2026-12-12T10:21:13Z",
+      "created_at": "2026-12-12T10:21:00Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-hormozi-1",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 123438,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-caption-test-hormozi-1.mp4",
+          "size": 156698,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4"
         }
       ]
     },
