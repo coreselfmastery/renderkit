@@ -1,11 +1,54 @@
 {
   "id": "rkpsy-spotlight",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T10:03:31.965Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T10:03:45.771Z",
   "note": "publishing public release",
   "etaSec": 12,
   "seconds": 396,
   "runId": "48960270499",
-  "claimedAt": "2026-12-12T09:55:07.870Z"
+  "claimedAt": "2026-12-12T09:55:07.870Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-spotlight",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 175214001,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.6,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 5.4,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.85,
+      "audioPeakDb": -1.194728,
+      "audioClipped": 0,
+      "audioLufsI": -17.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 515,
+  "realtimeX": 0.12,
+  "phaseSec": 397.7
 }
