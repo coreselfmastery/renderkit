@@ -1,0 +1,676 @@
+{
+  "id": "rk-v127-tour-v2",
+  "notes": "v12.7 release tour v2 — fixes the 21MIN/ONE-REEL collision (counter y 0.38 vs headline 0.41 = 32px apart with ~150px of text) and the mid-word wrap on the mono sublines",
+  "duration": 60,
+  "seed": 127,
+  "output": {
+    "aspect": "9:16",
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "thumbnails": {
+      "count": 2,
+      "style": "viral",
+      "title": "RENDERKIT 12.7"
+    }
+  },
+  "timeline": {
+    "background": "#05060a",
+    "fx": {
+      "grain": 0.04,
+      "vignette": 0.45
+    },
+    "camera": {
+      "keyframes": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "x": 0,
+          "y": 0,
+          "ease": "outCubic"
+        },
+        {
+          "t": 15,
+          "zoom": 1.04,
+          "x": -0.01,
+          "y": 0.004,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 33,
+          "zoom": 1.02,
+          "x": 0.01,
+          "y": -0.004,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 51,
+          "zoom": 1.06,
+          "x": 0,
+          "y": 0,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    "tracks": [
+      {
+        "type": "bg",
+        "src": "linear-gradient(160deg,#05060a 0%,#0a0f1c 45%,#0d1428 100%)"
+      },
+      {
+        "type": "bgm",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-bgm-dark.wav",
+        "volume": 0.3,
+        "__synth": "dark"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-impact.wav",
+        "at": 0.5,
+        "volume": 0.85,
+        "__synth": "impact"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-whoosh.wav",
+        "at": 7,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-riser.wav",
+        "at": 14.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-ding.wav",
+        "at": 18.4,
+        "volume": 0.8,
+        "__synth": "ding"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-whoosh.wav",
+        "at": 24,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-riser.wav",
+        "at": 32.6,
+        "volume": 0.55,
+        "__synth": "riser"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-ding.wav",
+        "at": 41.8,
+        "volume": 0.75,
+        "__synth": "ding"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-whoosh.wav",
+        "at": 49.6,
+        "volume": 0.6,
+        "__synth": "whoosh"
+      },
+      {
+        "type": "audio",
+        "src": "/__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-sfx-cash.wav",
+        "at": 55.4,
+        "volume": 0.8,
+        "__synth": "cash"
+      },
+      {
+        "type": "text",
+        "text": "RENDERKIT 12.7",
+        "start": 0.2,
+        "end": 2.2,
+        "kinetic": "charSlide",
+        "stagger": 0.04,
+        "style": {
+          "size": 4.2,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.2,
+          "tracking": "0.35em",
+          "caps": true
+        }
+      },
+      {
+        "type": "text",
+        "text": "ONE JSON.",
+        "start": 0.4,
+        "end": 3,
+        "kinetic": "popWords",
+        "emphasis": [
+          "JSON"
+        ],
+        "style": {
+          "size": 11,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ONE VIDEO.",
+        "start": 3,
+        "end": 6.6,
+        "kinetic": "popWords",
+        "emphasis": [
+          "VIDEO"
+        ],
+        "style": {
+          "size": 11,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "ZERO INSTALLS · ZERO TOKENS",
+        "start": 7.2,
+        "end": 14.4,
+        "kinetic": "focus",
+        "stagger": 0.05,
+        "style": {
+          "size": 6.2,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "a single request from any AI agent",
+        "start": 9.6,
+        "end": 14.4,
+        "kinetic": "typewriter",
+        "style": {
+          "size": 2.8,
+          "color": "#8b96ad",
+          "family": "JetBrains Mono",
+          "weight": 400,
+          "y": 0.58,
+          "tracking": "0.02em",
+          "w": 0.8
+        }
+      },
+      {
+        "type": "text",
+        "text": "PREVIEWS: 90s WAS THE FLOOR",
+        "start": 15,
+        "end": 18,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.4,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.18,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "counter",
+        "from": 90,
+        "to": 3,
+        "start": 15.2,
+        "end": 18.2,
+        "format": "smart",
+        "suffix": "s",
+        "pop": true,
+        "style": {
+          "size": 10.5,
+          "color": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.33
+        }
+      },
+      {
+        "type": "text",
+        "text": "THE WARM HOST. WAKE-ON-DEMAND.",
+        "start": 18.6,
+        "end": 23.8,
+        "kinetic": "hormozi",
+        "stagger": 0.05,
+        "emphasis": [
+          "WARM"
+        ],
+        "style": {
+          "size": 5.2,
+          "color": "#ffffff",
+          "emphColor": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.48,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "paused machines resume in 10s · stopped boot in 15s",
+        "start": 20.8,
+        "end": 23.8,
+        "kinetic": "fade",
+        "style": {
+          "size": 2.8,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 600,
+          "y": 0.65,
+          "tracking": "0.02em",
+          "w": 0.8
+        }
+      },
+      {
+        "type": "text",
+        "text": "20 RUNNERS. ONE REEL.",
+        "start": 24.4,
+        "end": 32.4,
+        "kinetic": "popWords",
+        "emphasis": [
+          "20"
+        ],
+        "style": {
+          "size": 7.2,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "a 3-minute reel renders in minutes",
+        "start": 26.6,
+        "end": 29.4,
+        "kinetic": "fade",
+        "style": {
+          "size": 2.8,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 600,
+          "y": 0.62,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 38,
+        "start": 26.6,
+        "end": 30.4,
+        "format": "smart",
+        "suffix": " MIN",
+        "pop": true,
+        "style": {
+          "size": 6.2,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.47
+        }
+      },
+      {
+        "type": "text",
+        "text": "A 100-MINUTE DOCUMENTARY, START TO FINISH",
+        "start": 30.4,
+        "end": 32.4,
+        "kinetic": "fade",
+        "style": {
+          "size": 2.6,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.72,
+          "tracking": "0.02em",
+          "w": 0.8
+        }
+      },
+      {
+        "type": "text",
+        "text": "REAL AI MEDIA ON FREE T4 GPUS",
+        "start": 33,
+        "end": 41.6,
+        "kinetic": "hormozi",
+        "stagger": 0.05,
+        "style": {
+          "size": 4.6,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.3,
+          "tracking": 0.05
+        }
+      },
+      {
+        "type": "text",
+        "text": "SDXL IMAGES · MMAUDIO SFX · ACE-STEP MUSIC",
+        "start": 36.4,
+        "end": 41.6,
+        "kinetic": "focus",
+        "stagger": 0.04,
+        "style": {
+          "size": 3.6,
+          "color": "#ffd54a",
+          "family": "Inter",
+          "weight": 800,
+          "y": 0.47,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "fresh Kaggle notebooks per job",
+        "start": 38.8,
+        "end": 41.6,
+        "kinetic": "typewriter",
+        "style": {
+          "size": 2.8,
+          "color": "#8b96ad",
+          "family": "JetBrains Mono",
+          "weight": 400,
+          "y": 0.63,
+          "tracking": "0.02em",
+          "w": 0.8
+        }
+      },
+      {
+        "type": "text",
+        "text": "KOKORO VO · WHISPER CAPTIONS · QA GATES",
+        "start": 42.2,
+        "end": 49.4,
+        "kinetic": "popWords",
+        "stagger": 0.04,
+        "emphasis": [
+          "KOKORO",
+          "WHISPER",
+          "QA"
+        ],
+        "style": {
+          "size": 4.6,
+          "color": "#ffffff",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "the release publishes itself",
+        "start": 46.6,
+        "end": 49.4,
+        "kinetic": "fade",
+        "style": {
+          "size": 3.2,
+          "color": "#8b96ad",
+          "family": "Inter",
+          "weight": 600,
+          "y": 0.56,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "THIS VIDEO?",
+        "start": 50,
+        "end": 52.6,
+        "kinetic": "popWords",
+        "style": {
+          "size": 6.4,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.34,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "text",
+        "text": "RENDERED BY RENDERKIT.",
+        "start": 52.6,
+        "end": 58.6,
+        "kinetic": "hormozi",
+        "stagger": 0.05,
+        "emphasis": [
+          "RENDERKIT"
+        ],
+        "style": {
+          "size": 7.4,
+          "color": "#ffd54a",
+          "emphColor": "#22d3a7",
+          "family": "Archivo Black",
+          "y": 0.42,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "start": 54,
+        "end": 59.4,
+        "style": {
+          "x": 0.5,
+          "y": 0.79
+        }
+      },
+      {
+        "type": "text",
+        "text": "github.com/coreselfmastery/renderkit",
+        "start": 55.6,
+        "end": 59.4,
+        "kinetic": "fade",
+        "style": {
+          "size": 2.6,
+          "color": "#8b96ad",
+          "family": "JetBrains Mono",
+          "weight": 400,
+          "y": 0.72,
+          "tracking": "0.02em"
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 0,
+        "end": 6,
+        "style": {
+          "color": "#22d3a7",
+          "x": 0.018,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 6,
+        "end": 12,
+        "style": {
+          "color": "#ffd54a",
+          "x": 0.982,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 12,
+        "end": 18,
+        "style": {
+          "color": "#22d3a7",
+          "x": 0.018,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 18,
+        "end": 24,
+        "style": {
+          "color": "#ffd54a",
+          "x": 0.982,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 24,
+        "end": 30,
+        "style": {
+          "color": "#22d3a7",
+          "x": 0.018,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 30,
+        "end": 36,
+        "style": {
+          "color": "#ffd54a",
+          "x": 0.982,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 36,
+        "end": 42,
+        "style": {
+          "color": "#22d3a7",
+          "x": 0.018,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 42,
+        "end": 48,
+        "style": {
+          "color": "#ffd54a",
+          "x": 0.982,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 48,
+        "end": 54,
+        "style": {
+          "color": "#22d3a7",
+          "x": 0.018,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      },
+      {
+        "type": "shape",
+        "shape": "bar",
+        "start": 54,
+        "end": 60,
+        "style": {
+          "color": "#ffd54a",
+          "x": 0.982,
+          "y": 0.57,
+          "w": 0.006,
+          "h": 0.5
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "at": 6.8,
+        "type": "flash",
+        "dur": 0.3,
+        "color": "#22d3a7"
+      },
+      {
+        "at": 14.8,
+        "type": "slide",
+        "dur": 0.4,
+        "dir": "left"
+      },
+      {
+        "at": 23.9,
+        "type": "flash",
+        "dur": 0.3,
+        "color": "#ffd54a"
+      },
+      {
+        "at": 32.8,
+        "type": "glitch",
+        "dur": 0.35
+      },
+      {
+        "at": 41.8,
+        "type": "slide",
+        "dur": 0.4,
+        "dir": "up"
+      },
+      {
+        "at": 49.8,
+        "type": "flash",
+        "dur": 0.3,
+        "color": "#22d3a7"
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "kokoro:am_michael:0.6+af_sarah:0.4@1.02:RenderKit twelve point seven. The zero install video studio for AI agents. One JSON. One request. No installs, no tokens. Previews used to take ninety seconds on a cold runner. The warm host answers in three. A persistent Chromium, wired through the relay, with wake on demand. Paused machines resume in ten seconds. Stopped machines boot in fifteen. Submit through the relay, and twenty GitHub runners fan out in parallel. A three minute reel renders in minutes. A hundred minute documentary in under forty. The Kaggle farm turns prompts into real AI media. S D X L images. M M Audio sound. ACE Step music. On free T four GPUs. Kokoro voices. Whisper captions. Q A gates. The release publishes itself. This video? Rendered by RenderKit.",
+        "start": 0.8
+      }
+    ]
+  },
+  "captionsStyle": {
+    "style": "hormozi-pop",
+    "position": "bottom",
+    "size": 0.042,
+    "background": "rgba(6,8,14,0.78)",
+    "styleMode": "hormozi-pop"
+  },
+  "speech": {
+    "align": true
+  }
+}
