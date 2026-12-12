@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:04:55.013Z",
+  "generatedAt": "2026-12-12T10:17:14.189Z",
   "count": 191,
   "files": [
     {
@@ -2689,14 +2689,63 @@
     },
     {
       "name": "rk-renderkit-60s-reel-v2",
-      "sha": "cda425489947a48e38e95806aaa38a0b37cc8a7e",
+      "sha": "6595eb6961d010a50202059165c6ecd62cf2802c",
       "meta": {
         "id": "rk-renderkit-60s-reel-v2",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T10:16:47.023Z",
+        "note": "publishing public release",
+        "etaSec": 20,
+        "seconds": 657,
         "runId": "48961134080",
         "claimedAt": "2026-12-12T10:04:41.378Z",
-        "updatedAt": "2026-12-12T10:04:41.382Z"
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v2",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 60,
+            "expectedSeconds": 60,
+            "durationDrift": 0,
+            "sizeBytes": 14578190,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1800,
+            "expectedFrames": 1800,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 60,
+            "audioDuration": 60,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 0.1,
+            "frozenPct": 5.5,
+            "maxStaticRunSec": 0.63,
+            "sceneStaticPct": 33.5,
+            "maxSceneStaticRunSec": 4.17,
+            "blackPct": 0.4,
+            "sampledFrames": 1800,
+            "distinctiveness": 1,
+            "audioPeakDb": -1.427279,
+            "audioClipped": 0,
+            "audioLufsI": -14.5,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 723,
+        "realtimeX": 0.08,
+        "phaseSec": 657.6
       }
     },
     {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:04:20.624Z",
-  "count": 185,
+  "generatedAt": "2026-12-12T10:17:15.072Z",
+  "count": 186,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56771,6 +56771,38 @@
         "duration": 60,
         "renderSec": 854,
         "realtimeX": 0.07
+      }
+    },
+    {
+      "name": "rk-renderkit-60s-reel-v2",
+      "sha": "f23e7a212581a9b37c5982a84ada8f7e723c8376",
+      "meta": {
+        "id": "rk-renderkit-60s-reel-v2",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:16:44.555Z",
+        "runId": 48961134080,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v2",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-2.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-3.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v2/rk-renderkit-60s-reel-v2-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 723,
+        "realtimeX": 0.08
       }
     },
     {
