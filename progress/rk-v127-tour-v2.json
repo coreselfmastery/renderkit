@@ -1,11 +1,11 @@
 {
   "id": "rk-v127-tour-v2",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T06:54:51.383Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "etaSec": 570,
-  "seconds": 36,
+  "percent": 12,
+  "updatedAt": "2026-12-12T06:54:52.478Z",
+  "note": "timeline compiled",
+  "etaSec": 275,
+  "seconds": 37,
   "runId": "48943887051",
   "claimedAt": "2026-12-12T06:52:31.334Z"
 }
