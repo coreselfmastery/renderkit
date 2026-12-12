@@ -63,7 +63,7 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (request.method === 'GET' && url.pathname === '/health') {
-      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' }, previewHost: env.RK_PREVIEW_URL ? 'configured (warm, ~1-3s)' : 'actions fallback (~90s)' }, { headers: cors });
+      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' }, previewHost: env.RK_PREVIEW_URL ? 'configured (warm, ~1-3s' + (env.INSTABOX_KEY ? ', wake-on-demand)' : ')') : 'actions fallback (~90s)' }, { headers: cors });
     }
 
     if (request.method === 'GET' && url.pathname === '/v1/limits') {
@@ -71,7 +71,7 @@ export default {
         submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'keyed tier (x-relay-key: farm + full limits) OR anonymous tier (rate-limited, no farm)' : 'anonymous tier only (no RELAY_KEY configured)' },
         anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
         jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
-        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? 'warm-host (frames returned inline)' : 'actions+pages', auth: 'none' },
+        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? (env.INSTABOX_KEY ? 'warm-host (frames inline, auto-wake on cold)' : 'warm-host (frames returned inline)') : 'actions+pages', auth: 'none' },
         meta: { schema: '/v1/schema', openapi: '/v1/openapi.json' }
       }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
     }
@@ -117,39 +117,57 @@ export default {
         return Response.json({ error: 'preview job too large (>500KB) — use htmlUrl' }, { status: 413, headers: cors });
       }
 
-      // v12.6 warm-host fast path: proxy to the persistent Chromium.
+      // v12.7 warm-host fast path: proxy to the persistent Chromium.
+      // Two-stage: a quick 8s probe; on failure (host paused — free InstaBox
+      // machines auto-pause after 30 idle min and stop at the run cap) the
+      // relay WAKES the machine via the InstaBox API and retries patiently.
+      // Any remaining failure still falls back to the Actions path.
       if (env.RK_PREVIEW_URL) {
-        try {
-          const t0 = Date.now();
-          const r = await fetch(String(env.RK_PREVIEW_URL).replace(/\/+$/, '') + '/preview', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: payload,
-            signal: AbortSignal.timeout(Number(env.RK_PREVIEW_TIMEOUT_MS) || 30000)
-          });
-          if (r.ok) {
-            const d = await r.json();
-            if (d && d.ok && Array.isArray(d.frames) && d.frames.length) {
-              const cached = {
-                v: 1, mode: 'warm-host', id,
-                times: d.frames.map((f) => f.t),
-                frames: d.frames.map((f) => ({ t: f.t, jpgB64: f.jpgB64, bytes: f.bytes })),
-                generatedAt: new Date().toISOString()
-              };
-              if (env.RATE_LIMIT) {
-                try { await env.RATE_LIMIT.put('preview:' + id, JSON.stringify(cached), { expirationTtl: 3600 }); } catch (e) {}
-              }
-              return Response.json({
-                ok: true, id, state: 'ready', mode: 'warm-host',
-                renderedInMs: Date.now() - t0,
-                times: cached.times,
-                frames: cached.frames,
-                poll: '/v1/preview/' + id,
-                note: 'rendered on the warm preview host (RK_PREVIEW_URL) — inline JPEG frames'
-              }, { headers: Object.assign({ 'Cache-Control': 'no-store' }, cors) });
-            }
+        const t0 = Date.now();
+        const warmBase = String(env.RK_PREVIEW_URL).replace(/\/+$/, '');
+        const fullTimeout = Number(env.RK_PREVIEW_TIMEOUT_MS) || 30000;
+        const quickTimeout = Math.min(8000, fullTimeout);
+        const tryWarm = async (ms) => {
+          try {
+            const r = await fetch(warmBase + '/preview', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              signal: AbortSignal.timeout(ms)
+            });
+            if (!r.ok) return null;
+            const d = await r.json().catch(() => null);
+            return (d && d.ok && Array.isArray(d.frames) && d.frames.length) ? d : null;
+          } catch (e) { return null; }
+        };
+        const toResponse = async (d) => {
+          const cached = {
+            v: 1, mode: 'warm-host', id,
+            times: d.frames.map((f) => f.t),
+            frames: d.frames.map((f) => ({ t: f.t, jpgB64: f.jpgB64, bytes: f.bytes })),
+            generatedAt: new Date().toISOString()
+          };
+          if (env.RATE_LIMIT) {
+            try { await env.RATE_LIMIT.put('preview:' + id, JSON.stringify(cached), { expirationTtl: 3600 }); } catch (e) {}
           }
-        } catch (e) { /* warm host paused/cold/down — fall through to Actions */ }
+          return Response.json({
+            ok: true, id, state: 'ready', mode: 'warm-host',
+            renderedInMs: Date.now() - t0,
+            times: cached.times,
+            frames: cached.frames,
+            poll: '/v1/preview/' + id,
+            note: 'rendered on the warm preview host (RK_PREVIEW_URL) — inline JPEG frames'
+          }, { headers: Object.assign({ 'Cache-Control': 'no-store' }, cors) });
+        };
+
+        let d = await tryWarm(quickTimeout);
+        if (!d && env.INSTABOX_KEY && env.INSTABOX_MACHINE) {
+          await wakeInstaBox(env);           // paused -> wake, stopped -> start
+          d = await tryWarm(fullTimeout);
+        } else if (!d) {
+          d = await tryWarm(fullTimeout);    // no key: one patient retry
+        }
+        if (d) return await toResponse(d);
       }
 
       const path = '/repos/' + env.OWNER + '/' + env.REPO + '/contents/previews/' + encodeURIComponent(id) + '.json';
@@ -334,6 +352,34 @@ function farmField(job) {
     if (/^(ai|gen|farm):/i.test(String(s).trim())) return field;
   }
   return null;
+}
+
+/* ---- v12.7 wake-on-demand: the free-tier InstaBox machine pauses after 30
+ * idle minutes and stops at the run cap. Before giving up on the warm host
+ * (and paying the ~90s Actions fallback), the relay wakes it: /wake resumes
+ * an idle-paused machine; /start covers a stopped one. Then it polls until the
+ * state is running again (typically 3-10s) and the preview retry proceeds.
+ * The key is a Worker SECRET (INSTABOX_KEY); the machine id is INSTABOX_MACHINE. */
+async function wakeInstaBox(env) {
+  const key = String(env.INSTABOX_KEY || '');
+  const machine = String(env.INSTABOX_MACHINE || '');
+  if (!key || !machine) return false;
+  const base = 'https://api.instabox.sh/v1/machines/' + encodeURIComponent(machine);
+  const headers = { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' };
+  const post = (p) => fetch(base + p, { method: 'POST', headers, body: '{}', signal: AbortSignal.timeout(15000) }).catch(() => null);
+  let r = await post('/wake');
+  if (!r || (r.status >= 400 && r.status !== 409 && r.status !== 429)) {
+    r = await post('/start'); // stopped (run cap) rather than paused
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = await fetch(base, { headers: { 'Authorization': 'Bearer ' + key }, signal: AbortSignal.timeout(8000) })
+      .then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    const ready = m && (/running|starting|resuming/i.test(String(m.state || '')) || (m.runtime && m.runtime.ready));
+    if (/running/i.test(String((m && m.state) || '')) || (m && m.runtime && m.runtime.ready)) return true;
+    if (!ready && m && /stopped|deleted/i.test(String(m.state || ''))) return false;
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  return true; // waited ~24s — let the caller's retry timeout decide
 }
 
 /* ---- rate limit: KV-backed when available, isolate fallback ---- */

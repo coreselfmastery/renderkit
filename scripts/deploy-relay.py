@@ -79,6 +79,8 @@ def main():
     # engine/preview-server.js). Plain var, not a secret — an optional URL.
     preview_url = os.environ.get('RK_PREVIEW_URL', '').strip()
     preview_timeout = os.environ.get('RK_PREVIEW_TIMEOUT_MS', '').strip()
+    # v12.7: wake-on-demand — INSTABOX_KEY is a SECRET, the machine id a var.
+    instabox_machine = os.environ.get('INSTABOX_MACHINE', '').strip()
 
     # 1) upload the script (plain vars + KV only; secrets re-set in step 2)
     bindings = [{'type': 'plain_text', 'name': k, 'text': val} for k, val in VARS.items()]
@@ -88,6 +90,9 @@ def main():
         print('[deploy] warm preview host wired: %s' % preview_url)
     if preview_timeout:
         bindings.append({'type': 'plain_text', 'name': 'RK_PREVIEW_TIMEOUT_MS', 'text': preview_timeout})
+    if instabox_machine:
+        bindings.append({'type': 'plain_text', 'name': 'INSTABOX_MACHINE', 'text': instabox_machine})
+        print('[deploy] wake-on-demand machine: %s' % instabox_machine)
     metadata = {
         'main_module': 'relay.js',
         'compatibility_date': COMPAT,
@@ -108,7 +113,7 @@ def main():
     print('[deploy] script uploaded (%d bytes)' % len(script))
 
     # 2) secrets — only the ones provided; untouched otherwise
-    for env_name, label in (('RK_TOKEN', 'GitHub PAT'), ('RELAY_KEY', 'relay key')):
+    for env_name, label in (('RK_TOKEN', 'GitHub PAT'), ('RELAY_KEY', 'relay key'), ('INSTABOX_KEY', 'InstaBox wake key')):
         val = os.environ.get(env_name, '')
         if not val:
             print('[secrets] %s: not provided — leaving as-is' % env_name)
