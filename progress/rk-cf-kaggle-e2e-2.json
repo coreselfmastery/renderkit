@@ -1,8 +1,13 @@
 {
   "id": "rk-cf-kaggle-e2e-2",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T06:14:16.947Z",
+  "note": "timeline job",
+  "durationSeconds": 16,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48940334462",
-  "claimedAt": "2026-12-12T06:12:54.593Z",
-  "updatedAt": "2026-12-12T06:12:54.600Z"
+  "claimedAt": "2026-12-12T06:12:54.593Z"
 }
