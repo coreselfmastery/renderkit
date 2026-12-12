@@ -121,7 +121,7 @@ function lintJob(job, withTaste) {
   // C6 static holds
   for (const t of visuals) {
     const st = Number(t.start) || 0, en = Number(t.end) || dur || st;
-    if (en - st > 6 && !t.kenburns && !t.camera && !t.keyframes && !(t.style && t.style.kinetic)) {
+    if (en - st > 6 && !t.kenburns && !t.camera && !t.keyframes && !(t.kinetic && t.kinetic !== 'none') && !(t.style && t.style.kinetic)) {
       err('static-holds', `track "${t.type}" (${st}s-${en}s) holds static for ${Math.round(en - st)}s > 6s — add kenburns / camera / kinetic text`);
     }
   }

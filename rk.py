@@ -298,7 +298,7 @@ def lint_job(job, with_taste=False):
             err("hook-three-seconds", "no sfx lands in the first 3s — pair the hook with a hit (sfx:impact/riser)")
     for t in visuals:
         st, en = float(t.get("start") or 0), float(t.get("end") or dur or 0)
-        if en - st > 6 and not t.get("kenburns") and not t.get("camera") and not t.get("keyframes") and not (t.get("style") or {}).get("kinetic"):
+        if en - st > 6 and not t.get("kenburns") and not t.get("camera") and not t.get("keyframes") and not (t.get("kinetic") and t.get("kinetic") != "none") and not (t.get("style") or {}).get("kinetic"):
             err("static-holds", 'track "%s" (%ss-%ss) holds static for %ds > 6s — add kenburns / camera / kinetic text' % (t.get("type"), st, en, en - st))
     if vo and dur and dur >= 10 and not (job.get("captions") or []) and not (job.get("words") or []) and not ((job.get("speech") or {}).get("align")):
         err("captions-present", "VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills §1)")

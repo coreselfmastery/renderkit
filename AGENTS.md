@@ -34,7 +34,7 @@ No PAT? Steps 3-4 work tokenless via the relay. Python mirror: `rk.py`
 | `docs/` | the Pages site (studio UI + indexes + rk.mjs copy) | `docs/rk.mjs` must equal `rk.mjs` (CI parity gate); `docs/timeline.js` must equal `engine/src/timeline.js` |
 | `examples/` | job templates + `bench-100min.json` (THE benchmark) | schema-validated in CI — `publish` must be an OBJECT, not a boolean |
 | `.github/workflows/` | render.yml (20-runner farm) · preview.yml (warm-host fallback frames) · ci-test.yml (gates) · pages.yml · gallery-index.yml | push-to-main races: always `pull --rebase` + retry loops |
-| `scripts/` | `instabox-setup.mjs` (one-command warm preview host on InstaBox) · `gen-preview-runtime.js` | the setup script needs a valid `INSTABOX_API_KEY`; the relay needs `RK_PREVIEW_URL` (wrangler secret) to use the host |
+| `scripts/` | `instabox-setup.mjs` (one-command warm preview host on InstaBox) · `gen-preview-runtime.js` | the setup script needs a valid `INSTABOX_API_KEY`; the relay uses `RK_PREVIEW_URL` (plain var — scripts/deploy-relay.py sets it) plus `INSTABOX_KEY` + `INSTABOX_MACHINE` (secret + var) for wake-on-demand when the free-tier machine auto-pauses |
 
 ## Hard rules (CI enforces most of these)
 
