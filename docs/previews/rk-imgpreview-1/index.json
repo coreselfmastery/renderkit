@@ -1,0 +1,33 @@
+{
+  "id": "rk-imgpreview-1",
+  "generatedAt": "2026-12-12T12:01:37.006Z",
+  "durationSeconds": 4,
+  "aspect": "9:16",
+  "viewport": {
+    "w": 1080,
+    "h": 1920
+  },
+  "times": [
+    1,
+    2,
+    3
+  ],
+  "frames": [
+    {
+      "t": 1,
+      "file": "f-1s.jpg",
+      "bytes": 87417
+    },
+    {
+      "t": 2,
+      "file": "f-2s.jpg",
+      "bytes": 87417
+    },
+    {
+      "t": 3,
+      "file": "f-3s.jpg",
+      "bytes": 87417
+    }
+  ],
+  "errors": []
+}

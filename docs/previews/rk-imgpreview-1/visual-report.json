@@ -1,0 +1,48 @@
+{
+  "id": "rk-imgpreview-1",
+  "generatedAt": "2026-12-12T12:01:37.007Z",
+  "viewport": {
+    "w": 1080,
+    "h": 1920,
+    "durationSeconds": 4
+  },
+  "look": null,
+  "lookNames": null,
+  "recipe": null,
+  "durationSeconds": 4,
+  "sampledTimes": [
+    1,
+    2,
+    3
+  ],
+  "frames": [
+    {
+      "t": 1,
+      "bytes": 87417
+    },
+    {
+      "t": 2,
+      "bytes": 87417
+    },
+    {
+      "t": 3,
+      "bytes": 87417
+    }
+  ],
+  "coverage": 0,
+  "textRatio": 0,
+  "zPlanes": 0,
+  "deviceMix": {},
+  "imageryTracks": 0,
+  "visualTracks": 0,
+  "audio": {
+    "bgm": false,
+    "sfxCount": 0,
+    "distinctSfx": 0,
+    "firstSfxAt": null,
+    "voWords": 0,
+    "note": "loudness LUFS / silences / onsets / centroid are analyzed at RENDER time (engine/src/audio-dsp.js) and land in done/<id>.json qa.checks + audio fields"
+  },
+  "errors": [],
+  "gates": []
+}
