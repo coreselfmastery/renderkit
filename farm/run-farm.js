@@ -485,6 +485,16 @@ async function runKernel(k, log) {
           st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
           continue;
         }
+        // v12.7: the kernel slug is OUR metadata id (pushKernel sends
+        // body.slug = meta.id), so the kernel lives under the ORIGINAL ref —
+        // if an API-returned actualRef never appears, poll the original before
+        // declaring the kernel vanished.
+        if (ref !== k.ref) {
+          log('farm: actual ref ' + ref + ' never appeared — polling the original ref ' + k.ref);
+          ref = k.ref;
+          st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
+          if (st.status !== 'notfound') continue;
+        }
         return { ok: false, error: 'kernel vanished after push (' + nfProbes + ' probes)', ref };
       }
       const push1 = await pushWithSessionRetry(k.dir, ref, Math.min(deadline - Date.now(), 20 * 60000), log, k.token);

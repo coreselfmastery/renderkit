@@ -13,7 +13,7 @@ const assert = require('assert');
 const { spawnSync } = require('child_process');
 
 const { CATALOG, DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
-const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef } = require('./kaggle');
+const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef, normalizeRef } = require('./kaggle');
 const {
   buildKernel, buildImageRunnerSource, buildSfxRunnerSource, buildBgmRunnerSource, taskHash
 } = require('./notebooks');
@@ -136,6 +136,21 @@ t('parseStatus: "Cannot access kernel / permission denied" maps to notfound', ()
 t('parsePushedRef: extracts the real <owner>/<slug> from kaggle push output', () => {
   assert.strictEqual(parsePushedRef('Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/corethrive/rk-job-image-s0-abc123'), 'corethrive/rk-job-image-s0-abc123');
   assert.strictEqual(parsePushedRef('no url here'), null);
+});
+
+/* v12.7 (H19b): the LIVE failure — the SaveKernel REST response returned a
+ * "/code/<owner>/<slug>" path and v11's normalizer only stripped the domain,
+ * yielding the garbage ref "code/<owner>" ("kernel vanished after push (7
+ * probes)" while the kernel was healthy, run #48939233551). */
+t('normalizeRef: every API ref shape becomes <owner>/<slug>', () => {
+  assert.strictEqual(normalizeRef('/code/corethrive/rk-job-i0-abc123'), 'corethrive/rk-job-i0-abc123');
+  assert.strictEqual(normalizeRef('code/corethrive/rk-job-i0-abc123'), 'corethrive/rk-job-i0-abc123');
+  assert.strictEqual(normalizeRef('https://www.kaggle.com/code/corethrive/rk-job-i0-abc123?x=1'), 'corethrive/rk-job-i0-abc123');
+  assert.strictEqual(normalizeRef('corethrive/rk-job-i0-abc123'), 'corethrive/rk-job-i0-abc123');
+  assert.strictEqual(normalizeRef('https://www.kaggle.com/kernels/corethrive/rk-job-i0-abc123'), 'corethrive/rk-job-i0-abc123');
+  // no usable slug -> null -> the caller keeps OUR metadata ref
+  assert.strictEqual(normalizeRef('/code/corethrive'), null);
+  assert.strictEqual(normalizeRef(''), null);
 });
 
 /* ------------------------------ notebooks -------------------------------- */

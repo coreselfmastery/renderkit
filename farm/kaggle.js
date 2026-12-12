@@ -195,13 +195,8 @@ async function restPushKernel(creds, dir, ref) {
     throw new Error('kaggle REST push failed: HTTP ' + r.status + ' ' + String(r.json.error || r.json.message || '').slice(0, 300));
   }
   if (r.json.error) throw new Error('kaggle push error: ' + String(r.json.error).slice(0, 300));
-  // v11 (H19): normalize ANY ref shape the API returns — "/code/o/s",
-  // "https://www.kaggle.com/code/o/s?hello", "o/s" — into "o/s". v10 only
-  // stripped a leading "/code/", so full-URL responses produced garbage refs
-  // that read as notfound forever.
-  let rawRef = String(r.json.ref || ref || '');
-  const mRef = /([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/.exec(rawRef.replace(/^https?:\/\/[^/]+\//, ''));
-  if (mRef && mRef[1] && mRef[2]) rawRef = mRef[1] + '/' + mRef[2];
+  // v12.7 (H19b): normalize the ref for real (see normalizeRef).
+  const rawRef = normalizeRef(String(r.json.ref || ref || '')) || String(ref || '');
   return {
     ref: rawRef,
     actualRef: rawRef,
@@ -209,6 +204,20 @@ async function restPushKernel(creds, dir, ref) {
     url: r.json.url || kernelUrl(rawRef),
     raw: JSON.stringify({ ref: rawRef, versionNumber: r.json.versionNumber })
   };
+}
+
+/** v12.7 (H19b): normalize ANY ref shape into "<owner>/<slug>". The API
+ * answers with "/code/<owner>/<slug>", "code/<owner>/<slug>", full URLs,
+ * or bare "<owner>/<slug>" — strip the domain, the leading slashes, a
+ * /code/ or /kernels/ prefix and the query, THEN take the first owner/slug
+ * pair. (v11 H19 only stripped the domain, so "/code/o/s" normalized to
+ * "code/o" and the poller 404'd against a garbage ref while the kernel was
+ * perfectly healthy — seen live on run #48939233551.) */
+function normalizeRef(raw) {
+  let p = String(raw || '').replace(/^https?:\/\/[^/]+\//i, '').replace(/^\/+/, '').split('?')[0].replace(/\/+$/, '');
+  p = p.replace(/^(code|kernels)\/+/, '');
+  const m = /([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/.exec(p);
+  return m ? m[1] + '/' + m[2] : null;
 }
 
 async function restPullOutput(creds, ref, destDir) {
@@ -448,6 +457,13 @@ async function pushKernel(dir, { ref, accelerator = true, token } = {}) {
       if (!/quota|exceed|limit|session|concurrent/i.test(msg)) {
         throw e; // real failure — do not hide it behind a CLI attempt
       }
+      // v12.7: only fall to the CLI when it actually RUNS. PEP-668 runner
+      // containers have no kaggle module ("No module named kaggle"), so the
+      // CLI attempt just replaced the retryable REST session-limit error with
+      // a terminal one. Re-throw the REST error instead — pushWithSessionRetry
+      // waits 120s and retries the REST path, which is what works on runners.
+      const probe = await kaggle(['--version'], { timeout: 20000 });
+      if (!probe.ok) throw e;
       // session-limit storms fall through to the CLI retry path below
     }
   }
@@ -491,6 +507,6 @@ function kernelUrl(ref) {
 
 module.exports = {
   kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, kaggleCmd, resolveUsername,
-  restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall,
+  restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall, normalizeRef,
   buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };
