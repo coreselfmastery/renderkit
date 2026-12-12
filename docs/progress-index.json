@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:30:14.614Z",
+  "generatedAt": "2026-12-12T04:22:59.882Z",
   "count": 500,
   "files": [
     {
@@ -2166,6 +2166,19 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "stage": "compose",
+        "percent": 88,
+        "updatedAt": "2026-12-12T04:21:40.768Z",
+        "note": "stitching 20 chunks + audio mastering",
+        "seconds": 0,
+        "runId": "48927445003"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -2250,6 +2263,17 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "rk-tier-probe-farm",
+      "sha": "a76480ae5167fb064c563034e82c3e16d1e6af96",
+      "meta": {
+        "id": "rk-tier-probe-farm",
+        "stage": "failed",
+        "percent": 100,
+        "runId": "48930213199",
+        "updatedAt": "2026-12-12T04:22:36.102Z"
       }
     },
     {
@@ -8092,6 +8116,19 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "stage": "compose",
+        "percent": 88,
+        "updatedAt": "2026-12-12T04:21:40.768Z",
+        "note": "stitching 20 chunks + audio mastering",
+        "seconds": 0,
+        "runId": "48927445003"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -8176,6 +8213,17 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "rk-tier-probe-farm",
+      "sha": "a76480ae5167fb064c563034e82c3e16d1e6af96",
+      "meta": {
+        "id": "rk-tier-probe-farm",
+        "stage": "failed",
+        "percent": 100,
+        "runId": "48930213199",
+        "updatedAt": "2026-12-12T04:22:36.102Z"
       }
     },
     {
@@ -14018,6 +14066,19 @@
       }
     },
     {
+      "name": "rk-bench-100min-v3",
+      "sha": "d9100fb1fe649c6f0f260e5312ece4aff1b21560",
+      "meta": {
+        "id": "rk-bench-100min-v3",
+        "stage": "compose",
+        "percent": 88,
+        "updatedAt": "2026-12-12T04:21:40.768Z",
+        "note": "stitching 20 chunks + audio mastering",
+        "seconds": 0,
+        "runId": "48927445003"
+      }
+    },
+    {
       "name": "rk-bench-100min",
       "sha": "c9b74163aee0ff9910c31d595888470494bf225a",
       "meta": {
@@ -14102,6 +14163,17 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "rk-tier-probe-farm",
+      "sha": "a76480ae5167fb064c563034e82c3e16d1e6af96",
+      "meta": {
+        "id": "rk-tier-probe-farm",
+        "stage": "failed",
+        "percent": 100,
+        "runId": "48930213199",
+        "updatedAt": "2026-12-12T04:22:36.102Z"
       }
     },
     {
@@ -17445,288 +17517,6 @@
             "frozenPct": 0,
             "maxStaticRunSec": 0,
             "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-24-everest",
-      "sha": "d321100868402c2e04015a88673cf63227ee42a5",
-      "meta": {
-        "id": "rk-v9r-24-everest",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:47:44.060Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/rk-v9r-24-everest-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-24-everest/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-24-everest",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 7793188,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 2.5,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-25-seafloor",
-      "sha": "ed27e8233747d937c78af0904d9772144bbbba18",
-      "meta": {
-        "id": "rk-v9r-25-seafloor",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:47:34.245Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/rk-v9r-25-seafloor-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-25-seafloor/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-25-seafloor",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 6965365,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 3.8,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-26-icevault",
-      "sha": "8e8ce27be5334913912939f0359ee0e12528b131",
-      "meta": {
-        "id": "rk-v9r-26-icevault",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:46:03.530Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/rk-v9r-26-icevault-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-26-icevault/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-26-icevault",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 7575957,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 3.8,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-27-methuselah",
-      "sha": "76a4ffb610bd291daba0a12ea51f2c255ef52f01",
-      "meta": {
-        "id": "rk-v9r-27-methuselah",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:47:40.529Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/rk-v9r-27-methuselah-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-27-methuselah/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-27-methuselah",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 8494943,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 4.2,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.4,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-28-danakil",
-      "sha": "268995e24f8975d4259645e0d908cff008778edb",
-      "meta": {
-        "id": "rk-v9r-28-danakil",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:45:34.378Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/rk-v9r-28-danakil-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-28-danakil/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-28-danakil",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 8256213,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 3.5,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.6,
-            "sampledFrames": 480,
-            "contactSheet": "contact-sheet.jpg"
-          }
-        }
-      }
-    },
-    {
-      "name": "rk-v9r-29-earthhum",
-      "sha": "5880b9a19a6aaae664e7612c428a1c935e7beac6",
-      "meta": {
-        "id": "rk-v9r-29-earthhum",
-        "stage": "done",
-        "percent": 100,
-        "runId": "48714888756",
-        "updatedAt": "2026-12-11T04:50:14.778Z",
-        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum.mp4",
-        "downloads": [
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum.mp4",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/contact-sheet.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/rk-v9r-29-earthhum-poster.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-1.jpg",
-          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v9r-29-earthhum/viral-2.jpg"
-        ],
-        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v9r-29-earthhum",
-        "qa": {
-          "ok": true,
-          "checks": {
-            "durationSeconds": 16,
-            "expectedSeconds": 16,
-            "durationDrift": 0,
-            "sizeBytes": 8647026,
-            "codec": "h264",
-            "width": 1080,
-            "height": 1920,
-            "decodeErrors": 0,
-            "videoFrames": 480,
-            "expectedFrames": 480,
-            "ptsGaps": 0,
-            "ptsDiscontinuities": 0,
-            "maxPtsGapMs": 33.3,
-            "videoDuration": 16,
-            "audioDuration": 16,
-            "avSyncDrift": 0,
-            "identicalFramesPct": 2.9,
-            "frozenPct": 0,
-            "maxStaticRunSec": 0,
-            "blackPct": 0.2,
             "sampledFrames": 480,
             "contactSheet": "contact-sheet.jpg"
           }

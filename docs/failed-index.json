@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T18:10:08.818Z",
-  "count": 6,
+  "generatedAt": "2026-12-12T04:23:01.653Z",
+  "count": 7,
   "files": [
     {
       "name": "gw-r01-backed-by-nothing-03",
@@ -681,6 +681,16 @@
         "failedAt": "2026-12-11T14:26:39.117Z",
         "runId": 48790025290,
         "failure": "render produced no media (see run logs)"
+      }
+    },
+    {
+      "name": "rk-tier-probe-farm",
+      "sha": "29cbd9eb8dcdcfe18266da83f420d60d08c50d9c",
+      "meta": {
+        "id": "rk-tier-probe-farm",
+        "attempts": 2,
+        "runId": 48930213199,
+        "failedAt": "2026-12-12T04:22:33.676Z"
       }
     }
   ]
