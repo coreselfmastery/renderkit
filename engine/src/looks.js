@@ -1,24 +1,29 @@
 'use strict';
 
 /**
- * looks.js — v12.4 composable look tokens.
+ * looks.js — v13 composable look tokens. EVERY axis now changes pixels:
  *
- * Looks are TOKENS, not templates: every job composes its own by choosing one
- * entry per axis — palette x type x motion x texture x rhythm x sound =
- * 12 x 8 x 6 x 6 x 5 x 5 = 86,400 distinct authored looks (the "50k+"
- * requirement, with room to grow). There is deliberately NO DEFAULT: the
- * engine never silently picks a look — a job that wants one says so:
+ *   palette  -> page bg/ink/accent/accent2 vars + caption colors + scrim color
+ *   type     -> display/body font stacks, weight, caps, per-rank size scale
+ *   motion   -> REAL enter/exit animations (fadeUp/typewriter/glitch/...),
+ *               camera push (kenburns) + default kinetic for text tracks
+ *   texture  -> grain/vignette/chroma + timeline fx: letterbox, scanlines,
+ *               halftone (print), scrim-behind-type (broadcast)
+ *   rhythm   -> sfx hit cadence + default transitions tempo + mean-shot target
+ *   sound    -> bgm/sfx suggestions for MISSING audio only
+ *
+ * 12 x 8 x 6 x 6 x 5 x 5 = 86,400 combinations — and since v13 each axis is
+ * observable in the compiled output (test-looks-axes.js proves it per axis).
+ * There is still deliberately NO DEFAULT: the engine never silently picks a
+ * look — a job that wants one says so:
  *
  *   "look": { "palette": "goldwindow", "type": "broadcast",
  *             "motion": "punchy", "texture": "cinema",
  *             "rhythm": "reel", "sound": "documentary" }
  *
- * applyLook(job) then fills ONLY missing style fields from the chosen
- * tokens (explicit job fields always win), so authors can override any
- * single value. Recipes (recipes/*.json) pair structures with token sets —
- * structure only; the taste stays with the author.
- *
- * Everything is plain data so the GUI, the CLI and the engine agree.
+ * applyLook(job) fills ONLY missing fields (explicit job fields always win),
+ * so authors can override any single value. Recipes (recipes/index.json) pair
+ * structures with token sets — structure only; the taste stays with the author.
  */
 
 const PALETTES = {
@@ -48,12 +53,12 @@ const TYPES = {
 };
 
 const MOTIONS = {
-  punchy: { enter: 'popIn', enterDur: 0.35, exit: 'none', exitDur: 0, hold: 0.22, camera: { zoom: 1.0, push: 0 }, name: 'fast pops, no exits' },
-  smooth: { enter: 'fadeUp', enterDur: 0.5, exit: 'fadeOut', exitDur: 0.4, hold: 0.35, camera: { zoom: 1.04, push: 0.2 }, name: 'gentle drift' },
-  kinetic: { enter: 'slideL', enterDur: 0.4, exit: 'slideR', exitDur: 0.3, hold: 0.2, camera: { zoom: 1.06, push: 0.3 }, name: 'directional slam' },
-  cinematic: { enter: 'bounceUp', enterDur: 0.45, exit: 'fadeOut', exitDur: 0.5, hold: 0.3, camera: { zoom: 1.1, push: 0.5, rot: 0.4 }, name: '2.5D parallax push' },
-  typewriter: { enter: 'typewriter', enterDur: 0.05, exit: 'fadeOut', exitDur: 0.3, hold: 0.4, camera: { zoom: 1.0, push: 0 }, name: 'typed reveals' },
-  glitchcut: { enter: 'glitch', enterDur: 0.25, exit: 'glitch', exitDur: 0.2, hold: 0.18, camera: { zoom: 1.05, push: 0.4 }, name: 'hard glitch cuts' }
+  punchy: { enter: 'popIn', enterDur: 0.35, exit: 'none', exitDur: 0, hold: 0.22, kinetic: 'popWords', camera: { zoom: 1.0, push: 0 }, name: 'fast pops, no exits' },
+  smooth: { enter: 'fadeUp', enterDur: 0.5, exit: 'fadeOut', exitDur: 0.4, hold: 0.35, kinetic: 'fade', camera: { zoom: 1.04, push: 0.2 }, name: 'gentle drift' },
+  kinetic: { enter: 'slideL', enterDur: 0.4, exit: 'slideR', exitDur: 0.3, hold: 0.2, kinetic: 'charSlide', camera: { zoom: 1.06, push: 0.3 }, name: 'directional slam' },
+  cinematic: { enter: 'bounceUp', enterDur: 0.45, exit: 'fadeOut', exitDur: 0.5, hold: 0.3, kinetic: 'bounce', camera: { zoom: 1.1, push: 0.5, rot: 0.4 }, name: '2.5D parallax push' },
+  typewriter: { enter: 'typewriter', enterDur: 0.05, exit: 'fadeOut', exitDur: 0.3, hold: 0.4, kinetic: 'typewriter', camera: { zoom: 1.0, push: 0 }, name: 'typed reveals' },
+  glitchcut: { enter: 'glitch', enterDur: 0.25, exit: 'glitch', exitDur: 0.2, hold: 0.18, kinetic: 'glitchText', camera: { zoom: 1.05, push: 0.4 }, name: 'hard glitch cuts' }
 };
 
 const TEXTURES = {
@@ -66,11 +71,11 @@ const TEXTURES = {
 };
 
 const RHYTHMS = {
-  reel: { hook: [0, 1.2, 2.4], meanShot: 2.0, sfxEvery: 1.6, name: 'shorts hook cadence' },
-  documentary: { hook: [0, 4], meanShot: 4.5, sfxEvery: 4.0, name: 'slow burn chapters' },
-  explainer: { hook: [0, 2, 4], meanShot: 3.0, sfxEvery: 2.5, name: 'steady step reveals' },
-  trailer: { hook: [0, 0.8, 1.6], meanShot: 1.4, sfxEvery: 1.0, name: 'rapid escalation' },
-  lecture: { hook: [0], meanShot: 6.0, sfxEvery: 5.0, name: 'one idea per slide' }
+  reel: { hook: [0, 1.2, 2.4], meanShot: 2.0, sfxEvery: 1.6, transitionEvery: 3.0, name: 'shorts hook cadence' },
+  documentary: { hook: [0, 4], meanShot: 4.5, sfxEvery: 4.0, transitionEvery: 8.0, name: 'slow burn chapters' },
+  explainer: { hook: [0, 2, 4], meanShot: 3.0, sfxEvery: 2.5, transitionEvery: 5.0, name: 'steady step reveals' },
+  trailer: { hook: [0, 0.8, 1.6], meanShot: 1.4, sfxEvery: 1.0, transitionEvery: 2.0, name: 'rapid escalation' },
+  lecture: { hook: [0], meanShot: 6.0, sfxEvery: 5.0, transitionEvery: 0, name: 'one idea per slide' }
 };
 
 // sfx names MUST come from SFX_ONE_SHOTS in sfx.js — anything else aborts the
@@ -95,11 +100,20 @@ function listTokens() {
   return out;
 }
 
+const VISUAL_TYPES = ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d'];
+
 /**
  * Apply a job's chosen look (job.look = {...tokens}). Fills ONLY missing
  * fields — explicit job styling always wins. No job.look -> no-op (there is
  * no default look, on purpose: default looks are how every render ends up
  * looking the same).
+ *
+ * v13: every axis is now OBSERVABLE —
+ *   type     -> missing style.family/weight/caps/size on text/counter tracks
+ *               (sizes by rank: longest text = display scale, then h2, body)
+ *   motion   -> enter/exit + kinetic + camera push (all previously partial)
+ *   texture  -> timeline.fx (letterbox/scanlines/halftone) + scrim bg on type
+ *   rhythm   -> sfx cadence + transition tempo hint (job.timeline.rhythm)
  */
 function applyLook(job) {
   const choice = job && job.look;
@@ -113,24 +127,80 @@ function applyLook(job) {
   const mot = MOTIONS[choice.motion];
   const tex = TEXTURES[choice.texture];
   const snd = SOUNDS[choice.sound];
+  const rh = RHYTHMS[choice.rhythm] || RHYTHMS.reel;
   const out = Object.assign({}, job);
   out.vars = Object.assign({ accent: pal.accent, accent2: pal.accent2, ink: pal.ink, bg: pal.bg }, out.vars || {});
   out.output = Object.assign({}, out.output || {});
-  if (out.output.grain == null) out.output.grain = tex.grain;
+  if (out.output.grain == null && tex.grain) out.output.grain = Math.max(0, Math.min(1, Math.round((tex.grain / 20) * 100) / 100)); // 0..1 scale
   if (out.output.vignette == null) out.output.vignette = tex.vignette ? true : undefined;
   if (out.output.chroma == null && tex.chroma) out.output.chroma = tex.chroma;
+
+  // ---- texture -> timeline.fx (C3: letterbox / scanlines / halftone) ----
+  if (out.timeline) {
+    const fx = Object.assign({}, out.timeline.fx || {});
+    if (fx.letterbox == null && tex.letterbox) fx.letterbox = tex.letterbox;
+    if (fx.scanlines == null && tex.scanlines) { fx.scanlines = true; if (fx.scanOpacity == null) fx.scanOpacity = tex.scanlines; }
+    if (fx.halftone == null && tex.halftone) fx.halftone = true;
+    if (fx.vignette == null && tex.vignette) fx.vignette = 0.5;
+    out.timeline = Object.assign({}, out.timeline, { fx });
+    out.timeline.rhythm = out.timeline.rhythm || { meanShot: rh.meanShot, transitionEvery: rh.transitionEvery || undefined };
+  }
+
   out.captionsStyle = Object.assign({
     style: 'hormozi-pop', position: out.output.aspect === '9:16' ? 'center' : 'bottom',
     color: pal.ink, emphColor: pal.accent, stroke: '#000', strokeWidth: 0.35
   }, out.captionsStyle || {});
-  if (out.timeline) {
+  if (out.captionsStyle.family == null) out.captionsStyle.family = typ.body; // C1: body font
+
+  if (out.timeline && Array.isArray(out.timeline.tracks)) {
     out.timeline = JSON.parse(JSON.stringify(out.timeline));
+    // rank text tracks by length so the display scale lands on the hero line —
+    // the SHORTEST text is the hook ("THE 8TH WONDER"), not the longest sentence
+    const textIdx = [];
+    (out.timeline.tracks || []).forEach((tr, i) => {
+      if (tr && (tr.type === 'text')) textIdx.push({ i, len: String(tr.text || '').length });
+    });
+    textIdx.sort((a, b) => a.len - b.len);
     for (const tr of out.timeline.tracks || []) {
-      if (tr && tr.type === 'text' && tr.style && tr.style.color == null) tr.style.color = pal.ink;
-      if (tr && (tr.type === 'text' || tr.type === 'sticker') && tr.enter == null && mot.enter) {
+      if (!tr) continue;
+      const isType = tr.type === 'text' || tr.type === 'counter';
+      // C1: type axis — fonts, weight, caps, scale
+      if (isType) {
+        tr.style = Object.assign({}, tr.style || {});
+        if (tr.style.family == null) tr.style.family = typ.display;
+        if (tr.style.weight == null) tr.style.weight = typ.weight;
+        if (tr.style.caps == null) tr.style.caps = typ.caps;
+        if (tr.style.color == null) tr.style.color = tr.type === 'counter' ? pal.accent : pal.ink;
+      }
+      // C3: scrim behind type only (broadcast texture)
+      if (isType && tr.style && tr.style.bg == null && tex.scrim && !tr.style.stroke) {
+        tr.style.bg = pal.scrim;
+      }
+      // C2: motion axis — enter/exit/kinetic now REAL
+      const visualish = VISUAL_TYPES.includes(tr.type);
+      if (visualish && tr.enter == null && mot.enter && mot.enter !== 'none') {
         tr.enter = { type: mot.enter, dur: mot.enterDur };
       }
-      if (tr && tr.type === 'image' && tr.kenburns == null) tr.kenburns = mot.camera.push > 0;
+      if (visualish && tr.exit == null && mot.exit && mot.exit !== 'none') {
+        tr.exit = { type: mot.exit, dur: mot.exitDur };
+      }
+      if (isType && tr.kinetic == null) tr.kinetic = mot.kinetic || undefined;
+      if (isType && tr.hold == null && mot.hold) tr.hold = mot.hold;
+      if (tr.type === 'image' && tr.kenburns == null) tr.kenburns = mot.camera.push > 0;
+      if (tr.type === 'image' && mot.camera.push > 0 && tr.kenburns === true) {
+        tr.kenburns = { from: { zoom: 1.0 }, to: { zoom: 1 + 0.12 + mot.camera.push * 0.08 } };
+      }
+    }
+    // second pass: rank-based sizes (C1 scale) — text tracks only, missing size
+    let rank = 0;
+    for (const e of textIdx) {
+      const tr = out.timeline.tracks[e.i];
+      if (tr && tr.style && tr.style.size == null) tr.style.size = typ.scale[rank === 0 ? 0 : rank === 1 ? 1 : 2];
+      rank++;
+    }
+    for (const tr of out.timeline.tracks || []) {
+      if (tr && tr.type === 'counter' && tr.style && tr.style.size == null) tr.style.size = typ.scale[0];
+      if (tr && tr.type === 'counter' && tr.style && tr.style.family == null) tr.style.family = typ.display;
     }
   }
   // sound token: only suggestions for MISSING audio — never override authored mixes
@@ -139,12 +209,18 @@ function applyLook(job) {
     out.audio.bgm = [{ src: snd.bgm, start: 0, volume: 0.22, loop: true }];
   }
   if (snd.sfx.length && !(out.audio.sfx || []).length) {
-    const rh = RHYTHMS[choice.rhythm] || RHYTHMS.reel;
-    out.audio.sfx = snd.sfx.slice(0, 3).map((s, i) => ({ src: s, at: Number((rh.hook[i] || 0.6 + i).toFixed(2)), volume: 0.5 }));
+    out.audio.sfx = snd.sfx.slice(0, 3).map((s, i) => ({ src: s, at: Number((rh.hook[i] != null ? rh.hook[i] : (0.6 * (i + 1) + i * rh.sfxEvery * 0.5)).toFixed(2)), volume: 0.5 }));
   }
   if (snd.duck && out.audio.duck == null) out.audio.duck = { enabled: true };
-  out.__look = { tokens: choice, names: { palette: pal.name, type: typ.name, motion: mot.name, texture: tex.name, rhythm: (RHYTHMS[choice.rhythm] || {}).name, sound: snd.name } };
+  out.__look = {
+    tokens: choice,
+    names: { palette: pal.name, type: typ.name, motion: mot.name, texture: tex.name, rhythm: rh.name, sound: snd.name },
+    // v13 (C4): consumers exist — publish.js embeds this into the release body
+    // + done metadata; docs/gallery.js surfaces it on the gallery card.
+    texture: { grain: tex.grain, vignette: !!tex.vignette, letterbox: tex.letterbox || 0, chroma: tex.chroma || 0, halftone: !!tex.halftone, scanlines: tex.scanlines || 0, scrim: tex.scrim || 0 },
+    rhythm: { meanShot: rh.meanShot, sfxEvery: rh.sfxEvery }
+  };
   return out;
 }
 
-module.exports = { PALETTES, TYPES, MOTIONS, TEXTURES, RHYTHMS, SOUNDS, listTokens, applyLook };
+module.exports = { PALETTES, TYPES, MOTIONS, TEXTURES, RHYTHMS, SOUNDS, AXES, listTokens, applyLook };

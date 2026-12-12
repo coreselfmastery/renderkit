@@ -53,6 +53,100 @@ function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
 function trackKey(tr, i) { return tr.id || ('t' + i); }
 
+/* =====================================================================
+ * v13 strict mode (B3) — unknown types / kinetics / enters / exits /
+ * transitions / shapes / sticker presets / track keys / style keys are
+ * HARD errors at compile time (render + preview share this path), with
+ * did-you-mean suggestions. A silent default is how {type:"bg"} burned
+ * 11 capture minutes and rendered nothing.
+ * Opt-out: job.strict === false keeps key-typos advisory (unknown TYPE
+ * still throws — it never worked in any version).
+ * =================================================================== */
+const KNOWN_TYPES = ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d', 'audio', 'bgm', 'vo'];
+const KNOWN_KINETICS = ['none', 'popWords', 'charSlide', 'typewriter', 'wobble', 'focus', 'hormozi', 'karaoke', 'bounce', 'glitchText', 'shake', 'fade'];
+const KNOWN_ENTERS = ['none', 'fade', 'fadeUp', 'fadeDown', 'slideL', 'slideR', 'slideUp', 'slideDown', 'zoomIn', 'zoomOut', 'popIn', 'bounceUp', 'spinIn', 'typewriter', 'glitch'];
+const KNOWN_EXITS = ['none', 'fade', 'fadeOut', 'shrink', 'slideL', 'slideR', 'slideUp', 'slideDown', 'zoomIn', 'zoomOut', 'glitch'];
+const KNOWN_TRANSITIONS = ['fade', 'flash', 'ink', 'paper', 'glitch', 'zoom', 'wipe', 'slide', 'burn', 'whip', 'rgbSplit', 'blur', 'circleOpen'];
+const KNOWN_SHAPES = ['rect', 'bar', 'circle', 'underline', 'stripe', 'block', 'pill', 'ring'];
+const KNOWN_STICKERS = ['subscribe', 'like-bell', 'badge-live', 'arrow-up', 'arrow-right', 'arrow-curve', 'lower-third', 'callout', 'progress-bar', 'check-badge', 'star-burst', 'sparkle-frame', 'pill-tag', 'glass-card', 'flame', 'crown', 'emoji'];
+const KNOWN_TRACK_KEYS = ['id', 'type', 'src', 'text', 'sub', 'search', 'gen', 'start', 'end', 'at', 'z', 'x', 'y', 'w', 'h', 'fit', 'opacity', 'blur', 'rounded', 'edit', 'trim', 'speed', 'volume', 'kinetic', 'stagger', 'perWord', 'emphasis', 'hold', 'style', 'shape', 'from', 'to', 'format', 'prefix', 'suffix', 'decimals', 'pop', 'enter', 'exit', 'keyframes', 'kenburns', 'camera', 'html', 'svg', 'preset', 'sticker', 'emoji', 'syncToSpeech', 'maxLines', 'allowOverlap', 'allowCaptionOverlap', 'autoFit', 'seed', 'notes', 'tags', 'scene', 'params', 'loop', 'crossfade'];
+const KNOWN_STYLE_KEYS = ['family', 'size', 'weight', 'color', 'emphColor', 'align', 'valign', 'x', 'y', 'w', 'h', 'lineHeight', 'caps', 'tracking', 'stroke', 'strokeWidth', 'shadow', 'glow', 'glowSize', 'bg', 'rotate', 'radius', 'opacity', 'border', 'blend', 'maxHeightRatio', 'maxLines', 'accent'];
+
+function didYouMean(wrong, known) {
+  const w = String(wrong).toLowerCase();
+  let best = null, bestD = Infinity;
+  for (const k of known) {
+    const d = editDistance(w, String(k).toLowerCase());
+    if (d < bestD) { bestD = d; best = k; }
+  }
+  if (best != null && bestD <= Math.max(2, Math.floor(String(wrong).length / 3))) return ' — did you mean "' + best + '"?';
+  return ' — valid: ' + known.join(', ');
+}
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (!m || !n) return Math.max(m, n);
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+
+/** Strict timeline validation (used by compileTimeline, preview AND `rk lint`). */
+function validateTimeline(job, opts) {
+  const errors = [];
+  const strict = !(job && job.strict === false);
+  const tl = job && job.timeline;
+  if (!tl) return errors;
+  const tracks = Array.isArray(tl.tracks) ? tl.tracks : [];
+  tracks.forEach((tr, i) => {
+    const at = 'timeline.tracks[' + i + ']';
+    if (!tr || typeof tr !== 'object') { errors.push(at + ': not an object'); return; }
+    const type = String(tr.type || '');
+    if (!KNOWN_TYPES.includes(type)) {
+      errors.push(at + '.type "' + type + '" is not a renderable track type' + didYouMean(type, KNOWN_TYPES));
+      return;
+    }
+    const enter = tr.enter && tr.enter.type;
+    if (enter && !KNOWN_ENTERS.includes(enter)) errors.push(at + '.enter.type "' + enter + '" is unknown' + didYouMean(enter, KNOWN_ENTERS));
+    const exit = tr.exit && tr.exit.type;
+    if (exit && !KNOWN_EXITS.includes(exit)) errors.push(at + '.exit.type "' + exit + '" is unknown' + didYouMean(exit, KNOWN_EXITS));
+    if (tr.kinetic != null && !KNOWN_KINETICS.includes(String(tr.kinetic))) errors.push(at + '.kinetic "' + tr.kinetic + '" is unknown' + didYouMean(tr.kinetic, KNOWN_KINETICS));
+    if (tr.style && typeof tr.style === 'object' && tr.type !== 'audio' && tr.type !== 'bgm' && tr.type !== 'vo') {
+      // style keys checked for visual tracks (audio tracks carry volume/fx extras)
+      for (const k of Object.keys(tr.style)) {
+        if (!KNOWN_STYLE_KEYS.includes(k)) errors.push(at + '.style."' + k + '" is not a known style key' + (strict ? didYouMean(k, KNOWN_STYLE_KEYS) : ' (warning — strict off)'));
+      }
+    }
+    if (strict) {
+      for (const k of Object.keys(tr)) {
+        if (!KNOWN_TRACK_KEYS.includes(k)) errors.push(at + '."' + k + '" is not a known track key' + didYouMean(k, KNOWN_TRACK_KEYS));
+      }
+    }
+    if (tr.type === 'shape' && tr.shape && !KNOWN_SHAPES.includes(String(tr.shape))) errors.push(at + '.shape "' + tr.shape + '" is unknown' + didYouMean(tr.shape, KNOWN_SHAPES));
+    if ((tr.type === 'sticker' || tr.type === 'graphic') && (tr.preset || tr.sticker) && !KNOWN_STICKERS.includes(String(tr.preset || tr.sticker))) {
+      errors.push(at + '.preset "' + (tr.preset || tr.sticker) + '" is unknown' + didYouMean(tr.preset || tr.sticker, KNOWN_STICKERS));
+    }
+    if (tr.type === 'scene3d' && typeof require === 'function') {
+      try {
+        const { validateScene } = require('./scene3d');
+        for (const e of validateScene(tr, i)) errors.push(at + '.' + e);
+      } catch (e) { /* browser bundle: engine-side validation only */ }
+    }
+  });
+  (tl.transitions || []).forEach((tn, i) => {
+    if (tn && tn.type && !KNOWN_TRANSITIONS.includes(String(tn.type))) {
+      errors.push('timeline.transitions[' + i + '].type "' + tn.type + '" is unknown' + didYouMean(tn.type, KNOWN_TRANSITIONS));
+    }
+  });
+  return errors;
+}
+
 /* v11: hex colors -> hex+alpha without breaking named colors ('red' + '66' was invalid) */
 function hexA(c, a) {
   c = String(c == null ? '' : c).trim();
@@ -124,6 +218,12 @@ function mediaRef(tr, i) {
  * =================================================================== */
 function compileTimeline(job, ctx) {
   ctx = ctx || {};
+  // v13 (B3): strict mode — fail at COMPILE time (render + preview share this
+  // path) instead of silently dropping unknown tracks after 11 capture min.
+  const strictErrors = validateTimeline(job, ctx);
+  if (strictErrors.length) {
+    throw new Error('invalid timeline (strict mode):\n  - ' + strictErrors.slice(0, 12).join('\n  - ') + (strictErrors.length > 12 ? '\n  - … +' + (strictErrors.length - 12) + ' more' : ''));
+  }
   const media = ctx.media || {};
   const images = media.images || {};
   const films = media.films || {};
@@ -337,6 +437,30 @@ function compileTimeline(job, ctx) {
       cssParts.push('.rkg-' + key + '{position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;z-index:' + (100 + Math.round(z)) + ';width:' + (w * 100) + '%;' + (h != null ? 'height:' + (h * 100) + '%;' : '') + 'transform:translate(-50%,-50%) rotate(' + rot + 'deg);display:flex;align-items:center;justify-content:center;opacity:' + op + ';' + blend + 'will-change:transform,opacity;}');
       bodyParts.push('<div id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '">' + renderStickerHtml(tr, key) + '</div>');
       runners.push({ key, type: 'sticker', tr, start, end, z });
+    } else if (type === 'scene3d') {
+      // v13 (D4): parameterized WebGL archetype — engine/src/scene3d.js owns
+      // the GL; the timeline only positions a canvas + carries params/dataset.
+      const s = tr.style || {};
+      const x = num(s.x, 0.5), y = num(s.y, 0.5);
+      const w = num(tr.w, 1);
+      const h = tr.h != null ? num(tr.h, 1) : null;
+      const op = num(s.opacity, 1);
+      const z = num(tr.z, 0);
+      const sceneId = String(tr.scene || 'orb');
+      const cls = 'rk3 rk3-' + key;
+      cssParts.push('.rk3-' + key + '{position:absolute;left:' + ((x - w / 2) * 100) + '%;top:' + ((y - (h == null ? 1 : h) / 2) * 100) + '%;width:' + (w * 100) + '%;' +
+        (h != null ? 'height:' + (h * 100) + '%;' : 'aspect-ratio:auto;') +
+        'z-index:' + (100 + Math.round(z)) + ';opacity:' + op + ';overflow:hidden;border-radius:' + (num(tr.rounded, 0) * 100) + 'rem;will-change:transform,opacity;}');
+      let params = {};
+      try { params = require('./scene3d').defaultParams(sceneId); } catch (e) { /* browser bundle: runtime falls back to defaults */ }
+      if (tr.params && typeof tr.params === 'object') params = Object.assign({}, params, tr.params);
+      const pal = (job.vars || {});
+      bodyParts.push('<canvas id="rk-' + key + '" data-rk-i="' + i + '" class="' + cls + '" data-rk-scene3d="' + esc(sceneId) + '"' +
+        ' data-rk-p="' + esc(JSON.stringify(params)) + '"' +
+        ' data-rk-c0="' + esc(String(s.bg || pal.bg || '#0a0c12')) + '"' +
+        ' data-rk-c1="' + esc(String(s.color || pal.ink || '#f4f1e8')) + '"' +
+        ' data-rk-c2="' + esc(String(s.accent || pal.accent || '#d4af37')) + '"></canvas>');
+      runners.push({ key, type: 'scene3d', tr, start, end, z });
     }
   });
 
@@ -356,6 +480,7 @@ function compileTimeline(job, ctx) {
   const grain = num(fx.grain, 0);
   const letterbox = num(fx.letterbox, 0);
   const scan = fx.scanlines ? num(fx.scanOpacity, 0.18) : 0;
+  const halftone = !!fx.halftone; // v13 (C3): print texture — halftone was read nowhere before
   if (vignette > 0) {
     bodyParts.push('<div class="rk-vig"></div>');
     cssParts.push('.rk-vig{position:absolute;inset:0;pointer-events:none;z-index:960;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,' + clamp(vignette, 0, 1) + ') 100%);}');
@@ -367,6 +492,10 @@ function compileTimeline(job, ctx) {
   if (scan > 0) {
     bodyParts.push('<div class="rk-scan"></div>');
     cssParts.push('.rk-scan{position:absolute;inset:0;pointer-events:none;z-index:962;opacity:' + scan + ';background:repeating-linear-gradient(0deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 1px, transparent 1px, transparent 3px);}');
+  }
+  if (halftone) {
+    bodyParts.push('<div class="rk-ht"></div>');
+    cssParts.push('.rk-ht{position:absolute;inset:0;pointer-events:none;z-index:963;opacity:0.34;background-image:radial-gradient(rgba(0,0,0,0.9) 14%, transparent 15%),radial-gradient(rgba(255,255,255,0.10) 14%, transparent 15%);background-size:0.21rem 0.21rem,0.42rem 0.42rem;background-position:0 0,0.105rem 0.105rem;mix-blend-mode:multiply,overlay;}');
   }
   if (letterbox > 0) {
     bodyParts.push('<div class="rk-lb rk-lbt"></div><div class="rk-lb rk-lbb"></div>');
@@ -390,6 +519,13 @@ function compileTimeline(job, ctx) {
 
   const runtime = buildRuntime();
 
+  // v13 (D4): append the scene3d runtime only when a scene3d track exists
+  // (keeps the page payload tiny for everyone else).
+  let scene3dScript = '';
+  if (runners.some((r) => r.type === 'scene3d') && typeof require === 'function') {
+    try { scene3dScript = '<script>' + require('./scene3d').scene3dRuntime() + '</scr' + 'ipt>'; } catch (e) {}
+  }
+
   const html = '<!doctype html><html><head><meta charset="utf-8">' +
     fontLinks +
     '<style>' + fontFaces + '\nhtml{font-size:1vh;line-height:1;}\n*{margin:0;padding:0;box-sizing:border-box;}\n' +
@@ -400,6 +536,7 @@ function compileTimeline(job, ctx) {
     ';window.renderkit=Object.assign(window.renderkit||{},p);' +
     'if(!window.renderkit.time)window.renderkit.time=function(){return (window.__RK__?window.__RK__.time:performance.now()/1000)||0;};})();</scr' + 'ipt>' +
     '<script>' + runtime + '</scr' + 'ipt>' +
+    scene3dScript +
     '</body></html>';
 
   return html;
@@ -461,6 +598,17 @@ function buildRuntime() {
   var ENTERS = {
     none: function () { return { op: 1, dx: 0, dy: 0, sc: 1 }; },
     fade: function (p) { return { op: p, dx: 0, dy: 0, sc: 1 }; },
+    /* v13 (C2): the motion tokens name these — they were silently remapped to
+       plain fade for a year. fadeUp rises, fadeDown sinks, typewriter wipes in
+       from the left, glitch flickers with rgb-jitter. All pure in p (t). */
+    fadeUp: function (p) { var q = easeOut(p); return { op: q, dx: 0, dy: 0.14 * (1 - q), sc: 1 }; },
+    fadeDown: function (p) { var q = easeOut(p); return { op: q, dx: 0, dy: -0.14 * (1 - q), sc: 1 }; },
+    typewriter: function (p) { var pct = Math.round((1 - Math.min(1, p)) * 100); return { op: 1, dx: 0, dy: 0, sc: 1, clip: 'inset(-14% -8% -14% ' + pct + '%)' }; },
+    glitch: function (p) {
+      var j = Math.max(0, 1 - p * 1.4);
+      var on = Math.sin(p * 47) > -0.25 || p >= 1;
+      return { op: on ? 1 : 0.22, dx: Math.sin(p * 89) * 0.05 * j, dy: Math.cos(p * 71) * 0.012 * j, sc: 1 + 0.02 * j, rot: Math.sin(p * 31) * 2.5 * j };
+    },
     slideL: function (p) { var q = easeOut(p); return { op: q, dx: -1.06 * (1 - q), dy: 0, sc: 1 }; },
     slideR: function (p) { var q = easeOut(p); return { op: q, dx: 1.06 * (1 - q), dy: 0, sc: 1 }; },
     slideUp: function (p) { var q = easeOut(p); return { op: q, dx: 0, dy: 0.9 * (1 - q), sc: 1 }; },
@@ -532,6 +680,13 @@ function buildRuntime() {
     // v11 (C3): p is the REMAINING fraction (1 -> 0 across the exit window).
     // opacity must FALL 1->0 (was q, inverted: hard-cut to invisible, fade back IN, hard cut).
     var q = 1 - p;
+    if (type === 'none') return { op: 1, dx: 0, dy: 0, sc: 1 };
+    if (type === 'fadeOut' || type === 'fade') return { op: p, dx: 0, dy: 0, sc: 1 };
+    if (type === 'shrink') return { op: p, dx: 0, dy: 0, sc: Math.max(0.62, 1 - 0.38 * q) };
+    if (type === 'glitch') {
+      var on = Math.sin(p * 53) > -0.3;
+      return { op: on ? p : p * 0.2, dx: Math.sin(p * 97) * 0.04 * q, dy: 0, sc: 1 + 0.02 * q };
+    }
     if (type === 'slideL') return { op: p, dx: -1.06 * q, dy: 0, sc: 1 };
     if (type === 'slideR') return { op: p, dx: 1.06 * q, dy: 0, sc: 1 };
     if (type === 'slideUp') return { op: p, dx: 0, dy: -0.9 * q, sc: 1 };
@@ -856,6 +1011,7 @@ function buildRuntime() {
       var en = enterState(runner.tr, tIn);
       var ex = exitState(runner.tr, tLeft);
       var op = en.op * ex.op;
+      el.style.clipPath = en.clip || ''; // v13 (C2): typewriter enter clips
 
       var stObj = runner.tr.style || {};
       var kf = trackKf(runner.tr, tIn,
@@ -951,8 +1107,31 @@ function buildRuntime() {
         }
         el.style.opacity = String(kOp);
         el.style.transform = 'translate(-50%,-50%) translate(' + (dX * 100) + '%,' + (dY * 100) + '%) scale(' + (ex.sc * (en.sc || 1) * kSc) + ') rotate(' + kRot + 'deg)';
+      } else if (runner.type === 'scene3d') {
+        // v13 (D4): keep the GL backing store in sync with the laid-out size,
+        // then let the scene3d runtime (separate <script>) draw frame t.
+        var px3 = parallax * (1 + num(runner.z, 0) / 100) - parallax;
+        var w3 = Math.max(1, Math.floor(el.clientWidth || 640));
+        var h3 = Math.max(1, Math.floor(el.clientHeight || 360));
+        if (el.width !== w3) el.width = w3;
+        if (el.height !== h3) el.height = h3;
+        if (kf) {
+          el.style.left = ((kf.x - num(runner.tr.w, 1) / 2) * 100) + '%';
+          el.style.top = ((kf.y - num(runner.tr.h != null ? runner.tr.h : 1, 1) / 2) * 100) + '%';
+        }
+        el.style.opacity = String(kOp);
+        el.style.transform = 'translate(' + (-c.x * W * px3 + dX * W) + 'px,' + (-c.y * H * px3 + dY * H) + 'px) scale(' + (ex.sc * (en.sc || 1) * kSc) + ')' + (kRot ? ' rotate(' + kRot + 'deg)' : '');
       }
     });
+
+    // v13 (D4): one tick per DISTINCT frame time — the rAF loop fires ~60/s but
+    // capture (and preview) advance the virtual clock at the job fps; drawing
+    // the WebGL archetypes on every rAF tripled GPU load for zero benefit and
+    // OOM-killed software renderers at 720p+ (T5 finding).
+    if (t !== __rkLastS3DT) {
+      __rkLastS3DT = t;
+      if (window.__rkScene3DTick) { try { window.__rkScene3DTick(t); } catch (e3) {} }
+    }
 
     RK.transitions.forEach(function (tn) { applyTransition(tn, t, stageT); });
   }
@@ -1085,6 +1264,7 @@ function buildRuntime() {
 
   /* draw on every rAF (engine/preview step the clock and fire rAF per frame) */
   var __drawErr = null;
+  var __rkLastS3DT = -1; // v13: scene3d draws once per distinct frame time
   function loop() {
     try { draw(); }
     catch (e) {
@@ -1103,7 +1283,12 @@ function buildRuntime() {
 
 /* UMD-ish: usable from Node (engine) and browser (GUI preview) */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { compileTimeline };
+  module.exports = {
+    compileTimeline,
+    validateTimeline,
+    KNOWN_TYPES, KNOWN_KINETICS, KNOWN_ENTERS, KNOWN_EXITS, KNOWN_TRANSITIONS, KNOWN_SHAPES, KNOWN_STICKERS,
+    didYouMean
+  };
 } else if (typeof window !== 'undefined') {
-  window.RKTimeline = { compileTimeline };
+  window.RKTimeline = { compileTimeline, validateTimeline };
 }

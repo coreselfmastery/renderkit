@@ -25,27 +25,27 @@
     {
       "start": 0.3,
       "end": 3.5,
-      "text": "Ninety seconds — set with duration: 1:30"
+      "text": "Ninety seconds. Duration: one-thirty"
     },
     {
       "start": 4.0,
       "end": 7.0,
-      "text": "Four capture workers run in parallel, all cores"
+      "text": "Four workers, all cores"
     },
     {
       "start": 8.0,
       "end": 12.0,
-      "text": "Every word gets a tick from autoSfx"
+      "text": "Every word gets a tick"
     },
     {
       "start": 13.0,
       "end": 16.0,
-      "text": "Music ducks automatically under the voice"
+      "text": "Music ducks under the voice"
     },
     {
       "start": 17.0,
       "end": 20.0,
-      "text": "removeBg layers keep full transparency"
+      "text": "removeBg keeps transparency"
     }
   ],
   "audio": {

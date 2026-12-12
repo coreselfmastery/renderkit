@@ -11,16 +11,6 @@
     "grain": 4,
     "vignette": true
   },
-  "fonts": [
-    {
-      "family": "Archivo Black",
-      "gfont": true
-    },
-    {
-      "family": "Inter",
-      "gfont": true
-    }
-  ],
   "audio": {
     "bgm": [
       {

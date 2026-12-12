@@ -822,6 +822,14 @@ async function runFarm(opts) {
   }
 
   const kernels = [];
+  // v13 (B8): anonymous-tier farm jobs (auto-tagged cacheFirst by the relay)
+  // get a SINGLE kernel lane — the per-IP daily budget (relay KV) plus one
+  // concurrent kernel keeps free-tier GPU spend bounded while cache hits
+  // still serve unlimited repeats.
+  if (farmCfg.cacheFirst && parallel > 1) {
+    log('farm: cacheFirst (anonymous tier) — clamped to 1 concurrent kernel lane');
+  }
+  const effectiveParallel = farmCfg.cacheFirst ? 1 : parallel;
   for (const modality of ['image', 'sfx', 'bgm']) {
     const tasks = uncachedByModality[modality];
     if (!tasks.length) continue;
@@ -854,7 +862,7 @@ async function runFarm(opts) {
       return reapPromise;
     };
     for (const k of kernels) k.onSessionLimit = onSessionLimit;
-    log('farm: ' + kernels.length + ' notebook(s) queued (image/sfx/bgm) — ' + parallel + ' concurrent sessions max, shards: image≤' +
+    log('farm: ' + kernels.length + ' notebook(s) queued (image/sfx/bgm) — ' + effectiveParallel + ' concurrent sessions max, shards: image≤' +
       SHARD_SIZE.image + ' sfx≤' + SHARD_SIZE.sfx + ' bgm≤' + SHARD_SIZE.bgm);
     report('pushing ' + kernels.length + ' Kaggle notebook(s) — T4 x2');
     let done = 0;
@@ -863,7 +871,7 @@ async function runFarm(opts) {
     const tFarm = Date.now();
     await new Promise((resolveAll) => {
       const launch = () => {
-        while (active.size < parallel && queue.length) {
+        while (active.size < effectiveParallel && queue.length) {
           const k = queue.shift();
           active.add(k);
           report('Kaggle kernels: ' + done + ' done, ' + active.size + ' running, ' + queue.length + ' queued');

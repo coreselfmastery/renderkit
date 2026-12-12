@@ -1,243 +1,69 @@
 {
   "id": "finance-reel-60s-formula",
-  "notes": "FINANCE REELS FORMULA (60s template) \u2014 swap topic, numbers, captions. Same structure powers examples/finance-reel-30s.json",
+  "notes": "v13 rewrite (C6): the 60s compound-interest formula reel. Was 9 text tracks and zero imagery — the exact diet the new visual-coverage gate rejects. Now: scene3d interest-curve acts, kenburns b-roll, animated counters, keyframed progress bar.",
   "duration": 60,
-  "seed": 42,
   "output": {
     "aspect": "9:16",
     "resolution": "1080p",
     "fps": 30,
     "format": "mp4"
   },
-  "_readme": [
-    "THE 60s FINANCE REEL SCRIPT FORMULA (v11):",
-    "0-4s    HOOK     the number that stops the scroll + impact SFX + camera shake",
-    "4-12s   SETUP    the everyday sacrifice crossed out -> invested instead",
-    "12-24s  ENGINE   the math made visible: rolling counters, rate badge, growing bars",
-    "24-40s  PAYOFF   the REAL future value on an exponential curve with milestone pills",
-    "40-52s  TWIST    'most people quit at year 3' \u2014 flat line vs curve gap, retention spike",
-    "52-60s  CTA      'TIME BEATS MONEY' + subscribe sticker + end card",
-    "RULES: one idea only; every number animated; captions <= 6 words/line; sfx on every beat",
-    "HOOK FORMULAS: loss framing | forbidden knowledge | absurd math | contrarian"
-  ],
+  "seed": 8,
+  "recipe": "data-escalation",
+  "look": {
+    "palette": "moneymoon",
+    "type": "ticker",
+    "motion": "punchy",
+    "texture": "cinema",
+    "rhythm": "reel",
+    "sound": "hype"
+  },
   "timeline": {
-    "background": "#05070f",
-    "fonts": [
-      {
-        "family": "Archivo Black",
-        "gfont": true
-      },
-      {
-        "family": "Inter",
-        "gfont": true
-      }
-    ],
+    "background": "#04121a",
     "tracks": [
-      {
-        "type": "text",
-        "text": "THE 8TH WONDER",
-        "start": 0,
-        "end": 4,
-        "kinetic": "popWords",
-        "emphasis": [
-          "8TH"
-        ],
-        "style": {
-          "size": 11,
-          "color": "#ffd54a",
-          "family": "Archivo Black",
-          "y": 0.42
-        }
-      },
-      {
-        "type": "text",
-        "text": "IS PAYING YOU INTEREST",
-        "start": 4,
-        "end": 9,
-        "kinetic": "hormozi",
-        "stagger": 0.06,
-        "style": {
-          "size": 6.5,
-          "color": "#ffffff",
-          "emphColor": "#22d3a7",
-          "family": "Archivo Black",
-          "y": 0.42
-        }
-      },
-      {
-        "type": "counter",
-        "from": 0,
-        "to": 1047278,
-        "start": 9,
-        "end": 22,
-        "format": "smart",
-        "prefix": "$",
-        "style": {
-          "size": 12,
-          "color": "#ffd54a",
-          "family": "Archivo Black",
-          "y": 0.35
-        },
-        "pop": true
-      },
-      {
-        "type": "text",
-        "text": "$300/MONTH AT 8% \u2014 THE REAL FORMULA",
-        "start": 22,
-        "end": 30,
-        "kinetic": "karaoke",
-        "style": {
-          "size": 5.5,
-          "color": "#ffffff",
-          "emphColor": "#ffd54a",
-          "family": "Inter",
-          "weight": 800,
-          "y": 0.5
-        }
-      },
-      {
-        "type": "sticker",
-        "preset": "progress-bar",
-        "start": 30,
-        "end": 60,
-        "style": {
-          "x": 0.5,
-          "y": 0.045,
-          "w": 0.9,
-          "h": 0.014,
-          "accent": "#22d3a7"
-        }
-      },
-      {
-        "type": "text",
-        "text": "MOST PEOPLE QUIT AT YEAR 3",
-        "start": 30,
-        "end": 36,
-        "kinetic": "shake",
-        "style": {
-          "size": 6,
-          "color": "#ff4757",
-          "family": "Archivo Black",
-          "y": 0.42
-        }
-      },
-      {
-        "type": "text",
-        "text": "THE CURVE ONLY BENDS FOR THE PATIENT",
-        "start": 36,
-        "end": 44,
-        "kinetic": "focus",
-        "style": {
-          "size": 5.5,
-          "color": "#ffffff",
-          "emphColor": "#22d3a7",
-          "family": "Inter",
-          "weight": 800,
-          "y": 0.42
-        }
-      },
-      {
-        "type": "text",
-        "text": "TIME BEATS MONEY",
-        "start": 44,
-        "end": 58,
-        "kinetic": "bounce",
-        "emphasis": [
-          "TIME"
-        ],
-        "style": {
-          "size": 8,
-          "color": "#22d3a7",
-          "family": "Archivo Black",
-          "y": 0.4
-        }
-      },
-      {
-        "type": "sticker",
-        "preset": "subscribe",
-        "start": 52,
-        "end": 60,
-        "enter": {
-          "type": "popIn",
-          "dur": 0.4
-        },
-        "style": {
-          "x": 0.5,
-          "y": 0.62,
-          "w": 0.5
-        }
-      },
-      {
-        "type": "bgm",
-        "src": "bgm:tense",
-        "volume": 0.32
-      },
-      {
-        "type": "audio",
-        "src": "sfx:impact",
-        "at": 0.2,
-        "volume": 0.85
-      },
-      {
-        "type": "audio",
-        "src": "sfx:riser",
-        "at": 8.2,
-        "volume": 0.5
-      },
-      {
-        "type": "audio",
-        "src": "sfx:cash",
-        "at": 21.6,
-        "volume": 0.9
-      },
-      {
-        "type": "audio",
-        "src": "sfx:downer",
-        "at": 30.1,
-        "volume": 0.7
-      },
-      {
-        "type": "audio",
-        "src": "sfx:sparkle",
-        "at": 43.9,
-        "volume": 0.6
-      },
-      {
-        "type": "audio",
-        "src": "sfx:ding",
-        "at": 52.2,
-        "volume": 0.8
-      }
+      { "type": "scene3d", "scene": "flow", "start": 0, "end": 9, "z": -30, "params": { "intensity": 1.0, "speed": 0.7, "density": 0.9, "warp": 0.6 }, "style": { "opacity": 0.85 } },
+      { "type": "scene3d", "scene": "lattice", "start": 9, "end": 22, "z": -30, "params": { "intensity": 1.2, "speed": 0.5, "density": 1.3, "warp": 0.3 }, "style": { "opacity": 0.8 } },
+      { "type": "scene3d", "scene": "helix", "start": 22, "end": 44, "z": -30, "params": { "intensity": 1.0, "speed": 0.9, "density": 1.0, "warp": 0.8 }, "style": { "opacity": 0.85 } },
+      { "type": "scene3d", "scene": "bloom", "start": 44, "end": 60, "z": -30, "params": { "intensity": 1.4, "speed": 0.8, "density": 1.1, "warp": 0.5 }, "style": { "opacity": 0.9 } },
+
+      { "type": "image", "src": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236e3?w=1080&q=80", "start": 0, "end": 9, "z": -12, "w": 1, "h": 0.62, "y": 0.18, "opacity": 0.5, "kenburns": true },
+      { "type": "image", "src": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1080&q=80", "start": 9, "end": 22, "z": -12, "w": 1, "h": 0.58, "y": 0.22, "opacity": 0.45, "kenburns": true },
+      { "type": "image", "src": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1080&q=80", "start": 22, "end": 44, "z": -12, "w": 1, "h": 0.6, "y": 0.2, "opacity": 0.35, "kenburns": true },
+      { "type": "image", "src": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236e3?w=1080&q=80", "start": 44, "end": 60, "z": -12, "w": 1, "h": 0.6, "y": 0.2, "opacity": 0.4, "kenburns": true },
+
+      { "type": "text", "text": "THE 8TH WONDER", "start": 0.2, "end": 4, "kinetic": "popWords", "stagger": 0.05, "style": { "size": 8.4, "y": 0.68, "color": "#e3f6ff" } },
+      { "type": "text", "text": "IS PAYING YOU INTEREST", "start": 4, "end": 9, "kinetic": "hormozi", "hold": 0.24, "emphasis": ["INTEREST"], "style": { "size": 5.6, "y": 0.7, "emphColor": "#22d3ee" } },
+      { "type": "counter", "from": 0, "to": 289000, "start": 9.4, "end": 21.6, "pop": true, "format": "smart", "prefix": "$", "style": { "size": 11, "y": 0.42, "color": "#ffd54a" } },
+      { "type": "text", "text": "$300/MO AT 8% FOR 40Y", "start": 16, "end": 21.8, "kinetic": "karaoke", "style": { "size": 4.4, "y": 0.66, "emphColor": "#22d3ee" } },
+
+      { "type": "text", "text": "MOST QUIT AT YEAR 3", "start": 22.2, "end": 30, "kinetic": "shake", "style": { "size": 6.2, "y": 0.64 } },
+      { "type": "text", "text": "THE CURVE BENDS FOR THE PATIENT", "start": 30.2, "end": 36, "kinetic": "focus", "hold": 0.28, "style": { "size": 4.8, "y": 0.66 } },
+      { "type": "counter", "from": 3600, "to": 300000, "start": 36.2, "end": 43.6, "pop": true, "format": "smart", "prefix": "$", "suffix": "/yr", "style": { "size": 9, "y": 0.44, "color": "#22d3ee" } },
+
+      { "type": "text", "text": "TIME BEATS MONEY", "start": 44.2, "end": 52, "kinetic": "bounce", "style": { "size": 7, "y": 0.62 } },
+      { "type": "text", "text": "START TODAY. WAIT DECADES.", "start": 52.2, "end": 59.6, "kinetic": "popWords", "stagger": 0.07, "style": { "size": 5.2, "y": 0.68 } },
+
+      { "type": "sticker", "preset": "progress-bar", "start": 22.2, "end": 60, "z": 30, "style": { "x": 0.5, "y": 0.95, "w": 0.8, "h": 0.014, "accent": "#22d3ee", "color": "#ffd54a" },
+        "keyframes": [ { "t": 22.2, "opacity": 0 }, { "t": 23.5, "opacity": 1 }, { "t": 59.5, "opacity": 1 }, { "t": 60, "opacity": 0.3 } ] },
+      { "type": "sticker", "preset": "subscribe", "start": 52.4, "end": 59.4, "z": 35, "style": { "x": 0.5, "y": 0.24, "w": 0.62 },
+        "keyframes": [ { "t": 52.4, "scale": 0.7, "opacity": 0 }, { "t": 53.4, "scale": 1.05, "opacity": 1 }, { "t": 55, "scale": 1 }, { "t": 57, "scale": 1.06 }, { "t": 59.4, "scale": 1 } ] },
+
+      { "type": "bgm", "src": "bgm:dark", "start": 0, "end": 60, "volume": 0.22, "loop": true },
+      { "type": "audio", "src": "sfx:riser", "at": 0.1, "volume": 0.55 },
+      { "type": "audio", "src": "sfx:coin", "at": 3.9, "volume": 0.6 },
+      { "type": "audio", "src": "sfx:impact", "at": 9.3, "volume": 0.7 },
+      { "type": "audio", "src": "sfx:ding", "at": 16.1, "volume": 0.55 },
+      { "type": "audio", "src": "sfx:subdrop", "at": 22.1, "volume": 0.65 },
+      { "type": "audio", "src": "sfx:whoosh", "at": 30.1, "volume": 0.5 },
+      { "type": "audio", "src": "sfx:riser", "at": 36.1, "volume": 0.55 },
+      { "type": "audio", "src": "sfx:boom", "at": 44.1, "volume": 0.75 },
+      { "type": "audio", "src": "sfx:ding", "at": 52.3, "volume": 0.65 }
     ],
     "transitions": [
-      {
-        "at": 8.9,
-        "type": "ink",
-        "dur": 0.5,
-        "color": "#05070f",
-        "accent": "#ffd54a"
-      },
-      {
-        "at": 21.7,
-        "type": "flash",
-        "dur": 0.35
-      },
-      {
-        "at": 29.8,
-        "type": "glitch",
-        "dur": 0.4
-      },
-      {
-        "at": 43.6,
-        "type": "zoom",
-        "dur": 0.45,
-        "color": "#05070f"
-      }
+      { "at": 9.3, "type": "ink", "dur": 0.4, "color": "#000208" },
+      { "at": 22.1, "type": "rgbSplit", "dur": 0.42, "color": "#000" },
+      { "at": 44.1, "type": "burn", "dur": 0.4, "color": "#000", "accent": "#22d3ee" }
     ],
-    "fx": {
-      "grain": 0.04,
-      "vignette": 0.5,
-      "letterbox": 0
-    }
+    "fx": { "grain": 0.3, "vignette": 0.45, "letterbox": 0.06 }
   }
 }

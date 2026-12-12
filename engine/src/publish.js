@@ -21,6 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { safeFetch } = require('./util');
+const { fingerprintJob } = require('./score'); // v13 (D5): history fingerprints
 
 const API = 'https://api.github.com';
 const UPLOADS = 'https://uploads.github.com';
@@ -95,8 +96,66 @@ async function deleteContents(token, repo, p, sha, message) {
 }
 
 /** done/<id>.json payload: full metadata, heavy inline html stripped. */
+/**
+ * v13 (B4): restore SYMBOLIC audio srcs before persisting. The render pipeline
+ * mutates audio.vo/bgm/sfx + timeline audio track srcs into absolute
+ * out/<id>/.media/*.wav paths (expandJobSynth) — paths that only exist on the
+ * rendering runner. done/<id>.json (and any queue JSON derived from it) must
+ * stay portable: a job re-submitted under a new id has to re-render from the
+ * symbolic source (bgm:dark, kokoro:…, tts:…), never from a dead path.
+ */
+function symbolicizeAudio(jobObj) {
+  const walk = (tracks) => {
+    for (const tr of tracks || []) {
+      if (!tr || typeof tr !== 'object') continue;
+      if (tr.__synth && typeof tr.src === 'string' && !/^(https?:|data:)/i.test(tr.src)) {
+        tr.src = (/bgm/i.test(tr.src) || /sfx-bgm-/.test(tr.src) ? 'bgm:' : 'sfx:') + String(tr.__synth).toLowerCase();
+      } else if (tr.__kokoro && tr.__script && typeof tr.src === 'string' && !/^(https?:|data:)/i.test(tr.src)) {
+        tr.src = 'kokoro:' + String(tr.__voice || 'af_heart') + ':' + String(tr.__script);
+      } else if (tr.__tts && tr.__script && typeof tr.src === 'string' && !/^(https?:|data:)/i.test(tr.src)) {
+        tr.src = 'tts' + (tr.__speechLang && tr.__speechLang !== 'en' ? '-' + tr.__speechLang : '') + ':' + String(tr.__script);
+      }
+      delete tr.__synth;
+      delete tr.__kokoro;
+      delete tr.__tts;
+      delete tr.__voice;
+      delete tr.__script;
+      delete tr.__speechLang;
+      delete tr.__duration;
+      delete tr.__origStart;
+      delete tr.__chunkLocalStart;
+      delete tr.__chunkSkip;
+      delete tr.__chunkWindow;
+      delete tr.__speechWindow;
+    }
+  };
+  const a = jobObj.audio || {};
+  ['vo', 'bgm', 'sfx'].forEach((k) => walk(a[k]));
+  if (a.autoSfx && typeof a.autoSfx === 'object') walk([a.autoSfx]);
+  if (jobObj.timeline && Array.isArray(jobObj.timeline.tracks)) {
+    walk(jobObj.timeline.tracks.filter((t) => t && (t.type === 'audio' || t.type === 'bgm' || t.type === 'vo')));
+    // video-embedded audio is a DERIVED artifact (prepareTimeline re-extracts it
+    // from the video track on any re-render) — restore provenance, not the path.
+    for (const t of jobObj.timeline.tracks) {
+      if (t && t.__fromVideo) delete t.__fromVideo;
+    }
+  }
+  if (a.vo) {
+    a.vo = a.vo.filter((t) => {
+      if (t && t.__fromVideo && typeof t.src === 'string' && !/^(https?:|data:)/i.test(t.src)) {
+        // extracted-audio path from THIS runner: regenerated on re-render
+        return false;
+      }
+      delete (t || {}).__fromVideo;
+      return true;
+    });
+  }
+  return jobObj;
+}
+
 function slimDone(job, extra) {
   let slim = JSON.parse(JSON.stringify(job));
+  symbolicizeAudio(slim); // v13 (B4): keep done JSON portable — symbolic srcs only
   let htmlBytes = 0;
   if (typeof slim.html === 'string') {
     htmlBytes = Buffer.byteLength(slim.html);
@@ -136,12 +195,17 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
        ''].join('\n')
     : '';
   const isGraphic = (job.output || {}).kind === 'graphic';
+  const lookLine = (job.__look && job.__look.tokens)
+    ? '\nLook: ' + Object.entries(job.__look.tokens).map(([axis, tok]) => axis + '=' + tok).join(' · ') + '\n' +
+      '(' + Object.values(job.__look.names || {}).filter(Boolean).join(' / ') + ')\n'
+    : ''; // v13 (C4): __look finally has a consumer — the gallery reads it from done/ too
   const headline = isGraphic
     ? '**RenderKit v8 graphic** — job `' + job.id + '`\n\n' +
       'Slides: ' + ((job.graphic && job.graphic.slides) || 1) + ' · ' + JSON.stringify(job.output || {}) + '\n\n' +
       'Public permanent download below — no token needed.\n'
     : '**RenderKit v8 render** — job `' + job.id + '`\n\n' +
       'Duration: ' + (job.duration || '?') + ' · ' + JSON.stringify(job.output || {}) + '\n' +
+      (lookLine ? lookLine : '') +
       (qaLines ? qaLines + '\n' : '') +
       'Public permanent download below — no token needed.\n';
   let rel;
@@ -439,6 +503,26 @@ async function publishJob({ job, outDir, result, log, qa }) {
   });
   await withRetry(() => putContents(token, repo, 'progress/' + job.id + '.json', finalState, 'renderkit: progress done ' + job.id, pp && pp.sha), 'progress done ' + job.id, log);
 
+  // ---- v13 (D5): creative history — the anti-sameness engine ----------------
+  // Append this job's fingerprint to creative/history.json (rolling 50).
+  // score.js novelty checks read this; rk create penalizes look-alikes.
+  try {
+    const hPrev = await getContents(token, repo, 'creative/history.json');
+    const hist = (hPrev && hPrev.json && Array.isArray(hPrev.json.recent)) ? hPrev.json.recent : [];
+    hist.push({
+      id: job.id, at: new Date().toISOString(),
+      look: (job.__look && job.__look.tokens) || null,
+      recipe: job.recipe || null,
+      devices: (job.timeline && job.timeline.tracks || []).filter((t) => t).map((t) => t.type).reduce((acc, ty) => { acc[ty] = (acc[ty] || 0) + 1; return acc; }, {}),
+      palette: (job.__look && job.__look.tokens && job.__look.tokens.palette) || (job.timeline && job.timeline.background) || null,
+      duration: Number(job.duration) || null,
+      fingerprint: fingerprintJob(job)
+    });
+    while (hist.length > 50) hist.shift();
+    await withRetry(() => putContents(token, repo, 'creative/history.json', { v: 1, note: 'rolling 50 fingerprints — consumed by engine/src/score.js novelty gate', recent: hist },
+      'renderkit: creative history ' + job.id, hPrev && hPrev.sha), 'creative history', log);
+  } catch (e) { log('publish: WARNING creative history append failed (non-fatal): ' + String(e.message || e).slice(0, 120)); }
+
   // completion webhook (Discord/Slack/n8n/Z.ai) — v5: HMAC-SHA256 signed
   if (job.webhook) {
     const secret = job.webhookSecret || process.env.RK_WEBHOOK_SECRET || null;
@@ -458,4 +542,4 @@ async function publishJob({ job, outDir, result, log, qa }) {
   return Object.assign({}, release, { mirrors });
 }
 
-module.exports = { publishJob, s3Put, postWebhook };
+module.exports = { publishJob, s3Put, postWebhook, symbolicizeAudio, slimDone }; // v13: symbolicizeAudio/slimDone exported for the T6 portability test

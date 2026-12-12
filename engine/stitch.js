@@ -270,6 +270,18 @@ async function main() {
     log('RenderKit v11 STITCH — job ' + job.id + ' (' + fmtDuration(dur) + ', ' + chunks.length + ' chunks)');
     if (!hydrated) {
       await resolveFallbackAudio(job, jobDir, path.join(outDir, '.media'), log);
+    } else if (job.audio || job.timeline) {
+      // v13 (B4/T3): hydrated chunk-audio may still carry SYMBOLIC synth names
+      // (hand-edited jobs, legacy layouts) — resolve them here instead of dying
+      // at compose time with "asset not found: bgm:dark".
+      const symbolic = [];
+      const a2 = job.audio || {};
+      ['vo', 'bgm', 'sfx'].forEach((k) => (a2[k] || []).forEach((t) => { if (t && typeof t.src === 'string' && /^(sfx|synth|bgm|tts|kokoro):/i.test(t.src.trim())) symbolic.push(t.src); }));
+      ((job.timeline || {}).tracks || []).forEach((t) => { if (t && (t.type === 'audio' || t.type === 'bgm' || t.type === 'vo') && typeof t.src === 'string' && /^(sfx|synth|bgm|tts|kokoro):/i.test(String(t.src).trim())) symbolic.push(t.src); });
+      if (symbolic.length) {
+        log('stitch: resolving ' + symbolic.length + ' symbolic audio src(s) left over in chunk-audio (' + [...new Set(symbolic)].slice(0, 4).join(', ') + ')');
+        await expandJobSynth(job, path.join(outDir, '.media'), log);
+      }
     }
     if (chunks.some((c) => c.pageAudio)) {
       job.__pageAudio = chunks.find((c) => c.pageAudio).pageAudio;
@@ -352,6 +364,14 @@ async function main() {
       }
     }
     const size = fs.statSync(outPath).size;
+    const stitchSec = Number(((Date.now() - t0) / 1000).toFixed(1));
+    // v13 (B5): THIS process only ever measures the STITCH phase — the honest
+    // claim→release wall clock lives in progress.claimedAt (plan.js). Use it
+    // for renderSec whenever we can see it, and label the phase seconds for
+    // what they are (the 2.4-min run that reported "117s render" was this
+    // number posing as the whole render).
+    const claimAtMs = prog.claimedAt ? Date.parse(prog.claimedAt()) : 0;
+    const wallSec = claimAtMs > 0 ? Math.max(1, Math.round((Date.now() - claimAtMs) / 1000)) : null;
     fs.writeFileSync(path.join(outDir, job.id + '.manifest.json'), JSON.stringify({
       id: job.id,
       createdAt: new Date().toISOString(),
@@ -364,17 +384,25 @@ async function main() {
         format: spec.format,
         thumbnails: thumbs.map((t) => path.basename(t.file))
       },
-      render: { seconds: Number(((Date.now() - t0) / 1000).toFixed(1)), chunks: chunks.length, realtimeX: Number(job.duration) > 0 ? Number((Number(job.duration) / ((Date.now() - t0) / 1000)).toFixed(2)) : undefined },
+      render: {
+        seconds: stitchSec, // DEPRECATED alias of stitchSec (kept for old readers)
+        stitchSec, // the stitch phase ONLY (concat + compose + QA + publish tail)
+        renderSec: wallSec || undefined, // claim→release wall clock (the honest number)
+        chunks: chunks.length,
+        realtimeX: Number(job.duration) > 0 ? Number((Number(job.duration) / (wallSec || stitchSec)).toFixed(2)) : undefined
+      },
       jobTitle: job.notes || job.id
     }, null, 2));
-    log('DONE ' + job.id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + chunks.length + ' chunks stitched, ' +
-        ((Date.now() - t0) / 1000).toFixed(1) + 's' + (release ? ', published' : ''));
+    log('DONE ' + job.id + ' — ' + (size / 1048576).toFixed(2) + ' MB, ' + chunks.length + ' chunks stitched' +
+        ', stitch phase ' + stitchSec + 's' + (wallSec ? ', claim→release renderSec ' + wallSec + 's' : '') + (release ? ', published' : ''));
     await prog.report('done', {
       percent: 100,
       note: (release && release.tooLarge)
         ? 'stitched OK — video exceeded the 1.5 GB release cap and was NOT published (configure R2)'
         : 'stitched OK',
-      seconds: Number(((Date.now() - t0) / 1000).toFixed(1)),
+      seconds: stitchSec, // phase seconds (stitch); renderSec below is the wall clock
+      renderSec: wallSec || undefined, // v13 (B5): claim→release when the claim line is visible
+      phaseSec: stitchSec,
       download: release ? (release.download || release.downloads[0]) : undefined
     });
   } catch (e) {

@@ -164,7 +164,13 @@ function createProgress({ jobId, outDir, upload, log }) {
     }
   }
 
-  return { report, filePath };
+  return {
+    report,
+    filePath,
+    /** v13 (B5): the plan.js claim timestamp this instance has seen (if any) —
+     * lets callers report claim→release renderSec even when publish is off. */
+    claimedAt: () => claimedAt || null
+  };
 }
 
 module.exports = { createProgress };

@@ -46,6 +46,107 @@ const API = 'https://api.github.com';
 const IP_LIMIT_PER_HOUR = 10;
 const BODY_CAP = 1500000;
 const RAW_BASE = 'https://raw.githubusercontent.com';
+const ANON_FARM_DAILY = 2; // v13 (B8): anonymous farm budget — cache hits are free, cold kernels are not
+
+/* v13 (B7): the REAL schema, checked at the edge. The queue used to accept
+ * anything with an id and a duration — 3 CI failures in a row were "validate
+ * queue/…" on jobs the relay itself had just accepted. The schema is fetched
+ * from raw.githubusercontent (edge-cached 300s) and held in the isolate for 10
+ * minutes; validation runs a compact draft-07 subset — same keywords CI's ajv
+ * enforces for this schema ($ref/anyOf/type/enum/pattern/required/items/
+ * min/max/additionalProperties). */
+let __schemaCache = { at: 0, schema: null };
+async function loadSchema(env) {
+  const now = Date.now();
+  if (__schemaCache.schema && now - __schemaCache.at < 600000) return __schemaCache.schema;
+  try {
+    const url = RAW_BASE + '/' + env.OWNER + '/' + env.REPO + '/' + (env.BRANCH || 'main') + '/schema/renderkit-job.schema.json';
+    const res = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!res.ok) return null;
+    const s = await res.json();
+    __schemaCache = { at: now, schema: s };
+    return s;
+  } catch (e) { return __schemaCache.schema; }
+}
+function miniValidate(schema, inst, where, defs, errors, depth) {
+  defs = defs || schema;
+  errors = errors || [];
+  depth = depth || 0;
+  if (depth > 20 || !schema) return errors;
+  const p = (msg) => errors.push((where || 'job') + ': ' + msg);
+  if (typeof schema.$ref === 'string') {
+    const m = /^#\/definitions\/(.+)$/.exec(schema.$ref);
+    if (m && defs.definitions && defs.definitions[m[1]]) return miniValidate(defs.definitions[m[1]], inst, where, defs, errors, depth + 1);
+    return errors;
+  }
+  if (Array.isArray(schema.anyOf)) {
+    for (const s of schema.anyOf) {
+      if (!miniValidate(s, inst, where, defs, [], depth + 1).length) return errors;
+    }
+    p('must satisfy one of the allowed shapes');
+    return errors;
+  }
+  if (schema.type != null) {
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+    const jt = inst === null ? 'null' : Array.isArray(inst) ? 'array' : typeof inst === 'number' ? (Number.isInteger(inst) ? 'integer' : 'number') : typeof inst === 'object' && !Array.isArray(inst) ? 'object' : typeof inst;
+    if (!types.some((x) => x === jt || (x === 'number' && jt === 'integer'))) { p('must be ' + types.join(' | ') + ' (got ' + jt + ')'); return errors; }
+  }
+  if (schema.enum && !schema.enum.some((v) => JSON.stringify(v) === JSON.stringify(inst))) p('must be one of: ' + schema.enum.map((v) => JSON.stringify(v)).join(', '));
+  if (typeof inst === 'string') {
+    if (schema.pattern) { try { if (!new RegExp(schema.pattern).test(inst)) p('must match ' + schema.pattern); } catch (e) {} }
+    if (schema.format === 'uri' && !/^[a-z][a-z0-9+.\-]*:/i.test(inst)) p('must be a URI');
+    if (schema.minLength != null && inst.length < schema.minLength) p('shorter than minLength ' + schema.minLength);
+    if (schema.maxLength != null && inst.length > schema.maxLength) p('longer than maxLength ' + schema.maxLength);
+  }
+  if (typeof inst === 'number') {
+    if (schema.minimum != null && inst < schema.minimum) p('must be >= ' + schema.minimum);
+    if (schema.maximum != null && inst > schema.maximum) p('must be <= ' + schema.maximum);
+    if (schema.exclusiveMinimum != null && inst <= schema.exclusiveMinimum) p('must be > ' + schema.exclusiveMinimum);
+  }
+  if (Array.isArray(inst)) {
+    if (schema.minItems != null && inst.length < schema.minItems) p('needs >= ' + schema.minItems + ' item(s)');
+    if (schema.maxItems != null && inst.length > schema.maxItems) p('allows <= ' + schema.maxItems + ' item(s)');
+    if (schema.items && typeof schema.items === 'object') inst.forEach((v, i) => miniValidate(schema.items, v, (where || '') + '[' + i + ']', defs, errors, depth + 1));
+  } else if (inst && typeof inst === 'object') {
+    if (Array.isArray(schema.required)) for (const k of schema.required) if (inst[k] === undefined) p('missing required property "' + k + '"');
+    const props = schema.properties || {};
+    for (const [k, v] of Object.entries(inst)) {
+      if (props[k] !== undefined) miniValidate(props[k], v, (where || '') + '.' + k, defs, errors, depth + 1);
+      else if (schema.additionalProperties === false) p('.' + k + ' is not a known property');
+      else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') miniValidate(schema.additionalProperties, v, (where || '') + '.' + k, defs, errors, depth + 1);
+    }
+  }
+  return errors;
+}
+async function schemaCheck(env, job) {
+  const schema = await loadSchema(env);
+  if (!schema) return { unavailable: true, errors: [] };
+  return { errors: miniValidate(schema, job, 'job', schema, [], 0).slice(0, 10) };
+}
+
+/* v13 (B4/C9): a job re-submitted from done/<id>.json carries engine metadata
+ * (status, release, qa, __synth markers, progress fields...). The queue holds
+ * AUTHORED jobs only — strip the runtime fields before validating + writing,
+ * so the resubmit-under-a-new-id path can never fail CI's ajv gate. */
+const ENGINE_META_KEYS = new Set(['status','renderedAt','runId','release','downloads','download','releaseUrl','mirrors','qa','stage','percent','note','updatedAt','etaSec','renderSec','realtimeX','phaseSec','claimedAt','attempts','lastTriedAt','framesDone','framesTotal','minutesRendered','artifact','durationSec','durationSeconds','title','fps','workers','htmlOmitted','htmlBytes','_readme']);
+function authorizeJob(job) {
+  const out = {};
+  for (const [k, v] of Object.entries(job || {})) {
+    if (k.startsWith('__') || ENGINE_META_KEYS.has(k)) continue;
+    out[k] = v;
+  }
+  // strip engine markers inside audio/timeline structures (double safety for
+  // jobs that toured through a runner)
+  const clean = (arr) => {
+    for (const t of arr || []) {
+      if (!t || typeof t !== 'object') continue;
+      for (const k of Object.keys(t)) if (k.startsWith('__')) delete t[k];
+    }
+  };
+  if (out.audio) ['vo','bgm','sfx'].forEach((k) => clean(out.audio[k]));
+  if (out.timeline && Array.isArray(out.timeline.tracks)) clean(out.timeline.tracks);
+  return out;
+}
 
 export default {
   async fetch(request, env) {
@@ -63,15 +164,17 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (request.method === 'GET' && url.pathname === '/health') {
-      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' }, previewHost: env.RK_PREVIEW_URL ? 'configured (warm, ~1-3s' + (env.INSTABOX_KEY ? ', wake-on-demand)' : ')') : 'actions fallback (~90s)' }, { headers: cors });
+      const ip = (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
+      const remaining = Math.max(0, IP_LIMIT_PER_HOUR - await rateCount(env, ip));
+      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate', remainingThisHour: remaining }, farm: { anonBudgetPerDay: ANON_FARM_DAILY, mode: 'cache-first (B8)' }, previewHost: env.RK_PREVIEW_URL ? 'configured (warm, ~1-3s' + (env.INSTABOX_KEY ? ', wake-on-demand)' : ')') : 'actions fallback (~90s)', schemaGate: 'v13 (B7): /submit validates against schema/renderkit-job.schema.json' }, { headers: Object.assign({ 'X-RateLimit-Remaining-Hour': String(remaining) }, cors) });
     }
 
     if (request.method === 'GET' && url.pathname === '/v1/limits') {
       return Response.json({
-        submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'keyed tier (x-relay-key: farm + full limits) OR anonymous tier (rate-limited, no farm)' : 'anonymous tier only (no RELAY_KEY configured)' },
-        anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
+        submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'keyed tier (x-relay-key: farm + full limits) OR anonymous tier (rate-limited, budgeted farm)' : 'anonymous tier only (no RELAY_KEY configured)', schema: 'validated on POST /submit since v13 — invalid jobs get 400 with the exact violations' },
+        anonymousTier: { farm: 'budgeted (B8): ' + ANON_FARM_DAILY + ' cold farm jobs/day/IP, auto cacheFirst, keyless fallback when out; cache hits unlimited', maxDurationSeconds: 14400 },
         jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
-        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? (env.INSTABOX_KEY ? 'warm-host (frames inline, auto-wake on cold)' : 'warm-host (frames returned inline)') : 'actions+pages', auth: 'none' },
+        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? (env.INSTABOX_KEY ? 'warm-host (frames inline, auto-wake on cold)' : 'warm-host (frames returned inline)') : 'actions+pages', auth: env.PREVIEW_SECRET ? 'shared-secret (the relay forwards it automatically; raw curl needs x-rk-preview-secret)' : 'none' },
         meta: { schema: '/v1/schema', openapi: '/v1/openapi.json' }
       }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
     }
@@ -131,7 +234,7 @@ export default {
           try {
             const r = await fetch(warmBase + '/preview', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: Object.assign({ 'Content-Type': 'application/json' }, env.PREVIEW_SECRET ? { 'x-rk-preview-secret': String(env.PREVIEW_SECRET) } : {}),
               body: payload,
               signal: AbortSignal.timeout(ms)
             });
@@ -273,10 +376,13 @@ export default {
       try { body = await request.json(); } catch (e) {
         return Response.json({ error: 'bad json' }, { status: 400, headers: cors });
       }
-      const job = body.job || body;
+      let job = body.job || body;
       if (JSON.stringify(body).length > BODY_CAP) {
         return Response.json({ error: 'body too large (>1.5MB)' }, { status: 413, headers: cors });
       }
+      // v13 (B4/C9): strip engine metadata (done-file residue) so resubmits
+      // validate clean against the strict schema and the queue stays authored-only
+      job = authorizeJob(job);
       // v12.6: three tiers, no lockout —
       //   key matches (or no RELAY_KEY configured)  -> full tier
       //   no key provided                           -> anonymous tier (rate
@@ -297,14 +403,36 @@ export default {
       if (String(job.html || '').length > 600000) {
         return Response.json({ error: 'html too large (>600KB)' }, { status: 413, headers: cors });
       }
+      // v13 (B7): the REAL schema at the edge — reject with 400 + the exact
+      // violations, exactly like CI's ajv gate. Previously the queue accepted
+      // schema-invalid jobs and CI failed on files the relay itself had written.
+      const sch = await schemaCheck(env, job);
+      if (sch.errors && sch.errors.length) {
+        return Response.json({ error: 'schema validation failed — fix these before submitting (same gate as CI)', errors: sch.errors }, { status: 400, headers: cors });
+      }
       // v12.4: anonymous submitters may not burn the Kaggle GPU farm quota.
-      // The v12.2 gate regexed the raw JSON for "farm:"/"gen:" but MISSED the
-      // `farm:{...}` OBJECT completely (x-test-farm slipped through) and never
-      // covered ai: srcs. Scan the fields the engine actually treats as farm
-      // work — never the whole raw JSON (captions saying "AI: the future"
-      // must still submit fine).
-      if (anon && jobUsesFarm(job)) {
-        return Response.json({ error: 'anonymous tier cannot submit farm jobs (farm:{}, ai:/gen:/farm: sources burn GPU quota — get a relay key or use your own PAT)', field: farmField(job) || 'farm' }, { status: 403, headers: cors });
+      // v13 (B8): anonymous farm work is BUDGETED instead of hard-blocked:
+      // 2 farm jobs/day/IP, auto-tagged cacheFirst so run-farm serves repeat
+      // prompts from the content-addressed cache and falls back to keyless
+      // generation instead of spinning a cold T4 kernel when the budget is out.
+      const farmUse = farmField(job);
+      if (farmUse) {
+        if (keyed) {
+          // keyed tier: full farm, unchanged
+        } else {
+          const budget = await farmBudget(env, ip);
+          if (budget.left <= 0) {
+            return Response.json({
+              error: 'anonymous farm budget exhausted: ' + ANON_FARM_DAILY + ' cold farm jobs/day/IP (cache hits are unlimited — keep prompts identical to re-use them)',
+              retryAfterSeconds: budget.resetInSec,
+              hint: 'get a relay key for the full farm, or set farm.cacheFirst + reuse identical prompts'
+            }, { status: 429, headers: Object.assign({ 'Retry-After': String(Math.max(60, budget.resetInSec)) }, cors) });
+          }
+          if (!job.farm || typeof job.farm !== 'object') job.farm = {};
+          job.farm.cacheFirst = true; // run-farm: cache before cold kernels
+          job.farm.anonTier = true;
+          await farmSpend(env, ip);
+        }
       }
       const repo = env.OWNER + '/' + env.REPO;
       const path = '/repos/' + repo + '/contents/queue/' + encodeURIComponent(id) + '.json';
@@ -320,15 +448,20 @@ export default {
         branch: env.BRANCH || 'main'
       });
       if (!put) return Response.json({ error: 'github write failed' }, { status: 502, headers: cors });
+      const remaining = Math.max(0, IP_LIMIT_PER_HOUR - await rateCount(env, ip));
       return Response.json({
         ok: true, id,
         queued: true,
+        farm: farmUse ? { cacheFirst: true, anonBudgetLeftToday: keyed ? undefined : Math.max(0, ANON_FARM_DAILY - (keyed ? 0 : 1)) } : undefined,
         watch: 'https://' + (url.hostname) + '/v1/jobs/' + id,
         result: 'https://' + (url.hostname) + '/v1/jobs/' + id + '/result',
         events: 'https://' + (url.hostname) + '/v1/jobs/' + id + '/events',
         progress: RAW_BASE + '/' + repo + '/' + (env.BRANCH || 'main') + '/progress/' + id + '.json',
         studio: 'https://' + env.OWNER + '.github.io/' + env.REPO + '/?job=' + id
-      }, { headers: cors });
+      }, { headers: Object.assign({
+        'X-RateLimit-Limit-Hour': String(IP_LIMIT_PER_HOUR),
+        'X-RateLimit-Remaining-Hour': String(remaining)
+      }, cors) });
     }
     return Response.json({ error: 'not found' }, { status: 404, headers: cors });
   }
@@ -403,30 +536,63 @@ async function wakeInstaBox(env) {
 
 /* ---- rate limit: KV-backed when available, isolate fallback ---- */
 async function rateLimited(env, ip) {
+  const n = await rateCount(env, ip);
+  if (n < IP_LIMIT_PER_HOUR) {
+    await rateHit(env, ip, n);
+    return false;
+  }
+  return true;
+}
+async function rateCount(env, ip) {
+  const now = Date.now();
+  const KV = env.RATE_LIMIT;
+  let kvN = 0;
+  if (KV) {
+    try { kvN = parseInt((await KV.get('rl:' + ip)) || '0', 10) || 0; } catch (e) {}
+  }
+  if (!globalThis.__rkIps) globalThis.__rkIps = new Map();
+  const hits = (globalThis.__rkIps.get(ip) || []).filter((t) => now - t < 3600000);
+  globalThis.__rkIps.set(ip, hits);
+  return Math.max(kvN, hits.length);
+}
+async function rateHit(env, ip, cur) {
   const now = Date.now();
   if (!globalThis.__rkIps) globalThis.__rkIps = new Map();
   const hits = (globalThis.__rkIps.get(ip) || []).filter((t) => now - t < 3600000);
-  const isolateOver = hits.length >= IP_LIMIT_PER_HOUR;
-  const KV = env.RATE_LIMIT;
-  let kvOver = false;
-  if (KV) {
-    try {
-      const key = 'rl:' + ip;
-      // KV is eventually consistent (~60s) — combined with the isolate counter
-      // this is best-effort exact; bursts slightly above the limit are possible
-      // for ~a minute, sustained abuse is not.
-      const cur = parseInt((await KV.get(key)) || '0', 10);
-      if (cur >= IP_LIMIT_PER_HOUR) {
-        kvOver = true;
-      } else {
-        await KV.put(key, String(cur + 1), { expirationTtl: 3600 });
-      }
-    } catch (e) { /* KV unavailable -> isolate counter only */ }
-  }
   hits.push(now);
   globalThis.__rkIps.set(ip, hits);
   if (globalThis.__rkIps.size > 10000) globalThis.__rkIps.clear(); // isolate memory guard
-  return isolateOver || kvOver;
+  if (env.RATE_LIMIT) {
+    try { await env.RATE_LIMIT.put('rl:' + ip, String((cur || 0) + 1), { expirationTtl: 3600 }); } catch (e) {}
+  }
+}
+
+/* ---- v13 (B8): anonymous farm budget — KV counter, 2 cold farm jobs/day/IP.
+ * Cache hits never touch this (they cost nothing). Isolate fallback makes the
+ * limit best-effort per cold start, same posture as the hourly rate limit. */
+async function farmBudget(env, ip) {
+  const KV = env.RATE_LIMIT;
+  const key = 'farmrl:' + ip;
+  let used = 0;
+  if (KV) {
+    try { used = parseInt((await KV.get(key)) || '0', 10) || 0; } catch (e) {}
+  }
+  const ttlLeft = await kvTtl(env, key);
+  return { used, left: Math.max(0, ANON_FARM_DAILY - used), resetInSec: ttlLeft || 86400 };
+}
+async function farmSpend(env, ip) {
+  if (!env.RATE_LIMIT) return;
+  const key = 'farmrl:' + ip;
+  try {
+    const cur = parseInt((await env.RATE_LIMIT.get(key)) || '0', 10) || 0;
+    await env.RATE_LIMIT.put(key, String(cur + 1), { expirationTtl: 86400 });
+  } catch (e) {}
+}
+async function kvTtl(env, key) {
+  try {
+    const meta = await (env.RATE_LIMIT && env.RATE_LIMIT.getWithMetadata(key));
+    return (meta && meta.metadata && Number.isFinite(meta.metadata.ttl)) ? meta.metadata.ttl : null;
+  } catch (e) { return null; }
 }
 
 /* ---- progress helpers ---- */
@@ -507,9 +673,9 @@ function openapi(env) {
           responses: {
             '200': { description: 'queued', content: { 'application/json': {} } },
             '413': { description: 'body/html too large' },
-            '429': { description: 'rate limited: 10 jobs/hour/IP' },
-            '403': { description: 'anonymous tier cannot submit farm jobs' },
-            '422': { description: 'invalid job' }
+            '400': { description: 'schema validation failed — the response lists the exact violations' },
+            '429': { description: 'rate limited: 10 jobs/hour/IP (or the 2/day anonymous farm budget)' },
+            '422': { description: 'invalid job shape' }
           }
         }
       },

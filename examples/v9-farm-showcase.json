@@ -110,11 +110,11 @@
           "y": 0.42,
           "color": "#ffffff",
           "stroke": "#000000",
-          "caps": true,
-          "emphasis": [
-            "FARM"
-          ]
-        }
+          "caps": true
+        },
+        "emphasis": [
+          "FARM"
+        ]
       },
       {
         "type": "text",

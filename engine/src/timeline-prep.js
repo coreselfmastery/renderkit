@@ -400,7 +400,7 @@ async function prepareTimeline({ job, tmpDir, jobDir, log }) {
             const wantVidSpeech = tr.transcribe === true || (job.speech && job.speech.transcribe === true && !job.speech.src && !(job.audio.vo || []).length);
             // v11 (M8): b-roll speech is VO, not an SFX — ducking + DSP treat it right
             job.audio = job.audio || {}; job.audio.vo = job.audio.vo || [];
-            job.audio.vo.push({ src: film.audioFile, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8) });
+            job.audio.vo.push({ src: film.audioFile, start: Number(tr.start) || 0, volume: Number(tr.volume != null ? tr.volume : 0.8), __fromVideo: tr.src }); // v13 (B4): provenance so done/queue JSON can stay portable
             if (wantVidSpeech) {
               try {
                 const spRes = transcribeAndAlign(film.audioFile, {

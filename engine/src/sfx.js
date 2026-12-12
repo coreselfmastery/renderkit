@@ -246,6 +246,41 @@ async function ttsTo(destFile, src, log) {
   return { file: destFile, lang, chars: text.length, chunks: chunks.length };
 }
 
+/* ---------------------------------------------------------------------------
+ * v13 (B4): baked-path resilience. Jobs persisted through done/<id>.json carry
+ * absolute .media/ paths that only existed on the runner that rendered them.
+ * The __synth / __kokoro / __tts markers record the SYMBOLIC source, so a
+ * re-render can rebuild instead of dying at compose time.
+ * ------------------------------------------------------------------------- */
+function looksLikeDeadLocalPath(src) {
+  return typeof src === 'string' &&
+    !/^(https?:|data:|sfx:|synth:|bgm:|tts|kokoro|clone:|ai:|gen:|farm:|sfx:\/\/)/i.test(src.trim()) &&
+    /(?:^|[/\\])\.?media[/\\]|(?:^|[/\\])out[/\\]/.test(src);
+}
+function canResynthesize(obj) {
+  return !!(obj && typeof obj === 'object' && (
+    obj.__synth ||
+    (obj.__kokoro && obj.__script && obj.__voice) ||
+    (obj.__tts && obj.__script)
+  ));
+}
+function resynthSymbolic(obj) {
+  if (obj.__synth) {
+    const name = String(obj.__synth).toLowerCase();
+    const kind = BGM_LOOPS[name] ? 'bgm' : 'sfx';
+    return { kind: 'synth', src: kind + ':' + name };
+  }
+  if (obj.__kokoro && obj.__script) {
+    const voice = String(obj.__voice || 'af_heart');
+    return { kind: 'voice', src: 'kokoro:' + voice + ':' + String(obj.__script) };
+  }
+  if (obj.__tts && obj.__script) {
+    const lang = obj.__speechLang && obj.__speechLang !== 'en' ? '-' + String(obj.__speechLang) : '';
+    return { kind: 'voice', src: 'tts' + lang + ':' + String(obj.__script) };
+  }
+  return null;
+}
+
 /**
  * Walk a job and replace every synth name in known audio src fields with a
  * synthesized file. Fields: audio.vo/bgm/sfx srcs, audio.autoSfx.src,
@@ -295,6 +330,61 @@ async function expandJobSynth(job, tmpDir, log, opts) {
       }
       obj[key] = cache.get(src).file;
       obj.__synth = cache.get(src).name;
+    } else if (looksLikeDeadLocalPath(src) && !fs.existsSync(src) && canResynthesize(obj)) {
+      /* v13 (B4): a job re-submitted from a done/<id>.json (or hand-edited from
+       * one) carries ABSOLUTE paths baked on another runner —
+       *   /__w/renderkit/renderkit/out/rk-v127-tour/.media/sfx-bgm-dark.wav
+       * used to die at compose time after ~11 capture minutes ("asset not
+       * found"). The __synth / __kokoro / __tts markers carry the symbolic
+       * source, so re-synthesize here and keep rendering. */
+      const symbolic = resynthSymbolic(obj);
+      if (symbolic.kind === 'synth') {
+        if (!cache.has(symbolic.src)) {
+          const file = path.join(tmpDir, 'sfx-' + symbolic.src.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.wav');
+          const made = synthTo(file, symbolic.src);
+          cache.set(symbolic.src, made);
+          out.synth.push(made);
+        }
+        obj[key] = cache.get(symbolic.src).file;
+        log('sfx: re-synthesized ' + symbolic.src + ' (baked path was dead: ' + String(src).slice(-48) + ')');
+      } else {
+        // kokoro / tts VO: rebuild the symbolic src and fall through the
+        // normal synthesis branches below by rewriting obj[key] first.
+        obj[key] = symbolic.src;
+        log('sfx: restored symbolic VO src from markers (' + String(symbolic.src).slice(0, 48) + '...) — dead baked path ' + String(src).slice(-48));
+        if (isKokoroSrc(obj[key])) {
+          if (!kokoroCache.has(obj[key])) {
+            const h = String(obj[key]).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) + '-' + kokoroCache.size;
+            const file = path.join(tmpDir, 'kokoro-' + h + '.wav');
+            const made = await kokoroTo(file, obj[key], log, ttsTo);
+            kokoroCache.set(obj[key], made);
+          }
+          const k = kokoroCache.get(obj[key]);
+          obj[key] = k.file;
+          obj.__kokoro = true;
+          obj.__voice = k.voice;
+          obj.__script = k.text;
+          obj.__speechLang = k.lang;
+          obj.__duration = k.duration;
+        } else if (isTtsSrc(obj[key])) {
+          if (!ttsCache.has(obj[key])) {
+            const h = String(obj[key]).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '-' + ttsCache.size;
+            const file = path.join(tmpDir, 'tts-' + h + '.wav');
+            const made = await ttsTo(file, obj[key], log);
+            const mTxt = TTS_RE.exec(String(obj[key]).trim());
+            const info = probe(file);
+            made.text = (mTxt && mTxt[2]) || '';
+            made.duration = info.duration || 0;
+            ttsCache.set(obj[key], made);
+          }
+          const tm = ttsCache.get(obj[key]);
+          obj[key] = tm.file;
+          obj.__tts = true;
+          obj.__script = tm.text;
+          obj.__speechLang = tm.lang;
+          obj.__duration = tm.duration;
+        }
+      }
     } else if (isKokoroSrc(src)) {
       let synthSrc = src;
       let windowed = null;

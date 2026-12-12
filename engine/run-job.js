@@ -254,9 +254,30 @@ async function main() {
   }
   validate(job);
 
+  // v13 (B3): strict timeline validation BEFORE any farm GPU, speech synth or
+  // capture — compileTimeline enforces it too, but failing here costs 0s instead
+  // of 11 wasted minutes (the {type:"bg" case burned a full capture).
+  if (job.timeline) {
+    const { validateTimeline } = require('./src/timeline');
+    const tlErrs = validateTimeline(job);
+    if (tlErrs.length) {
+      throw new Error('invalid timeline (v13 strict mode):\n  - ' + tlErrs.join('\n  - '));
+    }
+  }
+
   // v12.4: composable look tokens (recipes pair structures with these).
   // There is deliberately NO default look — jobs opt in with job.look{...}.
   if (job.look) job = applyLook(job);
+
+  // v13 (C5): recipes are now validated (schema + lint) and consumed — log the
+  // pairing so render.log records which structure the job declared.
+  if (job.recipe) {
+    try {
+      const recipes = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'recipes', 'index.json'), 'utf8'));
+      const r = (recipes.recipes || recipes).find?.((x) => x && x.id === job.recipe) || null;
+      console.log('[rk] recipe: ' + job.recipe + (r ? ' (' + (r.format || 'format?') + ', ' + ((r.slots || []).length || '?') + ' slots)' : ' — WARNING: not in recipes/index.json'));
+    } catch (e) { console.log('[rk] recipe: ' + job.recipe + ' (index unavailable)'); }
+  }
 
   // v11 (C8): normalize string durations ('1:30', '2m 30s', '1.5m') to seconds IMMEDIATELY
   // after validation — v10 kept the raw string on the job object, so window.__RK__.duration
@@ -407,6 +428,12 @@ async function main() {
 
     // ---- stage (v4): deterministic audio DSP bridge -------------------
     const audioDSP = await computeAudioDSP({ job, dur, fps: spec.fps, jobDir, log });
+    if (audioDSP && audioDSP.summary) {
+      // v13 (C11): agent-facing audio analysis (loudness est, silences, onsets,
+      // centroid) — lands in the manifest + done/<id>.json via slimDone.
+      job.__audioSummary = audioDSP.summary;
+      log('audio: ' + JSON.stringify(audioDSP.summary));
+    }
     const sfxNames = listSfxNames();
     if (sfxNames.length) log('sfx pack: ' + sfxNames.length + ' baked studio sounds available (sfx://<name>)');
     const extra = {
@@ -710,6 +737,7 @@ async function main() {
         timeline: job.timeline ? true : undefined,
         sfxSynth: (job.audio && (job.audio.sfx || []).filter((s) => s.__synth).length) || 0,
         audioDSP: extra.audio ? true : undefined,
+        audioSummary: (extra.audio && extra.audio.summary) || undefined, // v13 (C11)
         speech: job.__speech || undefined,
         farm: job.__farm ? {
           usedKaggle: job.__farm.usedKaggle,

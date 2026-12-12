@@ -1,31 +1,33 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
 
-// sfx names are checked against the synth registry: an unknown name aborts the
-// render ("not a synthable name"), so catch it at lint time instead.
-let SFX_NAMES = null;
-for (const rel of ['./engine/src/sfx.js', '../engine/src/sfx.js']) {
-  try { SFX_NAMES = new Set(Object.keys(createRequire(import.meta.url)(rel).SFX_ONE_SHOTS)); break; } catch (e) {}
-}
-/* RenderKit v12 CLI — zero dependencies, plain node (>=16).
- *   node rk.mjs validate job.json     # <1s: schema sanity + JS syntax + asset URLs
- *   node rk.mjs preview job.json      # 3 frames @ t=3,12,27s to Pages (~90s, needs a PAT)
- *   node rk.mjs submit job.json       # POST /submit via the relay (no token)
- *   node rk.mjs watch <id>            # poll /v1/jobs/<id>: stage, %, ETA
- *   node rk.mjs get <id>              # the download URL the moment it's done
- *   node rk.mjs doctor               # network + limits check
+/* RenderKit v13 CLI — zero npm dependencies, plain node (>=16).
+ *   node rk.mjs validate job.json     # REAL JSON-Schema validation + craft checks, <1s
+ *   node rk.mjs lint job.json --craft  # craft gate (blocking) + taste notes
+ *   node rk.mjs review job.json        # scored verdict via engine/src/score.js
+ *   node rk.mjs create "<brief>"       # 8 candidates x mutations x 3 generations, ranked
+ *   node rk.mjs recipe --list|--show <id>|--apply <id>
+ *   node rk.mjs critique <job|done>.json  # plain-text critique from the scorecard/report
+ *   node rk.mjs variants job.json --n 4 # four candidates: content kept, form re-scored
+ *   node rk.mjs preview job.json       # ~1-3s inline (warm host) / ~90s Pages fallback
+ *   node rk.mjs submit job.json        # POST /submit via the relay (no token)
+ *   node rk.mjs watch <id>             # poll /v1/jobs/<id>: stage, %, ETA
+ *   node rk.mjs get <id>               # the download URL the moment it's done
+ *   node rk.mjs doctor                 # relay + quota + farm + preview auth check
  * Every command accepts --json for machine-readable output.
- * Exit codes: 0 ok · 2 invalid job · 3 render failed · 4 rate limited · 5 timeout.
+ * Exit codes: 0 ok - 2 invalid job - 3 render failed - 4 rate limited - 5 timeout - 6 usage.
  *
- * PREVIEW (v12.4): works with NO relay — repository_dispatch [renderkit-preview]
- * straight to the repo's Actions (needs a PAT in RK_GH_TOKEN / GITHUB_TOKEN /
- * GH_TOKEN with repo access), then polls the Pages JPEGs. --at 3,12,27 picks
- * timestamps (max 12). Output: https://<owner>.github.io/renderkit/previews/<id>/
+ * v13 (B1): `validate` now enforces schema/renderkit-job.schema.json with a
+ * built-in draft-07 subset validator (repo checkout) or the live schema from
+ * the relay (/v1/schema) — the kenburns:{from:1.0,to:1.08} job that returned
+ * ok:true and failed CI can no longer happen. Friendly durations ("8s",
+ * "1:30", "2m 30s") parse exactly like the engine's parseDuration.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const RELAY = process.env.RK_RELAY || 'https://renderkit-relay.coreselfmastery.workers.dev';
+const req = createRequire(import.meta.url);
+const RELAY = process.env.RK_RELAY || process.env.RK_RELAY_URL || 'https://renderkit-relay.coreselfmastery.workers.dev';
 const PAGES = 'https://coreselfmastery.github.io/renderkit';
 const REPO = process.env.RK_REPO || 'coreselfmastery/renderkit';
 const args = process.argv.slice(2);
@@ -42,22 +44,218 @@ const say = (o) => jsonOut ? console.log(JSON.stringify(o)) : (typeof o === 'str
 
 function die(code, msg) { say({ error: msg, code }); process.exit(code); }
 
+/* ---------------------------------------------------------------------------
+ * engine module loading (repo checkout; a standalone curl install degrades
+ * gracefully — every feature below checks for null before using these)
+ * ------------------------------------------------------------------------- */
+let SFX_NAMES = null;
+let SFX_MOD = null;
+let LOOKS = null;
+let TIMELINE = null;
+let SCORE = null;
+let DIRECT = null;
+for (const rel of ['./engine/src/sfx.js', '../engine/src/sfx.js']) {
+  try { SFX_MOD = req(rel); break; } catch (e) {}
+}
+if (SFX_MOD) SFX_NAMES = new Set(Object.keys(SFX_MOD.SFX_ONE_SHOTS));
+for (const rel of ['./engine/src/looks.js', '../engine/src/looks.js']) {
+  try { LOOKS = req(rel); break; } catch (e) {}
+}
+for (const rel of ['./engine/src/timeline.js', '../engine/src/timeline.js']) {
+  try { TIMELINE = req(rel); break; } catch (e) {}
+}
+for (const rel of ['./engine/src/score.js', '../engine/src/score.js']) {
+  try { SCORE = req(rel); break; } catch (e) {}
+}
+for (const rel of ['./engine/src/direct.js', '../engine/src/direct.js']) {
+  try { DIRECT = req(rel); break; } catch (e) {}
+}
+
+function didYouMean(wrong, known) {
+  const w = String(wrong).toLowerCase();
+  let best = null, bestD = Infinity;
+  for (const k of known) {
+    const d = editDistance(w, String(k).toLowerCase());
+    if (d < bestD) { bestD = d; best = k; }
+  }
+  if (best != null && bestD <= Math.max(2, Math.floor(String(wrong).length / 3))) return ' — did you mean "' + best + '"?';
+  return ' — valid: ' + known.join(', ');
+}
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (!m || !n) return Math.max(m, n);
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+
+/* ---------------------------------------------------------------------------
+ * v13 (B1): the REAL schema. Local file first (repo checkout — this is what
+ * CI enforces), then the relay's /v1/schema (standalone installs), then null
+ * (structural checks only, with a loud warning).
+ * ------------------------------------------------------------------------- */
+let SCHEMA = null;
+let SCHEMA_SOURCE = null;
+function loadSchema() {
+  if (SCHEMA !== null) return SCHEMA;
+  for (const rel of ['./schema/renderkit-job.schema.json', '../schema/renderkit-job.schema.json']) {
+    try { SCHEMA = JSON.parse(fs.readFileSync(new URL(rel, import.meta.url), 'utf8')); SCHEMA_SOURCE = rel.replace('../', ''); return SCHEMA; } catch (e) {}
+  }
+  return null; // async fallback handled in validateJob
+}
+async function loadSchemaAsync() {
+  if (loadSchema()) return SCHEMA;
+  const cache = path.join(fs.realpathSync(os_tmpdir ? os_tmpdir() : '/tmp'), '.rk-schema.json');
+  try {
+    let txt = null;
+    try { txt = fs.readFileSync(cache, 'utf8'); } catch (e) {}
+    const r = await fetch(RELAY.replace(/\/$/, '') + '/v1/schema', { signal: AbortSignal.timeout(8000) }).catch(() => null);
+    if (r && r.ok) txt = await r.text();
+    if (txt) {
+      SCHEMA = JSON.parse(txt);
+      SCHEMA_SOURCE = 'relay /v1/schema';
+      try { fs.writeFileSync(cache, txt); } catch (e) {}
+      return SCHEMA;
+    }
+  } catch (e) {}
+  return null;
+}
+function os_tmpdir() { try { return req('node:os').tmpdir(); } catch (e) { return '/tmp'; } }
+
+/** Minimal draft-07 subset validator — exactly the keywords this schema uses:
+ * $ref(#/definitions), type (string|array), enum, pattern, anyOf, properties,
+ * required, items, additionalProperties, minimum/maximum/exclusiveMinimum,
+ * minItems/maxItems, minLength/maxLength, format (uri only). Returns [] or
+ * ajv-style {instancePath, message} strings. */
+function miniValidate(schema, inst, where, defs, errors, depth) {
+  defs = defs || schema;
+  errors = errors || [];
+  depth = depth || 0;
+  if (depth > 24 || !schema) return errors;
+  const p = (msg) => errors.push((where || '') + ': ' + msg);
+  if (typeof schema.$ref === 'string') {
+    const m = /^#\/definitions\/(.+)$/.exec(schema.$ref);
+    if (m && defs.definitions && defs.definitions[m[1]]) {
+      return miniValidate(defs.definitions[m[1]], inst, where, defs, errors, depth + 1);
+    }
+    return errors; // unresolvable ref: skip (don't hard-fail on forward refs)
+  }
+  if (Array.isArray(schema.anyOf)) {
+    const sub = [];
+    let ok = false;
+    for (const s of schema.anyOf) {
+      const errs = miniValidate(s, inst, where, defs, [], depth + 1);
+      if (!errs.length) { ok = true; break; }
+      sub.push(errs);
+    }
+    if (!ok) {
+      const flat = sub.flat().slice(0, 3);
+      p('must satisfy one of the allowed shapes — ' + (flat[0] || 'no variant matched').replace(where + ': ', ''));
+    }
+    return errors;
+  }
+  const t = schema.type;
+  if (t != null) {
+    const types = Array.isArray(t) ? t : [t];
+    const jtype = (inst === null) ? 'null' : Array.isArray(inst) ? 'array' : typeof inst === 'number' ? (Number.isInteger(inst) ? 'integer' : 'number') : typeof inst === 'object' ? 'object' : typeof inst;
+    const match = types.some((x) => x === jtype || (x === 'number' && jtype === 'integer') || (x === 'string' && typeof inst === 'string'));
+    if (!match) { p('must be ' + types.join(' | ') + (inst === undefined ? ' (missing)' : ' (got ' + jtype + ')')); return errors; }
+  }
+  if (schema.enum && !schema.enum.some((v) => JSON.stringify(v) === JSON.stringify(inst))) {
+    p('must be one of: ' + schema.enum.map((v) => JSON.stringify(v)).join(', '));
+  }
+  if (typeof inst === 'string') {
+    if (schema.pattern && !(tryRe(schema.pattern).test(inst))) p('must match ' + schema.pattern);
+    if (schema.format === 'uri' && !/^[a-z][a-z0-9+.-]*:/.test(inst)) p('must be a URI');
+    if (schema.minLength != null && inst.length < schema.minLength) p('shorter than minLength ' + schema.minLength);
+    if (schema.maxLength != null && inst.length > schema.maxLength) p('longer than maxLength ' + schema.maxLength);
+  }
+  if (typeof inst === 'number') {
+    if (schema.minimum != null && inst < schema.minimum) p('must be >= ' + schema.minimum);
+    if (schema.maximum != null && inst > schema.maximum) p('must be <= ' + schema.maximum);
+    if (schema.exclusiveMinimum != null && inst <= schema.exclusiveMinimum) p('must be > ' + schema.exclusiveMinimum);
+  }
+  if (Array.isArray(inst)) {
+    if (schema.minItems != null && inst.length < schema.minItems) p('needs >= ' + schema.minItems + ' item(s)');
+    if (schema.maxItems != null && inst.length > schema.maxItems) p('allows <= ' + schema.maxItems + ' item(s)');
+    if (schema.items && typeof schema.items === 'object') {
+      inst.forEach((v, i) => miniValidate(schema.items, v, (where || '') + '[' + i + ']', defs, errors, depth + 1));
+    } else if (schema.items === false && inst.length) {
+      p('must be empty');
+    }
+  }
+  if (inst && typeof inst === 'object' && !Array.isArray(inst)) {
+    if (Array.isArray(schema.required)) {
+      for (const k of schema.required) {
+        if (inst[k] === undefined) p((where || '') + ' misses required property "' + k + '"');
+      }
+    }
+    const props = schema.properties || {};
+    for (const [k, v] of Object.entries(inst)) {
+      if (props[k] !== undefined) miniValidate(props[k], v, (where || '') + '.' + k, defs, errors, depth + 1);
+      else if (schema.additionalProperties === false) p((where || '') + '.' + k + ' is not a known property — remove it or fix the typo' + (Object.keys(props).length ? didYouMean(k, Object.keys(props)) : ''));
+      else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') miniValidate(schema.additionalProperties, v, (where || '') + '.' + k, defs, errors, depth + 1);
+    }
+  }
+  return errors;
+}
+function tryRe(pat) { try { return new RegExp(pat); } catch (e) { return /$^/; } }
+
+/** Friendly durations, engine-identical ("8s", "1:30", "2m 30s", "1.5m", "auto"). */
+function parseDuration(v) {
+  if (typeof v === 'number') return isFinite(v) && v > 0 ? v : null;
+  if (typeof v !== 'string') return null;
+  const s = v.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (s === 'auto') return -1;
+  const clock = /^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?(?:\.(\d{1,3}))?$/.exec(s);
+  if (clock) {
+    const a = +clock[1], b = +clock[2], c = clock[3] != null ? +clock[3] : null, fr = clock[4] ? Number('0.' + clock[4]) : 0;
+    return c != null ? a * 3600 + b * 60 + c + fr : a * 60 + b + fr;
+  }
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s) > 0 ? Number(s) : null;
+  const unitRe = /(\d+(?:\.\d+)?)\s*(ms|s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)(?![a-z])/g;
+  let total = 0, matched = 0, m;
+  while ((m = unitRe.exec(s)) !== null) {
+    const u = m[2];
+    total += Number(m[1]) * (u === 'ms' ? 0.001 : u[0] === 's' ? 1 : u[0] === 'm' ? 60 : 3600);
+    matched++;
+  }
+  return matched && total > 0 ? total : null;
+}
+
 function validateJob(job) {
   const errs = [];
   if (!job || typeof job !== 'object') return ['job is not an object'];
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(job.id || ''))) errs.push('id must match [A-Za-z0-9][A-Za-z0-9._-]{0,63}');
-  if (job.duration !== 'auto' && !(Number(job.duration) > 0)) errs.push('duration must be > 0 or "auto"');
+  const dur = parseDuration(job.duration);
+  if (dur === null) errs.push('duration must be a number > 0, a friendly string ("1:30", "8s", "2m 30s"), or "auto"');
   if (!(job.html || job.htmlUrl || job.timeline)) errs.push('needs html, htmlUrl or timeline');
   if (String(job.html || '').length > 600000) errs.push('html > 600KB');
   if (job.timeline) {
-    const dur = Number(job.duration) || 0;
+    const durS = dur === -1 ? null : dur;
     for (const t of job.timeline.tracks || []) {
-      if (t.end != null && Number(t.end) > dur && job.duration !== 'auto')
-        errs.push(`track "${t.type}" ends at ${t.end}s > duration ${dur}s`);
+      if (t.end != null && durS != null && Number(t.end) > durS + 0.05)
+        errs.push(`track "${t.type}" ends at ${t.end}s > duration ${durS}s`);
       if (/\.(mp4|webm|mov)(\?|$)/i.test(String(t.src || '')) && !/^https?:/i.test(String(t.src || '')))
         errs.push(`relative video src "${t.src}" — use https URLs`);
       if (/^(farm|gen):/i.test(String(t.src || '')) && process.env.RK_RELAY_KEY == null && !process.env.RK_HAS_KEY)
         errs.push('farm:/gen: assets require the keyed tier (RK_RELAY_KEY)');
+    }
+    // v13 (B3): strict timeline validation — same rules the compiler enforces
+    if (TIMELINE) {
+      for (const e of TIMELINE.validateTimeline(job)) errs.push(e);
+    } else {
+      // standalone CLI: at least the track-type enum from the schema
+      for (let i = 0; i < (job.timeline.tracks || []).length; i++) {
+        const ty = String((job.timeline.tracks || [])[i] && ((job.timeline.tracks || [])[i]).type || '');
+        const KNOWN = TIMELINE ? TIMELINE.KNOWN_TYPES : ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d', 'audio', 'bgm', 'vo'];
+        if (ty && !KNOWN.includes(ty)) errs.push(`timeline.tracks[${i}].type "${ty}" is not a renderable track type${didYouMean(ty, KNOWN)}`);
+      }
     }
   }
   if (job.html && /<script[^>]*>/.test(job.html)) {
@@ -67,11 +265,38 @@ function validateJob(job) {
   return errs;
 }
 
+/** v13 (B1): full JSON-Schema validation against the REAL schema. */
+const ENGINE_META_KEYS = new Set(['status','renderedAt','runId','release','downloads','download','releaseUrl','mirrors','qa','stage','percent','note','updatedAt','etaSec','renderSec','realtimeX','phaseSec','claimedAt','attempts','lastTriedAt','framesDone','framesTotal','minutesRendered','artifact','durationSec','durationSeconds','title','fps','workers','htmlOmitted','htmlBytes','_readme']);
+function authorizeJob(job) {
+  // resubmits of done/<id>.json carry engine metadata — validate + submit the
+  // AUTHORED fields only (same strip the relay applies before queueing)
+  const out = {};
+  for (const [k, v] of Object.entries(job || {})) {
+    if (k.startsWith('__') || ENGINE_META_KEYS.has(k)) continue;
+    out[k] = v;
+  }
+  const clean = (arr) => {
+    for (const t of arr || []) {
+      if (!t || typeof t !== 'object') continue;
+      for (const k of Object.keys(t)) if (k.startsWith('__')) delete t[k];
+    }
+  };
+  if (out.audio) ['vo', 'bgm', 'sfx'].forEach((k) => clean(out.audio[k]));
+  if (out.timeline && Array.isArray(out.timeline.tracks)) clean(out.timeline.tracks);
+  return out;
+}
+async function schemaErrors(jobRaw) {
+  const job = authorizeJob(jobRaw);
+  const schema = await loadSchemaAsync();
+  if (!schema) return { errors: null, source: null };
+  return { errors: miniValidate(schema, job, 'job', schema, [], 0).slice(0, 20), source: SCHEMA_SOURCE };
+}
+
 /* ---------------------------------------------------------------------------
- * rk lint — v12.4 craft gate + taste advisor. Rules live in skills/rules.json
- * (extracted from skills.html); the engine implements the statically
- * checkable subset. --craft is BLOCKING (exit 2 on violations), --taste adds
- * the advisory set (off by default).
+ * rk lint — v13 craft gate + taste advisor. Rules live in skills/rules.json;
+ * the engine implements the statically checkable subset. --craft is BLOCKING
+ * (exit 2), --taste adds the advisory set. v13 (B2) adds the two rules the
+ * 26-text-track job sailed through: visual-coverage and text-ratio.
  * ------------------------------------------------------------------------- */
 function voText(job) {
   const srcs = (job.audio && job.audio.vo) || [];
@@ -79,10 +304,25 @@ function voText(job) {
   return srcs.concat(tl).map((t) => String(t.src || t.script || '')).join(' ')
     .replace(/^(kokoro(?:[:@0-9a-z_.+]*)?:|tts(-[a-z-]+)?:|clone:)/ig, ' ');
 }
+function imageryCoverage(tracks, dur) {
+  const IMG = ['image', 'video', 'graphic', 'scene3d'];
+  const spans = tracks.filter((t) => IMG.includes(t.type))
+    .map((t) => [Math.max(0, Number(t.start) || 0), Math.min(dur, t.end != null ? Number(t.end) : dur)])
+    .filter(([s, e]) => e > s).sort((a, b) => a[0] - b[0]);
+  let covered = 0, curS = null, curE = null;
+  for (const [s, e] of spans) {
+    if (curS == null) { curS = s; curE = e; }
+    else if (s <= curE) { curE = Math.max(curE, e); }
+    else { covered += curE - curS; curS = s; curE = e; }
+  }
+  if (curS != null) covered += curE - curS;
+  return dur > 0 ? Math.max(0, Math.min(1, covered / dur)) : 0;
+}
 function lintJob(job, withTaste) {
-  const E = [], W = [], stats = { tracks: 0, visual: 0, words: 0, sfx: 0, sfxDistinct: 0, cuts: 0, z: 0 };
+  const E = [], W = [], stats = { tracks: 0, visual: 0, imagery: 0, words: 0, sfx: 0, sfxDistinct: 0, cuts: 0, z: 0, coverage: 0, textRatio: 0 };
   const tracks = ((job.timeline || {}).tracks || []).filter(Boolean);
-  const dur = job.duration === 'auto' ? null : Number(job.duration) || 0;
+  const durRaw = parseDuration(job.duration);
+  const dur = (durRaw === -1 || durRaw == null) ? null : durRaw;
   const vo = voText(job).trim();
   stats.words = vo ? vo.split(/\s+/).length : 0;
   const sfx = ((job.audio && job.audio.sfx) || []).concat(tracks.filter((t) => t.type === 'audio'));
@@ -105,35 +345,63 @@ function lintJob(job, withTaste) {
 
   // look tokens must exist (structure/recipes pair with engine/src/looks.js)
   if (job.look) {
-    const LOOKS = { palette: ['goldwindow','bloodsimple','terminalgreen','papercut','ultraviolet','morningshow','moneymoon','brutalist','botanical','sandstorm','coldsteel','risograph'], type: ['broadcast','editorial','monowave','hormozi','documentary','stencil','handcut','ticker'], motion: ['punchy','smooth','kinetic','cinematic','typewriter','glitchcut'], texture: ['cinema','clean','analog','broadcast','print','hologram'], rhythm: ['reel','documentary','explainer','trailer','lecture'], sound: ['documentary','hype','tense','playful','minimal'] };
     for (const [axis, val] of Object.entries(job.look)) {
-      if (!LOOKS[axis]) err('look-tokens', 'look axis "' + axis + '" unknown — palette/type/motion/texture/rhythm/sound (engine/src/looks.js)');
-      else if (!LOOKS[axis].includes(val)) err('look-tokens', 'look.' + axis + ' "' + val + '" unknown — valid: ' + LOOKS[axis].join(', '));
+      if (LOOKS) {
+        if (!LOOKS.AXES[axis]) err('look-tokens', 'look axis "' + axis + '" unknown — palette/type/motion/texture/rhythm/sound (engine/src/looks.js)');
+        else if (!LOOKS.AXES[axis][val]) err('look-tokens', 'look.' + axis + ' "' + val + '" unknown' + didYouMean(val, Object.keys(LOOKS.AXES[axis])));
+      } else {
+        const LOOK_TABLE = { palette: ['goldwindow', 'bloodsimple', 'terminalgreen', 'papercut', 'ultraviolet', 'morningshow', 'moneymoon', 'brutalist', 'botanical', 'sandstorm', 'coldsteel', 'risograph'], type: ['broadcast', 'editorial', 'monowave', 'hormozi', 'documentary', 'stencil', 'handcut', 'ticker'], motion: ['punchy', 'smooth', 'kinetic', 'cinematic', 'typewriter', 'glitchcut'], texture: ['cinema', 'clean', 'analog', 'broadcast', 'print', 'hologram'], rhythm: ['reel', 'documentary', 'explainer', 'trailer', 'lecture'], sound: ['documentary', 'hype', 'tense', 'playful', 'minimal'] };
+        if (!LOOK_TABLE[axis]) err('look-tokens', 'look axis "' + axis + '" unknown — palette/type/motion/texture/rhythm/sound');
+        else if (!LOOK_TABLE[axis].includes(val)) err('look-tokens', 'look.' + axis + ' "' + val + '" unknown — valid: ' + LOOK_TABLE[axis].join(', '));
+      }
     }
   }
+  // v13 (C5): recipe ids are validated (recipes/index.json)
+  if (job.recipe) {
+    const recipeIds = ['three-hook-reel', 'chapter-doc', 'data-escalation', 'explainer-step', 'versus-split', 'countdown-banger', 'story-arc', 'myth-buster', 'kinetic-monologue', 'product-drop', 'tutorial-loop', 'quote-card', 'trend-teardown', 'calm-asmr-loop'];
+    if (!recipeIds.includes(job.recipe)) err('recipe', 'recipe "' + job.recipe + '" is not in recipes/index.json' + didYouMean(job.recipe, recipeIds));
+  }
   // C4 hook: a visual at ~0 and a sound before 3s
-  const visuals = tracks.filter((t) => ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic'].includes(t.type));
+  const visuals = tracks.filter((t) => ['image', 'video', 'text', 'shape', 'counter', 'sticker', 'graphic', 'scene3d'].includes(t.type));
   stats.visual = visuals.length;
+  const imagery = visuals.filter((t) => ['image', 'video', 'graphic', 'scene3d'].includes(t.type));
+  stats.imagery = imagery.length;
   if (tracks.length) {
     if (!visuals.some((t) => (Number(t.start) || 0) <= 0.5)) err('hook-three-seconds', 'no visual track starts in the first 0.5s — the hook law needs your strongest visual at the top');
     if (!sfx.some((t) => Number(t.at != null ? t.at : t.start) <= 3) && !(job.audio && job.audio.autoSfx)) err('hook-three-seconds', 'no sfx lands in the first 3s — pair the hook with a hit (sfx:impact/riser)');
   }
-  // C6 static holds
+  // v13 (B2): the two rules every text-only job sailed through before.
+  // visual-coverage: >=15s timeline jobs with >=4 visual tracks need imagery
+  // covering >=30% of the duration; text-ratio: text/counter/sticker <= 70%.
+  stats.coverage = dur ? imageryCoverage(visuals, dur) : 0;
+  stats.textRatio = visuals.length ? Number((visuals.filter((t) => ['text', 'counter', 'sticker'].includes(t.type)).length / visuals.length).toFixed(3)) : 0;
+  if (dur != null && dur >= 15 && visuals.length >= 4 && stats.coverage < 0.3) {
+    err('visual-coverage', `imagery covers ${(stats.coverage * 100).toFixed(0)}% of ${dur}s — need >=30% (add image/video/scene3d b-roll; text alone renders as slides)`);
+  }
+  if (visuals.length >= 4 && stats.textRatio > 0.7) {
+    err('text-ratio', `${(stats.textRatio * 100).toFixed(0)}% of visual tracks are text/counter/sticker (max 70%) — swap some for imagery`);
+  }
+  if (dur != null && dur >= 15 && visuals.length >= 3 && imagery.length === 0) {
+    err('visual-coverage', 'zero image/video/scene3d/graphic tracks — a >=15s job of pure text reads as a slideshow (skills: pair every claim with a visual)');
+  }
+  // C6 static holds (v13: counters with pop:true count as animated)
   for (const t of visuals) {
     const st = Number(t.start) || 0, en = Number(t.end) || dur || st;
-    if (en - st > 6 && !t.kenburns && !t.camera && !t.keyframes && !(t.kinetic && t.kinetic !== 'none') && !(t.style && t.style.kinetic)) {
-      err('static-holds', `track "${t.type}" (${st}s-${en}s) holds static for ${Math.round(en - st)}s > 6s — add kenburns / camera / kinetic text`);
+    const animated = !!(t.kenburns || t.camera || t.keyframes || (t.kinetic && t.kinetic !== 'none') || (t.style && t.style.kinetic) ||
+      (t.type === 'counter' && t.pop !== false) || t.type === 'scene3d');
+    if (en - st > 6 && !animated) {
+      err('static-holds', `track "${t.type}" (${st}s-${en}s) holds static for ${Math.round(en - st)}s > 6s — add kenburns / camera / kinetic text / pop`);
     }
   }
   // C7 captions
   if (vo && dur && dur >= 10 && !(job.captions || []).length && !((job.words || []).length) && !(job.speech && job.speech.align !== false)) {
-    err('captions-present', 'VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills §1)');
+    err('captions-present', 'VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills section 1)');
   }
   const caps = job.captions || [];
   for (const c of caps) {
     if (dur && Number(c.end) > dur + 0.05) err('caption-window', `caption "${String(c.text || '').slice(0, 28)}" ends at ${c.end}s > duration ${dur}s`);
     const n = String(c.text || '').trim().split(/\s+/).length;
-    if (n > 7) warn('captions-present', `caption "${String(c.text || '').slice(0, 24)}…" chunks ${n} words — 2-5 reads at speed`);
+    if (n > 7) warn('captions-present', `caption "${String(c.text || '').slice(0, 24)}..." chunks ${n} words — 2-5 reads at speed`);
   }
   // C9 vo fit (2.6 w/s + tail)
   if (stats.words && dur) {
@@ -146,10 +414,10 @@ function lintJob(job, withTaste) {
     if (sfx.length < 2 && !(job.audio && job.audio.autoSfx)) err('audio-floor', `only ${sfx.length} sfx — the checklist wants at least 2 (whoosh/riser/impact)`);
   }
   if (SFX_NAMES) {
-    for (const t of tracks) {
+    for (const t of sfx) {
       const src = String(t.src || '');
       if (/^sfx:/.test(src) && !SFX_NAMES.has(src.slice(4))) {
-        err('sfx-unknown', `sfx "${src}" is not synthable — use one of: ${[...SFX_NAMES].join(', ')}`);
+        err('sfx-unknown', `sfx "${src}" is not synthable${didYouMean(src.slice(4), [...SFX_NAMES])}`);
       }
     }
   }
@@ -157,7 +425,7 @@ function lintJob(job, withTaste) {
   for (const tr of ((job.timeline || {}).transitions) || []) {
     if (tr.at == null || !tr.type) err('transitions-well-formed', 'transition needs at + type');
     else if (dur && tr.at > dur) err('transitions-well-formed', `transition at ${tr.at}s > duration`);
-    else if (tr.dur != null && (tr.dur < 0.3 || tr.dur > 0.45)) warn('transition-length', `transition at ${tr.at}s is ${tr.dur}s — 0.3-0.45s reads best (skills §13)`);
+    else if (tr.dur != null && (tr.dur < 0.3 || tr.dur > 0.45)) warn('transition-length', `transition at ${tr.at}s is ${tr.dur}s — 0.3-0.45s reads best (skills section 13)`);
   }
   // C13 text legibility (timeline rem sizes; ~2.5rem floor at 1080p)
   for (const t of tracks.filter((x) => x.type === 'text' || x.type === 'counter')) {
@@ -173,22 +441,30 @@ function lintJob(job, withTaste) {
     if (t.type === 'text' && !String(t.text || '').trim()) err('track-completeness', `text track at ${(Number(t.start) || 0)}s is empty`);
     if (t.type === 'counter' && t.to == null) err('track-completeness', `counter at ${(Number(t.start) || 0)}s needs "to"`);
   }
+  // v13 (D8): a job emitted by `rk create` must have actually diverged from
+  // the alternatives it recorded — identical fingerprints mean the agent
+  // shipped candidate #1 without exploring.
+  if (Array.isArray(job.__alternatives) && job.__alternatives.length === 3 && SCORE) {
+    const fp = SCORE.fingerprintJob(job);
+    const same = job.__alternatives.filter((a) => a === fp).length;
+    if (same >= 2) err('divergence', `job fingerprint matches ${same} of its 3 recorded rejected alternatives — the create loop explores, pick a genuinely different candidate`);
+  }
   // cut stats
   const starts = visuals.map((t) => Number(t.start) || 0).sort((a, b) => a - b);
   stats.cuts = starts.filter((s, i) => i === 0 || s - starts[i - 1] > 0.25).length;
   stats.z = new Set(visuals.map((t) => Number(t.z) || 0)).size;
 
   if (withTaste) {
-    if (visuals.length >= 3 && stats.z < 2) warn('z-depth', 'all visuals share one z plane — 2-3 depth layers separate slideshow from cinema (skills §8)');
-    if (tracks.length && !(job.vars || (job.timeline && job.timeline.style) || job.captionsStyle)) warn('look-authored', 'no authored look (palette/type/kinetic style) — token recipes in recipes/ + looks');
+    if (visuals.length >= 3 && stats.z < 2) warn('z-depth', 'all visuals share one z plane — 2-3 depth layers separate slideshow from cinema (skills section 8)');
+    if (tracks.length && !(job.vars || (job.timeline && job.timeline.style) || job.captionsStyle || job.look)) warn('look-authored', 'no authored look (palette/type/kinetic style) — token recipes in recipes/ + looks');
     for (const t of tracks.filter((x) => x.type === 'image' && x.search)) {
       const q = String(t.search.query || '');
-      if (q && q.split(/\s+/).length < 4) warn('b-roll-literal', `image query "${q}" is too thin — literal subject + setting + lighting (skills §14)`);
+      if (q && q.split(/\s+/).length < 4) warn('b-roll-literal', `image query "${q}" is too thin — literal subject + setting + lighting (skills section 14)`);
     }
     if (stats.sfxDistinct < 3) warn('sfx-variety', `only ${stats.sfxDistinct} distinct sfx — 3+ keeps the sound design from repeating`);
     if (stats.cuts >= 3 && dur) {
       const mean = dur / stats.cuts;
-      if (mean > 3.5) warn('cut-rhythm', `mean shot length ${mean.toFixed(1)}s — cuts want 1.5-3.5s (skills §2)`);
+      if (mean > 3.5) warn('cut-rhythm', `mean shot length ${mean.toFixed(1)}s — cuts want 1.5-3.5s (skills section 2)`);
     }
     if ((job.output || {}).format === 'gif' && dur && dur > 10) warn('export-fit', 'gif > 10s explodes in size — use webm');
   }
@@ -197,6 +473,25 @@ function lintJob(job, withTaste) {
 
 function ghToken() {
   return process.env.RK_GH_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+}
+
+/* ---------------------------------------------------------------------------
+ * v13 (E4): compact scorecard — everything an agent needs in <= 40 lines.
+ * ------------------------------------------------------------------------- */
+function compactScorecard(sc) {
+  const L = [];
+  L.push('scorecard ' + sc.id + ' — verdict: ' + sc.verdict.toUpperCase() + (sc.total != null ? ' (' + (sc.total * 100).toFixed(0) + '/100)' : ''));
+  if (sc.ambition) L.push('ambition: ' + sc.ambition);
+  if (sc.scores) {
+    const bar = (v) => String(Math.round(v * 10));
+    L.push('novelty ' + bar(sc.scores.novelty) + '/10  entropy ' + bar(sc.scores.entropy) + '/10  coherence ' + bar(sc.scores.coherence) + '/10');
+    L.push('density ' + bar(sc.scores.density) + '/10  legibility ' + bar(sc.scores.legibility) + '/10  continuity ' + bar(sc.scores.continuity) + '/10');
+  }
+  if (sc.stats) L.push('tracks ' + sc.stats.tracks + ' · visuals ' + sc.stats.visuals + ' · imagery ' + sc.stats.imagery + ' · cuts ' + sc.stats.cuts + (sc.stats.meanShot ? ' · mean shot ' + sc.stats.meanShot + 's' : '') + (sc.stats.voWords ? ' · VO ' + sc.stats.voWords + 'w' : ''));
+  if (sc.coverage != null) L.push('coverage ' + (sc.coverage * 100).toFixed(0) + '% · text-ratio ' + ((sc.textRatio || 0) * 100).toFixed(0) + '%' + (sc.zPlanes != null ? ' · z-planes ' + sc.zPlanes : ''));
+  for (const g of (sc.gates || []).slice(0, 6)) L.push('BLOCK ' + String(g).slice(0, 160));
+  for (const n of (sc.notes || []).slice(0, 4)) L.push('note  ' + String(n).slice(0, 160));
+  return L;
 }
 
 async function main() {
@@ -209,8 +504,11 @@ async function main() {
     try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
     catch (e) { die(2, 'bad json: ' + e.message); }
     const errs = validateJob(job);
-    if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
-    say({ ok: true, id: job.id, duration: job.duration, tracks: job.timeline?.tracks?.length || 0 });
+    const sch = await schemaErrors(job);
+    if (sch.errors && sch.errors.length) errs.push(...sch.errors.map((e) => '[schema] ' + e));
+    if (sch.errors === null) errs.push('[schema] UNAVAILABLE — structural checks only (no local schema and the relay did not answer)');
+    if (errs.length) die(2, 'INVALID (' + errs.length + '):\n - ' + errs.join('\n - '));
+    say({ ok: true, id: job.id, duration: job.duration, tracks: job.timeline?.tracks?.length || 0, schema: sch.source || 'unavailable', look: job.look || null, recipe: job.recipe || null });
     return;
   }
 
@@ -230,27 +528,25 @@ async function main() {
     const r = lintJob(job, withTaste);
     const lines = [];
     lines.push('rk lint ' + (withTaste ? '(craft + taste)' : '(craft — blocking)') + ' · ' + job.id);
-    lines.push('  stats: ' + r.stats.tracks + ' tracks · ' + r.stats.visual + ' visual · ' + r.stats.cuts + ' cuts · ' +
-      r.stats.words + ' VO words · ' + r.stats.sfx + ' sfx (' + r.stats.sfxDistinct + ' distinct) · ' + r.stats.z + ' z-planes');
-    for (const e of r.errors) lines.push('  ✗ [craft] ' + e.id + ': ' + e.msg);
-    for (const w of r.warnings) lines.push('  ⚠ [taste] ' + w.id + ': ' + w.msg);
+    lines.push('  stats: ' + r.stats.tracks + ' tracks · ' + r.stats.visual + ' visual · ' + r.stats.imagery + ' imagery · ' + r.stats.cuts + ' cuts · ' +
+      r.stats.words + ' VO words · ' + r.stats.sfx + ' sfx (' + r.stats.sfxDistinct + ' distinct) · ' + r.stats.z + ' z-planes' +
+      ' · coverage ' + (r.stats.coverage * 100).toFixed(0) + '% · text-ratio ' + (r.stats.textRatio * 100).toFixed(0) + '%');
+    for (const e of r.errors) lines.push('  x [craft] ' + e.id + ': ' + e.msg);
+    for (const w of r.warnings) lines.push('  ! [taste] ' + w.id + ': ' + w.msg);
     lines.push(r.errors.length ? '  FAIL — ' + r.errors.length + ' craft violation(s)' : '  PASS — craft clean' + (r.warnings.length ? ' (' + r.warnings.length + ' taste note(s))' : ''));
     say(lines.join('\n'));
     process.exit(r.errors.length ? 2 : 0);
   }
 
   if (cmd === 'review') {
-    // structural review: craft + taste + pacing + a scored verdict, no render.
-    // add --preview for 9 frames through the preview loop (PAT required).
     const file = positional(0);
     if (!file) die(2, 'usage: rk review job.json [--taste]');
     let job;
     try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
     catch (e) { die(2, 'bad json: ' + e.message); }
     const r = lintJob(job, true);
-    const dur = job.duration === 'auto' ? null : Number(job.duration) || 0;
+    const dur = parseDuration(job.duration);
     const s = r.stats;
-    // score: craft gate dominates; pacing + sound + coverage fill the rest.
     let score = 100;
     score -= r.errors.length * 15;
     score -= Math.min(20, r.warnings.length * 5);
@@ -262,7 +558,14 @@ async function main() {
     if (s.z >= 2) score += 3;
     if (s.words && dur && (s.words / 2.6 + 0.6) <= dur) score += 2;
     score = Math.max(0, Math.min(100, score));
+    const sc = SCORE ? SCORE.scoreJob(job, {}) : null;
     const verdict = r.errors.length ? 'fix the craft gate first' : score >= 85 ? 'strong' : score >= 70 ? 'solid — tighten taste notes' : 'thin — more cuts, sound, depth';
+    if (sc) {
+      const L = compactScorecard(Object.assign({ id: job.id, coverage: s.coverage, textRatio: s.textRatio, zPlanes: s.z }, sc));
+      L.push('lint: ' + r.errors.length + ' craft violation(s), ' + r.warnings.length + ' taste note(s)');
+      say(L.join('\n'));
+      process.exit(sc.gates.length || r.errors.length ? 2 : 0);
+    }
     say({
       id: job.id, score, verdict, ok: r.errors.length === 0,
       craft: r.errors, taste: r.warnings,
@@ -274,12 +577,193 @@ async function main() {
     process.exit(r.errors.length ? 2 : 0);
   }
 
+  if (cmd === 'recipe') {
+    // v13 (C5): recipes were data with no consumer — 14 files, 0 usage. Now
+    // the CLI lists, shows and APPLIES them (slots -> timeline skeleton).
+    const sub = positional(0);
+    const recipesPath = path.resolve(path.dirname(path.resolve(flagValue('--from') || '.')), 'recipes/index.json');
+    let recipes = null;
+    for (const rel of ['./recipes/index.json', '../recipes/index.json']) {
+      try { recipes = JSON.parse(fs.readFileSync(new URL(rel, import.meta.url), 'utf8')); break; } catch (e) {}
+    }
+    if (!recipes) die(6, 'recipes/index.json not found (run from the repo, or curl the raw file: .../renderkit/main/recipes/index.json)');
+    const list = Array.isArray(recipes) ? recipes : (recipes.recipes || recipes.entries || []);
+    if (!sub || sub === '--list') {
+      say({ ok: true, count: list.length, recipes: list.map((r) => ({ id: r.id, format: r.format, looks: r.looks, slots: (r.slots || []).length })) });
+      return;
+    }
+    if (sub === '--show') {
+      const id = positional(1);
+      const r = list.find((x) => x.id === id);
+      if (!r) die(2, 'unknown recipe "' + id + '"' + didYouMean(id, list.map((x) => x.id)));
+      say(r);
+      return;
+    }
+    if (sub === '--apply') {
+      const id = positional(1);
+      const out = flagValue('--out') || positional(2);
+      const r = list.find((x) => x.id === id);
+      if (!r) die(2, 'unknown recipe "' + id + '"' + didYouMean(id, list.map((x) => x.id)));
+      const base = {
+        id: (out ? path.basename(out).replace(/\.json$/, '') : 'rk-' + id + '-' + Date.now().toString(36)),
+        duration: r.craft && r.craft.meanShot ? Math.round(r.slots.length * r.craft.meanShot) : 30,
+        output: { aspect: '9:16' },
+        recipe: r.id,
+        timeline: { tracks: (r.slots || []).map((slot, i) => ({
+          type: slot.type || 'text',
+          start: slot.window ? slot.window[0] : i * ((r.craft && r.craft.meanShot) || 2),
+          end: slot.window ? slot.window[1] : (i + 1) * ((r.craft && r.craft.meanShot) || 2),
+          z: slot.z || (i % 3),
+          role: undefined
+        })) },
+        notes: 'recipe ' + r.id + ' skeleton — fill slots, add a look, rk lint before submit'
+      };
+      for (const tr of base.timeline.tracks) delete tr.role;
+      const dest = out ? path.resolve(out) : path.resolve(base.id + '.json');
+      fs.writeFileSync(dest, JSON.stringify(base, null, 2) + '\n');
+      say({ ok: true, recipe: r.id, file: dest, note: 'skeleton written — fills: ' + (r.slots || []).map((s2) => s2.role).join(', ') + ' — then rk lint / rk review' });
+      return;
+    }
+    die(6, 'usage: rk recipe [--list | --show <id> | --apply <id> --out file.json]');
+  }
+
+  if (cmd === 'create') {
+    /* v13 (D6): 8 candidates x 6 mutations x 3 generations, scored and ranked.
+     * brief -> direct.js (thesis + 6 look axes) -> candidates -> score.js
+     * (novelty vs creative/history.json gates the anti-sameness) -> top n
+     * written with scorecards. D7: --ambition high raises the novelty bar.
+     * D8: the 3 REJECTED runners-up are recorded in <id>.rejected.json. */
+    const brief = positional(0);
+    if (!brief) die(6, 'usage: rk create "<brief>" [--n 4] [--ambition safe|high] [--duration 30] [--id my-id]');
+    if (!DIRECT || !SCORE || !LOOKS) die(6, 'rk create needs the repo checkout (engine/src/direct.js + score.js + looks.js) — standalone CLI cannot generate; run from the repo root');
+    const n = Math.max(1, Math.min(8, Number(flagValue('--n')) || 4));
+    const ambition = (flagValue('--ambition') === 'high') ? 'high' : 'safe';
+    const durWanted = Number(flagValue('--duration')) || 30;
+    const baseId = (flagValue('--id') || 'rk-' + String(brief).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)).replace(/^-+/, '');
+    const thesisOut = DIRECT.directBrief(brief, { seed: 7 }).thesis;
+    const pal = Object.keys(LOOKS.PALETTES), typ = Object.keys(LOOKS.TYPES), mot = Object.keys(LOOKS.MOTIONS);
+    const tex = Object.keys(LOOKS.TEXTURES), rh = Object.keys(LOOKS.RHYTHMS), snd = Object.keys(LOOKS.SOUNDS);
+    // 6 axis perturbations per parent — the mutation operator
+    const mutate = (job, i) => {
+      const m = JSON.parse(JSON.stringify(job));
+      m.look.palette = pal[(i * 5 + 3) % pal.length];
+      m.look.type = typ[(i * 3 + 1) % typ.length];
+      m.look.motion = mot[(i * 2 + 1) % mot.length];
+      m.look.texture = tex[(i + 2) % tex.length];
+      m.look.rhythm = rh[(i * 3 + 2) % rh.length];
+      m.look.sound = snd[(i + 4) % snd.length];
+      m.seed = ((Number(m.seed) || 0) + 977 * (i + 1)) >>> 0;
+      return m;
+    };
+    // generation 0: 8 independently seeded derivations of the brief
+    let gen = [];
+    for (let i = 0; i < 8; i++) gen.push(DIRECT.suggestJob(brief, { seed: 7 + i * 131, duration: durWanted, id: baseId }));
+    const rungs = [];
+    for (let g = 0; g < 3; g++) {
+      const scored = gen.map((job) => {
+        job.ambition = ambition;
+        const sc = SCORE.scoreJob(job, {});
+        return { job, sc };
+      });
+      scored.sort((a, b) => (a.sc.gates.length - b.sc.gates.length) || (b.sc.total - a.sc.total));
+      rungs.push(...scored);
+      const parents = scored.slice(0, 4).map((s) => s.job);
+      gen = [];
+      for (let p = 0; p < parents.length; p++) for (let m = 0; m < 6; m++) gen.push(mutate(parents[p], p * 6 + m));
+      gen = gen.slice(0, 8);
+    }
+    // final ranking across all rungs (fingerprint-deduped)
+    const uniq = new Map();
+    for (const r of rungs) {
+      const fp = SCORE.fingerprintJob(r.job);
+      if (!uniq.has(fp)) uniq.set(fp, r);
+    }
+    const ranked = [...uniq.values()].sort((a, b) => (a.sc.gates.length - b.sc.gates.length) || (b.sc.total - a.sc.total));
+    const top = ranked.slice(0, n);
+    const outDir = path.resolve('.');
+    const written = [];
+    for (let i = 0; i < top.length; i++) {
+      const cand = top[i].job;
+      cand.id = baseId + '-c' + (i + 1);
+      // D8: record 3 REJECTED alternatives (the nearest runners-up)
+      const pool = ranked.slice(n);
+      const rejectedFps = [];
+      for (const r2 of (pool.length >= 3 ? pool : ranked.filter((x) => x !== top[i]))) {
+        rejectedFps.push(SCORE.fingerprintJob(r2.job));
+        if (rejectedFps.length === 3) break;
+      }
+      cand.__alternatives = rejectedFps;
+      const f = path.join(outDir, cand.id + '.json');
+      fs.writeFileSync(f, JSON.stringify(cand, null, 2) + '\n');
+      written.push({ file: f, id: cand.id, verdict: top[i].sc.verdict, total: top[i].sc.total, gates: top[i].sc.gates.length, look: cand.look });
+    }
+    if (ranked.length > n) {
+      fs.writeFileSync(path.join(outDir, baseId + '.rejected.json'), JSON.stringify({
+        note: 'candidates rejected by rk create (D8 anti-sameness: your winner diverged from all of these)',
+        rejected: ranked.slice(n, n + 8).map((r2) => ({ total: r2.sc.total, gates: r2.sc.gates, look: r2.job.look, fingerprint: SCORE.fingerprintJob(r2.job) }))
+      }, null, 2) + '\n');
+    }
+    const winner = top[0];
+    const sc = winner.sc;
+    if (jsonOut) {
+      say({ ok: true, ambition, thesis: thesisOut, candidates: written, rejected: baseId + '.rejected.json',
+        winner: { id: winner.job.id, total: sc.total, scores: sc.scores, gates: sc.gates } });
+    } else {
+      const L = [];
+      L.push('rk create — "' + String(brief).slice(0, 70) + '" (ambition ' + ambition + ')');
+      L.push('thesis: ' + thesisOut);
+      L.push('explored ' + rungs.length + ' candidates over 3 generations (8 seeds x 6 mutations); ' + uniq.size + ' distinct');
+      L.push('top ' + top.length + ' written:');
+      for (const w of written) L.push('  ' + path.basename(w.file) + ' — ' + w.verdict + ' (' + (w.total * 100).toFixed(0) + '/100, ' + w.gates + ' gate(s)) look ' + Object.values(w.look || {}).join('/'));
+      L.push('winner: ' + winner.job.id + ' — novelty ' + (sc.scores.novelty * 10).toFixed(1) + '/10 entropy ' + (sc.scores.entropy * 10).toFixed(1) + '/10 coherence ' + (sc.scores.coherence * 10).toFixed(1) + '/10');
+      for (const g of (sc.gates || []).slice(0, 5)) L.push('  BLOCK ' + String(g).slice(0, 150));
+      L.push('next: rk lint ' + path.basename(written[0].file) + ' && rk preview ' + path.basename(written[0].file) + ' — then submit the one that survives');
+      L.push('rejected: ' + baseId + '.rejected.json');
+      say(L.join('\n'));
+    }
+    process.exit(sc.gates.length ? 2 : 0);
+  }
+
+  if (cmd === 'critique') {
+    /* v13 (E3): a text critique from the report — lets a blind agent judge.
+     * Reads a job JSON (pre-submit) or a done/<id>.json (+ visual-report.json
+     * sibling if present) and prints <= 40 lines of plain criticism. */
+    const file = positional(0);
+    if (!file) die(6, 'usage: rk critique <job|done>.json');
+    let job;
+    try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
+    catch (e) { die(2, 'bad json: ' + e.message); }
+    let report = null;
+    for (const cand of ['visual-report.json', path.join(path.dirname(path.resolve(file)), 'visual-report.json')]) {
+      try { report = JSON.parse(fs.readFileSync(path.resolve(cand), 'utf8')); break; } catch (e) {}
+    }
+    if (!SCORE) die(6, 'rk critique needs the repo checkout (engine/src/score.js)');
+    const sc = SCORE.scoreJob(job, {});
+    const r = lintJob(job, true);
+    const L = compactScorecard(Object.assign({
+      id: job.id,
+      coverage: r.stats.coverage,
+      textRatio: r.stats.textRatio,
+      zPlanes: r.stats.z
+    }, sc));
+    if (report) {
+      L.push('preview report: coverage ' + ((report.coverage || 0) * 100).toFixed(0) + '% · text-ratio ' + ((report.textRatio || 0) * 100).toFixed(0) + '% · ' + (report.imageryTracks || 0) + ' imagery track(s)');
+      for (const g of (report.gates || []).slice(0, 4)) L.push('preview BLOCK ' + String(g).slice(0, 140));
+      if ((report.errors || []).length) L.push('page errors: ' + report.errors.slice(0, 3).join(' | ').slice(0, 200));
+    } else {
+      L.push('no visual-report.json next to the file — run `rk preview` first for frame-level critique');
+    }
+    for (const e of r.errors.slice(0, 6)) L.push('lint  x ' + e.id + ': ' + String(e.msg).slice(0, 140));
+    for (const w of r.warnings.slice(0, 4)) L.push('lint  ! ' + w.id + ': ' + String(w.msg).slice(0, 140));
+    if (job.__look) L.push('look: ' + Object.entries(job.__look.tokens || {}).map(([k, v]) => k + '=' + v).join(' · ') + ' (' + Object.values(job.__look.names || {}).join(' / ') + ')');
+    if (job.qa && job.qa.checks) L.push('qa: ' + JSON.stringify(job.qa.checks).slice(0, 200));
+    if (job.__audioSummary) L.push('audio: ' + JSON.stringify(job.__audioSummary).slice(0, 200));
+    L.push(sc.verdict === 'blocked' ? 'fix the BLOCK lines, then rk preview to see it' : sc.verdict === 'strong' ? 'ship it — rk submit' : 'tighten the note lines, re-preview, then submit');
+    say(L.slice(0, 40).join('\n'));
+    process.exit(sc.gates.length || r.errors.length ? 2 : 0);
+  }
+
   if (cmd === 'variants') {
-    /* v12.4: --variants N — four REAL candidates from one brief. The base job's
-     * CONTENT (script, b-roll, data) is preserved; each variant re-scores the
-     * FORM: distinct look tokens, seed, hook beat jitter, and ( where a look
-     * exists} swapped. Variants are written next to the source file as
-     * <id>-v1..-v4.json — submit the ones you like. */
     const file = positional(0);
     const n = Math.max(2, Math.min(6, Number(flagValue('--n')) || 4));
     if (!file) die(2, 'usage: rk variants job.json [--n 4]');
@@ -288,7 +772,10 @@ async function main() {
     catch (e) { die(2, 'bad json: ' + e.message); }
     const errs = validateJob(job);
     if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
-    const LOOKS = {
+    const LOOKS_TABLE = LOOKS ? {
+      palette: Object.keys(LOOKS.PALETTES), type: Object.keys(LOOKS.TYPES), motion: Object.keys(LOOKS.MOTIONS),
+      texture: Object.keys(LOOKS.TEXTURES), rhythm: Object.keys(LOOKS.RHYTHMS), sound: Object.keys(LOOKS.SOUNDS)
+    } : {
       palette: ['goldwindow', 'ultraviolet', 'brutalist', 'terminalgreen', 'risograph', 'bloodsimple', 'moneymoon', 'sandstorm'],
       type: ['hormozi', 'broadcast', 'monowave', 'editorial', 'stencil'],
       motion: ['punchy', 'kinetic', 'cinematic', 'glitchcut'],
@@ -296,7 +783,7 @@ async function main() {
       rhythm: ['reel', 'explainer', 'trailer', 'documentary'],
       sound: ['documentary', 'hype', 'tense', 'playful']
     };
-    const axes = Object.keys(LOOKS);
+    const axes = Object.keys(LOOKS_TABLE);
     const pick = (arr, i) => arr[i % arr.length];
     const outFiles = [];
     const dir = path.dirname(path.resolve(file));
@@ -304,10 +791,10 @@ async function main() {
       const variant = JSON.parse(JSON.stringify(job));
       variant.id = String(job.id).slice(0, 56).replace(/-v\d+$/, '') + '-v' + (v + 1);
       variant.look = variant.look || {};
-      for (const axis of axes) variant.look[axis] = variant.look[axis] || pick(LOOKS[axis], v);
-      variant.look.palette = LOOKS.palette[(v * 3 + 1) % LOOKS.palette.length];
-      variant.look.sound = LOOKS.sound[(v + 1) % LOOKS.sound.length];
-      variant.look.motion = LOOKS.motion[(v + 2) % LOOKS.motion.length];
+      for (const axis of axes) variant.look[axis] = variant.look[axis] || pick(LOOKS_TABLE[axis], v);
+      variant.look.palette = LOOKS_TABLE.palette[(v * 3 + 1) % LOOKS_TABLE.palette.length];
+      variant.look.sound = LOOKS_TABLE.sound[(v + 1) % LOOKS_TABLE.sound.length];
+      variant.look.motion = LOOKS_TABLE.motion[(v + 2) % LOOKS_TABLE.motion.length];
       if (variant.seed != null) variant.seed = (Number(variant.seed) + 977 * (v + 1)) >>> 0;
       const vf = path.join(dir, variant.id + '.json');
       fs.writeFileSync(vf, JSON.stringify(variant, null, 2) + '\n');
@@ -327,12 +814,12 @@ async function main() {
     const errs = validateJob(job);
     if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
     const token = ghToken();
+    const secret = process.env.RK_PREVIEW_SECRET || '';
     const warm = process.env.RK_PREVIEW_URL || '';
     if (warm) {
-      // warm host (engine/preview-server.js on Fly) — ~1-3s frames
       const r = await fetch(warm.replace(/\/$/, '') + '/preview', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: Object.assign({ 'Content-Type': 'application/json' }, secret ? { 'x-rk-preview-secret': secret } : {}),
         body: JSON.stringify({ job, at: at.split(',').map(Number).filter(Number.isFinite) }),
         signal: AbortSignal.timeout(30000)
       });
@@ -345,15 +832,14 @@ async function main() {
           fs.writeFileSync(file, Buffer.from(f.jpgB64, 'base64'));
           return file;
         });
-        say({ ok: true, id: job.id, warm: true, frames: files, errors: out.errors || [] });
+        if (out.report) fs.writeFileSync(path.join(dir, 'visual-report.json'), JSON.stringify(out.report, null, 2) + '\n');
+        say({ ok: true, id: job.id, warm: true, frames: files, report: out.report || null, errors: out.errors || [] });
         return;
       }
-      if (!jsonOut) console.log('warm host failed (HTTP ' + r.status + ') — falling back to the repo workflow');
+      if (!jsonOut) console.log('warm host failed (HTTP ' + r.status + (out && out.error ? ' ' + out.error : '') + ') — falling back to the repo workflow');
     }
     if (!token) {
-      // v12.5: tokenless preview through the relay. The relay writes
-      // previews/<id>.json with its own token; preview.yml renders the frames.
-      const relay = (process.env.RK_RELAY_URL || 'https://renderkit-relay.coreselfmastery.workers.dev').replace(/\/$/, '');
+      const relay = RELAY.replace(/\/$/, '');
       const times = at.split(',').map(Number).filter(Number.isFinite);
       const r = await fetch(relay + '/v1/preview', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -361,7 +847,6 @@ async function main() {
       });
       const q = await r.json().catch(() => ({}));
       if (!r.ok) die(5, 'relay preview failed: HTTP ' + r.status + ' ' + (q.error || ''));
-      // warm host fast path: frames may arrive INLINE in this very response
       if (q.state === 'ready' && Array.isArray(q.frames) && q.frames.length) {
         const dir = path.resolve('previews-' + job.id);
         fs.mkdirSync(dir, { recursive: true });
@@ -375,7 +860,8 @@ async function main() {
           fs.writeFileSync(file, buf);
           files.push(file);
         }
-        say({ ok: true, id: job.id, relay: true, warm: true, renderedInMs: q.renderedInMs, frames: files, errors: [] });
+        if (q.report) fs.writeFileSync(path.join(dir, 'visual-report.json'), JSON.stringify(q.report, null, 2) + '\n');
+        say({ ok: true, id: job.id, relay: true, warm: true, renderedInMs: q.renderedInMs, frames: files, report: q.report || null, errors: [] });
         return;
       }
       if (!jsonOut) console.log('preview queued via relay (no PAT needed) — rendering 3-12 frames, ~90s');
@@ -394,7 +880,6 @@ async function main() {
       fs.mkdirSync(dir, { recursive: true });
       const files = [];
       for (const f of (out.frames || [])) {
-        // two frame shapes: {t, url} (Pages) or {t, jpgB64} (warm host, KV-cached)
         let buf = null;
         if (f.jpgB64) buf = Buffer.from(f.jpgB64, 'base64');
         else if (f.url) { const fr = await fetch(f.url); if (fr.ok) buf = Buffer.from(await fr.arrayBuffer()); }
@@ -409,7 +894,6 @@ async function main() {
     if (JSON.stringify(job).length > 60000) {
       say('NOTE: job payload > 60KB — repository_dispatch may reject it; consider htmlUrl or rk submit');
     }
-    // 1) fire the preview workflow
     const res = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
       method: 'POST',
       headers: {
@@ -424,7 +908,6 @@ async function main() {
     if (!res.ok && res.status !== 204) die(5, 'dispatch failed: HTTP ' + res.status + ' ' + (await res.text().catch(() => '')).slice(0, 200));
     const base = `${PAGES}/previews/${encodeURIComponent(job.id)}`;
     if (!jsonOut) process.stdout.write(`preview dispatched — polling ${base}/ `);
-    // 2) poll the Pages JPEGs (index.json lands with the frames)
     const t0 = Date.now();
     for (;;) {
       if (Date.now() - t0 > 300e3) die(5, 'preview timeout after 5 min — check https://github.com/' + REPO + '/actions (Preview workflow)');
@@ -451,6 +934,8 @@ async function main() {
     try { job = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')); }
     catch (e) { die(2, 'bad json: ' + e.message); }
     const errs = validateJob(job);
+    const sch = await schemaErrors(job);
+    if (sch.errors && sch.errors.length) errs.push(...sch.errors.map((e) => '[schema] ' + e));
     if (errs.length) die(2, 'INVALID:\n - ' + errs.join('\n - '));
     const res = await fetch(RELAY + '/submit', {
       method: 'POST',
@@ -485,18 +970,33 @@ async function main() {
   }
 
   if (cmd === 'doctor') {
-    const out = { node: process.version, relay: null, pages: null, indexes: null, token: null, preview: null };
-    try { const r = await fetch(RELAY + '/health'); out.relay = r.ok ? 'ok' : 'HTTP ' + r.status; } catch (e) { out.relay = 'unreachable'; }
+    /* v13 (E6): no more silent degradation — the doctor now reports the
+     * remaining per-IP quota (from the relay's rate-limit headers), whether
+     * the farm is armed, and the preview host's auth mode. */
+    const out = { node: process.version, relay: null, limits: null, pages: null, indexes: null, token: null, preview: null, farm: null, quota: null };
+    try {
+      const r = await fetch(RELAY + '/health'); out.relay = r.ok ? 'ok' : 'HTTP ' + r.status;
+      const h = r.headers;
+      if (h.get('x-ratelimit-remaining-hour')) out.quota = { jobsRemainingThisHour: Number(h.get('x-ratelimit-remaining-hour')) };
+      if (r.ok) {
+        const j = await r.json().catch(() => ({}));
+        out.preview = j.previewHost || null;
+        out.rateLimitBackend = j.rateLimit || null;
+      }
+    } catch (e) { out.relay = 'unreachable'; }
     try { const r = await fetch(RELAY + '/v1/limits'); out.limits = r.ok ? 'ok' : 'HTTP ' + r.status; } catch (e) { out.limits = 'unreachable'; }
     try { const r = await fetch(PAGES + '/done-index.json'); out.indexes = r.ok ? 'ok' : 'HTTP ' + r.status; } catch (e) { out.indexes = 'unreachable'; }
     try { const r = await fetch(PAGES + '/gallery.html'); out.pages = r.ok ? 'ok' : 'HTTP ' + r.status; } catch (e) { out.pages = 'unreachable'; }
     out.token = ghToken() ? 'set (rk preview available)' : 'unset (relay-only: submit/watch/get)';
-    out.preview = ghToken() ? 'rk preview -> ' + REPO + ' Actions' : 'needs RK_GH_TOKEN';
+    out.farm = (process.env.KAGGLE_API_TOKEN || process.env.KAGGLE_USERNAME) ? 'armed (kaggle creds in env)'
+      : (fs.existsSync('farm/kaggle.json') ? 'armed (farm/kaggle.json)' : 'not armed (keyless fallbacks only)');
+    out.anonFarm = 'cache-first budget: 2 farm jobs/day/IP (cache hits unlimited)';
+    out.previewAuth = (process.env.RK_PREVIEW_SECRET || process.env.RK_RELAY_PREVIEW_SECRET) ? 'shared-secret configured' : 'open — set RK_PREVIEW_SECRET on the warm host';
     say(out);
     if (out.relay !== 'ok' || out.indexes !== 'ok') process.exit(1);
     return;
   }
 
-  die(2, 'unknown command: ' + cmd + ' (validate|preview|submit|watch|get|doctor)');
+  die(2, 'unknown command: ' + cmd + ' (validate|lint|review|create|recipe|critique|variants|preview|submit|watch|get|doctor)');
 }
 main().catch((e) => die(5, e.message));

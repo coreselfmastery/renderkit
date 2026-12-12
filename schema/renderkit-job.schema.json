@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
   "title": "RenderKit Job (v9)",
-  "description": "One RenderKit v10 render job. AI Agents: do NOT install anything locally \u2014 submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
+  "description": "One RenderKit v10 render job. AI Agents: do NOT install anything locally — submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
   "type": "object",
   "required": [
     "id",
@@ -30,7 +30,7 @@
             "video",
             "graphic"
           ],
-          "description": "video (default) | graphic \u2014 v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
+          "description": "video (default) | graphic — v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
         },
         "aspect": {
           "type": "string",
@@ -58,7 +58,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 240,
-          "description": "v11: 1..240 (engine lifted the 24/30/60 restriction \u2014 cinematic 24, broadcast 50/60, gaming 120+)"
+          "description": "v11: 1..240 (engine lifted the 24/30/60 restriction — cinematic 24, broadcast 50/60, gaming 120+)"
         },
         "format": {
           "type": "string",
@@ -75,7 +75,7 @@
         },
         "crf": {
           "type": "number",
-          "description": "Quality override \u2014 mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
+          "description": "Quality override — mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
         },
         "jpegQuality": {
           "type": "integer",
@@ -202,7 +202,7 @@
     },
     "timeline": {
       "type": "object",
-      "description": "v3: declarative multi-track timeline \u2014 compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
+      "description": "v3: declarative multi-track timeline — compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
       "required": [
         "tracks"
       ],
@@ -233,12 +233,13 @@
             },
             "required": [
               "family"
-            ]
+            ],
+            "additionalProperties": false
           }
         },
         "camera": {
           "type": "object",
-          "description": "2.5D virtual camera keyframes \u2014 zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
+          "description": "2.5D virtual camera keyframes — zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
           "properties": {
             "keyframes": {
               "type": "array",
@@ -269,7 +270,7 @@
                   "rot": {
                     "type": "number",
                     "default": 0,
-                    "description": "degrees \u2014 subtle 3D-style rotation"
+                    "description": "degrees — subtle 3D-style rotation"
                   },
                   "ease": {
                     "type": "string",
@@ -322,19 +323,30 @@
               "minimum": 0,
               "maximum": 1,
               "default": 0.18
+            },
+            "halftone": {
+              "type": "boolean",
+              "description": "v13 (C3): print halftone dot overlay (print texture applies it automatically)."
+            },
+            "scrim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Scrim opacity behind type (broadcast texture)."
             }
-          }
+          },
+          "additionalProperties": false
         },
         "tracks": {
           "type": "array",
-          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine \u2014 nothing is required to fill the timeline.",
+          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine — nothing is required to fill the timeline.",
           "items": {
             "$ref": "#/definitions/track"
           }
         },
         "transitions": {
           "type": "array",
-          "description": "Film transitions at exact seconds \u2014 fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
+          "description": "Film transitions at exact seconds — fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
           "items": {
             "type": "object",
             "required": [
@@ -389,6 +401,22 @@
                 ],
                 "default": "left"
               }
+            },
+            "additionalProperties": false
+          }
+        },
+        "rhythm": {
+          "type": "object",
+          "description": "v13: rhythm hints written by applyLook for downstream consumers.",
+          "properties": {
+            "meanShot": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 30
+            },
+            "transitionEvery": {
+              "type": "number",
+              "minimum": 0
             }
           }
         }
@@ -552,11 +580,11 @@
     },
     "audio": {
       "type": "object",
-      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' \u2026 (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) \u2014 synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
+      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' … (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) — synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
       "properties": {
         "vo": {
           "type": "array",
-          "description": "Voiceover tracks \u2014 the timing backbone. Align captions/SFX to these starts. Premade voices ONLY via Kokoro-82M ('kokoro:<voice>[@speed]:<text>', dual blends 'af_heart:0.6+am_michael:0.4', or 'tts:<text>'). Voice cloning is deprecated and auto-converts to Kokoro.",
+          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts. Premade voices ONLY via Kokoro-82M ('kokoro:<voice>[@speed]:<text>', dual blends 'af_heart:0.6+am_michael:0.4', or 'tts:<text>'). Voice cloning is deprecated and auto-converts to Kokoro.",
           "items": {
             "type": "object",
             "required": [
@@ -632,7 +660,7 @@
         },
         "sfx": {
           "type": "array",
-          "description": "One-shot sound effects \u2014 at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}. v9 farm: 'gen:<prompt>' = MMAudio (MIT) sound effect on Kaggle; baked synth pack (sfx:name) remains keyless.",
+          "description": "One-shot sound effects — at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}. v9 farm: 'gen:<prompt>' = MMAudio (MIT) sound effect on Kaggle; baked synth pack (sfx:name) remains keyless.",
           "items": {
             "type": "object",
             "required": [
@@ -646,7 +674,7 @@
                 "type": "number",
                 "minimum": 0,
                 "default": 0,
-                "description": "Play at (seconds \u2014 mm:ss strings also accepted)"
+                "description": "Play at (seconds — mm:ss strings also accepted)"
               },
               "volume": {
                 "type": "number",
@@ -659,7 +687,7 @@
         },
         "autoSfx": {
           "type": "object",
-          "description": "SFX automatically fired from caption timing \u2014 a tick on EVERY word (or every caption)",
+          "description": "SFX automatically fired from caption timing — a tick on EVERY word (or every caption)",
           "required": [
             "src"
           ],
@@ -1015,7 +1043,7 @@
     },
     "farm": {
       "type": "object",
-      "description": "v9 KAGGLE GPU FARM \u2014 real AI generation on auto-pushed Kaggle T4 x2 kernels (both GPUs, fp16, private + internet). RenderKit generates a fresh notebook per job (never preset), pushes it, waits, and maps the outputs straight back into this job. Needs repo secrets KAGGLE_USERNAME + KAGGLE_KEY; without them every farm task transparently falls back to keyless paths (pollinations images / synth SFX / synth BGM beds / Kokoro voice) so jobs ALWAYS render.",
+      "description": "v9 KAGGLE GPU FARM — real AI generation on auto-pushed Kaggle T4 x2 kernels (both GPUs, fp16, private + internet). RenderKit generates a fresh notebook per job (never preset), pushes it, waits, and maps the outputs straight back into this job. Needs repo secrets KAGGLE_USERNAME + KAGGLE_KEY; without them every farm task transparently falls back to keyless paths (pollinations images / synth SFX / synth BGM beds / Kokoro voice) so jobs ALWAYS render.",
       "properties": {
         "enabled": {
           "type": "boolean",
@@ -1034,7 +1062,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 16,
-          "description": "concurrent Kaggle kernels (default 3) \u2014 more shards queue behind this"
+          "description": "concurrent Kaggle kernels (default 3) — more shards queue behind this"
         },
         "timeoutMinutes": {
           "type": "number",
@@ -1044,7 +1072,7 @@
         },
         "images": {
           "type": "array",
-          "description": "Z-Image-Turbo (Apache-2.0) image tasks \u2014 outputs register as assets, reference anywhere by id",
+          "description": "Z-Image-Turbo (Apache-2.0) image tasks — outputs register as assets, reference anywhere by id",
           "items": {
             "type": "object",
             "required": [
@@ -1137,7 +1165,7 @@
         },
         "bgm": {
           "type": "array",
-          "description": "ACE-Step v1.5 turbo (MIT) music tasks \u2014 instrumental beds or full songs",
+          "description": "ACE-Step v1.5 turbo (MIT) music tasks — instrumental beds or full songs",
           "items": {
             "type": "object",
             "required": [
@@ -1195,7 +1223,7 @@
               },
               "text": {
                 "type": "string",
-                "description": "script \u2014 WhisperX word-aligns it for captions automatically"
+                "description": "script — WhisperX word-aligns it for captions automatically"
               },
               "ref": {
                 "type": "string",
@@ -1228,6 +1256,161 @@
           "description": "Default premade Kokoro voice for migrated clone: tracks"
         }
       }
+    },
+    "look": {
+      "type": "object",
+      "description": "v12.4+ composable look tokens (12 x 8 x 6 x 6 x 5 x 5 = 86,400; since v13 EVERY axis changes pixels). Explicit job styling always wins over the look; applyLook fills only missing fields. No default look by design.",
+      "additionalProperties": false,
+      "properties": {
+        "palette": {
+          "type": "string",
+          "enum": [
+            "goldwindow",
+            "bloodsimple",
+            "terminalgreen",
+            "papercut",
+            "ultraviolet",
+            "morningshow",
+            "moneymoon",
+            "brutalist",
+            "botanical",
+            "sandstorm",
+            "coldsteel",
+            "risograph"
+          ],
+          "description": "palette token (engine/src/looks.js)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "broadcast",
+            "editorial",
+            "monowave",
+            "hormozi",
+            "documentary",
+            "stencil",
+            "handcut",
+            "ticker"
+          ],
+          "description": "type token (engine/src/looks.js)"
+        },
+        "motion": {
+          "type": "string",
+          "enum": [
+            "punchy",
+            "smooth",
+            "kinetic",
+            "cinematic",
+            "typewriter",
+            "glitchcut"
+          ],
+          "description": "motion token (engine/src/looks.js)"
+        },
+        "texture": {
+          "type": "string",
+          "enum": [
+            "cinema",
+            "clean",
+            "analog",
+            "broadcast",
+            "print",
+            "hologram"
+          ],
+          "description": "texture token (engine/src/looks.js)"
+        },
+        "rhythm": {
+          "type": "string",
+          "enum": [
+            "reel",
+            "documentary",
+            "explainer",
+            "trailer",
+            "lecture"
+          ],
+          "description": "rhythm token (engine/src/looks.js)"
+        },
+        "sound": {
+          "type": "string",
+          "enum": [
+            "documentary",
+            "hype",
+            "tense",
+            "playful",
+            "minimal"
+          ],
+          "description": "sound token (engine/src/looks.js)"
+        }
+      }
+    },
+    "recipe": {
+      "type": "string",
+      "enum": [
+        "three-hook-reel",
+        "chapter-doc",
+        "data-escalation",
+        "explainer-step",
+        "versus-split",
+        "countdown-banger",
+        "story-arc",
+        "myth-buster",
+        "kinetic-monologue",
+        "product-drop",
+        "tutorial-loop",
+        "quote-card",
+        "trend-teardown",
+        "calm-asmr-loop"
+      ],
+      "description": "Structure skeleton from recipes/index.json (hook beats, slot roles, craft numbers). Pairs freely with any look. Validated by schema + rk lint since v13."
+    },
+    "vars": {
+      "type": "object",
+      "description": "Author variables exposed to page scripts via window.renderkit.vars (accent colors etc.).",
+      "additionalProperties": true
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "Deterministic re-renders: same job + same seed = same output (noise, jitter, farm prompts)."
+    },
+    "graphic": {
+      "type": "object",
+      "description": "Graphic-job (output.kind=graphic) settings: stills/carousel export.",
+      "properties": {
+        "slides": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "ambition": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "high"
+      ],
+      "description": "v13 creative dial (D7): high raises the novelty gate (score.js), device-count expectations and cut cadence."
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "v13 strict mode (B3) opt-out for track-KEY typos (unknown track TYPES always error). Default: strict on."
+    },
+    "webhook": {
+      "type": "string",
+      "format": "uri",
+      "description": "Completion webhook (Discord/Slack/n8n) — POSTed with { id, status, mp4Url } and HMAC-signed when webhookSecret is set."
+    },
+    "webhookSecret": {
+      "type": "string",
+      "description": "HMAC-SHA256 secret for the webhook (X-RK-Signature header)."
     }
   },
   "definitions": {
@@ -1245,6 +1428,7 @@
             "counter",
             "sticker",
             "graphic",
+            "scene3d",
             "audio",
             "bgm",
             "vo"
@@ -1261,7 +1445,7 @@
         },
         "end": {
           "type": "number",
-          "description": "until (s) \u2014 gaps between tracks are fine"
+          "description": "until (s) — gaps between tracks are fine"
         },
         "z": {
           "type": "number",
@@ -1339,7 +1523,7 @@
             "pick": {
               "type": "integer",
               "default": 0,
-              "description": "Which result (0-based) \u2014 flip through candidates"
+              "description": "Which result (0-based) — flip through candidates"
             },
             "orientation": {
               "type": "string",
@@ -1428,7 +1612,7 @@
           "description": "corner radius"
         },
         "kenburns": {
-          "description": "slow zoom/pan drift: true (subtle default), {from:{zoom,x,y}, to:{zoom,x,y}}, or the scalar legacy form {from:1.0, to:1.14} (treated as zoom \u2014 engine v9.0.1+ tolerates it, the schema now does too)",
+          "description": "slow zoom/pan drift: true (subtle default), {from:{zoom,x,y}, to:{zoom,x,y}}, or the scalar legacy form {from:1.0, to:1.14} (treated as zoom — engine v9.0.1+ tolerates it, the schema now does too)",
           "anyOf": [
             {
               "type": "boolean"
@@ -1547,7 +1731,7 @@
             "size": {
               "type": "number",
               "default": 8,
-              "description": "font size in vh-rem units (8 \u2248 8% of height)"
+              "description": "font size in vh-rem units (8 ≈ 8% of height)"
             },
             "weight": {
               "type": [
@@ -1728,18 +1912,89 @@
         "transcribe": {
           "type": "boolean",
           "description": "v9: when true on a video track, auto-transcribe its audio with faster-whisper + WhisperX"
+        },
+        "scene": {
+          "type": "string",
+          "enum": [
+            "orb",
+            "strata",
+            "flow",
+            "lattice",
+            "waveform",
+            "particles",
+            "tunnel",
+            "nebula",
+            "rings",
+            "terrain",
+            "grid",
+            "helix",
+            "vortex",
+            "bloom",
+            "starfield",
+            "plasma",
+            "crystal",
+            "smoke",
+            "ocean",
+            "fireflies",
+            "ribbons",
+            "kaleido",
+            "monolith",
+            "tunnelRings"
+          ],
+          "description": "v13 (D4): WebGL archetype id (engine/src/scene3d.js)."
+        },
+        "params": {
+          "type": "object",
+          "description": "Archetype params: intensity 0..2, speed 0..3, density 0..2, warp 0..2 (+ per-archetype extras). Unknown keys error in strict mode.",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "sticker": {
+          "type": "string",
+          "description": "sticker preset alias (same values as preset)"
+        },
+        "emoji": {
+          "type": "string",
+          "description": "emoji content for the emoji preset"
+        },
+        "camera": {
+          "type": "object",
+          "description": "camera hint: { zoom, push, rot }"
+        },
+        "allowOverlap": {
+          "type": "boolean"
+        },
+        "allowCaptionOverlap": {
+          "type": "boolean"
+        },
+        "autoFit": {
+          "type": "boolean"
+        },
+        "syncToSpeech": {
+          "type": "boolean"
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
         "type"
-      ]
+      ],
+      "additionalProperties": false
     },
     "edit": {
       "type": "object",
-      "description": "Image edit pipeline. Runs BEFORE capture/compose \u2014 processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
+      "description": "Image edit pipeline. Runs BEFORE capture/compose — processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
       "properties": {
         "removeBg": {
-          "description": "Remove the background: true (AI via rembg \u2014 auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} \u2014 THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
+          "description": "Remove the background: true (AI via rembg — auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} — THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
           "anyOf": [
             {
               "type": "boolean"
@@ -1779,5 +2034,6 @@
         }
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

@@ -85,25 +85,84 @@ def http(url: str, method: str = "GET", payload=None, token: str = None, timeout
         return 0, {"error": str(e)}
 
 
+# v13 (B1/B3 parity with rk.mjs): friendly durations, strict timeline checks
+KNOWN_TYPES = ["image", "video", "text", "shape", "counter", "sticker", "graphic", "scene3d", "audio", "bgm", "vo"]
+KNOWN_KINETICS = ["none", "popWords", "charSlide", "typewriter", "wobble", "focus", "hormozi", "karaoke", "bounce", "glitchText", "shake", "fade"]
+KNOWN_ENTERS = ["none", "fade", "fadeUp", "fadeDown", "slideL", "slideR", "slideUp", "slideDown", "zoomIn", "zoomOut", "popIn", "bounceUp", "spinIn", "typewriter", "glitch"]
+KNOWN_EXITS = ["none", "fade", "fadeOut", "shrink", "slideL", "slideR", "slideUp", "slideDown", "zoomIn", "zoomOut", "glitch"]
+RECIPE_IDS = ["three-hook-reel", "chapter-doc", "data-escalation", "explainer-step", "versus-split", "countdown-banger", "story-arc", "myth-buster", "kinetic-monologue", "product-drop", "tutorial-loop", "quote-card", "trend-teardown", "calm-asmr-loop"]
+
+
+def _did_you_mean(wrong, known):
+    import difflib
+    best = difflib.get_close_matches(str(wrong), list(known), n=1)
+    return (' — did you mean "%s"?' % best[0]) if best else (" — valid: " + ", ".join(known))
+
+
+def parse_duration(v):
+    """Engine-identical friendly durations ("8s", "1:30", "2m 30s", "auto")."""
+    if isinstance(v, (int, float)) and v > 0:
+        return float(v)
+    if not isinstance(v, str):
+        return None
+    s = v.strip().lower()
+    if s == "auto":
+        return -1
+    m = re.match(r"^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$", s)
+    if m:
+        a, b, c = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
+        return a * 3600 + b * 60 + c if m.group(3) else a * 60 + b
+    if re.match(r"^-?\d+(\.\d+)?$", s):
+        f = float(s)
+        return f if f > 0 else None
+    unit = re.findall(r"(\d+(?:\.\d+)?)\s*(ms|s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)(?![a-z])", s)
+    if unit:
+        mult = {"ms": 0.001, "s": 1, "sec": 1, "secs": 1, "second": 1, "seconds": 1,
+                "m": 60, "min": 60, "mins": 60, "minute": 60, "minutes": 60,
+                "h": 3600, "hr": 3600, "hrs": 3600, "hour": 3600, "hours": 3600}
+        total = sum(float(n) * mult[u[:6].rstrip("0123456789") or u] * (1 if u in mult else 1) for n, u in unit)
+        total = 0
+        for n, u in unit:
+            total += float(n) * (mult.get(u) or (0.001 if u == "ms" else 1 if u[0] == "s" else 60 if u[0] == "m" else 3600))
+        return total if total > 0 else None
+    return None
+
+
 def validate_job(job) -> list:
     errs = []
     if not isinstance(job, dict):
         return ["job is not an object"]
     if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$", str(job.get("id") or "")):
         errs.append("id must match [A-Za-z0-9][A-Za-z0-9._-]{0,63}")
-    dur = job.get("duration")
-    if dur != "auto" and not (isinstance(dur, (int, float)) and dur > 0):
-        errs.append('duration must be > 0 or "auto"')
+    dur = parse_duration(job.get("duration"))
+    if dur is None:
+        errs.append('duration must be a number > 0, a friendly string ("1:30", "8s", "2m 30s"), or "auto"')
+    dur_s = None if dur == -1 else dur
     if not (job.get("html") or job.get("htmlUrl") or job.get("timeline")):
         errs.append("needs html, htmlUrl or timeline")
     if len(str(job.get("html") or "")) > 600000:
         errs.append("html > 600KB")
     tl = job.get("timeline") or {}
-    for t in tl.get("tracks") or []:
-        if t.get("end") is not None and dur != "auto" and float(t["end"]) > float(dur or 0):
-            errs.append('track "%s" ends at %ss > duration %ss' % (t.get("type"), t.get("end"), dur))
+    for i, t in enumerate(tl.get("tracks") or []):
+        ty = str(t.get("type") or "")
+        if ty and ty not in KNOWN_TYPES:
+            errs.append("timeline.tracks[%d].type \"%s\" is not a renderable track type%s" % (i, ty, _did_you_mean(ty, KNOWN_TYPES)))
+            continue
+        if t.get("kinetic") is not None and str(t.get("kinetic")) not in KNOWN_KINETICS:
+            errs.append("timeline.tracks[%d].kinetic \"%s\" is unknown%s" % (i, t.get("kinetic"), _did_you_mean(t.get("kinetic"), KNOWN_KINETICS)))
+        ent = (t.get("enter") or {}).get("type")
+        if ent and ent not in KNOWN_ENTERS:
+            errs.append("timeline.tracks[%d].enter.type \"%s\" is unknown%s" % (i, ent, _did_you_mean(ent, KNOWN_ENTERS)))
+        ext = (t.get("exit") or {}).get("type")
+        if ext and ext not in KNOWN_EXITS:
+            errs.append("timeline.tracks[%d].exit.type \"%s\" is unknown%s" % (i, ext, _did_you_mean(ext, KNOWN_EXITS)))
+        if t.get("end") is not None and dur_s and float(t["end"]) > float(dur_s) + 0.05:
+            errs.append('track "%s" ends at %ss > duration %ss' % (t.get("type"), t.get("end"), dur_s))
         if re.search(r"\.(mp4|webm|mov)(\?|$)", str(t.get("src") or ""), re.I) and not re.match(r"^https?://", str(t.get("src") or "")):
             errs.append('relative video src "%s" — use https URLs' % t.get("src"))
+    rc = job.get("recipe")
+    if rc and rc not in RECIPE_IDS:
+        errs.append('recipe "%s" is not in recipes/index.json%s' % (rc, _did_you_mean(rc, RECIPE_IDS)))
     return errs
 
 
@@ -251,15 +310,17 @@ LOOK_TOKENS = {
     "rhythm": ["reel", "documentary", "explainer", "trailer", "lecture"],
     "sound": ["documentary", "hype", "tense", "playful", "minimal"],
 }
-VISUAL_TYPES = ("image", "video", "text", "shape", "counter", "sticker", "graphic")
+VISUAL_TYPES = ("image", "video", "text", "shape", "counter", "sticker", "graphic", "scene3d")
 
 
 def lint_job(job, with_taste=False):
     E, W = [], []
-    stats = {"tracks": 0, "visual": 0, "words": 0, "sfx": 0, "sfxDistinct": 0, "cuts": 0, "z": 0}
+    stats = {"tracks": 0, "visual": 0, "imagery": 0, "words": 0, "sfx": 0, "sfxDistinct": 0, "cuts": 0, "z": 0, "coverage": 0, "textRatio": 0}
     tracks = [t for t in ((job.get("timeline") or {}).get("tracks") or []) if t]
-    dur = None if job.get("duration") == "auto" else (float(job.get("duration") or 0) or None) or (float(job.get("duration") or 0) if job.get("duration") else None)
-    dur = float(job["duration"]) if isinstance(job.get("duration"), (int, float)) else None
+    dur = parse_duration(job.get("duration"))
+    dur = None if dur == -1 else dur
+    dur = parse_duration(job.get("duration"))
+    dur = None if dur == -1 else dur
     vo = vo_text(job)
     stats["words"] = len(vo.split()) if vo else 0
     sfx = list((job.get("audio") or {}).get("sfx") or []) + [t for t in tracks if t.get("type") == "audio"]
@@ -296,10 +357,38 @@ def lint_job(job, with_taste=False):
             err("hook-three-seconds", "no visual track starts in the first 0.5s — the hook law needs your strongest visual at the top")
         if not any(float(t.get("at") if t.get("at") is not None else t.get("start") or 0) <= 3 for t in sfx) and not (job.get("audio") or {}).get("autoSfx"):
             err("hook-three-seconds", "no sfx lands in the first 3s — pair the hook with a hit (sfx:impact/riser)")
+    # v13 (B2): the two rules a 26-text-track job sailed through
+    IMAGERY_TYPES = ("image", "video", "graphic", "scene3d")
+    visuals = [t for t in tracks if t.get("type") in VISUAL_TYPES]
+    imagery = [t for t in visuals if t.get("type") in IMAGERY_TYPES]
+    stats["visual"] = len(visuals)
+    stats["imagery"] = len(imagery)
+    spans = sorted([[max(0.0, float(t.get("start") or 0)), min(dur, float(t["end"]) if t.get("end") is not None else dur)] for t in imagery if dur and min(dur, float(t["end"]) if t.get("end") is not None else dur) > max(0.0, float(t.get("start") or 0))])
+    covered, cur = 0.0, None
+    for sp in spans:
+        if cur is None:
+            cur = [sp[0], sp[1]]
+        elif sp[0] <= cur[1]:
+            cur[1] = max(cur[1], sp[1])
+        else:
+            covered += cur[1] - cur[0]
+            cur = [sp[0], sp[1]]
+    if cur:
+        covered += cur[1] - cur[0]
+    stats["coverage"] = round(covered / dur, 3) if dur else 0
+    textish = sum(1 for t in visuals if t.get("type") in ("text", "counter", "sticker"))
+    stats["textRatio"] = round(textish / len(visuals), 3) if visuals else 0
+    if dur and dur >= 15 and len(visuals) >= 4 and stats["coverage"] < 0.3:
+        err("visual-coverage", "imagery covers %d%% of %ds — need >=30%% (add image/video/scene3d b-roll; text alone renders as slides)" % (stats["coverage"] * 100, dur))
+    if len(visuals) >= 4 and stats["textRatio"] > 0.7:
+        err("text-ratio", "%d%% of visual tracks are text/counter/sticker (max 70%%) — swap some for imagery" % (stats["textRatio"] * 100))
+    if dur and dur >= 15 and len(visuals) >= 3 and not imagery:
+        err("visual-coverage", "zero image/video/scene3d/graphic tracks — a >=15s job of pure text reads as a slideshow")
     for t in visuals:
         st, en = float(t.get("start") or 0), float(t.get("end") or dur or 0)
-        if en - st > 6 and not t.get("kenburns") and not t.get("camera") and not t.get("keyframes") and not (t.get("kinetic") and t.get("kinetic") != "none") and not (t.get("style") or {}).get("kinetic"):
-            err("static-holds", 'track "%s" (%ss-%ss) holds static for %ds > 6s — add kenburns / camera / kinetic text' % (t.get("type"), st, en, en - st))
+        animated = bool(t.get("kenburns") or t.get("camera") or t.get("keyframes") or (t.get("kinetic") and t.get("kinetic") != "none") or (t.get("type") == "counter" and t.get("pop") is not False) or t.get("type") == "scene3d")
+        if en - st > 6 and not animated:
+            err("static-holds", 'track "%s" (%ss-%ss) holds static for %ds > 6s — add kenburns / camera / kinetic text / pop' % (t.get("type"), st, en, en - st))
     if vo and dur and dur >= 10 and not (job.get("captions") or []) and not (job.get("words") or []) and not ((job.get("speech") or {}).get("align")):
         err("captions-present", "VO without captions and speech.align is off — captions drive autoSfx + preview marks (skills §1)")
     for c in job.get("captions") or []:
@@ -389,7 +478,8 @@ def cmd_review():
     job = load_job_file(f)
     r = lint_job(job, True)
     s = r["stats"]
-    dur = float(job["duration"]) if isinstance(job.get("duration"), (int, float)) else None
+    dur = parse_duration(job.get("duration"))
+    dur = None if dur == -1 else dur
     score = 100 - len(r["errors"]) * 15 - min(20, len(r["warnings"]) * 5)
     if dur and s["cuts"]:
         mean = dur / s["cuts"]
