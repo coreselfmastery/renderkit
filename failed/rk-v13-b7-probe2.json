@@ -1,0 +1,44 @@
+{
+  "id": "rk-v13-b7-probe2",
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "text",
+        "text": "PROBE",
+        "start": 0,
+        "end": 2,
+        "style": {
+          "size": 4
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:dark",
+        "start": 0
+      }
+    ]
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-12T11:58:01.513Z",
+  "status": "failed",
+  "failedAt": "2026-12-12T11:58:01.518Z",
+  "runId": 48971380061,
+  "failure": "render produced no media (see run logs)"
+}
