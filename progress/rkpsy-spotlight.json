@@ -1,14 +1,11 @@
 {
   "id": "rkpsy-spotlight",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-12T10:02:30.931Z",
-  "framesDone": 1659,
-  "framesTotal": 1800,
-  "minutesRendered": 55.3,
-  "progressFraction": 0.922,
-  "etaSec": 84,
-  "seconds": 335,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T10:03:01.057Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 50,
+  "seconds": 365,
   "runId": "48960270499",
   "claimedAt": "2026-12-12T09:55:07.870Z"
 }
