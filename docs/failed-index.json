@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:13:59.034Z",
-  "count": 8,
+  "generatedAt": "2026-12-12T11:44:05.584Z",
+  "count": 9,
   "files": [
     {
       "name": "gw-r01-backed-by-nothing-03",
@@ -681,6 +681,16 @@
         "failedAt": "2026-12-11T14:26:39.117Z",
         "runId": 48790025290,
         "failure": "render produced no media (see run logs)"
+      }
+    },
+    {
+      "name": "rk-renderkit-60s-speedtest-chunk6",
+      "sha": "e7535fdb6b78b8f53fc76568858b172b91776d47",
+      "meta": {
+        "id": "rk-renderkit-60s-speedtest-chunk6",
+        "attempts": 2,
+        "runId": 48969681237,
+        "failedAt": "2026-12-12T11:43:47.590Z"
       }
     },
     {

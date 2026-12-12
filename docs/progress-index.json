@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:18:29.040Z",
-  "count": 197,
+  "generatedAt": "2026-12-12T11:44:04.552Z",
+  "count": 198,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -3000,6 +3000,20 @@
         "renderSec": 723,
         "realtimeX": 0.08,
         "phaseSec": 645.3
+      }
+    },
+    {
+      "name": "rk-renderkit-60s-speedtest-chunk6",
+      "sha": "d505b7f1def1560a7a33c1051ffae8e4e175a101",
+      "meta": {
+        "id": "rk-renderkit-60s-speedtest-chunk6",
+        "stage": "failed",
+        "percent": 100,
+        "updatedAt": "2026-12-12T11:43:33.853Z",
+        "note": "asset not found (tried 7 locations): audio/vo-0-10.25.wav",
+        "seconds": 1,
+        "runId": "48969681237",
+        "claimedAt": "2026-12-12T11:38:38.323Z"
       }
     },
     {
