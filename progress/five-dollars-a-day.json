@@ -1,13 +1,13 @@
 {
   "id": "five-dollars-a-day",
   "stage": "capture",
-  "percent": 20,
-  "updatedAt": "2026-12-12T03:16:26.235Z",
-  "framesDone": 116,
+  "percent": 30,
+  "updatedAt": "2026-12-12T03:17:27.594Z",
+  "framesDone": 373,
   "framesTotal": 1800,
-  "minutesRendered": 3.9,
-  "progressFraction": 0.064,
-  "etaSec": 263,
-  "seconds": 66,
+  "minutesRendered": 12.4,
+  "progressFraction": 0.207,
+  "etaSec": 297,
+  "seconds": 127,
   "runId": "48923691863"
 }
