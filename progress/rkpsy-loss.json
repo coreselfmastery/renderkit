@@ -1,8 +1,13 @@
 {
   "id": "rkpsy-loss",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:56:51.025Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48960276313",
-  "claimedAt": "2026-12-12T09:55:12.473Z",
-  "updatedAt": "2026-12-12T09:55:12.543Z"
+  "claimedAt": "2026-12-12T09:55:12.473Z"
 }
