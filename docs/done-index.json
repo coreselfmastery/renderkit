@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:33:36.169Z",
-  "count": 178,
+  "generatedAt": "2026-12-12T09:38:38.225Z",
+  "count": 179,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -59436,6 +59436,32 @@
         "duration": 60,
         "renderSec": 363,
         "realtimeX": 0.17
+      }
+    },
+    {
+      "name": "rk3d-wave",
+      "sha": "2aa1c679e559d4ef1ba690a007978d3c463d40e6",
+      "meta": {
+        "id": "rk3d-wave",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T09:38:06.882Z",
+        "runId": 48957624402,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-wave",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-wave/rk3d-wave-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 719,
+        "realtimeX": 0.08
       }
     }
   ]

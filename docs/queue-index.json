@@ -1,26 +1,12 @@
 {
-  "generatedAt": "2026-12-12T09:33:31.978Z",
-  "count": 2,
+  "generatedAt": "2026-12-12T09:38:36.708Z",
+  "count": 1,
   "files": [
     {
       "name": "rk3d-strata",
       "sha": "e220bfd5b1459eb8ecdce1ca1cd6fd28eb1350d7",
       "meta": {
         "id": "rk3d-strata",
-        "duration": 60,
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    },
-    {
-      "name": "rk3d-wave",
-      "sha": "3368a741e89899305f2e86096b6f9bf844e647d5",
-      "meta": {
-        "id": "rk3d-wave",
         "duration": 60,
         "output": {
           "aspect": "9:16",
