@@ -199,13 +199,22 @@ function pushWithRetry(tries = 5) {
   for (let i = 0; i < tries; i++) {
     try {
       execFileSync('git', ['push', '-q']);
-      return;
+      return true;
     } catch (e) {
-      if (i === tries - 1) throw e;
-      console.log('[slo] push race (attempt ' + (i + 1) + ') — pulling --rebase and retrying');
-      execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+      try {
+        execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+      } catch (re) {
+        // v13 (C13): rebase CONFLICT with the render bots — abort + reset,
+        // signal regenerate (idempotent) instead of dying mid-rebase
+        try { execFileSync('git', ['rebase', '--abort']); } catch (e2) {}
+        try { execFileSync('git', ['reset', '--hard', 'origin/main', '-q']); } catch (e2) {}
+        console.log('push race escalated to a rebase conflict — aborted; regenerating');
+        return false;
+      }
+      console.log('push race (attempt ' + (i + 1) + ') — pulled --rebase, retrying');
     }
   }
+  return false;
 }
 
 main().catch((e) => { console.error('[slo] fatal: ' + (e && e.message ? e.message : e)); process.exit(1); });

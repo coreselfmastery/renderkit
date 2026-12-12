@@ -94,17 +94,29 @@ function main() {
 
 /* v12.7: push with rebase-retry — bare `git push` lost the race with the
  * render bots' commits twice in one day (gallery index failed 2x). */
+/* v13 (C13): the retry loop now survives rebase CONFLICTS, not just fetch
+ * races. Live failure 2026-12-12T10:04Z: two index regenerations + render bots
+ * raced, `git pull --rebase` could not apply the index commit, and the job
+ * died mid-rebase. On conflict: abort, hard-reset to origin/main, signal the
+ * caller to REGENERATE from fresh state (idempotent scripts) and retry. */
 function pushWithRetry(tries = 5) {
   for (let i = 0; i < tries; i++) {
     try {
       execFileSync('git', ['push', '-q']);
-      return;
+      return true;
     } catch (e) {
-      if (i === tries - 1) throw e;
-      console.log('push race (attempt ' + (i + 1) + ') — pulling --rebase and retrying');
-      execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+      try {
+        execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+      } catch (re) {
+        try { execFileSync('git', ['rebase', '--abort']); } catch (e2) {}
+        try { execFileSync('git', ['reset', '--hard', 'origin/main', '-q']); } catch (e2) {}
+        console.log('push race escalated to a rebase conflict — aborted; regenerating from origin/main');
+        return false; // caller regenerates + retries (idempotent)
+      }
+      console.log('push race (attempt ' + (i + 1) + ') — pulled --rebase, retrying');
     }
   }
+  return false;
 }
 
 try { main(); } catch (e) { console.error(e && e.message ? e.message : e); process.exit(1); }
