@@ -1,11 +1,54 @@
 {
   "id": "rk3d-particles",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T09:31:13.947Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T09:32:09.313Z",
   "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
   "etaSec": 25,
   "seconds": 225,
   "runId": "48957619123",
-  "claimedAt": "2026-12-12T09:26:03.474Z"
+  "claimedAt": "2026-12-12T09:26:03.474Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-particles",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 333682796,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 4.7,
+      "sampledFrames": 1800,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.496466,
+      "audioClipped": 0,
+      "audioLufsI": -17.1,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 363,
+  "realtimeX": 0.17,
+  "phaseSec": 263.3
 }
