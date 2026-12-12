@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:13:53.850Z",
-  "count": 177,
+  "generatedAt": "2026-12-12T08:21:37.241Z",
+  "count": 178,
   "releases": [
     {
       "tag_name": "rk-rk-v127-tour-v2b",
@@ -143,6 +143,42 @@
           "name": "rk-e2e-v126-reel.mp4",
           "size": 11597497,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel/rk-e2e-v126-reel.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-cf-kaggle-e2e-4",
+      "name": "renderkit · v12.7 e2e #4 FINAL: GPU slots freed (the 2h orphan kernels canceled) — the defin",
+      "published_at": "2026-12-12T08:21:04Z",
+      "created_at": "2026-12-12T08:21:02Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-4",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 372454,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-cf-kaggle-e2e-4-poster.jpg",
+          "size": 12463,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4-poster.jpg"
+        },
+        {
+          "name": "rk-cf-kaggle-e2e-4.mp4",
+          "size": 11449060,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4.mp4"
+        },
+        {
+          "name": "viral-1.jpg",
+          "size": 409973,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-1.jpg"
+        },
+        {
+          "name": "viral-2.jpg",
+          "size": 362334,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-2.jpg"
         }
       ]
     },
