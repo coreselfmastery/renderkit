@@ -1,8 +1,13 @@
 {
   "id": "rk3d-particles",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:27:29.067Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48957619123",
-  "claimedAt": "2026-12-12T09:26:03.474Z",
-  "updatedAt": "2026-12-12T09:26:03.478Z"
+  "claimedAt": "2026-12-12T09:26:03.474Z"
 }
