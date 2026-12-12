@@ -1411,7 +1411,7 @@
           "description": "corner radius"
         },
         "kenburns": {
-          "description": "slow zoom/pan drift on images: true (subtle default) or {from:{zoom,x,y}, to:{zoom,x,y}}",
+          "description": "slow zoom/pan drift: true (subtle default), {from:{zoom,x,y}, to:{zoom,x,y}}, or the scalar legacy form {from:1.0, to:1.14} (treated as zoom \u2014 engine v9.0.1+ tolerates it, the schema now does too)",
           "anyOf": [
             {
               "type": "boolean"
@@ -1420,10 +1420,24 @@
               "type": "object",
               "properties": {
                 "from": {
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ]
                 },
                 "to": {
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ]
                 }
               }
             }
