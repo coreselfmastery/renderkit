@@ -1,11 +1,11 @@
 {
   "id": "rk-caption-test-pill-3",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T10:46:15.300Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 2,
-  "seconds": 14,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T10:46:16.505Z",
+  "note": "publishing public release",
+  "etaSec": 0,
+  "seconds": 15,
   "runId": "48964789210",
   "claimedAt": "2026-12-12T10:44:57.069Z"
 }
