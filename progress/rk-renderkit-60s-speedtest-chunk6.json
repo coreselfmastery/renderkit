@@ -1,12 +1,14 @@
 {
   "id": "rk-renderkit-60s-speedtest-chunk6",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T11:40:36.436Z",
-  "framesTotal": 1800,
-  "note": "chunked capture (1/6)",
-  "etaSec": 140,
-  "seconds": 25,
+  "percent": 32,
+  "updatedAt": "2026-12-12T11:41:01.589Z",
+  "framesDone": 71,
+  "framesTotal": 300,
+  "note": "chunk 1/6",
+  "progressFraction": 0.237,
+  "etaSec": 106,
+  "seconds": 50,
   "runId": "48969681237",
   "claimedAt": "2026-12-12T11:38:38.323Z"
 }
