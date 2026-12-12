@@ -1,0 +1,545 @@
+{
+  "id": "five-dollars-a-day",
+  "notes": "60s original: $5/day compounded. 25 shots, 2.4s mean, 3 depth planes, moneymoon look.",
+  "duration": 60,
+  "seed": 11,
+  "look": {
+    "palette": "moneymoon",
+    "type": "broadcast",
+    "motion": "punchy",
+    "texture": "cinema",
+    "rhythm": "reel",
+    "sound": "hype"
+  },
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "timeline": {
+    "background": "#04121a",
+    "fonts": [
+      {
+        "family": "Archivo Black",
+        "gfont": true
+      },
+      {
+        "family": "Inter",
+        "gfont": true
+      }
+    ],
+    "camera": {
+      "zoom": 1.04,
+      "drift": 0.02
+    },
+    "tracks": [
+      {
+        "type": "text",
+        "text": "$5",
+        "start": 0,
+        "end": 2.6,
+        "kinetic": "popWords",
+        "style": {
+          "size": 34,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "A DAY.",
+        "start": 0.8,
+        "end": 2.9,
+        "kinetic": "hormozi",
+        "style": {
+          "size": 13,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.58
+        },
+        "z": 1
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 1825,
+        "start": 2.9,
+        "end": 5.6,
+        "format": "smart",
+        "prefix": "$",
+        "pop": true,
+        "style": {
+          "size": 9.5,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.44
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "THAT'S A YEAR",
+        "start": 2.9,
+        "end": 5.6,
+        "kinetic": "focus",
+        "style": {
+          "size": 5.2,
+          "color": "#8b93a7",
+          "family": "Inter",
+          "y": 0.66,
+          "weight": 800
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "OR NOTHING.",
+        "start": 5.6,
+        "end": 8.2,
+        "kinetic": "shake",
+        "style": {
+          "size": 9,
+          "color": "#ff5757",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "IF IT SITS IN A DRAWER",
+        "start": 5.8,
+        "end": 8.2,
+        "kinetic": "focus",
+        "style": {
+          "size": 4.8,
+          "color": "#8b93a7",
+          "family": "Inter",
+          "y": 0.56,
+          "weight": 800
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "INVESTED AT 10%",
+        "start": 8.2,
+        "end": 10.8,
+        "kinetic": "popWords",
+        "style": {
+          "size": 8.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42,
+          "emphColor": "#22d3ee"
+        },
+        "z": 1,
+        "emphasis": [
+          "10%"
+        ]
+      },
+      {
+        "type": "counter",
+        "from": 0,
+        "to": 807732,
+        "start": 10.8,
+        "end": 16.6,
+        "format": "smart",
+        "prefix": "$",
+        "pop": true,
+        "style": {
+          "size": 9.5,
+          "color": "#22d3ee",
+          "family": "Archivo Black",
+          "y": 0.46
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "IN 40 YEARS",
+        "start": 10.8,
+        "end": 16.6,
+        "kinetic": "hormozi",
+        "style": {
+          "size": 5.4,
+          "color": "#ffffff",
+          "family": "Inter",
+          "y": 0.64,
+          "emphColor": "#ffd54a",
+          "weight": 800
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "480 MONTHS",
+        "start": 16.6,
+        "end": 19.2,
+        "kinetic": "bounce",
+        "style": {
+          "size": 9,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "ONE HABIT",
+        "start": 19.2,
+        "end": 21.8,
+        "kinetic": "popWords",
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42,
+          "emphColor": "#22d3ee"
+        },
+        "z": 1,
+        "emphasis": [
+          "HABIT"
+        ]
+      },
+      {
+        "type": "text",
+        "text": "THE HARD PART",
+        "start": 21.8,
+        "end": 24.4,
+        "kinetic": "focus",
+        "style": {
+          "size": 5.6,
+          "color": "#8b93a7",
+          "family": "Inter",
+          "y": 0.42,
+          "weight": 800
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "ISN'T THE MONEY",
+        "start": 24.4,
+        "end": 27,
+        "kinetic": "popWords",
+        "style": {
+          "size": 7.6,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "IT'S THE 40 YEARS",
+        "start": 27,
+        "end": 29.6,
+        "kinetic": "shake",
+        "style": {
+          "size": 8.4,
+          "color": "#ff5757",
+          "family": "Archivo Black",
+          "y": 0.42,
+          "emphColor": "#ffd54a"
+        },
+        "z": 1,
+        "emphasis": [
+          "40"
+        ]
+      },
+      {
+        "type": "text",
+        "text": "YOU'RE NOT BROKE",
+        "start": 29.6,
+        "end": 32.2,
+        "kinetic": "hormozi",
+        "style": {
+          "size": 7.6,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "YOU'RE IMPATIENT",
+        "start": 32.2,
+        "end": 34.8,
+        "kinetic": "popWords",
+        "style": {
+          "size": 7.6,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "PAY YOURSELF",
+        "start": 34.8,
+        "end": 37.4,
+        "kinetic": "bounce",
+        "style": {
+          "size": 9,
+          "color": "#22d3ee",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "FIRST",
+        "start": 37.4,
+        "end": 40,
+        "kinetic": "popWords",
+        "style": {
+          "size": 12,
+          "color": "#22d3ee",
+          "family": "Archivo Black",
+          "y": 0.42,
+          "emphColor": "#ffd54a"
+        },
+        "z": 1,
+        "emphasis": [
+          "FIRST"
+        ]
+      },
+      {
+        "type": "text",
+        "text": "$5",
+        "start": 40,
+        "end": 42.6,
+        "kinetic": "bounce",
+        "style": {
+          "size": 20,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "EVERY DAY",
+        "start": 42.6,
+        "end": 45.2,
+        "kinetic": "hormozi",
+        "style": {
+          "size": 9,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "FOR 40 YEARS",
+        "start": 45.2,
+        "end": 47.8,
+        "kinetic": "focus",
+        "style": {
+          "size": 5.6,
+          "color": "#8b93a7",
+          "family": "Inter",
+          "y": 0.42,
+          "weight": 800
+        },
+        "z": 0
+      },
+      {
+        "type": "text",
+        "text": "$807,732",
+        "start": 47.8,
+        "end": 50.4,
+        "kinetic": "popWords",
+        "style": {
+          "size": 9,
+          "color": "#22d3ee",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "THE MATH IS BORING",
+        "start": 50.4,
+        "end": 53,
+        "kinetic": "focus",
+        "style": {
+          "size": 6.5,
+          "color": "#ffffff",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "THE WAITING ISN'T",
+        "start": 53,
+        "end": 55.6,
+        "kinetic": "shake",
+        "style": {
+          "size": 7.6,
+          "color": "#ffd54a",
+          "family": "Archivo Black",
+          "y": 0.42
+        },
+        "z": 1
+      },
+      {
+        "type": "text",
+        "text": "PAY YOURSELF FIRST",
+        "start": 55.6,
+        "end": 59.6,
+        "kinetic": "bounce",
+        "style": {
+          "size": 8.6,
+          "color": "#22d3ee",
+          "family": "Archivo Black",
+          "y": 0.4,
+          "emphColor": "#ffd54a"
+        },
+        "z": 1,
+        "emphasis": [
+          "FIRST"
+        ]
+      },
+      {
+        "type": "sticker",
+        "preset": "subscribe",
+        "start": 54.6,
+        "end": 59.6,
+        "enter": {
+          "type": "popIn",
+          "dur": 0.4
+        },
+        "style": {
+          "x": 0.5,
+          "y": 0.62,
+          "w": 0.5
+        },
+        "z": 2
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:lofi",
+        "volume": 0.3
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 0.1,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:riser",
+        "at": 2.5,
+        "volume": 0.45
+      },
+      {
+        "type": "audio",
+        "src": "sfx:cash",
+        "at": 5.4,
+        "volume": 0.85
+      },
+      {
+        "type": "audio",
+        "src": "sfx:downer",
+        "at": 5.7,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 8.2,
+        "volume": 0.5
+      },
+      {
+        "type": "audio",
+        "src": "sfx:sparkle",
+        "at": 16.4,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:impact",
+        "at": 27,
+        "volume": 0.6
+      },
+      {
+        "type": "audio",
+        "src": "sfx:level-up",
+        "at": 34.8,
+        "volume": 0.8
+      },
+      {
+        "type": "audio",
+        "src": "sfx:sparkle",
+        "at": 47.8,
+        "volume": 0.7
+      },
+      {
+        "type": "audio",
+        "src": "sfx:whoosh",
+        "at": 55.4,
+        "volume": 0.55
+      }
+    ],
+    "transitions": [
+      {
+        "at": 2.85,
+        "type": "ink",
+        "dur": 0.4,
+        "color": "#04121a",
+        "accent": "#ffd54a"
+      },
+      {
+        "at": 8.15,
+        "type": "zoom",
+        "dur": 0.35,
+        "color": "#04121a"
+      },
+      {
+        "at": 16.55,
+        "type": "glitch",
+        "dur": 0.35
+      },
+      {
+        "at": 27,
+        "type": "flash",
+        "dur": 0.3
+      },
+      {
+        "at": 40,
+        "type": "ink",
+        "dur": 0.4,
+        "color": "#04121a",
+        "accent": "#22d3ee"
+      },
+      {
+        "at": 55.5,
+        "type": "zoom",
+        "dur": 0.4,
+        "color": "#04121a"
+      }
+    ],
+    "fx": {
+      "grain": 0.04,
+      "vignette": 0.5,
+      "letterbox": 0
+    }
+  }
+}
