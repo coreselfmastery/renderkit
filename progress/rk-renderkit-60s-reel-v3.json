@@ -1,14 +1,14 @@
 {
   "id": "rk-renderkit-60s-reel-v3",
   "stage": "capture",
-  "percent": 70,
-  "updatedAt": "2026-12-12T10:39:13.956Z",
-  "framesDone": 1402,
+  "percent": 80,
+  "updatedAt": "2026-12-12T10:41:25.659Z",
+  "framesDone": 1659,
   "framesTotal": 1800,
-  "minutesRendered": 46.7,
-  "progressFraction": 0.779,
-  "etaSec": 355,
-  "seconds": 829,
+  "minutesRendered": 55.3,
+  "progressFraction": 0.922,
+  "etaSec": 240,
+  "seconds": 960,
   "runId": "48962900771",
   "claimedAt": "2026-12-12T10:24:01.366Z"
 }
