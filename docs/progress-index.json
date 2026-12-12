@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:13:57.414Z",
-  "count": 178,
+  "generatedAt": "2026-12-12T08:21:40.760Z",
+  "count": 179,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2386,17 +2386,62 @@
     },
     {
       "name": "rk-cf-kaggle-e2e-4",
-      "sha": "9ee7076114b97a29f74a2977696b4ebe6476fb18",
+      "sha": "0f5ff6dabf0c12cbba2926c2ddb92893cb33ccae",
       "meta": {
         "id": "rk-cf-kaggle-e2e-4",
-        "stage": "farm",
-        "percent": 5,
-        "updatedAt": "2026-12-12T08:11:58.365Z",
-        "note": "Kaggle kernels: 1/3 done",
-        "etaSec": 15495,
-        "seconds": 816,
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T08:21:09.813Z",
+        "note": "publishing public release",
+        "etaSec": 42,
+        "seconds": 1360,
         "runId": "48949601546",
-        "claimedAt": "2026-12-12T07:56:44.540Z"
+        "claimedAt": "2026-12-12T07:56:44.540Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-2.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-4",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 16,
+            "expectedSeconds": 16,
+            "durationDrift": 0,
+            "sizeBytes": 11449060,
+            "codec": "h264",
+            "width": 1920,
+            "height": 1080,
+            "decodeErrors": 0,
+            "videoFrames": 480,
+            "expectedFrames": 480,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 16,
+            "audioDuration": 16,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 1.3,
+            "frozenPct": 0,
+            "maxStaticRunSec": 0,
+            "sceneStaticPct": 0,
+            "maxSceneStaticRunSec": 0,
+            "blackPct": 1,
+            "sampledFrames": 480,
+            "distinctiveness": 0.969,
+            "audioPeakDb": -1.511196,
+            "audioClipped": 0,
+            "audioLufsI": -15,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 1462,
+        "realtimeX": 0.01,
+        "phaseSec": 1360.9
       }
     },
     {
@@ -4015,6 +4060,20 @@
         "renderSec": 1158,
         "realtimeX": 0.05,
         "phaseSec": 1067.3
+      }
+    },
+    {
+      "name": "rk-v128-speed-live",
+      "sha": "ffc147b74546e6437ed26693ddb9b89c0b9c2ed5",
+      "meta": {
+        "id": "rk-v128-speed-live",
+        "stage": "farm",
+        "percent": 5,
+        "updatedAt": "2026-12-12T08:20:16.367Z",
+        "note": "Kaggle farm armed: API token (hidden)",
+        "seconds": 2,
+        "runId": "48951521038",
+        "claimedAt": "2026-12-12T08:18:48.566Z"
       }
     },
     {

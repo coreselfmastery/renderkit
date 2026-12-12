@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:13:58.625Z",
-  "count": 172,
+  "generatedAt": "2026-12-12T08:21:41.894Z",
+  "count": 173,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56620,6 +56620,36 @@
         ],
         "duration": 16,
         "renderSec": 2627,
+        "realtimeX": 0.01
+      }
+    },
+    {
+      "name": "rk-cf-kaggle-e2e-4",
+      "sha": "165f320d063d51da1d70775f25f2873343c128ce",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-4",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T08:21:07.002Z",
+        "runId": 48949601546,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-4",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/rk-cf-kaggle-e2e-4-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-4/viral-2.jpg"
+        ],
+        "duration": 16,
+        "renderSec": 1462,
         "realtimeX": 0.01
       }
     },
