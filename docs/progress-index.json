@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:44:04.552Z",
-  "count": 198,
+  "generatedAt": "2026-12-12T11:57:39.124Z",
+  "count": 199,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -4566,6 +4566,18 @@
         "renderSec": 1070,
         "realtimeX": 0.01,
         "phaseSec": 981.2
+      }
+    },
+    {
+      "name": "rk-v13-b7-probe2",
+      "sha": "33373270a14a35c3a33a609082ddc4dc8f88645a",
+      "meta": {
+        "id": "rk-v13-b7-probe2",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48971380061",
+        "claimedAt": "2026-12-12T11:57:30.033Z",
+        "updatedAt": "2026-12-12T11:57:30.039Z"
       }
     },
     {
