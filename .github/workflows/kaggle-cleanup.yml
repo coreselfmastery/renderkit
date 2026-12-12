@@ -1,0 +1,30 @@
+name: Kaggle GPU cleanup
+# Frees stuck Kaggle GPU sessions (the 2-slot account cap) by pushing no-op
+# CPU versions of the orphaned kernels. Manual trigger only — never part of
+# the render path (the engine cancels its own sessions on failure since v12.7).
+
+on:
+  workflow_dispatch:
+    inputs:
+      refs:
+        description: 'Kernel refs to free (owner/slug CSV). Empty = the known e2e-1 orphans.'
+        required: false
+        default: ''
+
+concurrency:
+  group: rk-kaggle-cleanup
+  cancel-in-progress: true
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Free stuck GPU sessions
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: node farm/kaggle-cleanup.js "${{ github.event.inputs.refs }}"

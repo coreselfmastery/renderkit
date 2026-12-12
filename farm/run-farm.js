@@ -15,7 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { farmAvailable, ensureKaggle, kaggleConfig, resolveUsername, buildSlug, kernelStatus, pushKernel, pullOutput, kernelUrl } = require('./kaggle');
+const { farmAvailable, ensureKaggle, kaggleConfig, resolveUsername, buildSlug, kernelStatus, pushKernel, pullOutput, kernelUrl, cancelKernel } = require('./kaggle');
 const { buildKernel } = require('./notebooks');
 const { DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
 
@@ -495,6 +495,10 @@ async function runKernel(k, log) {
           st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'notfound' }));
           if (st.status !== 'notfound') continue;
         }
+        // v12.7: the push SUCCEEDED (a session may still be allocated on Kaggle)
+        // — cancel it so the account's 2 GPU slots don't leak for hours (the
+        // e2e-1 failure mode: sessions allocated, poll failed, nobody freed).
+        try { if (k.token) await cancelKernel({ token: k.token }, k.ref); } catch (e) {}
         return { ok: false, error: 'kernel vanished after push (' + nfProbes + ' probes)', ref };
       }
       const push1 = await pushWithSessionRetry(k.dir, ref, Math.min(deadline - Date.now(), 20 * 60000), log, k.token);
@@ -504,6 +508,8 @@ async function runKernel(k, log) {
     await sleep(POLL_INTERVAL_MS);
     st = await kernelStatus(ref, kOpts).catch(() => ({ status: 'running' }));
   }
+  // v12.7: deadline hit — the kernel may STILL hold a GPU session; cancel it
+  try { if (k.token) await cancelKernel({ token: k.token }, ref); } catch (e) {}
   return { ok: false, error: 'timeout after ' + Math.round(k.timeoutMs / 60000) + ' min', ref };
 }
 

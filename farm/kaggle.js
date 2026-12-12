@@ -505,8 +505,39 @@ function kernelUrl(ref) {
   return 'https://www.kaggle.com/code/' + ref;
 }
 
+/** v12.7: cancel a kernel's running/queued GPU session. Kaggle has NO public
+ * cancel API (kaggle-cli#1169), but pushing a NEW VERSION of the same kernel
+ * slug with a no-op CPU notebook ends the previous version's session — the
+ * GPU slot frees seconds later. Used (a) by the engine when a kernel fails
+ * terminally after a successful push (the e2e-1 leak: sessions allocated,
+ * poll failed on a garbage ref, nobody freed them — 2 GPU slots stuck for
+ * hours) and (b) by scripts/kaggle-cleanup via workflow_dispatch. */
+async function cancelKernel(creds, ref) {
+  const noop = JSON.stringify({
+    cells: [{ cell_type: 'code', source: ['pass'], outputs: [], execution_count: null, metadata: {} }],
+    metadata: {}, nbformat: 4, nbformat_minor: 5
+  });
+  const parts = String(ref).split('/');
+  const body = {
+    slug: ref,
+    newTitle: parts[1],
+    text: noop,
+    language: 'python',
+    kernelType: 'notebook',
+    isPrivate: true,
+    enableGpu: false,           // the point: a CPU session replaces the GPU one
+    enableTpu: false,
+    enableInternet: false,
+    datasetDataSources: [], competitionDataSources: [], kernelDataSources: [], modelDataSources: [],
+    categoryIds: [],
+    sessionTimeoutSeconds: 600
+  };
+  const r = await restCall('kernels.KernelsApiService', 'SaveKernel', body, creds, 60000);
+  return { ok: !!(r.ok && !r.json.error), status: r.status, error: r.json.error ? String(r.json.error).slice(0, 200) : null };
+}
+
 module.exports = {
   kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, kaggleCmd, resolveUsername,
-  restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall, normalizeRef,
+  restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall, normalizeRef, cancelKernel,
   buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };
