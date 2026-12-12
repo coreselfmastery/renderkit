@@ -90,10 +90,10 @@ milestone; results publish as GitHub Releases (rk-<id> tags).
   "aspect": "9:16",                      // 9:16 1:1 16:9 4:5
   "fps": 30,
   "timeline": {
+    "background": "linear-gradient(135deg,#0b0e14,#111a2c)",   // any CSS color/gradient
     "tracks": [
-      { "type": "bg", "src": "linear-gradient(135deg,#0b0e14,#111a2c)" },
       { "type": "text", "text": "$1,000 at 8% = $10,062 in 30y", "start": 0, "end": 6,
-        "style": {"fontSize": 64, "bold": true, "color": "#22d3a7"} },
+        "style": {"size": 6.4, "weight": 900, "color": "#22d3a7"} },
       { "type": "vo", "src": "kokoro:en-us_001", "script": "Compound interest..." }
     ]
   },
