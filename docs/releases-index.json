@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:18:26.063Z",
-  "count": 197,
+  "generatedAt": "2026-12-12T11:57:35.252Z",
+  "count": 198,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -235,6 +235,16 @@
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4"
         }
       ]
+    },
+    {
+      "tag_name": "rk-rk-v13-b7-probe2",
+      "name": "renderkit · rk-v13-b7-probe2",
+      "published_at": "2026-12-12T11:57:18Z",
+      "created_at": "2026-12-12T11:57:07Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v13-b7-probe2",
+      "draft": false,
+      "prerelease": false,
+      "assets": []
     },
     {
       "tag_name": "rk-rk-v128-speed-live",
