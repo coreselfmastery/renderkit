@@ -1,14 +1,11 @@
 {
   "id": "rk-v127-tour-v2",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-12T06:49:37.519Z",
-  "framesDone": 1659,
-  "framesTotal": 1800,
-  "minutesRendered": 55.3,
-  "progressFraction": 0.922,
-  "etaSec": 64,
-  "seconds": 254,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T06:52:03.314Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 55,
+  "seconds": 400,
   "runId": "48943100193",
   "claimedAt": "2026-12-12T06:43:55.721Z"
 }
