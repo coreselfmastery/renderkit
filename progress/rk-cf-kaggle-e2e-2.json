@@ -1,14 +1,11 @@
 {
   "id": "rk-cf-kaggle-e2e-2",
-  "stage": "capture",
-  "percent": 71,
-  "updatedAt": "2026-12-12T06:56:06.419Z",
-  "framesDone": 383,
-  "framesTotal": 480,
-  "minutesRendered": 12.8,
-  "progressFraction": 0.798,
-  "etaSec": 1025,
-  "seconds": 2509,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T06:56:18.585Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 344,
+  "seconds": 2522,
   "runId": "48940334462",
   "claimedAt": "2026-12-12T06:12:54.593Z"
 }
