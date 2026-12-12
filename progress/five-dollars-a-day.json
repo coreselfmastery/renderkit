@@ -1,9 +1,11 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "media",
-  "percent": 12,
-  "updatedAt": "2026-12-12T03:15:24.144Z",
-  "note": "timeline compiled",
-  "seconds": 4,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T03:15:25.940Z",
+  "framesTotal": 1800,
+  "note": "Chromium frame capture",
+  "etaSec": 31,
+  "seconds": 5,
   "runId": "48923691863"
 }
