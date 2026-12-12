@@ -1,10 +1,10 @@
 {
   "id": "rk-renderkit-60s-speedtest-chunk6",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T11:43:32.565Z",
-  "note": "stitching 6 chunks + audio mastering",
-  "seconds": 0,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-12T11:43:33.853Z",
+  "note": "asset not found (tried 7 locations): audio/vo-0-10.25.wav",
+  "seconds": 1,
   "runId": "48969681237",
   "claimedAt": "2026-12-12T11:38:38.323Z"
 }
