@@ -1,0 +1,39 @@
+{
+  "id": "rk-v13-b7-probe4",
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "text",
+        "text": "V13 LIVE",
+        "start": 0.2,
+        "end": 6,
+        "kinetic": "popWords",
+        "style": {
+          "size": 6
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:dark",
+        "start": 0
+      }
+    ]
+  }
+}
