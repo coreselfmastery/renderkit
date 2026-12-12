@@ -1,11 +1,11 @@
 {
   "id": "rk-v127-tour",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-12T06:22:59.129Z",
-  "note": "v9 Speech AI (WhisperX + faster-whisper + Silero VAD)",
-  "etaSec": 681,
-  "seconds": 28,
+  "stage": "media",
+  "percent": 6,
+  "updatedAt": "2026-12-12T06:23:19.420Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "etaSec": 762,
+  "seconds": 49,
   "runId": "48941057864",
   "claimedAt": "2026-12-12T06:21:05.823Z"
 }
