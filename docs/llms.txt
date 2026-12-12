@@ -93,11 +93,11 @@ milestone; results publish as GitHub Releases (rk-<id> tags).
     "background": "linear-gradient(135deg,#0b0e14,#111a2c)",   // any CSS color/gradient
     "tracks": [
       { "type": "text", "text": "$1,000 at 8% = $10,062 in 30y", "start": 0, "end": 6,
-        "style": {"size": 6.4, "weight": 900, "color": "#22d3a7"} },
-      { "type": "vo", "src": "kokoro:en-us_001", "script": "Compound interest..." }
+        "style": {"size": 6.4, "weight": 900, "color": "#22d3a7"} }
     ]
   },
-  "audio": { "bgm": [{"src": "bgm:dark", "volume": 0.28, "loop": true}],
+  "audio": { "vo": [{"src": "kokoro:af_heart:Compound interest turns time into money.", "start": 0.4}],
+             "bgm": [{"src": "bgm:dark", "volume": 0.28, "loop": true}],
              "sfx": [{"src": "sfx:riser", "at": 5.5}] },
   "captionsStyle": { "position": "bottom", "karaoke": true },
   "seed": 7
