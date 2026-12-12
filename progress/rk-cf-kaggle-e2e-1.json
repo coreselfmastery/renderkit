@@ -1,11 +1,11 @@
 {
   "id": "rk-cf-kaggle-e2e-1",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T06:05:33.102Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "etaSec": 3420,
-  "seconds": 218,
+  "percent": 12,
+  "updatedAt": "2026-12-12T06:05:38.448Z",
+  "note": "timeline compiled",
+  "etaSec": 1640,
+  "seconds": 224,
   "runId": "48939233551",
   "claimedAt": "2026-12-12T06:00:51.150Z"
 }
