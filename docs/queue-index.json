@@ -1,17 +1,16 @@
 {
-  "generatedAt": "2026-12-12T12:14:28.656Z",
+  "generatedAt": "2026-12-12T12:15:48.717Z",
   "count": 1,
   "files": [
     {
-      "name": "rk-genprobe-2",
-      "sha": "5b4ee23edc21865a9b383936bda2c9c043356641",
+      "name": "rk-genprobe-3",
+      "sha": "81dd5a4cd494cd8a0b42292f2f5c60888c2c115e",
       "meta": {
-        "id": "rk-genprobe-2",
+        "id": "rk-genprobe-3",
         "duration": 5,
-        "attempts": 1,
         "output": {
           "aspect": "16:9",
-          "resolution": "720p",
+          "resolution": "1080p",
           "fps": 24,
           "format": "mp4"
         }
