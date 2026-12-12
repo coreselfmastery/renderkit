@@ -117,11 +117,18 @@ jobs:
           key: rk-assets-${{ runner.os }}-v5
           restore-keys: rk-assets-
 
-      - name: Arm the warm lane
+      - name: Arm the warm lane (deps + browser + media tools)
         run: |
           cd engine && npm ci --no-audit --no-fund --silent
-          npx playwright install chromium 2>/dev/null | tail -1 || npx playwright install chromium
+          npx playwright install chromium --with-deps 2>/dev/null | tail -2 || npx playwright install chromium --with-deps
+          # ubuntu-24.04 runner images do NOT ship ffmpeg/imagemagick (the
+          # container lane has them baked). Install once, then verify — a
+          # missing ffmpeg produced 'no media' on the first short-lane job.
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick >/dev/null 2>&1
+          fi
           ffmpeg -version | head -1
+          command -v convert >/dev/null 2>&1 && echo "imagemagick: $(convert --version | head -1)" || echo "imagemagick: missing (edit.im pipelines degraded)"
 
       - name: Render job (warm lane)
         env:
