@@ -1,8 +1,13 @@
 {
   "id": "rk3d-orbit",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:27:46.286Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48957608529",
-  "claimedAt": "2026-12-12T09:25:55.014Z",
-  "updatedAt": "2026-12-12T09:25:55.020Z"
+  "claimedAt": "2026-12-12T09:25:55.014Z"
 }
