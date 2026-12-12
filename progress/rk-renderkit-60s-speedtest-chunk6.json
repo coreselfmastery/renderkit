@@ -1,11 +1,12 @@
 {
   "id": "rk-renderkit-60s-speedtest-chunk6",
-  "stage": "speech",
-  "percent": 4,
-  "updatedAt": "2026-12-12T11:40:17.897Z",
-  "note": "v12 slice-aware speech (window 0–10s of 60s)",
-  "etaSec": 146,
-  "seconds": 6,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T11:40:36.436Z",
+  "framesTotal": 1800,
+  "note": "chunked capture (1/6)",
+  "etaSec": 140,
+  "seconds": 25,
   "runId": "48969681237",
   "claimedAt": "2026-12-12T11:38:38.323Z"
 }
