@@ -1,0 +1,56 @@
+{
+  "id": "rk3d-orbit",
+  "duration": 60,
+  "seed": 1000,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#04050a",
+  "html": "<!doctype html><html><head><meta charset=\"utf-8\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;800&display=swap\">\n<style>\nhtml,body{margin:0;height:100%;overflow:hidden;background:#04050a}\n#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:10}\n#line{font-family:\"Archivo Black\",Impact,\"Arial Black\",sans-serif;font-weight:400;color:#fff;text-align:center;\n font-size:104px;line-height:.92;letter-spacing:-.025em;padding:0 7%;opacity:0;\n text-shadow:0 8px 34px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.95)}\n#sub{position:fixed;left:0;right:0;bottom:13%;text-align:center;font-family:Inter,Helvetica,Arial,sans-serif;\n font-weight:600;font-size:27px;letter-spacing:.30em;color:#b9bfcc;text-transform:uppercase;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.95)}\n#vig{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}\n#bar{position:fixed;left:0;right:0;top:0;height:64px;background:#000;z-index:6}\n#barb{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;z-index:6}</style></head><body>\n<div id=\"vig\"></div><div id=\"bar\"></div><div id=\"barb\"></div>\n<div id=\"wrap\"><div id=\"line\"></div></div><div id=\"sub\"></div>\n<script src=\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js\"></script>\n<script>\n\nvar W=1080,H=1920;\nvar scene=new THREE.Scene();\nvar cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);\nvar rnd=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});\nrnd.setSize(W,H); rnd.setPixelRatio(1);\ndocument.body.appendChild(rnd.domElement);\nvar beats=[{\"t\":0,\"d\":3.4,\"k\":\"60 SECONDS\",\"sub\":\"one take · no cuts\"},{\"t\":3.5,\"d\":4.4,\"k\":\"THREE RINGS\",\"sub\":\"none of them stop\"},{\"t\":8,\"d\":5.9,\"k\":\"BUILT IN A BROWSER\",\"sub\":\"rendered in a runner\"},{\"t\":14,\"d\":7.8,\"k\":\"NO CAMERA\",\"sub\":\"no crew · no set\"},{\"t\":22,\"d\":9.8,\"k\":\"JUST MATH\",\"sub\":\"and time\"},{\"t\":32,\"d\":11.6,\"k\":\"THE MACHINE\",\"sub\":\"never blinks\"},{\"t\":44,\"d\":7.8,\"k\":\"30 FRAMES\",\"sub\":\"per second · forever\"},{\"t\":52,\"d\":7.9,\"k\":\"RENDERKIT\",\"sub\":\"make it yours\"}];\nvar el=document.getElementById('line'), sub=document.getElementById('sub');\nfunction ease(p){return p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2}\nfunction show(b,t){\n  if(!b){el.style.opacity=0;sub.style.opacity=0;return}\n  var p=(t-b.t)/b.d, a=Math.min(1,p/0.18), o=Math.min(1,(1-p)/0.18);\n  var op=Math.max(0,Math.min(a,o));\n  el.textContent=b.k; el.style.opacity=op;\n  el.style.transform='translateY('+((1-ease(Math.min(1,p/0.18)))*34)+'px) scale('+(0.965+0.035*ease(Math.min(1,p/0.18)))+')';\n  sub.textContent=b.sub||''; sub.style.opacity=op*0.9;\n}\nfunction TT(){\n  try{ if(window.renderkit&&typeof window.renderkit.time==='function') return window.renderkit.time(); }catch(e){}\n  if(window.__RK__&&typeof window.__RK__.time==='number') return window.__RK__.time;\n  if(window.renderkit&&typeof window.renderkit.time==='number') return window.renderkit.time;\n  return 0;\n}\nfunction beatAt(t){for(var i=0;i<beats.length;i++){if(t>=beats[i].t&&t<beats[i].t+beats[i].d)return beats[i]}return null}\nfunction loop(){\n  var t=TT();\n  STEP(t);\n  show(beatAt(t),t);\n  rnd.render(scene,cam);\n  requestAnimationFrame(loop);\n}\nwindow.__rkStart=loop;\n</script>\n<script>\nscene.fog=new THREE.Fog(0x04050a,9,34);\ncam.position.set(0,0,9);\nscene.add(new THREE.AmbientLight(0xffffff,0.55));\nvar key=new THREE.PointLight(0xffd54a,2.4,60); key.position.set(6,8,10); scene.add(key);\nvar rim=new THREE.PointLight(0x2de1c2,1.6,60); rim.position.set(-8,-6,4); scene.add(rim);\nvar G=0xd4af37, G2=0xf3e3a3, OBS=0x0a0c12;\nvar core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),\n  new THREE.MeshStandardMaterial({color:G,metalness:.85,roughness:.28,emissive:0x6b4f08,emissiveIntensity:1.25}));\nscene.add(core);\nvar wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.58,1),\n  new THREE.MeshBasicMaterial({color:G2,wireframe:true,transparent:true,opacity:.30}));\nscene.add(wire);\nvar rings=[];\n[[2.9,.055,0x22d3a7],[3.55,.04,0x7c5cff],[4.2,.028,0xd4af37]].forEach(function(r,i){\n  var m=new THREE.Mesh(new THREE.TorusGeometry(r[0],r[1],10,180),\n    new THREE.MeshBasicMaterial({color:r[2],transparent:true,opacity:.85}));\n  m.rotation.x=Math.PI/2.2+i*0.7; m.rotation.y=i*0.5; scene.add(m); rings.push(m);\n});\nvar pts=[]; for(var i=0;i<1400;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=14+Math.random()*16;\n pts.push(rr*Math.sin(ph)*Math.cos(th),rr*Math.sin(ph)*Math.sin(th),rr*Math.cos(ph));}\nvar pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));\nscene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x8a8f9c,size:.045,transparent:true,opacity:.55})));\nfunction STEP(t){\n  core.rotation.y=t*0.22; core.rotation.x=t*0.11;\n  wire.rotation.y=-t*0.16; wire.rotation.z=t*0.09;\n  rings[0].rotation.z=t*0.55; rings[1].rotation.z=-t*0.38; rings[2].rotation.z=t*0.24;\n  var pulse=1+0.045*Math.sin(t*2.1);\n  core.scale.setScalar(pulse); wire.scale.setScalar(pulse*1.02);\n  cam.position.x=Math.sin(t*0.14)*1.6; cam.position.y=Math.cos(t*0.11)*0.9;\n  cam.position.z=8.6+Math.sin(t*0.07)*1.1; cam.lookAt(0,0,0);\n}\n\nwindow.__rkStart&&window.__rkStart();\n</script></body></html>",
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true
+      }
+    ],
+    "sfx": [
+      {
+        "src": "sfx:whoosh",
+        "at": 0.4,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:impact",
+        "at": 3.5,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:riser",
+        "at": 13.6,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:boom",
+        "at": 32,
+        "volume": 0.42
+      },
+      {
+        "src": "sfx:sparkle",
+        "at": 52,
+        "volume": 0.42
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  }
+}
