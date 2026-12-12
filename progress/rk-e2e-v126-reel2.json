@@ -1,11 +1,54 @@
 {
   "id": "rk-e2e-v126-reel2",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T04:48:09.965Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T04:48:16.821Z",
   "note": "publishing stitched release",
   "etaSec": 1,
   "seconds": 26,
   "runId": "48931826591",
-  "claimedAt": "2026-12-12T04:38:38.502Z"
+  "claimedAt": "2026-12-12T04:38:38.502Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel2/rk-e2e-v126-reel2.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel2/rk-e2e-v126-reel2.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel2/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-e2e-v126-reel2/rk-e2e-v126-reel2-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-e2e-v126-reel2",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 180,
+      "expectedSeconds": 180,
+      "durationDrift": 0,
+      "sizeBytes": 11603210,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 5400,
+      "expectedFrames": 5400,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 180,
+      "audioDuration": 180,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 79.8,
+      "frozenPct": 73.6,
+      "maxStaticRunSec": 8.47,
+      "sceneStaticPct": 51.9,
+      "maxSceneStaticRunSec": 8.47,
+      "blackPct": 2.1,
+      "sampledFrames": 5400,
+      "distinctiveness": 0.197,
+      "audioPeakDb": -1.328614,
+      "audioClipped": 0,
+      "audioLufsI": -15.6,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 576,
+  "realtimeX": 0.31,
+  "phaseSec": 28.1
 }
