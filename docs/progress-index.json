@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:04:19.194Z",
-  "count": 190,
+  "generatedAt": "2026-12-12T10:04:55.013Z",
+  "count": 191,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2685,6 +2685,18 @@
         "renderSec": 854,
         "realtimeX": 0.07,
         "phaseSec": 755.7
+      }
+    },
+    {
+      "name": "rk-renderkit-60s-reel-v2",
+      "sha": "cda425489947a48e38e95806aaa38a0b37cc8a7e",
+      "meta": {
+        "id": "rk-renderkit-60s-reel-v2",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48961134080",
+        "claimedAt": "2026-12-12T10:04:41.378Z",
+        "updatedAt": "2026-12-12T10:04:41.382Z"
       }
     },
     {
