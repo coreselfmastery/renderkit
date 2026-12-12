@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:06:28.430Z",
+  "generatedAt": "2026-12-12T03:30:10.852Z",
   "count": 168,
   "releases": [
     {
@@ -10,7 +10,23 @@
       "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-five-dollars-a-day",
       "draft": false,
       "prerelease": false,
-      "assets": []
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 147153,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/contact-sheet.jpg"
+        },
+        {
+          "name": "five-dollars-a-day-poster.jpg",
+          "size": 22574,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/five-dollars-a-day-poster.jpg"
+        },
+        {
+          "name": "five-dollars-a-day.mp4",
+          "size": 41760366,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/five-dollars-a-day.mp4"
+        }
+      ]
     },
     {
       "tag_name": "rk-rk-v9r-30-exception",
