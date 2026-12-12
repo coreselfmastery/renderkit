@@ -1,0 +1,33 @@
+{
+  "id": "rk-e2e-v126-reel",
+  "generatedAt": "2026-12-12T04:29:50.591Z",
+  "durationSeconds": 180,
+  "aspect": "9:16",
+  "viewport": {
+    "w": 1080,
+    "h": 1920
+  },
+  "times": [
+    3,
+    90,
+    170
+  ],
+  "frames": [
+    {
+      "t": 3,
+      "file": "f-3s.jpg",
+      "bytes": 45725
+    },
+    {
+      "t": 90,
+      "file": "f-90s.jpg",
+      "bytes": 13001
+    },
+    {
+      "t": 170,
+      "file": "f-170s.jpg",
+      "bytes": 64936
+    }
+  ],
+  "errors": []
+}
