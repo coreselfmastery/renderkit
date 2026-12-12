@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T06:07:32.146Z",
-  "count": 168,
+  "generatedAt": "2026-12-12T08:13:58.625Z",
+  "count": 172,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56564,6 +56564,66 @@
       }
     },
     {
+      "name": "rk-cf-kaggle-e2e-2",
+      "sha": "aa4514ac8723e8a60be54fd37af6d6132d846e8d",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-2",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T06:56:50.223Z",
+        "runId": 48940334462,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-2",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/rk-cf-kaggle-e2e-2.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/rk-cf-kaggle-e2e-2-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/rk-cf-kaggle-e2e-2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/rk-cf-kaggle-e2e-2-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-2/viral-2.jpg"
+        ],
+        "duration": 16,
+        "renderSec": 2636,
+        "realtimeX": 0.01
+      }
+    },
+    {
+      "name": "rk-cf-kaggle-e2e-3",
+      "sha": "49399dd7a20ef9e7e48e241a1bc53e2a0fb8f105",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-3",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T07:49:20.876Z",
+        "runId": 48945059120,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-cf-kaggle-e2e-3",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/rk-cf-kaggle-e2e-3.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/rk-cf-kaggle-e2e-3-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/rk-cf-kaggle-e2e-3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/rk-cf-kaggle-e2e-3-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-cf-kaggle-e2e-3/viral-2.jpg"
+        ],
+        "duration": 16,
+        "renderSec": 2627,
+        "realtimeX": 0.01
+      }
+    },
+    {
       "name": "rk-e2e-v126-reel",
       "sha": "4ae0039cb6825c504238c37b7546ddcd81471bb0",
       "meta": {
@@ -57403,6 +57463,70 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/contact-sheet.jpg",
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v124-smoke-chunked/rk-v124-smoke-chunked-poster.jpg"
         ]
+      }
+    },
+    {
+      "name": "rk-v127-tour-v2b",
+      "sha": "0528acdf4324d8e89452f66005693de776949617",
+      "meta": {
+        "id": "rk-v127-tour-v2b",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T07:27:56.668Z",
+        "runId": 48945236625,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v127-tour-v2b",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-16x9.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-9x16.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-16x9.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-9x16.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/rk-v127-tour-v2b-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour-v2b/viral-2.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 1220,
+        "realtimeX": 0.05
+      }
+    },
+    {
+      "name": "rk-v127-tour",
+      "sha": "36b130a4be74b419e72f9ecbd6fabf5aa81be120",
+      "meta": {
+        "id": "rk-v127-tour",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T06:40:23.823Z",
+        "runId": 48941057864,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v127-tour",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-16x9.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-9x16.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-poster.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-2.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-16x9.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-9x16.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/rk-v127-tour-poster.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-2.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 1158,
+        "realtimeX": 0.05
       }
     },
     {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T04:23:01.653Z",
-  "count": 7,
+  "generatedAt": "2026-12-12T08:13:59.034Z",
+  "count": 8,
   "files": [
     {
       "name": "gw-r01-backed-by-nothing-03",
@@ -691,6 +691,16 @@
         "attempts": 2,
         "runId": 48930213199,
         "failedAt": "2026-12-12T04:22:33.676Z"
+      }
+    },
+    {
+      "name": "rk-v127-tour-v2",
+      "sha": "fbc1d6a77a92e0a0b9d88cb7eef352b3451477a7",
+      "meta": {
+        "id": "rk-v127-tour-v2",
+        "attempts": 2,
+        "runId": 48943887051,
+        "failedAt": "2026-12-12T07:03:38.612Z"
       }
     }
   ]

@@ -1,5 +1,21 @@
 {
-  "generatedAt": "2026-12-12T04:35:46.442Z",
-  "count": 0,
-  "files": []
+  "generatedAt": "2026-12-12T08:13:55.859Z",
+  "count": 1,
+  "files": [
+    {
+      "name": "rk-cf-kaggle-e2e-4",
+      "sha": "99193d0042aa2d871559467d679ae60c7bff7225",
+      "meta": {
+        "id": "rk-cf-kaggle-e2e-4",
+        "createdAt": "2026-12-11T00:00:00.000Z",
+        "duration": 16,
+        "output": {
+          "aspect": "16:9",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    }
+  ]
 }
