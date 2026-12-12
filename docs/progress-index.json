@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:38:37.643Z",
+  "generatedAt": "2026-12-12T09:40:24.675Z",
   "count": 185,
   "files": [
     {
@@ -6742,20 +6742,60 @@
     },
     {
       "name": "rk3d-strata",
-      "sha": "5d070903f8e05e6cef75979b3ba16da6708c461e",
+      "sha": "ff4d0f0873a6940c91713520fc31eb10e6b68dfe",
       "meta": {
         "id": "rk3d-strata",
-        "stage": "capture",
-        "percent": 80,
-        "updatedAt": "2026-12-12T09:38:20.057Z",
-        "framesDone": 1659,
-        "framesTotal": 1800,
-        "minutesRendered": 55.3,
-        "progressFraction": 0.922,
-        "etaSec": 167,
-        "seconds": 669,
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T09:39:41.796Z",
+        "note": "publishing public release",
+        "etaSec": 23,
+        "seconds": 743,
         "runId": "48957619123",
-        "claimedAt": "2026-12-12T09:26:05.168Z"
+        "claimedAt": "2026-12-12T09:26:05.168Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-strata",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 60,
+            "expectedSeconds": 60,
+            "durationDrift": 0,
+            "sizeBytes": 78800205,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1800,
+            "expectedFrames": 1800,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 60,
+            "audioDuration": 60,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 6.4,
+            "frozenPct": 0,
+            "maxStaticRunSec": 0,
+            "sceneStaticPct": 0,
+            "maxSceneStaticRunSec": 0,
+            "blackPct": 0,
+            "sampledFrames": 1800,
+            "distinctiveness": 0.475,
+            "audioPeakDb": -1.393053,
+            "audioClipped": 0,
+            "audioLufsI": -15.4,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 814,
+        "realtimeX": 0.07,
+        "phaseSec": 743.9
       }
     },
     {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:38:38.225Z",
-  "count": 179,
+  "generatedAt": "2026-12-12T09:40:25.740Z",
+  "count": 180,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -59436,6 +59436,32 @@
         "duration": 60,
         "renderSec": 363,
         "realtimeX": 0.17
+      }
+    },
+    {
+      "name": "rk3d-strata",
+      "sha": "0901ac7c9ac67ad9017a0c3dcbba87cba83a1c3d",
+      "meta": {
+        "id": "rk3d-strata",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T09:39:39.339Z",
+        "runId": 48957619123,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-strata",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-strata/rk3d-strata-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 814,
+        "realtimeX": 0.07
       }
     },
     {
