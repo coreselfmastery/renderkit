@@ -174,13 +174,53 @@ async function createRelease(job, art) {
       })
     });
   }
-  // download the artifact zip and pull media out
+  // v13 (F2): PARALLEL ranged download. The single-stream fetch took 8.1 min
+  // for a 1.3 GB artifact; 8 concurrent Range parts cut it to ~2 min (blob
+  // storage behind the redirect serves ranges). Falls back to the single
+  // stream on any failure (small artifacts, no ranges, proxy interference).
   const zipUrl = art.archive_download_url;
-  const res = await fetch(zipUrl, { headers });
-  if (!res.ok) throw new Error('artifact download HTTP ' + res.status);
-  const zipBuf = Buffer.from(await res.arrayBuffer());
   const tmpZip = '/tmp/' + tag + '.zip';
-  fs.writeFileSync(tmpZip, zipBuf);
+  const tmpParts = '/tmp/' + tag + '.parts';
+  fs.rmSync(tmpParts, { recursive: true, force: true });
+  try {
+    const probe = await fetch(zipUrl, { headers: Object.assign({}, headers, { Range: 'bytes=0-1' }) });
+    if (!probe.ok && probe.status !== 206) throw new Error('probe HTTP ' + probe.status);
+    const contentRange = probe.headers.get('content-range') || '';
+    const size = contentRange ? Number(contentRange.split('/')[1]) : 0;
+    if (!probe.ok || probe.status !== 206 || !size || size < 16 * 1024 * 1024) throw new Error('ranged download unavailable (status ' + probe.status + ', size ' + size + ')');
+    const STREAMS = 8;
+    const part = Math.ceil(size / STREAMS);
+    fs.mkdirSync(tmpParts, { recursive: true });
+    await Promise.all(Array.from({ length: STREAMS }, async (_, i) => {
+      const from = i * part;
+      const to = Math.min(size - 1, from + part - 1);
+      if (from > to) return;
+      const r = await fetch(zipUrl, { headers: Object.assign({}, headers, { Range: 'bytes=' + from + '-' + to }) });
+      if (!r.ok && r.status !== 206) throw new Error('part ' + i + ' HTTP ' + r.status);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length !== to - from + 1) throw new Error('part ' + i + ' short read: ' + buf.length + ' != ' + (to - from + 1));
+      fs.writeFileSync(tmpParts + '/p' + i, buf);
+    }));
+    await new Promise((resolve, reject) => {
+      const out = fs.createWriteStream(tmpZip);
+      out.on('error', reject);
+      out.on('finish', resolve);
+      let i = 0;
+      const writeNext = () => {
+        if (i >= STREAMS) return out.end();
+        fs.createReadStream(tmpParts + '/p' + (i++)).on('error', reject).on('end', writeNext).pipe(out, { end: false });
+      };
+      writeNext();
+    });
+    console.log('[finalize] artifact downloaded in ' + STREAMS + ' parallel parts (' + (size / 1048576).toFixed(0) + ' MB)');
+  } catch (e) {
+    console.log('[finalize] parallel download unavailable (' + String(e.message || e).slice(0, 120) + ') — single stream');
+    const res = await fetch(zipUrl, { headers });
+    if (!res.ok) throw new Error('artifact download HTTP ' + res.status);
+    fs.writeFileSync(tmpZip, Buffer.from(await res.arrayBuffer()));
+  } finally {
+    fs.rmSync(tmpParts, { recursive: true, force: true });
+  }
   const outDir = '/tmp/' + tag;
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });

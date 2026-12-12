@@ -111,6 +111,63 @@ function planWorkers(job, totalFrames) {
   return { workers, info };
 }
 
+/**
+ * v13 (F1): COST-BALANCED split. The even split gave the 20-runner fan-out a
+ * 17.6s median vs a 28.6s slowest chunk (11 min of idle runner time) because
+ * frames with heavy multi-track windows cost far more than empty ones. This
+ * weighs each frame by its active visual tracks and cuts CONTIGUOUS segments
+ * with ~equal cost (frame counts may differ; concat order is untouched).
+ * Deterministic: a pure function of (job, total, workers, fps).
+ */
+const COST_WEIGHTS = { text: 0.3, shape: 0.4, counter: 0.4, sticker: 0.4, graphic: 0.4, image: 0.5, scene3d: 1.2, video: 1.5, audio: 0.05, bgm: 0.02, vo: 0.05 };
+function splitFramesCost(job, total, workers, fps) {
+  if (workers <= 1) return splitFrames(total, workers);
+  const tracks = (job && job.timeline && Array.isArray(job.timeline.tracks)) ? job.timeline.tracks : [];
+  if (!tracks.length) return splitFrames(total, workers);
+  fps = Number(fps) || 30;
+  const spans = [];
+  for (const t of tracks) {
+    if (!t) continue;
+    const w = COST_WEIGHTS[t.type] != null ? COST_WEIGHTS[t.type] : 0.3;
+    if (!w) continue;
+    spans.push({ s: Math.max(0, Number(t.start) || 0) * fps, e: (t.end != null ? Number(t.end) : Number(t.end == null ? total / fps : t.end)) * fps, w });
+  }
+  if (!spans.length) return splitFrames(total, workers);
+  for (const sp of spans) if (!Number.isFinite(sp.e) || sp.e > total) sp.e = total;
+  const cost = new Float64Array(total);
+  const active = [];
+  let totalCost = 0;
+  // O(total * active) worst case; active spans stay small in practice
+  spans.sort((a, b) => a.s - b.s);
+  let cursor = 0;
+  for (let f = 0; f < total; f++) {
+    while (cursor < spans.length && spans[cursor].s <= f) { active.push(spans[cursor]); cursor++; }
+    let c = 1;
+    for (let i = active.length - 1; i >= 0; i--) if (active[i].e <= f) active.splice(i, 1);
+    for (const sp of active) c += sp.w;
+    cost[f] = c;
+    totalCost += c;
+  }
+  const target = totalCost / workers;
+  const out = [];
+  let acc = 0, start = 0, made = 0;
+  for (let f = 0; f < total; f++) {
+    acc += cost[f];
+    if (made < workers - 1 && acc >= target * (made + 1) * 0.98 && f + 1 < total - (workers - made - 1)) {
+      out.push({ start, end: f + 1, w: made });
+      made++;
+      start = f + 1;
+    }
+  }
+  if (start < total) out.push({ start, end: total, w: made });
+  while (out.length < workers && out.length) { // degenerate collapse
+    const last = out[out.length - 1];
+    if (last.end - last.start > 1) { const mid = Math.floor((last.start + last.end) / 2); last.end = mid; out.push({ start: mid, end: total, w: out.length }); }
+    else break;
+  }
+  return out.length ? out : splitFrames(total, workers);
+}
+
 /** Split [0,total) into `workers` contiguous ranges (as even as possible). */
 function splitFrames(total, workers) {
   if (workers <= 1) return [{ start: 0, end: total, w: 0 }];
@@ -367,7 +424,7 @@ async function safeFetch(rawUrl, opts = {}) {
   }
 }
 
-module.exports = {
+module.exports = { splitFramesCost,
   MIN_DURATION, MAX_DURATION,
   parseDuration, fmtDuration, clamp,
   fetchWithRetry, isPollinationsUrl, isAutoDuration, sleep,

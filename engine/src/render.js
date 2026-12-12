@@ -34,7 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { VIRTUAL_RUNTIME, RK_HELPERS, bootstrapScript } = require('./runtime');
-  const { parseDuration, clamp, planWorkers, splitFrames, engineInfo, fetchWithRetry, isPollinationsUrl, MAX_DURATION, safeFetch } = require('./util');
+  const { parseDuration, clamp, planWorkers, splitFrames, splitFramesCost, engineInfo, fetchWithRetry, isPollinationsUrl, MAX_DURATION, safeFetch } = require('./util');
 
 const VIEWPORTS = {
   '16:9': { w: 1920, h: 1080 },
@@ -1061,13 +1061,14 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
   const total = Math.max(1, Math.round(duration * fps));
 
   const { workers, info } = planWorkers(job, total);
-  let segments = splitFrames(total, workers);
+  // v13 (F1): cost-balanced per-runner worker split (heavy windows cost more)
+  let segments = splitFramesCost(job, total, workers, fps);
 
   // ---- v5 chunked long-form: this runner renders exactly one slice --------
   // (set by run-job.js from RK_SLICE / RK_SLICES; the stitch job concats them)
   const slice = job.__slice;
   if (slice && Number(slice.n) > 1 && Number(slice.i) >= 0 && Number(slice.i) < Number(slice.n)) {
-    const chunkSegs = splitFrames(total, Number(slice.n));
+    const chunkSegs = splitFramesCost(job, total, Number(slice.n), fps); // v13 (F1): must match run-job's speech-window math
     const seg = chunkSegs[Number(slice.i)];
     segments = [seg];
     log('chunked render: slice ' + (Number(slice.i) + 1) + '/' + slice.n +
@@ -1124,8 +1125,9 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
     // FULL job, so every chunked transparent/pipe:false job failed with
     // 'frame missing after capture').
     const slice = job.__slice;
-    const lo = (slice && Number(slice.n) > 1 && Number(slice.i) >= 0) ? splitFrames(total, Number(slice.n))[Number(slice.i)].start : 0;
-    const hi = (slice && Number(slice.n) > 1 && Number(slice.i) >= 0) ? splitFrames(total, Number(slice.n))[Number(slice.i)].end : total;
+    const sliceSeg = (slice && Number(slice.n) > 1 && Number(slice.i) >= 0) ? splitFramesCost(job, total, Number(slice.n), fps)[Number(slice.i)] : null;
+    const lo = sliceSeg ? sliceSeg.start : 0;
+    const hi = sliceSeg ? sliceSeg.end : total;
     for (let i = lo; i < hi; i++) {
       const p = path.join(framesDir, 'f' + String(i).padStart(6, '0') + ext);
       if (!fs.existsSync(p)) throw new Error('frame missing after capture: ' + path.basename(p) + ' (slice range ' + lo + '..' + hi + ')');

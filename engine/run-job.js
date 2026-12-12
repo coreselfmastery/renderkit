@@ -25,7 +25,7 @@ const path = require('path');
 const { captureFrames, captureStills, outputSpec, ASPECTS, listSfxNames } = require('./src/render');
 const { compose } = require('./src/compose');
 const { preprocessJobMedia, applyMediaReplacements } = require('./src/media');
-const { parseDuration, fmtDuration, engineInfo, isAutoDuration, MIN_DURATION, MAX_DURATION, safeFetch, splitFrames } = require('./src/util');
+const { parseDuration, fmtDuration, engineInfo, isAutoDuration, MIN_DURATION, MAX_DURATION, safeFetch, splitFrames, splitFramesCost } = require('./src/util');
 const { probe } = require('./src/assets');
 const { expandJobSynth } = require('./src/sfx');
 const { runSpeechPipeline } = require('./src/speech');
@@ -334,7 +334,7 @@ async function main() {
     if (RK_SLICES_N > 1 && Number.isFinite(dur) && !requestedAutoDur && !fitDurToSpeech) {
       const sliceIdx = Math.min(Math.max(0, Number(process.env.RK_SLICE || 0)), RK_SLICES_N - 1);
       const totalFrames = Math.max(1, Math.round(dur * spec.fps));
-      const chunkSegs = splitFrames(totalFrames, RK_SLICES_N);
+      const chunkSegs = splitFramesCost(job, totalFrames, RK_SLICES_N, spec.fps); // v13 (F1): cost-balanced + identical to render.js slice bounds
       const seg = chunkSegs[sliceIdx];
       if (seg) {
         speechWindow = { i: sliceIdx, n: RK_SLICES_N, t0: seg.start / spec.fps, t1: seg.end / spec.fps };

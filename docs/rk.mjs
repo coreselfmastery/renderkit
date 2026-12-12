@@ -724,6 +724,85 @@ async function main() {
     process.exit(sc.gates.length ? 2 : 0);
   }
 
+  if (cmd === 'style-transfer') {
+    /* v13 (D9): reference image/URL -> a look suggestion. Extracts the dominant
+     * palette (ffmpeg rawvideo downscale + frequency bucketing, zero deps),
+     * measures noise/contrast, maps to the nearest palette token and suggests
+     * texture/type/grain. Print-only by default; --out writes look.json. */
+    const src = positional(0);
+    if (!src) die(6, 'usage: rk style-transfer <image|url> [--out look.json]');
+    const { execFileSync } = req('node:child_process');
+    let local = path.resolve(src);
+    let cleaned = false;
+    if (/^https?:\/\//i.test(src)) {
+      const r = await fetch(src, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+      if (!r || !r.ok) die(5, 'reference image fetch failed: HTTP ' + (r ? r.status : 'unreachable'));
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length < 100 || buf.length > 30 * 1024 * 1024) die(2, 'reference image must be 100B..30MB');
+      local = path.join(os_tmpdir(), 'rk-style-ref-' + Date.now() + '.img');
+      fs.writeFileSync(local, buf);
+      cleaned = true;
+    }
+    if (!fs.existsSync(local)) die(2, 'reference image not found: ' + local);
+    // decode 16x16 RGB via ffmpeg, then bucket by quantized color frequency
+    const raw = execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', local, '-vf', 'scale=16:16', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { maxBuffer: 8 * 1024 * 1024 });
+    if (!raw || raw.length !== 16 * 16 * 3) die(5, 'could not decode the reference image (ffmpeg rawvideo)');
+    const px = [];
+    let sum = 0, sumSq = 0;
+    for (let i = 0; i < raw.length; i += 3) {
+      const r8 = raw[i], g8 = raw[i + 1], b8 = raw[i + 2];
+      const lum = 0.2126 * r8 + 0.7152 * g8 + 0.0722 * b8;
+      sum += lum; sumSq += lum * lum;
+      px.push([r8, g8, b8]);
+    }
+    const meanLum = sum / px.length;
+    const variance = Math.max(0, sumSq / px.length - meanLum * meanLum);
+    const buckets = new Map();
+    for (const [r8, g8, b8] of px) {
+      const k = ((r8 >> 5) << 6) | ((g8 >> 5) << 3) | (b8 >> 5); // 8-level quantization
+      const cur = buckets.get(k) || { n: 0, r: 0, g: 0, b: 0 };
+      cur.n++; cur.r += r8; cur.g += g8; cur.b += b8;
+      buckets.set(k, cur);
+    }
+    const ranked = [...buckets.values()].sort((a, b) => b.n - a.n).slice(0, 5)
+      .map((c) => ({ hex: rgbHex(c.r / c.n, c.g / c.n, c.b / c.n), share: c.n / px.length }));
+    function rgbHex(r8, g8, b8) { return '#' + [r8, g8, b8].map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''); }
+    // map to the nearest PALETTES token by average channel distance on bg+ink+accent
+    let bestPal = null, bestD = Infinity;
+    for (const [id, pal] of Object.entries(LOOKS ? LOOKS.PALETTES : {})) {
+      const palPx = [pal.bg, pal.ink, pal.accent].map(hexToRgb);
+      const refPx = [ranked[ranked.length - 1] || ranked[0], ranked[0], ranked[Math.min(1, ranked.length - 1)]].map((c) => hexToRgb(c.hex));
+      let d = 0;
+      for (let i = 0; i < 3; i++) for (let ch = 0; ch < 3; ch++) d += Math.abs(palPx[i][ch] - refPx[i][ch]);
+      if (d < bestD) { bestD = d; bestPal = id; }
+    }
+    function hexToRgb(h) { const x = String(h || '#000').replace('#', ''); return [parseInt(x.slice(0, 2), 16) || 0, parseInt(x.slice(2, 4), 16) || 0, parseInt(x.slice(4, 6), 16) || 0]; }
+    const dark = meanLum < 96;
+    const grain = variance > 2600 ? 'analog' : variance > 900 ? 'cinema' : 'clean';
+    const highContrast = variance > 2000 && meanLum < 128;
+    const suggestion = {
+      look: {
+        palette: bestPal || (dark ? 'brutalist' : 'papercut'),
+        type: highContrast ? 'hormozi' : (dark ? 'ticker' : 'editorial'),
+        motion: variance > 1800 ? 'kinetic' : 'smooth',
+        texture: grain,
+        rhythm: variance > 2000 ? 'trailer' : 'explainer',
+        sound: dark ? 'hype' : 'playful'
+      },
+      referencePalette: ranked,
+      measurements: { meanLuminance: Math.round(meanLum), contrastVariance: Math.round(variance), dominantHex: ranked[0].hex },
+      vars: { accent: ranked[0].hex, accent2: (ranked[1] || ranked[0]).hex, ink: ranked[ranked.length - 1] ? ranked[ranked.length - 1].hex : ranked[0].hex, bg: dark ? '#0a0c12' : '#f5f0e6' },
+      note: 'derived from the reference: palette token = nearest of 12; type/motion/texture from noise (variance ' + Math.round(variance) + '); override anything freely — these are suggestions, not a chain'
+    };
+    const out = flagValue('--out');
+    if (out) {
+      fs.writeFileSync(path.resolve(out), JSON.stringify(suggestion, null, 2) + '\n');
+    }
+    say(out ? { ok: true, written: path.resolve(out), suggestion } : suggestion);
+    if (cleaned) try { fs.unlinkSync(local); } catch (e) {}
+    return;
+  }
+
   if (cmd === 'critique') {
     /* v13 (E3): a text critique from the report — lets a blind agent judge.
      * Reads a job JSON (pre-submit) or a done/<id>.json (+ visual-report.json
@@ -997,6 +1076,6 @@ async function main() {
     return;
   }
 
-  die(2, 'unknown command: ' + cmd + ' (validate|lint|review|create|recipe|critique|variants|preview|submit|watch|get|doctor)');
+  die(2, 'unknown command: ' + cmd + ' (validate|lint|review|create|recipe|style-transfer|critique|variants|preview|submit|watch|get|doctor)');
 }
 main().catch((e) => die(5, e.message));
