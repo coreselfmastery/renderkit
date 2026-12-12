@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T12:05:50.328Z",
-  "count": 200,
+  "generatedAt": "2026-12-12T12:27:32.986Z",
+  "count": 201,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -623,6 +623,27 @@
           "name": "rk-renderkit-60s-reel-v1.mp4",
           "size": 15554161,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-genprobe-3",
+      "name": "renderkit · Kaggle REST probe: SDXL image + gen BGM + gen SFX",
+      "published_at": "2026-12-12T12:26:48Z",
+      "created_at": "2026-12-12T12:26:46Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-genprobe-3",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "rk-genprobe-3-poster.jpg",
+          "size": 12463,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3-poster.jpg"
+        },
+        {
+          "name": "rk-genprobe-3.mp4",
+          "size": 5965659,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3.mp4"
         }
       ]
     },
