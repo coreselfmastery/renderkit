@@ -1,0 +1,63 @@
+{
+  "id": "rk-v13-b7-probe4",
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "audio": {
+    "bgm": [
+      {
+        "src": "bgm:dark",
+        "start": 0,
+        "volume": 0.2,
+        "loop": true
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "type": "text",
+        "text": "V13 LIVE",
+        "start": 0.2,
+        "end": 6,
+        "kinetic": "popWords",
+        "style": {
+          "size": 6
+        }
+      },
+      {
+        "type": "bgm",
+        "src": "bgm:dark",
+        "start": 0
+      }
+    ]
+  },
+  "status": "rendered",
+  "renderedAt": "2026-12-12T12:05:32.765Z",
+  "runId": 48971858664,
+  "renderSec": 177,
+  "durationSec": 8,
+  "realtimeX": 0.05,
+  "artifact": {
+    "id": 16615337663,
+    "name": "renderkit-rk-v13-b7-probe4",
+    "sizeBytes": 268698,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16615337663/zip"
+  },
+  "release": {
+    "tag": "rk-rk-v13-b7-probe4",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v13-b7-probe4",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+  ]
+}
