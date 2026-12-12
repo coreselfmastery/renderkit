@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:17:14.189Z",
-  "count": 191,
+  "generatedAt": "2026-12-12T10:21:46.960Z",
+  "count": 193,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2202,6 +2202,41 @@
           "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-bench-100min/rk-bench-100min-poster.jpg"
         ],
         "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-bench-100min"
+      }
+    },
+    {
+      "name": "rk-caption-test-hormozi-1",
+      "sha": "8e8fb69aa0216bcd6f7b5517359d0b4f02d871d2",
+      "meta": {
+        "id": "rk-caption-test-hormozi-1",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T10:21:17.538Z",
+        "note": "QA gate blocked publish: identical consecutive frames 88.6% > 85%",
+        "etaSec": 0,
+        "seconds": 66,
+        "runId": "48962380550",
+        "claimedAt": "2026-12-12T10:18:15.993Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/contact-sheet.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-hormozi-1",
+        "renderSec": 179,
+        "realtimeX": 0.03
+      }
+    },
+    {
+      "name": "rk-caption-test-hormozi-2",
+      "sha": "c87c0917da3c4a16d050a2630c9282b296994d28",
+      "meta": {
+        "id": "rk-caption-test-hormozi-2",
+        "stage": "claimed",
+        "percent": 2,
+        "runId": "48962691041",
+        "claimedAt": "2026-12-12T10:21:43.261Z",
+        "updatedAt": "2026-12-12T10:21:43.397Z"
       }
     },
     {

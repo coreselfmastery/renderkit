@@ -1,5 +1,20 @@
 {
-  "generatedAt": "2026-12-12T10:17:13.339Z",
-  "count": 0,
-  "files": []
+  "generatedAt": "2026-12-12T10:21:45.964Z",
+  "count": 1,
+  "files": [
+    {
+      "name": "rk-caption-test-hormozi-2",
+      "sha": "2fba0f4d7b791ebe50da3aeb5c54e4f51d29638a",
+      "meta": {
+        "id": "rk-caption-test-hormozi-2",
+        "duration": 5,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    }
+  ]
 }
