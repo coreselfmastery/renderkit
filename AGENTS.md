@@ -10,7 +10,7 @@ healthy. Human docs: README.md. Agent contract: docs/llms.txt.
 ```bash
 curl -O https://coreselfmastery.github.io/renderkit/rk.mjs      # zero-dep CLI
 node rk.mjs validate job.json          # 1s: catches 90% of failures
-node rk.mjs preview job.json --at 2,10,22   # ~90s: 3 frames on Pages (PAT)
+node rk.mjs preview job.json --at 2,10,22   # ~1-3s inline (warm host) / ~90s Pages (PAT)
 # ...fix framing if needed, then:
 node rk.mjs submit job.json            # relay, no token -> 202
 node rk.mjs watch my-reel-01          # stage/%/ETA until done
@@ -33,7 +33,8 @@ No PAT? Steps 3-4 work tokenless via the relay. Python mirror: `rk.py`
 | `worker/relay.js` | the Cloudflare Worker (submit/progress/result/SSE/API) | deploy via wrangler.toml; KV binding RATE_LIMIT |
 | `docs/` | the Pages site (studio UI + indexes + rk.mjs copy) | `docs/rk.mjs` must equal `rk.mjs` (CI parity gate); `docs/timeline.js` must equal `engine/src/timeline.js` |
 | `examples/` | job templates + `bench-100min.json` (THE benchmark) | schema-validated in CI — `publish` must be an OBJECT, not a boolean |
-| `.github/workflows/` | render.yml (20-runner farm) · preview.yml (~90s frames) · ci-test.yml (gates) · pages.yml · gallery-index.yml | push-to-main races: always `pull --rebase` + retry loops |
+| `.github/workflows/` | render.yml (20-runner farm) · preview.yml (warm-host fallback frames) · ci-test.yml (gates) · pages.yml · gallery-index.yml | push-to-main races: always `pull --rebase` + retry loops |
+| `scripts/` | `instabox-setup.mjs` (one-command warm preview host on InstaBox) · `gen-preview-runtime.js` | the setup script needs a valid `INSTABOX_API_KEY`; the relay needs `RK_PREVIEW_URL` (wrangler secret) to use the host |
 
 ## Hard rules (CI enforces most of these)
 

@@ -291,7 +291,13 @@ async function main() {
     // CRF-10 capture is near-lossless: 100 min of 1080p lands at ~5 GB, over
     // the 1.5 GB release limit, so publish skipped the video and the agent got
     // the poster. Re-encode a delivery copy at a bitrate that fits.
+    // v12.6: render.js now CAPTURES at that delivery bitrate upfront for jobs
+    // whose CRF-10 master would exceed the cap (chunk.json capBitrateKbps) —
+    // the concat below already fits and this whole re-encode pass is skipped.
     const RELEASE_CAP = 1.45 * 1024 * 1024 * 1024;
+    if (meta0.capBitrateKbps) {
+      log('size cap: chunks were captured at ' + meta0.capBitrateKbps + ' kbps (release-cap aware) — concat should fit, re-encode pass skipped');
+    }
     let outBytes = fs.statSync(outPath).size;
     if (outBytes > RELEASE_CAP && (spec.format || 'mp4') !== 'gif') {
       const audioKbps = 192;

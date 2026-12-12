@@ -492,7 +492,10 @@ async function main() {
         id, chunk: job.__slice.i, chunks: job.__slice.n,
         seg: path.basename(seg0), fps: cap0.fps,
         duration: cap0.duration, total: cap0.total,
-        width: cap0.spec.width, height: cap0.spec.height, spec: cap0.spec
+        width: cap0.spec.width, height: cap0.spec.height, spec: cap0.spec,
+        // v12.6: set when the chunk was captured at the release-cap delivery
+        // bitrate — stitch.js then knows the concat already fits (no re-encode)
+        capBitrateKbps: cap0.capBitrateKbps || undefined
       }, null, 2));
       if (job.__pageAudio && fs.existsSync(job.__pageAudio)) {
         fs.copyFileSync(job.__pageAudio, path.join(outDir, 'page-audio.wav'));

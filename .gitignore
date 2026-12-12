@@ -13,3 +13,4 @@ __pycache__/
 *.pyc
 farm/
 kaggle.json
+.wrangler/

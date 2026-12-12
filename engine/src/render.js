@@ -548,7 +548,43 @@ async function capturePageAudio(page, duration, log) {
  * per-segment FFmpeg pipe writer — v5: subframes N>1 averages N sub-exposure
  * frames with tmix (true shutter blur) and emits exactly the output frames.
  * ------------------------------------------------------------------------- */
-function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
+/* ---------------------------------------------------------------------------
+ * v12.6: release-cap-aware capture bitrate. The deliverable must fit GitHub's
+ * 1.5 GB release limit. Short jobs keep the near-lossless CRF-10 master — the
+ * stitch concat stays a pure -c copy. Long jobs that would blow the cap used
+ * to capture CRF-10 anyway and then pay a FULL second encode pass at stitch
+ * (~5 min at 100 min, on top of moving 4x-bigger chunk artifacts through the
+ * Actions upload/download). Capturing ONCE at the delivery bitrate removes
+ * that entire pass: same delivery quality (the bitrate was the binding
+ * constraint, not the CRF-10 master), ~4x smaller chunk transfers, and stitch
+ * stays -c copy end to end. Opt out with engine.capBitrate: false.
+ * ------------------------------------------------------------------------ */
+const CAP_RELEASE_BYTES = 1.45 * 1024 * 1024 * 1024; // matches stitch.js
+
+function capBitrateKbps(job, spec) {
+  try {
+    if (!job || (job.engine || {}).capBitrate === false) return null;
+    let fullDur = 0;
+    try { fullDur = parseDuration(job.duration) || 0; } catch (e) { fullDur = 0; }
+    if (!fullDur || fullDur < 300) return null; // short jobs: CRF-10 master
+    const capPx = (Number(spec.captureWidth) || Number(spec.width)) * (Number(spec.captureHeight) || Number(spec.height));
+    const outPx = Number(spec.width) * Number(spec.height);
+    if (!capPx || !outPx) return null;
+    // observed CRF-10 veryfast master: ~7 Mbps at 1080p30 (bench: ~5 GB / 6000 s)
+    const crf10Mbps = 7 * (capPx / (1920 * 1080)) * ((spec.fps || 30) / 30);
+    const predictedBytes = (crf10Mbps * 1e6 / 8) * fullDur;
+    if (predictedBytes <= CAP_RELEASE_BYTES) return null; // master already fits
+    const AUDIO_KBPS = 192;
+    // delivery budget at FINAL resolution; scale to capture pixels so supersampled
+    // captures carry the same total bits through the downscale re-encode
+    const deliveryKbps = Math.max(400, Math.floor((CAP_RELEASE_BYTES * 8 / fullDur / 1000) * 0.90) - AUDIO_KBPS);
+    return Math.max(400, Math.round(deliveryKbps * (capPx / outPx)));
+  } catch (e) {
+    return null;
+  }
+}
+
+function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes, capKbps }) {
   const N = Math.max(1, Number(subframes) || 1);
   const args = [
     '-y', '-hide_banner', '-loglevel', 'error', '-nostdin',
@@ -564,10 +600,20 @@ function spawnSegmentEncoder({ segFile, fps, quality, log, tag, subframes }) {
   // N Chromiums fighting for every core (the runner's real 5.8fps ceiling was
   // encoder contention, not the browser). One dedicated thread per encoder
   // keeps up with the 14-16fps capture rate at CRF-10 veryfast easily.
-  args.push(
-    '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10',
-    '-pix_fmt', 'yuv420p', '-threads', '1', '-r', String(fps), segFile
-  );
+  // v12.6: capKbps set -> bitrate-capped capture (see capBitrateKbps) so the
+  // stitched concat fits the release cap with NO second encode pass.
+  if (capKbps) {
+    args.push(
+      '-an', '-c:v', 'libx264', '-preset', 'veryfast',
+      '-b:v', capKbps + 'k', '-maxrate', Math.floor(capKbps * 1.25) + 'k', '-bufsize', Math.floor(capKbps * 2) + 'k',
+      '-pix_fmt', 'yuv420p', '-threads', '1', '-r', String(fps), segFile
+    );
+  } else {
+    args.push(
+      '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10',
+      '-pix_fmt', 'yuv420p', '-threads', '1', '-r', String(fps), segFile
+    );
+  }
   const ff = spawn('ffmpeg', args);
   ff.stderr.on('data', (d) => log(tag + ' ffmpeg(seg): ' + String(d).trim().slice(0, 200)));
   let failed = false;
@@ -732,7 +778,9 @@ async function captureSegment({ job, spec, html, framesDir, seg, log, tag, durat
     if (rkErrors.length) log(tag + ' page runtime errors (first 5): ' + rkErrors.slice(0, 5).join(' | ').slice(0, 600));
 
     if (mode === 'pipe') {
-      encoder = spawnSegmentEncoder({ segFile, fps, quality: spec.jpegQuality, log, tag, subframes });
+      const capK = capBitrateKbps(job, spec);
+      if (capK) log(tag + ' capture bitrate capped at ' + capK + ' kbps (predicted CRF-10 master exceeds the 1.45 GB release cap — stitch stays -c copy, no re-encode)');
+      encoder = spawnSegmentEncoder({ segFile, fps, quality: spec.jpegQuality, log, tag, subframes, capKbps: capK });
       if (subframes > 1) log(tag + ' subframe motion blur: ' + subframes + ' sub-exposures/frame (tmix average)');
     }
 
@@ -1088,7 +1136,7 @@ async function captureFrames({ job, framesDir, log, onProgress, outDir, extra })
 
   log('capture done in ' + ((Date.now() - t0) / 1000).toFixed(1) + 's (' + workers + ' worker(s), ' + total +
       ' frames piped, 0 disk writes)');
-  return { total, fps, duration, spec, workers, segments: segFiles.sort(), mode: 'pipe' };
+  return { total, fps, duration, spec, workers, segments: segFiles.sort(), mode: 'pipe', capBitrateKbps: capBitrateKbps(job, spec) || undefined };
 }
 
 /* ---------------------------------------------------------------------------

@@ -36,7 +36,7 @@ node rk.mjs validate job.json     # schema sanity + JS syntax + asset URLs, <1s
 node rk.mjs lint job.json --taste  # craft gate (blocking) + taste notes — rules as data: skills/rules.json
 node rk.mjs review job.json        # pacing + sound + depth + score (gates at 70, never auto-picks)
 node rk.mjs variants job.json --n 4 # four real candidates: content preserved, form re-scored
-node rk.mjs preview job.json --at 3,12,27   # 3 preview frames to Pages ~90s (no token)
+node rk.mjs preview job.json --at 3,12,27   # ~1-3s inline (warm host) / ~90s Pages fallback (no token)
 node rk.mjs submit job.json       # POST /submit via the relay (no token)
 node rk.mjs watch <id>            # poll /v1/jobs/<id> live: stage, %, ETA
 node rk.mjs get <id>              # print download URL when done
@@ -51,11 +51,14 @@ No token, no browser. One POST, then poll:
   curl -X POST https://renderkit-relay.coreselfmastery.workers.dev/v1/preview \
     -H 'Content-Type: application/json' \
     -d '{"job": <your job>, "at": [3,12,27]}'
-  # -> 202 {id, etaSec: 90, index: .../previews/<id>/index.json}
+  # -> warm host ON: 200 {state:'ready', mode:'warm-host', frames:[{t,jpgB64}] inline}
+  # -> else: 202 {id, etaSec: 90, index: .../previews/<id>/index.json}
   curl https://renderkit-relay.coreselfmastery.workers.dev/v1/preview/<id>
-  # -> 202 {state:"rendering"} | 200 {state:"ready", frames:[{t,url}]}
+  # -> 202 {state:"rendering"} | 200 {state:"ready", frames:[{t,url} or {t,jpgB64}]}
 One Chromium renders 3-12 frames at your timestamps; Pages serves JPEGs at
 https://coreselfmastery.github.io/renderkit/previews/<id>/f-<t>s.jpg
+When RK_PREVIEW_URL is configured (warm host), frames come back INLINE in the
+same response in ~1-3s — no Actions run — and are KV-cached for polling.
 `rk preview job.json` does the same thing for you. Fix, re-preview, then submit.
 Local docker path (6s, no CI):
   docker run --rm -v $PWD:/w -w /w ghcr.io/coreselfmastery/renderkit-v5:main \

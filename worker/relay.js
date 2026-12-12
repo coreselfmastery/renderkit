@@ -60,7 +60,7 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (request.method === 'GET' && url.pathname === '/health') {
-      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' } }, { headers: cors });
+      return Response.json({ ok: true, repo: env.OWNER + '/' + env.REPO, queue: 'queue/', rateLimit: { perIpPerHour: IP_LIMIT_PER_HOUR, backend: env.RATE_LIMIT ? 'kv' : 'isolate' }, previewHost: env.RK_PREVIEW_URL ? 'configured (warm, ~1-3s)' : 'actions fallback (~90s)' }, { headers: cors });
     }
 
     if (request.method === 'GET' && url.pathname === '/v1/limits') {
@@ -68,7 +68,7 @@ export default {
         submit: { perIpPerHour: IP_LIMIT_PER_HOUR, bodyBytes: BODY_CAP, htmlBytes: 600000, auth: env.RELAY_KEY ? 'relay-key OR anonymous tier' : 'anonymous tier only (no RELAY_KEY configured)' },
         anonymousTier: { farm: 'blocked (farm:{}, ai:/gen:/farm: srcs)', maxDurationSeconds: 14400 },
         jobs: { watch: '/v1/jobs/{id}', result: '/v1/jobs/{id}/result', events: '/v1/jobs/{id}/events' },
-        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: 90, auth: 'none' },
+        preview: { submit: '/v1/preview', poll: '/v1/preview/{id}', etaSec: env.RK_PREVIEW_URL ? 3 : 90, mode: env.RK_PREVIEW_URL ? 'warm-host (frames returned inline)' : 'actions+pages', auth: 'none' },
         meta: { schema: '/v1/schema', openapi: '/v1/openapi.json' }
       }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=300' }, cors) });
     }
@@ -85,6 +85,15 @@ export default {
      *   triggers preview.yml, which renders 3-12 frames in ONE Chromium and
      *   commits them to docs/previews/<id>/. No PAT, no browser, ~90s.
      * GET  /v1/preview/<id>        -> {state:'ready', frames:[{t,url}]} | 202
+     *
+     * v12.6: WARM PREVIEW HOST (RK_PREVIEW_URL). When set (e.g. an InstaBox
+     * machine's published HTTPS port running engine/preview-server.js), the
+     * relay proxies the job there FIRST: a persistent Chromium renders the
+     * frames in ~1-3s and they are returned INLINE in the same response — no
+     * Actions run, no Pages wait. The result is cached in KV (preview:<id>,
+     * TTL 1h) so GET /v1/preview/{id} keeps working. Any failure or timeout
+     * (host paused, cold, down) silently falls back to the zero-infra Actions
+     * path below — the warm host is a pure accelerator, never a dependency.
      */
     if (request.method === 'POST' && url.pathname === '/v1/preview') {
       const ip = (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
@@ -104,6 +113,42 @@ export default {
       if (payload.length > 500000) {
         return Response.json({ error: 'preview job too large (>500KB) — use htmlUrl' }, { status: 413, headers: cors });
       }
+
+      // v12.6 warm-host fast path: proxy to the persistent Chromium.
+      if (env.RK_PREVIEW_URL) {
+        try {
+          const t0 = Date.now();
+          const r = await fetch(String(env.RK_PREVIEW_URL).replace(/\/+$/, '') + '/preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            signal: AbortSignal.timeout(Number(env.RK_PREVIEW_TIMEOUT_MS) || 30000)
+          });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.ok && Array.isArray(d.frames) && d.frames.length) {
+              const cached = {
+                v: 1, mode: 'warm-host', id,
+                times: d.frames.map((f) => f.t),
+                frames: d.frames.map((f) => ({ t: f.t, jpgB64: f.jpgB64, bytes: f.bytes })),
+                generatedAt: new Date().toISOString()
+              };
+              if (env.RATE_LIMIT) {
+                try { await env.RATE_LIMIT.put('preview:' + id, JSON.stringify(cached), { expirationTtl: 3600 }); } catch (e) {}
+              }
+              return Response.json({
+                ok: true, id, state: 'ready', mode: 'warm-host',
+                renderedInMs: Date.now() - t0,
+                times: cached.times,
+                frames: cached.frames,
+                poll: '/v1/preview/' + id,
+                note: 'rendered on the warm preview host (RK_PREVIEW_URL) — inline JPEG frames'
+              }, { headers: Object.assign({ 'Cache-Control': 'no-store' }, cors) });
+            }
+          }
+        } catch (e) { /* warm host paused/cold/down — fall through to Actions */ }
+      }
+
       const path = '/repos/' + env.OWNER + '/' + env.REPO + '/contents/previews/' + encodeURIComponent(id) + '.json';
       const head = await gh(env, 'GET', path);
       const put = await gh(env, 'PUT', path, {
@@ -124,6 +169,19 @@ export default {
     if (request.method === 'GET' && url.pathname.startsWith('/v1/preview/')) {
       const id = url.pathname.slice('/v1/preview/'.length).split('/')[0].replace(/\.json$/, '');
       if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id)) return Response.json({ error: 'bad id' }, { status: 400, headers: cors });
+      // v12.6: warm-host results live in KV (frames inline, TTL 1h)
+      if (env.RATE_LIMIT) {
+        try {
+          const raw = await env.RATE_LIMIT.get('preview:' + id);
+          if (raw) {
+            const d = JSON.parse(raw);
+            return Response.json({
+              state: 'ready', id, mode: d.mode || 'warm-host', times: d.times,
+              frames: d.frames || [], generatedAt: d.generatedAt
+            }, { headers: Object.assign({ 'Cache-Control': 'public, max-age=60' }, cors) });
+          }
+        } catch (e) { /* fall through to the Pages path */ }
+      }
       const base = 'https://' + env.OWNER + '.github.io/' + env.REPO + '/previews/' + id + '/';
       const f = await gh(env, 'GET', '/repos/' + env.OWNER + '/' + env.REPO + '/contents/docs/previews/' + id + '/index.json');
       if (!f || !f.content) {

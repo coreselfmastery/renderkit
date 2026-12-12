@@ -177,7 +177,7 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
   }
 
   // upload local media (video first, then poster/thumbs, then stems) — skip logs/manifests
-  const names = fs.readdirSync(outDir)
+  let names = fs.readdirSync(outDir)
     .filter((f) => MEDIA_RE.test(f) || STEM_RE.test(f))
     .filter((f) => fs.statSync(path.join(outDir, f)).size > (/\.(srt|vtt)$/i.test(f) ? 40 : 1000))
     .filter((f) => fs.statSync(path.join(outDir, f)).size <= RELEASE_MAX_BYTES)
@@ -186,35 +186,55 @@ async function createReleaseAndUpload({ token, repo, runId, job, outDir, log, qa
       const vid = (f) => (/\.(mp4|webm|mov|gif)$/i.test(f) ? 0 : /\.(srt|vtt|wav)$/i.test(f) ? 2 : 1);
       return vid(a) - vid(b);
     });
-
-  const uploaded = [];
-  const existing = new Map((rel.assets || []).map((a) => [a.name, a.id]));
-  for (const f of names) {
-    const p = path.join(outDir, f);
-    const size = fs.statSync(p).size;
-    const uploadOne = () => gh(token, '/repos/' + repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(size) },
-      body: fs.readFileSync(p)
-    }, UPLOADS);
-    let asset = null;
-    try {
-      asset = await uploadOne();
-    } catch (e) {
-      const nameClash = /already_exists|422/i.test(String(e && e.message));
-      if (nameClash && existing.has(f)) {
-        // v11 (M15): only delete the old asset when the new upload is BLOCKED by the
-        // name clash — v10 deleted BEFORE uploading, so one transient network error
-        // destroyed BOTH the old and the new version while the job reported done.
-        try { await gh(token, '/repos/' + repo + '/releases/assets/' + existing.get(f), { method: 'DELETE' }); } catch (e2) {}
-        try { asset = await uploadOne(); } catch (e2) { log('publish: WARNING re-upload failed after replacing ' + f + ': ' + e2.message); }
-      } else {
-        // transient network failure: KEEP the old asset, never delete-then-fail
-        log('publish: asset upload failed (' + f + '): ' + e.message + (existing.has(f) ? ' — previous version kept' : ''));
-      }
-    }
-    if (asset) uploaded.push(asset.browser_download_url);
+  // v12.6: when a video deliverable is present, page-audio.wav is redundant —
+  // compose already muxed that exact master into the MP4. Skipping it saves a
+  // full uncompressed-audio transfer on every page-audio job.
+  const hasVideo = names.some((f) => /\.(mp4|webm|mov|gif)$/i.test(f));
+  if (hasVideo) {
+    const before = names.length;
+    names = names.filter((f) => f !== 'page-audio.wav');
+    if (names.length !== before) log('publish: skipping page-audio.wav (already muxed into the video)');
   }
+
+  const existing = new Map((rel.assets || []).map((a) => [a.name, a.id]));
+  // v12.6: bounded-parallel asset uploads. The sequential loop serialized the
+  // poster/contact-sheet/srt transfers behind the multi-hundred-MB video
+  // upload; four concurrent streams cut the publish tail latency substantially
+  // and keep result ordering (video first) for the download URL.
+  const results = new Array(names.length).fill(null);
+  let cursor = 0;
+  const uploadWorker = async () => {
+    while (cursor < names.length) {
+      const idx = cursor++;
+      const f = names[idx];
+      const p = path.join(outDir, f);
+      const size = fs.statSync(p).size;
+      const uploadOne = () => gh(token, '/repos/' + repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(f), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(size) },
+        body: fs.readFileSync(p)
+      }, UPLOADS);
+      let asset = null;
+      try {
+        asset = await uploadOne();
+      } catch (e) {
+        const nameClash = /already_exists|422/i.test(String(e && e.message));
+        if (nameClash && existing.has(f)) {
+          // v11 (M15): only delete the old asset when the new upload is BLOCKED by the
+          // name clash — v10 deleted BEFORE uploading, so one transient network error
+          // destroyed BOTH the old and the new version while the job reported done.
+          try { await gh(token, '/repos/' + repo + '/releases/assets/' + existing.get(f), { method: 'DELETE' }); } catch (e2) {}
+          try { asset = await uploadOne(); } catch (e2) { log('publish: WARNING re-upload failed after replacing ' + f + ': ' + e2.message); }
+        } else {
+          // transient network failure: KEEP the old asset, never delete-then-fail
+          log('publish: asset upload failed (' + f + '): ' + e.message + (existing.has(f) ? ' — previous version kept' : ''));
+        }
+      }
+      if (asset) results[idx] = asset.browser_download_url;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(4, names.length)) }, uploadWorker));
+  const uploaded = results.filter(Boolean);
   // v11 (M16): files above the GitHub release limit are silently skipped by the
   // filter above — surface it loudly instead of reporting 'done' with no URL.
   const skippedTooLarge = fs.readdirSync(outDir)
