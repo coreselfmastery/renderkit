@@ -753,9 +753,14 @@ async function runFarm(opts) {
     plan.image.length + ' image / ' + plan.sfx.length + ' sfx / ' + plan.bgm.length + ' bgm task(s)');
   report('Kaggle farm armed: ' + credNote);
 
-  if (!(await ensureKaggle(log))) {
-    const fb = applyFallbacks(job, plan, log);
-    return { ran: false, reason: 'kaggle CLI unavailable', fallbacks: fb };
+  const hasRestCreds = !!(creds.token || (creds.username && creds.key));
+  if (!hasRestCreds) {
+    if (!(await ensureKaggle(log))) {
+      const fb = applyFallbacks(job, plan, log);
+      return { ran: false, reason: 'kaggle CLI unavailable', fallbacks: fb };
+    }
+  } else {
+    log('farm: REST credentials present — skipping CLI bootstrap');
   }
 
   const farmCfg = job.farm || {};
