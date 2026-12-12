@@ -1,13 +1,11 @@
 {
   "id": "rk-caption-test-pill-3",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T10:46:01.290Z",
-  "note": "html job",
-  "durationSeconds": 5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T10:46:02.579Z",
+  "framesTotal": 150,
+  "note": "Chromium frame capture",
+  "seconds": 1,
   "runId": "48964789210",
   "claimedAt": "2026-12-12T10:44:57.069Z"
 }
