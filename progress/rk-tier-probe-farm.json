@@ -1,7 +1,7 @@
 {
   "id": "rk-tier-probe-farm",
-  "stage": "claimed",
-  "percent": 2,
+  "stage": "failed",
+  "percent": 100,
   "runId": "48930213199",
-  "updatedAt": "2026-12-12T04:20:58.315Z"
+  "updatedAt": "2026-12-12T04:22:36.102Z"
 }
