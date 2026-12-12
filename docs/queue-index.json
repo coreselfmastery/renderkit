@@ -1,20 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:15:48.717Z",
-  "count": 1,
-  "files": [
-    {
-      "name": "rk-genprobe-3",
-      "sha": "81dd5a4cd494cd8a0b42292f2f5c60888c2c115e",
-      "meta": {
-        "id": "rk-genprobe-3",
-        "duration": 5,
-        "output": {
-          "aspect": "16:9",
-          "resolution": "1080p",
-          "fps": 24,
-          "format": "mp4"
-        }
-      }
-    }
-  ]
+  "generatedAt": "2026-12-12T12:27:34.555Z",
+  "count": 0,
+  "files": []
 }

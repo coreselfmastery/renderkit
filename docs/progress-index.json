@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T12:15:49.713Z",
-  "count": 202,
+  "generatedAt": "2026-12-12T12:27:35.006Z",
+  "count": 201,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2642,18 +2642,6 @@
         "minutesRendered": 0.01,
         "etaSec": 222,
         "seconds": 39
-      }
-    },
-    {
-      "name": "rk-genprobe-3",
-      "sha": "ffc1d9521236319fbdbae35eff48a37adea84f49",
-      "meta": {
-        "id": "rk-genprobe-3",
-        "stage": "claimed",
-        "percent": 2,
-        "runId": "48973025281",
-        "claimedAt": "2026-12-12T12:15:31.073Z",
-        "updatedAt": "2026-12-12T12:15:31.073Z"
       }
     },
     {
