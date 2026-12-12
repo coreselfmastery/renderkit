@@ -1,8 +1,13 @@
 {
   "id": "rk3d-strata",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:27:10.606Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48957619123",
-  "claimedAt": "2026-12-12T09:26:05.168Z",
-  "updatedAt": "2026-12-12T09:26:05.168Z"
+  "claimedAt": "2026-12-12T09:26:05.168Z"
 }
