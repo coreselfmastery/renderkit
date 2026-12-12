@@ -1,11 +1,11 @@
 {
   "id": "rk-v127-tour-v2b",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T07:18:37.101Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 76,
-  "seconds": 555,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T07:18:42.945Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 62,
+  "seconds": 561,
   "runId": "48945236625",
   "claimedAt": "2026-12-12T07:07:36.700Z"
 }
