@@ -1,14 +1,14 @@
 {
   "id": "rkpsy-loss",
   "stage": "capture",
-  "percent": 34,
-  "updatedAt": "2026-12-12T09:58:08.659Z",
-  "framesDone": 481,
+  "percent": 41,
+  "updatedAt": "2026-12-12T09:58:33.817Z",
+  "framesDone": 664,
   "framesTotal": 1800,
-  "minutesRendered": 16,
-  "progressFraction": 0.267,
-  "etaSec": 151,
-  "seconds": 78,
+  "minutesRendered": 22.1,
+  "progressFraction": 0.369,
+  "etaSec": 148,
+  "seconds": 103,
   "runId": "48960276313",
   "claimedAt": "2026-12-12T09:55:12.473Z"
 }
