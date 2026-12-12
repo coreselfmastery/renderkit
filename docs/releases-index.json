@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-11T21:27:13.022Z",
-  "count": 167,
+  "generatedAt": "2026-12-12T03:06:28.430Z",
+  "count": 168,
   "releases": [
+    {
+      "tag_name": "rk-five-dollars-a-day",
+      "name": "renderkit · 60s original: $5/day compounded. 25 shots, 2.4s mean, 3 depth planes, moneymoon ",
+      "published_at": "2026-12-12T03:06:09Z",
+      "created_at": "2026-12-12T03:05:58Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-five-dollars-a-day",
+      "draft": false,
+      "prerelease": false,
+      "assets": []
+    },
     {
       "tag_name": "rk-rk-v9r-30-exception",
       "name": "renderkit · TERRA 20/20 — THE EXCEPTION · v9 reel pack 2: Kaggle farm AI broll + Kokoro VO +",
