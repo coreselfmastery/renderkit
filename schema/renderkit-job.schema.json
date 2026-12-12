@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/coreselfmastery/renderkit/main/schema/renderkit-job.schema.json",
   "title": "RenderKit Job (v9)",
-  "description": "One RenderKit v10 render job. AI Agents: do NOT install anything locally — submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
+  "description": "One RenderKit v10 render job. AI Agents: do NOT install anything locally \u2014 submit directly via live RenderKit Pages or queue/<id>.json. Supports Kokoro neural TTS (54+ voices + blending + multi-speaker), WhisperX word-level timestamps, faster-whisper CPU transcription, Silero VAD speech/silence detection & jump-cutting, CapCut-style sticker/graphic tracks, keyframes, Hormozi/karaoke captions, unlimited custom WxH canvas, durations up to 4 hours, and public GitHub Releases.",
   "type": "object",
   "required": [
     "id",
@@ -30,7 +30,7 @@
             "video",
             "graphic"
           ],
-          "description": "video (default) | graphic — v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
+          "description": "video (default) | graphic \u2014 v7 still-image jobs (thumbnails/banners/logos/carousels/posts) rendered as PNG/JPG release assets"
         },
         "aspect": {
           "type": "string",
@@ -58,7 +58,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 240,
-          "description": "v11: 1..240 (engine lifted the 24/30/60 restriction — cinematic 24, broadcast 50/60, gaming 120+)"
+          "description": "v11: 1..240 (engine lifted the 24/30/60 restriction \u2014 cinematic 24, broadcast 50/60, gaming 120+)"
         },
         "format": {
           "type": "string",
@@ -75,7 +75,7 @@
         },
         "crf": {
           "type": "number",
-          "description": "Quality override — mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
+          "description": "Quality override \u2014 mp4 CRF 0-51 (default 18), webm CRF 4-63 (default 32)"
         },
         "jpegQuality": {
           "type": "integer",
@@ -202,7 +202,7 @@
     },
     "timeline": {
       "type": "object",
-      "description": "v3: declarative multi-track timeline — compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
+      "description": "v3: declarative multi-track timeline \u2014 compiled to the same virtual-clock HTML path, so preview === render. Alternative to html/htmlUrl (use one).",
       "required": [
         "tracks"
       ],
@@ -238,7 +238,7 @@
         },
         "camera": {
           "type": "object",
-          "description": "2.5D virtual camera keyframes — zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
+          "description": "2.5D virtual camera keyframes \u2014 zoom/x/y/rot interpolated with easing. Combine with track z-depth for TRUE parallax (MagnatesMedia-style camera pushes).",
           "properties": {
             "keyframes": {
               "type": "array",
@@ -269,7 +269,7 @@
                   "rot": {
                     "type": "number",
                     "default": 0,
-                    "description": "degrees — subtle 3D-style rotation"
+                    "description": "degrees \u2014 subtle 3D-style rotation"
                   },
                   "ease": {
                     "type": "string",
@@ -327,14 +327,14 @@
         },
         "tracks": {
           "type": "array",
-          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine — nothing is required to fill the timeline.",
+          "description": "Multi-track stack. Audio-ish tracks (audio/bgm/vo) mix into the audio graph; visual tracks (image/video/text/shape/counter) render on the stage in order (later = on top). GAPS are fine \u2014 nothing is required to fill the timeline.",
           "items": {
             "$ref": "#/definitions/track"
           }
         },
         "transitions": {
           "type": "array",
-          "description": "Film transitions at exact seconds — fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
+          "description": "Film transitions at exact seconds \u2014 fade, flash, ink, paper, glitch, zoom, wipe, slide, burn.",
           "items": {
             "type": "object",
             "required": [
@@ -356,6 +356,8 @@
                   "wipe",
                   "zoom",
                   "ink",
+                  "paper",
+                  "slide",
                   "glitch",
                   "burn",
                   "whip",
@@ -363,7 +365,7 @@
                   "blur",
                   "circleOpen"
                 ],
-                "description": "ink = growing black blot (MagnatesMedia-style); paper = cutout card sweep; glitch = RGB slice tears"
+                "description": "ink = growing black blot (MagnatesMedia-style); paper = cutout card sweep; slide = directional color bar sweep; glitch = RGB slice tears"
               },
               "dur": {
                 "type": "number",
@@ -550,11 +552,11 @@
     },
     "audio": {
       "type": "object",
-      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' … (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) — synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
+      "description": "Audio mixdown. Any src may be a SYNTH name (v3): 'sfx:tick', 'sfx:whoosh', 'sfx:impact', 'sfx:riser', 'sfx:coin' \u2026 (31 sounds) or 'bgm:dark' | 'bgm:tense' | 'bgm:lofi' (looped beds) \u2014 synthesized locally, keyless, no downloads. VO + BGM + SFX + autoSFX mix by FFmpeg; BGM auto-ducks under voiceover.",
       "properties": {
         "vo": {
           "type": "array",
-          "description": "Voiceover tracks — the timing backbone. Align captions/SFX to these starts. Premade voices ONLY via Kokoro-82M ('kokoro:<voice>[@speed]:<text>', dual blends 'af_heart:0.6+am_michael:0.4', or 'tts:<text>'). Voice cloning is deprecated and auto-converts to Kokoro.",
+          "description": "Voiceover tracks \u2014 the timing backbone. Align captions/SFX to these starts. Premade voices ONLY via Kokoro-82M ('kokoro:<voice>[@speed]:<text>', dual blends 'af_heart:0.6+am_michael:0.4', or 'tts:<text>'). Voice cloning is deprecated and auto-converts to Kokoro.",
           "items": {
             "type": "object",
             "required": [
@@ -630,7 +632,7 @@
         },
         "sfx": {
           "type": "array",
-          "description": "One-shot sound effects — at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}. v9 farm: 'gen:<prompt>' = MMAudio (MIT) sound effect on Kaggle; baked synth pack (sfx:name) remains keyless.",
+          "description": "One-shot sound effects \u2014 at exact timestamps. Synth names make this instant: {src:'sfx:impact', at:2.4}. v9 farm: 'gen:<prompt>' = MMAudio (MIT) sound effect on Kaggle; baked synth pack (sfx:name) remains keyless.",
           "items": {
             "type": "object",
             "required": [
@@ -644,7 +646,7 @@
                 "type": "number",
                 "minimum": 0,
                 "default": 0,
-                "description": "Play at (seconds — mm:ss strings also accepted)"
+                "description": "Play at (seconds \u2014 mm:ss strings also accepted)"
               },
               "volume": {
                 "type": "number",
@@ -657,7 +659,7 @@
         },
         "autoSfx": {
           "type": "object",
-          "description": "SFX automatically fired from caption timing — a tick on EVERY word (or every caption)",
+          "description": "SFX automatically fired from caption timing \u2014 a tick on EVERY word (or every caption)",
           "required": [
             "src"
           ],
@@ -1013,7 +1015,7 @@
     },
     "farm": {
       "type": "object",
-      "description": "v9 KAGGLE GPU FARM — real AI generation on auto-pushed Kaggle T4 x2 kernels (both GPUs, fp16, private + internet). RenderKit generates a fresh notebook per job (never preset), pushes it, waits, and maps the outputs straight back into this job. Needs repo secrets KAGGLE_USERNAME + KAGGLE_KEY; without them every farm task transparently falls back to keyless paths (pollinations images / synth SFX / synth BGM beds / Kokoro voice) so jobs ALWAYS render.",
+      "description": "v9 KAGGLE GPU FARM \u2014 real AI generation on auto-pushed Kaggle T4 x2 kernels (both GPUs, fp16, private + internet). RenderKit generates a fresh notebook per job (never preset), pushes it, waits, and maps the outputs straight back into this job. Needs repo secrets KAGGLE_USERNAME + KAGGLE_KEY; without them every farm task transparently falls back to keyless paths (pollinations images / synth SFX / synth BGM beds / Kokoro voice) so jobs ALWAYS render.",
       "properties": {
         "enabled": {
           "type": "boolean",
@@ -1032,7 +1034,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 16,
-          "description": "concurrent Kaggle kernels (default 3) — more shards queue behind this"
+          "description": "concurrent Kaggle kernels (default 3) \u2014 more shards queue behind this"
         },
         "timeoutMinutes": {
           "type": "number",
@@ -1042,7 +1044,7 @@
         },
         "images": {
           "type": "array",
-          "description": "Z-Image-Turbo (Apache-2.0) image tasks — outputs register as assets, reference anywhere by id",
+          "description": "Z-Image-Turbo (Apache-2.0) image tasks \u2014 outputs register as assets, reference anywhere by id",
           "items": {
             "type": "object",
             "required": [
@@ -1134,7 +1136,7 @@
         },
         "bgm": {
           "type": "array",
-          "description": "ACE-Step v1.5 turbo (MIT) music tasks — instrumental beds or full songs",
+          "description": "ACE-Step v1.5 turbo (MIT) music tasks \u2014 instrumental beds or full songs",
           "items": {
             "type": "object",
             "required": [
@@ -1192,7 +1194,7 @@
               },
               "text": {
                 "type": "string",
-                "description": "script — WhisperX word-aligns it for captions automatically"
+                "description": "script \u2014 WhisperX word-aligns it for captions automatically"
               },
               "ref": {
                 "type": "string",
@@ -1242,7 +1244,7 @@
         },
         "end": {
           "type": "number",
-          "description": "until (s) — gaps between tracks are fine"
+          "description": "until (s) \u2014 gaps between tracks are fine"
         },
         "z": {
           "type": "number",
@@ -1320,7 +1322,7 @@
             "pick": {
               "type": "integer",
               "default": 0,
-              "description": "Which result (0-based) — flip through candidates"
+              "description": "Which result (0-based) \u2014 flip through candidates"
             },
             "orientation": {
               "type": "string",
@@ -1514,7 +1516,7 @@
             "size": {
               "type": "number",
               "default": 8,
-              "description": "font size in vh-rem units (8 ≈ 8% of height)"
+              "description": "font size in vh-rem units (8 \u2248 8% of height)"
             },
             "weight": {
               "type": [
@@ -1703,10 +1705,10 @@
     },
     "edit": {
       "type": "object",
-      "description": "Image edit pipeline. Runs BEFORE capture/compose — processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
+      "description": "Image edit pipeline. Runs BEFORE capture/compose \u2014 processed images replace the asset (as data: URL in the page) and the layer source (alpha preserved).",
       "properties": {
         "removeBg": {
-          "description": "Remove the background: true (AI via rembg — auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} — THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
+          "description": "Remove the background: true (AI via rembg \u2014 auto-installed on CI) or {model: 'u2net'|'isnet-general-use'|'silueta'...} \u2014 THE tool for layered 2D cutouts (MagnatesMedia-style: cut people/objects out of photos, then stack them at different z for parallax)",
           "anyOf": [
             {
               "type": "boolean"
