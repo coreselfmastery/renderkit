@@ -1,13 +1,11 @@
 {
   "id": "rkpsy-dopamine",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T09:56:54.723Z",
-  "note": "html job",
-  "durationSeconds": 60,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T09:56:57.187Z",
+  "framesTotal": 1800,
+  "note": "Chromium frame capture",
+  "seconds": 2,
   "runId": "48960264874",
   "claimedAt": "2026-12-12T09:55:06.000Z"
 }
