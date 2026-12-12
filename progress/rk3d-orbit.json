@@ -1,11 +1,11 @@
 {
   "id": "rk3d-orbit",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T09:32:30.835Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 32,
-  "seconds": 285,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T09:32:50.390Z",
+  "note": "publishing public release",
+  "etaSec": 9,
+  "seconds": 304,
   "runId": "48957608529",
   "claimedAt": "2026-12-12T09:25:55.014Z"
 }
