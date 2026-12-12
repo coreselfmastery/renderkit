@@ -1,20 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:12:44.285Z",
-  "count": 1,
-  "files": [
-    {
-      "name": "five-dollars-a-day",
-      "sha": "5845a6db2951f66e95372fe1d9b21eacc387c99e",
-      "meta": {
-        "id": "five-dollars-a-day",
-        "duration": 60,
-        "output": {
-          "aspect": "9:16",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    }
-  ]
+  "generatedAt": "2026-12-12T03:30:12.446Z",
+  "count": 0,
+  "files": []
 }
