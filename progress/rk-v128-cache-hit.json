@@ -1,11 +1,11 @@
 {
   "id": "rk-v128-cache-hit",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T08:39:54.974Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 4,
-  "seconds": 37,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T08:39:58.725Z",
+  "note": "publishing public release",
+  "etaSec": 1,
+  "seconds": 40,
   "runId": "48953281115",
   "claimedAt": "2026-12-12T08:38:06.223Z"
 }
