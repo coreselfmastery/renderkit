@@ -142,7 +142,7 @@ function main() {
 function pushWithRetry(tries = 5) {
   for (let i = 0; i < tries; i++) {
     try {
-      pushWithRetry();
+      execFileSync('git', ['push', '-q']);
       return;
     } catch (e) {
       if (i === tries - 1) throw e;

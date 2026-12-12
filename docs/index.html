@@ -641,22 +641,21 @@
 <!-- ============ FARM TAB (v10 Kaggle GPU Farm) ============ -->
 <section id="tab-farm" hidden>
   <div class="card" style="max-width:1080px">
-    <h2>Kaggle GPU Farm <span class="tagv3">v10.1 · ARMED IN-REPO · image/sfx/bgm on T4 x2 · Kokoro CPU voice</span></h2>
+    <h2>Kaggle GPU Farm <span class="tagv3">v12.8 · KAGGLE-MOUNTED WEIGHTS · image/sfx/bgm on T4 x2 · Kokoro CPU voice</span></h2>
     <p style="margin:6px 0 14px;font-size:14px;line-height:1.55">
       Write <code>ai:</code> / <code>gen:</code> sources (or a <code>farm{}</code> block with global <code>style</code> / <code>negativePrompt</code>) and RenderKit
       <b>generates a fresh Kaggle notebook per job</b> — never preset — pushes it with the Kaggle API, runs it on
       <b>free T4 x2</b> (both GPUs, fp16, all vCPUs, private + internet), polls, and maps the outputs straight back into your
       video. <b>v10.1: one separate notebook per GPU modality (image / sfx / bgm — up to 3 notebooks, pooled at 2 concurrent to match Kaggle's T4 x2 session cap)</b>, unlimited notebooks behind the pool, chunked jobs
       auto-dedupe kernels by task hash, session limits waited out automatically.
-      <b>Farm is ARMED out of the box</b> — the committed <code>farm/kaggle.json</code> carries the API token, so any AI agent
-      (or the GUI, or a plain <code>curl</code> to <code>queue/</code>) gets real T4 x2 renders with ZERO setup.
+      <b>v12.8 speed stack:</b> SDXL weights mount locally via Kaggle <code>model_sources</code> (0s download), repeat prompts hit the <code>rk-farm-cache</code> asset cache (&lt;1s, 0 GPU wait), and <code>sdxl-fast</code> (14 steps) speeds drafts by ~40%. Armed on the live farm via the <code>KAGGLE_API_TOKEN</code> repository secret (keyed relay tier or PAT).
       <b>Kaggle unavailable? Every farm task silently falls back to keyless paths</b> (pollinations images, synth SFX/BGM,
       Kokoro voice) — jobs ALWAYS render.
     </p>
     <div class="hint" style="margin:0 0 10px">
       <b>Credential sources (any one arms the farm):</b>
-      1&#41; committed <code>farm/kaggle.json</code> — <code>{"username": "&hellip;", "token": "KGAT_&hellip;"}</code> (default, works instantly)
-      2&#41; env / repo secret <code>KAGGLE_API_TOKEN</code> (new-style API token, beats the file)
+      1&#41; env / repo secret <code>KAGGLE_API_TOKEN</code> (recommended — armed on RenderKit Actions runner)
+      2&#41; local untracked <code>farm/kaggle.json</code> — <code>{"username": "&hellip;", "token": "KGAT_&hellip;"}</code>
       3&#41; env / repo secrets <code>KAGGLE_USERNAME</code> + <code>KAGGLE_KEY</code> (classic kaggle.json)
       4&#41; <code>~/.kaggle/kaggle.json</code> on the runner.
       Create your own: kaggle.com &rarr; Settings &rarr; API Tokens &rarr; <i>Create Token</i>.

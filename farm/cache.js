@@ -139,7 +139,7 @@ async function publishFarmCacheAssets({ token, repo, files, log }) {
           name: 'renderkit · farm asset cache',
           body: 'Content-addressed Kaggle GPU farm output cache (auto-managed).',
           draft: false,
-          prerelease: false
+          prerelease: true
         }),
         signal: AbortSignal.timeout(10000)
       });

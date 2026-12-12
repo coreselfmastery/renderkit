@@ -13,13 +13,13 @@ const assert = require('assert');
 const { spawnSync } = require('child_process');
 
 const { CATALOG, DEFAULT_MODEL, getModel, SFX_KEYWORD_MAP, BGM_MOOD_MAP } = require('./models');
-const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef, normalizeRef } = require('./kaggle');
+const { buildSlug, parseStatus, kaggleConfig, readFarmCreds, parsePushedRef, normalizeRef, cancelKernel, restPushKernel, restKernelStatus } = require('./kaggle');
 const {
   buildKernel, buildImageRunnerSource, buildSfxRunnerSource, buildBgmRunnerSource, taskHash
 } = require('./notebooks');
 const { taskCacheKey, lookupLocalCache, saveLocalCache } = require('./cache');
 const {
-  scanFarmTasks, applyFallbacks, applyFarmOutputs, parseCloneSrc, pollinationsUrl, synthSfxFor, synthBgmFor, SHARD_SIZE
+  scanFarmTasks, applyFallbacks, applyFarmOutputs, parseCloneSrc, pollinationsUrl, synthSfxFor, synthBgmFor, SHARD_SIZE, MAX_SESSION_WAIT_MS
 } = require('./run-farm');
 
 let passed = 0;
@@ -477,6 +477,94 @@ t('v12.8 runFarm: cache hit skips Kaggle kernel push (<1s)', async () => {
     if (!savedEnv.RK_KAGGLE_KEY) delete process.env.RK_KAGGLE_KEY;
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+
+t('v12.8 kaggle: cancelKernel (DeleteKernel + fallback), sessionTimeoutSeconds, QUEUED status', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rk-push-timeout-'));
+  const origFetch = global.fetch;
+  try {
+    const calls = [];
+    global.fetch = async (url, init) => {
+      calls.push({ url, body: JSON.parse(init.body) });
+      if (url.endsWith('/DeleteKernel')) {
+        return { ok: true, status: 200, json: async () => ({}) };
+      }
+      throw new Error('unexpected SaveKernel call when DeleteKernel succeeded');
+    };
+    const r1 = await cancelKernel({ token: 'KGAT_test' }, 'corethrive/rk-foo');
+    assert.strictEqual(r1.ok, true);
+    assert.strictEqual(r1.method, 'delete');
+    assert.strictEqual(calls.length, 1);
+    assert.deepStrictEqual(calls[0].body, { userName: 'corethrive', kernelSlug: 'rk-foo' });
+
+    calls.length = 0;
+    global.fetch = async (url) => {
+      calls.push(url);
+      if (url.endsWith('/DeleteKernel')) return { ok: false, status: 500, json: async () => ({ error: 'boom' }) };
+      return { ok: true, status: 200, json: async () => ({ ref: '/code/corethrive/rk-foo' }) };
+    };
+    const r2 = await cancelKernel({ token: 'KGAT_test' }, 'corethrive/rk-foo');
+    assert.strictEqual(r2.ok, true);
+    assert.strictEqual(r2.method, 'noop-save');
+    assert.strictEqual(calls.length, 2);
+
+    fs.writeFileSync(path.join(dir, 'kernel-metadata.json'), JSON.stringify({
+      id: 'corethrive/rk-to-test', title: 'rk-to-test', code_file: 'nb.ipynb'
+    }));
+    fs.writeFileSync(path.join(dir, 'nb.ipynb'), JSON.stringify({ cells: [] }));
+    let pushedBody = null;
+    global.fetch = async (url, init) => {
+      const body = JSON.parse(init.body);
+      if (url.endsWith('/SaveKernel')) {
+        pushedBody = body;
+        return { ok: true, status: 200, json: async () => ({ ref: '/code/corethrive/rk-to-test', versionNumber: 1 }) };
+      }
+      if (url.endsWith('/GetKernelSessionStatus')) {
+        return { ok: true, status: 200, json: async () => ({}) };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    };
+    await restPushKernel({ token: 'KGAT_test' }, dir, 'corethrive/rk-to-test', { timeoutMs: 45 * 60000 });
+    assert.strictEqual(pushedBody.sessionTimeoutSeconds, 3000, '45m + 5m grace = 3000s');
+    const qs = await restKernelStatus({ token: 'KGAT_test' }, 'corethrive/rk-to-test');
+    assert.strictEqual(qs.status, 'running');
+    assert.strictEqual(qs.state, 'QUEUED');
+  } finally {
+    global.fetch = origFetch;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+t('v12.8 notebooks: SFX and BGM speed stack (AST, hf_transfer, TF32, --no-deps, uv tuning)', () => {
+  const kSfx = buildKernel({ jobId: 's1', modality: 'sfx', shard: 0, tasks: [{ id: 's1', prompt: 'thunder', seconds: 4 }], username: 'u' });
+  const nbSfx = JSON.parse(kSfx.files['renderkit-farm.ipynb']);
+  pyOk(nbSfx.cells[1].source, 'sfx parent');
+  const sfxRunner = buildSfxRunnerSource();
+  pyOk(sfxRunner, 'sfx runner');
+  assert.ok(nbSfx.cells[1].source.includes('"--no-deps"'), 'SFX fast --no-deps pip attempt present');
+  assert.ok(nbSfx.cells[1].source.includes('hf_transfer'), 'SFX hf_transfer enabled');
+  assert.ok(nbSfx.cells[1].source.includes('"v12.8"'), 'SFX v12.8 stamp');
+  assert.ok(sfxRunner.includes('allow_tf32 = True'), 'SFX TF32 enabled');
+
+  const kBgm = buildKernel({ jobId: 'b1', modality: 'bgm', shard: 0, tasks: [{ id: 'b1', prompt: 'dark synth', seconds: 30 }], username: 'u' });
+  const nbBgm = JSON.parse(kBgm.files['renderkit-farm.ipynb']);
+  pyOk(nbBgm.cells[1].source, 'bgm parent');
+  const bgmRunner = buildBgmRunnerSource('[]');
+  pyOk(bgmRunner, 'bgm runner');
+  assert.ok(nbBgm.cells[1].source.includes('UV_CONCURRENT_DOWNLOADS'), 'BGM concurrent uv downloads enabled');
+  assert.ok(nbBgm.cells[1].source.includes('hf_transfer'), 'BGM hf_transfer installed in venv');
+  assert.ok(nbBgm.cells[1].source.includes('"v12.8"'), 'BGM v12.8 stamp');
+  assert.ok(bgmRunner.includes('allow_tf32 = True'), 'BGM TF32 enabled');
+});
+
+t('v12.8 orchestration & CI index scripts: bounded session wait & no recursive pushWithRetry', () => {
+  assert.ok(MAX_SESSION_WAIT_MS > 0 && MAX_SESSION_WAIT_MS <= 5 * 60000, 'MAX_SESSION_WAIT_MS bounded <= 5 min');
+  const gi = fs.readFileSync(path.join(__dirname, '..', '.github', 'scripts', 'gallery-index.js'), 'utf8');
+  const ji = fs.readFileSync(path.join(__dirname, '..', '.github', 'scripts', 'jobs-index.js'), 'utf8');
+  assert.ok(gi.includes("execFileSync('git', ['push', '-q'])"), 'gallery-index executes git push');
+  assert.ok(ji.includes("execFileSync('git', ['push', '-q'])"), 'jobs-index executes git push');
+  assert.ok(gi.includes('rk-farm-cache'), 'gallery-index excludes rk-farm-cache from gallery');
 });
 
 Promise.all(asyncTests).then(() => {

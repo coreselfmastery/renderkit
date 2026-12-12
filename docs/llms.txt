@@ -1,4 +1,4 @@
-# RenderKit v12.7 — Agent Guide (fast path first)
+# RenderKit v12.8 — Agent Guide (fast path first)
 
 RenderKit renders creative videos (MP4/WebM/PNG) in GitHub Actions.
 No install, no account, no browser needed. Everything below is callable
@@ -36,8 +36,9 @@ Same id + same content = same job (idempotent, never re-renders).
 ## Keyed tier (optional — farm GPU + full limits)
 Set x-relay-key (header) or body {"key": ...} to the Worker's RELAY_KEY
 secret. A MISSING key is still fine (anonymous tier above); only a WRONG
-key is a 401. Key holders may submit farm:/gen:/ai: jobs and the Kaggle
-GPU farm. Agents: RK_RELAY_KEY env var does this automatically in rk.mjs.
+key is a 401. Key holders may submit farm:/gen:/ai: jobs and the Kaggle GPU farm
+(v12.8: Kaggle-mounted SDXL weights, sdxl-fast 14-step preset, and
+content-addressed rk-farm-cache for <1s repeat hits). Agents: RK_RELAY_KEY env var does this automatically in rk.mjs.
 Your own PAT path (below) stays exactly as it was — nothing was removed.
 
 ## CLI (optional convenience — zero dependencies; python3 rk.py mirrors it)

@@ -59,7 +59,7 @@ function main() {
     if (d.length < 100) break;
   }
   const releases = all
-    .filter((r) => /^rk-/i.test(r.tag_name || '') && !(r.draft || r.prerelease))
+    .filter((r) => /^rk-/i.test(r.tag_name || '') && !/^rk-farm-cache$/i.test(r.tag_name || '') && !(r.draft || r.prerelease))
     .map(slim);
   if (!releases.length) { console.log('no rk-* releases found — nothing to write'); return; }
 
@@ -97,7 +97,7 @@ function main() {
 function pushWithRetry(tries = 5) {
   for (let i = 0; i < tries; i++) {
     try {
-      pushWithRetry();
+      execFileSync('git', ['push', '-q']);
       return;
     } catch (e) {
       if (i === tries - 1) throw e;

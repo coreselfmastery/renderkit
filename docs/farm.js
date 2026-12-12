@@ -11,8 +11,11 @@
 const RK_FARM_MODELS = {
   image: [
     { id: 'sdxl', name: 'SDXL Base 1.0', vendor: 'Stability AI', license: 'Open RAIL++-M',
-      vram: '3.5B · ~7 GB fp16 · 16 GB T4 proven', flag: 'DEFAULT (v10.1)',
-      why: 'Fast 24-step DPMSolver++ Karras schedule with parent-process HF weight caching (prevents dual-T4 RAM OOM), automatic aspect inheritance, farm.style consistency, and built-in anti-watermark negative prompts.' },
+      vram: '3.5B · ~7 GB fp16 · 16 GB T4 proven', flag: 'DEFAULT (v12.8)',
+      why: '24-step DPMSolver++ Karras on Kaggle-mounted weights (/kaggle/input 0s download + hf_transfer fallback), TF32 + cuDNN benchmark, content-addressed rk-farm-cache (<1s repeats), and anti-watermark negative prompts.' },
+    { id: 'sdxl-fast', name: 'SDXL Base 1.0 (Fast 14-step)', vendor: 'Stability AI', license: 'Open RAIL++-M',
+      vram: '3.5B · ~7 GB fp16 · ~40% faster inference', flag: 'FAST PRESET (v12.8)',
+      why: '14-step DPMSolver++ Karras preset (guidance 5.5) on Kaggle-mounted SDXL weights — ideal for rapid storyboards, multi-beat b-roll, and drafts.' },
     { id: 'zimage-turbo', name: 'Z-Image-Turbo', vendor: 'Alibaba Tongyi-MAI', license: 'Apache-2.0',
       vram: '6B DiT · 16-20 GB full-size · OPT-IN', flag: 'OPT-IN (capped)',
       why: 'Top-ranked open image model of 2026 — photoreal, EN/CN text-in-image, 8 NFEs. On a 14.6 GB T4 it runs as an explicit opt-in (model: "zimage-turbo") with bf16 + cpu-offload at a capped canvas, then upscales to your exact WxH. Shines on bigger GPUs.' }

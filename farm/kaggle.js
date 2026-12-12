@@ -163,15 +163,20 @@ async function restKernelStatus(creds, ref) {
   }
   const st = String((r.json.status || '')).toUpperCase();
   const s2 = st.indexOf('.') >= 0 ? st.split('.').pop() : st; // 'KernelWorkerStatus.COMPLETE' -> 'COMPLETE'
-  if (/CANCEL/.test(s2)) return { status: 'cancel' };
-  if (/ERROR|FAIL/.test(s2)) return { status: 'error', raw: String(r.json.failureMessage || '').slice(0, 200) };
-  if (/COMPLETE/.test(s2)) return { status: 'complete' };
-  return { status: 'running' }; // QUEUED / RUNNING / etc
+  const state = s2 || 'QUEUED'; // Protobuf JSON omits KernelWorkerStatus.QUEUED = 0
+  if (/CANCEL/.test(state)) return { status: 'cancel', state };
+  if (/ERROR|FAIL/.test(state)) return { status: 'error', state, raw: String(r.json.failureMessage || '').slice(0, 200) };
+  if (/COMPLETE/.test(state)) return { status: 'complete', state };
+  return { status: 'running', state }; // QUEUED / RUNNING / etc
 }
 
-async function restPushKernel(creds, dir, ref) {
+async function restPushKernel(creds, dir, ref, opts = {}) {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'kernel-metadata.json'), 'utf8'));
   const notebookText = fs.readFileSync(path.join(dir, meta.code_file || 'renderkit-farm.ipynb'), 'utf8');
+  const timeoutMs = Number(opts && opts.timeoutMs);
+  const sessionTimeoutSeconds = Number.isFinite(timeoutMs) && timeoutMs > 0
+    ? Math.min(7200, Math.max(900, Math.ceil(timeoutMs / 1000) + 300))
+    : 3900;
   const body = {
     slug: meta.id || ref,
     newTitle: meta.title,
@@ -188,7 +193,7 @@ async function restPushKernel(creds, dir, ref) {
     modelDataSources: meta.model_sources || [],
     categoryIds: meta.keywords || [],
     machineShape: meta.machine_shape || 'NvidiaTeslaT4',
-    sessionTimeoutSeconds: 43200
+    sessionTimeoutSeconds
   };
   const r = await restCall('kernels.KernelsApiService', 'SaveKernel', body, creds, 180000);
   if (!r.ok) {
@@ -444,12 +449,12 @@ function parsePushedRef(out) {
  * really exposed (from the returned /code/ URL; equals `ref` when the kernel
  * title resolves to the metadata id slug, which v10 guarantees).
  */
-async function pushKernel(dir, { ref, accelerator = true, token } = {}) {
+async function pushKernel(dir, { ref, accelerator = true, token, timeoutMs } = {}) {
   const creds = kaggleConfig();
   if (creds && (creds.token || (creds.username && creds.key))) {
     // v10 REST push — the CLI is not needed at all (runners reject pip installs)
     try {
-      const rr = await restPushKernel(creds, dir, ref);
+      const rr = await restPushKernel(creds, dir, ref, { timeoutMs });
       if (rr.actualRef && rr.actualRef !== ref) { /* keep actualRef; caller reconciles */ }
       return Object.assign(rr, { ref });
     } catch (e) {
@@ -505,14 +510,46 @@ function kernelUrl(ref) {
   return 'https://www.kaggle.com/code/' + ref;
 }
 
-/** v12.7: cancel a kernel's running/queued GPU session. Kaggle has NO public
- * cancel API (kaggle-cli#1169), but pushing a NEW VERSION of the same kernel
- * slug with a no-op CPU notebook ends the previous version's session — the
- * GPU slot frees seconds later. Used (a) by the engine when a kernel fails
- * terminally after a successful push (the e2e-1 leak: sessions allocated,
- * poll failed on a garbage ref, nobody freed them — 2 GPU slots stuck for
- * hours) and (b) by scripts/kaggle-cleanup via workflow_dispatch. */
+/** v12.8: delete/cancel a kernel's running/queued GPU session.
+ *  Verified live: pushing a CPU v2 notebook via SaveKernel did NOT terminate
+ *  an active v1 GPU batch session lock (slots stayed blocked for >2 hours).
+ *  DeleteKernel immediately stops the session and frees the GPU slot in <2s.
+ *  Falls back to CPU SaveKernel only if DeleteKernel returns a non-404 error. */
+async function restDeleteKernel(creds, ref) {
+  const r = await restCall('kernels.KernelsApiService', 'DeleteKernel', splitRef(ref), creds, 60000);
+  return {
+    ok: !!(r.ok && !r.json.error),
+    status: r.status,
+    error: r.json.error ? String(r.json.error.message || r.json.error).slice(0, 200) : null
+  };
+}
+
+async function restListKernels(creds, opts = {}) {
+  const body = {
+    group: opts.group != null ? opts.group : 8, // Group.PUBLIC_AND_USERS_PRIVATE
+    user: opts.user || (creds && creds.username) || undefined,
+    pageSize: Math.min(100, Math.max(1, Number(opts.pageSize) || 50)),
+    page: Math.max(1, Number(opts.page) || 1)
+  };
+  const r = await restCall('kernels.KernelsApiService', 'ListKernels', body, creds, 60000);
+  return {
+    ok: !!(r.ok && !r.json.error),
+    status: r.status,
+    kernels: Array.isArray(r.json.kernels) ? r.json.kernels : [],
+    error: r.json.error ? String(r.json.error.message || r.json.error).slice(0, 200) : null
+  };
+}
+
+async function restQuotaStats(creds, accelerator = 1) {
+  const r = await restCall('kernels.KernelsApiService', 'GetAcceleratorQuotaStatistics', { accelerator }, creds, 30000);
+  return { ok: !!(r.ok && !r.json.error), status: r.status, json: r.json || {} };
+}
+
 async function cancelKernel(creds, ref) {
+  const del = await restDeleteKernel(creds, ref);
+  if (del.ok || del.status === 404) {
+    return { ok: true, method: del.status === 404 ? 'already-gone' : 'delete', status: del.status, error: null };
+  }
   const noop = JSON.stringify({
     cells: [{ id: 'cancel', cell_type: 'code', source: ['pass'], outputs: [], execution_count: null, metadata: {} }],
     metadata: { kernelspec: { display_name: 'Python 3', language: 'python', name: 'python3' }, language_info: { name: 'python' } },
@@ -526,7 +563,7 @@ async function cancelKernel(creds, ref) {
     language: 'python',
     kernelType: 'notebook',
     isPrivate: true,
-    enableGpu: false,           // the point: a CPU session replaces the GPU one
+    enableGpu: false,
     enableTpu: false,
     enableInternet: false,
     datasetDataSources: [], competitionDataSources: [], kernelDataSources: [], modelDataSources: [],
@@ -534,11 +571,12 @@ async function cancelKernel(creds, ref) {
     sessionTimeoutSeconds: 600
   };
   const r = await restCall('kernels.KernelsApiService', 'SaveKernel', body, creds, 60000);
-  return { ok: !!(r.ok && !r.json.error), status: r.status, error: r.json.error ? String(r.json.error).slice(0, 200) : null };
+  return { ok: !!(r.ok && !r.json.error), method: 'noop-save', status: r.status, error: r.json.error ? String(r.json.error).slice(0, 200) : null };
 }
 
 module.exports = {
   kaggleConfig, readFarmCreds, farmAvailable, ensureKaggle, kaggle, kaggleCmd, resolveUsername,
   restKernelStatus, restPushKernel, restPullOutput, restIntrospect, restCall, normalizeRef, cancelKernel,
+  restDeleteKernel, restListKernels, restQuotaStats,
   buildSlug, parseStatus, kernelStatus, kernelExists, pushKernel, pullOutput, kernelUrl, parsePushedRef
 };

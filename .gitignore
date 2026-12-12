@@ -11,6 +11,6 @@ out/
 -e 
 __pycache__/
 *.pyc
-farm/
+out/*/farm/
 kaggle.json
 .wrangler/
