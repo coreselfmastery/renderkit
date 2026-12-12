@@ -1,6 +1,6 @@
 {
   "id": "finance-reel-60s-formula",
-  "notes": "FINANCE REELS FORMULA (60s template) — swap topic, numbers, captions. Same structure powers examples/finance-reel-30s.json",
+  "notes": "FINANCE REELS FORMULA (60s template) \u2014 swap topic, numbers, captions. Same structure powers examples/finance-reel-30s.json",
   "duration": 60,
   "seed": 42,
   "output": {
@@ -15,7 +15,7 @@
     "4-12s   SETUP    the everyday sacrifice crossed out -> invested instead",
     "12-24s  ENGINE   the math made visible: rolling counters, rate badge, growing bars",
     "24-40s  PAYOFF   the REAL future value on an exponential curve with milestone pills",
-    "40-52s  TWIST    'most people quit at year 3' — flat line vs curve gap, retention spike",
+    "40-52s  TWIST    'most people quit at year 3' \u2014 flat line vs curve gap, retention spike",
     "52-60s  CTA      'TIME BEATS MONEY' + subscribe sticker + end card",
     "RULES: one idea only; every number animated; captions <= 6 words/line; sfx on every beat",
     "HOOK FORMULAS: loss framing | forbidden knowledge | absurd math | contrarian"
@@ -82,7 +82,7 @@
       },
       {
         "type": "text",
-        "text": "$300/MONTH AT 8% — THE REAL FORMULA",
+        "text": "$300/MONTH AT 8% \u2014 THE REAL FORMULA",
         "start": 22,
         "end": 30,
         "kinetic": "karaoke",
@@ -204,7 +204,7 @@
       },
       {
         "type": "audio",
-        "src": "sfx:level-up",
+        "src": "sfx:ding",
         "at": 52.2,
         "volume": 0.8
       }
