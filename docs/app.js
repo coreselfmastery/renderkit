@@ -659,8 +659,9 @@ $('#btnPreview').addEventListener('click', () => {
   openModal('Job JSON' + (errs ? ' — ' + errs.length + ' problem(s)' : ' — valid'), JSON.stringify(job, null, 2), errs);
 });
 /* v12.6: tokenless CLOUD FRAMES — the relay's /v1/preview renders 3-12 real
- * frames on the farm (~90s, no PAT, no browser). The one integration the
- * panel previously didn't touch — now wired. */
+ * frames. v12.7: when the relay has a warm preview host (RK_PREVIEW_URL) the
+ * frames come back INLINE in the POST response (jpgB64, ~1-3s) — handled
+ * first; otherwise it's the ~90s Actions/Pages path with URL frames. */
 $('#btnCloudFrames').addEventListener('click', async () => {
   const relay = relayUrlEffective().replace(/\/$/, '');
   const job = collectJob();
@@ -670,6 +671,26 @@ $('#btnCloudFrames').addEventListener('click', async () => {
   const dur = parseDur(job.duration) || 10;
   const at = [Math.min(2, dur * 0.25), Math.max(3, Math.round(dur / 2)), Math.max(4, dur - 1)].map((n) => Number(n.toFixed(1))).slice(0, 3);
   const btn = $('#btnCloudFrames');
+
+  /* one renderer for both frame shapes: {t, url} (Pages) or {t, jpgB64} (warm host) */
+  const showFrames = (frames, mode, ms) => {
+    const src = (f) => f.url ? esc(f.url) : ('data:image/jpeg;base64,' + f.jpgB64);
+    btn.disabled = false;
+    btn.textContent = '☁ cloud frames (~90s)';
+    openModal('Cloud frames — ' + job.id, frames.map((f) => 't=' + f.t + 's -> frame').join('\n'), null);
+    const root = $('#modalRoot');
+    const body = root.querySelector('.m-body');
+    if (body) {
+      body.innerHTML = '<p class="hint">' + (mode === 'warm-host'
+        ? 'Rendered in ' + (ms != null ? (Math.round(ms / 100) / 10) + 's' : 'seconds') + ' by the warm preview host via the relay'
+        : 'Rendered by the farm via the zero-token relay') + ' — timestamps ' + at.join('s, ') + 's</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">' +
+        frames.map((f) => '<a href="' + src(f) + '" target="_blank" rel="noopener" title="t=' + esc(f.t) + 's"><img src="' + src(f) + '" style="width:100%;border-radius:8px;border:1px solid var(--border2)" loading="lazy"></a>').join('') +
+        '</div>';
+    }
+    toast('Cloud frames ready — ' + frames.length + ' frame(s)' + (mode === 'warm-host' ? ' (warm host)' : ''), 'ok');
+  };
+
   btn.disabled = true; btn.textContent = '☁ requesting…';
   try {
     const res = await fetch(relay + '/v1/preview', {
@@ -679,26 +700,19 @@ $('#btnCloudFrames').addEventListener('click', async () => {
     });
     const d = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    if (d.state === 'ready' && Array.isArray(d.frames) && d.frames.length) {
+      showFrames(d.frames, d.mode, d.renderedInMs);   // warm host — inline JPEG frames
+      return;
+    }
     btn.textContent = '☁ rendering… ~90s';
     const poll = setInterval(async () => {
       try {
         const r = await fetch(relay + '/v1/preview/' + encodeURIComponent(job.id), { cache: 'no-store' });
         if (!r.ok) return;
         const st = await r.json();
-        if (st.state === 'ready') {
+        if (st.state === 'ready' && Array.isArray(st.frames) && st.frames.length) {
           clearInterval(poll);
-          btn.disabled = false; btn.textContent = '☁ cloud frames (~90s)';
-          openModal('Cloud frames — ' + job.id,
-            st.frames.map((f) => 't=' + f.t + 's -> ' + f.url).join('\n'), null);
-          const root = $('#modalRoot');
-          const body = root.querySelector('.m-body');
-          if (body) {
-            body.innerHTML = '<p class="hint">Rendered by the farm via the zero-token relay — timestamps ' + at.join('s, ') + 's</p>' +
-              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">' +
-              st.frames.map((f) => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" title="t=' + esc(f.t) + 's"><img src="' + esc(f.url) + '" style="width:100%;border-radius:8px;border:1px solid var(--border2)" loading="lazy"></a>').join('') +
-              '</div>';
-          }
-          toast('Cloud frames ready — ' + st.frames.length + ' frame(s)', 'ok');
+          showFrames(st.frames, st.mode, null);        // Pages URLs or KV-cached jpgB64
         }
       } catch (e) { /* keep polling */ }
     }, 6000);

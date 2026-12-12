@@ -151,6 +151,38 @@ def cmd_preview():
             die(5, "relay preview network error")
         if status not in (200, 201, 202):
             die(5, "relay preview failed: HTTP %s %s" % (status, (q or {}).get("error", "")))
+
+        def show_frames(j, mode=None, ms=None):
+            # two frame shapes: {t, url} (Pages) or {t, jpgB64} (warm host, KV cache)
+            import base64 as _b64
+            frames = j.get("frames") or []
+            out_files = []
+            out_urls = []
+            outdir = os.path.abspath("previews-%s" % job["id"])
+            os.makedirs(outdir, exist_ok=True)
+            for fr in frames:
+                fn = "f-%ss.jpg" % str(fr.get("t", 0)).replace(".", "_")
+                if fr.get("jpgB64"):
+                    p = os.path.join(outdir, fn)
+                    with open(p, "wb") as fh:
+                        fh.write(_b64.b64decode(fr["jpgB64"]))
+                    out_files.append(p)
+                elif fr.get("url"):
+                    out_urls.append(fr["url"])
+            if JSON_OUT:
+                say({"ok": True, "id": job["id"], "relay": True, "mode": mode or j.get("mode"),
+                     "frames": out_files + out_urls, "index": j.get("index")})
+            else:
+                extra = (" in %.1fs (warm host)" % (ms / 1000.0)) if ms else ""
+                print("\npreviews ready%s:" % extra)
+                for u in out_files + out_urls:
+                    print("  " + u)
+            return
+
+        # warm host fast path: frames came back INLINE in the POST response
+        if isinstance(q, dict) and q.get("state") == "ready" and q.get("frames"):
+            show_frames(q, q.get("mode"), q.get("renderedInMs"))
+            return
         if not JSON_OUT:
             sys.stdout.write("preview queued via relay (no PAT needed) ")
             sys.stdout.flush()
@@ -163,14 +195,8 @@ def cmd_preview():
                 sys.stdout.write(".")
                 sys.stdout.flush()
             st, j = http(relay + "/v1/preview/" + urllib.parse.quote(job["id"]))
-            if st == 200 and isinstance(j, dict) and j.get("state") == "ready":
-                frames = [fr.get("url") for fr in (j.get("frames") or [])]
-                if JSON_OUT:
-                    say({"ok": True, "id": job["id"], "relay": True, "frames": frames, "index": j.get("index")})
-                else:
-                    print("\npreviews ready in %ds:" % int(time.time() - t0))
-                    for u in frames:
-                        print("  " + u)
+            if st == 200 and isinstance(j, dict) and j.get("state") == "ready" and j.get("frames"):
+                show_frames(j)
                 return
     status, _ = http("https://api.github.com/repos/%s/dispatches" % REPO, method="POST",
                      payload={"event_type": "renderkit-preview", "client_payload": {"job": job, "at": at}},

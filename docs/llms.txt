@@ -1,4 +1,4 @@
-# RenderKit v12 — Agent Guide (fast path first)
+# RenderKit v12.7 — Agent Guide (fast path first)
 
 RenderKit renders creative videos (MP4/WebM/PNG) in GitHub Actions.
 No install, no account, no browser needed. Everything below is callable
@@ -61,13 +61,17 @@ No token, no browser. One POST, then poll:
     -H 'Content-Type: application/json' \
     -d '{"job": <your job>, "at": [3,12,27]}'
   # -> warm host ON: 200 {state:'ready', mode:'warm-host', frames:[{t,jpgB64}] inline}
+  #   (the deployed relay runs a persistent-Chromium warm host with
+  #    auto-wake: even from paused it answers in ~10s — never the 90s path)
   # -> else: 202 {id, etaSec: 90, index: .../previews/<id>/index.json}
   curl https://renderkit-relay.coreselfmastery.workers.dev/v1/preview/<id>
   # -> 202 {state:"rendering"} | 200 {state:"ready", frames:[{t,url} or {t,jpgB64}]}
 One Chromium renders 3-12 frames at your timestamps; Pages serves JPEGs at
 https://coreselfmastery.github.io/renderkit/previews/<id>/f-<t>s.jpg
-When RK_PREVIEW_URL is configured (warm host), frames come back INLINE in the
-same response in ~1-3s — no Actions run — and are KV-cached for polling.
+When RK_PREVIEW_URL is configured (it is — the live relay answers inline in
+~1-3s), frames come back in the same response — no Actions run — and are
+KV-cached for polling. The warm host auto-wakes when paused (free-tier
+machine), so agents always get the fast path.
 `rk preview job.json` does the same thing for you. Fix, re-preview, then submit.
 Local docker path (6s, no CI):
   docker run --rm -v $PWD:/w -w /w ghcr.io/coreselfmastery/renderkit-v5:main \
