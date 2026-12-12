@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:31:10.734Z",
-  "count": 176,
+  "generatedAt": "2026-12-12T09:33:36.169Z",
+  "count": 178,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -59384,6 +59384,58 @@
         "duration": 60,
         "renderSec": 282,
         "realtimeX": 0.21
+      }
+    },
+    {
+      "name": "rk3d-orbit",
+      "sha": "acb747eecbc3e69f80efa8729ad7c0c072ac353e",
+      "meta": {
+        "id": "rk3d-orbit",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T09:32:57.277Z",
+        "runId": 48957608529,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-orbit",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 422,
+        "realtimeX": 0.14
+      }
+    },
+    {
+      "name": "rk3d-particles",
+      "sha": "c15f22c0582cfa641c3a55277d49f569f901cb1d",
+      "meta": {
+        "id": "rk3d-particles",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T09:32:06.703Z",
+        "runId": 48957619123,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-particles",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-particles/rk3d-particles-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 363,
+        "realtimeX": 0.17
       }
     }
   ]
