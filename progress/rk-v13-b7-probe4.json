@@ -1,11 +1,19 @@
 {
   "id": "rk-v13-b7-probe4",
-  "stage": "failed",
+  "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-12T12:05:18.517Z",
+  "updatedAt": "2026-12-12T12:05:35.298Z",
   "note": "QA gate blocked publish: identical consecutive frames 89.1% > 85%; black-frame 100% > 35%",
   "etaSec": 0,
   "seconds": 111,
   "runId": "48971858664",
-  "claimedAt": "2026-12-12T12:02:35.963Z"
+  "claimedAt": "2026-12-12T12:02:35.963Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v13-b7-probe4",
+  "renderSec": 177,
+  "realtimeX": 0.05
 }
