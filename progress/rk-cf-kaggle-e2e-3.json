@@ -1,14 +1,11 @@
 {
   "id": "rk-cf-kaggle-e2e-3",
-  "stage": "capture",
-  "percent": 85,
-  "updatedAt": "2026-12-12T07:48:55.092Z",
-  "framesDone": 478,
-  "framesTotal": 480,
-  "minutesRendered": 15.9,
-  "progressFraction": 0.996,
-  "etaSec": 442,
-  "seconds": 2505,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T07:49:11.024Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 280,
+  "seconds": 2521,
   "runId": "48945059120",
   "claimedAt": "2026-12-12T07:05:33.923Z"
 }
