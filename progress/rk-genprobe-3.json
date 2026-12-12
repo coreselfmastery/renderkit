@@ -1,10 +1,13 @@
 {
   "id": "rk-genprobe-3",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-12T12:16:09.620Z",
-  "note": "Kaggle farm armed: API token (hidden)",
-  "seconds": 2,
+  "stage": "prepare",
+  "percent": 2,
+  "updatedAt": "2026-12-12T12:16:17.774Z",
+  "note": "timeline job",
+  "durationSeconds": 5,
+  "fps": 24,
+  "workers": null,
+  "seconds": 0,
   "runId": "48973025281",
   "claimedAt": "2026-12-12T12:15:31.073Z"
 }
