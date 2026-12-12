@@ -1,0 +1,138 @@
+{
+  "id": "rk-caption-test-hormozi-1",
+  "duration": 5,
+  "background": "#071018",
+  "settleMs": 800,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4",
+    "crf": 20
+  },
+  "captionsStyle": {
+    "position": "bottom",
+    "size": 0.06,
+    "inset": 0.05,
+    "color": "#ffffff",
+    "emphasisColor": "#7df9ff",
+    "background": "rgba(4,6,12,0.62)",
+    "family": "Inter, Arial, sans-serif",
+    "weight": 800,
+    "styleMode": "hormozi-pop"
+  },
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 2.4,
+      "text": "This caption should be bright white.",
+      "words": [
+        {
+          "word": "This",
+          "start": 0.2,
+          "end": 0.567,
+          "emphasis": false
+        },
+        {
+          "word": "caption",
+          "start": 0.567,
+          "end": 0.933,
+          "emphasis": false
+        },
+        {
+          "word": "should",
+          "start": 0.933,
+          "end": 1.3,
+          "emphasis": false
+        },
+        {
+          "word": "be",
+          "start": 1.3,
+          "end": 1.667,
+          "emphasis": false
+        },
+        {
+          "word": "bright",
+          "start": 1.667,
+          "end": 2.033,
+          "emphasis": true
+        },
+        {
+          "word": "white.",
+          "start": 2.033,
+          "end": 2.4,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.6,
+      "end": 4.8,
+      "text": "Key words pop in cyan now.",
+      "words": [
+        {
+          "word": "Key",
+          "start": 2.6,
+          "end": 2.967,
+          "emphasis": true
+        },
+        {
+          "word": "words",
+          "start": 2.967,
+          "end": 3.333,
+          "emphasis": false
+        },
+        {
+          "word": "pop",
+          "start": 3.333,
+          "end": 3.7,
+          "emphasis": false
+        },
+        {
+          "word": "in",
+          "start": 3.7,
+          "end": 4.067,
+          "emphasis": false
+        },
+        {
+          "word": "cyan",
+          "start": 4.067,
+          "end": 4.433,
+          "emphasis": true
+        },
+        {
+          "word": "now.",
+          "start": 4.433,
+          "end": 4.8,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "htmlBytes": 502,
+  "htmlOmitted": true,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T10:21:15.063Z",
+  "runId": 48962380550,
+  "renderSec": 179,
+  "durationSec": 5,
+  "realtimeX": 0.03,
+  "artifact": {
+    "id": 16610954076,
+    "name": "renderkit-rk-caption-test-hormozi-1",
+    "sizeBytes": 443573,
+    "url": "https://api.github.com/repos/coreselfmastery/renderkit/actions/artifacts/16610954076/zip"
+  },
+  "release": {
+    "tag": "rk-rk-caption-test-hormozi-1",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-hormozi-1",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/contact-sheet.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/contact-sheet.jpg"
+  ]
+}
