@@ -1,11 +1,54 @@
 {
   "id": "rkpsy-loss",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T10:02:23.237Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T10:02:35.320Z",
   "note": "publishing public release",
   "etaSec": 10,
   "seconds": 332,
   "runId": "48960276313",
-  "claimedAt": "2026-12-12T09:55:12.473Z"
+  "claimedAt": "2026-12-12T09:55:12.473Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-loss",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 143442624,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.4,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 5.1,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.817,
+      "audioPeakDb": -1.304477,
+      "audioClipped": 0,
+      "audioLufsI": -16.9,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 440,
+  "realtimeX": 0.14,
+  "phaseSec": 333.3
 }
