@@ -1,11 +1,11 @@
 {
   "id": "rkpsy-dopamine",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T10:03:06.163Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 51,
-  "seconds": 371,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T10:03:11.957Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 42,
+  "seconds": 377,
   "runId": "48960264874",
   "claimedAt": "2026-12-12T09:55:06.000Z"
 }
