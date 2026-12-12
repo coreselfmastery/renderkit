@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:18:30.428Z",
-  "count": 192,
+  "generatedAt": "2026-12-12T12:05:55.361Z",
+  "count": 193,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -57844,6 +57844,36 @@
         "duration": 8,
         "renderSec": 1070,
         "realtimeX": 0.01
+      }
+    },
+    {
+      "name": "rk-v13-b7-probe4",
+      "sha": "266c4f47d7c0f2b0db91b6d4308d43ebb7e06ee4",
+      "meta": {
+        "id": "rk-v13-b7-probe4",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T12:05:32.765Z",
+        "runId": 48971858664,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v13-b7-probe4",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+          ]
+        },
+        "artifact": {
+          "sizeBytes": 268698
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/rk-v13-b7-probe4.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v13-b7-probe4/contact-sheet.jpg"
+        ],
+        "duration": 8,
+        "renderSec": 177,
+        "realtimeX": 0.05,
+        "look": null,
+        "recipe": null,
+        "audio": null
       }
     },
     {
