@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:03:01.924Z",
-  "count": 182,
+  "generatedAt": "2026-12-12T10:04:20.624Z",
+  "count": 185,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -59523,6 +59523,32 @@
       }
     },
     {
+      "name": "rkpsy-dopamine",
+      "sha": "6a581d74702529b94bf59c82ffd23063c02b4ea0",
+      "meta": {
+        "id": "rkpsy-dopamine",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:03:46.923Z",
+        "runId": 48960264874,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-dopamine",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 521,
+        "realtimeX": 0.12
+      }
+    },
+    {
       "name": "rkpsy-loss",
       "sha": "68f0a9c739d7d5db026aba4abc97eb7322e21298",
       "meta": {
@@ -59546,6 +59572,58 @@
         "duration": 60,
         "renderSec": 440,
         "realtimeX": 0.14
+      }
+    },
+    {
+      "name": "rkpsy-spotlight",
+      "sha": "5a57a81fbffb45be451e1dabb8755dadff3b87cd",
+      "meta": {
+        "id": "rkpsy-spotlight",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:03:43.109Z",
+        "runId": 48960270499,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-spotlight",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 515,
+        "realtimeX": 0.12
+      }
+    },
+    {
+      "name": "rkpsy-zeigarnik",
+      "sha": "0db3c580ea2cc4564a7c9b025b89e9553d860cf2",
+      "meta": {
+        "id": "rkpsy-zeigarnik",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:04:11.499Z",
+        "runId": 48960282829,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-zeigarnik",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 537,
+        "realtimeX": 0.11
       }
     }
   ]
