@@ -1,20 +1,7 @@
 {
   "v": 1,
-  "note": "rolling 50 fingerprints — consumed by engine/src/score.js novelty gate (D5 anti-sameness); appended by publish.js after every render",
+  "note": "rolling 50 fingerprints — consumed by engine/src/score.js novelty gate",
   "recent": [
-    {
-      "id": "rk-v128-cache-hit",
-      "at": "2026-12-12T08:40:02.850Z",
-      "look": null,
-      "recipe": null,
-      "devices": {
-        "image": 2,
-        "text": 2
-      },
-      "palette": "#0a0d14",
-      "duration": 8,
-      "fingerprint": "p:#0a0d14|t:|m:|x:|r:|s:|d:image,image,text,text|k:|e:"
-    },
     {
       "id": "rk-v128-speed-live",
       "at": "2026-12-12T08:36:38.779Z",
@@ -559,6 +546,19 @@
       "palette": null,
       "duration": 44,
       "fingerprint": "p:|t:|m:|x:|r:|s:|d:|k:|e:"
+    },
+    {
+      "id": "rk-genprobe-3",
+      "at": "2026-12-12T12:26:53.788Z",
+      "look": null,
+      "recipe": null,
+      "devices": {
+        "image": 1,
+        "text": 1
+      },
+      "palette": "#05070f",
+      "duration": 5,
+      "fingerprint": "p:#05070f|t:|m:|x:|r:|s:|d:image,text|k:|e:"
     }
   ]
 }
