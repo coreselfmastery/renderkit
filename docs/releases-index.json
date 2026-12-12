@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T12:28:58.062Z",
-  "count": 201,
+  "generatedAt": "2026-12-12T12:36:20.872Z",
+  "count": 202,
   "releases": [
     {
       "tag_name": "rk-rkpsy-zeigarnik",
@@ -623,6 +623,27 @@
           "name": "rk-renderkit-60s-reel-v1.mp4",
           "size": 15554161,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-genprobe-4",
+      "name": "renderkit · Kaggle single-kernel image probe",
+      "published_at": "2026-12-12T12:35:38Z",
+      "created_at": "2026-12-12T12:35:36Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-genprobe-4",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "rk-genprobe-4-poster.jpg",
+          "size": 12463,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-4/rk-genprobe-4-poster.jpg"
+        },
+        {
+          "name": "rk-genprobe-4.mp4",
+          "size": 5991798,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-4/rk-genprobe-4.mp4"
         }
       ]
     },
