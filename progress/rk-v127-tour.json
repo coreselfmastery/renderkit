@@ -1,8 +1,13 @@
 {
   "id": "rk-v127-tour",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T06:22:30.770Z",
+  "note": "timeline job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48941057864",
-  "claimedAt": "2026-12-12T06:21:05.823Z",
-  "updatedAt": "2026-12-12T06:21:05.829Z"
+  "claimedAt": "2026-12-12T06:21:05.823Z"
 }
