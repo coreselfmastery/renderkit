@@ -1,10 +1,10 @@
 {
   "id": "rk-v13-b7-probe3",
-  "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T12:00:18.414Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "seconds": 2,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-12T12:00:19.642Z",
+  "note": "invalid timeline (strict mode):\n  - timeline.tracks[1].\"__synth\" is not a known track key — valid: id, type, src, text, sub, search, gen, start, end, at, z, x, y, w, h, fit, opacity, blur, rounded, edit, trim, speed, volume, kinetic, stagger, perWord, emphasis, hold, style, shape, from, to, format, ",
+  "seconds": 3,
   "runId": "48971512402",
   "claimedAt": "2026-12-12T11:59:09.717Z"
 }
