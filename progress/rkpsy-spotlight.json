@@ -1,8 +1,13 @@
 {
   "id": "rkpsy-spotlight",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:56:55.851Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48960270499",
-  "claimedAt": "2026-12-12T09:55:07.870Z",
-  "updatedAt": "2026-12-12T09:55:07.870Z"
+  "claimedAt": "2026-12-12T09:55:07.870Z"
 }
