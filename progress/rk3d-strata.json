@@ -1,11 +1,11 @@
 {
   "id": "rk3d-strata",
-  "stage": "qa",
-  "percent": 90,
-  "updatedAt": "2026-12-12T09:39:19.263Z",
-  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
-  "etaSec": 81,
-  "seconds": 729,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T09:39:33.444Z",
+  "note": "publishing public release",
+  "etaSec": 23,
+  "seconds": 743,
   "runId": "48957619123",
   "claimedAt": "2026-12-12T09:26:05.168Z"
 }
