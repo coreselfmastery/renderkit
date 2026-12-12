@@ -1,11 +1,11 @@
 {
   "id": "rk-v13-b7-probe4",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T12:05:13.535Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 14,
-  "seconds": 106,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T12:05:15.912Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 12,
+  "seconds": 108,
   "runId": "48971858664",
   "claimedAt": "2026-12-12T12:02:35.963Z"
 }
