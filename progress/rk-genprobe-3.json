@@ -1,11 +1,20 @@
 {
   "id": "rk-genprobe-3",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T12:28:22.428Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T12:28:27.946Z",
   "note": "publishing public release",
   "etaSec": 23,
   "seconds": 735,
   "runId": "48973025281",
-  "claimedAt": "2026-12-12T12:15:31.073Z"
+  "claimedAt": "2026-12-12T12:15:31.073Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-genprobe-3/rk-genprobe-3-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-genprobe-3",
+  "renderSec": 775,
+  "realtimeX": 0.01,
+  "phaseSec": 735.6
 }
