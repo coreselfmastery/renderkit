@@ -132,9 +132,24 @@ function main() {
   execFileSync('git', ['config', 'user.name', 'renderkit-farm']);
   execFileSync('git', ['config', 'user.email', 'actions@github.com']);
   execFileSync('git', ['commit', '-m', 'renderkit: jobs static indexes (queue/progress/done/failed)']);
-  execFileSync('git', ['push']);
+  pushWithRetry();
   console.log('committed — Pages will redeploy with fresh job indexes');
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'committed=true\n');
+}
+
+/* v12.7: push with rebase-retry — bare `git push` lost the race with the
+ * render bots' commits twice in one day (gallery index failed 2x). */
+function pushWithRetry(tries = 5) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      pushWithRetry();
+      return;
+    } catch (e) {
+      if (i === tries - 1) throw e;
+      console.log('push race (attempt ' + (i + 1) + ') — pulling --rebase and retrying');
+      execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+    }
+  }
 }
 
 try { main(); } catch (e) { console.error(e && e.message ? e.message : e); process.exit(1); }

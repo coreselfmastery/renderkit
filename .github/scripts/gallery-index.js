@@ -83,12 +83,27 @@ function main() {
   execFileSync('git', ['config', 'user.email', 'actions@github.com']);
   execFileSync('git', ['add', 'docs/releases-index.json']);
   execFileSync('git', ['commit', '-m', 'renderkit: gallery releases-index.json (' + releases.length + ' releases)']);
-  execFileSync('git', ['push']);
+  pushWithRetry();
   console.log('committed — Pages will redeploy with the fresh index');
   // Signal the workflow step (GITHUB_TOKEN pushes never trigger on:push
   // workflows, so the workflow dispatches the Pages deploy itself).
   if (process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, 'committed=true\n');
+  }
+}
+
+/* v12.7: push with rebase-retry — bare `git push` lost the race with the
+ * render bots' commits twice in one day (gallery index failed 2x). */
+function pushWithRetry(tries = 5) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      pushWithRetry();
+      return;
+    } catch (e) {
+      if (i === tries - 1) throw e;
+      console.log('push race (attempt ' + (i + 1) + ') — pulling --rebase and retrying');
+      execFileSync('git', ['pull', '--rebase', '-q', 'origin', 'main']);
+    }
   }
 }
 
