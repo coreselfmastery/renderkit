@@ -1,8 +1,13 @@
 {
   "id": "rk-v13-b7-probe2",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T11:57:49.018Z",
+  "note": "timeline job",
+  "durationSeconds": 8,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48971380061",
-  "claimedAt": "2026-12-12T11:57:30.033Z",
-  "updatedAt": "2026-12-12T11:57:30.039Z"
+  "claimedAt": "2026-12-12T11:57:30.033Z"
 }
