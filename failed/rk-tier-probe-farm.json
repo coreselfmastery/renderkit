@@ -1,0 +1,14 @@
+{
+  "id": "rk-tier-probe-farm",
+  "duration": 12,
+  "farm": {
+    "enabled": false
+  },
+  "attempts": 2,
+  "lastTriedAt": "2026-12-12T04:22:33.601Z",
+  "htmlBytes": 17,
+  "htmlOmitted": true,
+  "status": "failed",
+  "failedAt": "2026-12-12T04:22:33.676Z",
+  "runId": 48930213199
+}
