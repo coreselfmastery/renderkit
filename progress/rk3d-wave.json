@@ -1,11 +1,11 @@
 {
   "id": "rk3d-wave",
-  "stage": "compose",
-  "percent": 88,
-  "updatedAt": "2026-12-12T09:37:25.320Z",
-  "note": "FFmpeg mix + encode",
-  "etaSec": 78,
-  "seconds": 574,
+  "stage": "qa",
+  "percent": 90,
+  "updatedAt": "2026-12-12T09:37:31.391Z",
+  "note": "v9 quality gate (decode/PTS/AV-sync/freeze/black + contact sheet)",
+  "etaSec": 64,
+  "seconds": 580,
   "runId": "48957624402",
   "claimedAt": "2026-12-12T09:26:07.508Z"
 }
