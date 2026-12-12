@@ -8,6 +8,7 @@ agents (and any machine with nothing but curl-level HTTP) can deploy:
     export CF_API_TOKEN=cfut_... CF_ACCOUNT_ID=...
     export RK_TOKEN=<GitHub PAT, contents:write>      # optional: re-set secret
     export RELAY_KEY=<shared key for the keyed tier>  # optional: set/rotate
+    export RK_PREVIEW_URL=https://....instabox.sh    # optional: warm preview host
     python3 scripts/deploy-relay.py
 
 Behaviour:
@@ -74,9 +75,19 @@ def main():
         raise SystemExit('CF token failed verification')
     print('[deploy] token ok')
 
+    # v12.6: the warm preview host (InstaBox machine running
+    # engine/preview-server.js). Plain var, not a secret — an optional URL.
+    preview_url = os.environ.get('RK_PREVIEW_URL', '').strip()
+    preview_timeout = os.environ.get('RK_PREVIEW_TIMEOUT_MS', '').strip()
+
     # 1) upload the script (plain vars + KV only; secrets re-set in step 2)
     bindings = [{'type': 'plain_text', 'name': k, 'text': val} for k, val in VARS.items()]
     bindings += [{'type': 'kv_namespace', 'name': k, 'namespace_id': val} for k, val in KV_BINDINGS.items()]
+    if preview_url:
+        bindings.append({'type': 'plain_text', 'name': 'RK_PREVIEW_URL', 'text': preview_url})
+        print('[deploy] warm preview host wired: %s' % preview_url)
+    if preview_timeout:
+        bindings.append({'type': 'plain_text', 'name': 'RK_PREVIEW_TIMEOUT_MS', 'text': preview_timeout})
     metadata = {
         'main_module': 'relay.js',
         'compatibility_date': COMPAT,
@@ -108,10 +119,27 @@ def main():
             raise SystemExit('secret %s failed: %s' % (env_name, json.dumps(r.get('errors'))[:300]))
         print('[secrets] %s set (%s)' % (env_name, label))
 
-    # 3) live check
+    # 3) live check (the edge takes a few seconds to agree on the new deploy —
+    # a 403/404 right after PUT is propagation, not failure, so retry)
+    import time
     import urllib.request as u
-    with u.urlopen(host + '/health', timeout=30) as resp:
-        h = json.loads(resp.read())
+    import urllib.error
+    h = None
+    for attempt in range(9):
+        try:
+            with u.urlopen(host + '/health', timeout=30) as resp:
+                h = json.loads(resp.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 522) and attempt < 8:
+                time.sleep(5)
+                continue
+            raise SystemExit('health check failed: HTTP %s at %s/health' % (e.code, host))
+        except Exception as e:
+            if attempt < 8:
+                time.sleep(5)
+                continue
+            raise SystemExit('health check failed: ' + str(e))
     print('[health]', json.dumps(h))
     print('[deploy] live at ' + host)
 
