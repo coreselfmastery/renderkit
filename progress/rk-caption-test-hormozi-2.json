@@ -1,13 +1,11 @@
 {
   "id": "rk-caption-test-hormozi-2",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T10:22:43.646Z",
-  "note": "html job",
-  "durationSeconds": 5,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "capture",
+  "percent": 15,
+  "updatedAt": "2026-12-12T10:22:44.893Z",
+  "framesTotal": 150,
+  "note": "Chromium frame capture",
+  "seconds": 1,
   "runId": "48962691041",
   "claimedAt": "2026-12-12T10:21:43.261Z"
 }
