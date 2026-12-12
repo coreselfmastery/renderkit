@@ -5,7 +5,7 @@
   "notes": "Kaggle REST probe: SDXL image + gen BGM + gen SFX",
   "output": {
     "aspect": "16:9",
-    "resolution": "720p",
+    "resolution": "1080p",
     "fps": 24,
     "format": "mp4",
     "crf": 20,
