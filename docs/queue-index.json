@@ -1,20 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:21:39.316Z",
-  "count": 1,
-  "files": [
-    {
-      "name": "rk-v128-speed-live",
-      "sha": "47dd31ceb014d787b01d0f2a84c16446df885644",
-      "meta": {
-        "id": "rk-v128-speed-live",
-        "duration": 8,
-        "output": {
-          "aspect": "16:9",
-          "resolution": "1080p",
-          "fps": 30,
-          "format": "mp4"
-        }
-      }
-    }
-  ]
+  "generatedAt": "2026-12-12T08:37:09.752Z",
+  "count": 0,
+  "files": []
 }

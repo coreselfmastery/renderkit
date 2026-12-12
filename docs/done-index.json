@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:21:41.894Z",
-  "count": 173,
+  "generatedAt": "2026-12-12T08:37:11.291Z",
+  "count": 174,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -57557,6 +57557,32 @@
         "duration": 60,
         "renderSec": 1158,
         "realtimeX": 0.05
+      }
+    },
+    {
+      "name": "rk-v128-speed-live",
+      "sha": "c8b2d708b76fbf3e87340bd92c4ae9860ee42112",
+      "meta": {
+        "id": "rk-v128-speed-live",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T08:36:38.779Z",
+        "runId": 48951521038,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-speed-live",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+        ],
+        "duration": 8,
+        "renderSec": 1070,
+        "realtimeX": 0.01
       }
     },
     {
