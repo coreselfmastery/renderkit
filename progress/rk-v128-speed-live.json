@@ -1,8 +1,13 @@
 {
   "id": "rk-v128-speed-live",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T08:20:14.715Z",
+  "note": "timeline job",
+  "durationSeconds": 8,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48951521038",
-  "claimedAt": "2026-12-12T08:18:48.566Z",
-  "updatedAt": "2026-12-12T08:18:48.751Z"
+  "claimedAt": "2026-12-12T08:18:48.566Z"
 }
