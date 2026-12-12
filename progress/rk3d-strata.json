@@ -1,14 +1,14 @@
 {
   "id": "rk3d-strata",
   "stage": "capture",
-  "percent": 40,
-  "updatedAt": "2026-12-12T09:31:24.820Z",
-  "framesDone": 630,
+  "percent": 50,
+  "updatedAt": "2026-12-12T09:33:07.617Z",
+  "framesDone": 888,
   "framesTotal": 1800,
-  "minutesRendered": 21,
-  "progressFraction": 0.35,
-  "etaSec": 381,
-  "seconds": 254,
+  "minutesRendered": 29.6,
+  "progressFraction": 0.493,
+  "etaSec": 357,
+  "seconds": 357,
   "runId": "48957619123",
   "claimedAt": "2026-12-12T09:26:05.168Z"
 }
