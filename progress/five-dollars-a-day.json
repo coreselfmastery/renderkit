@@ -1,12 +1,9 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T03:09:51.501Z",
-  "note": "timeline job",
-  "durationSeconds": 60,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "failed",
+  "percent": 100,
+  "updatedAt": "2026-12-12T03:09:53.283Z",
+  "note": "not a synthable name: sfx:level-up — available sfx: tick, click, pop, snap, blip, typewriter, hat, whoosh, whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit, punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser, heartbeat, airhorn, bass / bgm: dark, tense,",
+  "seconds": 2,
   "runId": "48923369498"
 }
