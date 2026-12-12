@@ -1,9 +1,7 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "failed",
-  "percent": 100,
-  "updatedAt": "2026-12-12T03:06:11.641Z",
-  "note": "not a synthable name: sfx:impact-slam — available sfx: tick, click, pop, snap, blip, typewriter, hat, whoosh, whooshlong, swoosh, riser, downer, impact, boom, subdrop, kick, drumhit, punch, coin, cash, ding, bell, sparkle, alarm, shutter, glitch, zap, laser, heartbeat, airhorn, bass / bgm: dark, ten",
-  "seconds": 1,
-  "runId": "48922957533"
+  "stage": "claimed",
+  "percent": 2,
+  "runId": "48923133087",
+  "updatedAt": "2026-12-12T03:06:30.696Z"
 }
