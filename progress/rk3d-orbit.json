@@ -1,11 +1,54 @@
 {
   "id": "rk3d-orbit",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T09:32:50.390Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T09:32:59.687Z",
   "note": "publishing public release",
   "etaSec": 9,
   "seconds": 304,
   "runId": "48957608529",
-  "claimedAt": "2026-12-12T09:25:55.014Z"
+  "claimedAt": "2026-12-12T09:25:55.014Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-orbit/rk3d-orbit-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-orbit",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 95283689,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.1,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 1800,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.495812,
+      "audioClipped": 0,
+      "audioLufsI": -15.9,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 422,
+  "realtimeX": 0.14,
+  "phaseSec": 305.3
 }
