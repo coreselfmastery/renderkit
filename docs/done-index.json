@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:21:47.745Z",
-  "count": 187,
+  "generatedAt": "2026-12-12T10:23:30.270Z",
+  "count": 188,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56558,6 +56558,30 @@
         "duration": 5,
         "renderSec": 179,
         "realtimeX": 0.03
+      }
+    },
+    {
+      "name": "rk-caption-test-hormozi-2",
+      "sha": "0737d4b2eacc339e417d5dca28ca955a6e247280",
+      "meta": {
+        "id": "rk-caption-test-hormozi-2",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:23:01.437Z",
+        "runId": 48962691041,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-hormozi-2",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-2/rk-caption-test-hormozi-2.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-2/rk-caption-test-hormozi-2-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-2/rk-caption-test-hormozi-2.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-2/rk-caption-test-hormozi-2-poster.jpg"
+        ],
+        "duration": 5,
+        "renderSec": 78,
+        "realtimeX": 0.06
       }
     },
     {
