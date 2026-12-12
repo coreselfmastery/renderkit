@@ -1,11 +1,11 @@
 {
   "id": "rk-cf-kaggle-e2e-2",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-12T06:56:43.878Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 163,
-  "seconds": 2547,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T06:56:46.234Z",
+  "note": "publishing public release",
+  "etaSec": 79,
+  "seconds": 2549,
   "runId": "48940334462",
   "claimedAt": "2026-12-12T06:12:54.593Z"
 }
