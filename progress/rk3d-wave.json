@@ -1,8 +1,13 @@
 {
   "id": "rk3d-wave",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:27:51.229Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48957624402",
-  "claimedAt": "2026-12-12T09:26:07.508Z",
-  "updatedAt": "2026-12-12T09:26:07.516Z"
+  "claimedAt": "2026-12-12T09:26:07.508Z"
 }
