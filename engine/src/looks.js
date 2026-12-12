@@ -73,12 +73,14 @@ const RHYTHMS = {
   lecture: { hook: [0], meanShot: 6.0, sfxEvery: 5.0, name: 'one idea per slide' }
 };
 
+// sfx names MUST come from SFX_ONE_SHOTS in sfx.js — anything else aborts the
+// render with "not a synthable name".
 const SOUNDS = {
-  documentary: { bgm: 'bgm:dark', sfx: ['sfx:paper-slide', 'sfx:camera-shutter', 'sfx:swell-deep'], duck: true, name: 'archival + low pulse' },
-  hype: { bgm: 'bgm:lofi', sfx: ['sfx:impact-slam', 'sfx:whoosh-whip', 'sfx:riser-3s'], duck: true, name: 'hits + risers' },
-  tense: { bgm: 'bgm:tense', sfx: ['sfx:tick-tense', 'sfx:beep-warning', 'sfx:sub-boom'], duck: true, name: 'clock + drones' },
-  playful: { bgm: 'bgm:lofi', sfx: ['sfx:pop-bubble', 'sfx:coin', 'sfx:ui-confirm'], duck: false, name: 'pops + coins' },
-  minimal: { bgm: null, sfx: ['sfx:click-thock', 'sfx:ding-soft'], duck: false, name: 'almost silent — clicks' }
+  documentary: { bgm: 'bgm:dark', sfx: ['sfx:shutter', 'sfx:bass', 'sfx:boom'], duck: true, name: 'archival + low pulse' },
+  hype: { bgm: 'bgm:lofi', sfx: ['sfx:impact', 'sfx:whoosh', 'sfx:riser'], duck: true, name: 'hits + risers' },
+  tense: { bgm: 'bgm:tense', sfx: ['sfx:tick', 'sfx:alarm', 'sfx:subdrop'], duck: true, name: 'clock + drones' },
+  playful: { bgm: 'bgm:lofi', sfx: ['sfx:pop', 'sfx:coin', 'sfx:ding'], duck: false, name: 'pops + coins' },
+  minimal: { bgm: null, sfx: ['sfx:click', 'sfx:ding'], duck: false, name: 'almost silent — clicks' }
 };
 
 const AXES = { palette: PALETTES, type: TYPES, motion: MOTIONS, texture: TEXTURES, rhythm: RHYTHMS, sound: SOUNDS };
