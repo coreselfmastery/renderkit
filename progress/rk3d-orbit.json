@@ -1,14 +1,14 @@
 {
   "id": "rk3d-orbit",
   "stage": "capture",
-  "percent": 33,
-  "updatedAt": "2026-12-12T09:29:04.100Z",
-  "framesDone": 456,
+  "percent": 40,
+  "updatedAt": "2026-12-12T09:29:29.830Z",
+  "framesDone": 630,
   "framesTotal": 1800,
-  "minutesRendered": 15.2,
-  "progressFraction": 0.253,
-  "etaSec": 158,
-  "seconds": 78,
+  "minutesRendered": 21,
+  "progressFraction": 0.35,
+  "etaSec": 155,
+  "seconds": 104,
   "runId": "48957608529",
   "claimedAt": "2026-12-12T09:25:55.014Z"
 }
