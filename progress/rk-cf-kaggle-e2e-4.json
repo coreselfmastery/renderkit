@@ -1,13 +1,10 @@
 {
   "id": "rk-cf-kaggle-e2e-4",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T07:58:22.820Z",
-  "note": "timeline job",
-  "durationSeconds": 16,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "farm",
+  "percent": 5,
+  "updatedAt": "2026-12-12T07:58:24.515Z",
+  "note": "Kaggle farm armed: API token (hidden)",
+  "seconds": 2,
   "runId": "48949601546",
   "claimedAt": "2026-12-12T07:56:44.540Z"
 }
