@@ -1,12 +1,11 @@
 {
   "id": "rk-genprobe-6",
-  "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T13:31:38.803Z",
-  "framesTotal": 120,
-  "note": "Chromium frame capture",
-  "etaSec": 10283,
-  "seconds": 1815,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T13:31:48.074Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 249,
+  "seconds": 1824,
   "runId": "48977180303",
   "claimedAt": "2026-12-12T13:00:16.028Z"
 }
