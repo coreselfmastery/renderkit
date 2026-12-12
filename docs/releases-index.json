@@ -1,7 +1,33 @@
 {
-  "generatedAt": "2026-12-12T09:40:21.945Z",
-  "count": 185,
+  "generatedAt": "2026-12-12T10:02:54.225Z",
+  "count": 187,
   "releases": [
+    {
+      "tag_name": "rk-rkpsy-loss",
+      "name": "renderkit · rkpsy-loss",
+      "published_at": "2026-12-12T10:02:25Z",
+      "created_at": "2026-12-12T10:02:23Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-loss",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 221498,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/contact-sheet.jpg"
+        },
+        {
+          "name": "rkpsy-loss-poster.jpg",
+          "size": 18529,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss-poster.jpg"
+        },
+        {
+          "name": "rkpsy-loss.mp4",
+          "size": 143442624,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4"
+        }
+      ]
+    },
     {
       "tag_name": "rk-rk3d-wave",
       "name": "renderkit · rk3d-wave",
@@ -273,6 +299,47 @@
           "name": "viral-2.jpg",
           "size": 144780,
           "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v127-tour/viral-2.jpg"
+        }
+      ]
+    },
+    {
+      "tag_name": "rk-rk-renderkit-60s-reel-v1",
+      "name": "renderkit · RenderKit in 60 seconds — AI-agent video studio. 9:16 reel.",
+      "published_at": "2026-12-12T10:02:22Z",
+      "created_at": "2026-12-12T10:02:21Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v1",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 207980,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/contact-sheet.jpg"
+        },
+        {
+          "name": "neon-1.jpg",
+          "size": 192067,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-1.jpg"
+        },
+        {
+          "name": "neon-2.jpg",
+          "size": 76320,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-2.jpg"
+        },
+        {
+          "name": "neon-3.jpg",
+          "size": 190934,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-3.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v1-poster.jpg",
+          "size": 12461,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1-poster.jpg"
+        },
+        {
+          "name": "rk-renderkit-60s-reel-v1.mp4",
+          "size": 15554161,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4"
         }
       ]
     },
