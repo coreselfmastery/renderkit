@@ -1,11 +1,11 @@
 {
   "id": "rk-genprobe-6",
-  "stage": "farm",
-  "percent": 5,
-  "updatedAt": "2026-12-12T13:31:31.741Z",
-  "note": "Kaggle kernels: 1/1 done",
-  "etaSec": 34343,
-  "seconds": 1808,
+  "stage": "media",
+  "percent": 6,
+  "updatedAt": "2026-12-12T13:31:33.266Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "etaSec": 28342,
+  "seconds": 1809,
   "runId": "48977180303",
   "claimedAt": "2026-12-12T13:00:16.028Z"
 }
