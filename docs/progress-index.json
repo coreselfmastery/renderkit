@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:00:53.266Z",
+  "generatedAt": "2026-12-12T12:02:15.019Z",
   "count": 200,
   "files": [
     {
@@ -4584,14 +4584,16 @@
     },
     {
       "name": "rk-v13-b7-probe3",
-      "sha": "bc3459dfc018b599a79967cc2c5d53981cff6196",
+      "sha": "f46b20474f43863b9247823a8f3c9159a00deb6c",
       "meta": {
         "id": "rk-v13-b7-probe3",
-        "stage": "claimed",
-        "percent": 2,
+        "stage": "failed",
+        "percent": 100,
+        "updatedAt": "2026-12-12T12:01:55.883Z",
+        "note": "invalid timeline (strict mode):\n  - timeline.tracks[1].\"__synth\" is not a known track key — valid: id, type, src, text, sub, search, gen, start, end, at, z, x, y, w, h, fit, opacity, blur, rounded, edit, trim, speed, volume, kinetic, stagger, perWord, emphasis, hold, style, shape, from, to, format, ",
+        "seconds": 3,
         "runId": "48971677077",
-        "claimedAt": "2026-12-12T12:00:47.283Z",
-        "updatedAt": "2026-12-12T12:00:47.357Z"
+        "claimedAt": "2026-12-12T12:00:47.283Z"
       }
     },
     {
