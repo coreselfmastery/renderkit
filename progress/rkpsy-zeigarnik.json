@@ -1,8 +1,13 @@
 {
   "id": "rkpsy-zeigarnik",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T09:56:35.463Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48960282829",
-  "claimedAt": "2026-12-12T09:55:14.924Z",
-  "updatedAt": "2026-12-12T09:55:14.929Z"
+  "claimedAt": "2026-12-12T09:55:14.924Z"
 }
