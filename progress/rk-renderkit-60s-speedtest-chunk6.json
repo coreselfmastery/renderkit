@@ -1,14 +1,10 @@
 {
   "id": "rk-renderkit-60s-speedtest-chunk6",
-  "stage": "capture",
-  "percent": 60,
-  "updatedAt": "2026-12-12T11:41:26.631Z",
-  "framesDone": 194,
-  "framesTotal": 300,
-  "note": "chunk 1/6",
-  "progressFraction": 0.647,
-  "etaSec": 50,
-  "seconds": 75,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T11:43:32.565Z",
+  "note": "stitching 6 chunks + audio mastering",
+  "seconds": 0,
   "runId": "48969681237",
   "claimedAt": "2026-12-12T11:38:38.323Z"
 }
