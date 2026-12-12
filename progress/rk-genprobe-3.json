@@ -1,11 +1,11 @@
 {
   "id": "rk-genprobe-3",
   "stage": "media",
-  "percent": 6,
-  "updatedAt": "2026-12-12T12:26:23.203Z",
-  "note": "resolving timeline media (stock/AI/images/videos)",
-  "etaSec": 9485,
-  "seconds": 605,
+  "percent": 12,
+  "updatedAt": "2026-12-12T12:26:34.370Z",
+  "note": "timeline compiled",
+  "etaSec": 4522,
+  "seconds": 617,
   "runId": "48973025281",
   "claimedAt": "2026-12-12T12:15:31.073Z"
 }
