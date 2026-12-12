@@ -53,7 +53,7 @@ const RK_FARM_REJECTED = [
   }
 
   const SNIPPETS = {
-    image: '{\n  "farm": { "style": "35mm editorial film, sharp focus, rich lighting", "images": [\n    { "id": "hero", "prompt": "ultra-photorealistic neon mega-city at night, cinematic", "w": 1920, "h": 1080, "count": 1, "seed": 11 }\n  ]},\n  "timeline": { "tracks": [\n    { "type": "image", "src": "hero", "start": 0, "end": 5, "kenburns": { "from": 1.0, "to": 1.12 } }\n  ]}\n}',
+    image: '{\n  "farm": { "style": "35mm editorial film, sharp focus, rich lighting", "images": [\n    { "id": "hero", "prompt": "ultra-photorealistic neon mega-city at night, cinematic", "w": 1920, "h": 1080, "count": 1, "seed": 11 }\n  ]},\n  "timeline": { "tracks": [\n    { "type": "image", "src": "hero", "start": 0, "end": 5, "kenburns": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.12 } } }\n  ]}\n}',
     sfx: '{\n  "audio": { "sfx": [\n    { "src": "gen:deep cinematic boom impact with sub rumble", "at": 0.2, "volume": 0.8, "seconds": 5 },\n    { "src": "gen:futuristic whoosh transition", "at": 5, "volume": 0.7, "seconds": 3 }\n  ]}\n}',
     bgm: '{\n  "audio": { "bgm": [\n    { "src": "gen:dark synthwave retrowave, instrumental", "start": 0, "volume": 0.3, "loop": true, "seconds": 90 }\n  ]}\n}',
     voice: '{\n  "audio": { "vo": [\n    { "src": "kokoro:bm_george:0.55+am_michael:0.45@1.02:Every frame is anchored to premade neural voices with millisecond WhisperX sync.", "start": 0.35, "fx": "podcast" }\n  ]}\n}',

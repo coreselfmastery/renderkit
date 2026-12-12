@@ -1,0 +1,41 @@
+{
+  "id": "rk-v128-cache-hit",
+  "notes": "v12.8 cross-job rk-farm-cache verification (0s GPU wait, schema compliant)",
+  "seed": 128,
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "farm": {
+    "parallel": 2,
+    "style": "cinematic photography, ultra sharp, clean lighting",
+    "images": [
+      { "id": "hero1", "prompt": "futuristic glass observatory overlooking misty mountain peaks at sunrise, volumetric light", "model": "sdxl-fast", "seed": 128 },
+      { "id": "hero2", "prompt": "sleek obsidian studio desk with warm amber rim light, shallow depth of field", "model": "sdxl-fast", "seed": 129 }
+    ]
+  },
+  "timeline": {
+    "background": "#0a0d14",
+    "tracks": [
+      { "type": "image", "src": "hero1", "start": 0, "end": 4, "kenburns": { "from": { "zoom": 1.0, "x": 0, "y": 0 }, "to": { "zoom": 1.08, "x": 0, "y": 0 } } },
+      { "type": "image", "src": "hero2", "start": 4, "end": 8, "kenburns": { "from": { "zoom": 1.0, "x": 0, "y": 0 }, "to": { "zoom": 1.08, "x": 0, "y": 0 } } },
+      { "type": "text", "text": "RENDERKIT v12.8 CACHE HIT", "start": 0.3, "end": 3.8, "style": { "size": 5.2, "weight": 900, "color": "#f8fafc", "y": 0.82 } },
+      { "type": "text", "text": "ZERO GPU WAIT · FULL QUALITY", "start": 4.2, "end": 7.8, "style": { "size": 4.2, "weight": 800, "color": "#38bdf8", "y": 0.82 } }
+    ]
+  },
+  "audio": {
+    "vo": [
+      { "src": "kokoro:af_heart:Cross job cache resolved every asset instantly with zero GPU wait.", "start": 0.4 }
+    ],
+    "sfx": [
+      { "src": "gen:deep cinematic sub boom hit", "at": 0.2, "seconds": 3, "volume": 0.65 },
+      { "src": "gen:clean cinematic swoosh impact transition", "at": 3.8, "seconds": 3, "volume": 0.65 }
+    ],
+    "bgm": [
+      { "src": "gen:uplifting minimalist ambient electronic synth bed, warm pads", "start": 0, "seconds": 12, "volume": 0.28, "loop": true }
+    ]
+  }
+}

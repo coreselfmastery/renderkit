@@ -1093,7 +1093,8 @@
                 "type": "string",
                 "enum": [
                   "zimage-turbo",
-                  "sdxl"
+                  "sdxl",
+                  "sdxl-fast"
                 ]
               }
             }
@@ -1209,6 +1210,22 @@
               }
             }
           }
+        },
+        "style": {
+          "type": "string",
+          "description": "Global visual style suffix appended to every farm image prompt"
+        },
+        "negativePrompt": {
+          "type": "string",
+          "description": "Global negative prompt for farm images"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "Alias of negativePrompt"
+        },
+        "defaultVoice": {
+          "type": "string",
+          "description": "Default premade Kokoro voice for migrated clone: tracks"
         }
       }
     }
