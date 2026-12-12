@@ -1,12 +1,9 @@
 {
   "id": "rk-e2e-v126-reel",
-  "stage": "prepare",
-  "percent": 2,
-  "updatedAt": "2026-12-12T04:28:03.519Z",
-  "note": "timeline job",
-  "durationSeconds": 180,
-  "fps": 30,
-  "workers": null,
-  "seconds": 0,
+  "stage": "media",
+  "percent": 6,
+  "updatedAt": "2026-12-12T04:28:05.795Z",
+  "note": "resolving timeline media (stock/AI/images/videos)",
+  "seconds": 2,
   "runId": "48930624357"
 }
