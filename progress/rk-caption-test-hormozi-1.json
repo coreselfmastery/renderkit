@@ -1,11 +1,19 @@
 {
   "id": "rk-caption-test-hormozi-1",
-  "stage": "failed",
+  "stage": "done",
   "percent": 100,
-  "updatedAt": "2026-12-12T10:20:59.932Z",
+  "updatedAt": "2026-12-12T10:21:17.538Z",
   "note": "QA gate blocked publish: identical consecutive frames 88.6% > 85%",
   "etaSec": 0,
   "seconds": 66,
   "runId": "48962380550",
-  "claimedAt": "2026-12-12T10:18:15.993Z"
+  "claimedAt": "2026-12-12T10:18:15.993Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/rk-caption-test-hormozi-1.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-hormozi-1/contact-sheet.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-hormozi-1",
+  "renderSec": 179,
+  "realtimeX": 0.03
 }
