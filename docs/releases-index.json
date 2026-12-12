@@ -1,7 +1,33 @@
 {
-  "generatedAt": "2026-12-12T08:40:36.138Z",
-  "count": 180,
+  "generatedAt": "2026-12-12T09:31:04.810Z",
+  "count": 181,
   "releases": [
+    {
+      "tag_name": "rk-rk3d-lattice",
+      "name": "renderkit · rk3d-lattice",
+      "published_at": "2026-12-12T09:30:30Z",
+      "created_at": "2026-12-12T09:30:28Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk3d-lattice",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 151169,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/contact-sheet.jpg"
+        },
+        {
+          "name": "rk3d-lattice-poster.jpg",
+          "size": 30389,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice-poster.jpg"
+        },
+        {
+          "name": "rk3d-lattice.mp4",
+          "size": 52003841,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk3d-lattice/rk3d-lattice.mp4"
+        }
+      ]
+    },
     {
       "tag_name": "rk-rk-v128-speed-live",
       "name": "renderkit · v12.8 live speed verification: Kaggle-mounted sdxl-fast, MMAudio fast-pip, ACE-S",
