@@ -1,11 +1,54 @@
 {
   "id": "rkpsy-dopamine",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T10:03:36.507Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T10:03:49.595Z",
   "note": "publishing public release",
   "etaSec": 12,
   "seconds": 402,
   "runId": "48960264874",
-  "claimedAt": "2026-12-12T09:55:06.000Z"
+  "claimedAt": "2026-12-12T09:55:06.000Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-dopamine/rkpsy-dopamine-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-dopamine",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 164020072,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.5,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0.1,
+      "maxSceneStaticRunSec": 0.03,
+      "blackPct": 4.9,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.867,
+      "audioPeakDb": -1.304477,
+      "audioClipped": 0,
+      "audioLufsI": -16.9,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 521,
+  "realtimeX": 0.12,
+  "phaseSec": 402.9
 }
