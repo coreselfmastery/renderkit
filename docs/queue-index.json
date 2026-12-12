@@ -1,5 +1,20 @@
 {
-  "generatedAt": "2026-12-12T10:23:29.000Z",
-  "count": 0,
-  "files": []
+  "generatedAt": "2026-12-12T10:46:48.913Z",
+  "count": 1,
+  "files": [
+    {
+      "name": "rk-renderkit-60s-reel-v4",
+      "sha": "6957a25d89f0d2102461b72b1f691061af5c1ac7",
+      "meta": {
+        "id": "rk-renderkit-60s-reel-v4",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T10:44:40.585Z",
-  "count": 189,
+  "generatedAt": "2026-12-12T10:46:50.655Z",
+  "count": 190,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56581,6 +56581,30 @@
         ],
         "duration": 5,
         "renderSec": 78,
+        "realtimeX": 0.06
+      }
+    },
+    {
+      "name": "rk-caption-test-pill-3",
+      "sha": "7421011ad2369502c40a2e178668718bd1f6ca91",
+      "meta": {
+        "id": "rk-caption-test-pill-3",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:46:19.680Z",
+        "runId": 48964789210,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-caption-test-pill-3",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-caption-test-pill-3/rk-caption-test-pill-3-poster.jpg"
+        ],
+        "duration": 5,
+        "renderSec": 83,
         "realtimeX": 0.06
       }
     },
