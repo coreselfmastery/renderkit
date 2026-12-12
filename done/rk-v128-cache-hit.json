@@ -1,0 +1,424 @@
+{
+  "id": "rk-v128-cache-hit",
+  "notes": "v12.8 cross-job rk-farm-cache verification (0s GPU wait, schema compliant)",
+  "seed": 128,
+  "duration": 8,
+  "output": {
+    "aspect": "16:9",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "farm": {
+    "parallel": 2,
+    "style": "cinematic photography, ultra sharp, clean lighting",
+    "images": [
+      {
+        "id": "hero1",
+        "prompt": "futuristic glass observatory overlooking misty mountain peaks at sunrise, volumetric light",
+        "model": "sdxl-fast",
+        "seed": 128
+      },
+      {
+        "id": "hero2",
+        "prompt": "sleek obsidian studio desk with warm amber rim light, shallow depth of field",
+        "model": "sdxl-fast",
+        "seed": 129
+      }
+    ]
+  },
+  "timeline": {
+    "background": "#0a0d14",
+    "tracks": [
+      {
+        "type": "image",
+        "src": "hero1",
+        "start": 0,
+        "end": 4,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.08,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "type": "image",
+        "src": "hero2",
+        "start": 4,
+        "end": 8,
+        "kenburns": {
+          "from": {
+            "zoom": 1,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "zoom": 1.08,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "type": "text",
+        "text": "RENDERKIT v12.8 CACHE HIT",
+        "start": 0.3,
+        "end": 3.8,
+        "style": {
+          "size": 5.2,
+          "weight": 900,
+          "color": "#f8fafc",
+          "y": 0.82
+        }
+      },
+      {
+        "type": "text",
+        "text": "ZERO GPU WAIT · FULL QUALITY",
+        "start": 4.2,
+        "end": 7.8,
+        "style": {
+          "size": 4.2,
+          "weight": 800,
+          "color": "#38bdf8",
+          "y": 0.82
+        }
+      }
+    ]
+  },
+  "audio": {
+    "vo": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/kokoro-kokoro-af-heart-cross-job-cache-resolved-every-a-0.wav",
+        "start": 0.4,
+        "__kokoro": true,
+        "__voice": "af_heart",
+        "__script": "Cross job cache resolved every asset instantly with zero GPU wait.",
+        "__speechLang": "en",
+        "__duration": 4.821
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/farm/cached/s-1c766903d57bc31231c5bada.flac",
+        "at": 0.2,
+        "seconds": 3,
+        "volume": 0.65
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/farm/cached/s-b0e47ec7a8b172f322772236.flac",
+        "at": 3.8,
+        "seconds": 3,
+        "volume": 0.65
+      }
+    ],
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/farm/cached/b-48956a31e5ea6b01bfca772c.flac",
+        "start": 0,
+        "seconds": 12,
+        "volume": 0.28,
+        "loop": true
+      }
+    ]
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rk-v128-cache-hit.json",
+  "assets": [
+    {
+      "id": "hero1",
+      "url": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/farm/cached/i-2bb5e5b83e3fc2b8e9aa9eed.png",
+      "kind": "image",
+      "__farm": true
+    },
+    {
+      "id": "hero2",
+      "url": "/__w/renderkit/renderkit/out/rk-v128-cache-hit/.media/farm/cached/i-a8414f9e01ea19acc97689b5.png",
+      "kind": "image",
+      "__farm": true
+    }
+  ],
+  "__farm": {
+    "ran": true,
+    "usedKaggle": false,
+    "cacheHits": 5,
+    "kernels": [],
+    "outputs": [
+      {
+        "id": "hero1",
+        "file": "i-2bb5e5b83e3fc2b8e9aa9eed.png"
+      },
+      {
+        "id": "hero2",
+        "file": "i-a8414f9e01ea19acc97689b5.png"
+      },
+      {
+        "id": "sfxf1",
+        "file": "s-1c766903d57bc31231c5bada.flac"
+      },
+      {
+        "id": "sfxf2",
+        "file": "s-b0e47ec7a8b172f322772236.flac"
+      },
+      {
+        "id": "bgmf3",
+        "file": "b-48956a31e5ea6b01bfca772c.flac"
+      }
+    ],
+    "fallbacks": [],
+    "degraded": false,
+    "parallel": 2,
+    "seconds": 1
+  },
+  "words": [
+    {
+      "word": "Cross",
+      "start": 0.4,
+      "end": 0.763,
+      "score": 0.641,
+      "emphasis": false
+    },
+    {
+      "word": "job",
+      "start": 0.824,
+      "end": 1.106,
+      "score": 0.974,
+      "emphasis": false
+    },
+    {
+      "word": "cache",
+      "start": 1.146,
+      "end": 1.449,
+      "score": 0.672,
+      "emphasis": false
+    },
+    {
+      "word": "resolved",
+      "start": 1.55,
+      "end": 1.994,
+      "score": 0.8,
+      "emphasis": false
+    },
+    {
+      "word": "every",
+      "start": 2.034,
+      "end": 2.357,
+      "score": 0.863,
+      "emphasis": false
+    },
+    {
+      "word": "asset",
+      "start": 2.518,
+      "end": 2.78,
+      "score": 0.961,
+      "emphasis": false
+    },
+    {
+      "word": "instantly",
+      "start": 2.921,
+      "end": 3.365,
+      "score": 0.917,
+      "emphasis": false
+    },
+    {
+      "word": "with",
+      "start": 3.789,
+      "end": 3.91,
+      "score": 0.923,
+      "emphasis": false
+    },
+    {
+      "word": "zero",
+      "start": 3.991,
+      "end": 4.313,
+      "score": 0.991,
+      "emphasis": true
+    },
+    {
+      "word": "GPU",
+      "start": 4.414,
+      "end": 4.858,
+      "score": 0.835,
+      "emphasis": true
+    },
+    {
+      "word": "wait.",
+      "start": 4.898,
+      "end": 5.241,
+      "score": 0.721,
+      "emphasis": false
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 1.994,
+      "text": "Cross job cache resolved",
+      "words": [
+        {
+          "word": "Cross",
+          "start": 0.4,
+          "end": 0.763,
+          "score": 0.641,
+          "emphasis": false
+        },
+        {
+          "word": "job",
+          "start": 0.824,
+          "end": 1.106,
+          "score": 0.974,
+          "emphasis": false
+        },
+        {
+          "word": "cache",
+          "start": 1.146,
+          "end": 1.449,
+          "score": 0.672,
+          "emphasis": false
+        },
+        {
+          "word": "resolved",
+          "start": 1.55,
+          "end": 1.994,
+          "score": 0.8,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 2.034,
+      "end": 3.365,
+      "text": "every asset instantly",
+      "words": [
+        {
+          "word": "every",
+          "start": 2.034,
+          "end": 2.357,
+          "score": 0.863,
+          "emphasis": false
+        },
+        {
+          "word": "asset",
+          "start": 2.518,
+          "end": 2.78,
+          "score": 0.961,
+          "emphasis": false
+        },
+        {
+          "word": "instantly",
+          "start": 2.921,
+          "end": 3.365,
+          "score": 0.917,
+          "emphasis": false
+        }
+      ]
+    },
+    {
+      "start": 3.789,
+      "end": 5.241,
+      "text": "with zero GPU wait.",
+      "words": [
+        {
+          "word": "with",
+          "start": 3.789,
+          "end": 3.91,
+          "score": 0.923,
+          "emphasis": false
+        },
+        {
+          "word": "zero",
+          "start": 3.991,
+          "end": 4.313,
+          "score": 0.991,
+          "emphasis": true
+        },
+        {
+          "word": "GPU",
+          "start": 4.414,
+          "end": 4.858,
+          "score": 0.835,
+          "emphasis": true
+        },
+        {
+          "word": "wait.",
+          "start": 4.898,
+          "end": 5.241,
+          "score": 0.721,
+          "emphasis": false
+        }
+      ]
+    }
+  ],
+  "__speech": {
+    "engine": "whisperx",
+    "language": "en",
+    "wordCount": 11,
+    "captionCount": 3,
+    "voEnd": 5.241,
+    "speechSegments": [],
+    "silences": []
+  },
+  "__tlAudioExtracted": true,
+  "__timelineCompiled": true,
+  "htmlOmitted": true,
+  "htmlBytes": 595221,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T08:40:02.850Z",
+  "runId": 48953281115,
+  "release": {
+    "tag": "rk-rk-v128-cache-hit",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-cache-hit",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 8,
+      "expectedSeconds": 8,
+      "durationDrift": 0,
+      "sizeBytes": 15047302,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decodeErrors": 0,
+      "videoFrames": 240,
+      "expectedFrames": 240,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 8,
+      "audioDuration": 8,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.7,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 0,
+      "sampledFrames": 240,
+      "distinctiveness": 0.875,
+      "audioPeakDb": -1.600893,
+      "audioClipped": 0,
+      "audioLufsI": -15.2,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 117,
+  "durationSec": 8,
+  "realtimeX": 0.07
+}
