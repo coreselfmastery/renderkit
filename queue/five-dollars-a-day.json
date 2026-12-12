@@ -2,7 +2,7 @@
   "id": "five-dollars-a-day",
   "notes": "60s original: $5/day compounded. 25 shots, 2.4s mean, 3 depth planes, moneymoon look.",
   "duration": 60,
-  "seed": 12,
+  "seed": 13,
   "look": {
     "palette": "moneymoon",
     "type": "broadcast",
@@ -541,7 +541,5 @@
       "vignette": 0.5,
       "letterbox": 0
     }
-  },
-  "attempts": 1,
-  "lastTriedAt": "2026-12-12T03:11:56.202Z"
+  }
 }
