@@ -129,7 +129,7 @@
           "family": "Inter",
           "weight": 800,
           "y": 0.27,
-          "tracking": "0.35em",
+          "tracking": 0.35,
           "caps": true
         }
       },
@@ -147,7 +147,7 @@
           "color": "#ffd54a",
           "family": "Archivo Black",
           "y": 0.41,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -164,7 +164,7 @@
           "color": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.41,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -180,7 +180,7 @@
           "emphColor": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.43,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -195,7 +195,7 @@
           "family": "JetBrains Mono",
           "weight": 400,
           "y": 0.59,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -210,7 +210,7 @@
           "family": "Inter",
           "weight": 800,
           "y": 0.27,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -245,7 +245,7 @@
           "emphColor": "#ffd54a",
           "family": "Archivo Black",
           "y": 0.43,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -260,7 +260,7 @@
           "family": "Inter",
           "weight": 600,
           "y": 0.59,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -278,7 +278,7 @@
           "emphColor": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.41,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -293,7 +293,7 @@
           "family": "Inter",
           "weight": 600,
           "y": 0.57,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -324,7 +324,7 @@
           "family": "Inter",
           "weight": 800,
           "y": 0.56,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -340,7 +340,7 @@
           "emphColor": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.37,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -356,7 +356,7 @@
           "family": "Inter",
           "weight": 800,
           "y": 0.53,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -371,7 +371,7 @@
           "family": "JetBrains Mono",
           "weight": 400,
           "y": 0.65,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -392,7 +392,7 @@
           "emphColor": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.41,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -407,7 +407,7 @@
           "family": "Inter",
           "weight": 600,
           "y": 0.57,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -421,7 +421,7 @@
           "color": "#ffffff",
           "family": "Archivo Black",
           "y": 0.37,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -440,7 +440,7 @@
           "emphColor": "#22d3a7",
           "family": "Archivo Black",
           "y": 0.43,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
@@ -465,7 +465,7 @@
           "family": "JetBrains Mono",
           "weight": 400,
           "y": 0.69,
-          "tracking": "0.02em"
+          "tracking": 0.02
         }
       },
       {
