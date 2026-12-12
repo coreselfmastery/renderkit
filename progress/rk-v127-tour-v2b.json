@@ -1,11 +1,11 @@
 {
   "id": "rk-v127-tour-v2b",
-  "stage": "thumbs",
-  "percent": 94,
-  "updatedAt": "2026-12-12T07:27:47.480Z",
-  "note": "generating thumbnail candidates",
-  "etaSec": 71,
-  "seconds": 1106,
+  "stage": "publish",
+  "percent": 97,
+  "updatedAt": "2026-12-12T07:27:49.911Z",
+  "note": "publishing public release",
+  "etaSec": 34,
+  "seconds": 1108,
   "runId": "48945236625",
   "claimedAt": "2026-12-12T07:07:36.700Z"
 }
