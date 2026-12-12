@@ -1,0 +1,65 @@
+{
+  "id": "five-dollars-a-day",
+  "generatedAt": "2026-12-12T02:56:28.900Z",
+  "durationSeconds": 60,
+  "aspect": "9:16",
+  "viewport": {
+    "w": 1080,
+    "h": 1920
+  },
+  "times": [
+    1,
+    3,
+    6,
+    12,
+    20,
+    30,
+    45,
+    56
+  ],
+  "frames": [
+    {
+      "t": 1,
+      "file": "f-1s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 3,
+      "file": "f-3s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 6,
+      "file": "f-6s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 12,
+      "file": "f-12s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 20,
+      "file": "f-20s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 30,
+      "file": "f-30s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 45,
+      "file": "f-45s.jpg",
+      "bytes": 126967
+    },
+    {
+      "t": 56,
+      "file": "f-56s.jpg",
+      "bytes": 126967
+    }
+  ],
+  "errors": [
+    "TypeError: (tr.emphasis || []).map is not a function"
+  ]
+}
