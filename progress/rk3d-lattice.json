@@ -1,11 +1,14 @@
 {
   "id": "rk3d-lattice",
   "stage": "capture",
-  "percent": 15,
-  "updatedAt": "2026-12-12T09:27:27.841Z",
+  "percent": 24,
+  "updatedAt": "2026-12-12T09:27:53.200Z",
+  "framesDone": 227,
   "framesTotal": 1800,
-  "note": "Chromium frame capture",
-  "seconds": 2,
+  "minutesRendered": 7.6,
+  "progressFraction": 0.126,
+  "etaSec": 87,
+  "seconds": 28,
   "runId": "48957603752",
   "claimedAt": "2026-12-12T09:25:51.168Z"
 }
