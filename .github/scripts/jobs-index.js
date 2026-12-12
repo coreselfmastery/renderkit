@@ -63,18 +63,31 @@ function gh(endpoint) {
 
 function unb64(s) { return Buffer.from(String(s), 'base64').toString('utf8'); }
 
-/* v12.4: paginate the contents listing — one page stops at 100 files */
+/* v12.4: paginate the contents listing — one page stops at 100 files.
+ * v12.6 FIX: the contents API IGNORES ?page= (it returns the same first
+ * page every time, up to 1000 entries, no pagination), so the old loop
+ * pushed the SAME 100 files five times — done-index.json shipped triple
+ * duplicate rows. Dedup by name and stop as soon as a page repeats. */
 function listDirFiles(dir) {
+  const seen = new Set();
   const all = [];
   for (let page = 1; page <= 5; page++) {
     let files;
     try { files = gh('/repos/' + REPO + '/contents/' + dir + '?per_page=100&page=' + page); }
     catch (e) { break; }
     if (!Array.isArray(files) || !files.length) break;
-    all.push(...files);
+    let fresh = 0;
+    for (const f of files) {
+      if (f && f.name && f.name.endsWith('.json') && !seen.has(f.name)) {
+        seen.add(f.name);
+        all.push(f);
+        fresh++;
+      }
+    }
+    if (fresh === 0) break; // page repeated (or all filtered) — the API has no more pages
     if (files.length < 100) break;
   }
-  return all.filter((f) => f.name && f.name.endsWith('.json')).slice(0, MAX_PER_DIR);
+  return all.slice(0, MAX_PER_DIR);
 }
 
 function main() {
