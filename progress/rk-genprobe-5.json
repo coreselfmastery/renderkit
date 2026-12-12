@@ -1,8 +1,13 @@
 {
   "id": "rk-genprobe-5",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T12:37:37.761Z",
+  "note": "timeline job",
+  "durationSeconds": 5,
+  "fps": 24,
+  "workers": null,
+  "seconds": 0,
   "runId": "48975009078",
-  "claimedAt": "2026-12-12T12:36:50.818Z",
-  "updatedAt": "2026-12-12T12:36:50.825Z"
+  "claimedAt": "2026-12-12T12:36:50.818Z"
 }
