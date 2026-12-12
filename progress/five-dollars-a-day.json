@@ -1,10 +1,50 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T03:29:27.618Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T03:29:37.094Z",
   "note": "publishing public release",
   "etaSec": 26,
   "seconds": 847,
-  "runId": "48923691863"
+  "runId": "48923691863",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/five-dollars-a-day.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/five-dollars-a-day.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-five-dollars-a-day/five-dollars-a-day-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-five-dollars-a-day",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 41760366,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 1.3,
+      "sampledFrames": 1800,
+      "distinctiveness": 1,
+      "audioPeakDb": -1.192485,
+      "audioClipped": 0,
+      "audioLufsI": -17.7,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  }
 }
