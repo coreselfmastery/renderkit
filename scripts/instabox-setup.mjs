@@ -20,9 +20,10 @@
  *      it first.
  *   2. Creates a fresh machine (name: renderkit-preview).
  *   3. Waits until it is running.
- *   4. Provisions it via the exec API: clones the repo, builds the preview
- *      image FROM the pre-baked runner image (Chromium + Node + fonts already
- *      inside — no apt, no downloads), runs it with restart=always.
+ *   4. Provisions it via the exec API: clones the repo, builds the SLIM
+ *      preview image (Dockerfile.preview-slim — the official Playwright image
+ *      + the same fonts/libs as the runner; ~3 GB instead of >10 GB so it fits
+ *      the free tier's 20 GiB disk), runs it with restart=always.
  *   5. Publishes port 8788 -> a public HTTPS URL.
  *   6. Snapshots the machine (one-click recovery later).
  *   7. Verifies /health through the public URL.
@@ -181,19 +182,49 @@ async function main() {
   }
 
   // ---- 4. provision --------------------------------------------------------
-  console.log('[4/7] Provisioning (clone + docker build from the runner image + run)...');
-  const steps = [
-    'docker --version || (curl -fsSL https://get.docker.com | sh)',
-    'mkdir -p /opt/renderkit && (git -C /opt/renderkit/.git rev-parse --git-dir 2>/dev/null && git -C /opt/renderkit pull --depth 1) || git clone --depth 1 ' + REPO_CLONE + ' /opt/renderkit',
-    'cd /opt/renderkit && docker build -f Dockerfile.preview -t rk-preview .',
-    'docker rm -f rk-preview 2>/dev/null; docker run -d --name rk-preview --restart unless-stopped -p ' + PORT + ':' + PORT + ' rk-preview',
-    'sleep 3 && curl -s -m 10 http://127.0.0.1:' + PORT + '/health && echo && docker ps --filter name=rk-preview --format "{{.Status}}"'
-  ];
-  for (const s of steps) {
+  console.log('[4/7] Provisioning (clone + slim docker build + run)...');
+  const CLONE_DIR = '/data/renderkit'; // the persistent disk — 20 GiB vs 16 GiB root
+  // The full runner image extracts to >10 GB and will NOT fit a free-tier
+  // machine: point BOTH docker and containerd at the persistent disk first.
+  const storage = "df -h / /data | tail -2 && (grep -q /data/docker /etc/docker/daemon.json 2>/dev/null || (sudo mkdir -p /data/docker /data/containerd && printf '{\\\"data-root\\\":\\\"/data/docker\\\"}\\n' | sudo tee /etc/docker/daemon.json >/dev/null && (sudo sed -i '1i root = \\\"/data/containerd\\\"' /etc/containerd/config.toml 2>/dev/null || true) && (sudo systemctl restart containerd docker 2>/dev/null || sudo service docker restart || true) && sleep 2 && echo storage-moved))";
+  const clone = 'mkdir -p ' + CLONE_DIR + ' && (git -C ' + CLONE_DIR + '/.git rev-parse --git-dir 2>/dev/null && git -C ' + CLONE_DIR + ' pull --depth 1) || git clone --depth 1 ' + REPO_CLONE + ' ' + CLONE_DIR;
+  const quick = ['docker --version || (curl -fsSL https://get.docker.com | sh)', storage, clone];
+  for (const s of quick) {
     const r = await exec(mid, s);
-    if (!r.ok && /docker rm|docker run|health/.test(s)) {
+    if (!r.ok && /docker --version|storage/.test(s)) {
       throw new Error('provisioning step failed: ' + s + '\n' + r.out.slice(-600));
     }
+  }
+
+  // The docker build exceeds the exec API's own timeout — run it in the
+  // background and poll the log (cached layers make rebuilds near-instant).
+  const cached = await exec(mid, 'docker image inspect rk-preview --format cached-ok 2>/dev/null || echo no');
+  if (!/cached-ok/.test(cached.out)) {
+    console.log('      building Dockerfile.preview-slim in the background (first build ~3-6 min)...');
+    await exec(mid, "nohup bash -c 'cd " + CLONE_DIR + " && docker build -f Dockerfile.preview-slim -t rk-preview . > /data/build.log 2>&1; echo BUILD_EXIT=$? >> /data/build.log' >/dev/null 2>&1 & echo started");
+    const t0 = Date.now();
+    for (;;) {
+      await sleep(15000);
+      const st = await exec(mid, 'tail -c 200 /data/build.log 2>/dev/null; grep -o "BUILD_EXIT=[0-9]*" /data/build.log 2>/dev/null || true');
+      const m = /BUILD_EXIT=(\d+)/.exec(st.out || '');
+      if (m) {
+        if (m[1] !== '0') throw new Error('docker build failed (exit ' + m[1] + ') — see /data/build.log:\n' + (await exec(mid, 'tail -40 /data/build.log')).out);
+        console.log('      build ok in ' + Math.round((Date.now() - t0) / 1000) + 's');
+        break;
+      }
+      if (Date.now() - t0 > 20 * 60 * 1000) throw new Error('docker build timed out after 20 min — see /data/build.log:\n' + st.out);
+    }
+  } else {
+    console.log('      image already cached — skipping build');
+  }
+
+  const run = [
+    'docker rm -f rk-preview 2>/dev/null; docker run -d --name rk-preview --restart unless-stopped -p ' + PORT + ':' + PORT + ' rk-preview',
+    'sleep 4 && curl -s -m 10 http://127.0.0.1:' + PORT + '/health && echo && docker ps --filter name=rk-preview --format "{{.Status}}"'
+  ];
+  for (const s of run) {
+    const r = await exec(mid, s);
+    if (!r.ok) throw new Error('provisioning step failed: ' + s + '\n' + r.out.slice(-600));
   }
 
   // ---- 5. publish the port -------------------------------------------------
