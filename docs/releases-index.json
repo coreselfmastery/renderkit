@@ -1,7 +1,33 @@
 {
-  "generatedAt": "2026-12-12T08:21:37.241Z",
-  "count": 178,
+  "generatedAt": "2026-12-12T08:37:08.183Z",
+  "count": 179,
   "releases": [
+    {
+      "tag_name": "rk-rk-v128-speed-live",
+      "name": "renderkit · v12.8 live speed verification: Kaggle-mounted sdxl-fast, MMAudio fast-pip, ACE-S",
+      "published_at": "2026-12-12T08:36:36Z",
+      "created_at": "2026-12-12T08:36:35Z",
+      "html_url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-speed-live",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "contact-sheet.jpg",
+          "size": 197898,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/contact-sheet.jpg"
+        },
+        {
+          "name": "rk-v128-speed-live-poster.jpg",
+          "size": 12463,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live-poster.jpg"
+        },
+        {
+          "name": "rk-v128-speed-live.mp4",
+          "size": 15016296,
+          "browser_download_url": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-speed-live/rk-v128-speed-live.mp4"
+        }
+      ]
+    },
     {
       "tag_name": "rk-rk-v127-tour-v2b",
       "name": "renderkit · v12.7 release tour v2b — original audio sources (v2 accidentally carried the v1 ",
