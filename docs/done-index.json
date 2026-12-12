@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:40:25.740Z",
-  "count": 180,
+  "generatedAt": "2026-12-12T10:03:01.924Z",
+  "count": 182,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -56742,6 +56742,38 @@
       }
     },
     {
+      "name": "rk-renderkit-60s-reel-v1",
+      "sha": "7abab969f6e570b68781374cc2ced70acf80b41b",
+      "meta": {
+        "id": "rk-renderkit-60s-reel-v1",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:02:24.798Z",
+        "runId": 48959653487,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v1",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-1.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-2.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-3.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 854,
+        "realtimeX": 0.07
+      }
+    },
+    {
       "name": "rk-v10-1min-masterpiece",
       "sha": "56d320be83f3df9ce2890aab843cdae86cc345fb",
       "meta": {
@@ -59488,6 +59520,32 @@
         "duration": 60,
         "renderSec": 719,
         "realtimeX": 0.08
+      }
+    },
+    {
+      "name": "rkpsy-loss",
+      "sha": "68f0a9c739d7d5db026aba4abc97eb7322e21298",
+      "meta": {
+        "id": "rkpsy-loss",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T10:02:32.914Z",
+        "runId": 48960276313,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-loss",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss-poster.jpg"
+        ],
+        "duration": 60,
+        "renderSec": 440,
+        "realtimeX": 0.14
       }
     }
   ]

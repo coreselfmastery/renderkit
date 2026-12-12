@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:40:24.675Z",
-  "count": 185,
+  "generatedAt": "2026-12-12T10:03:00.172Z",
+  "count": 190,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -2624,6 +2624,67 @@
             "contactSheet": "contact-sheet.jpg"
           }
         }
+      }
+    },
+    {
+      "name": "rk-renderkit-60s-reel-v1",
+      "sha": "f5373a27918b5ee92aa99371c1f625282a687b1f",
+      "meta": {
+        "id": "rk-renderkit-60s-reel-v1",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T10:02:27.378Z",
+        "note": "publishing public release",
+        "etaSec": 23,
+        "seconds": 755,
+        "runId": "48959653487",
+        "claimedAt": "2026-12-12T09:48:10.315Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-1.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-2.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/neon-3.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-renderkit-60s-reel-v1/rk-renderkit-60s-reel-v1-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-renderkit-60s-reel-v1",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 60,
+            "expectedSeconds": 60,
+            "durationDrift": 0,
+            "sizeBytes": 15554161,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1800,
+            "expectedFrames": 1800,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 60,
+            "audioDuration": 60,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 0.1,
+            "frozenPct": 5.9,
+            "maxStaticRunSec": 0.63,
+            "sceneStaticPct": 8.3,
+            "maxSceneStaticRunSec": 0.67,
+            "blackPct": 0.7,
+            "sampledFrames": 1800,
+            "distinctiveness": 1,
+            "audioPeakDb": -1.434521,
+            "audioClipped": 0,
+            "audioLufsI": -14.5,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 854,
+        "realtimeX": 0.07,
+        "phaseSec": 755.7
       }
     },
     {
@@ -6854,6 +6915,118 @@
         "renderSec": 719,
         "realtimeX": 0.08,
         "phaseSec": 607.3
+      }
+    },
+    {
+      "name": "rkpsy-dopamine",
+      "sha": "f24fff8375b26357159444554bc45cfdd39ea88f",
+      "meta": {
+        "id": "rkpsy-dopamine",
+        "stage": "capture",
+        "percent": 70,
+        "updatedAt": "2026-12-12T10:01:50.917Z",
+        "framesDone": 1402,
+        "framesTotal": 1800,
+        "minutesRendered": 46.7,
+        "progressFraction": 0.779,
+        "etaSec": 127,
+        "seconds": 296,
+        "runId": "48960264874",
+        "claimedAt": "2026-12-12T09:55:06.000Z"
+      }
+    },
+    {
+      "name": "rkpsy-loss",
+      "sha": "ccd0d47ad60bf2adb19320d21965ec6ae08d26d9",
+      "meta": {
+        "id": "rkpsy-loss",
+        "stage": "done",
+        "percent": 100,
+        "updatedAt": "2026-12-12T10:02:35.320Z",
+        "note": "publishing public release",
+        "etaSec": 10,
+        "seconds": 332,
+        "runId": "48960276313",
+        "claimedAt": "2026-12-12T09:55:12.473Z",
+        "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-loss/rkpsy-loss-poster.jpg"
+        ],
+        "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-loss",
+        "qa": {
+          "ok": true,
+          "checks": {
+            "durationSeconds": 60,
+            "expectedSeconds": 60,
+            "durationDrift": 0,
+            "sizeBytes": 143442624,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "decodeErrors": 0,
+            "videoFrames": 1800,
+            "expectedFrames": 1800,
+            "ptsGaps": 0,
+            "ptsDiscontinuities": 0,
+            "maxPtsGapMs": 33.3,
+            "videoDuration": 60,
+            "audioDuration": 60,
+            "avSyncDrift": 0,
+            "identicalFramesPct": 0.4,
+            "frozenPct": 0,
+            "maxStaticRunSec": 0,
+            "sceneStaticPct": 0,
+            "maxSceneStaticRunSec": 0,
+            "blackPct": 5.1,
+            "sampledFrames": 1800,
+            "distinctiveness": 0.817,
+            "audioPeakDb": -1.304477,
+            "audioClipped": 0,
+            "audioLufsI": -16.9,
+            "contactSheet": "contact-sheet.jpg"
+          }
+        },
+        "renderSec": 440,
+        "realtimeX": 0.14,
+        "phaseSec": 333.3
+      }
+    },
+    {
+      "name": "rkpsy-spotlight",
+      "sha": "1dbbc3f17bd748e815e57fc9ef8b834c72c6899f",
+      "meta": {
+        "id": "rkpsy-spotlight",
+        "stage": "capture",
+        "percent": 80,
+        "updatedAt": "2026-12-12T10:02:30.931Z",
+        "framesDone": 1659,
+        "framesTotal": 1800,
+        "minutesRendered": 55.3,
+        "progressFraction": 0.922,
+        "etaSec": 84,
+        "seconds": 335,
+        "runId": "48960270499",
+        "claimedAt": "2026-12-12T09:55:07.870Z"
+      }
+    },
+    {
+      "name": "rkpsy-zeigarnik",
+      "sha": "b3c22d714daf33128469c3427b793b70c2b79b3a",
+      "meta": {
+        "id": "rkpsy-zeigarnik",
+        "stage": "capture",
+        "percent": 70,
+        "updatedAt": "2026-12-12T10:01:59.675Z",
+        "framesDone": 1402,
+        "framesTotal": 1800,
+        "minutesRendered": 46.7,
+        "progressFraction": 0.779,
+        "etaSec": 139,
+        "seconds": 324,
+        "runId": "48960282829",
+        "claimedAt": "2026-12-12T09:55:14.924Z"
       }
     }
   ]

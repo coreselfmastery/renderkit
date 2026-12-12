@@ -1,5 +1,48 @@
 {
-  "generatedAt": "2026-12-12T09:40:23.687Z",
-  "count": 0,
-  "files": []
+  "generatedAt": "2026-12-12T10:02:57.490Z",
+  "count": 3,
+  "files": [
+    {
+      "name": "rkpsy-dopamine",
+      "sha": "5ef3a083fe0f41f68c9668e4056656ef7bb54555",
+      "meta": {
+        "id": "rkpsy-dopamine",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rkpsy-spotlight",
+      "sha": "9b11b0137df5065383ec8e5886c42da6e1d32f8c",
+      "meta": {
+        "id": "rkpsy-spotlight",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    },
+    {
+      "name": "rkpsy-zeigarnik",
+      "sha": "8a4ee477fdc83c308de79a81f332bad3b7257044",
+      "meta": {
+        "id": "rkpsy-zeigarnik",
+        "duration": 60,
+        "output": {
+          "aspect": "9:16",
+          "resolution": "1080p",
+          "fps": 30,
+          "format": "mp4"
+        }
+      }
+    }
+  ]
 }
