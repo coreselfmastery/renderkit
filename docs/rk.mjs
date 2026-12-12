@@ -361,6 +361,23 @@ async function main() {
       });
       const q = await r.json().catch(() => ({}));
       if (!r.ok) die(5, 'relay preview failed: HTTP ' + r.status + ' ' + (q.error || ''));
+      // warm host fast path: frames may arrive INLINE in this very response
+      if (q.state === 'ready' && Array.isArray(q.frames) && q.frames.length) {
+        const dir = path.resolve('previews-' + job.id);
+        fs.mkdirSync(dir, { recursive: true });
+        const files = [];
+        for (const f of q.frames) {
+          let buf = null;
+          if (f.jpgB64) buf = Buffer.from(f.jpgB64, 'base64');
+          else if (f.url) { const fr = await fetch(f.url); if (fr.ok) buf = Buffer.from(await fr.arrayBuffer()); }
+          if (!buf) continue;
+          const file = path.join(dir, 'f-' + String(f.t).replace('.', '_') + 's.jpg');
+          fs.writeFileSync(file, buf);
+          files.push(file);
+        }
+        say({ ok: true, id: job.id, relay: true, warm: true, renderedInMs: q.renderedInMs, frames: files, errors: [] });
+        return;
+      }
       if (!jsonOut) console.log('preview queued via relay (no PAT needed) — rendering 3-12 frames, ~90s');
       const deadline = Date.now() + 5 * 60 * 1000;
       let out = null;
@@ -377,10 +394,13 @@ async function main() {
       fs.mkdirSync(dir, { recursive: true });
       const files = [];
       for (const f of (out.frames || [])) {
-        const fr = await fetch(f.url);
-        if (!fr.ok) continue;
+        // two frame shapes: {t, url} (Pages) or {t, jpgB64} (warm host, KV-cached)
+        let buf = null;
+        if (f.jpgB64) buf = Buffer.from(f.jpgB64, 'base64');
+        else if (f.url) { const fr = await fetch(f.url); if (fr.ok) buf = Buffer.from(await fr.arrayBuffer()); }
+        if (!buf) continue;
         const file = path.join(dir, 'f-' + String(f.t).replace('.', '_') + 's.jpg');
-        fs.writeFileSync(file, Buffer.from(await fr.arrayBuffer()));
+        fs.writeFileSync(file, buf);
         files.push(file);
       }
       say({ ok: true, id: job.id, relay: true, frames: files, index: out.index, errors: [] });
