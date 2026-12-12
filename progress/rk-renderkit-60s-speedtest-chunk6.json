@@ -1,8 +1,13 @@
 {
   "id": "rk-renderkit-60s-speedtest-chunk6",
-  "stage": "claimed",
+  "stage": "prepare",
   "percent": 2,
+  "updatedAt": "2026-12-12T11:40:11.795Z",
+  "note": "html job",
+  "durationSeconds": 60,
+  "fps": 30,
+  "workers": null,
+  "seconds": 0,
   "runId": "48969681237",
-  "claimedAt": "2026-12-12T11:38:38.323Z",
-  "updatedAt": "2026-12-12T11:38:38.535Z"
+  "claimedAt": "2026-12-12T11:38:38.323Z"
 }
