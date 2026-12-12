@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:37:11.291Z",
-  "count": 174,
+  "generatedAt": "2026-12-12T08:40:39.411Z",
+  "count": 175,
   "files": [
     {
       "name": "fin-01-compound-trap-mxh5k41v",
@@ -57557,6 +57557,32 @@
         "duration": 60,
         "renderSec": 1158,
         "realtimeX": 0.05
+      }
+    },
+    {
+      "name": "rk-v128-cache-hit",
+      "sha": "879692db223eabbed7d290b73a47dbb491c88ceb",
+      "meta": {
+        "id": "rk-v128-cache-hit",
+        "status": "rendered",
+        "renderedAt": "2026-12-12T08:40:02.850Z",
+        "runId": 48953281115,
+        "release": {
+          "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rk-v128-cache-hit",
+          "downloads": [
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit.mp4",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/contact-sheet.jpg",
+            "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit-poster.jpg"
+          ]
+        },
+        "downloads": [
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit.mp4",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/contact-sheet.jpg",
+          "https://github.com/coreselfmastery/renderkit/releases/download/rk-rk-v128-cache-hit/rk-v128-cache-hit-poster.jpg"
+        ],
+        "duration": 8,
+        "renderSec": 117,
+        "realtimeX": 0.07
       }
     },
     {
