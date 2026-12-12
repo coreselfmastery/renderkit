@@ -1,13 +1,10 @@
 {
   "id": "five-dollars-a-day",
-  "stage": "capture",
-  "percent": 80,
-  "updatedAt": "2026-12-12T03:25:26.198Z",
-  "framesDone": 1659,
-  "framesTotal": 1800,
-  "minutesRendered": 55.3,
-  "progressFraction": 0.922,
-  "etaSec": 151,
-  "seconds": 606,
+  "stage": "compose",
+  "percent": 88,
+  "updatedAt": "2026-12-12T03:26:56.430Z",
+  "note": "FFmpeg mix + encode",
+  "etaSec": 95,
+  "seconds": 696,
   "runId": "48923691863"
 }
