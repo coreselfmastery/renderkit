@@ -1,0 +1,208 @@
+{
+  "id": "rkpsy-spotlight",
+  "duration": 60,
+  "seed": 4331,
+  "output": {
+    "aspect": "9:16",
+    "resolution": "1080p",
+    "fps": 30,
+    "format": "mp4"
+  },
+  "background": "#05070b",
+  "audio": {
+    "bgm": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-bgm-dark.wav",
+        "start": 0,
+        "volume": 0.17,
+        "loop": true,
+        "__synth": "dark"
+      }
+    ],
+    "sfx": [
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 3,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 6,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 9,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 12,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 15,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 18,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 21,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 24,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 27,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 30,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 33,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 36,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 39,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 42,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 45,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 48,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-zap.wav",
+        "at": 51,
+        "volume": 0.34,
+        "__synth": "zap"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-impact.wav",
+        "at": 54,
+        "volume": 0.34,
+        "__synth": "impact"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-kick.wav",
+        "at": 57,
+        "volume": 0.34,
+        "__synth": "kick"
+      },
+      {
+        "src": "/__w/renderkit/renderkit/out/rkpsy-spotlight/.media/sfx-sfx-riser.wav",
+        "at": 0.1,
+        "volume": 0.3,
+        "__synth": "riser"
+      }
+    ],
+    "duck": {
+      "enabled": true
+    }
+  },
+  "publish": {
+    "release": true
+  },
+  "__file": "/__w/renderkit/renderkit/queue/rkpsy-spotlight.json",
+  "htmlOmitted": true,
+  "htmlBytes": 10913,
+  "status": "rendered",
+  "renderedAt": "2026-12-12T10:03:43.109Z",
+  "runId": 48960270499,
+  "release": {
+    "tag": "rk-rkpsy-spotlight",
+    "url": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-spotlight",
+    "downloads": [
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg",
+      "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+    ]
+  },
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-spotlight/rkpsy-spotlight-poster.jpg"
+  ],
+  "qa": {
+    "ok": true,
+    "reasons": [],
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 175214001,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 0.6,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 5.4,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.85,
+      "audioPeakDb": -1.194728,
+      "audioClipped": 0,
+      "audioLufsI": -17.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 515,
+  "durationSec": 60,
+  "realtimeX": 0.12
+}
