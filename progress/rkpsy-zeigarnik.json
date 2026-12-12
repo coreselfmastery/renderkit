@@ -1,11 +1,54 @@
 {
   "id": "rkpsy-zeigarnik",
-  "stage": "publish",
-  "percent": 97,
-  "updatedAt": "2026-12-12T10:04:01.797Z",
+  "stage": "done",
+  "percent": 100,
+  "updatedAt": "2026-12-12T10:04:14.071Z",
   "note": "publishing public release",
   "etaSec": 14,
   "seconds": 446,
   "runId": "48960282829",
-  "claimedAt": "2026-12-12T09:55:14.924Z"
+  "claimedAt": "2026-12-12T09:55:14.924Z",
+  "download": "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik.mp4",
+  "downloads": [
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik.mp4",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/contact-sheet.jpg",
+    "https://github.com/coreselfmastery/renderkit/releases/download/rk-rkpsy-zeigarnik/rkpsy-zeigarnik-poster.jpg"
+  ],
+  "releaseUrl": "https://github.com/coreselfmastery/renderkit/releases/tag/rk-rkpsy-zeigarnik",
+  "qa": {
+    "ok": true,
+    "checks": {
+      "durationSeconds": 60,
+      "expectedSeconds": 60,
+      "durationDrift": 0,
+      "sizeBytes": 145397973,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "decodeErrors": 0,
+      "videoFrames": 1800,
+      "expectedFrames": 1800,
+      "ptsGaps": 0,
+      "ptsDiscontinuities": 0,
+      "maxPtsGapMs": 33.3,
+      "videoDuration": 60,
+      "audioDuration": 60,
+      "avSyncDrift": 0,
+      "identicalFramesPct": 1.6,
+      "frozenPct": 0,
+      "maxStaticRunSec": 0,
+      "sceneStaticPct": 0,
+      "maxSceneStaticRunSec": 0,
+      "blackPct": 2.3,
+      "sampledFrames": 1800,
+      "distinctiveness": 0.842,
+      "audioPeakDb": -1.194728,
+      "audioClipped": 0,
+      "audioLufsI": -17.3,
+      "contactSheet": "contact-sheet.jpg"
+    }
+  },
+  "renderSec": 537,
+  "realtimeX": 0.11,
+  "phaseSec": 447.6
 }
